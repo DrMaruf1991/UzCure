@@ -19,4 +19,10 @@ This is a review of the selected source snapshot, not a certification of product
 
 ## Validation
 
-Validation results are recorded below after execution. PostgreSQL and external-service checks require separately provisioned dependencies; no live production data is used for publication testing.
+- Publication Git-history scan: 112 findings, all matching the exact reviewed baseline; zero additional findings.
+- Git blob comparison: every retained component file except the six documented publication adaptations matched its pinned source blob exactly. The adaptations are four browser account configuration files, the expired NHS link, and a test's Git path for the combined layout.
+- Engine suite on Windows with UTF-8: 980 passed, 55 skipped, 930 subtests passed; one consolidated-path test initially failed. Its path was corrected and the entire affected test file rerun: 28 passed. This is not a claim that the full suite was rerun after that final path correction.
+- Frontend source text integrity and selector gates passed (277 specs); syntax checks passed for all four credential-adjusted files.
+- Published tree verified through an unauthenticated GitHub API request: 7,257 files, four ordinary component directories, zero submodules. The private history repository is inaccessible anonymously, and the old main commit is not accessible through this repository.
+
+PostgreSQL and external-service checks require separately provisioned dependencies. No production data, deployment or PR merge was used for these checks.

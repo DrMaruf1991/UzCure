@@ -156,7 +156,7 @@ def test_catalogue_git_blob_and_windows_newlines_share_verified_parse(tmp_path,m
     import subprocess
     engine_root=Path(C.__file__).resolve().parents[2]
     repo_root=Path(subprocess.check_output(['git','rev-parse','--show-toplevel'],cwd=engine_root,text=True).strip())
-    catalogue=engine_root/'uzcure-v4-engine/tools/registry_v1262/verified_v1262_pmids.json'
+    catalogue=engine_root/'tools/registry_v1262/verified_v1262_pmids.json'
     git_path=catalogue.relative_to(repo_root).as_posix()
     blob=subprocess.check_output(['git','show','HEAD:'+git_path],cwd=repo_root)
     assert b'\r\n' not in blob
