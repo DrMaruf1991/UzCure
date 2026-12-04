@@ -1,0 +1,394 @@
+{
+  "source_repository": "DrMaruf1991/rehab-generation-engine-v2",
+  "source_head": "6a4c8e43ca2c51f59f53442b0f2df573b6ae2676",
+  "source_working_tree_modified": false,
+  "captured_on": "2026-10-24",
+  "generator": "scripts/build_plan_review_contract.py",
+  "files": [
+    {
+      "path": "README-FOR-FRONTEND.md",
+      "sha256": "919ca2ba3bda3a1728ef1db6f009e66f75091f1c54c6c7da75b6a7e393e71e09"
+    },
+    {
+      "path": "fixtures/jobs/acute_review_decided.json",
+      "sha256": "9ebcf2734b3a249a2f858a853bfcf659517ec86d23c18e4a902bcdd2f01448f6"
+    },
+    {
+      "path": "fixtures/jobs/acute_review_invalidated.json",
+      "sha256": "b6223d5443a738a17f8d356e1ba356774e64d642e68e41cef104ea34e396f212"
+    },
+    {
+      "path": "fixtures/jobs/acute_review_open.json",
+      "sha256": "1dfe7176f452c2002325250600c4a5f6d00d3da6a3ea735bd53922b0ff7cfccf"
+    },
+    {
+      "path": "fixtures/jobs/acute_review_with_gate_records.json",
+      "sha256": "8917e9dd47c1d532e31f5935454d2e7e3ff14af5e7f9995be13725f02513e57f"
+    },
+    {
+      "path": "fixtures/jobs/all_media_states.json",
+      "sha256": "eecf8399119562a9a46914a754e8027ad326791bbe2d6d1bdb7fb44027dc81d8"
+    },
+    {
+      "path": "fixtures/jobs/all_severities.json",
+      "sha256": "b64142eefd13b49abf37ad931903a3cff2f6dcf7ae703962ab65ae92fd4aa69a"
+    },
+    {
+      "path": "fixtures/jobs/approvable.json",
+      "sha256": "d90f7d392e86d6eee4f3912ca5a7248d10187c9b5e89ca7ad7a24b8b5b49f174"
+    },
+    {
+      "path": "fixtures/jobs/blocker_already_approved.json",
+      "sha256": "47ca255c168814a1cf54e617b61f9269920e6984213fad4f24f5396583c1af66"
+    },
+    {
+      "path": "fixtures/jobs/blocker_critical_ack_required.json",
+      "sha256": "1d94a5b640dbae49cd035a8e4a9b98cfff52da5f97fd284d6cbadc3770d38937"
+    },
+    {
+      "path": "fixtures/jobs/blocker_draft_has_no_plan.json",
+      "sha256": "f43ac560fa6b9ccfee20ef4d82f14b82a15c933e52c702eb649f553c66fdeff9"
+    },
+    {
+      "path": "fixtures/jobs/blocker_episode_not_current.json",
+      "sha256": "7eeecf57ff336fb1256c8b6a0517c17cfb3051356fc4ee74a75df9da658929b2"
+    },
+    {
+      "path": "fixtures/jobs/blocker_finding_disposition_missing.json",
+      "sha256": "ded288a677ba8164279ced994e55ad47c665c5d4c4d95f5ad188b6034fec42e9"
+    },
+    {
+      "path": "fixtures/jobs/blocker_no_generated_plan.json",
+      "sha256": "a989a630de699d3fd1d327d2178c39c086d9f0f2e5b19d99d4f837da3699dfef"
+    },
+    {
+      "path": "fixtures/jobs/blocker_plan_incomplete.json",
+      "sha256": "3d75639340b51f2f829a3ebc4cb8d43bba613410bed708a1d6f9696094d8ad6b"
+    },
+    {
+      "path": "fixtures/jobs/blocker_plan_rejected.json",
+      "sha256": "e49889a98a40efd3d1872032b1f3001daea93b48b9c0898070a24d518e60a242"
+    },
+    {
+      "path": "fixtures/jobs/blocker_required_section_blank.json",
+      "sha256": "6d8a737f205829222dca7c5850b4a0743be61861287ea65a110ab7c51b0ddf35"
+    },
+    {
+      "path": "fixtures/jobs/blocker_wrong_state.json",
+      "sha256": "11bbcd5e83c3fb7977fb118a8283e514fbc6d055d306fff42591438e8a09c0a4"
+    },
+    {
+      "path": "fixtures/jobs/decisions_only.json",
+      "sha256": "0e057d0776005110561cfd72b055f901a6e7f98fef306d9b3d5fbe528512b183"
+    },
+    {
+      "path": "fixtures/jobs/empty_plan.json",
+      "sha256": "7a3ade292c56086f029facad8720cb3468581ce7bbcacb2a35cca6ddeedc46e7"
+    },
+    {
+      "path": "fixtures/jobs/expired_timing.json",
+      "sha256": "cb3095d556d560edbd32546dbb46df3949ec0a690d089a449b97adc797cc3ea2"
+    },
+    {
+      "path": "fixtures/jobs/presentation_not_ready_ru.json",
+      "sha256": "f8950bf70b1b0c2d02b18238cd609c999bc8a75f9851e6c339cf8fa10139712f"
+    },
+    {
+      "path": "fixtures/jobs/presentation_not_ready_uz.json",
+      "sha256": "7836f5014c2fe832574f5ce80bed97fe0c3650009e41f5b86b936de7ab547642"
+    },
+    {
+      "path": "fixtures/jobs/presentation_not_ready_uz_cyrl.json",
+      "sha256": "2cdebdf9a07446b63e31c78e6133a318bc2eb6c76590cebe4232f5f7d83edc99"
+    },
+    {
+      "path": "fixtures/jobs/process_state_disclosure_unconfirmed.json",
+      "sha256": "5f59e71d9450612dcf7d221f9a3cfc04d7f5c2df4e29876bac178661a4b2163c"
+    },
+    {
+      "path": "fixtures/jobs/process_state_exercise_draft_unconfirmed.json",
+      "sha256": "bb386755d948b00aa0b8fad6dd53311e167443a1b105ac72939f5aff5dcef878"
+    },
+    {
+      "path": "fixtures/jobs/process_state_self_check_unreviewed.json",
+      "sha256": "7bbdf45513ae50f6c184c587e9a808beb4129ddbb9891a31b94babcc3764f5cd"
+    },
+    {
+      "path": "fixtures/jobs/process_state_source_preparation_unreviewed.json",
+      "sha256": "ffdd3e20e2afdfae7843648c55e6ab54d00e43e93056636ed766654575f565fa"
+    },
+    {
+      "path": "fixtures/jobs/process_state_timeline_unconfirmed.json",
+      "sha256": "375175d413c01d6abf8b7a125a139fc7918a3bd00f1373f872a005203f5076bc"
+    },
+    {
+      "path": "fixtures/jobs/registry_safety_all_kinds_en.json",
+      "sha256": "b5f5436ee27b6594d5dd6e686145525f4315e1bd4ca16216f29ffc0258eccdd5"
+    },
+    {
+      "path": "fixtures/jobs/registry_safety_all_kinds_ru.json",
+      "sha256": "bfe87c9386deba5d540a87d4bdba829c3bcfc18ac5feead2bbd0e175bbcda4d1"
+    },
+    {
+      "path": "fixtures/jobs/registry_safety_all_kinds_uz.json",
+      "sha256": "1f29afd4852737575d0911078ebb65b5af4ed30fb968122cc44d04c5cce71b1a"
+    },
+    {
+      "path": "fixtures/jobs/registry_safety_all_kinds_uz_cyrl.json",
+      "sha256": "1e0c6a996538e696e119f39c9d5fd3e994342d5bdb3c7f6875a141ba96e6c50c"
+    },
+    {
+      "path": "fixtures/jobs/registry_safety_both_not_recorded.json",
+      "sha256": "0e331cdc5d95eaec3f5d04d62efd8752e1a11c92bd82bf0fdabbe93facc66255"
+    },
+    {
+      "path": "fixtures/jobs/registry_safety_contraindications_not_recorded.json",
+      "sha256": "e265055190c08475f2e12ac8a41510be5bc14eb3cc798b7c9e15a219a0102475"
+    },
+    {
+      "path": "fixtures/jobs/registry_safety_precautions_not_recorded.json",
+      "sha256": "f8f7a6d302fc738d34a6f9404e2e62aaedd0d174a8514277107b1ef16f0c900f"
+    },
+    {
+      "path": "fixtures/jobs/start_date_default.json",
+      "sha256": "0d3f3d9aeba2bc753cd9cec9cff070faa95785266dce103ee90d7358322f99e0"
+    },
+    {
+      "path": "fixtures/patient/documents-list-with-expired.json",
+      "sha256": "abbc7a8232cee5c9ce89c6b4b1c7c06e8f9825480289b55ab9ac9b37657b5b38"
+    },
+    {
+      "path": "fixtures/patient/plan-history-expired.json",
+      "sha256": "8f2baaa9654a134a72af1f0f592e0e554963c7c7994ff978a81684b7f1b34d2d"
+    },
+    {
+      "path": "fixtures/patient/task-actions-on-expired-plan.json",
+      "sha256": "88c85768c08c6f53b2153cbc8b04bd21b5e3a48454d25af4c51b4e124e8b0f30"
+    },
+    {
+      "path": "fixtures/refusals/ACTIVATION_DECISION_CONFLICT.json",
+      "sha256": "a8f67f149f74a5ed5b9519003493e6e0bbb7968e4361a3cdf1a4761c17b404c3"
+    },
+    {
+      "path": "fixtures/refusals/ACTIVATION_INCOMPLETE.json",
+      "sha256": "0728689bc28a395f944894f0220970e3f1ba875c3df11381db898a4378268707"
+    },
+    {
+      "path": "fixtures/refusals/ACTIVATION_RECEIPT_MISMATCH.json",
+      "sha256": "56aec660cd4a66444aa73150b24eb7c4b53e3c1113bd0db2af4c1e627ffecab3"
+    },
+    {
+      "path": "fixtures/refusals/ACUTE_DECISION_INVALID.json",
+      "sha256": "a650b3e76e04648847d79a91c0432d728f4cd8d4baace96b4cab8ed9b3f17546"
+    },
+    {
+      "path": "fixtures/refusals/ACUTE_NOTE_REQUIRED.json",
+      "sha256": "bc42eb8cfee59346f78cd8e199410237aaa5d31927842c41a027187ffec4f7c3"
+    },
+    {
+      "path": "fixtures/refusals/ACUTE_REVIEW_NOT_REQUIRED.json",
+      "sha256": "e014a5d52d3029eecd41c157518dffd9c8daf4d896317164c8df288aada5fe38"
+    },
+    {
+      "path": "fixtures/refusals/ACUTE_REVIEW_UNDECIDED.json",
+      "sha256": "dc7953240fa0395cc8cee6cb9bb646794c13687c06157a7ea4f7ca61dd71ec41"
+    },
+    {
+      "path": "fixtures/refusals/ALREADY_APPROVED.json",
+      "sha256": "61b995693bd46a7b7ddfe017bd6353553eeee65843f8e66bc39929da051eb993"
+    },
+    {
+      "path": "fixtures/refusals/APPROVAL_CLAIM_LOST.json",
+      "sha256": "4557098ec0cf578e833a1a3b0d1158c4c9d2f441fe74f9466441373e92dfb83b"
+    },
+    {
+      "path": "fixtures/refusals/APPROVAL_CLAIM_REFUSED.json",
+      "sha256": "05586747f11cd8ffdecc788e153aa1fa32cb971174fd7b25427bfd6f824ac381"
+    },
+    {
+      "path": "fixtures/refusals/CRITICAL_ACK_REQUIRED.json",
+      "sha256": "c79fcd156d7e85127640615c75be3f6a7f55b900a116581437e78dc9d8cfadf3"
+    },
+    {
+      "path": "fixtures/refusals/DISCLOSURE_UNCONFIRMED.json",
+      "sha256": "0cef4e7bfed50f312a14618097cd6e497fbd05641ab4d81ae2e6c221a18aee2f"
+    },
+    {
+      "path": "fixtures/refusals/DOCTOR_PLAN_INCOMPLETE.json",
+      "sha256": "9af3913705a0510a3b0295ab2590be85047bb1711198288cf4b4b6be55da3d42"
+    },
+    {
+      "path": "fixtures/refusals/DOSE_TIME_INVALID.json",
+      "sha256": "42b3299d2976b9609cad09d4fab05c781379d5795834bc86916e9c6cccfabe0d"
+    },
+    {
+      "path": "fixtures/refusals/DRAFT_HAS_NO_PLAN.json",
+      "sha256": "42eac08ad66a36b45ab2d21fa533e55a646d3a32230d60ac01eef120daf60806"
+    },
+    {
+      "path": "fixtures/refusals/EDIT_SCHEMA_INVALID.json",
+      "sha256": "58cdfa7081533fc7b18b25c8c789a418f5ed409d9caa748ed25cde7b2ec9edb9"
+    },
+    {
+      "path": "fixtures/refusals/EDIT_TEXT_WRONG_SCRIPT.json",
+      "sha256": "a9f3cfa300a892a636df7cec19ad71744d05a6c26be223b2942bfd707cc89294"
+    },
+    {
+      "path": "fixtures/refusals/EPISODE_NOT_CURRENT.json",
+      "sha256": "9f83804ed1e45cee53b8072a4af83a5ae01d085aaab99c0018a847e107c9ef03"
+    },
+    {
+      "path": "fixtures/refusals/EXERCISE_DRAFT_UNCONFIRMED.json",
+      "sha256": "09253b28e9e082f2dd886742d86e943fdb1b8242931c9cbf856b7d340ca0fc3e"
+    },
+    {
+      "path": "fixtures/refusals/FINDING_DISPOSITION_DUPLICATE.json",
+      "sha256": "21b30c69546687fa8bbcffba833e68893fcd999b67510d2238cda8797842b8a4"
+    },
+    {
+      "path": "fixtures/refusals/FINDING_DISPOSITION_INVALID.json",
+      "sha256": "f0d1a3a6f6e03c93945430d0ca637f19a3fae1f59f7e7f944715e4aadb7d1c3f"
+    },
+    {
+      "path": "fixtures/refusals/FINDING_DISPOSITION_INVALIDATED.json",
+      "sha256": "f961d0fe30b7dc9870b99dfb372e790d19465524e50489e91db552c1639f51bc"
+    },
+    {
+      "path": "fixtures/refusals/FINDING_DISPOSITION_MISSING.json",
+      "sha256": "9d55cf404d51f2c691200ff04b7052f8755b78fdc4da5d5a817e35230469bd02"
+    },
+    {
+      "path": "fixtures/refusals/FINDING_DISPOSITION_UNKNOWN_FINDING.json",
+      "sha256": "cada420acd43bf8841891268e7474083b9e3efa94c89df51c373c88d29ebc34d"
+    },
+    {
+      "path": "fixtures/refusals/FINDING_STOPPED.json",
+      "sha256": "4f6c549f5f3a55a0310596c66d1a88d2392ead990963bea8627da6c4c1ca661c"
+    },
+    {
+      "path": "fixtures/refusals/MASTER_EDIT_REQUIRED.json",
+      "sha256": "fcd70a893b2f03c802cd1fd1c6a77f6254c5428fc54f1e7b984d91af45d2076e"
+    },
+    {
+      "path": "fixtures/refusals/MEDIA_REVIEW_CHANGED.json",
+      "sha256": "dbe158c34c119af8d3482e6292e4976626e134de2afa37518bbd5143c0298512"
+    },
+    {
+      "path": "fixtures/refusals/MEDICATION_TIMING_CONTRADICTORY.json",
+      "sha256": "d4583d37e0b3f85dfd369006c27c84269634a5a892c2eaa72e667f5f4b3a4ae1"
+    },
+    {
+      "path": "fixtures/refusals/MEDICATION_TIMING_UNCONFIRMED.json",
+      "sha256": "9eabd6375ba376caa12b6b74816bdd189836a43547fd989e9343c0fa3620e38a"
+    },
+    {
+      "path": "fixtures/refusals/NO_EXERCISE.json",
+      "sha256": "753de3c2b3554a5f91a0540c3964cbf6b4b8a040aff94f4387bc14baff3542c5"
+    },
+    {
+      "path": "fixtures/refusals/NO_GENERATED_PLAN.json",
+      "sha256": "0aeb218a7e881c9c02a90277c07721958348c3151adf33823c2088dd63855e63"
+    },
+    {
+      "path": "fixtures/refusals/PATIENT_MISMATCH.json",
+      "sha256": "4fb77b5804a836647e8562fb3c4533347a7e885363037cd2e35f415eedc0d25f"
+    },
+    {
+      "path": "fixtures/refusals/PLAN_INCOMPLETE.json",
+      "sha256": "7c51b34d04e18c878dd9445e117eca36a9ec1ed01d370d5ddcf47943912a3663"
+    },
+    {
+      "path": "fixtures/refusals/PLAN_REJECTED.json",
+      "sha256": "0a7cf74a8c606b7a814b6927c3aaa3c1c038910cc9b34959396bbed2ec44602e"
+    },
+    {
+      "path": "fixtures/refusals/PRESENTATION_NOT_READY.json",
+      "sha256": "2d2caae8568a3b4dfeca1c7b63c812b71d25ed298f1e53f6c920f27260a90742"
+    },
+    {
+      "path": "fixtures/refusals/PRESENTATION_TEXT_HELD.json",
+      "sha256": "244f8aabab978dbe502b848d1db2d15305614bdc200ab0fcab78e07879c29cf9"
+    },
+    {
+      "path": "fixtures/refusals/REGISTRY_EXERCISE_NOT_AVAILABLE.json",
+      "sha256": "cf71403b349b4890b05761732a9cf20b630bb2b18ec138d0c0adbb47d6eafe82"
+    },
+    {
+      "path": "fixtures/refusals/REGISTRY_SELECTION_INVALID_DRAFT.json",
+      "sha256": "100073559b34c2d022db5b4d8d100d35b006d60b9443ba2be1b59ecc87d5b5b7"
+    },
+    {
+      "path": "fixtures/refusals/REGISTRY_SELECTION_UNAVAILABLE.json",
+      "sha256": "1d7f494472488e7b862d9baedec7b575270443409c967ad0de896ef9b3e43a78"
+    },
+    {
+      "path": "fixtures/refusals/REGISTRY_SELECTION_UNBINDABLE.json",
+      "sha256": "0fa014d0a0cdcabd6384fd3d91bb18bdc210d57eb0edc28a547fd2ad923413b4"
+    },
+    {
+      "path": "fixtures/refusals/REQUIRED_SECTION_BLANK.json",
+      "sha256": "770b68148f8c822ab9c2ad72ed365f02a11f64e1713931e376372599ac8c2ba5"
+    },
+    {
+      "path": "fixtures/refusals/REVIEWED_REVISION_REQUIRED.json",
+      "sha256": "ea3ebcd76dd85be0f1cc83945015db3bce9dfece947fb11455c9a9351a468bf1"
+    },
+    {
+      "path": "fixtures/refusals/SELECTION_POSITION_INVALID.json",
+      "sha256": "ea168514871db0cd3cf512aa9bd032a3c6853e77dc7f81005097282bd6936c8e"
+    },
+    {
+      "path": "fixtures/refusals/SELECTION_POSITION_MISSING.json",
+      "sha256": "e25e318d4854eef0de51f0c3d3794206c2c2dfbec5edfe1ec290ef4ac37b4bdb"
+    },
+    {
+      "path": "fixtures/refusals/SELF_CHECK_UNREVIEWED.json",
+      "sha256": "57c766c2f05b006091e90a941325208bab841f66e33cb5118036a547638151af"
+    },
+    {
+      "path": "fixtures/refusals/SENTENCE_LANGUAGE_NOT_PENDING.json",
+      "sha256": "f990cce5fc89d554913e03726f774a7aadcb86d988be55ce381b51521d3cdbb2"
+    },
+    {
+      "path": "fixtures/refusals/SOURCE_PREPARATION_UNREVIEWED.json",
+      "sha256": "62049c4483ada1e49a02e15c0b8f9778f16467fad88224ba4d00dc6fa42b89ff"
+    },
+    {
+      "path": "fixtures/refusals/STALE_MASTER_REVISION.json",
+      "sha256": "6d5b416b0fc05778839cf24434dc479c0c136870ddd79fe02bc624d27af332bb"
+    },
+    {
+      "path": "fixtures/refusals/STALE_REVISION.json",
+      "sha256": "c733d89b6db3f399af6cb9fd18bb3a925034a979172e792bece901c834e158bc"
+    },
+    {
+      "path": "fixtures/refusals/TIMELINE_UNCONFIRMED.json",
+      "sha256": "cdb786b375ad9d53040f014fd81726eacf970139aa1671d8ba8ec2169deb6e11"
+    },
+    {
+      "path": "fixtures/refusals/UNSPECIFIED.json",
+      "sha256": "c508982288000577512280217238e9fce2e0450eec50daafe559c6b199d5a4fd"
+    },
+    {
+      "path": "fixtures/refusals/VIDEO_NOT_CONFIRMED.json",
+      "sha256": "1d5cf13d31efd3eb5691d633a4e9169539b10cdbca8d7f77f53c29ae5a610ce3"
+    },
+    {
+      "path": "fixtures/refusals/WATCHDOG_BLOCK.json",
+      "sha256": "9465ec7bd85a3431fcc8cb8471170f4c91b3cf328f1466c92e4427f6683a613c"
+    },
+    {
+      "path": "fixtures/refusals/WRONG_STATE.json",
+      "sha256": "8d5e7338d8ce81dad038f7b39d6332a6bc000cd8cc7d386bd8bd73c109a4ca59"
+    },
+    {
+      "path": "plan-review.schema.json",
+      "sha256": "fabe88ba12c4cac2ce01c5d47167dfbf59b64224296557c0402d8234a3bbac06"
+    },
+    {
+      "path": "refusal-envelope.schema.json",
+      "sha256": "7e13704c9842e760f6fcc78af98765129c0066a33a1997a24cde7b1f36968e56"
+    }
+  ],
+  "note": "Task 23d: engine contract regenerated for GeneratedPlan.red_flags (engine 23b)."
+}

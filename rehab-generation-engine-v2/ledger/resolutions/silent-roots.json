@@ -1,0 +1,95 @@
+{
+  "scope": "Silent roots of the v2 engine (2026-10-05, fix/silent-roots from main 65b73a6). Traced on the running path POST /jobs -> worker -> 3 calls -> delivered plan. Offline only; nothing verified live.",
+  "resolutions": [
+    {
+      "ids": ["SILENT-1"],
+      "status": "ELIMINATED",
+      "root": "app/features/plan_generation/settings.py:331 PLAN_GENERATION_EMBEDDING_MODEL default \"\" (staging sets none) -> embedding_provider.py:331-335 build_embedding_provider raises -> exercise_repo.py:620 swallows into lexical-only ranking; the measured vector-first ranking (hit@5 43/44 vs lexical 33/44, ledger/decisions.md RETRIEVAL-RANKING) never ran. The v1180 vector table was written only by scripts/embed_registry.py, and registry_retrieval.py reported vector_state=searched over missing or stale vectors.",
+      "fix_commit": "a82b278",
+      "test": "tests/unit/test_registry_semantic_search_is_never_silently_off.py; tests/features/plan_generation/infrastructure/test_registry_semantic_retrieval.py; tests/unit/test_orchestrator_registry_first_end_to_end.py",
+      "fail_before": "65b73a6: 12/12 failed (default model '', no price, no maintenance module, stale vectors reported 'searched', no operator alert, no /health block, dispatcher starts no maintenance)",
+      "pass_after": "a82b278: 13/13 pass; regression 1428 tests / 0 failures (133 touched-module files + tests/independence)",
+      "note": "(a) default text-embedding-3-small; price $0.02/MTok from the measurement: the 2,461 search documents are 475,187 cl100k tokens and 475,187 x $0.02/1M = the ledgered $0.0095; any other model's price stays unknown (embedding_provider.MEASURED_EMBEDDING_USD_PER_MTOK). (b) infrastructure/registry_embedding_maintenance.py, started by jobs/worker.start_job_dispatcher every PLAN_GENERATION_EMBEDDING_REFRESH_INTERVAL_SECONDS (900): content-hash incremental, ledgered embedding run (retrieval_embedding_calls, purpose registry_embedding), bounded by MAX_REGISTRY_EMBEDDING_REQUESTS_PER_RUN, single-flight by pg advisory lock, paid provider only in ENVIRONMENT staging/production (tests: doubles only). (c) stale vectors are not ranked; vector_state searched_partial + doctor finding REGISTRY_RETRIEVAL_PARTIAL (4 languages); every non-searched state: operator_alert REGISTRY_SEMANTIC_SEARCH_DEGRADED (per generation and per maintenance pass); /health config_contract.registry_retrieval. Remaining step, not verified live: the first deployed maintenance pass on staging embeds the registry (~$0.0095) and /health shows state=current."
+    },
+    {
+      "ids": ["SILENT-2"],
+      "status": "ELIMINATED",
+      "root": "app/features/plan_generation/settings.py:184-196 PLAN_V2_THINKING_ENABLED ('Always on in production') and PLAN_V2_THINKING_BUDGET_TOKENS: read only by the old engine's Anthropic adapter, which v2 does not carry; configuration stated a behaviour nothing ran.",
+      "fix_commit": "1808283",
+      "test": "tests/unit/test_every_engine_setting_is_read.py",
+      "fail_before": "2cb6aa8: test_every_engine_setting_has_a_reader failed: ['PLAN_V2_THINKING_BUDGET_TOKENS', 'PLAN_V2_THINKING_ENABLED']",
+      "pass_after": "1808283: 2/2 pass; regression 334 tests / 0 failures (19 settings-reading files + config contract + independence)",
+      "note": "Class guard: every PlanV2Settings field must have a reader outside settings.py or be named host-read (startup preflight pair, read by the host app/main.py). settings extra='ignore', so an env that still sets the removed names is harmless."
+    },
+    {
+      "ids": ["SILENT-3"],
+      "status": "ELIMINATED",
+      "root": "app/features/plan_generation/infrastructure/drug_label_source.py:162-176 (transport error / non-200 -> outcome failed, []) and evidence_retriever.py:754-757 (adapter exception -> failed row): audit rows no layer read; drug_label_source.py:192 drugs beyond _MAX_DRUGS_PER_QUESTION (4) were not looked up and left no trace. The doctor could not tell a medication safety question was answered from the literature alone.",
+      "fix_commit": "ecae33f",
+      "test": "tests/unit/test_an_unread_drug_label_is_disclosed.py",
+      "fail_before": "1808283: 5/5 failed (no over-bound audit row, no label_lookup_findings, pipeline raised no finding)",
+      "pass_after": "ecae33f: 6/6 pass; mutation removing the pipeline wiring fails test_the_pipeline_raises_the_label_finding_from_the_evidence_audit; regression 1727 tests / 0 failures",
+      "note": "safety_domains.label_lookup_findings -> one PROCEED finding drug_label_not_read naming the drugs, 4-language copy DRUG_LABEL_NOT_READ; driven through the real pipeline."
+    },
+    {
+      "ids": ["SILENT-4"],
+      "status": "ELIMINATED",
+      "root": "app/features/plan_generation/infrastructure/drug_label_source.py:123 text[:4000] and app/services/rehab/pubmed_service.py:461 passage[:4000]: evidence passages cut without a marker, read by the author and the verifier as the source's whole section/abstract (the abstract cut was only in the audit, DPB-8).",
+      "fix_commit": "ecae33f",
+      "test": "tests/unit/test_an_unread_drug_label_is_disclosed.py; tests/unit/test_retrieval_roots_w3.py::test_ncbi_translation_warnings_and_abstract_truncation_are_recorded",
+      "fail_before": "1808283: label and abstract tests failed (no marker); mutation of each fix line back to a plain slice fails again",
+      "pass_after": "ecae33f: pass; regression 314 tests / 0 failures (pubmed_service users + independence)",
+      "note": "One helper app/services/rehab/passage_bound.bounded_passage states the cut and its size in the passage; audit rows name shortened label sections."
+    },
+    {
+      "ids": ["SILENT-5"],
+      "status": "ELIMINATED",
+      "root": "app/features/plan_generation/jobs/worker.py:2368-2377 the record-name read for de-identification (DA-3, OM-103) under 'except Exception: logger.warning; known_identifiers = ()': a database blip or defect let the generation dispatch with label/pattern passes only, so an unlabelled patient or caregiver name left the server with a WARNING as the only trace.",
+      "fix_commit": "2cb6aa8",
+      "test": "tests/features/plan_generation/jobs/test_no_dispatch_without_the_patients_known_names.py",
+      "fail_before": "a82b278: 2/3 failed (pipeline dispatched with known_identifiers=() for a defect and for an outage)",
+      "pass_after": "2cb6aa8: 3/3 pass; mutation back to the swallow fails 2/3; regression 401 + 580 tests / 0 failures (jobs, deidentification, every worker-importing test, independence)",
+      "note": "Retried through an outage (retry_db_outage); a read that still fails stops before any dispatch and the existing failure path holds the job queued and waiting (NEVER-FAIL), alerting from the wait threshold."
+    },
+    {
+      "ids": ["SILENT-6"],
+      "status": "ELIMINATED",
+      "root": "app/features/plan_generation/application/pipeline/registry_orchestration.py:113-131 retrieval_needs: a second need with a reused need_id was dropped ('the first wins') before retrieval; no finding, audit or log. (The over-bound cut of the same function is unreachable: Call 1's schema maxItems 24 is enforced; an assessment with 25 needs is refused as missing_required_fields.)",
+      "fix_commit": "61c9b83",
+      "test": "tests/unit/test_every_retrieval_need_is_searched_or_named.py; tests/unit/test_registry_first_orchestration_rules.py::test_retrieval_needs_are_normalised_and_bounded",
+      "fail_before": "ecae33f: 3/3 failed (reused id dropped; pipeline searched ['n1'] only)",
+      "pass_after": "61c9b83: 3/3 pass; mutation restoring 'first wins' fails 2/3",
+      "note": "A reused id is suffixed (~2, ~3) and searched; needs beyond the bound (only reachable without schema enforcement) are named by REGISTRY_NEEDS_NOT_SEARCHED (4 languages)."
+    }
+  ],
+  "candidates_examined": [
+    {"site": "settings.py:331 + exercise_repo.py:620 embedding provider swallow", "verdict": "fixed (SILENT-1)"},
+    {"site": "registry_retrieval.py vector_state 'searched' over stale/missing vectors", "verdict": "fixed (SILENT-1)"},
+    {"site": "registry_vector_store / scripts/embed_registry.py manual-only refresh", "verdict": "fixed (SILENT-1)"},
+    {"site": "settings.py PLAN_V2_THINKING_* unread", "verdict": "fixed (SILENT-2)"},
+    {"site": "drug_label_source.py:162-176, evidence_retriever.py:754 label lookup failure audit-only; :192 drugs beyond 4", "verdict": "fixed (SILENT-3)"},
+    {"site": "drug_label_source.py:123, pubmed_service.py:461 4,000-char cut without marker", "verdict": "fixed (SILENT-4)"},
+    {"site": "worker.py:2368 patient_identity_unreadable -> known_identifiers=()", "verdict": "fixed (SILENT-5)"},
+    {"site": "registry_orchestration.retrieval_needs reused need_id dropped", "verdict": "fixed (SILENT-6)"},
+    {"site": "registry_orchestration.retrieval_needs over-bound cut / registry_retrieval MAX_NEEDS", "verdict": "harmless-with-evidence: Call 1 schema maxItems 24 enforced; 25 needs -> missing_required_fields (probe in test_every_retrieval_need_is_searched_or_named); finding added for the unenforced case"},
+    {"site": "evidence_retriever.py:795 retraction log lookup failure; :834 refresh failure", "verdict": "harmless-with-evidence: stamped check_unavailable -> candidate_pipeline.py:1636 evidence_retraction_status_limited finding"},
+    {"site": "evidence_retriever.py:944 cache lookup failure", "verdict": "harmless-with-evidence: audit technical_failure, live source asked; a cached hit is re-checked (pubmed_cached -> retraction refresh)"},
+    {"site": "pubmed_service.py:863 async search exception -> source pubmed_error", "verdict": "harmless-with-evidence: re-raised as EvidenceUnavailable (evidence_retriever, PUBMED_FAILURE_SOURCES) -> evidence stop/wait, never 'no evidence'"},
+    {"site": "pipeline/sources.py:216 evidence pack cap 12 (select_by_relevance_rank)", "verdict": "harmless-with-evidence: EV-7 measured (cited articles kept from cap 9); rank 1 of every answered question always kept; deadline-cancelled questions -> REQUIRED_EVIDENCE_DEADLINE_REACHED / evidence_deadline_reached findings"},
+    {"site": "candidate_pipeline evidence_queries cap (PLAN_V3_MAX_EVIDENCE_QUERIES)", "verdict": "harmless-with-evidence: evidence_queries_capped and REQUIRED_EVIDENCE_NOT_SEARCHED findings"},
+    {"site": "language_check.py:310, :490 declared[:24]", "verdict": "harmless-with-evidence: fail-closed (an undeclared term is checked more strictly, never exempted)"},
+    {"site": "registry_search_document.py:118 media read exception -> has_verified_video False", "verdict": "harmless-with-evidence: only Call 2's has_video hint; delivered video bound independently by media_binding.py"},
+    {"site": "llm_factory.py:505 provider row init failure skipped", "verdict": "harmless-with-evidence: only 'openai' is admitted; no instance -> LLMUpstreamError (llm_factory.py:513), never a silent tier"},
+    {"site": "openai_provider.py:316 preflight settings fallback 20 s; :840/:954/:962 telemetry", "verdict": "harmless-with-evidence: boot-time preflight timeout / telemetry only, no plan content"},
+    {"site": "context_estimator.py:127 tiktoken absent -> ratio estimate", "verdict": "harmless-with-evidence: documented script-aware fallback; budget estimate, not content"},
+    {"site": "dispatch_budget.py:189 LLM_TIMEOUT_OPENAI unreadable -> derived ceiling", "verdict": "harmless-with-evidence: the derived ceiling still bounds the call"},
+    {"site": "getattr(settings, NAME, default) reads (19 names)", "verdict": "harmless-with-evidence: every name is declared on the object it is read from (script check this session)"},
+    {"site": "doctor_draft.py:262 remainder_body validation failure -> empty draft", "verdict": "not reproducible after genuine effort: refusing phases.0.duration_days / phase_number / name / goal through the real pipeline (probe) never reached the None branch; goal delivers GENERATION_DRAFT_PLAN_INCOMPLETE with the remainder"},
+    {"site": "spend_ledger.py:146, :201 record failure logged", "verdict": "harmless-with-evidence: logged at ERROR; the authoritative physical-call ledger (plan_generation_calls) is separate; accounting area of the budget/provider agent"},
+    {"site": "call_recorder.py:709 finalise failure -> row pending", "verdict": "harmless-with-evidence: pending is read as possibly billed (fail visible), logged at ERROR"},
+    {"site": "plan_writer.py:1841 deliver_signoff_create_failed", "verdict": "belongs-to-other-agent-row: OM-27, C7-4 (persistence)"},
+    {"site": "patient_repo.py:131 can_add_new_plan, :144 has_ai_consent (exception -> False, no caller)", "verdict": "belongs-to-other-agent-row: C5-7 / DD-10 dead code (pipeline)"},
+    {"site": "pipeline/sources.py:516 _registry_pool_empty, :433 _cited_ids; disclosure_localization.verified_disclosures - tested but never called on the running path (the C2-3 fix pins an unwired function)", "verdict": "belongs-to-other-agent-row: C5-7, C8-6, F-15 dead code claiming behaviour (pipeline); note for that row: C2-3's resolution evidence is a function with no caller"},
+    {"site": "candidate_runner / worker usage-record failures (worker.py:180, :227, :2873)", "verdict": "harmless-with-evidence: logged at ERROR, usage reconciliation sweep (worker.py:902) replays"}
+  ]
+}

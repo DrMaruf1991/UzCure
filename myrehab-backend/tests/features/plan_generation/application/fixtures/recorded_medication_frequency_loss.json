@@ -1,0 +1,961 @@
+[
+  {
+    "call_id": 219,
+    "output_language": "ru",
+    "medication": {
+      "time": "",
+      "medication": "apixaban",
+      "dose": "2,5 mg",
+      "instructions": "",
+      "duration": "Оставшиеся 11 дней",
+      "frequency": "Два раза в сутки",
+      "dose_times": [],
+      "notes": "",
+      "evidence_pmids": [],
+      "source_ownership": {
+        "grounding_source": "patient_context",
+        "evidence_pmids": [],
+        "required_fact_ids": [
+          "risks.3",
+          "contraindications.4"
+        ]
+      }
+    },
+    "authored_graph": {
+      "phases": [
+        {
+          "phase_number": 1,
+          "phase_name": "Ранняя физиотерапия после правостороннего эндопротезирования колена",
+          "duration": {
+            "text": "Недели 4-6",
+            "source_ownership": {
+              "grounding_source": "derived_plan_structure",
+              "evidence_pmids": [],
+              "required_fact_ids": [
+                "progression_boundaries.3"
+              ]
+            }
+          },
+          "duration_days": 14,
+          "goal": {
+            "text": "Поддержать раннее восстановление боли, объёма движений и функции после эндопротезирования колена, с приоритетом самостоятельного доступа в туалет, коротких прогулок и более безопасного входа в дом.",
+            "source_ownership": {
+              "grounding_source": "patient_context_and_evidence",
+              "evidence_pmids": [
+                "40635148",
+                "39267026"
+              ],
+              "required_fact_ids": []
+            }
+          },
+          "entry_criteria": {
+            "text": "24-й день после неосложнённого правостороннего эндопротезирования колена; хирург разрешил нагрузку по переносимости с подходящим средством опоры. Рана сухая и закрытая, без дренирования, распространяющегося покраснения, лихорадки или открытого участка; нет послеоперационного падения.",
+            "source_ownership": {
+              "grounding_source": "patient_context",
+              "evidence_pmids": [],
+              "required_fact_ids": [
+                "risks.4",
+                "risks.0"
+              ]
+            }
+          },
+          "progression_criteria": {
+            "text": "Прогрессировать можно только при сохранении безопасной техники, отсутствии нового падения, отсутствии нарастающего отёка или боли и возвращении симптомов к обычному уровню после нагрузки. Не увеличивать одновременно несколько компонентов нагрузки; при ухудшении вернуться к последнему хорошо переносимому уровню и сообщить клинической команде, если ухудшение сохраняется. Сохранять разрешённую хирургом нагрузку по переносимости с подходящим средством опоры; не переходить на менее устойчивое средство опоры только ради ускорения прогресса. До хирургского осмотра через две недели не считать отсутствие сегодняшних тревожных симптомов гарантией отсутствия осложнений в дальнейшем; новые тревожные симптомы имеют приоритет над планом реабилитации.",
+            "source_ownership": {
+              "grounding_source": "patient_context",
+              "evidence_pmids": [],
+              "required_fact_ids": [
+                "progression_boundaries.0",
+                "progression_boundaries.1",
+                "progression_boundaries.2",
+                "progression_boundaries.3"
+              ]
+            }
+          },
+          "regression_criteria": {
+            "text": "Небольшой дискомфорт, который возвращается к обычному уровню, может быть ожидаемым; не продолжать и не усиливать нагрузку, если боль, отёк или хромота явно усиливаются, становятся непропорциональными либо не возвращаются к обычному уровню. При ухудшении вернуться к последнему хорошо переносимому уровню и сообщить клинической команде, если ухудшение сохраняется.",
+            "source_ownership": {
+              "grounding_source": "patient_context",
+              "evidence_pmids": [],
+              "required_fact_ids": [
+                "monitoring_boundaries.1",
+                "progression_boundaries.1"
+              ]
+            }
+          }
+        }
+      ],
+      "medication_schedule": [
+        {
+          "time": "",
+          "medication": "losartan",
+          "dose": "50 mg",
+          "instructions": "",
+          "duration": "",
+          "frequency": "Ежедневно",
+          "dose_times": [],
+          "notes": "",
+          "evidence_pmids": [],
+          "source_ownership": {
+            "grounding_source": "patient_context",
+            "evidence_pmids": [],
+            "required_fact_ids": []
+          }
+        },
+        {
+          "time": "",
+          "medication": "paracetamol",
+          "dose": "1 g",
+          "instructions": "",
+          "duration": "",
+          "frequency": "До трёх раз в сутки по потребности",
+          "dose_times": [],
+          "notes": "",
+          "evidence_pmids": [],
+          "source_ownership": {
+            "grounding_source": "patient_context",
+            "evidence_pmids": [],
+            "required_fact_ids": []
+          }
+        },
+        {
+          "time": "",
+          "medication": "apixaban",
+          "dose": "2,5 mg",
+          "instructions": "",
+          "duration": "Оставшиеся 11 дней",
+          "frequency": "Два раза в сутки",
+          "dose_times": [],
+          "notes": "",
+          "evidence_pmids": [],
+          "source_ownership": {
+            "grounding_source": "patient_context",
+            "evidence_pmids": [],
+            "required_fact_ids": [
+              "risks.3",
+              "contraindications.4"
+            ]
+          }
+        }
+      ],
+      "drug_interactions": [],
+      "diet_plan": {
+        "tailored_for": [],
+        "recommended_foods": [],
+        "foods_to_avoid": [],
+        "supplements": [],
+        "additional_recommendations": []
+      },
+      "safety_alerts": [
+        {
+          "alert": "Риск падения и небезопасного переноса веса",
+          "detail": "После правостороннего эндопротезирования колена сохраняются ограничение разгибания и сгибания, сниженная активация квадрицепса, небольшая разгибательная задержка при подъёме прямой ноги и сила разгибания 3+/5 в комфортном диапазоне. Пациент ходит с переднеопорными ходунками, на шести ступенях использует приставной шаг и помощь сына; низкий стул и незакреплённые ковры дополнительно повышают риск. Падений после операции и на текущую дату не было.",
+          "source_ownership": {
+            "grounding_source": "patient_context",
+            "evidence_pmids": [],
+            "required_fact_ids": [
+              "risks.0"
+            ]
+          }
+        },
+        {
+          "alert": "Риск ухудшения боли или отёка при чрезмерном увеличении нагрузки",
+          "detail": "Через 24 дня после операции имеются лёгкий послеоперационный отёк, ограничение объёма движений и боль до 5/10 после более длительной ходьбы. Сейчас нет внезапного нарастания отёка, непропорциональной боли или нарушения дистальной чувствительности, однако нагрузку нельзя наращивать при ухудшении этих признаков.",
+          "source_ownership": {
+            "grounding_source": "patient_context",
+            "evidence_pmids": [],
+            "required_fact_ids": [
+              "risks.1"
+            ]
+          }
+        },
+        {
+          "alert": "Риск венозной тромбоэмболии",
+          "detail": "Недавнее эндопротезирование коленного сустава и ограниченная мобильность являются контекстными факторами риска. Пациент получает назначенную хирургом профилактику apixaban; на текущую дату отрицает внезапную одышку, боль в груди, кровохарканье и появление горячей опухшей икры, также нет локальной болезненности икры.",
+          "source_ownership": {
+            "grounding_source": "patient_context",
+            "evidence_pmids": [],
+            "required_fact_ids": [
+              "risks.2"
+            ]
+          }
+        },
+        {
+          "alert": "Риск кровотечения во время антикоагулянтной профилактики",
+          "detail": "Apixaban продолжается ещё 11 дней. Хотя кровотечение не описано, падение, травма, самовольный приём НПВП или появление признаков кровопотери могут повысить клиническую значимость этого риска. Стабильная ХБП стадии 3a также требует осторожности с лекарствами и гидратацией.",
+          "source_ownership": {
+            "grounding_source": "patient_context",
+            "evidence_pmids": [],
+            "required_fact_ids": [
+              "risks.3"
+            ]
+          }
+        },
+        {
+          "alert": "Риск послеоперационной инфекции или осложнения раны",
+          "detail": "Рана была сухой и закрытой три дня назад; на текущую дату нет дренажа, распространяющегося покраснения, лихорадки, открытого участка или новой острой инфекции. Эти отрицательные признаки относятся к текущей оценке и должны отслеживаться далее, поскольку пациент находится в раннем послеоперационном периоде.",
+          "source_ownership": {
+            "grounding_source": "patient_context",
+            "evidence_pmids": [],
+            "required_fact_ids": [
+              "risks.4"
+            ]
+          }
+        },
+        {
+          "alert": "Апиксабан: риск травмы и кровотечения",
+          "detail": "Во время приёма апиксабана избегать действий с высоким риском падения, удара или травмы; при травме головы, необычном или продолжающемся кровотечении, крови в моче, чёрном стуле либо необычно крупных кровоподтёках нужна срочная медицинская оценка.",
+          "source_ownership": {
+            "grounding_source": "patient_context",
+            "evidence_pmids": [],
+            "required_fact_ids": [
+              "contraindications.2"
+            ]
+          }
+        },
+        {
+          "alert": "Апиксабан, НПВП и ХБП",
+          "detail": "Не начинать самостоятельно ибупрофен или другие НПВП на фоне апиксабана и ХБП без согласования с назначившим врачом.",
+          "source_ownership": {
+            "grounding_source": "patient_context",
+            "evidence_pmids": [],
+            "required_fact_ids": [
+              "contraindications.3"
+            ]
+          }
+        },
+        {
+          "alert": "Назначенный курс apixaban",
+          "detail": "Не отменять и не изменять самостоятельно назначенный хирургом курс апиксабана; вопросы длительности профилактики направлять хирургу или назначившему врачу.",
+          "source_ownership": {
+            "grounding_source": "patient_context",
+            "evidence_pmids": [],
+            "required_fact_ids": [
+              "contraindications.4"
+            ]
+          }
+        },
+        {
+          "alert": "Документированная лекарственная аллергия",
+          "detail": "Документирована сыпь при trimethoprim-sulfamethoxazole.",
+          "source_ownership": {
+            "grounding_source": "patient_context",
+            "evidence_pmids": [],
+            "required_fact_ids": []
+          }
+        }
+      ],
+      "monitoring_parameters": [],
+      "pre_clearance_criteria": [],
+      "emergency_stop_criteria": [
+        {
+          "text": "Не продолжать активность и срочно обратиться за неотложной медицинской помощью при новой боли в груди, внезапной необъяснимой одышке, обмороке, кровохарканье или появлении новой горячей болезненно опухшей икры.",
+          "source_ownership": {
+            "grounding_source": "patient_context",
+            "evidence_pmids": [],
+            "required_fact_ids": [
+              "contraindications.0"
+            ]
+          }
+        },
+        {
+          "text": "Не продолжать активность и связаться с хирургической командой при дренировании из раны, расхождении или открытии раны, распространяющемся покраснении, лихорадке либо внезапном выраженном усилении боли или отёка правого колена.",
+          "source_ownership": {
+            "grounding_source": "patient_context",
+            "evidence_pmids": [],
+            "required_fact_ids": [
+              "contraindications.1"
+            ]
+          }
+        }
+      ],
+      "emergency_action": {
+        "text": "Прекратить активность и действовать согласно соответствующему критерию срочной медицинской помощи или связи с хирургической командой.",
+        "source_ownership": {
+          "grounding_source": "patient_context",
+          "evidence_pmids": [],
+          "required_fact_ids": [
+            "contraindications.0",
+            "contraindications.1"
+          ]
+        }
+      }
+    },
+    "verifier_rows": [
+      {
+        "claim_path": "medication_schedule.2.dose",
+        "supported": false,
+        "fully_entailed": false,
+        "required_fact_ids": []
+      },
+      {
+        "claim_path": "medication_schedule.2.duration",
+        "supported": true,
+        "fully_entailed": true,
+        "required_fact_ids": [
+          "risks.3",
+          "contraindications.4"
+        ]
+      },
+      {
+        "claim_path": "medication_schedule.2.frequency",
+        "supported": false,
+        "fully_entailed": false,
+        "required_fact_ids": []
+      },
+      {
+        "claim_path": "medication_schedule.2.medication",
+        "supported": true,
+        "fully_entailed": true,
+        "required_fact_ids": [
+          "risks.3",
+          "contraindications.4"
+        ]
+      }
+    ]
+  },
+  {
+    "call_id": 256,
+    "output_language": "uz-cyrl",
+    "medication": {
+      "time": "",
+      "medication": "Budesonide/formoterol",
+      "dose": "160/4.5 микрограмм, 2 ингаляция",
+      "instructions": "Ингаляция орқали.",
+      "duration": "",
+      "frequency": "Кунига икки марта",
+      "dose_times": [],
+      "notes": "",
+      "evidence_pmids": [],
+      "source_ownership": {
+        "grounding_source": "patient_context",
+        "evidence_pmids": [],
+        "required_fact_ids": [
+          "risks.4"
+        ]
+      }
+    },
+    "authored_graph": {
+      "phases": [
+        {
+          "phase_number": 1,
+          "phase_name": "Барқарор КОАҲК учун ўпка реабилитацияси",
+          "duration": {
+            "text": "Ҳафталар 1-12",
+            "source_ownership": {
+              "grounding_source": "external_evidence",
+              "evidence_pmids": [
+                "39706685"
+              ],
+              "required_fact_ids": []
+            }
+          },
+          "duration_days": 84,
+          "goal": {
+            "text": "Тахминан 400 метрдаги дўконга юриш, харидларнинг кичик сумкасини кўтариш ва набиралари билан нафас қисишидан қўрқмасдан тинч ўйнашга ишончни ошириш.",
+            "source_ownership": {
+              "grounding_source": "patient_context",
+              "evidence_pmids": [],
+              "required_fact_ids": [
+                "risks.2"
+              ]
+            }
+          },
+          "entry_criteria": {
+            "text": "Тинч ҳолатда янги ёки кучайиб бораётган нафас қисиши, иситма, балғамнинг йиринглилашиши, қон туфлаш ёки ўткир инфекция белгилари бўлмаслиги керак.",
+            "source_ownership": {
+              "grounding_source": "patient_context",
+              "evidence_pmids": [],
+              "required_fact_ids": [
+                "contraindications.0",
+                "risks.1"
+              ]
+            }
+          },
+          "progression_criteria": {
+            "text": "Юкламани фақат тинч ҳолатдаги симптомлар барқарор, ўткир зўрайиш белгилари йўқ ва аввалги юкламага жавоб дам олиш билан одатий даражага қайтган кунларда оширинг. Бир вақтда фақат битта омилни — давомийлик, тезлик, масофа ёки ташқи қаршиликни — кичик қадам билан ўзгартиринг; барчасини бир машғулотда оширманг. Зина, ташиш ёки уйдан ташқари юришни оддий юришга жавоб барқарор бўлгач, симптомлар ва тикланишни кузатган ҳолда босқичма-босқич қўшинг. Бўш гиламчалар бартараф этилмагунча, паст стулдан туриш қийинлиги ҳисобга олинмагунча ва хавфсиз таянч нуқтаси аниқланмагунча мураккаб ёки назоратсиз мувозанат талаб қилувчи фаолликка ўтманг.",
+            "source_ownership": {
+              "grounding_source": "patient_context",
+              "evidence_pmids": [],
+              "required_fact_ids": [
+                "progression_boundaries.0",
+                "progression_boundaries.1",
+                "progression_boundaries.3",
+                "progression_boundaries.4"
+              ]
+            }
+          },
+          "regression_criteria": {
+            "text": "Юклама оширилгандан кейин нафас қисиши, сатурациянинг пасайиши, тикланиш вақти ёки кейинги кунги чарчоқ номутаносиб кучайса, олдинги яхши кўтарилган даражага қайтинг ва қайта баҳоланг.",
+            "source_ownership": {
+              "grounding_source": "patient_context",
+              "evidence_pmids": [],
+              "required_fact_ids": [
+                "progression_boundaries.2"
+              ]
+            }
+          }
+        }
+      ],
+      "medication_schedule": [
+        {
+          "time": "",
+          "medication": "Tiotropium",
+          "dose": "18 микрограмм",
+          "instructions": "Ингаляция орқали.",
+          "duration": "",
+          "frequency": "Кунига бир марта",
+          "dose_times": [],
+          "notes": "",
+          "evidence_pmids": [],
+          "source_ownership": {
+            "grounding_source": "patient_context",
+            "evidence_pmids": [],
+            "required_fact_ids": []
+          }
+        },
+        {
+          "time": "",
+          "medication": "Budesonide/formoterol",
+          "dose": "160/4.5 микрограмм, 2 ингаляция",
+          "instructions": "Ингаляция орқали.",
+          "duration": "",
+          "frequency": "Кунига икки марта",
+          "dose_times": [],
+          "notes": "",
+          "evidence_pmids": [],
+          "source_ownership": {
+            "grounding_source": "patient_context",
+            "evidence_pmids": [],
+            "required_fact_ids": [
+              "risks.4"
+            ]
+          }
+        },
+        {
+          "time": "",
+          "medication": "Salbutamol",
+          "dose": "100 микрограмм/актуация",
+          "instructions": "",
+          "duration": "",
+          "frequency": "Зарур бўлганда; тахминан ҳафтасига 3 кунда 2 актация қўллайди",
+          "dose_times": [],
+          "notes": "",
+          "evidence_pmids": [],
+          "source_ownership": {
+            "grounding_source": "patient_context",
+            "evidence_pmids": [],
+            "required_fact_ids": [
+              "monitoring_boundaries.3",
+              "risks.4"
+            ]
+          }
+        },
+        {
+          "time": "",
+          "medication": "Amlodipine",
+          "dose": "5 mg",
+          "instructions": "",
+          "duration": "",
+          "frequency": "Кунига бир марта",
+          "dose_times": [],
+          "notes": "",
+          "evidence_pmids": [],
+          "source_ownership": {
+            "grounding_source": "patient_context",
+            "evidence_pmids": [],
+            "required_fact_ids": []
+          }
+        }
+      ],
+      "drug_interactions": [],
+      "diet_plan": {
+        "tailored_for": [],
+        "recommended_foods": [],
+        "foods_to_avoid": [],
+        "supplements": [],
+        "additional_recommendations": []
+      },
+      "safety_alerts": [
+        {
+          "alert": "Зўриқишда сатурация пасайиши хавфи",
+          "detail": "Назорат остидаги 6 дақиқалик юришда сатурация 90% гача тушган. У тўхтаб ўтиргач тўрт дақиқада 94% гача тикланган ва ҳозирча уй кислородидан фойдаланмайди, аммо машқ пайтида қайта пасайиш эҳтимоли бор.",
+          "source_ownership": {
+            "grounding_source": "patient_context",
+            "evidence_pmids": [],
+            "required_fact_ids": [
+              "risks.0"
+            ]
+          }
+        },
+        {
+          "alert": "Яқиндаги КОАҲК зўрайишидан кейин симптомлар қайта кучайиши хавфи",
+          "detail": "Госпитализациядан кейин уйда уч ҳафта бўлган ва етти кун олдин клиник барқарорлик қайд этилган. Ҳозир инфекция ёки ўткир кардиореспиратор хавф белгилари йўқ, лекин яқиндаги зўрайиш функционал юкламага жавобни ўзгарувчан қилиши мумкин.",
+          "source_ownership": {
+            "grounding_source": "patient_context",
+            "evidence_pmids": [],
+            "required_fact_ids": [
+              "risks.1"
+            ]
+          }
+        },
+        {
+          "alert": "Нафас қисишидан қўрқиш, фаолликдан қочиш ва функционал декондиция",
+          "detail": "Куннинг катта қисми ўтириб ўтади, уйдан чиқишга ишончи пасайган, 5 марта ўтириб-туриш 18 сония давом этган ва зина ҳамда юк кўтаришда нафас қисиши бор. Бу фаолликни камайтириш ва мустақилликнинг пасайишига олиб келиши мумкин.",
+          "source_ownership": {
+            "grounding_source": "patient_context",
+            "evidence_pmids": [],
+            "required_fact_ids": [
+              "risks.2"
+            ]
+          }
+        },
+        {
+          "alert": "Йиқилиш ёки мувозанатни йўқотиш хавфи",
+          "detail": "Икки оёқда чарчоқ, паст стулдан туриш қийинлиги, нафас қисиши билан боғлиқ тўхташлар, меҳмонхонадаги бўш гиламчалар ва кундузги доимий кузатув йўқлиги хавфни оширади. Янги йиқилиш ёки фокал неврологик нуқсон қайд этилмаган.",
+          "source_ownership": {
+            "grounding_source": "patient_context",
+            "evidence_pmids": [],
+            "required_fact_ids": [
+              "risks.3"
+            ]
+          }
+        },
+        {
+          "alert": "β2-агонистлар билан боғлиқ юрак уришининг тезлашиши ёки титраш",
+          "detail": "Формотерол мунтазам, сальбутамол эса заруратга кўра қабул қилинади. 6 дақиқалик юришда чўққи пульс 112/дақиқа бўлган ва аритмия аломати бўлмаган, аммо машқ вақтида янги юрак уриши, титраш ёки бош айланиши кузатилиши мумкин.",
+          "source_ownership": {
+            "grounding_source": "patient_context",
+            "evidence_pmids": [],
+            "required_fact_ids": [
+              "risks.4"
+            ]
+          }
+        },
+        {
+          "alert": "Кислород режими",
+          "detail": "Белгиланган кислород ёки машқ учун кислород режими йўқ; кислородни мустақил бошлаш, тўхтатиш ёки оқимини ўзгартириш мумкин эмас.",
+          "source_ownership": {
+            "grounding_source": "patient_context",
+            "evidence_pmids": [],
+            "required_fact_ids": [
+              "contraindications.3"
+            ]
+          }
+        },
+        {
+          "alert": "Эритромицинга боғлиқ тошма",
+          "detail": "Аввал эритромицин билан боғлиқ тошма қайд этилган.",
+          "source_ownership": {
+            "grounding_source": "patient_context",
+            "evidence_pmids": [],
+            "required_fact_ids": []
+          }
+        }
+      ],
+      "monitoring_parameters": [],
+      "pre_clearance_criteria": [
+        {
+          "text": "Янги ёки кучайиб бораётган тинч ҳолатдаги нафас қисиши, иситма, балғамнинг йиринглилашиши, қон туфлаш ёки ўткир инфекция белгилари бўлса машқни бошламанг.",
+          "source_ownership": {
+            "grounding_source": "patient_context",
+            "evidence_pmids": [],
+            "required_fact_ids": [
+              "contraindications.0"
+            ]
+          }
+        }
+      ],
+      "emergency_stop_criteria": [
+        {
+          "text": "Янги кўкрак оғриғи, ҳушдан кетиш ёки ҳушдан кетай деган ҳолат, янги аритмия аломати, тўсатдан сабабсиз нафас қисиши, янги иссиқ-шишган болдир ёки кўкариш бўлса машқни тўхтатинг ва шошилинч тиббий баҳолашга мурожаат қилинг.",
+          "source_ownership": {
+            "grounding_source": "patient_context",
+            "evidence_pmids": [],
+            "required_fact_ids": [
+              "contraindications.1"
+            ]
+          }
+        },
+        {
+          "text": "Тинч ҳолатда кислород сатурацияси одатдагидан паст ёки зўриқишда 88% ёки ундан паст бўлиб, дам олиш билан тез тикланмаса, машқни давом эттирманг; клиник баҳолаш ва кислородга эҳтиёжни қайта кўриб чиқиш зарур.",
+          "source_ownership": {
+            "grounding_source": "patient_context",
+            "evidence_pmids": [],
+            "required_fact_ids": [
+              "contraindications.2"
+            ]
+          }
+        },
+        {
+          "text": "Кўкрак оғриғи, ҳушдан кетишга яқинлашиш, янги ёки кучли юрак уриши, кўкариш, одатдагидан кескин кучли нафас қисиши ёки сатурациянинг барқарор пасайиши бўлса машқ дарҳол тўхтатилсин.",
+          "source_ownership": {
+            "grounding_source": "patient_context",
+            "evidence_pmids": [],
+            "required_fact_ids": [
+              "monitoring_boundaries.2"
+            ]
+          }
+        }
+      ],
+      "emergency_action": {
+        "text": "Шошилинч тиббий баҳолашга мурожаат қилинг.",
+        "source_ownership": {
+          "grounding_source": "patient_context",
+          "evidence_pmids": [],
+          "required_fact_ids": [
+            "contraindications.1"
+          ]
+        }
+      }
+    },
+    "verifier_rows": [
+      {
+        "claim_path": "medication_schedule.1.dose",
+        "supported": false,
+        "fully_entailed": false,
+        "required_fact_ids": []
+      },
+      {
+        "claim_path": "medication_schedule.1.frequency",
+        "supported": false,
+        "fully_entailed": false,
+        "required_fact_ids": []
+      },
+      {
+        "claim_path": "medication_schedule.1.instructions",
+        "supported": false,
+        "fully_entailed": false,
+        "required_fact_ids": []
+      },
+      {
+        "claim_path": "medication_schedule.1.medication",
+        "supported": true,
+        "fully_entailed": true,
+        "required_fact_ids": [
+          "risks.4"
+        ]
+      }
+    ]
+  },
+  {
+    "call_id": 256,
+    "output_language": "uz-cyrl",
+    "medication": {
+      "time": "",
+      "medication": "Salbutamol",
+      "dose": "100 микрограмм/актуация",
+      "instructions": "",
+      "duration": "",
+      "frequency": "Зарур бўлганда; тахминан ҳафтасига 3 кунда 2 актация қўллайди",
+      "dose_times": [],
+      "notes": "",
+      "evidence_pmids": [],
+      "source_ownership": {
+        "grounding_source": "patient_context",
+        "evidence_pmids": [],
+        "required_fact_ids": [
+          "monitoring_boundaries.3",
+          "risks.4"
+        ]
+      }
+    },
+    "authored_graph": {
+      "phases": [
+        {
+          "phase_number": 1,
+          "phase_name": "Барқарор КОАҲК учун ўпка реабилитацияси",
+          "duration": {
+            "text": "Ҳафталар 1-12",
+            "source_ownership": {
+              "grounding_source": "external_evidence",
+              "evidence_pmids": [
+                "39706685"
+              ],
+              "required_fact_ids": []
+            }
+          },
+          "duration_days": 84,
+          "goal": {
+            "text": "Тахминан 400 метрдаги дўконга юриш, харидларнинг кичик сумкасини кўтариш ва набиралари билан нафас қисишидан қўрқмасдан тинч ўйнашга ишончни ошириш.",
+            "source_ownership": {
+              "grounding_source": "patient_context",
+              "evidence_pmids": [],
+              "required_fact_ids": [
+                "risks.2"
+              ]
+            }
+          },
+          "entry_criteria": {
+            "text": "Тинч ҳолатда янги ёки кучайиб бораётган нафас қисиши, иситма, балғамнинг йиринглилашиши, қон туфлаш ёки ўткир инфекция белгилари бўлмаслиги керак.",
+            "source_ownership": {
+              "grounding_source": "patient_context",
+              "evidence_pmids": [],
+              "required_fact_ids": [
+                "contraindications.0",
+                "risks.1"
+              ]
+            }
+          },
+          "progression_criteria": {
+            "text": "Юкламани фақат тинч ҳолатдаги симптомлар барқарор, ўткир зўрайиш белгилари йўқ ва аввалги юкламага жавоб дам олиш билан одатий даражага қайтган кунларда оширинг. Бир вақтда фақат битта омилни — давомийлик, тезлик, масофа ёки ташқи қаршиликни — кичик қадам билан ўзгартиринг; барчасини бир машғулотда оширманг. Зина, ташиш ёки уйдан ташқари юришни оддий юришга жавоб барқарор бўлгач, симптомлар ва тикланишни кузатган ҳолда босқичма-босқич қўшинг. Бўш гиламчалар бартараф этилмагунча, паст стулдан туриш қийинлиги ҳисобга олинмагунча ва хавфсиз таянч нуқтаси аниқланмагунча мураккаб ёки назоратсиз мувозанат талаб қилувчи фаолликка ўтманг.",
+            "source_ownership": {
+              "grounding_source": "patient_context",
+              "evidence_pmids": [],
+              "required_fact_ids": [
+                "progression_boundaries.0",
+                "progression_boundaries.1",
+                "progression_boundaries.3",
+                "progression_boundaries.4"
+              ]
+            }
+          },
+          "regression_criteria": {
+            "text": "Юклама оширилгандан кейин нафас қисиши, сатурациянинг пасайиши, тикланиш вақти ёки кейинги кунги чарчоқ номутаносиб кучайса, олдинги яхши кўтарилган даражага қайтинг ва қайта баҳоланг.",
+            "source_ownership": {
+              "grounding_source": "patient_context",
+              "evidence_pmids": [],
+              "required_fact_ids": [
+                "progression_boundaries.2"
+              ]
+            }
+          }
+        }
+      ],
+      "medication_schedule": [
+        {
+          "time": "",
+          "medication": "Tiotropium",
+          "dose": "18 микрограмм",
+          "instructions": "Ингаляция орқали.",
+          "duration": "",
+          "frequency": "Кунига бир марта",
+          "dose_times": [],
+          "notes": "",
+          "evidence_pmids": [],
+          "source_ownership": {
+            "grounding_source": "patient_context",
+            "evidence_pmids": [],
+            "required_fact_ids": []
+          }
+        },
+        {
+          "time": "",
+          "medication": "Budesonide/formoterol",
+          "dose": "160/4.5 микрограмм, 2 ингаляция",
+          "instructions": "Ингаляция орқали.",
+          "duration": "",
+          "frequency": "Кунига икки марта",
+          "dose_times": [],
+          "notes": "",
+          "evidence_pmids": [],
+          "source_ownership": {
+            "grounding_source": "patient_context",
+            "evidence_pmids": [],
+            "required_fact_ids": [
+              "risks.4"
+            ]
+          }
+        },
+        {
+          "time": "",
+          "medication": "Salbutamol",
+          "dose": "100 микрограмм/актуация",
+          "instructions": "",
+          "duration": "",
+          "frequency": "Зарур бўлганда; тахминан ҳафтасига 3 кунда 2 актация қўллайди",
+          "dose_times": [],
+          "notes": "",
+          "evidence_pmids": [],
+          "source_ownership": {
+            "grounding_source": "patient_context",
+            "evidence_pmids": [],
+            "required_fact_ids": [
+              "monitoring_boundaries.3",
+              "risks.4"
+            ]
+          }
+        },
+        {
+          "time": "",
+          "medication": "Amlodipine",
+          "dose": "5 mg",
+          "instructions": "",
+          "duration": "",
+          "frequency": "Кунига бир марта",
+          "dose_times": [],
+          "notes": "",
+          "evidence_pmids": [],
+          "source_ownership": {
+            "grounding_source": "patient_context",
+            "evidence_pmids": [],
+            "required_fact_ids": []
+          }
+        }
+      ],
+      "drug_interactions": [],
+      "diet_plan": {
+        "tailored_for": [],
+        "recommended_foods": [],
+        "foods_to_avoid": [],
+        "supplements": [],
+        "additional_recommendations": []
+      },
+      "safety_alerts": [
+        {
+          "alert": "Зўриқишда сатурация пасайиши хавфи",
+          "detail": "Назорат остидаги 6 дақиқалик юришда сатурация 90% гача тушган. У тўхтаб ўтиргач тўрт дақиқада 94% гача тикланган ва ҳозирча уй кислородидан фойдаланмайди, аммо машқ пайтида қайта пасайиш эҳтимоли бор.",
+          "source_ownership": {
+            "grounding_source": "patient_context",
+            "evidence_pmids": [],
+            "required_fact_ids": [
+              "risks.0"
+            ]
+          }
+        },
+        {
+          "alert": "Яқиндаги КОАҲК зўрайишидан кейин симптомлар қайта кучайиши хавфи",
+          "detail": "Госпитализациядан кейин уйда уч ҳафта бўлган ва етти кун олдин клиник барқарорлик қайд этилган. Ҳозир инфекция ёки ўткир кардиореспиратор хавф белгилари йўқ, лекин яқиндаги зўрайиш функционал юкламага жавобни ўзгарувчан қилиши мумкин.",
+          "source_ownership": {
+            "grounding_source": "patient_context",
+            "evidence_pmids": [],
+            "required_fact_ids": [
+              "risks.1"
+            ]
+          }
+        },
+        {
+          "alert": "Нафас қисишидан қўрқиш, фаолликдан қочиш ва функционал декондиция",
+          "detail": "Куннинг катта қисми ўтириб ўтади, уйдан чиқишга ишончи пасайган, 5 марта ўтириб-туриш 18 сония давом этган ва зина ҳамда юк кўтаришда нафас қисиши бор. Бу фаолликни камайтириш ва мустақилликнинг пасайишига олиб келиши мумкин.",
+          "source_ownership": {
+            "grounding_source": "patient_context",
+            "evidence_pmids": [],
+            "required_fact_ids": [
+              "risks.2"
+            ]
+          }
+        },
+        {
+          "alert": "Йиқилиш ёки мувозанатни йўқотиш хавфи",
+          "detail": "Икки оёқда чарчоқ, паст стулдан туриш қийинлиги, нафас қисиши билан боғлиқ тўхташлар, меҳмонхонадаги бўш гиламчалар ва кундузги доимий кузатув йўқлиги хавфни оширади. Янги йиқилиш ёки фокал неврологик нуқсон қайд этилмаган.",
+          "source_ownership": {
+            "grounding_source": "patient_context",
+            "evidence_pmids": [],
+            "required_fact_ids": [
+              "risks.3"
+            ]
+          }
+        },
+        {
+          "alert": "β2-агонистлар билан боғлиқ юрак уришининг тезлашиши ёки титраш",
+          "detail": "Формотерол мунтазам, сальбутамол эса заруратга кўра қабул қилинади. 6 дақиқалик юришда чўққи пульс 112/дақиқа бўлган ва аритмия аломати бўлмаган, аммо машқ вақтида янги юрак уриши, титраш ёки бош айланиши кузатилиши мумкин.",
+          "source_ownership": {
+            "grounding_source": "patient_context",
+            "evidence_pmids": [],
+            "required_fact_ids": [
+              "risks.4"
+            ]
+          }
+        },
+        {
+          "alert": "Кислород режими",
+          "detail": "Белгиланган кислород ёки машқ учун кислород режими йўқ; кислородни мустақил бошлаш, тўхтатиш ёки оқимини ўзгартириш мумкин эмас.",
+          "source_ownership": {
+            "grounding_source": "patient_context",
+            "evidence_pmids": [],
+            "required_fact_ids": [
+              "contraindications.3"
+            ]
+          }
+        },
+        {
+          "alert": "Эритромицинга боғлиқ тошма",
+          "detail": "Аввал эритромицин билан боғлиқ тошма қайд этилган.",
+          "source_ownership": {
+            "grounding_source": "patient_context",
+            "evidence_pmids": [],
+            "required_fact_ids": []
+          }
+        }
+      ],
+      "monitoring_parameters": [],
+      "pre_clearance_criteria": [
+        {
+          "text": "Янги ёки кучайиб бораётган тинч ҳолатдаги нафас қисиши, иситма, балғамнинг йиринглилашиши, қон туфлаш ёки ўткир инфекция белгилари бўлса машқни бошламанг.",
+          "source_ownership": {
+            "grounding_source": "patient_context",
+            "evidence_pmids": [],
+            "required_fact_ids": [
+              "contraindications.0"
+            ]
+          }
+        }
+      ],
+      "emergency_stop_criteria": [
+        {
+          "text": "Янги кўкрак оғриғи, ҳушдан кетиш ёки ҳушдан кетай деган ҳолат, янги аритмия аломати, тўсатдан сабабсиз нафас қисиши, янги иссиқ-шишган болдир ёки кўкариш бўлса машқни тўхтатинг ва шошилинч тиббий баҳолашга мурожаат қилинг.",
+          "source_ownership": {
+            "grounding_source": "patient_context",
+            "evidence_pmids": [],
+            "required_fact_ids": [
+              "contraindications.1"
+            ]
+          }
+        },
+        {
+          "text": "Тинч ҳолатда кислород сатурацияси одатдагидан паст ёки зўриқишда 88% ёки ундан паст бўлиб, дам олиш билан тез тикланмаса, машқни давом эттирманг; клиник баҳолаш ва кислородга эҳтиёжни қайта кўриб чиқиш зарур.",
+          "source_ownership": {
+            "grounding_source": "patient_context",
+            "evidence_pmids": [],
+            "required_fact_ids": [
+              "contraindications.2"
+            ]
+          }
+        },
+        {
+          "text": "Кўкрак оғриғи, ҳушдан кетишга яқинлашиш, янги ёки кучли юрак уриши, кўкариш, одатдагидан кескин кучли нафас қисиши ёки сатурациянинг барқарор пасайиши бўлса машқ дарҳол тўхтатилсин.",
+          "source_ownership": {
+            "grounding_source": "patient_context",
+            "evidence_pmids": [],
+            "required_fact_ids": [
+              "monitoring_boundaries.2"
+            ]
+          }
+        }
+      ],
+      "emergency_action": {
+        "text": "Шошилинч тиббий баҳолашга мурожаат қилинг.",
+        "source_ownership": {
+          "grounding_source": "patient_context",
+          "evidence_pmids": [],
+          "required_fact_ids": [
+            "contraindications.1"
+          ]
+        }
+      }
+    },
+    "verifier_rows": [
+      {
+        "claim_path": "medication_schedule.2.dose",
+        "supported": false,
+        "fully_entailed": false,
+        "required_fact_ids": []
+      },
+      {
+        "claim_path": "medication_schedule.2.frequency",
+        "supported": false,
+        "fully_entailed": false,
+        "required_fact_ids": []
+      },
+      {
+        "claim_path": "medication_schedule.2.medication",
+        "supported": true,
+        "fully_entailed": true,
+        "required_fact_ids": [
+          "monitoring_boundaries.3",
+          "risks.4"
+        ]
+      }
+    ]
+  }
+]

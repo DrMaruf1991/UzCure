@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UzCure v4 test</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1b2430;--mut:#667085;--line:#e4e7ec;--acc:#0e7c86;--acc2:#e6f4f5;--ok:#13795b;--warn:#b54708;--err:#b42318;--okb:#ecfdf3;--warnb:#fffaeb;--errb:#fef3f2}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1419;--card:#171d24;--ink:#e6edf3;--mut:#98a2b3;--line:#2a323c;--acc:#3cc3cc;--acc2:#12303a;--ok:#4ade80;--warn:#fbbf24;--err:#f87171;--okb:#0f2a1c;--warnb:#2b2210;--errb:#2c1414}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+header{padding:18px 24px;border-bottom:1px solid var(--line);background:var(--card);display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+h1{font-size:18px;margin:0}h2{font-size:15px;margin:0 0 10px}h3{font-size:14px;margin:14px 0 6px}
+.pill{font-size:12px;padding:3px 10px;border-radius:99px;background:var(--acc2);color:var(--acc)}
+main{max-width:1280px;margin:0 auto;padding:20px 16px;display:grid;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:900px){.grid2{grid-template-columns:1fr}}
+textarea{width:100%;min-height:150px;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+select,input{padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit}
+button{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:10px 18px;font-weight:600;cursor:pointer}button:disabled{opacity:.5;cursor:wait}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.mut{color:var(--mut);font-size:12px}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left;white-space:normal}
+th{color:var(--mut);font-weight:500}tfoot td{font-weight:700}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}@media(max-width:700px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{border:1px solid var(--line);border-radius:10px;padding:10px}.kpi b{font-size:20px;display:block}.kpi .vs{font-size:12px;color:var(--mut)}
+.good{color:var(--ok)}.bad{color:var(--err)}
+.tabs{display:flex;gap:6px;margin-bottom:10px}.tabs button{background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:6px 12px;font-weight:500}.tabs button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.ex{border:1px solid var(--line);border-radius:8px;padding:10px;margin:8px 0}.ex .dose{font-weight:600;color:var(--acc)}
+.chk{padding:6px 10px;border-radius:6px;margin:4px 0;font-size:13px}.chk.ok{background:var(--okb);color:var(--ok)}.chk.warn{background:var(--warnb);color:var(--warn)}.chk.error{background:var(--errb);color:var(--err)}
+.v-SUPPORTED{color:var(--ok)}.v-CONCERN{color:var(--warn)}.v-UNSAFE,.v-UNSUPPORTED{color:var(--err)}
+.spin{display:inline-block;width:12px;height:12px;border:2px solid var(--line);border-top-color:var(--acc);border-radius:50%;animation:s 1s linear infinite}@keyframes s{to{transform:rotate(360deg)}}
+details summary{cursor:pointer;color:var(--mut)}pre{white-space:pre-wrap;font-size:12px;background:var(--bg);padding:8px;border-radius:6px;max-height:300px;overflow:auto}
+</style>
+</head>
+<body>
+<header><h1>UzCure v4</h1><span class="pill">Sinov sahifasi — reja har doim shifokor tasdig'iga boradi</span><span class="mut" id="budget"></span></header>
+<main>
+  <section class="card">
+    <h2>1. Case</h2>
+    <textarea id="case" placeholder="Bemor holati (o'zbek, rus yoki ingliz tilida)..."></textarea>
+    <div class="row" style="margin-top:12px">
+      <label class="mut">Bemor tili <select id="lang"><option value="">avtomatik</option><option value="uz-Latn">Oʻzbek</option><option value="uz-Cyrl">Ўзбек</option><option value="ru">Русский</option><option value="en">English</option></select></label>
+      <button id="run">Rejani yaratish</button><span id="status" class="mut"></span></div>
+  </section>
+  <section class="card" id="resCard" hidden><h2>2. Bosqichlar va xarajat</h2><div class="kpis" id="kpis"></div><table id="steps"></table></section>
+  <div class="grid2" id="out" hidden>
+    <section class="card"><h2>3. Reja</h2><div class="tabs" id="tabs"></div><div id="langnote" class="mut"></div><div id="plan"></div></section>
+    <section class="card"><h2>4. Tekshiruvlar</h2><div id="release"></div><div id="judge"></div>
+      <h3>Kod tekshiruvi</h3><div id="checks"></div>
+      <h3>Mustaqil VERIFY (3-chaqiruv)</h3><div id="verify"></div>
+      <h3>Dalillar (PubMed / openFDA)</h3><div id="evidence"></div>
+      <h3>Ajratib olingan ma'lumot (1-chaqiruv)</h3><div id="extract"></div></section>
+  </div>
+</main>
+<script>
+const $=s=>document.querySelector(s);let META,JOB,LANG=null;
+const fmt=n=>n==null?'—':Number(n).toLocaleString('en-US');const usd=n=>'$'+Number(n).toFixed(n<0.01?4:3);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const LN={'uz-Latn':'Oʻzbek','uz-Cyrl':'Ўзбек','ru':'Русский','en':'English'};
+function li(arr){return arr&&arr.length?`<ul>${arr.map(a=>`<li>${esc(a)}</li>`).join('')}</ul>`:''}
+// token: open the page as /#token=<V4_API_TOKEN>; it stays in this tab only
+const TOKEN=(new URLSearchParams(location.hash.slice(1))).get('token')||'';
+const api=(p,o={})=>fetch(p,{...o,headers:{'Content-Type':'application/json',...(TOKEN?{'Authorization':'Bearer '+TOKEN}:{})}}).then(async r=>({code:r.status,body:await r.json()}));
+async function init(){
+  const r=await api('/v1/meta');if(r.code!==200){$('#status').innerHTML=`<span class="bad">${esc(r.body.error)} — sahifani /#token=... bilan oching</span>`;return}
+  META=r.body;$('#budget').textContent=`${META.engine_version} · registr ${META.registry.rows} qator · navbat ${META.load.in_progress}/${META.load.workers+META.load.max_queue} · sarf ${usd(META.spent_usd)}${META.budget_usd?' / '+META.budget_usd+'$':''}`}
+$('#run').onclick=async()=>{
+  $('#run').disabled=true;$('#status').innerHTML='<span class="spin"></span> navbatda...';
+  const r=await api('/v1/plans',{method:'POST',body:JSON.stringify({case:$('#case').value,target_language:$('#lang').value||null})});
+  if(r.code>=400){$('#status').textContent=r.body.error+(r.code===503?' (navbat to\'la, birozdan keyin qayta urining)':'');$('#run').disabled=false;return}
+  if(r.body.cached)$('#status').textContent='Bir xil so\'rov — oldingi reja qaytarildi (yangi xarajat yo\'q)';
+  LANG=null;poll(r.body.id,r.body.cached)};
+async function poll(id,cached){
+  // poll the small /status payload while running; fetch the full job once at the end
+  const st=(await api('/v1/plans/'+id+'/status')).body;
+  if(st.status==='queued'||st.status==='running'){JOB=st;renderSteps();$('#status').innerHTML=`<span class="spin"></span> ${st.status==='queued'?'navbatda':'ishlayapti'}...`;setTimeout(()=>poll(id),2000);return}
+  JOB=(await api('/v1/plans/'+id)).body;renderSteps();
+  $('#run').disabled=false;
+  if(JOB.status==='error'){$('#status').innerHTML=`<span class="bad">Xato: ${esc(JOB.error.code)}${JOB.error.retryable?' (qayta urinib ko\'ring)':''} — ${esc(JOB.error.message)}</span>`;return}
+  if(!cached)$('#status').textContent=`Tayyor · ${JOB.accounting.seconds} s`+((JOB.degraded||[]).length?` · soddalashtirilgan: ${JOB.degraded.join('; ')}`:'');renderOut()}
+function renderSteps(){
+  $('#resCard').hidden=false;const S=JOB.steps||[];const A=JOB.accounting;
+  $('#steps').innerHTML=`<thead><tr><th>Bosqich</th><th>Model</th><th>Effort</th><th>Input</th><th>Kesh</th><th>Output</th><th>Reasoning</th><th>Soniya</th><th>Narx</th></tr></thead><tbody>`+
+   S.map(s=>`<tr><td>${s.status==='running'?'<span class="spin"></span> ':''}${esc(s.name)}${s.note?`<div class="mut">${esc(s.note)}</div>`:''}</td><td>${esc(s.model||'')}</td><td>${esc(s.effort||'')}</td><td>${fmt(s.input_tokens)}</td><td>${fmt(s.cached_tokens)}</td><td>${fmt(s.output_tokens)}</td><td>${fmt(s.reasoning_tokens)}</td><td>${s.seconds??''}</td><td>${s.cost_usd!=null?usd(s.cost_usd):''}</td></tr>`).join('')+'</tbody>';
+  $('#kpis').innerHTML=A?[['Chaqiruvlar (generatsiya / tarjima)',`${A.physical_calls} / ${A.presentation_calls??0}`],['Vaqt',A.seconds+' s'],['Token (in/out)',fmt(A.input_tokens)+' / '+fmt(A.output_tokens)],['Narx',usd(A.cost_usd)]].map(([t,v])=>`<div class="kpi"><span class="mut">${t}</span><b>${v}</b></div>`).join(''):''}
+function nameOf(ref){const m=/^ex(\d+)_(\d+)$/.exec(ref||'');if(!m||!JOB.plan)return ref;const e=(JOB.plan.phases[+m[1]]||{}).exercises?.[+m[2]];
+  return e?(JOB.localized?.en?.phases?.[+m[1]]?.exercises?.find(x=>x.exercise_id===e.exercise_id)?.name||e.exercise_id):ref}
+function renderOut(){
+  $('#out').hidden=false;
+  if(!LANG)LANG=JOB.target_language||'uz-Latn';
+  $('#tabs').innerHTML=['uz-Latn','uz-Cyrl','ru','en'].map(l=>`<button class="${l===LANG?'on':''}" data-l="${l}">${LN[l]}${l===JOB.target_language?' ★':''}</button>`).join('');
+  $('#tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{LANG=b.dataset.l;renderOut()});
+  renderChecks();
+  if(!JOB.plan){$('#langnote').textContent='';$('#plan').innerHTML=`<div class="chk error"><b>MASHQ DASTURI YO'Q — shoshilinch tibbiy baholash kerak</b>${li((JOB.assess||{}).red_flags)}</div>`;return}
+  const P=JOB.localized[LANG],L=P.labels;
+  const gaps=(JOB.missing_translations||[]).filter(m=>m.lang===LANG).length;
+  $('#langnote').textContent=(P.target?`★ Bemor tili (${LN[LANG]}). `:'')+(LANG==='en'?'Inglizcha master reja.':`Tekshirilgan tarjima${gaps?` — ${gaps} ta matn tekshiruvdan o'tmadi, inglizchasi ko'rsatilgan`:' — barcha maydonlar to\'liq'}.`);
+  $('#plan').innerHTML=P.phases.map(p=>`<h3>${esc(p.title)}</h3>${p.goal?`<div><b>${esc(L.goal)}:</b> ${esc(p.goal)}</div>`:''}`+
+    p.exercises.map(e=>`<div class="ex"><b>${esc(e.name)}</b>${e.side?' · '+esc(e.side):''} <span class="mut">${esc(e.exercise_id)}</span><div class="dose">${esc(e.dose)}</div>${e.awaiting_doctor?`<div class="chk warn"><b>${esc(L.awaiting)}</b>${e.review_reason?' — '+esc(e.review_reason):''}</div>`:''}${e.note?`<div>${esc(e.note)}</div>`:''}${e.adaptation?`<div><b>${esc(L.adapted)}:</b> ${esc(e.adaptation)}</div>`:''}<div class="mut">${e.video_url?`<a href="${esc(e.video_url)}" target="_blank" rel="noopener">video</a>`:'video yo\'q'}</div><details><summary class="mut">Ko'rsatma (bazadan)</summary><div class="mut">${esc(e.instructions)}</div></details></div>`).join('')+
+    (p.progress_when?`<div><b>${esc(L.progress)}:</b> ${esc(p.progress_when)}</div>`:'')).join('')+
+    (P.statements.length?`<h3>${esc(L.notes)}</h3>${li(P.statements)}`:'')+
+    (P.sources.length?`<h3>${esc(L.sources)}</h3>${li(P.sources)}`:'')+
+    (P.questions.length?`<h3>${esc(L.questions)}</h3>${li(P.questions)}`:'')+
+    ((P.medications||[]).length?`<h3>${esc(L.meds)}</h3><table><thead><tr><th>Dori</th><th>Doza</th><th>Chastota</th><th>Vaqt</th><th>Holat</th></tr></thead><tbody>${P.medications.map(m=>`<tr><td>${esc(m.name)}${m.needs_review?' <span class="bad">⚠</span>':''}</td><td>${esc(m.dose||'—')}</td><td>${esc(m.frequency||'—')}${m.as_needed?' · '+esc(L.as_needed):''}</td><td>${esc((m.times||[]).join(', ')||'—')}</td><td>${esc(m.status||'')}</td></tr>`).join('')}</tbody></table>`:'')+
+    (P.diet&&Object.values(P.diet).some(x=>x.length)?`<h3>${esc(L.diet)}</h3>`+
+      ((P.diet.tailored_for||[]).length?`<div class="mut">${P.diet.tailored_for.map(x=>esc(x.text)).join('; ')}</div>`:'')+
+      ((P.diet.recommended_foods||[]).length?`<b>${esc(L.rec_foods)}:</b>${li(P.diet.recommended_foods.map(x=>`${x.category||''} (${x.examples||''}) — ${x.purpose||''}`))}`:'')+
+      ((P.diet.foods_to_avoid||[]).length?`<b>${esc(L.avoid)}:</b>${li(P.diet.foods_to_avoid.map(x=>`${x.category||''} — ${x.reason||''}`))}`:'')+
+      ((P.diet.supplements||[]).length?`<b>${esc(L.supps)}:</b>${li(P.diet.supplements.map(x=>`${x.name||''} — ${x.reason||''} ${x.frequency||''} ${x.duration||''}`))}`:'')+
+      li((P.diet.additional_recommendations||[]).map(x=>x.text)):'')+
+    ((P.other_needs||[]).length?`<h3>${esc(L.other_needs)}</h3>${li(P.other_needs)}`:'')+
+    (P.uncovered.length?`<h3>${esc(L.uncovered)}</h3>${li(P.uncovered)}`:'')+
+    ((JOB.withheld_items||[]).length?`<div class="chk error"><b>${esc(L.withheld)}:</b>${li(JOB.withheld_items.map(w=>w.text||nameOf(w.ref)))}</div>`:'');
+}
+function renderChecks(){
+  const R=JOB.release;
+  $('#release').innerHTML=`<div class="chk ${R.state==='BLOCKED'?'error':'warn'}"><b>${R.state==='BLOCKED'?'BEMORGA YUBORISH BLOKLANGAN':'Shifokor tasdig\'ini kutadi (har doim)'}</b>${R.reasons.length?' — '+R.reasons.map(esc).join('; '):''}</div>`+
+    ((JOB.review_items||[]).length?`<details open style="margin:8px 0"><summary><b>Shifokor ko'rib chiqadigan ro'yxat (${JOB.review_items.length})</b></summary>${li(JOB.review_items.map(r=>`[${r.kind}${r.code&&r.code!=='OK'?' · '+r.code:''}] ${r.target?r.target+': ':''}${r.reason||r.text||''}${r.to?' → '+r.to:''}`))}</details>`:'')+
+    ((JOB.privacy_removed||[]).length?`<div class="chk ok">Maxfiylik: ${JOB.privacy_removed.length} ta identifikator modelga yuborilmadi (${[...new Set(JOB.privacy_removed.map(x=>x.kind))].join(', ')})</div>`:'')+
+    ((JOB.withheld_unquoted||[]).length?`<div class="chk warn">${JOB.withheld_unquoted.length} ta fakt case'dan iqtibos bilan tasdiqlanmadi va ishlatilmadi</div>`:'')+
+    (JOB.repair?`<div class="chk warn">Repair ishlatildi (3-chaqiruv ichida): ${JOB.repair.flagged.length} ta element tuzatildi va qayta tekshirildi</div>`:'');
+  const Y=JOB.jury;
+  $('#judge').innerHTML=Y&&Y.mean!=null?`<div class="kpi" style="margin:8px 0"><span class="mut">Hay'at (gpt-5.5 ×2 + terra) — AI baho, shifokor emas</span><b class="${Y.mean>=8?'good':'bad'}">${Y.mean} / 10</b><span class="vs">ovozlar: ${Y.votes.map(v=>v.overall).join(', ')}</span></div>`+li([].concat(...Y.votes.map(v=>v.critical||[])).slice(0,6)):'';
+  $('#checks').innerHTML=(JOB.checks||[]).map(c=>`<div class="chk ${c.level}">${esc(c.text)}</div>`).join('')+
+    (JOB.fixes?`<div class="mut">Kod avtomatik tuzatdi: ${JOB.fixes.removed_duplicates.length} takror olib tashlandi · ${JOB.fixes.frequency_from_registry.length} chastota bazadan · ${JOB.fixes.side_fixed.length} tomon</div>`:'');
+  const V=JOB.verify||{items:[],language_issues:[],missing_domains:[]};
+  $('#verify').innerHTML=V.items.map(i=>`<div><b class="v-${i.verdict}">${i.verdict}</b> ${esc(nameOf(i.ref))} — ${esc(i.reason)}</div>`).join('')+
+    (V.language_issues.length?`<div class="chk warn">Til: ${V.language_issues.map(x=>esc(x.ref+': '+x.issue)).join('; ')}</div>`:'')+
+    (V.missing_domains.length?`<div class="chk warn">Yetishmayotgan yo'nalishlar: ${V.missing_domains.map(esc).join('; ')}</div>`:'');
+  const S=JOB.evidence_searches||[];
+  $('#evidence').innerHTML=(S.length?`<div class="mut">Qidirilgan xavfsizlik domenlari: ${S.map(s=>`${esc(s.domain)} (${s.status==='ok'?'topildi':'<span class="bad">bo\'shliq</span>'})`).join(', ')}</div>`:'')+
+    ((JOB.evidence||[]).length?JOB.evidence.map(e=>`<div><b>${esc(e.id)}</b> ${esc(e.source)} ${e.year?'('+esc(e.year)+')':''} — <span class="mut">${esc(e.domain)}</span><div class="mut">${esc(e.title)}</div></div>`).join(''):'<span class="mut">Dalil yo\'q</span>');
+  const A=JOB.assess;
+  $('#extract').innerHTML=A?`<div class="mut">${esc(A.summary_en)} · holat: <b>${esc(A.acute_status)}</b> · bosqichlar kerakmi: <b>${A.phased_progression.needed?'ha':'yo\'q'}</b></div><details><summary>${A.facts.length} fakt · ${A.restrictions.length} cheklov · ${A.medications.length} dori · ${A.retrieval_needs.length} ehtiyoj · ${A.red_flags.length} red flag</summary><pre>${esc(JSON.stringify({facts:A.facts.map(f=>f.id+': '+f.text_en),restrictions:A.restrictions.map(r=>r.id+': '+r.text_en),medications:A.medications.map(m=>m.name_generic_en),condition_codes:A.condition_codes,needs:A.retrieval_needs.map(n=>n.id+': '+n.goal_en),relevant_domains:A.safety_domains.filter(d=>d.relevant).map(d=>d.domain),red_flags:A.red_flags,missing:A.missing_information},null,1))}</pre></details>`:'';
+}
+init();
+</script>
+</body>
+</html>

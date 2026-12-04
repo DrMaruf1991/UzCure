@@ -1,0 +1,52 @@
+meta {
+  name: Get My Medications
+  type: http
+  seq: 10
+}
+
+get {
+  url: {{baseUrl}}/api/patient-medications/my
+  body: none
+  auth: bearer
+}
+
+params:query {
+  ~active_only: True
+}
+
+auth:bearer {
+  token: {{patientAccessToken}}
+}
+
+script:post-response {
+  const first = (v) => Array.isArray(v) ? v[0] : undefined;
+  const pick = (o, ...keys) => { for (const k of keys) { if (o && o[k] !== undefined && o[k] !== null) return o[k]; } };
+  const save = (name, value) => { if (value !== undefined && value !== null) bru.setEnvVar(name, String(value)); };
+
+  const b = res.getBody() || {};
+  const m = first(b.medications) || first(b.items) || first(b);
+  save("medId", pick(m || {}, "id", "med_id", "medication_id"));
+}
+
+docs {
+  # Get My Medications
+
+  `GET /api/patient-medications/my`
+
+  Patient views their own medications using JWT-derived identity.
+
+  | | |
+  |---|---|
+  | App | `patient` |
+  | Role required | `patient` |
+  | Auth | Bearer `{{patientAccessToken}}` |
+  | Route group | `patient_read` |
+  | Rollout | `shadow` - reviewed and mounted; the client may build against it. |
+
+  **Retry (safe_client_retry).** Safe to retry on timeout or 5xx with exponential backoff. Nothing changes server-side.
+
+  ## Responses
+  - `200` Successful Response
+  - `422` Validation Error
+
+}

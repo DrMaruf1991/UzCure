@@ -1,0 +1,48 @@
+meta {
+  name: Get Family Access
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/api/patient/family-access
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{patientAccessToken}}
+}
+
+script:post-response {
+  const first = (v) => Array.isArray(v) ? v[0] : undefined;
+  const pick = (o, ...keys) => { for (const k of keys) { if (o && o[k] !== undefined && o[k] !== null) return o[k]; } };
+  const save = (name, value) => { if (value !== undefined && value !== null) bru.setEnvVar(name, String(value)); };
+
+  const b = res.getBody() || {};
+  const l = first(b.members) || first(b.links) || first(b.items) || first(b);
+  save("linkId", pick(l || {}, "link_id", "id"));
+}
+
+docs {
+  # Get Family Access
+
+  `GET /api/patient/family-access`
+
+  Everyone who can currently see any part of this patient's record.
+
+  | | |
+  |---|---|
+  | App | `patient` |
+  | Role required | `patient` |
+  | Auth | Bearer `{{patientAccessToken}}` |
+  | Route group | `patient_read` |
+  | Rollout | `shadow` - reviewed and mounted; the client may build against it. |
+
+  **Retry (safe_client_retry).** Safe to retry on timeout or 5xx with exponential backoff. Nothing changes server-side.
+
+  ## Responses
+  - `200` Successful Response
+  - `422` Validation Error
+
+}

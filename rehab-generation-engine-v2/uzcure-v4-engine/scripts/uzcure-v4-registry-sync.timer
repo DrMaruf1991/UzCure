@@ -1,0 +1,11 @@
+[Unit]
+Description=Check the production UzCure canonical registry every five minutes
+
+[Timer]
+OnBootSec=2min
+OnUnitInactiveSec=5min
+RandomizedDelaySec=15s
+Unit=uzcure-v4-registry-sync.service
+
+[Install]
+WantedBy=timers.target

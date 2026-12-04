@@ -1,0 +1,114 @@
+/* landing — keyframes, resets and hover/active states */
+:root{
+    --primary-base:#335CFF; --primary-darker:#2547D0; --primary-dark:#1F3BAD;
+    --primary-alpha-10:rgba(51,92,255,.1); --primary-alpha-16:rgba(51,92,255,.16); --primary-alpha-24:rgba(51,92,255,.24);
+    --blue-50:#EBF1FF; --blue-100:#D5E2FF; --blue-200:#C0D5FF; --blue-300:#97BAFF; --blue-400:#6895FF; --blue-500:#335CFF; --blue-700:#2547D0; --blue-800:#1F3BAD; --blue-950:#122368;
+    --blue-alpha-10:rgba(51,92,255,.1); --blue-alpha-16:rgba(51,92,255,.16); --blue-alpha-24:rgba(51,92,255,.24);
+    --text-strong-950:#0E121B; --icon-strong-950:#0E121B; --stroke-strong-950:#0E121B;
+    --text-sub-600:#525866; --text-soft-400:#6B7280;
+    --orange-50:#EBF1FF; --orange-100:#D5E2FF; --orange-200:#C0D5FF; --orange-300:#97BAFF; --orange-500:#335CFF; --orange-700:#2547D0; --orange-800:#1F3BAD;
+    --purple-50:#EBF1FF; --purple-100:#D5E2FF; --purple-200:#C0D5FF; --purple-300:#97BAFF; --purple-500:#335CFF; --purple-700:#1F3BAD;
+    --teal-50:#EBF1FF; --teal-200:#C0D5FF; --teal-500:#335CFF; --teal-700:#1F3BAD;
+    --stroke-soft-200:#EBEBEB; --stroke-sub-300:#D1D1D1; --stroke-white-0:#FFFFFF;
+    --bg-white-0:#FFFFFF; --bg-weak-50:#F7F7F7; --bg-soft-200:#EBEBEB;
+    --shadow-xs:0 1px 2px 0 rgba(14,18,27,.06);
+    --shadow-sm:0 2px 4px rgba(14,18,27,.04);
+    --shadow-md:0 16px 32px -12px rgba(14,18,27,.12);
+    --shadow-card:0 0 0 1px rgba(14,18,27,.05),0 1px 1px -0.5px rgba(14,18,27,.04),0 3px 3px -1.5px rgba(14,18,27,.04),0 6px 6px -3px rgba(14,18,27,.04),0 12px 12px -6px rgba(14,18,27,.04);
+    --shadow-blue:0 10px 24px -10px rgba(51,92,255,.55);
+  }
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{ margin:0; background:var(--bg-white-0); color:var(--text-strong-950); font-family:var(--font-sans); -webkit-font-smoothing:antialiased; }
+  a{ color:var(--primary-base); text-decoration:none; }
+  a:hover{ color:var(--primary-darker); }
+  ::selection{ background:var(--blue-100); }
+  @keyframes uzdot{ 0%{box-shadow:0 0 0 0 var(--blue-alpha-24)} 70%{box-shadow:0 0 0 8px rgba(51,92,255,0)} 100%{box-shadow:0 0 0 0 rgba(51,92,255,0)} }
+  @keyframes uzgrow{ from{transform:scaleX(0)} to{transform:scaleX(1)} }
+  @keyframes uzbar{ from{height:0} }
+  @keyframes uzprog{ from{width:0} to{width:100%} }
+  @keyframes uzmarquee{ from{transform:translateX(0)} to{transform:translateX(-50%)} }
+  @keyframes uzgrid{ from{background-position:0 0,0 0} to{background-position:0 64px,64px 0} }
+  @keyframes uzradar{ 0%{transform:scale(.72);opacity:0} 25%{opacity:.9} 100%{transform:scale(1.18);opacity:0} }
+  @keyframes uzsweep{ from{transform:rotate(0)} to{transform:rotate(360deg)} }
+  @keyframes uzmesh1{ 0%,100%{transform:translate3d(0,0,0) scale(1)} 33%{transform:translate3d(14%,8%,0) scale(1.18)} 66%{transform:translate3d(-6%,12%,0) scale(.92)} }
+  @keyframes uzmesh2{ 0%,100%{transform:translate3d(0,0,0) scale(1)} 40%{transform:translate3d(-12%,10%,0) scale(1.14)} 70%{transform:translate3d(8%,-6%,0) scale(.94)} }
+  @keyframes uzmesh3{ 0%,100%{transform:translate3d(0,0,0) scale(1)} 50%{transform:translate3d(-10%,-14%,0) scale(1.2)} }
+  @keyframes uzcloud{ 0%,100%{transform:translate3d(0,0,0) scale(1)} 50%{transform:translate3d(4%,3%,0) scale(1.14)} }
+  @keyframes uzeeg{ from{stroke-dashoffset:2600} to{stroke-dashoffset:0} }
+  html{ scrollbar-width:thin; scrollbar-color:#97BAFF transparent; }
+  ::-webkit-scrollbar{ width:10px; height:10px; }
+  ::-webkit-scrollbar-track{ background:#F7F7F7; }
+  ::-webkit-scrollbar-thumb{ background:#C0D5FF; border-radius:999px; border:2px solid #F7F7F7; }
+  ::-webkit-scrollbar-thumb:hover{ background:#335CFF; }
+  ::-webkit-scrollbar-thumb:active{ background:#2547D0; }
+  ::-webkit-scrollbar-corner{ background:#F7F7F7; }
+  @keyframes uznow{ from{left:0%} to{left:100%} }
+  @keyframes uzgrow{ from{width:0} }
+  @keyframes uzrise{ from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:none} }
+
+.l-h0:hover{background:rgba(127,127,127,.14) !important;opacity:1 !important}
+.l-h1:hover{background:rgba(127,127,127,.14) !important;opacity:1 !important}
+.l-h2:hover{background:rgba(127,127,127,.14) !important;opacity:1 !important}
+.l-h3:hover{background:rgba(127,127,127,.14) !important;opacity:1 !important}
+.l-h4:hover{background:rgba(127,127,127,.16) !important}
+.l-h5:hover{background:var(--bg-weak-50) !important}
+.l-h6:hover{background:var(--bg-weak-50) !important}
+.l-h7:hover{background:var(--bg-weak-50) !important}
+.l-h8:hover{background:var(--primary-darker) !important;color:var(--text-white-0) !important}
+.l-h9:hover{background:#2547D0 !important;transform:translateY(-2px) !important;color:#FFFFFF !important}
+.l-h10:hover{background:rgba(255,255,255,.16) !important;transform:translateY(-2px) !important;color:#FFFFFF !important}
+.l-h11:hover{transform:translateY(-1px) !important;color:var(--text-strong-950) !important}
+.l-h12:hover{background:var(--blue-50) !important;border-color:var(--stroke-sub-300) !important}
+.l-h13:hover{background:var(--blue-50) !important;border-color:var(--stroke-sub-300) !important}
+.l-h14:hover{background:var(--blue-50) !important;border-color:var(--stroke-sub-300) !important}
+.l-h15:hover{background:var(--blue-50) !important;border-color:var(--stroke-sub-300) !important}
+.l-h16:hover{background:var(--blue-50) !important;border-color:var(--stroke-sub-300) !important}
+.l-h17:hover{background:var(--blue-50) !important;border-color:var(--stroke-sub-300) !important}
+.l-h18:hover{background:var(--blue-50) !important;border-color:var(--stroke-sub-300) !important}
+.l-h19:hover{background:var(--blue-50) !important;border-color:var(--stroke-sub-300) !important}
+.l-h20:hover{background:var(--blue-50) !important;border-color:var(--stroke-sub-300) !important}
+.l-h21:hover{background:var(--blue-50) !important;border-color:var(--stroke-sub-300) !important}
+.l-h22:hover{background:var(--blue-50) !important;border-color:var(--stroke-sub-300) !important}
+.l-h23:hover{background:var(--blue-50) !important;border-color:var(--stroke-sub-300) !important}
+.l-h24:hover{background:var(--blue-50) !important;border-color:var(--stroke-sub-300) !important}
+.l-h25:hover{background:var(--blue-50) !important;border-color:var(--stroke-sub-300) !important}
+.l-h26:hover{background:var(--blue-50) !important;border-color:var(--stroke-sub-300) !important}
+.l-h27:hover{background:var(--blue-50) !important;border-color:var(--stroke-sub-300) !important}
+.l-h28:hover{box-shadow:var(--shadow-md) !important;border-color:var(--stroke-sub-300) !important}
+.l-h29:hover{box-shadow:var(--shadow-md) !important;border-color:var(--stroke-sub-300) !important}
+.l-h30:hover{box-shadow:var(--shadow-md) !important;border-color:var(--stroke-sub-300) !important}
+.l-h31:hover{box-shadow:var(--shadow-md) !important;border-color:var(--stroke-sub-300) !important}
+.l-h32:hover{box-shadow:var(--shadow-md) !important;border-color:var(--stroke-sub-300) !important}
+.l-h33:hover{box-shadow:var(--shadow-md) !important;border-color:var(--stroke-sub-300) !important}
+.l-h34:hover{background:var(--bg-weak-50) !important}
+.l-h35:hover{background:var(--bg-weak-50) !important}
+.l-h36:hover{background:var(--bg-weak-50) !important}
+.l-h37:hover{background:var(--bg-weak-50) !important}
+.l-h38:hover{border-color:var(--blue-200) !important;transform:translateY(-2px) !important}
+.l-h39:hover{border-color:var(--blue-200) !important;transform:translateY(-2px) !important}
+.l-h40:hover{border-color:var(--blue-200) !important;transform:translateY(-2px) !important}
+.l-h41:hover{background:var(--bg-weak-50) !important;color:var(--text-strong-950) !important;transform:translateY(-1px) !important}
+.l-h42:hover{background:var(--bg-weak-50) !important;color:var(--text-strong-950) !important;transform:translateY(-1px) !important}
+.l-h43:hover{background:var(--primary-darker) !important;color:var(--text-white-0) !important;transform:translateY(-1px) !important}
+.l-h44:hover{background:var(--bg-weak-50) !important;color:var(--text-strong-950) !important;transform:translateY(-1px) !important}
+.l-h45:hover{background:var(--blue-50) !important;color:var(--primary-darker) !important}
+.l-h46:hover{background:var(--white-alpha-16) !important;color:var(--text-white-0) !important}
+.l-h47:hover{background:var(--primary-base) !important;border-color:var(--primary-base) !important;color:#FFFFFF !important;transform:translateY(-2px) !important}
+.l-h48:hover{background:var(--primary-base) !important;border-color:var(--primary-base) !important;color:#FFFFFF !important;transform:translateY(-2px) !important}
+.l-h49:hover{background:var(--primary-base) !important;border-color:var(--primary-base) !important;color:#FFFFFF !important;transform:translateY(-2px) !important}
+.l-h50:hover{background:var(--primary-base) !important;border-color:var(--primary-base) !important;color:#FFFFFF !important;transform:translateY(-2px) !important}
+.l-h51:hover{background:var(--primary-base) !important;border-color:var(--primary-base) !important;color:#FFFFFF !important;transform:translateY(-2px) !important}
+.l-h52:hover{color:#FFFFFF !important}
+.l-h53:hover{color:#FFFFFF !important}
+.l-h54:hover{color:#FFFFFF !important}
+.l-h55:hover{color:#FFFFFF !important}
+.l-h56:hover{color:#FFFFFF !important}
+.l-h57:hover{color:#FFFFFF !important}
+.l-h58:hover{color:#FFFFFF !important}
+.l-h59:hover{color:#FFFFFF !important}
+.l-h60:hover{color:#FFFFFF !important}
+.l-h61:hover{color:#FFFFFF !important}
+.l-h62:hover{color:#FFFFFF !important}
+.l-h63:hover{color:#FFFFFF !important}
+.l-h64:hover{color:#FFFFFF !important}

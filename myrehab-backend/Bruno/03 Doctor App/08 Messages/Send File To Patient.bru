@@ -1,0 +1,44 @@
+meta {
+  name: Send File To Patient
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/api/messages/send-file?patient_id=1
+  body: none
+  auth: bearer
+}
+
+params:query {
+  patient_id: 1
+}
+
+auth:bearer {
+  token: {{doctorAccessToken}}
+}
+
+docs {
+  # Send File To Patient
+
+  `POST /api/messages/send-file`
+
+  Doctor sends an image, document or video to an assigned patient (multipart).
+
+  | | |
+  |---|---|
+  | App | `doctor` |
+  | Role required | `doctor` |
+  | Auth | Bearer `{{doctorAccessToken}}` |
+  | Route group | `doctor_write` |
+  | Rollout | `disabled` - reviewed and mounted, but NOT cleared for client rollout. It answers if you call it -- confirm with the backend team before shipping a screen on it. |
+
+  **Retry (no_automatic_retry).** Never retry automatically. A repeat has a consequence outside the database -- an alert fires, a lockout counter increments, somebody's phone rings.
+
+  **Background work.** Depends on `notification_delivery`. A 2xx means the request was accepted, not that the push was delivered.
+
+  ## Responses
+  - `200` Successful Response
+  - `422` Validation Error
+
+}

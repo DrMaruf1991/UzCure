@@ -1,0 +1,215 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "uzcure-v4 plan (job.plan)",
+ "description": "Structured plan authored by Call 2 and checked by code + VERIFY. Exercise names/instructions are bound from the registry at render time (job.localized).",
+ "type": "object",
+ "properties": {
+  "phases": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "from_day": {
+      "type": "integer"
+     },
+     "to_day": {
+      "type": "integer"
+     },
+     "goal": {
+      "type": "string"
+     },
+     "exercises": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "need_id": {
+         "type": "string"
+        },
+        "exercise_id": {
+         "type": "string"
+        },
+        "side": {
+         "type": "string",
+         "enum": [
+          "left",
+          "right",
+          "both",
+          "not_applicable"
+         ]
+        },
+        "sets": {
+         "type": [
+          "integer",
+          "null"
+         ]
+        },
+        "reps": {
+         "type": [
+          "integer",
+          "null"
+         ]
+        },
+        "hold_seconds": {
+         "type": [
+          "integer",
+          "null"
+         ]
+        },
+        "duration_minutes": {
+         "type": [
+          "integer",
+          "null"
+         ]
+        },
+        "sessions_per_day": {
+         "type": [
+          "integer",
+          "null"
+         ]
+        },
+        "days_per_week": {
+         "type": [
+          "integer",
+          "null"
+         ]
+        },
+        "intensity": {
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "note": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "need_id",
+        "exercise_id",
+        "side",
+        "sets",
+        "reps",
+        "hold_seconds",
+        "duration_minutes",
+        "sessions_per_day",
+        "days_per_week",
+        "intensity",
+        "note"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "progression": {
+      "type": "object",
+      "properties": {
+       "text": {
+        "type": "string"
+       },
+       "source_ids": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "unsourced": {
+        "type": "boolean"
+       }
+      },
+      "required": [
+       "text",
+       "source_ids",
+       "unsourced"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "required": [
+     "name",
+     "from_day",
+     "to_day",
+     "goal",
+     "exercises",
+     "progression"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "statements": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "text": {
+      "type": "string"
+     },
+     "kind": {
+      "type": "string",
+      "enum": [
+       "medication_consideration",
+       "precaution",
+       "education"
+      ]
+     },
+     "channel": {
+      "type": "string",
+      "enum": [
+       "PATIENT_FACT",
+       "REGISTRY",
+       "GENERAL_EVIDENCE",
+       "DERIVED_STRUCTURE"
+      ]
+     },
+     "source_ids": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    },
+    "required": [
+     "text",
+     "kind",
+     "channel",
+     "source_ids"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "uncovered_needs": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "need_id": {
+      "type": "string"
+     },
+     "reason": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "need_id",
+     "reason"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "doctor_questions": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  }
+ },
+ "required": [
+  "phases",
+  "statements",
+  "uncovered_needs",
+  "doctor_questions"
+ ],
+ "additionalProperties": false
+}

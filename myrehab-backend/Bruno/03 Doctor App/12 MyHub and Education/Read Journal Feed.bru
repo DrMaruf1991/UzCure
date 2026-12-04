@@ -1,0 +1,40 @@
+meta {
+  name: Read Journal Feed
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/api/doctor/education/journal-feed/{feed_id}/read
+  body: none
+  auth: bearer
+}
+
+params:path {
+  feed_id: {{feed_id}}
+}
+
+auth:bearer {
+  token: {{doctorAccessToken}}
+}
+
+docs {
+  # Read Journal Feed
+
+  `POST /api/doctor/education/journal-feed/{feed_id}/read`
+
+  | | |
+  |---|---|
+  | App | `doctor` |
+  | Role required | `doctor` |
+  | Auth | Bearer `{{doctorAccessToken}}` |
+  | Route group | `doctor_write` |
+  | Rollout | `disabled` - reviewed and mounted, but NOT cleared for client rollout. It answers if you call it -- confirm with the backend team before shipping a screen on it. |
+
+  **Retry (server_idempotent).** Repeating the call produces the same end state, so a retry is safe -- but it is a WRITE, so retry with backoff, not in a tight loop.
+
+  ## Responses
+  - `200` Successful Response
+  - `422` Validation Error
+
+}

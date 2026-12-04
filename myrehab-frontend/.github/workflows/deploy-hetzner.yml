@@ -1,0 +1,42 @@
+# Deploys the web app to the Hetzner host (replaces Azure Static Web Apps). A push
+# to main goes to staging; production is a manual run that the `production`
+# environment's reviewers approve. The job runs on the self-hosted runner on the
+# host, which calls myrehab-deploy (from the backend repository's deploy/hetzner):
+# it builds the static export for that environment's API, checks build.json
+# names this commit, and switches the served release in one step.
+name: Deploy to Hetzner
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: Where to deploy
+        type: choice
+        options: [staging, prod]
+        default: staging
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-web-${{ github.event.inputs.environment || 'staging' }}
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Web to ${{ github.event.inputs.environment || 'staging' }}
+    runs-on: [self-hosted, linux, myrehab-hetzner]
+    environment: ${{ github.event.inputs.environment == 'prod' && 'production' || 'staging' }}
+    timeout-minutes: 30
+    env:
+      TARGET: ${{ github.event.inputs.environment || 'staging' }}
+    steps:
+      - name: Check out the commit
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - name: Build, switch, check
+        run: sudo /srv/myrehab/infra/deploy/myrehab-deploy web "$TARGET" "$GITHUB_WORKSPACE" "$GITHUB_SHA"

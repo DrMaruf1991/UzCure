@@ -1,0 +1,518 @@
+[
+  {
+    "exercise_id": "AMP_PREPROSTH_CONTRACTURE_HIP_001",
+    "canonical_name": "Pre-Prosthetic Residual-Limb Contracture Prevention & Hip Extensor/Abductor Strengthening",
+    "default_sets": "3 strength sets + 2 prone bouts/day",
+    "default_reps": "10-15 reps + 15-20 min prone lying",
+    "default_hold": "15-20 min prone stretch",
+    "default_frequency": "Daily prone lying + 3-5x/week strength",
+    "dosage_ranges": {
+      "sets_min": 3,
+      "sets_max": 3,
+      "reps_min": null,
+      "reps_max": null,
+      "duration_min": 15,
+      "duration_max": 20,
+      "hold_min": 2,
+      "hold_max": 3,
+      "rpe_max": 13,
+      "frequency": "Daily prone lying + 3-5x/week strength",
+      "rest_seconds_min": null,
+      "rest_seconds_max": null,
+      "specialty_tag": "amputee_strength_preprosthetic_hip",
+      "rest_seconds": null
+    },
+    "version": 2,
+    "amount_requirement": null,
+    "clinical_profile": {
+      "safety": {
+        "localized": {
+          "en": {
+            "pain_rule": "Keep musculoskeletal discomfort <= 3-4/10 resolving within 24 hours; stop immediately for sharp joint, chest, or neurological symptoms.",
+            "stop_criteria": [
+              "Stop immediately if fresh wound drainage or suture-line dehiscence occurs",
+              "Stop immediately if new ischemic pallor, coolness, or rest pain develops",
+              "Stop immediately if a severe uncontrolled phantom limb pain spike occurs"
+            ],
+            "precautions_summary": "Stay within clinician-cleared range of motion, monitor symptoms and balance closely, and stop immediately for sharp pain, dizziness, or neurological symptoms.",
+            "contraindications_summary": "Do NOT perform with unstable fracture, acute uncontrolled inflammation/infection, hemodynamic instability, or unapproved postoperative movement."
+          },
+          "ru": {
+            "pain_rule": "Не допускайте усиления боли выше 3-4/10; при острой суставной, грудной или неврологической симптоматике немедленно прекратите упражнение.",
+            "stop_criteria": [
+              "Немедленно прекратите при появлении отделяемого из раны или расхождении швов",
+              "Немедленно прекратите при новой ишемической бледности, похолодании или боли в покое",
+              "Немедленно прекратите при резком неконтролируемом усилении фантомной боли"
+            ],
+            "precautions_summary": "Соблюдайте разрешенную врачом амплитуду движений, контролируйте симптомы и равновесие; немедленно прекратите при резкой боли, головокружении или неврологических признаках.",
+            "contraindications_summary": "Противопоказано (НЕ выполнять) при нестабильном переломе, остром неконтролируемом воспалении/инфекции, нестабильной гемодинамике или запрещенных послеоперационных движениях."
+          },
+          "uz-Cyrl": {
+            "pain_rule": "Оғриқ 3-4/10 дан ошмаслиги керак; ўткир бўғим, кўкрак ёки неврологик белгилар пайдо бўлса, машқни дарҳол тўхтатинг.",
+            "stop_criteria": [
+              "Ярадан ажралма чиқса ёки чок очилса, машқни дарҳол тўхтатинг",
+              "Янги ишемик оқариш, совиш ёки тинч ҳолатдаги оғриқ пайдо бўлса, машқни дарҳол тўхтатинг",
+              "Назорат қилиб бўлмайдиган кучли фантом оғриқ хуружи бошланса, машқни дарҳол тўхтатинг"
+            ],
+            "precautions_summary": "Шифокор рухсат берган ҳаракат доирасида қолинг, симптомлар ва мувозанатни кузатинг; кескин оғриқ, бош айланиши ёки неврологик белгиларда дарҳол тўхтатинг.",
+            "contraindications_summary": "Қарши кўрсатма (бажариш МУМКИН ЭМАС): беқарор синиш, ўткир назоратсиз яллиғланиш ёки инфекция, гемодинамик беқарорлик ёки рухсат этилмаган операциядан кейинги ҳаракатлар."
+          },
+          "uz-Latn": {
+            "pain_rule": "Ogʻriq 3-4/10 dan oshmasligi kerak; oʻtkir boʻgʻim, koʻkrak yoki nevrologik belgilar paydo boʻlsa, mashqni darhol toʻxtating.",
+            "stop_criteria": [
+              "Yaradan ajralma chiqsa yoki chok ochilsa, mashqni darhol toʻxtating",
+              "Yangi ishemik oqarish, sovish yoki tinch holatdagi ogʻriq paydo boʻlsa, mashqni darhol toʻxtating",
+              "Nazorat qilib boʻlmaydigan kuchli fantom ogʻriq xuruji boshlansa, mashqni darhol toʻxtating"
+            ],
+            "precautions_summary": "Shifokor ruxsat bergan harakat doirasida qoling, simptomlar va muvozanatni kuzating; keskin ogʻriq, bosh aylanishi yoki nevrologik belgilarda darhol toʻxtating.",
+            "contraindications_summary": "Qarshi koʻrsatma (bajarish MUMKIN EMAS): beqaror sinish, oʻtkir nazoratsiz yalligʻlanish yoki infeksiya, gemodinamik beqarorlik yoki ruxsat etilmagan operatsiyadan keyingi harakatlar."
+          }
+        },
+        "red_flags": [
+          "Stop immediately if fresh wound drainage or suture-line dehiscence occurs",
+          "Stop immediately if new ischemic pallor, coolness, or rest pain develops",
+          "Stop immediately if a severe uncontrolled phantom limb pain spike occurs"
+        ],
+        "stop_criteria": [
+          "Stop immediately if fresh wound drainage or suture-line dehiscence occurs",
+          "Stop immediately if new ischemic pallor, coolness, or rest pain develops",
+          "Stop immediately if a severe uncontrolled phantom limb pain spike occurs"
+        ],
+        "vital_sign_monitoring": "Residual limb skin inspection before/after donning, vascular status of intact limb, HR/BP",
+        "absolute_contraindications": [
+          "open_unhealed_residual_limb_wound_or_active_stump_infection_for_socket_weight_bearing",
+          "acute_dvt_or_critical_limb_ischemia_in_contralateral_limb",
+          "unstable_cardiopulmonary_status"
+        ],
+        "relative_contraindications": [
+          "poorly_fitting_prosthetic_socket_causing_redness_persisting_over_20_min",
+          "uncontrolled_phantom_limb_pain_or_severe_hip_knee_flexion_contracture"
+        ],
+        "clinician_clearance_required": true
+      },
+      "fitt_vp": {
+        "time": "15-20 min",
+        "type": "Task-specific functional mobility / gait / transfer training",
+        "tempo": "Deliberate task-specific cadence prioritizing movement symmetry and safety",
+        "volume": "3 strength sets + 2 prone bouts/day sets x 10-15 reps + 15-20 min prone lying",
+        "frequency": "Daily prone lying + 3-5x/week strength",
+        "intensity": {
+          "rpe_max": 13,
+          "heart_rate_target": "40-70% HRR (note higher energy cost of prosthetic gait)",
+          "perceived_exertion": "Borg RPE <= 13/20 (controlled therapeutic effort)"
+        },
+        "progression": "Increase elastic band resistance grade and incorporate upright contralateral single-leg balance and core bridging once full hip/knee extension ROM is maintained and sutures heal cleanly.",
+        "context_profiles": [
+          {
+            "note": "Start at lower volume bound, monitor vitals/symptoms closely, prioritize form and safety.",
+            "reps": 10,
+            "sets": 3,
+            "context": "acute_or_early_postop_or_deconditioned",
+            "rpe_cap": 12,
+            "supervision": "clinician_or_caregiver_supervised",
+            "duration_min": 9
+          },
+          {
+            "note": "Standard evidence-based FITT-VP target range.",
+            "reps": "10-15",
+            "sets": "3-3",
+            "context": "subacute_or_standard_rehabilitation",
+            "rpe_cap": 13,
+            "supervision": "therapist_supervised",
+            "duration_min": "15-20"
+          },
+          {
+            "note": "Progress only after meeting objective progression criteria with zero 24h flare.",
+            "reps": 15,
+            "sets": 3,
+            "context": "chronic_maintenance_or_community",
+            "rpe_cap": 13,
+            "supervision": "independent_if_cleared",
+            "duration_min": 20
+          }
+        ],
+        "dosage_descriptions": {
+          "en": "Frequency: Daily prone lying + 3-5x/week strength; Volume: 3 strength sets + 2 prone bouts/day x 10-15 reps + 15-20 min prone lying (hold: 15-20 min prone stretch); Intensity: Controlled target intensity (Borg RPE <= 13/20).",
+          "ru": "Частота: по индивидуальной схеме клинициста; Объем: по индивидуальному протоколу клинициста; Интенсивность: Контролируемая целевая интенсивность (Borg RPE <= 13/20).",
+          "uz-Latn": "Chastota: klinitsist belgilagan tartibda; Hajm: klinitsist protokoli boʻyicha; Intensivlik: Nazorat qilinadigan maqsadli intensivlik (Borg RPE <= 13/20).",
+          "uz-Cyrl": "Частота: клиницист белгилаган тартибда; Ҳажм: клиницист протоколи бўйича; Интенсивлик: Назорат қилинадиган мақсадли интенсивлик (Borg RPE <= 13/20)."
+        },
+        "rest_between_reps_s": 2,
+        "rest_between_sets_s": null
+      },
+      "applicability": {
+        "age_groups": [
+          "adult",
+          "older_adult"
+        ],
+        "supervision": "therapist_supervised",
+        "setting_suitability": [
+          "clinic",
+          "home_after_clearance",
+          "tele_rehab"
+        ],
+        "functional_impairments": [
+          "strength",
+          "hip"
+        ]
+      },
+      "identification": {
+        "modality": "functional_gait",
+        "subspecialty": "Amputation & Prosthetic Rehabilitation (VA/DoD / ISPO)",
+        "target_region": "hip",
+        "functional_purpose": {
+          "en": "Improve targeted rehabilitation function through Pre-Prosthetic Contracture Prevention & Residual-Limb Hip Strengthening.",
+          "ru": "Улучшение целевых функциональных показателей с помощью упражнения «Профилактика контрактур культи и укрепление разгибателей/отводящих мышц бедра до протезирования».",
+          "uz-Cyrl": "«Протезгача чўлтоқ контрактурасининг олдини олиш ва сон мушакларини мустаҳкамлаш» орқали мақсадли функционал тикланишни яхшилаш.",
+          "uz-Latn": "«Protezgacha choʻltoq kontrakturasining oldini olish va son mushaklarini mustahkamlash» orqali maqsadli funksional tiklanishni yaxshilash."
+        },
+        "therapeutic_objectives": {
+          "en": "Improve targeted rehabilitation function through Pre-Prosthetic Contracture Prevention & Residual-Limb Hip Strengthening.",
+          "ru": "Улучшение целевых функциональных показателей с помощью упражнения «Профилактика контрактур культи и укрепление разгибателей/отводящих мышц бедра до протезирования».",
+          "uz-Cyrl": "«Протезгача чўлтоқ контрактурасининг олдини олиш ва сон мушакларини мустаҳкамлаш» орқали мақсадли функционал тикланишни яхшилаш.",
+          "uz-Latn": "«Protezgacha choʻltoq kontrakturasining oldini olish va son mushaklarini mustahkamlash» orqali maqsadli funksional tiklanishni yaxshilash."
+        }
+      },
+      "schema_version": "uzcure-clinical-profile/2.0",
+      "progression_regression": {
+        "equipment_free_option": false,
+        "localized_progression": {
+          "en": "Advance resistance band tension and add core bridging plus contralateral single-leg balance once full hip/knee extension is preserved without wound irritation.",
+          "ru": "Повышайте жесткость эластичной ленты и добавляйте мостик и баланс на сохранной ноге после достижения полного разгибания без раздражения рубца.",
+          "uz-Cyrl": "Яра безовталанмасдан тўлиқ сон ва тизза ёзилиши сақлангач, эластик лента қаршилигини оширинг ҳамда кор кўприги ва соғлом оёқда мувозанатни қўшинг.",
+          "uz-Latn": "Yara bezovtalanmasdan toʻliq son va tizza yozilishi saqlangach, elastik lenta qarshiligini oshiring hamda kor koʻprigi va sogʻlom oyoqda muvozanatni qoʻshing."
+        },
+        "objective_progression_criteria": "Increase elastic band resistance grade and incorporate upright contralateral single-leg balance and core bridging once full hip/knee extension ROM is maintained and sutures heal cleanly."
+      },
+      "structured_instructions": {
+        "en": {
+          "equipment": [
+            "Firm exercise mat",
+            "Elastic resistance band (graded tension)",
+            "shrinker sock if prescribed"
+          ],
+          "execution": "Lie flat prone on a firm mat 15-20 minutes twice daily without pillows under the residual limb to prevent contractures. Loop a wide band proximal to sutures (never over distal incision). Do 3 sets of 10-15 prone hip extensions, side-lying hip abductions, and seated knee extensions (transtibial) at RPE 4-6/10, exhaling on lift and lowering over 2-3 seconds. Avoid lumbar arching or flexed-pillow propping.",
+          "patient_education": "This exercise targets strength recovery safely when performed within your prescribed limits.",
+          "breathing_and_tempo": "Breathe smoothly without breath-holding (no Valsalva). Tempo: Deliberate task-specific cadence prioritizing movement symmetry and safety.",
+          "compensatory_avoidance": "Maintain neutral alignment, avoid momentum or trunk/shoulder substitution, and stay within prescribed ROM.",
+          "caregiver_and_therapist_guidance": "Educate the patient and family never to prop pillows beneath the residual limb or hang a transtibial limb flexed off the wheelchair; verify band placement proximal to the incision."
+        },
+        "ru": {
+          "equipment": [
+            "Плотный гимнастический коврик",
+            "Эластичная лента сопротивления",
+            "Назначенный реабилитационный инвентарь по протоколу"
+          ],
+          "execution": "Лежите ровно на животе на твердой поверхности по 15-20 минут дважды в день с прямыми тазобедренными суставами без подушек под культей для профилактики сгибательной контрактуры. Разместите широкую эластичную ленту проксимальнее линии швов (никогда на конце культи). Выполните 3 подхода по 10-15 плавных разгибаний бедра лежа на животе, отведений на боку и разгибаний колена сидя (при ампутации голени) на RPE 4-6/10 с выдохом на усилии. Не прогибайте поясницу и не подкладывайте подушки под колено или культю.",
+          "patient_education": "Упражнение «Профилактика контрактур культи и укрепление разгибателей/отводящих мышц бедра до протезирования» способствует безопасному восстановлению при соблюдении назначенной дозировки.",
+          "breathing_and_tempo": "Дышите ровно, не задерживайте дыхание (без пробы Вальсальвы). Выполняйте плавно и контролируемо.",
+          "compensatory_avoidance": "Сохраняйте правильную осанку, избегайте рывков и компенсаторных движений туловища.",
+          "caregiver_and_therapist_guidance": "Обучите пациента и семью никогда не подкладывать подушку под культю и использовать упор для голени на коляске; проверяйте положение ленты выше рубца."
+        },
+        "uz-Cyrl": {
+          "equipment": [
+            "Қаттиқ машқ гиламчаси",
+            "Эластик қаршилик тасмаси",
+            "Протокол бўйича белгиланган реабилитация жиҳози"
+          ],
+          "execution": "Сон букувчи мушакларни чўзиш учун кунига 2 марта 15-20 дақиқа қаттиқ юзада қорин билан текис ётинг, чўлтоқ остига ёстиқ қўйманг. Кенг эластик лентани чок чизиғидан юқорироққа жойлаштиринг (ҳеч қачон учки чок устига эмас). Қорин билан ётиб сонни ёзиш, ёнбош ётиб сонни узоқлаштириш ва (болдир ампутациясида) ўтириб тиззани ёзишни RPE 4-6/10 даражада 3x10-15 марта кучанишда нафас чиқариб бажаринг. Белни эгманг ва тизза/сон остига букилган ҳолда ёстиқ қўйманг.",
+          "patient_education": "«Протезгача чўлтоқ контрактурасининг олдини олиш ва сон мушакларини мустаҳкамлаш» машқи белгиланган меъёрда бажарилганда хавфсиз тикланишга ёрдам беради.",
+          "breathing_and_tempo": "Нафасни ушлаб турмасдан бир текис нафас олинг (Вальсальва қилманг). Ҳаракатни секин ва назорат билан бажаринг.",
+          "compensatory_avoidance": "Тўғри қоматни сақланг, кескин силтаниш ва гавда компенсациясидан сақланинг.",
+          "caregiver_and_therapist_guidance": "Бемор ва оилага чўлтоқ остига ҳеч қачон ёстиқ қўймасликни ва аравачада болдир таянчидан фойдаланишни ўргатинг; лента чокдан юқорида туришини текширинг."
+        },
+        "uz-Latn": {
+          "equipment": [
+            "Qattiq mashq gilamchasi",
+            "Elastik qarshilik tasmasi",
+            "Protokol boʻyicha belgilangan reabilitatsiya jihozi"
+          ],
+          "execution": "Son bukuvchi mushaklarni choʻzish uchun kuniga 2 marta 15-20 daqiqa qattiq yuzada qorin bilan tekis yoting, choʻltoq ostiga yostiq qoʻymang. Keng elastik lentani chok chizigʻidan yuqoriroqqa joylashtiring (hech qachon uchki chok ustiga emas). Qorin bilan yotib sonni yozish, yonbosh yotib sonni uzoqlashtirish va (boldir amputatsiyasida) oʻtirib tizzani yozishni RPE 4-6/10 darajada 3x10-15 marta kuchanishda nafas chiqarib bajaring. Belni egmang va tizza/son ostiga bukilgan holda yostiq qoʻymang.",
+          "patient_education": "«Protezgacha choʻltoq kontrakturasining oldini olish va son mushaklarini mustahkamlash» mashqi belgilangan meʼyorda bajarilganda xavfsiz tiklanishga yordam beradi.",
+          "breathing_and_tempo": "Nafasni ushlab turmasdan bir tekis nafas oling (Valsalva qilmang). Harakatni sekin va nazorat bilan bajaring.",
+          "compensatory_avoidance": "Toʻgʻri qomatni saqlang, keskin siltanish va gavda kompensatsiyasidan saqlaning.",
+          "caregiver_and_therapist_guidance": "Bemor va oilaga choʻltoq ostiga hech qachon yostiq qoʻymaslikni va aravachada boldir tayanchidan foydalanishni oʻrgating; lenta chokdan yuqorida turishini tekshiring."
+        }
+      },
+      "withheld_numeric_authority": {
+        "rest": {
+          "status": "withheld_rest_authority_conflict",
+          "source_paths": [
+            "dosage_ranges.rest_sec",
+            "dosage_ranges.rest_seconds",
+            "dosage_ranges.rest_seconds_min",
+            "dosage_ranges.rest_seconds_max",
+            "clinical_profile.fitt_vp.rest_between_sets_s"
+          ],
+          "original_rest_sec": null,
+          "original_rest_seconds": 105,
+          "original_rest_seconds_min": 45,
+          "original_rest_seconds_max": 75,
+          "reason": "rest_seconds_outside_rest_seconds_min_max_range"
+        },
+        "reps_vs_duration_scope": {
+          "status": "withheld_unit_scope_mismatch_duration_not_reps",
+          "source_paths": [
+            "default_reps",
+            "dosage_ranges.reps_min",
+            "dosage_ranges.reps_max"
+          ],
+          "default_reps_duration": "10-15 reps + 15-20 min prone lying",
+          "original_reps_min": 10,
+          "original_reps_max": 15
+        },
+        "frequency_localization": {
+          "status": "withheld_unparsed_complex_frequency_prose",
+          "scope": "dimension_only_display_localization",
+          "source_paths": [
+            "default_frequency",
+            "clinical_profile.fitt_vp.dosage_descriptions"
+          ],
+          "original_default_frequency": "Daily prone lying + 3-5x/week strength"
+        },
+        "volume_localization": {
+          "status": "withheld_unparsed_complex_volume_prose",
+          "scope": "dimension_only_display_localization",
+          "source_paths": [
+            "default_sets",
+            "default_reps",
+            "default_hold",
+            "clinical_profile.fitt_vp.dosage_descriptions"
+          ],
+          "original_default_sets": "3 strength sets + 2 prone bouts/day",
+          "original_default_reps": "10-15 reps + 15-20 min prone lying",
+          "original_default_hold": "15-20 min prone stretch",
+          "sets_parsed": false,
+          "reps_parsed": false,
+          "hold_parsed": false
+        }
+      }
+    }
+  },
+  {
+    "exercise_id": "ANKLE_ACHIL_ECCENTRIC_001",
+    "canonical_name": "Eccentric Heel Drop – Straight Knee (Alfredson Protocol)",
+    "default_sets": "3",
+    "default_reps": "15",
+    "default_hold": "up to 2 seconds",
+    "default_frequency": "2x daily for 12 weeks",
+    "dosage_ranges": {
+      "sets_min": 2,
+      "sets_max": 4,
+      "reps_min": 8,
+      "reps_max": 15,
+      "hold_max": 2,
+      "rest_seconds_min": 60,
+      "rest_seconds_max": 120,
+      "rpe_max": 14,
+      "frequency": "2x daily for 12 weeks",
+      "rest_seconds": 60
+    },
+    "version": 9,
+    "amount_requirement": null,
+    "clinical_profile": {
+      "safety": {
+        "localized": {
+          "en": {
+            "pain_rule": "Keep musculoskeletal discomfort <= 3-4/10 resolving within 24 hours; stop immediately for sharp joint, chest, or neurological symptoms.",
+            "stop_criteria": [
+              "Sharp mechanical joint catching, locking, giving way, or pain > 5/10 worsening across sets",
+              "New numbness, tingling, radiating leg/arm weakness, or saddle paresthesia",
+              "Acute joint swelling, warmth, or wound dehiscence after surgery"
+            ],
+            "precautions_summary": "Stay within clinician-cleared range of motion, monitor symptoms and balance closely, and stop immediately for sharp pain, dizziness, or neurological symptoms.",
+            "contraindications_summary": "Do NOT perform with unstable fracture, acute uncontrolled inflammation/infection, hemodynamic instability, or unapproved postoperative movement."
+          },
+          "ru": {
+            "pain_rule": "Не допускайте усиления боли выше 3-4/10; при острой суставной, грудной или неврологической симптоматике немедленно прекратите упражнение.",
+            "stop_criteria": [
+              "Резкая механическая боль, заклинивание, подкашивание сустава или боль > 5/10, усиливающаяся в подходах",
+              "Новое онемение, покалывание, нарастающая слабость конечности или парестезии в промежности",
+              "Острый отек, жар в суставе или расхождение послеоперационной раны"
+            ],
+            "precautions_summary": "Соблюдайте разрешенную врачом амплитуду движений, контролируйте симптомы и равновесие; немедленно прекратите при резкой боли, головокружении или неврологических признаках.",
+            "contraindications_summary": "Противопоказано (НЕ выполнять) при нестабильном переломе, остром неконтролируемом воспалении/инфекции, нестабильной гемодинамике или запрещенных послеоперационных движениях."
+          },
+          "uz-Cyrl": {
+            "pain_rule": "Оғриқ 3-4/10 дан ошмаслиги керак; ўткир бўғим, кўкрак ёки неврологик белгилар пайдо бўлса, машқни дарҳол тўхтатинг.",
+            "stop_criteria": [
+              "Бўғимда кескин қисилиш, қулфланиш, бўшашиш ёки ёндашувларда кучаювчи > 5/10 оғриқ",
+              "Янги увишиш, санчиш, қўл-оёқ кучсизланиши ёки чаноқ соҳасида сезги йўқолиши",
+              "Бўғимда ўткир шиш, қизиш ёки операция чокининг очилиши"
+            ],
+            "precautions_summary": "Шифокор рухсат берган ҳаракат доирасида қолинг, симптомлар ва мувозанатни кузатинг; кескин оғриқ, бош айланиши ёки неврологик белгиларда дарҳол тўхтатинг.",
+            "contraindications_summary": "Қарши кўрсатма (бажариш МУМКИН ЭМАС): беқарор синиш, ўткир назоратсиз яллиғланиш ёки инфекция, гемодинамик беқарорлик ёки рухсат этилмаган операциядан кейинги ҳаракатлар."
+          },
+          "uz-Latn": {
+            "pain_rule": "Ogʻriq 3-4/10 dan oshmasligi kerak; oʻtkir boʻgʻim, koʻkrak yoki nevrologik belgilar paydo boʻlsa, mashqni darhol toʻxtating.",
+            "stop_criteria": [
+              "Boʻgʻimda keskin qisilish, qulflanish, boʻshashish yoki yondashuvlarda kuchayuvchi > 5/10 ogʻriq",
+              "Yangi uvishish, sanchish, qoʻl-oyoq kuchsizlanishi yoki chanoq sohasida sezgi yoʻqolishi",
+              "Boʻgʻimda oʻtkir shish, qizish yoki operatsiya chokining ochilishi"
+            ],
+            "precautions_summary": "Shifokor ruxsat bergan harakat doirasida qoling, simptomlar va muvozanatni kuzating; keskin ogʻriq, bosh aylanishi yoki nevrologik belgilarda darhol toʻxtating.",
+            "contraindications_summary": "Qarshi koʻrsatma (bajarish MUMKIN EMAS): beqaror sinish, oʻtkir nazoratsiz yalligʻlanish yoki infeksiya, gemodinamik beqarorlik yoki ruxsat etilmagan operatsiyadan keyingi harakatlar."
+          }
+        },
+        "red_flags": [
+          "Sharp mechanical joint catching, locking, giving way, or pain > 5/10 worsening across sets",
+          "New numbness, tingling, radiating leg/arm weakness, or saddle paresthesia",
+          "Acute joint swelling, warmth, or wound dehiscence after surgery"
+        ],
+        "stop_criteria": [
+          "Sharp mechanical joint catching, locking, giving way, or pain > 5/10 worsening across sets",
+          "New numbness, tingling, radiating leg/arm weakness, or saddle paresthesia",
+          "Acute joint swelling, warmth, or wound dehiscence after surgery"
+        ],
+        "vital_sign_monitoring": "Pain NRS 0-10 before, during, and 24 hours post-session; monitor joint swelling/effusion",
+        "absolute_contraindications": [
+          "unstable_or_unhealed_fracture_at_loaded_segment",
+          "acute_septic_arthritis_or_active_joint_infection",
+          "cauda_equina_syndrome_or_progressive_motor_radiculopathy"
+        ],
+        "relative_contraindications": [
+          "postoperative_weight_bearing_or_rom_restriction_violated",
+          "acute_inflammatory_joint_flare_with_severe_effusion",
+          "severe_osteoporosis_with_high_axial_flexion_load"
+        ],
+        "clinician_clearance_required": false
+      },
+      "fitt_vp": {
+        "time": "up to 2 seconds",
+        "type": "Progressive resistance / neuromuscular strengthening",
+        "tempo": "2-1-2 (2s concentric, 1s pause, 2s eccentric)",
+        "volume": "3 sets x 15",
+        "frequency": "2x daily for 12 weeks",
+        "intensity": {
+          "rpe_max": 14,
+          "heart_rate_target": "Not primary target unless aerobic conditioning",
+          "perceived_exertion": "Borg RPE <= 14/20 (controlled therapeutic effort)"
+        },
+        "progression": "Progress load by 5-10% once 3 sets of 12 controlled repetitions are completed with good form and pain <= 3/10 across 2 consecutive sessions.",
+        "context_profiles": [
+          {
+            "note": "Start at lower volume bound, monitor vitals/symptoms closely, prioritize form and safety.",
+            "reps": 8,
+            "sets": 2,
+            "context": "acute_or_early_postop_or_deconditioned",
+            "rpe_cap": 12,
+            "supervision": "clinician_or_caregiver_supervised",
+            "duration_min": null
+          },
+          {
+            "note": "Standard evidence-based FITT-VP target range.",
+            "reps": "8-15",
+            "sets": "2-4",
+            "context": "subacute_or_standard_rehabilitation",
+            "rpe_cap": 14,
+            "supervision": "independent_after_instruction",
+            "duration_min": null
+          },
+          {
+            "note": "Progress only after meeting objective progression criteria with zero 24h flare.",
+            "reps": 15,
+            "sets": 4,
+            "context": "chronic_maintenance_or_community",
+            "rpe_cap": 14,
+            "supervision": "independent_if_cleared",
+            "duration_min": null
+          }
+        ],
+        "dosage_descriptions": {
+          "en": "Frequency: 2x daily for 12 weeks; Volume: 3 x 15 (hold up to 2 s); Intensity: Controlled target intensity (Borg RPE <= 14/20).",
+          "ru": "Частота: 2 раз/день в течение 12 нед.; Объем: 3 подх. x 15 (удержание до 2 с); Интенсивность: Контролируемая целевая интенсивность (Borg RPE <= 14/20).",
+          "uz-Latn": "Chastota: kuniga 2 marta 12 hafta davomida; Hajm: 3 yondashuv x 15 (ushlab turish 2 s gacha); Intensivlik: Nazorat qilinadigan maqsadli intensivlik (Borg RPE <= 14/20).",
+          "uz-Cyrl": "Частота: кунига 2 марта 12 ҳафта давомида; Ҳажм: 3 ёндашув x 15 (ушлаб туриш 2 с гача); Интенсивлик: Назорат қилинадиган мақсадли интенсивлик (Borg RPE <= 14/20)."
+        },
+        "rest_between_reps_s": 1,
+        "rest_between_sets_s": 60
+      },
+      "applicability": {
+        "age_groups": [
+          "adult",
+          "older_adult"
+        ],
+        "supervision": "independent_after_instruction",
+        "setting_suitability": [
+          "clinic",
+          "home_after_clearance",
+          "tele_rehab"
+        ],
+        "functional_impairments": [
+          "strengthening",
+          "ANKLE"
+        ]
+      },
+      "identification": {
+        "modality": "strength",
+        "subspecialty": "Musculoskeletal & Orthopedic Rehabilitation",
+        "target_region": "ANKLE",
+        "functional_purpose": {
+          "en": "Improve targeted rehabilitation function through Slowly Lowering the Heel with a Straight Knee (Alfredson Protocol).",
+          "ru": "Улучшение целевых функциональных показателей с помощью упражнения «Медленное опускание пятки с прямым коленом (протокол Альфредсона)».",
+          "uz-Cyrl": "«Тиззани тўғри тутиб товонни секин тушириш (Альфредсон протоколи)» орқали мақсадли функционал тикланишни яхшилаш.",
+          "uz-Latn": "«Tizzani toʻgʻri tutib tovonni sekin tushirish (Alfredson protokoli)» orqali maqsadli funksional tiklanishni yaxshilash."
+        },
+        "therapeutic_objectives": {
+          "en": "Improve targeted rehabilitation function through Slowly Lowering the Heel with a Straight Knee (Alfredson Protocol).",
+          "ru": "Улучшение целевых функциональных показателей с помощью упражнения «Медленное опускание пятки с прямым коленом (протокол Альфредсона)».",
+          "uz-Cyrl": "«Тиззани тўғри тутиб товонни секин тушириш (Альфредсон протоколи)» орқали мақсадли функционал тикланишни яхшилаш.",
+          "uz-Latn": "«Tizzani toʻgʻri tutib tovonni sekin tushirish (Alfredson protokoli)» orqali maqsadli funksional tiklanishni yaxshilash."
+        }
+      },
+      "schema_version": "uzcure-clinical-profile/2.0",
+      "progression_regression": {
+        "equipment_free_option": false,
+        "localized_progression": {
+          "en": "Progress load by 5-10% once 3 sets of 12 controlled repetitions are completed with good form and pain <= 3/10 across 2 consecutive sessions.",
+          "ru": "Увеличивайте нагрузку на 5-10% после выполнения 3 подходов по 12 контролируемых повторений с правильной техникой и болью <= 3/10 на 2 занятиях подряд.",
+          "uz-Cyrl": "Кетма-кет 2 машғулотда тўғри техника ва <= 3/10 оғриқ билан 12 мартадан 3 ёндашув бажарилгач, юкламани 5-10% га оширинг.",
+          "uz-Latn": "Ketma-ket 2 mashgʻulotda toʻgʻri texnika va <= 3/10 ogʻriq bilan 12 martadan 3 yondashuv bajarilgach, yuklamani 5-10% ga oshiring."
+        },
+        "objective_progression_criteria": "Progress load by 5-10% once 3 sets of 12 controlled repetitions are completed with good form and pain <= 3/10 across 2 consecutive sessions."
+      },
+      "structured_instructions": {
+        "en": {
+          "equipment": [
+            "Low stable step platform (10-20 cm)"
+          ],
+          "execution": "Stand on step edge, affected foot. Rise on both feet. Lower SLOWLY on affected foot only (3 sec). 15 x 3, 2x daily, 12 weeks.",
+          "patient_education": "This exercise targets strengthening recovery safely when performed within your prescribed limits.",
+          "breathing_and_tempo": "Breathe smoothly without breath-holding (no Valsalva). Tempo: 2-1-2 (2s concentric, 1s pause, 2s eccentric).",
+          "compensatory_avoidance": "Maintain neutral alignment, avoid momentum or trunk/shoulder substitution, and stay within prescribed ROM.",
+          "caregiver_and_therapist_guidance": "Suitable for independent home practice after clinician demonstration and confirmation of pain-free execution and stopping rules."
+        },
+        "ru": {
+          "equipment": [
+            "Низкая устойчивая ступенька (10-20 см)"
+          ],
+          "execution": "Встаньте поражённой стопой на край ступеньки. Поднимитесь на носки обеих ног. МЕДЛЕННО опуститесь только на поражённой ноге (3 секунды). 3 подхода по 15 повторений, 2 раза в день, 12 недель.",
+          "patient_education": "Упражнение «Медленное опускание пятки с прямым коленом (протокол Альфредсона)» способствует безопасному восстановлению при соблюдении назначенной дозировки.",
+          "breathing_and_tempo": "Дышите ровно, не задерживайте дыхание (без пробы Вальсальвы). Выполняйте плавно и контролируемо.",
+          "compensatory_avoidance": "Сохраняйте правильную осанку, избегайте рывков и компенсаторных движений туловища.",
+          "caregiver_and_therapist_guidance": "Подходит для самостоятельного выполнения дома после обучения врачом/физиотерапевтом и проверки безболезненной техники."
+        },
+        "uz-Cyrl": {
+          "equipment": [
+            "Паст мустаҳкам зина платформаси (10-20 см)"
+          ],
+          "execution": "Зарарланган оёқ панжасини зина четига қўйинг. Иккала оёқ учига кўтарилинг. Фақат зарарланган оёқда СЕКИН пастга тушинг (3 сония). 3 тўпламда 15 мартадан, кунига 2 марта, 12 ҳафта.",
+          "patient_education": "«Тиззани тўғри тутиб товонни секин тушириш (Альфредсон протоколи)» машқи белгиланган меъёрда бажарилганда хавфсиз тикланишга ёрдам беради.",
+          "breathing_and_tempo": "Нафасни ушлаб турмасдан бир текис нафас олинг (Вальсальва қилманг). Ҳаракатни секин ва назорат билан бажаринг.",
+          "compensatory_avoidance": "Тўғри қоматни сақланг, кескин силтаниш ва гавда компенсациясидан сақланинг.",
+          "caregiver_and_therapist_guidance": "Шифокор ёки физиотерапевт кўрсатмасидан ва оғриқсиз техника тасдиқланганидан сўнг уйда мустақил бажариш учун мос."
+        },
+        "uz-Latn": {
+          "equipment": [
+            "Past mustahkam zina platformasi (10-20 sm)"
+          ],
+          "execution": "Zararlangan oyoq panjasini zina chetiga qoʻying. Ikkala oyoq uchiga koʻtariling. Faqat zararlangan oyoqda SEKIN pastga tushing (3 soniya). 3 toʻplamda 15 martadan, kuniga 2 marta, 12 hafta.",
+          "patient_education": "«Tizzani toʻgʻri tutib tovonni sekin tushirish (Alfredson protokoli)» mashqi belgilangan meʼyorda bajarilganda xavfsiz tiklanishga yordam beradi.",
+          "breathing_and_tempo": "Nafasni ushlab turmasdan bir tekis nafas oling (Valsalva qilmang). Harakatni sekin va nazorat bilan bajaring.",
+          "compensatory_avoidance": "Toʻgʻri qomatni saqlang, keskin siltanish va gavda kompensatsiyasidan saqlaning.",
+          "caregiver_and_therapist_guidance": "Shifokor yoki fizioterapevt koʻrsatmasidan va ogʻriqsiz texnika tasdiqlanganidan soʻng uyda mustaqil bajarish uchun mos."
+        }
+      }
+    }
+  }
+]

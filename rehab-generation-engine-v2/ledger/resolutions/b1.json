@@ -1,0 +1,201 @@
+{
+ "area": "wave b1: worker never-fail remainder, language detector removal, registry media state, media approval/delivery, PL-8, C7-12, H2-2.4, red alerts",
+ "branch": "fix/b1-worker-approval-media",
+ "base": "integrate/wave6 0d74b87",
+ "resolutions": [
+  {
+   "ids": [
+    "NEVER-FAIL-d34-worker"
+   ],
+   "status": "ELIMINATED",
+   "root": "jobs/worker.py _run_job_inner never passed cmd.documents_not_attached to run_candidate_generation, so the CLINICAL_DOCUMENT_NOT_ATTACHED Doctor Attention finding (candidate_pipeline.run) never reached a plan",
+   "fix_commit": "a821a65",
+   "test": "tests/features/plan_generation/jobs/test_the_worker_never_fails_a_generation.py::test_admissions_documents_not_attached_reach_the_plan",
+   "fail_before": "integrate/wave6 0d74b87: failed (assert () == (7, 9))",
+   "pass_after": "fix/b1-worker-approval-media: full suite started, stopped at 73% by the host's memory-pressure reaper (not restarted, per its instruction): within the 73% run, 6 failures - 4 were pins of the old d31 stop / route-sent drug warning, fixed in the follow-up commit (test_multiple_document_sources x3, test_drug_warning_localized); 2 are tests/unit/test_health_only_worker_boot.py, which fail identically on integrate/wave6 0d74b87 (worker boot timeout); the remaining 27% (~2100 of 7845 collected) is not verified as a whole, though every suite touched by this branch was run green individually; replay NEW-int6b -> NEW-b1: 24 passed, 1 skipped; plans 24 -> 24, stage sequences changed 0, findings delta {}",
+   "note": "documents_not_attached=_documents_not_attached(cmd) = admission's ids + the snapshot-missing ids (d31)."
+  },
+  {
+   "ids": [
+    "NEVER-FAIL-d31"
+   ],
+   "status": "ELIMINATED",
+   "root": "jobs/worker.py _candidate_snapshot_sources raised ClinicalDocumentUnavailable for an attachment id with no text in the durable snapshot -> mark_failed CLINICAL_DOCUMENT_UNAVAILABLE",
+   "fix_commit": "a821a65, 69cd4f7",
+   "test": "tests/features/plan_generation/jobs/test_the_worker_never_fails_a_generation.py::test_a_document_missing_from_the_snapshot_is_left_out_not_fatal; tests/features/plan_generation/jobs/test_candidate_source_texts.py::test_document_metadata_never_borrows_the_case_history_as_document_text; tests/unit/test_patient_context_snapshot.py::test_legacy_document_job_without_text_is_left_out_and_named_not_fatal",
+   "fail_before": "0d74b87: failed ('failed', 'CLINICAL_DOCUMENT_UNAVAILABLE')",
+   "pass_after": "fix/b1-worker-approval-media: full suite started, stopped at 73% by the host's memory-pressure reaper (not restarted, per its instruction): within the 73% run, 6 failures - 4 were pins of the old d31 stop / route-sent drug warning, fixed in the follow-up commit (test_multiple_document_sources x3, test_drug_warning_localized); 2 are tests/unit/test_health_only_worker_boot.py, which fail identically on integrate/wave6 0d74b87 (worker boot timeout); the remaining 27% (~2100 of 7845 collected) is not verified as a whole, though every suite touched by this branch was run green individually; replay NEW-int6b -> NEW-b1: 24 passed, 1 skipped; plans 24 -> 24, stage sequences changed 0, findings delta {}",
+   "note": "The document is left out (never re-read, never given the history's text) and its id joins documents_not_attached, so the plan names it."
+  },
+  {
+   "ids": [
+    "NEVER-FAIL-d29"
+   ],
+   "status": "KEPT",
+   "root": "jobs/worker.py _fail_unreadable_job / _fail_unrunnable_request: JOB_PAYLOAD_UNREADABLE stop raised no operator alert",
+   "fix_commit": "a821a65",
+   "test": "tests/features/plan_generation/jobs/test_the_worker_never_fails_a_generation.py::test_an_unreadable_payload_stays_a_stop_and_alerts_the_operator",
+   "fail_before": "0d74b87: failed (no plan_generation_operator_alert line)",
+   "pass_after": "fix/b1-worker-approval-media: full suite started, stopped at 73% by the host's memory-pressure reaper (not restarted, per its instruction): within the 73% run, 6 failures - 4 were pins of the old d31 stop / route-sent drug warning, fixed in the follow-up commit (test_multiple_document_sources x3, test_drug_warning_localized); 2 are tests/unit/test_health_only_worker_boot.py, which fail identically on integrate/wave6 0d74b87 (worker boot timeout); the remaining 27% (~2100 of 7845 collected) is not verified as a whole, though every suite touched by this branch was run green individually; replay NEW-int6b -> NEW-b1: 24 passed, 1 skipped; plans 24 -> 24, stage sequences changed 0, findings delta {}",
+   "note": "Stays a stop (no input exists); operator_alert('JOB_PAYLOAD_UNREADABLE', job_id, error=<class>) at both sites."
+  },
+  {
+   "ids": [
+    "NEVER-FAIL-d28",
+    "NEVER-FAIL-e12"
+   ],
+   "status": "ELIMINATED",
+   "root": "jobs/worker.py generic `except Exception` -> mark_failed UNEXPECTED_ERROR (d28); get_plan_v2_settings() failure landed there too (e12)",
+   "fix_commit": "a821a65",
+   "test": "tests/features/plan_generation/jobs/test_the_worker_never_fails_a_generation.py::test_an_unexpected_error_waits_and_alerts_from_the_sixth_wait, ::test_settings_that_do_not_load_wait_instead_of_failing; tests/features/plan_generation/jobs/test_worker.py::test_unexpected_error_marks_unexpected, ::test_settings_load_failure_marks_failed_not_orphaned (rewritten); tests/unit/test_runtime_failure_restart_privacy.py[unexpected] (rewritten)",
+   "fail_before": "0d74b87: failed ('failed', 'UNEXPECTED_ERROR') x2",
+   "pass_after": "fix/b1-worker-approval-media: full suite started, stopped at 73% by the host's memory-pressure reaper (not restarted, per its instruction): within the 73% run, 6 failures - 4 were pins of the old d31 stop / route-sent drug warning, fixed in the follow-up commit (test_multiple_document_sources x3, test_drug_warning_localized); 2 are tests/unit/test_health_only_worker_boot.py, which fail identically on integrate/wave6 0d74b87 (worker boot timeout); the remaining 27% (~2100 of 7845 collected) is not verified as a whole, though every suite touched by this branch was run green individually; replay NEW-int6b -> NEW-b1: 24 passed, 1 skipped; plans 24 -> 24, stage sequences changed 0, findings delta {}",
+   "note": "Held queued via job_repo.wait_for_ai_service (move_to_waiting: same 15->300 s backoff, per-attempt bounds from the wait's call floor, attempt clock, job spend reservation whose cap ends paid work as a draft, d26). Settings failure raises DomainError SETTINGS_UNAVAILABLE (code only, no env value). GENERATION_HELD_FOR_OPERATOR from the 6th consecutive wait (ai_service_wait.operator_alert_threshold). Mutation: threshold 6 -> 1 makes the 6th-wait test fail."
+  },
+  {
+   "ids": [
+    "NEVER-FAIL-e5",
+    "NEVER-FAIL-e6",
+    "NEVER-FAIL-e7"
+   ],
+   "status": "ELIMINATED",
+   "root": "jobs/worker.py: PROVIDER_AUTH_FAILURE (e5) and PROVIDER_REQUEST_INVALID (e6) -> mark_failed; build_llm_provider's LLMUpstreamError for no enabled provider (e7) waited as a transient LLM_UPSTREAM_ERROR with no operator alert before the 6th wait",
+   "fix_commit": "a821a65",
+   "test": "tests/features/plan_generation/jobs/test_the_worker_never_fails_a_generation.py::test_a_provider_configuration_refusal_holds_with_an_alert[401|404], ::test_no_configured_provider_holds_with_an_alert",
+   "fail_before": "0d74b87: 2 failed ('failed', PROVIDER_AUTH_FAILURE / PROVIDER_REQUEST_INVALID), e7 failed (no alert)",
+   "pass_after": "fix/b1-worker-approval-media: full suite started, stopped at 73% by the host's memory-pressure reaper (not restarted, per its instruction): within the 73% run, 6 failures - 4 were pins of the old d31 stop / route-sent drug warning, fixed in the follow-up commit (test_multiple_document_sources x3, test_drug_warning_localized); 2 are tests/unit/test_health_only_worker_boot.py, which fail identically on integrate/wave6 0d74b87 (worker boot timeout); the remaining 27% (~2100 of 7845 collected) is not verified as a whole, though every suite touched by this branch was run green individually; replay NEW-int6b -> NEW-b1: 24 passed, 1 skipped; plans 24 -> 24, stage sequences changed 0, findings delta {}",
+   "note": "Held queued with GENERATION_HELD_FOR_OPERATOR at every wait (cause=..., wait=n). e7 is re-coded PROVIDER_NOT_CONFIGURED at the provider build."
+  },
+  {
+   "ids": [
+    "NEVER-FAIL-e10",
+    "HX CS-6 (amended)"
+   ],
+   "status": "ELIMINATED",
+   "root": "jobs/worker.py _fail_unrunnable_request: a request with fields a newer build added -> fail_unclaimed JOB_VERSION_UNSUPPORTED",
+   "fix_commit": "a821a65",
+   "test": "tests/features/plan_generation/jobs/test_the_worker_never_fails_a_generation.py::test_a_newer_builds_request_waits_unclaimed_with_an_alert; tests/features/plan_generation/jobs/test_a_newer_request_fails_closed_unclaimed.py (rewritten)",
+   "fail_before": "0d74b87: failed ('failed', 'JOB_VERSION_UNSUPPORTED')",
+   "pass_after": "fix/b1-worker-approval-media: full suite started, stopped at 73% by the host's memory-pressure reaper (not restarted, per its instruction): within the 73% run, 6 failures - 4 were pins of the old d31 stop / route-sent drug warning, fixed in the follow-up commit (test_multiple_document_sources x3, test_drug_warning_localized); 2 are tests/unit/test_health_only_worker_boot.py, which fail identically on integrate/wave6 0d74b87 (worker boot timeout); the remaining 27% (~2100 of 7845 collected) is not verified as a whole, though every suite touched by this branch was run green individually; replay NEW-int6b -> NEW-b1: 24 passed, 1 skipped; plans 24 -> 24, stage sequences changed 0, findings delta {}",
+   "note": "move_to_waiting(from_statuses=('queued',), guard worker_id IS NULL): queued, unclaimed, attempt_count untouched, nothing dispatched; alert at every wait with unknown_fields=<count> (no field name or value)."
+  },
+  {
+   "ids": [
+    "NEVER-FAIL-d30"
+   ],
+   "status": "ELIMINATED",
+   "root": "jobs/worker.py: bind_plan_patient_identity raised PatientNotFound after the three calls were paid -> mark_failed PATIENT_NOT_FOUND, paid plan discarded",
+   "fix_commit": "a821a65",
+   "test": "tests/features/plan_generation/jobs/test_the_worker_never_fails_a_generation.py::test_a_paid_plan_whose_patient_left_is_kept_unlinked, ::test_the_unlinked_plan_finding_is_written_in_every_plan_language",
+   "fail_before": "0d74b87: failed ('failed', 'PATIENT_NOT_FOUND')",
+   "pass_after": "fix/b1-worker-approval-media: full suite started, stopped at 73% by the host's memory-pressure reaper (not restarted, per its instruction): within the 73% run, 6 failures - 4 were pins of the old d31 stop / route-sent drug warning, fixed in the follow-up commit (test_multiple_document_sources x3, test_drug_warning_localized); 2 are tests/unit/test_health_only_worker_boot.py, which fail identically on integrate/wave6 0d74b87 (worker boot timeout); the remaining 27% (~2100 of 7845 collected) is not verified as a whole, though every suite touched by this branch was run green individually; replay NEW-int6b -> NEW-b1: 24 passed, 1 skipped; plans 24 -> 24, stage sequences changed 0, findings delta {}",
+   "note": "Kept succeeded, plan_metadata.patient_id/name empty, finding PLAN_PATIENT_UNAVAILABLE (4 languages, review_localization), escalation plan_patient_unavailable (level escalated); evidence ledger written for patient None (no row names an unreachable patient). Approval still resolves the patient from the job row, so nothing reaches anyone unlinked."
+  },
+  {
+   "ids": [
+    "X1",
+    "X2",
+    "X3",
+    "HX F; CB§8 (language_detect.py:179)"
+   ],
+   "status": "ELIMINATED",
+   "root": "domain/language_detect.py:16 _EN_MARKERS, :89 _UZ_MARKERS, :179 is_probably_english (+ collect_human_text); infrastructure/language_check.py:401 _RUSSIAN_ONLY_LETTERS, _other_cyrillic_language, language_mismatch_paths; wired language_check.py:386 -> worker._language_self_report -> _self_check language_inconsistent -> plan_self_check_failed",
+   "fix_commit": "c50cd65",
+   "test": "tests/unit/test_the_language_verdict_is_the_verifiers_not_a_word_list.py (6); rewritten: test_language_gate_server_findings.py, test_patient_language_contract.py, test_language_gate_reads_only_authored_prose_in_its_own_language.py, test_a_citation_is_not_untranslated_prose.py, test_language_self_report.py, test_language_self_report_boundary.py, test_terminology_metadata_survives_verification.py",
+   "fail_before": "0d74b87: 5 failed / 1 passed",
+   "pass_after": "fix/b1-worker-approval-media: full suite started, stopped at 73% by the host's memory-pressure reaper (not restarted, per its instruction): within the 73% run, 6 failures - 4 were pins of the old d31 stop / route-sent drug warning, fixed in the follow-up commit (test_multiple_document_sources x3, test_drug_warning_localized); 2 are tests/unit/test_health_only_worker_boot.py, which fail identically on integrate/wave6 0d74b87 (worker boot timeout); the remaining 27% (~2100 of 7845 collected) is not verified as a whole, though every suite touched by this branch was run green individually; replay NEW-int6b -> NEW-b1: 24 passed, 1 skipped; plans 24 -> 24, stage sequences changed 0, findings delta {}",
+   "note": "Deleted: module domain/language_detect.py (_EN_MARKERS, _UZ_MARKERS, _WORD_RE, _SKIP_KEYS, _normalize_apostrophes, is_probably_english, collect_human_text); language_check._RUSSIAN_ONLY_LETTERS, _other_cyrillic_language, language_mismatch_paths and the is_probably_english import. field_language_mismatches = delivered claims whose final Call 3 verdict is LANGUAGE_MEANING_ERROR (artifact verdicts minus withheld paths and their leaves); script check (Unicode range) kept. NOT deleted here: language_check._UZBEK_ONLY_CYR (X2 guard B) and _RUSSIAN_ONLY_CYR - their only users are inside looks_compliant (X4), which spec-A deletes; at integration delete line `_UZBEK_ONLY_CYR = frozenset(...)` and its comment. spec-A's strict xfails for X1/X3 (and X2 after that deletion) must lose their markers. Mutation: delivered() filter -> True makes the withheld test fail."
+  },
+  {
+   "ids": [
+    "RG-6",
+    "OM-73",
+    "D-20"
+   ],
+   "status": "ELIMINATED",
+   "root": "pipeline/registry_binding.py _DELIVERED_MEDIA_STATE mapped DOCTOR_MAY_ADD -> 'unavailable' for a registry video awaiting review; domain/entities.py Exercise.media_state Literal had no such state; reason printed video_status ('placeholder'); media_binding.project_media_authority repeated 'unavailable'",
+   "fix_commit": "f145c8c",
+   "test": "tests/unit/test_a_registry_video_awaits_the_doctors_confirmation.py (14); tests/unit/test_registry_media_candidates.py, test_candidate_media_and_binding.py (updated)",
+   "fail_before": "0d74b87: collection error (no AWAITING_CONFIRMATION); with the constant stubbed: 12 failed / 2 passed",
+   "pass_after": "fix/b1-worker-approval-media: full suite started, stopped at 73% by the host's memory-pressure reaper (not restarted, per its instruction): within the 73% run, 6 failures - 4 were pins of the old d31 stop / route-sent drug warning, fixed in the follow-up commit (test_multiple_document_sources x3, test_drug_warning_localized); 2 are tests/unit/test_health_only_worker_boot.py, which fail identically on integrate/wave6 0d74b87 (worker boot timeout); the remaining 27% (~2100 of 7845 collected) is not verified as a whole, though every suite touched by this branch was run green individually; replay NEW-int6b -> NEW-b1: 24 passed, 1 skipped; plans 24 -> 24, stage sequences changed 0, findings delta {}",
+   "note": "Delivered media_state 'awaiting_confirmation' (video_url empty, has_video false) when the binding has preview_candidate_url; review_localization REGISTRY_VIDEO_AWAITING_CONFIRMATION (en/ru/uz/uz-cyrl) projected on the binding as message_key 'media.REGISTRY_VIDEO_AWAITING_CONFIRMATION' + detail + detail_language. Doctor confirms per plan via media_routes preview/confirm (__meta.confirmed_media); patient gets the video only then."
+  },
+  {
+   "ids": [
+    "RG-5",
+    "OM-72",
+    "F18",
+    "HX L-30",
+    "RL manifest 55x404"
+   ],
+   "status": "ELIMINATED",
+   "root": "approval_use_case.py:670-677 raised JobNotApprovable for every unanswered DOCTOR_MAY_ADD question; candidate_delivery.py:215-240 _unconfirmed_media refused delivery likewise",
+   "fix_commit": "f8134ef",
+   "test": "tests/unit/test_a_media_question_never_blocks_approval.py (strict xfail markers removed; 6); rewritten pins in test_approval_binds_the_reviewed_revision_and_answers_media.py, test_candidate_delivery_guard.py, test_candidate_delivery_path_gate.py, test_verified_external_exercise_fallback.py, test_media_second_review.py, test_media_acceptance_and_audit.py, test_media_final_low_findings.py, test_media_review_boundaries.py, test_registry_media_content_authority.py, test_confirmed_plan_media.py",
+   "fail_before": "0d74b87: 2 strict xfails + 3 new tests failed",
+   "pass_after": "fix/b1-worker-approval-media: full suite started, stopped at 73% by the host's memory-pressure reaper (not restarted, per its instruction): within the 73% run, 6 failures - 4 were pins of the old d31 stop / route-sent drug warning, fixed in the follow-up commit (test_multiple_document_sources x3, test_drug_warning_localized); 2 are tests/unit/test_health_only_worker_boot.py, which fail identically on integrate/wave6 0d74b87 (worker boot timeout); the remaining 27% (~2100 of 7845 collected) is not verified as a whole, though every suite touched by this branch was run green individually; replay NEW-int6b -> NEW-b1: 24 passed, 1 skipped; plans 24 -> 24, stage sequences changed 0, findings delta {}",
+   "note": "Unanswered question closed at approval: binding.closed_at_approval_without_video=true + reason (never accepted_without_video); an unconfirmed URL is removed first. Delivery skips unanswered questions; unresolved_media_questions() == (). open_media_questions() names questions the decision did not answer."
+  },
+  {
+   "ids": [
+    "HX CC, D-21"
+   ],
+   "status": "ELIMINATED",
+   "root": "candidate_delivery.py:235 _is_media_answer accepted any http(s) string; plan_writer.media_confirmations_from_plan wrote the exercise video_url as the answer without checking confirmation",
+   "fix_commit": "3486ef9",
+   "test": "tests/unit/test_a_media_answer_is_a_confirmed_asset.py (5); updated test_a_display_state_never_answers_a_media_question.py, test_candidate_delivery_guard.py, test_candidate_delivery_path_gate.py, test_refuteD_candidate_controls.py",
+   "fail_before": "0d74b87 + helper stub: 5 failed",
+   "pass_after": "fix/b1-worker-approval-media: full suite started, stopped at 73% by the host's memory-pressure reaper (not restarted, per its instruction): within the 73% run, 6 failures - 4 were pins of the old d31 stop / route-sent drug warning, fixed in the follow-up commit (test_multiple_document_sources x3, test_drug_warning_localized); 2 are tests/unit/test_health_only_worker_boot.py, which fail identically on integrate/wave6 0d74b87 (worker boot timeout); the remaining 27% (~2100 of 7845 collected) is not verified as a whole, though every suite touched by this branch was run green individually; replay NEW-int6b -> NEW-b1: 24 passed, 1 skipped; plans 24 -> 24, stage sequences changed 0, findings delta {}",
+   "note": "Answer = 'confirmed-asset:<asset_id>' (only when __meta.confirmed_media matches URL and exercise fingerprint) or 'accepted-without-video'; bare URL refused by name."
+  },
+  {
+   "ids": [
+    "PL-8"
+   ],
+   "status": "ELIMINATED",
+   "root": "approval_use_case.py:146-147 (_blank_required_leaves) listed plan_metadata.start_date as required content",
+   "fix_commit": "10ebeba",
+   "test": "tests/unit/test_an_undated_plan_is_approved_to_start_on_its_approval_date.py (5); updated test_withheld_start_date.py, test_candidate_complete_clinical_coverage.py",
+   "fail_before": "0d74b87: 3 failed / 1 passed",
+   "pass_after": "fix/b1-worker-approval-media: full suite started, stopped at 73% by the host's memory-pressure reaper (not restarted, per its instruction): within the 73% run, 6 failures - 4 were pins of the old d31 stop / route-sent drug warning, fixed in the follow-up commit (test_multiple_document_sources x3, test_drug_warning_localized); 2 are tests/unit/test_health_only_worker_boot.py, which fail identically on integrate/wave6 0d74b87 (worker boot timeout); the remaining 27% (~2100 of 7845 collected) is not verified as a whole, though every suite touched by this branch was run green individually; replay NEW-int6b -> NEW-b1: 24 passed, 1 skipped; plans 24 -> 24, stage sequences changed 0, findings delta {}",
+   "note": "Approval writes the clinic date of approval onto an undated plan + __meta.start_date_default {rule: approval_date, date, doctor_id}; doctor-set date wins; doctor read carries start_date_default {rule, date, editable: true}; edits never store it. Writer side was 6bd8b10."
+  },
+  {
+   "ids": [
+    "C7-12",
+    "C7-9 (deliver half)"
+   ],
+   "status": "ELIMINATED",
+   "root": "approval_use_case.py:1131 DeliverPlanUseCase replayed only status == 'delivered'; an active/paused/completed/expired plan answered 409 to a repeated /deliver",
+   "fix_commit": "5a73aa9",
+   "test": "tests/unit/test_a_repeated_delivery_is_replayed_after_activation.py (8)",
+   "fail_before": "0d74b87: 4 failed (active, paused, completed, expired) / 4 passed",
+   "pass_after": "fix/b1-worker-approval-media: full suite started, stopped at 73% by the host's memory-pressure reaper (not restarted, per its instruction): within the 73% run, 6 failures - 4 were pins of the old d31 stop / route-sent drug warning, fixed in the follow-up commit (test_multiple_document_sources x3, test_drug_warning_localized); 2 are tests/unit/test_health_only_worker_boot.py, which fail identically on integrate/wave6 0d74b87 (worker boot timeout); the remaining 27% (~2100 of 7845 collected) is not verified as a whole, though every suite touched by this branch was run green individually; replay NEW-int6b -> NEW-b1: 24 passed, 1 skipped; plans 24 -> 24, stage sequences changed 0, findings delta {}",
+   "note": "Replay (replayed=True) for every status reached through delivery with a persisted delivered_at; never-delivered plans still refused."
+  },
+  {
+   "ids": [
+    "H2-2.4 (delivery notification half)"
+   ],
+   "status": "ELIMINATED",
+   "root": "api/routes.py:1953-2004 _after_plan_delivery sent the delivery notices after the delivery commit, swallowed a failure, skipped them on replay",
+   "fix_commit": "2508f82",
+   "test": "tests/unit/test_the_delivery_notice_commits_with_the_delivery.py (3)",
+   "fail_before": "0d74b87: 3 failed",
+   "pass_after": "fix/b1-worker-approval-media: full suite started, stopped at 73% by the host's memory-pressure reaper (not restarted, per its instruction): within the 73% run, 6 failures - 4 were pins of the old d31 stop / route-sent drug warning, fixed in the follow-up commit (test_multiple_document_sources x3, test_drug_warning_localized); 2 are tests/unit/test_health_only_worker_boot.py, which fail identically on integrate/wave6 0d74b87 (worker boot timeout); the remaining 27% (~2100 of 7845 collected) is not verified as a whole, though every suite touched by this branch was run green individually; replay NEW-int6b -> NEW-b1: 24 passed, 1 skipped; plans 24 -> 24, stage sequences changed 0, findings delta {}",
+   "note": "plan_writer._stage_delivery_notices (notify own_transaction=False) before _finish_write in _mark_delivered_sync. Ordering test is structural (source order); the full PostgreSQL delivery path is not run locally. Other halves of HX F-G09/F-G12 (usage rows upserted twice, ledger HMAC never verified) NOT addressed."
+  },
+  {
+   "ids": [
+    "OWNER-RED-ALERTS"
+   ],
+   "status": "ELIMINATED",
+   "root": "the job/plan API exposed no alert severity; frontend plan-safety-review.tsx:211-222 inferred red from currency CURRENT_UNRESOLVED only (others amber at :184)",
+   "fix_commit": "afd2251",
+   "test": "tests/unit/test_every_alert_states_a_severity_the_screen_renders_red.py (10)",
+   "fail_before": "0d74b87: 10 failed",
+   "pass_after": "fix/b1-worker-approval-media: full suite started, stopped at 73% by the host's memory-pressure reaper (not restarted, per its instruction): within the 73% run, 6 failures - 4 were pins of the old d31 stop / route-sent drug warning, fixed in the follow-up commit (test_multiple_document_sources x3, test_drug_warning_localized); 2 are tests/unit/test_health_only_worker_boot.py, which fail identically on integrate/wave6 0d74b87 (worker boot timeout); the remaining 27% (~2100 of 7845 collected) is not verified as a whole, though every suite touched by this branch was run green individually; replay NEW-int6b -> NEW-b1: 24 passed, 1 skipped; plans 24 -> 24, stage sequences changed 0, findings delta {}",
+   "note": "alert_severity critical|attention|none in routes.operator_free_result on safety_alerts, drug_interactions, escalation_reasons, __meta.artifact.safety_review and its concerns. Frontend change is the frontend wave's."
+  }
+ ]
+}

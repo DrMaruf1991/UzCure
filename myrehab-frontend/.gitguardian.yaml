@@ -1,0 +1,17 @@
+# GitGuardian configuration
+#
+# The credential-shaped strings this repository contains are SYNTHETIC test
+# credentials used to create throwaway accounts on a local stack. Two of them
+# are not even fixed values - they are templates with a random per-run suffix
+# (`O4-${suffix}-Doc!`, `O1Spec${suffix}!x`), and `fixture-session-csrf-token`
+# is a mock value inside a mocked-session fixture. None is valid anywhere.
+#
+# They are declared here rather than edited away, because rewriting them in the
+# current files would not retract them from the commits already in a pull
+# request, and rewriting history to dodge a regex on fake passwords is worse
+# than declaring the intent.
+version: 2
+secret:
+  ignored-paths:
+    - "apps/web/e2e/**"
+    - "apps/web/src/**/__tests__/**"

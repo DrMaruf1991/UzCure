@@ -1,0 +1,421 @@
+{
+ "area": "approval-api + policy-config + jobs leftovers + tests",
+ "branch": "fix/ledger-approval-policy",
+ "base": "6098258",
+ "resolutions": [
+  {
+   "ids": [
+    "B08-2"
+   ],
+   "status": "ELIMINATED",
+   "root": "tests/unit/llm_error_classifier.py: 15 tests under a name pytest.ini python_files=test_*.py never collects; a stale copy of tests/unit/test_llm_error_classifier.py still asserting the behaviour DPB-5 refuted (plain exception text read as a provider status)",
+   "fix_commit": "4b23fdd",
+   "test": "tests/unit/test_every_test_module_is_collected.py",
+   "fail_before": "parent of 4b23fdd with HEAD test copied in: 1 failed",
+   "pass_after": "HEAD: 1 passed",
+   "note": "Removed the stale copy (its collected successor holds every case, updated for DPB-5); a guard walks every pytest.ini testpath and refuses a module defining test_ functions under a non-collected name."
+  },
+  {
+   "ids": [
+    "FE-7"
+   ],
+   "status": "ELIMINATED",
+   "root": "app/features/plan_generation/api/schemas.py:41 case_history_text Field(min_length=20) failed first with pydantic's 'at least 20 characters', so the 20-900 word validator (CASE_HISTORY_TOO_SHORT) never ran for text under 20 characters",
+   "fix_commit": "3f9672c",
+   "test": "tests/features/plan_generation/api/test_generate_request_states_its_real_limits.py",
+   "fail_before": "parent of 3f9672c with HEAD test copied in: 4 failed, 1 passed",
+   "pass_after": "HEAD: 5 passed",
+   "note": "The word rule is the only length rule; the web client already maps CASE_HISTORY_TOO_SHORT from the field detail (refusal.tsx)."
+  },
+  {
+   "ids": [
+    "N5"
+   ],
+   "status": "ELIMINATED",
+   "root": "app/features/plan_generation/api/schemas.py:65 document_ids list had no bound; each id costs an ownership read and a Patient360 capture before admission",
+   "fix_commit": "4015c1b",
+   "test": "tests/features/plan_generation/api/test_generate_request_states_its_real_limits.py",
+   "fail_before": "parent of 4015c1b with HEAD test copied in: 1 failed, 4 passed",
+   "pass_after": "HEAD: 5 passed",
+   "note": "MAX_ATTACHED_DOCUMENTS = 50 (transport bound; the composer sends one). Over it: 422 too_long, never truncation."
+  },
+  {
+   "ids": [
+    "C8-8"
+   ],
+   "status": "ELIMINATED",
+   "root": "app/features/plan_generation/domain/findings.py:46-48 finding_id hashed only (alert, detail): identical rows shared one id; reconcile_dispositions refused one disposition per row as a duplicate and one disposition answered both",
+   "fix_commit": "26e5238",
+   "test": "tests/features/plan_generation/api/test_identical_findings_are_decided_separately.py",
+   "fail_before": "parent of 26e5238 with HEAD test copied in: 3 failed",
+   "pass_after": "HEAD: 3 passed",
+   "note": "Ids numbered per occurrence in plan order (safety_alert_ids); the first occurrence keeps its historical id. claim_provenance_projection strips the server id by position. Adds tests/features/plan_generation/api/review_route_harness.py (real router, job repo, use cases on SQLite; plan persistence recorded)."
+  },
+  {
+   "ids": [
+    "C8-9"
+   ],
+   "status": "ELIMINATED",
+   "root": "app/features/plan_generation/domain/entities.py:748-756 dose_times HH:MM pattern only in json_schema_extra (pydantic never enforces it), so EditPlanUseCase stored '8am'/'25:99' and plan_writer resolve_dose_times withheld the whole medicine's clock schedule",
+   "fix_commit": "51ac63d",
+   "test": "tests/features/plan_generation/api/test_an_edited_dose_time_is_a_clock.py",
+   "fail_before": "parent of 51ac63d with HEAD test copied in: 4 failed, 1 passed",
+   "pass_after": "HEAD: 5 passed",
+   "note": "DOSE_TIME_PATTERN shared by the author schema and invalid_dose_times(); the edit is refused by path (JOB_NOT_APPROVABLE, diagnostic 'DOSE_TIME_INVALID: ...'). The author path keeps the provider's strict schema pattern. resolve_dose_times stays all-or-nothing for narrative/mixed schedules by design."
+  },
+  {
+   "ids": [
+    "C7-6"
+   ],
+   "status": "ELIMINATED",
+   "root": "app/features/plan_generation/api/routes.py reject_plan_job (:1782-1821): RejectPlanUseCase accepts a running job (job_repo.mark_rejected guards succeeded|running) and the route only flipped the row; the in-process generation task kept its paid call",
+   "fix_commit": "32ed339 (+44fc626)",
+   "test": "tests/features/plan_generation/api/test_rejecting_a_running_job_stops_its_work.py; tests/features/plan_generation/jobs/test_closing_the_tab_never_cancels_a_generation.py",
+   "fail_before": "parent of 32ed339 with HEAD test copied in: 1 failed, 1 passed",
+   "pass_after": "HEAD: 2 passed",
+   "note": "The route calls worker.cancel_inflight_job after a decided reject; another process stops at its next report() boundary (status no longer running), as for DELETE. 44fc626 admits reject_plan_job in the closed-tab guard (an explicit doctor route; HX C-C2 Gap2 stands)."
+  },
+  {
+   "ids": [
+    "OM-93",
+    "OP-4"
+   ],
+   "status": "ELIMINATED",
+   "root": "app/features/plan_generation/application/approval_use_case.py:574 every content gate (required leaves, timeline, drafts, disclosures, source preparation, self-check, acute review) ran inside is_candidate_result(job.result) (candidate_delivery.py:257-264, the __meta.safety.pipeline label); a result without it was approved with a blank phase goal, a declared self-check failure or an undecided acute review",
+   "fix_commit": "6eef986",
+   "test": "tests/features/plan_generation/api/test_approval_gates_do_not_depend_on_the_producer_label.py",
+   "fail_before": "parent of 6eef986 with HEAD test copied in: 5 failed, 2 passed",
+   "pass_after": "HEAD: 7 passed",
+   "note": "Gates run for every result; only the doctor-completable sections stay a three-layer requirement. /approve and /approve-activate share ApprovePlanUseCase (activate_use_case.py:144), so one gate set serves both (OM-93); /approve-activate additionally binds expected_patient_id and delivers atomically. Fixtures with blank leaves and the test that pinned the legacy exemption were updated."
+  },
+  {
+   "ids": [
+    "HX F-G06",
+    "L-18"
+   ],
+   "status": "ELIMINATED",
+   "root": "app/features/plan_generation/api/routes.py _SAFETY_GENERATION_RECORD/operator_free_result: evidence_query_audit, evidence_need_routing, registry_targeting, registry_pool_ids rode in every doctor read (__meta.safety and a held result's top level); 48.6 KB of a 107.7 KB view (forensic G-execution-graph H59), no reader under myrehab-frontend apps/web/src (git grep)",
+   "fix_commit": "24025de",
+   "test": "tests/features/plan_generation/api/test_the_doctor_read_carries_no_unread_audit.py; tests/unit/test_evidence_runtime_projection.py",
+   "fail_before": "parent of 24025de with HEAD test copied in: 2 failed",
+   "pass_after": "HEAD: 2 passed",
+   "note": "Stored unchanged for operators; HTTP accounting counts stay in the doctor read. The operator script apps/web/scripts/check-every-run-states-its-condition.mjs read registry_targeting/registry_pool_ids through the doctor API and will now report those runs as not asserted (frontend follow-up: read them from an operator path)."
+  },
+  {
+   "ids": [
+    "HX AGENT-E E-05..E-08"
+   ],
+   "status": "ELIMINATED",
+   "root": "app/features/plan_generation/api/schemas.py JobStatusResponse carried patient_id but no plan_id, so a reloaded or deep-linked review screen holding only the job id had no link to the approved plan",
+   "fix_commit": "8c8cd49",
+   "test": "tests/features/plan_generation/api/test_an_approved_job_leads_to_its_plan.py",
+   "fail_before": "parent of 8c8cd49 with HEAD test copied in: 2 failed",
+   "pass_after": "HEAD: 2 passed",
+   "note": "plan_id is read from the job row once approved (one PK read). Backend scope: ApproveResponse/ApproveActivateResponse already carry patient_id and plan_id; persisting the job id in the URL/navigation is the web client's (not in v2)."
+  },
+  {
+   "ids": [
+    "C8-2",
+    "C8-12",
+    "A03-O1",
+    "OM-90"
+   ],
+   "status": "ELIMINATED",
+   "root": "app/features/plan_generation/policy/bundle.py:309-367 bundle_from_payload dropped unknown keys outside the hash; requires_facts and allowed_field_classifications unvalidated; mappings mutable after hashing; acute_disposition_rules could name a key nothing grades and FACT_CONTRADICTION was validated, hashed and never read (policy/engine.py contradiction_disposition)",
+   "fix_commit": "3ea3ec3",
+   "test": "tests/unit/test_the_policy_bundle_is_read_whole_and_cannot_change.py",
+   "fail_before": "parent of 3ea3ec3 with HEAD test copied in: 7 failed, 2 passed",
+   "pass_after": "HEAD: 9 passed",
+   "note": "Unknown top-level/taxonomy-row/provider-row keys refused ('_' annotations excepted, still reported by scripts/policy_bundle_hash.py); requires_facts are fact codes; classifications are vocabulary; disposition keys are graded kinds or taxonomy ids; mappings deep-frozen; contradictions graded by the stricter of contradiction_policy and FACT_CONTRADICTION. Hashes of all four shipped bundles unchanged (pinned). Replay 22 -> 22."
+  },
+  {
+   "ids": [
+    "HX A C-3/C-4",
+    "CC (taxonomy)"
+   ],
+   "status": "ELIMINATED",
+   "root": "app/features/plan_generation/policy/engine.py:273-315 evaluate_acute_findings graded a signal no taxonomy category names by UNKNOWN_RULE_ID alone; the owner-signed 10-01 bundle (empty taxonomy) sets it PROCEED, so every reported acute signal was PROCEED",
+   "fix_commit": "166895e",
+   "test": "tests/unit/test_the_policy_bundle_is_read_whole_and_cannot_change.py",
+   "fail_before": "parent of 166895e with HEAD test copied in: 1 failed, 8 passed",
+   "pass_after": "HEAD: 9 passed",
+   "note": "An ungradeable signal requires at least HOLD (the bundle may require more). Generic fail-closed grading, no clinical content. The plan is still generated: safety_review.classify decides the review state. Replay 22 -> 22, stage sequences unchanged."
+  },
+  {
+   "ids": [
+    "CF-1",
+    "C8-1",
+    "F9",
+    "F14",
+    "OM-102",
+    "TD6"
+   ],
+   "status": "ELIMINATED",
+   "root": "app/features/plan_generation/infrastructure/configured_policy.py:30-36 accepted an unsigned/draft bundle under 'local' and any casing of the development labels; no job recorded the policy it was admitted under (hash only in a succeeded result's __meta and the encrypted checkpoint)",
+   "fix_commit": "03f5f52",
+   "test": "tests/features/plan_generation/api/test_only_a_signed_policy_governs_and_every_job_names_it.py",
+   "fail_before": "parent of 03f5f52 with HEAD test copied in: 4 failed, 7 passed",
+   "pass_after": "HEAD: 11 passed",
+   "note": "Decision CF-1. Unsigned bundles only under exact ENVIRONMENT development/test/testing (pytest's stand-in); admission writes {policy_version, policy_hash} into the job payload (GeneratePlanCommand.policy) and the request identity. C8-1's runtime effect (approval without verification-finding dispositions) came from unsigned 10-02/10-03 drafts dropping clinician_draft_with_review; outside development only a hash-approved bundle loads (10-01 is the only owner-signed one). Deploy step: sign a bundle, set PLAN_V3_APPROVED_POLICY_HASH and a true ENVIRONMENT."
+  },
+  {
+   "ids": [
+    "HX L-25",
+    "L-26"
+   ],
+   "status": "ELIMINATED",
+   "root": "app/core/config.py:65 ENVIRONMENT free text (a mis-cased 'Production' skipped _enforce_production_safety while configured_policy lowercased it); :523-531 admission limits defaulted to None, so a deploy that omitted them answered every Generate 503 GENERATION_CAPACITY_NOT_CONFIGURED",
+   "fix_commit": "39fba16",
+   "test": "tests/unit/test_boot_refuses_an_unknown_environment_and_admits_by_default.py",
+   "fail_before": "parent of 39fba16 with HEAD test copied in: 6 failed, 3 passed",
+   "pass_after": "HEAD: 9 passed",
+   "note": "Decision L-25/L-26. Settings refuses any ENVIRONMENT outside development/test/testing/staging/production at boot; admission ships staging's measured DB-authority limits 12/6 (RECOVERY-LEDGER 2026-09-30) with Retry-After 30 s, so on PostgreSQL they also match the authority row. GENERATION_QUEUE_FULL / GENERATION_CAPACITY_NOT_CONFIGURED gained uz-Cyrl text. The PG authority row itself is operator provisioning (configure_generation_admission)."
+  },
+  {
+   "ids": [
+    "LM-23"
+   ],
+   "status": "ELIMINATED",
+   "root": "app/core/config.py:1106-1142 validate_anthropic_key refused to start without ANTHROPIC_API_KEY (and with a placeholder) although the engine routes OpenAI only; messages.py AI_NOT_CONFIGURED told the user to set it; fixture_provider.py:4 documented the requirement",
+   "fix_commit": "23c322a",
+   "test": "tests/unit/test_the_engine_boots_without_a_vendor_it_never_routes.py; tests/unit/test_startup_secret_guards.py",
+   "fail_before": "parent of 23c322a with HEAD test copied in: 4 failed, 6 passed",
+   "pass_after": "HEAD: 10 passed",
+   "note": "Validator removed; the field stays for host features (host llm_router builds the Anthropic provider only when set and raises at its own use, llm_router.py:1340/1382/1463). Engine boot validates what it routes (OPENAI_API_KEY placeholder check; the key may also come from the provider-config row, so it is not boot-required). Assembled host check (scratchpad/assembled + this config.py/messages.py): tests/api/test_admin_llm_endpoints.py, test_support.py, services/test_clinical_case_translation.py, unit/test_g15_config_contract.py 79 passed before and after; test_admin_llm_endpoints with ANTHROPIC_API_KEY unset 14 passed. No host-integration patch change needed. config_contract.py keeps listing the key as an attested secret (presence report, not a requirement)."
+  },
+  {
+   "ids": [
+    "V2-C85",
+    "C8-5",
+    "OM-20"
+   ],
+   "status": "ELIMINATED",
+   "root": "app/features/plan_generation/settings.py:82-118 timeout_profile_for gave every unprofiled (routed OpenAI) model the Opus 1020/660 s profile; app/core/config.py LLM_TIMEOUT_OPENAI default 1080 s; infrastructure/unresolved_dispatch.py:110-133 unrecorded_deadline_seconds took the max of that, dead Gemini/Claude ceilings, MAX_CALL_DEADLINE_S and the unread PLAN_V2_PROVIDER_TIMEOUT_SECONDS, holding a patient 1080 s + 60 s",
+   "fix_commit": "a27f616",
+   "test": "tests/features/plan_generation/test_generation_timing_contract.py; tests/features/plan_generation/test_budget_self_report.py",
+   "fail_before": "parent of a27f616 with HEAD test copied in: 10 failed, 4 passed, 8 xfailed",
+   "pass_after": "HEAD: 14 passed, 8 xfailed",
+   "note": "Routed models get the contract profile (200/140 = 180 s deadline + 20 s tail, provider keeps the 60 s validator reserve); LLM_TIMEOUT_OPENAI 180 s (covers the longest bound call, 175 s); the abandonment window is the routed leaf's ceiling (<= 180 s + 60 s grace). Tests that pinned 'unknown -> largest' and the 1080 s window updated. The default job watchdog is not settings-derived: see D-1."
+  },
+  {
+   "ids": [
+    "D-1"
+   ],
+   "status": "ELIMINATED",
+   "root": "Owner decision D-1 (2026-10-04): at most 240 s per generation ATTEMPT (was 180 s), configurable PLAN_V2_GENERATION_DEADLINE_SECONDS in [60, 240], default 240. Roots, one coupled change: (1) application/candidate_budget.py:454-492 stage_deadline sized each call independently from September's slowest latency x1.4 (x1.25 opening/complex), 613-716 s for a normal case before dispatch_budget's clock cut them; (2) jobs/worker.py:2014-2075 sized the watchdog and lease min(_JOB_WATCHDOG_CEILING_S=900, 5 + sum(worst_case_stage_deadline)) = 706-778 s from the same constants. Fixed: dispatch_budget owns one attempt clock; every call deadline = what remains - the later mandatory stages' reserves (author 90, verify 40, evidence 10 s, from the 2026-10-04 corpus maxima 80.3/36.3 s), applied in stage_deadline and again at every dispatch (pipeline call, technical retry, rate-limit wait); repair keeps half for the recheck; evidence keeps author+verify; watchdog and lease = deadline + 20 s tail; LLM_TIMEOUT_OPENAI (unset = the deadline, may only lower), routed-model profile 260/200, abandonment window, recovery retry cap and shutdown drain derive from it; MAX_CALL_DEADLINE_S and the measured per-language tables removed. An attempt that reaches the clock ends typed (GENERATION_DEADLINE_REACHED / PROVIDER_TIMEOUT / LLM_TIMEOUT / JOB_TIMEOUT) and never presents unverified content as verified; the job then waits (NEVER-FAIL-TRANSIENT).",
+   "fix_commit": "99b36d5",
+   "test": "tests/features/plan_generation/test_generation_timing_contract.py; tests/features/plan_generation/test_one_attempt_clock_bounds_every_stage.py",
+   "fail_before": "1d34d96 (parent of 99b36d5) with HEAD tests copied in: test_generation_timing_contract.py 12 failed, 4 passed; test_one_attempt_clock_bounds_every_stage.py 33 failed",
+   "pass_after": "HEAD: test_generation_timing_contract.py 16 passed; test_one_attempt_clock_bounds_every_stage.py 33 passed",
+   "note": "Virtual-clock pipeline test (real CandidatePipeline over offline schema-driven answers, latency injected on dispatch_budget.monotonic, no sleeps), en/ru/uz/uz-cyrl: normal case (2026-10-04 medians and measured maxima) PROCEED inside 240 s; slow provider at assess/author/verify/every stage ends TECHNICAL_FAILURE typed at <= 240 s (pipeline grace 0 s; the worker watchdog adds the stated 20 s tail), artifact None; a late repair that cannot finish is withheld, plan delivered (R5-04/L-33 rule); no call ever given more than remains. Mutations: stage_deadline back to independent constants -> contract 4 failed; plus no cut at dispatch -> 33 failed; watchdog timeout=700 -> 9 failed (contract + worker-armed watchdog + grounding test). Retired test files that pinned the removed per-stage constants: tests/unit/test_a_deadline_is_measured_latency_not_divided_tokens.py, test_a_first_attempt_leaves_the_retry_somewhere_to_go.py, test_the_lease_covers_the_work_the_run_may_do.py, test_the_opening_stage_can_earn_its_worst_case.py. Residual: one stage needing more than its in-attempt window (e.g. September's 252 s uz-cyrl author) cannot complete under 240 s; it waits and re-attempts, bounded by the job's spend reservation. host-integration/rc1-shutdown-drain.patch re-sized to --graceful-timeout 300 / stop_grace_period 310s (drain 260 s + 30 s)."
+  },
+  {
+   "ids": [
+    "RC-7"
+   ],
+   "status": "ELIMINATED",
+   "root": "app/features/plan_generation/infrastructure/request_receipts.py:281 enqueue_submission called prepare_payload (Patient360 capture) before active_job/_patient_in_flight, so every C6 join assembled a snapshot and discarded it",
+   "fix_commit": "438fb3d",
+   "test": "tests/features/plan_generation/api/test_a_join_captures_no_chart.py",
+   "fail_before": "parent of 438fb3d with HEAD test copied in: 2 failed",
+   "pass_after": "HEAD: 2 passed",
+   "note": "The route passes body.patient_id; under the patient lock the running generation is found and joined (or refused) before any preparation. A keyed pre-preparation join records receipt request_hash 'joined-before-preparation', so its replay reads joined. Lock order now intent, patient, semantic, admission on every enqueue."
+  },
+  {
+   "ids": [
+    "HX C-C4",
+    "D-16",
+    "A F8#12"
+   ],
+   "status": "ELIMINATED",
+   "root": "app/features/plan_generation/infrastructure/request_receipts.py enqueue_submission (old PG/api/routes.py:1146-1217 window): identical input re-ran the full paid chain once outside the 10-minute replay window (17 hashes / 48 jobs / $18.66-20.83)",
+   "fix_commit": "473ae1b",
+   "test": "tests/features/plan_generation/api/test_identical_input_returns_its_plan.py",
+   "fail_before": "parent of 473ae1b with HEAD test copied in: 4 failed",
+   "pass_after": "HEAD: 4 passed",
+   "note": "Decision C-C4. Identical request hash (case, chart snapshot, language, policy) whose plan succeeded/approving/approved answers with that job: 200, reused: true, no worker scheduled. GeneratePlanRequestDTO.regenerate: true is the explicit Regenerate (also a GeneratePlanCommand field; never part of the identity). Failed/rejected/cancelled runs are not offered back (RC-4 stands). Frontend: send regenerate: true from a Regenerate control and read `reused`."
+  },
+  {
+   "ids": [
+    "RC-5"
+   ],
+   "status": "ELIMINATED",
+   "root": "No per-clinic or per-doctor daily generation/spend cap: DAILY_COST_BUDGET_USD only feeds a host warning job (old cost_alert_job.py:134); v2 admission (infrastructure/admission.py require_capacity) bounded concurrency only",
+   "fix_commit": "e669183",
+   "test": "tests/features/plan_generation/api/test_a_clinics_daily_generation_spend_is_bounded.py",
+   "fail_before": "parent of e669183 with HEAD test copied in: 2 failed, 2 passed",
+   "pass_after": "HEAD: 4 passed",
+   "note": "require_capacity (fresh job and manual retry) refuses 503 GENERATION_DAILY_BUDGET_REACHED (4 languages, MessageKey) once the clinic's recorded call spend in the last 24 h reaches PLAN_GENERATION_CLINIC_DAILY_BUDGET_USD (default $50, ~120 generations at the measured ~$0.40). Joins/replays/reused plans pass. PG path (under RLS) not run here: PG gate pending. Frontend: add refusal.GENERATION_DAILY_BUDGET_REACHED copy."
+  },
+  {
+   "ids": [
+    "OB-2",
+    "CB§7",
+    "H1-N5",
+    "CAP (progress)"
+   ],
+   "status": "NOT APPLICABLE",
+   "root": "The two unbacked substates ('Resolving Instructions', 'Preparing Monitoring/Safety') belonged to the old screen's list. v2's contract is infrastructure/clinical_stages.py ten-clinical-stages/v1, the same ten ids the web client renders (myrehab-frontend clinical-progress-stages.ts LABELS/PHASE_GROUPS); every one has an emitter (candidate_pipeline.py:549,668,1168,1308,1537,3217; worker.py:2198 prepare_review)",
+   "fix_commit": "",
+   "test": "tests/unit/test_every_progress_stage_has_a_backend_boundary.py",
+   "fail_before": "n/a: not applicable in v2 (old-export clinical_stages.py identical; frontend renders the server list)",
+   "pass_after": "3 passed",
+   "note": "Pin (00745d9): a real pipeline run reports all nine pipeline boundaries in order and the durable projection ends with all ten done. clinical_stages.py is byte-identical in old-export, so no before state exists in v2."
+  },
+  {
+   "ids": [
+    "OP-8"
+   ],
+   "status": "NOT APPLICABLE",
+   "root": "v2 serves no pipeline-health route (grep: no 'pipeline_health' route; app/services/monitoring.py is an in-process tracker with no router). Every route on the engine router depends on require_verified_doctor() except GET /jobs/{job_id}/media/{asset_id}/content, which authorises each asset (media_routes.py:221-239: patient assignment, owning doctor or the patient)",
+   "fix_commit": "",
+   "test": "tests/features/plan_generation/api/test_every_engine_route_names_its_role.py",
+   "fail_before": "n/a: not applicable in v2",
+   "pass_after": "2 passed",
+   "note": "Pin (121a397)."
+  },
+  {
+   "ids": [
+    "ER-T1"
+   ],
+   "status": "ELIMINATED",
+   "root": "tests/features/plan_generation/jobs/test_displaced_worker_abandons_run.py:234 test_a_run_that_completes_is_not_cancelled_by_its_own_terminal_write was xfail (stale): it expected the worker to push plan_pending_approval itself; the notice is queued inside job_repo.mark_succeeded (DC-2), so the path was unasserted",
+   "fix_commit": "3a99059",
+   "test": "tests/features/plan_generation/jobs/test_displaced_worker_abandons_run.py",
+   "fail_before": "parent's own file (pre_own_test): the case is xfailed (unasserted). Mutation: worker.py:2190 heartbeat.cancel() -> pass makes the HEAD test fail (CancelledError)",
+   "pass_after": "HEAD: 4 passed",
+   "note": "Asserts the run completes uncancelled, terminal write and usage record once, no notice outside the terminal write. Test-only defect: the parent's own file reports the case xfailed.",
+   "pre_own_test": true
+  },
+  {
+   "ids": [
+    "E4-2",
+    "OM-106(PG skip)",
+    "H2-1.6",
+    "H2-5.6"
+   ],
+   "status": "OPEN-NEEDS-TEST",
+   "root": "tests/conftest.py:345-394 the PostgreSQL harness builds the ORM schema unless TEST_SCHEMA_SOURCE=migrated (ce7054d), so the default PG gate is blind to migration-only FKs/triggers; PROOFS.md: the migrated-schema suite on the final commit is OPEN",
+   "fix_commit": "",
+   "test": "",
+   "fail_before": "PG gate pending",
+   "pass_after": "PG gate pending",
+   "note": "PG gate pending: no PostgreSQL is reachable here (no Docker, no local server). The migrated harness exists; flipping its default is unproven without a PG run and would only move the 73 known failures into the default gate."
+  },
+  {
+   "ids": [
+    "HX CG G8",
+    "H2-1.4",
+    "H2-1.3",
+    "D T-17"
+   ],
+   "status": "NOT APPLICABLE",
+   "root": "Fixes present by content since the baseline: job_repo.mark_succeeded queues the completion notice only inside the fenced UPDATE (G8); GET /jobs/{id} never reaps (routes.py 'No reap here', H2-1.4); claim_for_approval is a guarded UPDATE on status == succeeded (H2-1.3) with the revision predicate (D T-17)",
+   "fix_commit": "44d9f78 (baseline; named regression 5b99320)",
+   "test": "tests/features/plan_generation/api/test_review_and_terminal_writes_are_fenced.py",
+   "fail_before": "mutation (no pre-fix v2 commit; old-export carries the same fixes): notice queued regardless of the fence -> 1 failed; recover_orphaned_jobs called from the poll -> 1 failed ('failed' == 'running'); claim status predicate removed -> 6 failed; claim revision predicate removed -> 1 failed (DID NOT RAISE)",
+   "pass_after": "HEAD: 10 passed",
+   "note": "Lead: the fix predates v2 (baseline 44d9f78 = old engine 6a240767), so the defect is absent from v2's inherited code; the named tests stay as guards (fail-before by mutation, as recorded). Named regressions through the real repo/route/use case. Other ids of the same ledger row (CG G10, H2-5.5, C-C3(b), CG G7, G§2, F§1, FB regression_criteria, H1-N9, A C-2, E-F11, RL ...) are not in this wave's scope."
+  },
+  {
+   "ids": [
+    "H2-2.3"
+   ],
+   "status": "OPEN-NEEDS-TEST",
+   "root": "alembic/versions/v1100_assert_current_plan_index_valid.py drops an INVALID concurrent build and asserts pg_index.indisvalid; PostgreSQL-only (returns on any other dialect)",
+   "fix_commit": "",
+   "test": "",
+   "fail_before": "PG gate pending",
+   "pass_after": "PG gate pending",
+   "note": "PG gate pending (no PostgreSQL here; alembic is the persistence agent's)."
+  },
+  {
+   "ids": [
+    "HX L-38"
+   ],
+   "status": "NOT APPLICABLE",
+   "root": "app/core/exception_handler.py:229-262 maps a plain HTTPException(detail={code, message}) to its own UPPER_SNAKE code and message (present since the baseline, untested on a real route)",
+   "fix_commit": "44d9f78 (baseline; named regression 845b36d)",
+   "test": "tests/features/plan_generation/api/test_a_structured_refusal_keeps_its_code.py",
+   "fail_before": "mutation: structured-detail branch disabled -> 1 failed ('CONFLICT' == 'IDEMPOTENCY_KEY_REUSED')",
+   "pass_after": "HEAD: 1 passed",
+   "note": "Lead: the fix predates v2 (baseline 44d9f78 = old engine 6a240767), so the defect is absent from v2's inherited code; the named tests stay as guards (fail-before by mutation, as recorded). Through POST /jobs/{id}/approve with a reused Idempotency-Key: IDEMPOTENCY_KEY_REUSED with its sentence, no dict repr."
+  },
+  {
+   "ids": [
+    "HX CB§13 (monitoring 500)"
+   ],
+   "status": "NOT APPLICABLE",
+   "root": "plan_writer.py:747 compiled a doctor-added monitoring row (evidence_pmids: []) at approve -> 500; the section is retired (domain/retired_plan_fields.py) and stripped on edit and approval (present since the baseline, untested)",
+   "fix_commit": "44d9f78 (baseline; named regression 845b36d)",
+   "test": "tests/features/plan_generation/api/test_doctor_added_monitoring_never_reaches_approval.py",
+   "fail_before": "mutation: identity without_retired_plan_fields -> 2 failed",
+   "pass_after": "HEAD: 2 passed",
+   "note": "Lead: the fix predates v2 (baseline 44d9f78 = old engine 6a240767), so the defect is absent from v2's inherited code; the named tests stay as guards (fail-before by mutation, as recorded). Edit-added and stored monitoring both approve (201) without the section reaching the writer."
+  },
+  {
+   "ids": [
+    "E4-6",
+    "W5-e"
+   ],
+   "status": "ELIMINATED",
+   "root": "EditPlanUseCase checked only status == succeeded (fixed in a0b12b0: episode currency gate, job_repo update_result -3); the regression was PostgreSQL-only",
+   "fix_commit": "a0b12b0",
+   "test": "tests/features/plan_generation/api/test_a_superseded_job_refuses_edits_sqlite.py",
+   "fail_before": "parent of a0b12b0 (a0b12b0~1, throwaway worktree) with HEAD test copied in: 2 failed (edit of the superseded job saved, edit_count 1; effective episode status read superseded)",
+   "pass_after": "HEAD: 2 passed",
+   "note": "SQLite reproduction through GET/POST /jobs/{id}/edit with real episode rows (the defect is not PG-specific). The PG file test_a_failed_newer_job_never_strands_the_last_good_plan.py stays for the PG gate."
+  },
+  {
+   "ids": [
+    "C7-5",
+    "W5-f",
+    "H2-2.1"
+   ],
+   "status": "ELIMINATED",
+   "root": "app/services/plan_limit_service.py:34-55 counted plans by status alone; a delivery leaves the superseded version `delivered`, so after two deliveries every Generate got 409 (fixed in a0b12b0); the regression was PostgreSQL-only",
+   "fix_commit": "a0b12b0",
+   "test": "tests/features/plan_generation/api/test_plan_limit_counts_only_plans_in_use_sqlite.py",
+   "fail_before": "parent of a0b12b0 with HEAD test copied in: 2 failed, 1 passed (count 2 == 1)",
+   "pass_after": "HEAD: 3 passed",
+   "note": "SQLite reproduction over real rehab_plans rows through routes._assert_within_plan_limit. The PG file stays for the PG gate."
+  },
+  {
+   "ids": [
+    "HX CS-10 (checkpoint_readonly_lease)"
+   ],
+   "status": "ELIMINATED",
+   "root": "tests/unit/test_checkpoint_readonly_lease.py:37 a 0.25 s outer wait_for around a lease boundary 0.01 s away: under full-suite load a stalled loop let the outer guard fire first (TimeoutError), a race between two wall clocks",
+   "fix_commit": "f01a3e8",
+   "test": "tests/unit/test_checkpoint_readonly_lease.py",
+   "fail_before": "parent's own file under the reproduced load (0.3 s stall in the checkpoint read): 1 failed (TimeoutError); unloaded it passes (the flake)",
+   "pass_after": "HEAD: 5 passed (x3)",
+   "note": "The guard only stops a hang (10 s); a parametrised 0.3 s checkpoint stall reproduces the load. 3/3 runs pass.",
+   "pre_own_test": true
+  },
+  {
+   "ids": [
+    "OP-10"
+   ],
+   "status": "OPEN-NEEDS-FIX",
+   "root": "requirements.lock is a pip-freeze capture of the old production image: 6 direct pins disagree with requirements.txt (jsonschema absent, PyJWT 2.13.0 vs 2.15.0, tiktoken absent, h2 4.1.0 vs 4.4.1, azure-monitor-opentelemetry and opentelemetry-instrumentation-fastapi absent) and it lists pytest 9.0.3 and pytest-asyncio 1.3.0 (test-only since the requirements-dev split)",
+   "fix_commit": "",
+   "test": "",
+   "fail_before": "measured on HEAD: requirements.txt vs requirements.lock: jsonschema 4.26.0 (absent), PyJWT 2.15.0 (2.13.0), tiktoken 0.14.0 (absent), h2 4.4.1 (4.1.0), azure-monitor-opentelemetry 1.8.9 (absent), opentelemetry-instrumentation-fastapi 0.64b0 (absent); lock also lists pytest 9.0.3, pytest-asyncio 1.3.0",
+   "pass_after": "",
+   "note": "Regeneration requires building the image and running pip freeze inside it (Docker is excluded in this wave; the local interpreter differs from the pins, so a local freeze would be a fabricated record). Deploy step: rebuild the image from requirements.txt and recapture."
+  },
+  {
+   "ids": [
+    "NEVER-FAIL-TRANSIENT"
+   ],
+   "status": "ELIMINATED",
+   "root": "Owner decision 2026-10-04 'Nothing should be failed in rehab generation'. Root: a job ended by a transient cause was terminal `failed` and only the doctor's /retry (max 2) resumed it, and the five-request cap counted the job's whole life (call_recorder._insert_pending count; worker._prior_physical_calls), so an outage that spent five requests ended every later attempt PHYSICAL_CALL_CAP_REACHED. Fixed (jobs/ai_service_wait.py): the external/transient paths c1-c16 (c17 removed upstream with the consent gate) return the job to status `queued`, progress_step `waiting_for_ai_service`, event `waiting_for_ai_service` meta {code, wait, retry_at, call_floor, stopped_at_step, reset_calls, abandoned_dispatches}; the dispatcher's poll claims it after a 15 s -> 300 s backoff (any process: retry_at on the durable event); the next attempt adopts every completed call (failed calls and their retry claims reset, completed calls and registry snapshots kept); an uncertain dispatch is waited out to its in-flight window, then recorded abandoned with its possible cost and sent once; the cap counts from the latest wait's call floor; the durable spend reservation stays the absolute bound; ERROR operator alert from the 6th consecutive wait. Non-transient causes (clinical, privacy, contract, truncation at the limit, local runtime) unchanged.",
+   "fix_commit": "c8a94d5",
+   "test": "tests/features/plan_generation/jobs/test_an_ai_service_outage_waits_and_resumes.py",
+   "fail_before": "99b36d5 (parent of c8a94d5) with HEAD test copied in: 9 failed (1d34d96: 9 failed)",
+   "pass_after": "HEAD: 9 passed",
+   "note": "Stable names for other waves: status `queued`, progress_step and event type `waiting_for_ai_service`, SqlJobRepo.wait_for_ai_service(job_id, code), ai_service_wait.is_transient(code, exc), ai_service_wait.move_to_waiting(db, job_id, code, from_statuses, guard). Proven on the real worker over SQLite with a virtual clock: provider 503 on authoring for 1 and 3 attempts then back -> succeeded, each logical call completed once, assess answered once, 3 + 2N requests over the job (cap per attempt), never `failed`; an attempt whose author outlasts the 240 s clock waits, the next delivers; 429, per-call timeout, degenerate stream, evidence source outage each wait then deliver; an orphan out of claims (c13) waits; a waiting job is not offered before its backoff. Mutations: refusing to wait on the deadline/timeout codes (job failed at 240 s) -> 3 failed; lifetime request cap restored in call_recorder -> 1 failed. Pinning tests updated with reasons: test_recovery.py, test_job_restart_durability.py, test_recovery_is_guarded_isolated_and_audited.py, test_worker.py (watchdog, ledger write), test_runtime_failure_restart_privacy.py, test_recovery_cannot_overwrite_a_finished_job.py, test_the_call_cap_fails_closed_on_a_database_error.py, test_three_request_job_budget.py, test_progress_vocabulary_is_c3.py. call_recorder.py and call_ledger.py touched minimally (call_floor), owned by the registry/media agent. 4-language copy: preview/web progress.step.waitingForAiService (en, ru, uz, uz-Cyrl); preview vitest not run (no node_modules)."
+  }
+ ]
+}

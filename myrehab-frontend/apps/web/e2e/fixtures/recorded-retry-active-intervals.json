@@ -1,0 +1,183 @@
+{
+  "status": "failed",
+  "clinical_stages": [
+    {
+      "id": "prepare_case",
+      "state": "done",
+      "started_at": "2026-09-24T07:01:28.611382Z",
+      "completed_at": "2026-09-24T07:01:28.622771Z",
+      "active_intervals": [
+        {
+          "started_at": "2026-09-24T07:01:28.611382Z",
+          "completed_at": "2026-09-24T07:01:28.622771Z",
+          "state": "done",
+          "start_event_id": 661,
+          "end_event_id": 662
+        }
+      ],
+      "timing_complete": true,
+      "active_seconds": 0.011389
+    },
+    {
+      "id": "assess_patient_context",
+      "state": "done",
+      "started_at": "2026-09-24T07:01:28.622777Z",
+      "completed_at": "2026-09-24T07:02:12.839846Z",
+      "active_intervals": [
+        {
+          "started_at": "2026-09-24T07:01:28.622777Z",
+          "completed_at": "2026-09-24T07:02:12.839846Z",
+          "state": "done",
+          "start_event_id": 663,
+          "end_event_id": 664
+        }
+      ],
+      "timing_complete": true,
+      "active_seconds": 44.217069
+    },
+    {
+      "id": "check_readiness",
+      "state": "done",
+      "started_at": "2026-09-24T07:02:12.839852Z",
+      "completed_at": "2026-09-24T07:02:12.950102Z",
+      "active_intervals": [
+        {
+          "started_at": "2026-09-24T07:02:12.839852Z",
+          "completed_at": "2026-09-24T07:02:12.950102Z",
+          "state": "done",
+          "start_event_id": 665,
+          "end_event_id": 666
+        }
+      ],
+      "timing_complete": true,
+      "active_seconds": 0.11025
+    },
+    {
+      "id": "match_exercises",
+      "state": "done",
+      "started_at": "2026-09-24T07:02:12.950103Z",
+      "completed_at": "2026-09-24T07:02:12.987574Z",
+      "active_intervals": [
+        {
+          "started_at": "2026-09-24T07:02:12.950103Z",
+          "completed_at": "2026-09-24T07:02:12.987574Z",
+          "state": "done",
+          "start_event_id": 667,
+          "end_event_id": 668
+        }
+      ],
+      "timing_complete": true,
+      "active_seconds": 0.037471
+    },
+    {
+      "id": "retrieve_evidence",
+      "state": "done",
+      "started_at": "2026-09-24T07:02:12.987576Z",
+      "completed_at": "2026-09-24T07:02:23.924205Z",
+      "active_intervals": [
+        {
+          "started_at": "2026-09-24T07:02:12.987576Z",
+          "completed_at": "2026-09-24T07:02:23.924205Z",
+          "state": "done",
+          "start_event_id": 669,
+          "end_event_id": 670
+        }
+      ],
+      "timing_complete": true,
+      "active_seconds": 10.936629
+    },
+    {
+      "id": "author_grounded_rehabilitation_plan",
+      "state": "done",
+      "started_at": "2026-09-24T07:02:23.924206Z",
+      "completed_at": "2026-09-24T07:04:32.020579Z",
+      "active_intervals": [
+        {
+          "started_at": "2026-09-24T07:02:23.924206Z",
+          "completed_at": "2026-09-24T07:04:32.020579Z",
+          "state": "done",
+          "start_event_id": 671,
+          "end_event_id": 672
+        }
+      ],
+      "timing_complete": true,
+      "active_seconds": 128.096373
+    },
+    {
+      "id": "validate_prescriptions",
+      "state": "done",
+      "started_at": "2026-09-24T07:04:32.020582Z",
+      "completed_at": "2026-09-24T07:04:32.026402Z",
+      "active_intervals": [
+        {
+          "started_at": "2026-09-24T07:04:32.020582Z",
+          "completed_at": "2026-09-24T07:04:32.026402Z",
+          "state": "done",
+          "start_event_id": 673,
+          "end_event_id": 674
+        }
+      ],
+      "timing_complete": true,
+      "active_seconds": 0.00582
+    },
+    {
+      "id": "verify_complete_artifact",
+      "state": "done",
+      "started_at": "2026-09-24T07:04:32.026405Z",
+      "completed_at": "2026-09-24T07:48:04.003931Z",
+      "active_intervals": [
+        {
+          "started_at": "2026-09-24T07:04:32.026405Z",
+          "completed_at": "2026-09-24T07:07:00.293604Z",
+          "state": "failed",
+          "start_event_id": 675,
+          "end_event_id": 676
+        },
+        {
+          "started_at": "2026-09-24T07:46:45.327563Z",
+          "completed_at": "2026-09-24T07:48:04.003931Z",
+          "state": "done",
+          "start_event_id": 776,
+          "end_event_id": 777
+        }
+      ],
+      "timing_complete": true,
+      "active_seconds": 226.943567
+    },
+    {
+      "id": "bind_demonstrations",
+      "state": "failed",
+      "started_at": "2026-09-24T07:48:04.003934Z",
+      "completed_at": "2026-09-24T07:48:04.018680Z",
+      "active_intervals": [
+        {
+          "started_at": "2026-09-24T07:48:04.003934Z",
+          "completed_at": "2026-09-24T07:48:04.018680Z",
+          "state": "failed",
+          "start_event_id": 778,
+          "end_event_id": 779
+        }
+      ],
+      "timing_complete": true,
+      "active_seconds": 0.014746
+    },
+    {
+      "id": "prepare_review",
+      "state": "pending",
+      "started_at": null,
+      "completed_at": null,
+      "active_intervals": [],
+      "timing_complete": true,
+      "active_seconds": null
+    }
+  ],
+  "progress_step": "bind_demonstrations",
+  "completed_at": "2026-09-24T07:48:04.006518+00:00",
+  "created_at": "2026-09-24T07:01:28.459903+00:00",
+  "started_at": "2026-09-24T07:46:45.084855+00:00",
+  "attempt_count": 2,
+  "retryable": false,
+  "error_code": "CANDIDATE_TECHNICAL_FAILURE:registry_binding_missing",
+  "failure_class": "validation",
+  "outcome_kind": "technical"
+}

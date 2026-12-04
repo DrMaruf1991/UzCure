@@ -1,0 +1,46 @@
+meta {
+  name: Sync Pull
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/api/sync/pull
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "last_version": 0,
+    "tables": [
+      "daily_tasks",
+      "rehab_plans"
+    ],
+    "limit": 200
+  }
+}
+
+docs {
+  # Sync Pull
+
+  `POST /api/sync/pull`
+
+  Pull changes since last_version.
+  Returns delta changes ordered by version.
+
+  | | |
+  |---|---|
+  | App | `shared` |
+  | Role required | `authenticated` |
+  | Auth | Bearer `{{accessToken}}` - whichever role signed in last |
+  | Route group | `device_sync` |
+  | Rollout | `disabled` - reviewed and mounted, but NOT cleared for client rollout. It answers if you call it -- confirm with the backend team before shipping a screen on it. |
+
+  **Retry (safe_client_retry).** Safe to retry on timeout or 5xx with exponential backoff. Nothing changes server-side.
+
+  ## Responses
+  - `200` Successful Response
+  - `422` Validation Error
+
+}

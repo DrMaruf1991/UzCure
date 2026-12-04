@@ -1,0 +1,45 @@
+meta {
+  name: Patient emergency alert fires tier 1 push to assigned doctor
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/api/patient/emergency-alert
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{patientAccessToken}}
+}
+
+body:json {
+  {
+    "type": "panic",
+    "note": "<string>"
+  }
+}
+
+docs {
+  # Patient emergency alert — fires tier 1 push to assigned doctor
+
+  `POST /api/patient/emergency-alert`
+
+  | | |
+  |---|---|
+  | App | `patient` |
+  | Role required | `patient` |
+  | Auth | Bearer `{{patientAccessToken}}` |
+  | Route group | `patient_write` |
+  | Rollout | `disabled` - reviewed and mounted, but NOT cleared for client rollout. It answers if you call it -- confirm with the backend team before shipping a screen on it. |
+
+  **Retry (requires_idempotency_key).** Repeating the call can create a DUPLICATE row. The server does not de-duplicate these today, so never retry automatically -- surface the failure and let the person decide.
+
+  **Background work.** Depends on `notification_delivery`. A 2xx means the request was accepted, not that the push was delivered.
+
+  ## Responses
+  - `200` Successful Response
+  - `422` Validation Error
+
+}

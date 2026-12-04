@@ -1,0 +1,189 @@
+{
+  "job_id": "415bf7107a0d4d39b749d765532282f8",
+  "observed_at": "2026-09-24 09:46:16.759247+00:00",
+  "attempt_no": 1,
+  "rows": [
+    {
+      "id": 249,
+      "attempt_no": 1,
+      "stage": "assess_patient_context",
+      "outcome": "completed",
+      "model": "gpt-5.6-luna",
+      "input_tokens": 9020,
+      "output_tokens": 6056,
+      "cached_tokens": 4710,
+      "reasoning_tokens": 705,
+      "latency_ms": 59728,
+      "estimated_cost_usd": "0.008223"
+    },
+    {
+      "id": 250,
+      "attempt_no": 1,
+      "stage": "author_grounded_rehabilitation_plan",
+      "outcome": "completed",
+      "model": "gpt-5.6-terra",
+      "input_tokens": 28925,
+      "output_tokens": 13422,
+      "cached_tokens": 0,
+      "reasoning_tokens": 5178,
+      "latency_ms": 189325,
+      "estimated_cost_usd": "0.218914"
+    },
+    {
+      "id": 251,
+      "attempt_no": 1,
+      "stage": "verify_complete_artifact",
+      "outcome": "completed",
+      "model": "gpt-5.6-terra",
+      "input_tokens": 21927,
+      "output_tokens": 8392,
+      "cached_tokens": 2197,
+      "reasoning_tokens": 3408,
+      "latency_ms": 82042,
+      "estimated_cost_usd": "0.140603"
+    },
+    {
+      "id": 252,
+      "attempt_no": 1,
+      "stage": "repair_rejected_artifact_paths",
+      "outcome": "completed",
+      "model": "gpt-5.6-terra",
+      "input_tokens": 16278,
+      "output_tokens": 403,
+      "cached_tokens": 1450,
+      "reasoning_tokens": 177,
+      "latency_ms": 5929,
+      "estimated_cost_usd": "0.034782"
+    },
+    {
+      "id": 253,
+      "attempt_no": 1,
+      "stage": "recheck_repaired_artifact_paths",
+      "outcome": "completed",
+      "model": "gpt-5.6-terra",
+      "input_tokens": 14161,
+      "output_tokens": 1030,
+      "cached_tokens": 2197,
+      "reasoning_tokens": 595,
+      "latency_ms": 15451,
+      "estimated_cost_usd": "0.036727"
+    }
+  ],
+  "prior_stages": {
+    "assess_patient_context": {
+      "calls": 1,
+      "input_tokens": 9020,
+      "output_tokens": 6056,
+      "cache_read_tokens": 4710,
+      "reasoning_tokens": 705,
+      "latency_ms": 59728,
+      "estimated_cost_usd": 0.008223,
+      "physical_calls": 1,
+      "unknown_usage_calls": 0,
+      "cost_is_partial": false,
+      "aborted_calls": 0,
+      "ledger_snapshot_complete": true
+    },
+    "author_grounded_rehabilitation_plan": {
+      "calls": 1,
+      "input_tokens": 28925,
+      "output_tokens": 13422,
+      "cache_read_tokens": 0,
+      "reasoning_tokens": 5178,
+      "latency_ms": 189325,
+      "estimated_cost_usd": 0.218914,
+      "physical_calls": 1,
+      "unknown_usage_calls": 0,
+      "cost_is_partial": false,
+      "aborted_calls": 0,
+      "ledger_snapshot_complete": true
+    },
+    "verify_complete_artifact": {
+      "calls": 1,
+      "input_tokens": 21927,
+      "output_tokens": 8392,
+      "cache_read_tokens": 2197,
+      "reasoning_tokens": 3408,
+      "latency_ms": 82042,
+      "estimated_cost_usd": 0.140603,
+      "physical_calls": 1,
+      "unknown_usage_calls": 0,
+      "cost_is_partial": false,
+      "aborted_calls": 0,
+      "ledger_snapshot_complete": true
+    },
+    "repair_rejected_artifact_paths": {
+      "calls": 1,
+      "input_tokens": 16278,
+      "output_tokens": 403,
+      "cache_read_tokens": 1450,
+      "reasoning_tokens": 177,
+      "latency_ms": 5929,
+      "estimated_cost_usd": 0.034782,
+      "physical_calls": 1,
+      "unknown_usage_calls": 0,
+      "cost_is_partial": false,
+      "aborted_calls": 0,
+      "ledger_snapshot_complete": true
+    },
+    "recheck_repaired_artifact_paths": {
+      "calls": 1,
+      "input_tokens": 14161,
+      "output_tokens": 1030,
+      "cache_read_tokens": 2197,
+      "reasoning_tokens": 595,
+      "latency_ms": 15451,
+      "estimated_cost_usd": 0.036727,
+      "physical_calls": 1,
+      "unknown_usage_calls": 0,
+      "cost_is_partial": false,
+      "aborted_calls": 0,
+      "ledger_snapshot_complete": true
+    },
+    "unattributed": {
+      "calls": 0,
+      "aborted_calls": 0,
+      "physical_calls": 0,
+      "unknown_usage_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cache_read_tokens": 0,
+      "reasoning_tokens": 0,
+      "latency_ms": 0,
+      "estimated_cost_usd": 1e-06,
+      "cost_is_partial": true,
+      "ledger_coverage_incomplete": true,
+      "ledger_snapshot_complete": false
+    }
+  },
+  "prior_totals": {
+    "input_tokens": 90311,
+    "output_tokens": 29303,
+    "cache_read_tokens": 10554,
+    "estimated_cost_usd": "0.4393",
+    "model_route": "gpt-5.6-luna -> gpt-5.6-terra"
+  },
+  "deployed_pricing_reconstruction": [
+    {
+      "id": 249,
+      "raw_cost": 0.008223399999999999
+    },
+    {
+      "id": 250,
+      "raw_cost": 0.218914
+    },
+    {
+      "id": 251,
+      "raw_cost": 0.1406034
+    },
+    {
+      "id": 252,
+      "raw_cost": 0.034781999999999993
+    },
+    {
+      "id": 253,
+      "raw_cost": 0.0367274
+    }
+  ],
+  "provenance": "READ ONLY staging database; raw cost is explicit deployed-pricing reconstruction, not original raw provider response precision"
+}

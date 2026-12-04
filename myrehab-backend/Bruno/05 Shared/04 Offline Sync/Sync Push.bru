@@ -1,0 +1,51 @@
+meta {
+  name: Sync Push
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/api/sync/push
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "items": [
+      {
+        "table_name": "<Table Name>",
+        "record_id": 1,
+        "operation": "<Operation>",
+        "data": {},
+        "client_timestamp": "<Client Timestamp>"
+      }
+    ],
+    "device_id": "<Device Id>"
+  }
+}
+
+docs {
+  # Sync Push
+
+  `POST /api/sync/push`
+
+  Push offline changes to server.
+  Server wins for clinical data (plans, safety).
+  Merge for patient-entered data (tasks, feedback).
+
+  | | |
+  |---|---|
+  | App | `shared` |
+  | Role required | `authenticated` |
+  | Auth | Bearer `{{accessToken}}` - whichever role signed in last |
+  | Route group | `device_sync` |
+  | Rollout | `disabled` - reviewed and mounted, but NOT cleared for client rollout. It answers if you call it -- confirm with the backend team before shipping a screen on it. |
+
+  **Retry (requires_idempotency_key).** Repeating the call can create a DUPLICATE row. The server does not de-duplicate these today, so never retry automatically -- surface the failure and let the person decide.
+
+  ## Responses
+  - `200` Successful Response
+  - `422` Validation Error
+
+}

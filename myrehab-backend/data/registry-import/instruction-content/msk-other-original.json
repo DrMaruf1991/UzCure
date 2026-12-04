@@ -1,0 +1,1148 @@
+{
+  "schema_version": 1,
+  "source_file": "work/translation-batch-msk-other-original.json",
+  "records": [
+    {
+      "exercise_id": "RHEUM_VASCULITIS_001",
+      "canonical_name": "Exercise Program (Vasculitis — Remission Phase)",
+      "source_file": "app\\services\\registries\\rheumatology_registry.py",
+      "source_line": 647,
+      "clinical_representation": {
+        "source_precautions": [
+          "Only during remission or low-disease activity",
+          "Address steroid myopathy and deconditioning",
+          "Moderate aerobic + progressive resistance",
+          "Monitor for relapse signs: new symptoms, fatigue spikes"
+        ],
+        "source_contraindications": [
+          "Active vasculitis flare",
+          "Uncontrolled organ involvement"
+        ],
+        "source_default_dosage": {
+          "sets": 1,
+          "reps": "20-30 min aerobic + 15-20 min strength",
+          "hold_seconds": 0,
+          "frequency": "3x/week"
+        },
+        "canonical_instruction_en": "Exercise only in remission or low disease activity after your team confirms organ involvement is controlled. Begin the prescribed aerobic component with a short level walk at a comfortable pace; alternate with rests. Add the individually taught strengthening exercises. Stop and contact the team for new symptoms or an unusual fatigue increase; do not exercise through a vasculitis flare.",
+        "source_metadata_status": "Historical source dosage/precautions retained for provenance, not an individualized prescription; reconciliation governs corrected instruction content."
+      },
+      "instructions": {
+        "en": "Exercise only in remission or low disease activity after your team confirms organ involvement is controlled. Begin the prescribed aerobic component with a short level walk at a comfortable pace; alternate with rests. Add the individually taught strengthening exercises. Stop and contact the team for new symptoms or an unusual fatigue increase; do not exercise through a vasculitis flare.",
+        "ru": "Упражняйтесь только в ремиссии или при низкой активности после подтверждения командой контроля поражения органов. Начните назначенную аэробную часть с короткой прогулки по ровной поверхности в комфортном темпе, чередуя с отдыхом. Добавьте индивидуально обученные укрепляющие упражнения. При новых симптомах или необычном усилении усталости остановитесь и свяжитесь с командой; не тренируйтесь через обострение васкулита.",
+        "uz-Latn": "Faqat remissiya yoki kasallik faolligi past bo'lganda, jamoa a'zolar zararlanishi nazoratdaligini tasdiqlagach mashq qiling. Buyurilgan aerob qismni tekis joyda qulay sur'atdagi qisqa yurishdan boshlang, dam bilan almashtiring. Individual o'rgatilgan kuchaytirish mashqlarini qo'shing. Yangi alomat yoki noodatiy charchoq kuchayishida to'xtab, jamoaga murojaat qiling; vaskulit zo'rayishini yengib mashq qilmang.",
+        "uz-Cyrl": "Фақат ремиссия ёки касаллик фаоллиги паст бўлганда, жамоа аъзолар зарарланиши назоратдалигини тасдиқлагач машқ қилинг. Буюрилган аэроб қисмни текис жойда қулай суръатдаги қисқа юришдан бошланг, дам билан алмаштиринг. Индивидуал ўргатилган кучайтириш машқларини қўшинг. Янги аломат ёки ноодатий чарчоқ кучайишида тўхтаб, жамоага мурожаат қилинг; васкулит зўрайишини енгиб машқ қилманг."
+      },
+      "evidence": [
+        {
+          "url": "https://www.ouh.nhs.uk/media/jhgdxlgf/110776vasculitis.pdf",
+          "supports": "Exercise in vasculitis with original disease and organ restrictions retained."
+        }
+      ]
+    },
+    {
+      "exercise_id": "RHEUM_AQUA_008",
+      "canonical_name": "Aquatic Therapy - Warm Pool RA",
+      "source_file": "app\\services\\registries\\rheumatology_registry.py",
+      "source_line": 806,
+      "clinical_representation": {
+        "source_precautions": [],
+        "source_contraindications": [
+          "Open wounds",
+          "Active vasculitis"
+        ],
+        "source_default_dosage": {
+          "duration_minutes": 30,
+          "frequency": "2-3x weekly"
+        },
+        "canonical_instruction_en": "After pool screening, enter using the approved rail or hoist. Start with gentle walking in the depth chosen by your physiotherapist, then perform the joint movements taught for you without forcing painful joints. Rest between activities and leave if unwell or overheated. Do not attend with open wounds or active vasculitis.",
+        "source_metadata_status": "Historical source dosage/precautions retained for provenance, not an individualized prescription; reconciliation governs corrected instruction content."
+      },
+      "instructions": {
+        "en": "After pool screening, enter using the approved rail or hoist. Start with gentle walking in the depth chosen by your physiotherapist, then perform the joint movements taught for you without forcing painful joints. Rest between activities and leave if unwell or overheated. Do not attend with open wounds or active vasculitis.",
+        "ru": "После проверки допуска в бассейн входите с разрешённым поручнем или подъёмником. Начните с мягкой ходьбы на выбранной физиотерапевтом глубине, затем выполняйте обученные суставные движения, не форсируя болезненные суставы. Отдыхайте между заданиями и выйдите при недомогании или перегреве. Не посещайте бассейн с открытыми ранами или активным васкулитом.",
+        "uz-Latn": "Hovuzga kirish uchun tekshiruvdan keyin ruxsat etilgan tutqich yoki ko'targichdan foydalaning. Fizioterapevt tanlagan chuqurlikda yengil yurishdan boshlang, so'ng og'riqli bo'g'imlarni zo'rlamasdan sizga o'rgatilgan bo'g'im harakatlarini bajaring. Faoliyatlar orasida dam oling, holsizlik yoki qizib ketishda chiqing. Ochiq yara yoki faol vaskulit bilan qatnashmang.",
+        "uz-Cyrl": "Ҳовузга кириш учун текширувдан кейин рухсат этилган тутқич ёки кўтаргичдан фойдаланинг. Физиотерапевт танлаган чуқурликда енгил юришдан бошланг, сўнг оғриқли бўғимларни зўрламасдан сизга ўргатилган бўғим ҳаракатларини бажаринг. Фаолиятлар орасида дам олинг, ҳолсизлик ёки қизиб кетишда чиқинг. Очиқ яра ёки фаол васкулит билан қатнашманг."
+      },
+      "evidence": [
+        {
+          "url": "https://www.worcsacute.nhs.uk/documents/documents/patient-information-leaflets-a-z/hydrotherapy/?layout=file",
+          "supports": "Aquatic rehabilitation; registry contraindications preserved."
+        }
+      ]
+    },
+    {
+      "exercise_id": "BURN_RESIST_BAND_011",
+      "canonical_name": "Resistance Band Elbow Flexion/Extension",
+      "source_file": "app\\services\\registries\\burns_registry.py",
+      "source_line": 307,
+      "clinical_representation": {
+        "source_precautions": [],
+        "source_contraindications": [
+          "Acute graft area"
+        ],
+        "source_default_dosage": {
+          "sets": 2,
+          "reps": 10,
+          "frequency": "daily"
+        },
+        "canonical_instruction_en": "After the burns team clears resistance, use the prescribed band. For bending, secure it under your foot and lift your hand while keeping the elbow beside you; lower slowly. For straightening, hold the band at chest height with the other hand and press the working hand down. Do not load a fresh graft.",
+        "source_metadata_status": "Historical source dosage/precautions retained for provenance, not an individualized prescription; reconciliation governs corrected instruction content."
+      },
+      "instructions": {
+        "en": "After the burns team clears resistance, use the prescribed band. For bending, secure it under your foot and lift your hand while keeping the elbow beside you; lower slowly. For straightening, hold the band at chest height with the other hand and press the working hand down. Do not load a fresh graft.",
+        "ru": "После разрешения ожоговой команды используйте назначенную ленту. Для сгибания закрепите её под стопой и поднимите кисть, удерживая локоть у туловища; медленно опустите. Для разгибания удерживайте ленту другой рукой на уровне груди и опускайте рабочую кисть вниз. Не нагружайте свежий трансплантат.",
+        "uz-Latn": "Kuyish bo'yicha jamoa qarshilikka ruxsat bergach, buyurilgan lentadan foydalaning. Bukishda uni oyoq ostida mahkamlab, tirsakni yoningizda tutgan holda qo'lni ko'taring; asta tushiring. Yozishda lentani boshqa qo'l bilan ko'krak balandligida ushlab, ishlayotgan qo'lni pastga bosing. Yangi ko'chirilgan teriga yuk bermang.",
+        "uz-Cyrl": "Куйиш бўйича жамоа қаршиликка рухсат бергач, буюрилган лентадан фойдаланинг. Букишда уни оёқ остида маҳкамлаб, тирсакни ёнингизда тутган ҳолда қўлни кўтаринг; аста туширинг. Ёзишда лентани бошқа қўл билан кўкрак баландлигида ушлаб, ишлаётган қўлни пастга босинг. Янги кўчирилган терига юк берманг."
+      },
+      "evidence": [
+        {
+          "url": "https://www.cuh.nhs.uk/patient-information/elbow-and-wrist-strengthening-exercises/",
+          "supports": "Procedure; registry contraindications preserved."
+        }
+      ]
+    },
+    {
+      "exercise_id": "BURN_SCAR_STRETCH_008",
+      "canonical_name": "Sustained Scar Stretch - Shoulder Flexion",
+      "source_file": "app\\services\\registries\\burns_registry.py",
+      "source_line": 247,
+      "clinical_representation": {
+        "source_precautions": [],
+        "source_contraindications": [
+          "Unstable graft",
+          "Exposed tendons"
+        ],
+        "source_default_dosage": {
+          "sets": 3,
+          "reps": 5,
+          "hold_seconds": 30,
+          "frequency": "2-3x daily"
+        },
+        "canonical_instruction_en": "After your therapist confirms the graft is stable, sit or stand upright. Raise the affected arm forward and overhead with the elbow straight until a tolerable stretch is felt. Keep your back from arching, hold as prescribed and lower gently. Do not stretch an unstable graft or exposed tendon.",
+        "source_metadata_status": "Historical source dosage/precautions retained for provenance, not an individualized prescription; reconciliation governs corrected instruction content."
+      },
+      "instructions": {
+        "en": "After your therapist confirms the graft is stable, sit or stand upright. Raise the affected arm forward and overhead with the elbow straight until a tolerable stretch is felt. Keep your back from arching, hold as prescribed and lower gently. Do not stretch an unstable graft or exposed tendon.",
+        "ru": "После подтверждения терапевтом стабильности трансплантата сядьте или встаньте прямо. Поднимайте поражённую руку вперёд и над головой с прямым локтем до переносимого растяжения. Не прогибайте спину, удерживайте назначенное время и мягко опустите. Не растягивайте нестабильный трансплантат или обнажённое сухожилие.",
+        "uz-Latn": "Terapevt ko'chirilgan teri mustahkamligini tasdiqlagach, tik o'tiring yoki turing. Zararlangan qo'lni tirsakni to'g'ri tutib oldinga va bosh ustiga ko'taring, ko'tara oladigan cho'zilishgacha boring. Belni qayirmang, buyurilgan vaqt ushlab, muloyim tushiring. Mustahkamlanmagan ko'chirilgan teri yoki ochilib qolgan payni cho'zmang.",
+        "uz-Cyrl": "Терапевт кўчирилган тери мустаҳкамлигини тасдиқлагач, тик ўтиринг ёки туринг. Зарарланган қўлни тирсакни тўғри тутиб олдинга ва бош устига кўтаринг, кўтара оладиган чўзилишгача боринг. Белни қайирманг, буюрилган вақт ушлаб, мулойим туширинг. Мустаҳкамланмаган кўчирилган тери ёки очилиб қолган пайни чўзманг."
+      },
+      "evidence": [
+        {
+          "url": "https://northern-burncare-network.nhs.uk/_common/getdocument?id=204401",
+          "supports": "Procedure; registry contraindications preserved."
+        }
+      ]
+    },
+    {
+      "exercise_id": "BURN_DIAPHRAGM_012",
+      "canonical_name": "Diaphragmatic Breathing with Chest Burns",
+      "source_file": "app\\services\\registries\\burns_registry.py",
+      "source_line": 327,
+      "clinical_representation": {
+        "source_precautions": [],
+        "source_contraindications": [
+          "Inhalation injury acute phase"
+        ],
+        "source_default_dosage": {
+          "sets": 3,
+          "reps": 10,
+          "frequency": "3-5x daily"
+        },
+        "canonical_instruction_en": "When cleared by the burns team, sit supported and relax your shoulders. Breathe gently through your nose, allowing your abdomen to rise, then let the breath out without force. Keep breaths comfortable rather than very deep. Stop for dizziness, chest pain or worsening breathlessness. Do not use this exercise during acute inhalation injury.",
+        "source_metadata_status": "Historical source dosage/precautions retained for provenance, not an individualized prescription; reconciliation governs corrected instruction content."
+      },
+      "instructions": {
+        "en": "When cleared by the burns team, sit supported and relax your shoulders. Breathe gently through your nose, allowing your abdomen to rise, then let the breath out without force. Keep breaths comfortable rather than very deep. Stop for dizziness, chest pain or worsening breathlessness. Do not use this exercise during acute inhalation injury.",
+        "ru": "После разрешения ожоговой команды сядьте с опорой и расслабьте плечи. Мягко вдохните через нос, позволяя животу подняться, затем выдохните без усилия. Дышите комфортно, не делая чрезмерно глубоких вдохов. Прекратите при головокружении, боли в груди или нарастающей одышке. Не используйте упражнение при острой ингаляционной травме.",
+        "uz-Latn": "Kuyish bo'yicha jamoa ruxsat bergach, tayanchli o'tirib yelkalarni bo'shashtiring. Burundan yengil nafas olib, qorin ko'tarilishiga imkon bering, keyin zo'riqmasdan nafas chiqaring. Juda chuqur emas, qulay nafas oling. Bosh aylanishi, ko'krak og'rig'i yoki hansirash kuchayishida to'xtating. O'tkir inhalatsion shikastlanishda bu mashqni bajarmang.",
+        "uz-Cyrl": "Куйиш бўйича жамоа рухсат бергач, таянчли ўтириб елкаларни бўшаштиринг. Бурундан енгил нафас олиб, қорин кўтарилишига имкон беринг, кейин зўриқмасдан нафас чиқаринг. Жуда чуқур эмас, қулай нафас олинг. Бош айланиши, кўкрак оғриғи ёки ҳансираш кучайишида тўхтатинг. Ўткир инҳалацион шикастланишда бу машқни бажарманг."
+      },
+      "evidence": [
+        {
+          "url": "https://www.guysandstthomas.nhs.uk/health-information/abdominal-breathing",
+          "supports": "Procedure; registry contraindications preserved."
+        }
+      ]
+    },
+    {
+      "exercise_id": "BURN_HYDRO_010",
+      "canonical_name": "Hydrotherapy Pool Walking",
+      "source_file": "app\\services\\registries\\burns_registry.py",
+      "source_line": 287,
+      "clinical_representation": {
+        "source_precautions": [],
+        "source_contraindications": [
+          "Open wounds",
+          "Active infection"
+        ],
+        "source_default_dosage": {
+          "duration_minutes": 20,
+          "frequency": "3x weekly"
+        },
+        "canonical_instruction_en": "Enter the therapy pool by the approved steps or hoist with supervision. In the depth selected by your therapist, walk slowly forward, using the rail if needed, then turn carefully and return. Keep steps controlled and rest when tired. Do not enter with open wounds or active infection.",
+        "source_metadata_status": "Historical source dosage/precautions retained for provenance, not an individualized prescription; reconciliation governs corrected instruction content."
+      },
+      "instructions": {
+        "en": "Enter the therapy pool by the approved steps or hoist with supervision. In the depth selected by your therapist, walk slowly forward, using the rail if needed, then turn carefully and return. Keep steps controlled and rest when tired. Do not enter with open wounds or active infection.",
+        "ru": "Входите в лечебный бассейн по разрешённым ступеням или с подъёмником под наблюдением. На выбранной терапевтом глубине медленно идите вперёд, при необходимости держась за поручень, затем осторожно повернитесь и вернитесь. Контролируйте шаги и отдыхайте при усталости. Не входите с открытыми ранами или активной инфекцией.",
+        "uz-Latn": "Davolash hovuziga nazorat ostida ruxsat etilgan zinapoya yoki ko'targich orqali kiring. Terapevt tanlagan chuqurlikda, kerak bo'lsa tutqichdan ushlab, asta oldinga yuring, keyin ehtiyotkorlik bilan burilib qayting. Qadamlarni nazorat qiling va charchaganda dam oling. Ochiq yara yoki faol infeksiya bilan hovuzga kirmang.",
+        "uz-Cyrl": "Даволаш ҳовузига назорат остида рухсат этилган зинапоя ёки кўтаргич орқали киринг. Терапевт танлаган чуқурликда, керак бўлса тутқичдан ушлаб, аста олдинга юринг, кейин эҳтиёткорлик билан бурилиб қайтинг. Қадамларни назорат қилинг ва чарчаганда дам олинг. Очиқ яра ёки фаол инфекция билан ҳовузга кирманг."
+      },
+      "evidence": [
+        {
+          "url": "https://www.uhd.nhs.uk/services/therapy-services/hydrotherapy",
+          "supports": "Procedure; original contraindications retained."
+        }
+      ]
+    },
+    {
+      "exercise_id": "BURN_PRESSURE_WALK_009",
+      "canonical_name": "Pressure Garment Tolerance Walking",
+      "source_file": "app\\services\\registries\\burns_registry.py",
+      "source_line": 267,
+      "clinical_representation": {
+        "source_precautions": [],
+        "source_contraindications": [
+          "Open wounds under garment"
+        ],
+        "source_default_dosage": {
+          "duration_minutes": 15,
+          "frequency": "2x daily, increasing tolerance"
+        },
+        "canonical_instruction_en": "Put on the fitted pressure garment as your burns therapist taught, with no folds or rolled edges. Walk a short comfortable route and inspect the skin afterwards. Increase wear and walking only according to your tolerance plan. Remove the garment and seek advice for numbness, colour change or skin damage. Do not use over open wounds.",
+        "source_metadata_status": "Historical source dosage/precautions retained for provenance, not an individualized prescription; reconciliation governs corrected instruction content."
+      },
+      "instructions": {
+        "en": "Put on the fitted pressure garment as your burns therapist taught, with no folds or rolled edges. Walk a short comfortable route and inspect the skin afterwards. Increase wear and walking only according to your tolerance plan. Remove the garment and seek advice for numbness, colour change or skin damage. Do not use over open wounds.",
+        "ru": "Наденьте подобранное компрессионное изделие, как обучил ожоговый терапевт, без складок и закрученных краёв. Пройдите короткий комфортный маршрут и затем осмотрите кожу. Увеличивайте время ношения и ходьбы только по плану переносимости. Снимите изделие и обратитесь за советом при онемении, изменении цвета или повреждении кожи. Не используйте поверх открытых ран.",
+        "uz-Latn": "Kuyish terapevti o'rgatganidek, moslangan bosim kiyimini burmalarsiz va qayrilgan chetlarsiz kiying. Qisqa, qulay yo'ldan yurib, keyin terini tekshiring. Kiyish va yurish vaqtini faqat ko'tara olish rejangiz bo'yicha oshiring. Uvishish, rang o'zgarishi yoki teri shikastlanishida kiyimni yechib, maslahat oling. Ochiq yara ustidan ishlatmang.",
+        "uz-Cyrl": "Куйиш терапевти ўргатганидек, мосланган босим кийимини бурмаларсиз ва қайрилган четларсиз кийинг. Қисқа, қулай йўлдан юриб, кейин терини текширинг. Кийиш ва юриш вақтини фақат кўтара олиш режангиз бўйича оширинг. Увишиш, ранг ўзгариши ёки тери шикастланишида кийимни ечиб, маслаҳат олинг. Очиқ яра устидан ишлатманг."
+      },
+      "evidence": [
+        {
+          "url": "https://www.chelwest.nhs.uk/your-visit/patient-leaflets/burns/pressure-garments",
+          "supports": "Procedure; original contraindications retained."
+        }
+      ]
+    },
+    {
+      "exercise_id": "BURN_HAND_PUTTY_014",
+      "canonical_name": "Hand Intrinsic Exercises with Therapy Putty",
+      "source_file": "app\\services\\registries\\burns_registry.py",
+      "source_line": 367,
+      "clinical_representation": {
+        "source_precautions": [],
+        "source_contraindications": [
+          "Acute hand graft"
+        ],
+        "source_default_dosage": {
+          "sets": 2,
+          "reps": 10,
+          "frequency": "2-3x daily"
+        },
+        "canonical_instruction_en": "Use the putty resistance selected by your hand therapist after graft healing. Roll a short piece and place it between adjacent straight fingers. Gently squeeze the fingers together, then release; repeat between other finger pairs. Keep the wrist comfortable and stop for skin irritation or pain. Do not exercise an acute hand graft.",
+        "source_metadata_status": "Historical source dosage/precautions retained for provenance, not an individualized prescription; reconciliation governs corrected instruction content."
+      },
+      "instructions": {
+        "en": "Use the putty resistance selected by your hand therapist after graft healing. Roll a short piece and place it between adjacent straight fingers. Gently squeeze the fingers together, then release; repeat between other finger pairs. Keep the wrist comfortable and stop for skin irritation or pain. Do not exercise an acute hand graft.",
+        "ru": "После заживления трансплантата используйте пластичную массу сопротивления, выбранного кистевым терапевтом. Скатайте короткий валик и поместите между соседними прямыми пальцами. Мягко сожмите пальцы вместе и отпустите; повторите с другими парами. Держите запястье удобно и прекратите при раздражении кожи или боли. Не упражняйте свежий трансплантат кисти.",
+        "uz-Latn": "Ko'chirilgan teri bitgach, qo'l terapevti tanlagan qarshilikdagi mashq massasidan foydalaning. Qisqa bo'lakni valik qilib, yonma-yon to'g'ri barmoqlar orasiga qo'ying. Barmoqlarni muloyim birlashtirib siqing, keyin bo'shating; boshqa juftlarda takrorlang. Bilakni qulay tuting, teri ta'sirlanishi yoki og'riqda to'xtating. Qo'ldagi yangi ko'chirilgan terini mashq qildirmang.",
+        "uz-Cyrl": "Кўчирилган тери битгач, қўл терапевти танлаган қаршиликдаги машқ массасидан фойдаланинг. Қисқа бўлакни валик қилиб, ёнма-ён тўғри бармоқлар орасига қўйинг. Бармоқларни мулойим бирлаштириб сиқинг, кейин бўшатинг; бошқа жуфтларда такрорланг. Билакни қулай тутинг, тери таъсирланиши ёки оғриқда тўхтатинг. Қўлдаги янги кўчирилган терини машқ қилдирманг."
+      },
+      "evidence": [
+        {
+          "url": "https://www.guysandstthomas.nhs.uk/health-information/therapeutic-putty-exercises-hand-and-finger-strength",
+          "supports": "Procedure; original contraindications retained."
+        }
+      ]
+    },
+    {
+      "exercise_id": "BURN_SCAR_MASSAGE_013",
+      "canonical_name": "Scar Massage with Silicone",
+      "source_file": "app\\services\\registries\\burns_registry.py",
+      "source_line": 347,
+      "clinical_representation": {
+        "source_precautions": [],
+        "source_contraindications": [
+          "Open wound",
+          "Active infection"
+        ],
+        "source_default_dosage": {
+          "duration_minutes": 10,
+          "frequency": "2-3x daily for 12-18 months"
+        },
+        "canonical_instruction_en": "Treat only fully healed skin without infection. Massage the scar with the moisturiser and pressure taught by your therapist, using small circular movements. Remove excess cream before applying the prescribed silicone product according to its instructions; silicone gel is not automatically a massage lubricant. Stop for redness, bleeding or increased pain.",
+        "source_reconciliation": "Separate scar massage from silicone application; product-specific silicone instructions do not permit assuming all gels are massage lubricants.",
+        "source_metadata_status": "Historical source dosage/precautions retained for provenance, not an individualized prescription; reconciliation governs corrected instruction content."
+      },
+      "instructions": {
+        "en": "Treat only fully healed skin without infection. Massage the scar with the moisturiser and pressure taught by your therapist, using small circular movements. Remove excess cream before applying the prescribed silicone product according to its instructions; silicone gel is not automatically a massage lubricant. Stop for redness, bleeding or increased pain.",
+        "ru": "Обрабатывайте только полностью зажившую кожу без инфекции. Массируйте рубец небольшими круговыми движениями с увлажняющим средством и давлением, которым обучил терапевт. Удалите лишний крем перед нанесением назначенного силиконового средства по его инструкции; силиконовый гель не обязательно предназначен для массажа. Прекратите при покраснении, кровотечении или усилении боли.",
+        "uz-Latn": "Faqat to'liq bitgan, infeksiyasiz terini parvarish qiling. Terapevt o'rgatgan namlagich va bosim bilan chandiqni kichik aylana harakatlarda massaj qiling. Buyurilgan silikon vositasini o'z yo'riqnomasi bo'yicha surtishdan oldin ortiqcha kremni olib tashlang; silikon gel har doim ham massaj uchun mo'ljallanmagan. Qizarish, qonash yoki og'riq kuchayishida to'xtating.",
+        "uz-Cyrl": "Фақат тўлиқ битган, инфекциясиз терини парвариш қилинг. Терапевт ўргатган намлагич ва босим билан чандиқни кичик айлана ҳаракатларда массаж қилинг. Буюрилган силикон воситасини ўз йўриқномаси бўйича суртишдан олдин ортиқча кремни олиб ташланг; силикон гел ҳар доим ҳам массаж учун мўлжалланмаган. Қизариш, қонаш ёки оғриқ кучайишида тўхтатинг."
+      },
+      "evidence": [
+        {
+          "url": "https://www.chelwest.nhs.uk/your-visit/patient-leaflets/silicone-gel",
+          "supports": "Procedure with individualized progression."
+        }
+      ]
+    },
+    {
+      "exercise_id": "BURN_GRAFT_AMBULATION_015",
+      "canonical_name": "Progressive Ambulation Post-Graft",
+      "source_file": "app\\services\\registries\\burns_registry.py",
+      "source_line": 387,
+      "clinical_representation": {
+        "source_precautions": [],
+        "source_contraindications": [
+          "Graft failure",
+          "DVT"
+        ],
+        "source_default_dosage": {
+          "duration_minutes": 5,
+          "frequency": "2-3x daily, progress 5 min/week"
+        },
+        "canonical_instruction_en": "Start walking only when the surgical team confirms graft stability and permitted weight bearing. Use the prescribed dressing, compression and walking aid. Begin with a short level route under supervision and increase according to the graft's response and your plan. Stop for bleeding, graft disruption or new calf swelling. Do not walk with known graft failure or untreated deep-vein thrombosis.",
+        "source_reconciliation": "Replace automatic weekly walking increments with surgical graft-stability and permitted-weight-bearing plan; preserve graft failure and DVT exclusions.",
+        "source_metadata_status": "Historical source dosage/precautions retained for provenance, not an individualized prescription; reconciliation governs corrected instruction content."
+      },
+      "instructions": {
+        "en": "Start walking only when the surgical team confirms graft stability and permitted weight bearing. Use the prescribed dressing, compression and walking aid. Begin with a short level route under supervision and increase according to the graft's response and your plan. Stop for bleeding, graft disruption or new calf swelling. Do not walk with known graft failure or untreated deep-vein thrombosis.",
+        "ru": "Начинайте ходьбу только после подтверждения хирургом стабильности трансплантата и разрешённой нагрузки. Используйте назначенные повязку, компрессию и опору для ходьбы. Начните с короткого ровного маршрута под наблюдением и увеличивайте по реакции трансплантата и плану. Прекратите при кровотечении, нарушении целостности трансплантата или новом отёке голени. Не ходите при известном отторжении трансплантата или нелеченном тромбозе глубоких вен.",
+        "uz-Latn": "Faqat jarrohlik jamoasi ko'chirilgan teri mustahkamligi va ruxsat etilgan yukni tasdiqlagach yuring. Buyurilgan bog'lam, kompressiya va yurish tayanchidan foydalaning. Nazorat ostida qisqa, tekis yo'ldan boshlang, terining javobi va rejangiz bo'yicha oshiring. Qonash, ko'chirilgan teri buzilishi yoki boldirda yangi shish bo'lsa to'xtating. Ko'chirilgan teri tutmagani ma'lum bo'lsa yoki chuqur vena trombozi davolanmagan bo'lsa yurmang.",
+        "uz-Cyrl": "Фақат жарроҳлик жамоаси кўчирилган тери мустаҳкамлиги ва рухсат этилган юкни тасдиқлагач юринг. Буюрилган боғлам, компрессия ва юриш таянчидан фойдаланинг. Назорат остида қисқа, текис йўлдан бошланг, терининг жавоби ва режангиз бўйича оширинг. Қонаш, кўчирилган тери бузилиши ёки болдирда янги шиш бўлса тўхтатинг. Кўчирилган тери тутмагани маълум бўлса ёки чуқур вена тромбози даволанмаган бўлса юрманг."
+      },
+      "evidence": [
+        {
+          "url": "https://www.plymouthhospitals.nhs.uk/display-pil/pil-wider-excisionskin-grafts-and-donor-sites-4160",
+          "supports": "Procedure with individualized progression."
+        }
+      ]
+    },
+    {
+      "exercise_id": "RHEUM_TAI_CHI_009",
+      "canonical_name": "Gentle Tai Chi - Osteoarthritis",
+      "source_file": "app\\services\\registries\\rheumatology_registry.py",
+      "source_line": 826,
+      "clinical_representation": {
+        "source_precautions": [],
+        "source_contraindications": [
+          "Acute joint flare"
+        ],
+        "source_default_dosage": {
+          "duration_minutes": 30,
+          "frequency": "2-3x weekly"
+        },
+        "canonical_instruction_en": "Begin with the standing posture taught in your adapted tai chi class: feet hip-width apart, knees softly unlocked and weight spread evenly through both feet. Relax the shoulders and breathe normally. Follow the instructor's slow movements within comfortable joint ranges. Use support if needed and postpone during an acute joint flare.",
+        "source_metadata_status": "Historical source dosage/precautions retained for provenance, not an individualized prescription; reconciliation governs corrected instruction content."
+      },
+      "instructions": {
+        "en": "Begin with the standing posture taught in your adapted tai chi class: feet hip-width apart, knees softly unlocked and weight spread evenly through both feet. Relax the shoulders and breathe normally. Follow the instructor's slow movements within comfortable joint ranges. Use support if needed and postpone during an acute joint flare.",
+        "ru": "Начните со стойки, которой обучили на адаптированном занятии тай-чи: стопы на ширине таза, колени мягкие, не заблокированы, вес равномерно распределён по обеим стопам. Расслабьте плечи и дышите обычно. Следуйте медленным движениям инструктора в комфортном диапазоне суставов. При необходимости используйте опору; отложите занятие при остром обострении сустава.",
+        "uz-Latn": "Moslashtirilgan tay-chi darsida o'rgatilgan turish holatidan boshlang: oyoqlar tos kengligida, tizzalar qotirilmagan, vazn ikkala oyoq panjasiga teng taqsimlangan bo'lsin. Yelkalarni bo'shashtirib odatdagidek nafas oling. Yo'riqchining sekin harakatlarini bo'g'imlar uchun qulay oraliqda bajaring. Kerak bo'lsa tayanchdan foydalaning; bo'g'imning o'tkir zo'rayishida mashg'ulotni kechiktiring.",
+        "uz-Cyrl": "Мослаштирилган тай-чи дарсида ўргатилган туриш ҳолатидан бошланг: оёқлар тос кенглигида, тиззалар қотирилмаган, вазн иккала оёқ панжасига тенг тақсимланган бўлсин. Елкаларни бўшаштириб одатдагидек нафас олинг. Йўриқчининг секин ҳаракатларини бўғимлар учун қулай оралиқда бажаринг. Керак бўлса таянчдан фойдаланинг; бўғимнинг ўткир зўрайишида машғулотни кечиктиринг."
+      },
+      "evidence": [
+        {
+          "url": "https://www.cuh.nhs.uk/patient-information/myth-busting-about-posture-core-stability-and-lifting/",
+          "supports": "Procedure with individualized progression."
+        }
+      ]
+    },
+    {
+      "exercise_id": "RHEUM_RA_FLARE_001",
+      "canonical_name": "RA Flare Management Exercise Protocol",
+      "source_file": "app\\services\\registries\\rheumatology_registry.py",
+      "source_line": 224,
+      "clinical_representation": {
+        "source_precautions": [
+          "Gentle AROM only — no resistance during active flare",
+          "Isometrics at 30% MVC if tolerated",
+          "Reduce volume by 50-75% from baseline",
+          "Maintain daily motion to prevent stiffness, resume normal when flare resolves"
+        ],
+        "source_contraindications": [
+          "None (intensity adapted)"
+        ],
+        "source_default_dosage": {
+          "sets": 1,
+          "reps": "5-10 gentle AROM each joint",
+          "hold_seconds": 0,
+          "frequency": "2x daily during flare"
+        },
+        "canonical_instruction_en": "During a flare, reduce activity and alternate rest with gentle movement. Support the sore joint and slowly bend and straighten it within a comfortable range without added resistance. Avoid forcing a hot swollen joint. Contact your rheumatology team if the flare persists or worsens; resume strengthening gradually when it settles.",
+        "source_reconciliation": "Original no-resistance flare rule conflicts with 30% MVC isometrics. Patient instructions use gentle unresisted movement during active flare; loading requires individual selection. No universal 50-75% reduction.",
+        "source_metadata_status": "Historical source dosage/precautions retained for provenance, not an individualized prescription; reconciliation governs corrected instruction content."
+      },
+      "instructions": {
+        "en": "During a flare, reduce activity and alternate rest with gentle movement. Support the sore joint and slowly bend and straighten it within a comfortable range without added resistance. Avoid forcing a hot swollen joint. Contact your rheumatology team if the flare persists or worsens; resume strengthening gradually when it settles.",
+        "ru": "При обострении уменьшите активность и чередуйте отдых с мягкими движениями. Поддерживайте болезненный сустав и медленно сгибайте и разгибайте его в комфортном диапазоне без дополнительного сопротивления. Не форсируйте движения в горячем отёчном суставе. Если обострение сохраняется или усиливается, обратитесь к ревматологической команде; после стихания постепенно возвращайте укрепление.",
+        "uz-Latn": "Zo'rayish davrida faollikni kamaytirib, dam olishni yengil harakat bilan almashtiring. Og'riqli bo'g'imni tayab, qo'shimcha qarshiliksiz qulay oraliqda asta buking va yozing. Issiq, shishgan bo'g'imni zo'rlamang. Zo'rayish saqlansa yoki kuchaysa, revmatologiya jamoasiga murojaat qiling; tinchigach kuchaytirish mashqlariga asta qayting.",
+        "uz-Cyrl": "Зўрайиш даврида фаолликни камайтириб, дам олишни енгил ҳаракат билан алмаштиринг. Оғриқли бўғимни таяб, қўшимча қаршиликсиз қулай оралиқда аста букинг ва ёзинг. Иссиқ, шишган бўғимни зўрламанг. Зўрайиш сақланса ёки кучайса, ревматология жамоасига мурожаат қилинг; тинчигач кучайтириш машқларига аста қайтинг."
+      },
+      "evidence": [
+        {
+          "url": "https://www.ouh.nhs.uk/rheumatology/information/patients/advice/flare/",
+          "supports": "Symptom-aware pacing and individualized exercise."
+        }
+      ]
+    },
+    {
+      "exercise_id": "RHEUM_FIBRO_GRADED_001",
+      "canonical_name": "Graded Exercise Therapy (Fibromyalgia)",
+      "source_file": "app\\services\\registries\\rheumatology_registry.py",
+      "source_line": 356,
+      "clinical_representation": {
+        "source_precautions": [
+          "Baseline: 50% of current tolerance (time-contingent not symptom-contingent)",
+          "Fixed increments every 1-2 weeks regardless of symptoms",
+          "Avoids boom-bust pattern",
+          "Combine with pain neuroscience education"
+        ],
+        "source_contraindications": [
+          "None"
+        ],
+        "source_default_dosage": {
+          "sets": 1,
+          "reps": "baseline + 10% increment per 1-2 weeks",
+          "hold_seconds": 0,
+          "frequency": "daily"
+        },
+        "canonical_instruction_en": "Choose an enjoyable activity such as walking and establish an amount you can repeat consistently. Alternate activity with planned rests to avoid overdoing a good day. Increase gradually only when the current level is manageable, reviewing symptoms afterwards and the next day. Reduce and seek advice for sustained worsening; do not increase automatically regardless of symptoms.",
+        "source_reconciliation": "Remove fixed increments regardless of symptoms. Use manageable baseline, planned rests and progression contingent on tolerability without sustained worsening.",
+        "source_metadata_status": "Historical source dosage/precautions retained for provenance, not an individualized prescription; reconciliation governs corrected instruction content."
+      },
+      "instructions": {
+        "en": "Choose an enjoyable activity such as walking and establish an amount you can repeat consistently. Alternate activity with planned rests to avoid overdoing a good day. Increase gradually only when the current level is manageable, reviewing symptoms afterwards and the next day. Reduce and seek advice for sustained worsening; do not increase automatically regardless of symptoms.",
+        "ru": "Выберите приятное занятие, например ходьбу, и определите объём, который можете регулярно повторять. Чередуйте активность с запланированным отдыхом, избегая перегрузки в хороший день. Повышайте нагрузку постепенно, только когда текущая посильна, оценивая симптомы после и на следующий день. При стойком ухудшении уменьшите нагрузку и обратитесь за советом; не повышайте её автоматически независимо от симптомов.",
+        "uz-Latn": "Yurish kabi yoqimli faoliyatni tanlab, muntazam takrorlay oladigan miqdorni aniqlang. Yaxshi kunda ortiqcha zo'riqmaslik uchun faoliyatni rejalashtirilgan dam bilan almashtiring. Hozirgi daraja uddalasa bo'ladigan bo'lgandagina asta oshiring, keyin va ertasi kuni alomatlarni baholang. Yomonlashish saqlansa, kamaytirib maslahat oling; alomatlardan qat'i nazar avtomatik oshirmang.",
+        "uz-Cyrl": "Юриш каби ёқимли фаолиятни танлаб, мунтазам такрорлай оладиган миқдорни аниқланг. Яхши кунда ортиқча зўриқмаслик учун фаолиятни режалаштирилган дам билан алмаштиринг. Ҳозирги даража уддаласа бўладиган бўлгандагина аста оширинг, кейин ва эртаси куни аломатларни баҳоланг. Ёмонлашиш сақланса, камайтириб маслаҳат олинг; аломатлардан қатъи назар автоматик оширманг."
+      },
+      "evidence": [
+        {
+          "url": "https://www.merseycare.nhs.uk/fibromyalgia",
+          "supports": "Symptom-aware pacing and individualized exercise."
+        }
+      ]
+    },
+    {
+      "exercise_id": "RHEUM_SLE_FATIGUE_001",
+      "canonical_name": "Fatigue Management Exercise (SLE)",
+      "source_file": "app\\services\\registries\\rheumatology_registry.py",
+      "source_line": 487,
+      "clinical_representation": {
+        "source_precautions": [
+          "Activity pacing: plan-prioritize-pace",
+          "Low-intensity exercise paradoxically reduces fatigue",
+          "Start 5-10 min, increase by 10% weekly",
+          "Address sleep hygiene alongside exercise"
+        ],
+        "source_contraindications": [
+          "None"
+        ],
+        "source_default_dosage": {
+          "sets": 1,
+          "reps": "structured daily plan",
+          "hold_seconds": 0,
+          "frequency": "daily"
+        },
+        "canonical_instruction_en": "Plan important tasks across the day and prioritise those that matter most. Break demanding activities into smaller parts with regular rests. Include a short comfortable walk if your medical team permits, alongside a consistent sleep routine. Review fatigue and adjust the plan; report a new marked fatigue increase rather than automatically adding exercise.",
+        "source_reconciliation": "Replace automatic 10% weekly increase with fatigue-responsive pacing and assessment of new marked fatigue.",
+        "source_metadata_status": "Historical source dosage/precautions retained for provenance, not an individualized prescription; reconciliation governs corrected instruction content."
+      },
+      "instructions": {
+        "en": "Plan important tasks across the day and prioritise those that matter most. Break demanding activities into smaller parts with regular rests. Include a short comfortable walk if your medical team permits, alongside a consistent sleep routine. Review fatigue and adjust the plan; report a new marked fatigue increase rather than automatically adding exercise.",
+        "ru": "Распределите важные дела на день и расставьте приоритеты. Разделяйте трудные занятия на меньшие части с регулярным отдыхом. Если медицинская команда разрешает, включите короткую комфортную прогулку и поддерживайте постоянный режим сна. Оценивайте усталость и меняйте план; сообщайте о новом выраженном усилении усталости, а не увеличивайте упражнения автоматически.",
+        "uz-Latn": "Muhim ishlarni kun bo'ylab taqsimlab, eng zarurlarini ustun qo'ying. Qiyin faoliyatlarni muntazam dam bilan kichik qismlarga ajrating. Tibbiy jamoa ruxsat bersa, qisqa qulay yurishni kiriting va uyqu tartibini bir xil tuting. Charchoqni baholab, rejani moslashtiring; yangi keskin charchoq kuchayishini xabar qiling, mashqni avtomatik ko'paytirmang.",
+        "uz-Cyrl": "Муҳим ишларни кун бўйлаб тақсимлаб, энг зарурларини устун қўйинг. Қийин фаолиятларни мунтазам дам билан кичик қисмларга ажратинг. Тиббий жамоа рухсат берса, қисқа қулай юришни киритинг ва уйқу тартибини бир хил тутинг. Чарчоқни баҳолаб, режани мослаштиринг; янги кескин чарчоқ кучайишини хабар қилинг, машқни автоматик кўпайтирманг."
+      },
+      "evidence": [
+        {
+          "url": "https://www.cuh.nhs.uk/patient-information/cognitive-symptoms-in-systemic-lupus-erythematosus-sle/",
+          "supports": "Symptom-aware pacing and individualized exercise."
+        }
+      ]
+    },
+    {
+      "exercise_id": "RHEUM_ENTHESITIS_001",
+      "canonical_name": "Enthesitis Exercise Protocol",
+      "source_file": "app\\services\\registries\\rheumatology_registry.py",
+      "source_line": 257,
+      "clinical_representation": {
+        "source_precautions": [
+          "Isometric loading at insertion site first (Rio protocol)",
+          "Progress to slow isotonic then eccentric",
+          "Common sites: Achilles, plantar fascia, lateral epicondyle, patellar tendon",
+          "Avoid high-impact during active enthesitis"
+        ],
+        "source_contraindications": [
+          "Acute entheseal flare with severe swelling"
+        ],
+        "source_default_dosage": {
+          "sets": 4,
+          "reps": 8,
+          "hold_seconds": 5,
+          "frequency": "daily"
+        },
+        "canonical_instruction_en": "Have the painful tendon attachment and inflammatory activity assessed before loading. During active symptoms, reduce the provoking load and avoid running or jumping. Perform only the site-specific gentle movement or static contraction demonstrated by your physiotherapist, without increasing pain or swelling. Progress loading after review; do not apply a single tendon protocol to every attachment. Severe swelling requires reassessment.",
+        "source_reconciliation": "Do not generalize the Rio tendinopathy protocol to all inflammatory enthesitis sites. Site and inflammatory activity must be assessed; individualized movement/loading only.",
+        "source_metadata_status": "Historical source dosage/precautions retained for provenance, not an individualized prescription; reconciliation governs corrected instruction content."
+      },
+      "instructions": {
+        "en": "Have the painful tendon attachment and inflammatory activity assessed before loading. During active symptoms, reduce the provoking load and avoid running or jumping. Perform only the site-specific gentle movement or static contraction demonstrated by your physiotherapist, without increasing pain or swelling. Progress loading after review; do not apply a single tendon protocol to every attachment. Severe swelling requires reassessment.",
+        "ru": "До нагрузки необходима оценка болезненного места прикрепления сухожилия и активности воспаления. При активных симптомах уменьшите провоцирующую нагрузку и избегайте бега и прыжков. Выполняйте только показанные физиотерапевтом для этого участка мягкие движения или статическое сокращение, не усиливая боль или отёк. Повышайте нагрузку после оценки; не применяйте один протокол ко всем прикреплениям. Выраженный отёк требует повторной оценки.",
+        "uz-Latn": "Yuk berishdan oldin og'riqli pay birikmasi va yallig'lanish faolligini tekshirtiring. Faol alomatlarda ularni qo'zg'atuvchi yukni kamaytirib, yugurish va sakrashdan saqlaning. Faqat fizioterapevt aynan shu joy uchun ko'rsatgan yengil harakat yoki statik qisqarishni, og'riq va shishni oshirmasdan bajaring. Tekshiruvdan keyin yukni oshiring; bitta pay dasturini barcha birikmalarga qo'llamang. Kuchli shish qayta baholashni talab qiladi.",
+        "uz-Cyrl": "Юк беришдан олдин оғриқли пай бирикмаси ва яллиғланиш фаоллигини текширтиринг. Фаол аломатларда уларни қўзғатувчи юкни камайтириб, югуриш ва сакрашдан сақланинг. Фақат физиотерапевт айнан шу жой учун кўрсатган енгил ҳаракат ёки статик қисқаришни, оғриқ ва шишни оширмасдан бажаринг. Текширувдан кейин юкни оширинг; битта пай дастурини барча бирикмаларга қўлламанг. Кучли шиш қайта баҳолашни талаб қилади."
+      },
+      "evidence": [
+        {
+          "url": "https://www.nhs.uk/conditions/ankylosing-spondylitis/treatment/",
+          "supports": "Individualized exercise; original site/disease precautions retained."
+        }
+      ]
+    },
+    {
+      "exercise_id": "RHEUM_SSC_FACE_001",
+      "canonical_name": "Orofacial Exercise Program (Scleroderma/Microstomia)",
+      "source_file": "app\\services\\registries\\rheumatology_registry.py",
+      "source_line": 553,
+      "clinical_representation": {
+        "source_precautions": [
+          "Mouth opening stretches with stacked tongue depressors",
+          "Lip retraction, pursing, lateral excursion",
+          "Facial skin massage and stretching",
+          "Oral augmentation devices (Therabite) if severe"
+        ],
+        "source_contraindications": [
+          "None"
+        ],
+        "source_default_dosage": {
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": 5,
+          "frequency": "2x daily"
+        },
+        "canonical_instruction_en": "Sit upright with your jaw relaxed. Slowly open your mouth within a pain-free range, hold as prescribed and close gently. With the mouth slightly open, move the lower jaw gently left and right without turning your head. Use stretching devices only after individual instruction; do not force tight skin or painful jaw joints.",
+        "source_reconciliation": "Unsupervised stacked tongue depressors or forced augmentation are not universal. Patient technique uses gentle active opening/lateral motion; devices require individual instruction.",
+        "source_metadata_status": "Historical source dosage/precautions retained for provenance, not an individualized prescription; reconciliation governs corrected instruction content."
+      },
+      "instructions": {
+        "en": "Sit upright with your jaw relaxed. Slowly open your mouth within a pain-free range, hold as prescribed and close gently. With the mouth slightly open, move the lower jaw gently left and right without turning your head. Use stretching devices only after individual instruction; do not force tight skin or painful jaw joints.",
+        "ru": "Сядьте прямо, расслабив челюсть. Медленно откройте рот в безболезненном диапазоне, удержите назначенное время и мягко закройте. С приоткрытым ртом плавно двигайте нижнюю челюсть влево и вправо, не поворачивая голову. Применяйте устройства для растяжения только после индивидуального обучения; не форсируйте натянутую кожу или болезненные суставы челюсти.",
+        "uz-Latn": "Jag'ni bo'shashtirib tik o'tiring. Og'izni og'riqsiz oraliqda asta oching, buyurilgan vaqt ushlab, muloyim yoping. Og'iz sal ochiq holda, boshni burmasdan pastki jag'ni yengil chapga va o'ngga suring. Cho'zish moslamalarini faqat individual o'rgatishdan keyin ishlating; tarang teri yoki og'riqli jag' bo'g'imlarini zo'rlamang.",
+        "uz-Cyrl": "Жағни бўшаштириб тик ўтиринг. Оғизни оғриқсиз оралиқда аста очинг, буюрилган вақт ушлаб, мулойим ёпинг. Оғиз сал очиқ ҳолда, бошни бурмасдан пастки жағни енгил чапга ва ўнгга суринг. Чўзиш мосламаларини фақат индивидуал ўргатишдан кейин ишлатинг; таранг тери ёки оғриқли жағ бўғимларини зўрламанг."
+      },
+      "evidence": [
+        {
+          "url": "https://www.guysandstthomas.nhs.uk/health-information/jaw-opening-exercises-and-advice",
+          "supports": "Individualized exercise; original site/disease precautions retained."
+        }
+      ]
+    },
+    {
+      "exercise_id": "RHEUM_STEROID_MYO_001",
+      "canonical_name": "Steroid Myopathy Exercise Program",
+      "source_file": "app\\services\\registries\\rheumatology_registry.py",
+      "source_line": 685,
+      "clinical_representation": {
+        "source_precautions": [
+          "Proximal muscle focus: hip flexors, quadriceps, deltoids",
+          "Progressive resistance: start 40-50% 1RM",
+          "Affects type IIb fibers — power training beneficial",
+          "Concurrent with steroid taper when possible"
+        ],
+        "source_contraindications": [
+          "Active inflammatory myositis (different pathology)"
+        ],
+        "source_default_dosage": {
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": 0,
+          "frequency": "3x/week"
+        },
+        "canonical_instruction_en": "After assessment confirms steroid-related weakness, practise the selected strengthening exercise. For seated knee extension, sit supported, straighten one knee slowly, then lower with control; add only the resistance prescribed by your physiotherapist. Alternate legs and rest between efforts. Report worsening weakness. This is not an active inflammatory myositis protocol; never taper steroids yourself.",
+        "source_reconciliation": "Do not infer patient 1RM load or steroid taper. Individual strengthening; medication changes require prescriber. Distinguish active inflammatory myositis.",
+        "source_metadata_status": "Historical source dosage/precautions retained for provenance, not an individualized prescription; reconciliation governs corrected instruction content."
+      },
+      "instructions": {
+        "en": "After assessment confirms steroid-related weakness, practise the selected strengthening exercise. For seated knee extension, sit supported, straighten one knee slowly, then lower with control; add only the resistance prescribed by your physiotherapist. Alternate legs and rest between efforts. Report worsening weakness. This is not an active inflammatory myositis protocol; never taper steroids yourself.",
+        "ru": "После подтверждения стероидной слабости выполняйте выбранное укрепляющее упражнение. Для разгибания колена сидя сядьте с опорой, медленно выпрямите одно колено и плавно опустите; добавляйте только сопротивление, назначенное физиотерапевтом. Чередуйте ноги и отдыхайте между усилиями. Сообщайте об усилении слабости. Это не протокол активного воспалительного миозита; никогда не снижайте стероиды самостоятельно.",
+        "uz-Latn": "Tekshiruv steroidga bog'liq zaiflikni tasdiqlagach, tanlangan kuchaytirish mashqini bajaring. O'tirib tizzani yozishda tayanchli o'tiring, bir tizzani asta to'g'rilab, nazorat bilan tushiring; faqat fizioterapevt buyurgan qarshilikni qo'shing. Oyoqlarni almashtirib, urinishlar orasida dam oling. Zaiflik kuchayishini xabar qiling. Bu faol yallig'lanishli miozit dasturi emas; steroid dozasini hech qachon o'zingiz kamaytirmang.",
+        "uz-Cyrl": "Текширув стероидга боғлиқ заифликни тасдиқлагач, танланган кучайтириш машқини бажаринг. Ўтириб тиззани ёзишда таянчли ўтиринг, бир тиззани аста тўғрилаб, назорат билан туширинг; фақат физиотерапевт буюрган қаршиликни қўшинг. Оёқларни алмаштириб, уринишлар орасида дам олинг. Заифлик кучайишини хабар қилинг. Бу фаол яллиғланишли миозит дастури эмас; стероид дозасини ҳеч қачон ўзингиз камайтирманг."
+      },
+      "evidence": [
+        {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12869722/",
+          "supports": "Individualized exercise; original site/disease precautions retained."
+        }
+      ]
+    },
+    {
+      "exercise_id": "RHEUM_JOINT_PROTECT_012",
+      "canonical_name": "Joint Protection Education - ADL Techniques",
+      "source_file": "app\\services\\registries\\rheumatology_registry.py",
+      "source_line": 886,
+      "clinical_representation": {
+        "source_precautions": [],
+        "source_contraindications": [],
+        "source_default_dosage": {
+          "frequency": "apply during all daily activities"
+        },
+        "canonical_instruction_en": "Choose a daily task and reduce sustained tight gripping or pinching. Use both hands or larger joints to carry objects, keep the load close and use larger handles or aids as advised. Break the task into smaller parts with rests. Practise the adapted method and reduce the load if joint pain increases.",
+        "source_metadata_status": "Historical source dosage/precautions retained for provenance, not an individualized prescription; reconciliation governs corrected instruction content."
+      },
+      "instructions": {
+        "en": "Choose a daily task and reduce sustained tight gripping or pinching. Use both hands or larger joints to carry objects, keep the load close and use larger handles or aids as advised. Break the task into smaller parts with rests. Practise the adapted method and reduce the load if joint pain increases.",
+        "ru": "Выберите повседневную задачу и уменьшите длительное сильное сжатие или щипковый захват. Переносите предметы обеими руками или с помощью крупных суставов, держите груз близко и используйте увеличенные ручки или рекомендованные приспособления. Разделите задачу на части с отдыхом. Отработайте изменённый способ и уменьшите нагрузку при усилении суставной боли.",
+        "uz-Latn": "Kundalik vazifani tanlab, uzoq davom etadigan qattiq siqish yoki chimchilab ushlashni kamaytiring. Buyumlarni ikkala qo'l yoki yirik bo'g'imlar yordamida ko'taring, yukni yaqin tuting va tavsiya etilgan yirik tutqich yoki moslamalardan foydalaning. Vazifani dam bilan kichik qismlarga ajrating. Moslashtirilgan usulni mashq qilib, bo'g'im og'rig'i kuchaysa yukni kamaytiring.",
+        "uz-Cyrl": "Кундалик вазифани танлаб, узоқ давом этадиган қаттиқ сиқиш ёки чимчилаб ушлашни камайтиринг. Буюмларни иккала қўл ёки йирик бўғимлар ёрдамида кўтаринг, юкни яқин тутинг ва тавсия этилган йирик тутқич ёки мосламалардан фойдаланинг. Вазифани дам билан кичик қисмларга ажратинг. Мослаштирилган усулни машқ қилиб, бўғим оғриғи кучайса юкни камайтиринг."
+      },
+      "evidence": [
+        {
+          "url": "https://www.chelwest.nhs.uk/your-visit/patient-leaflets/hand-therapy/joint-protection-and-energy-conservation",
+          "supports": "Activity technique and symptom-aware pacing."
+        }
+      ]
+    },
+    {
+      "exercise_id": "RHEUM_FIBRO_AEROBIC_001",
+      "canonical_name": "Aerobic Exercise (Fibromyalgia)",
+      "source_file": "app\\services\\registries\\rheumatology_registry.py",
+      "source_line": 290,
+      "clinical_representation": {
+        "source_precautions": [
+          "Start LOW: 5-10 min at 40-50% HRmax",
+          "Progress by 10% per 1-2 weeks maximum",
+          "Walking, cycling, swimming all effective",
+          "Symptom flare after exercise is normal initially — do not abandon"
+        ],
+        "source_contraindications": [
+          "None"
+        ],
+        "source_default_dosage": {
+          "sets": 1,
+          "reps": "10-30 min progressive",
+          "hold_seconds": 0,
+          "frequency": "2-3x/week building to 5x"
+        },
+        "canonical_instruction_en": "Choose walking, cycling or swimming that you enjoy and can sustain. Begin gently for a manageable period, then rest and review your response later and the next day. Build duration gradually before harder effort. Adapt the session when symptoms worsen instead of pushing through a sustained flare.",
+        "source_reconciliation": "Do not normalize every post-exercise flare or require pushing through persistent worsening. Adapt effort and review response.",
+        "source_metadata_status": "Historical source dosage/precautions retained for provenance, not an individualized prescription; reconciliation governs corrected instruction content."
+      },
+      "instructions": {
+        "en": "Choose walking, cycling or swimming that you enjoy and can sustain. Begin gently for a manageable period, then rest and review your response later and the next day. Build duration gradually before harder effort. Adapt the session when symptoms worsen instead of pushing through a sustained flare.",
+        "ru": "Выберите ходьбу, велосипед или плавание, которые нравятся и доступны регулярно. Начните легко на посильное время, затем отдохните и оцените реакцию позже и на следующий день. Постепенно увеличивайте длительность перед повышением интенсивности. При ухудшении симптомов адаптируйте занятие, а не продолжайте через стойкое обострение.",
+        "uz-Latn": "Yoqadigan va muntazam davom ettira oladigan yurish, velosiped yoki suzishni tanlang. Uddalasa bo'ladigan vaqt davomida yengil boshlang, keyin dam olib, kechroq va ertasi kuni holatingizni baholang. Kuchliroq harakatdan oldin davomiylikni asta oshiring. Alomatlar kuchaysa, davomli zo'rayishni yengib mashq qilish o'rniga mashg'ulotni moslashtiring.",
+        "uz-Cyrl": "Ёқадиган ва мунтазам давом эттира оладиган юриш, велосипед ёки сузишни танланг. Уддаласа бўладиган вақт давомида енгил бошланг, кейин дам олиб, кечроқ ва эртаси куни ҳолатингизни баҳоланг. Кучлироқ ҳаракатдан олдин давомийликни аста оширинг. Аломатлар кучайса, давомли зўрайишни енгиб машқ қилиш ўрнига машғулотни мослаштиринг."
+      },
+      "evidence": [
+        {
+          "url": "https://www.nhs.uk/conditions/fibromyalgia/treatment/",
+          "supports": "Activity technique and symptom-aware pacing."
+        }
+      ]
+    },
+    {
+      "exercise_id": "RHEUM_FIBRO_AQUATIC_001",
+      "canonical_name": "Aquatic Exercise (Fibromyalgia)",
+      "source_file": "app\\services\\registries\\rheumatology_registry.py",
+      "source_line": 323,
+      "clinical_representation": {
+        "source_precautions": [
+          "Warm water 33-34°C preferred for FM",
+          "Buoyancy reduces pain perception",
+          "Combines aerobic + resistance + relaxation",
+          "Often better tolerated than land exercise initially"
+        ],
+        "source_contraindications": [
+          "Open wounds",
+          "Severe hydrophobia"
+        ],
+        "source_default_dosage": {
+          "sets": 1,
+          "reps": "30-45 min session",
+          "hold_seconds": 0,
+          "frequency": "2-3x/week"
+        },
+        "canonical_instruction_en": "After screening by the aquatic therapist, enter the warm pool with safe support. Begin with slow forward walking in the chosen depth, then practise the gentle arm or leg movements demonstrated for you. Alternate movement with rest and leave if dizzy or overheated. Do not attend with open wounds or severe fear of water.",
+        "source_metadata_status": "Historical source dosage/precautions retained for provenance, not an individualized prescription; reconciliation governs corrected instruction content."
+      },
+      "instructions": {
+        "en": "After screening by the aquatic therapist, enter the warm pool with safe support. Begin with slow forward walking in the chosen depth, then practise the gentle arm or leg movements demonstrated for you. Alternate movement with rest and leave if dizzy or overheated. Do not attend with open wounds or severe fear of water.",
+        "ru": "После проверки специалистом по водной терапии войдите в тёплый бассейн с безопасной опорой. Начните с медленной ходьбы вперёд на выбранной глубине, затем выполните показанные мягкие движения рук или ног. Чередуйте движение с отдыхом и выйдите при головокружении или перегреве. Не посещайте бассейн с открытыми ранами или выраженным страхом воды.",
+        "uz-Latn": "Suv terapiyasi mutaxassisi tekshirganidan keyin iliq hovuzga xavfsiz tayanch bilan kiring. Tanlangan chuqurlikda asta oldinga yurishdan boshlang, keyin sizga ko'rsatilgan yengil qo'l yoki oyoq harakatlarini bajaring. Harakatni dam bilan almashtiring, bosh aylanishi yoki qizib ketishda chiqing. Ochiq yara yoki suvdan kuchli qo'rquv bilan qatnashmang.",
+        "uz-Cyrl": "Сув терапияси мутахассиси текширганидан кейин илиқ ҳовузга хавфсиз таянч билан киринг. Танланган чуқурликда аста олдинга юришдан бошланг, кейин сизга кўрсатилган енгил қўл ёки оёқ ҳаракатларини бажаринг. Ҳаракатни дам билан алмаштиринг, бош айланиши ёки қизиб кетишда чиқинг. Очиқ яра ёки сувдан кучли қўрқув билан қатнашманг."
+      },
+      "evidence": [
+        {
+          "url": "https://www.plymouthhospitals.nhs.uk/display-pil/pil-hydrotherapy-exercises-5927/",
+          "supports": "Selected technique; original fibromyalgia pacing principles individualised."
+        }
+      ]
+    },
+    {
+      "exercise_id": "RHEUM_FIBRO_STRETCH_001",
+      "canonical_name": "Stretching Program (Fibromyalgia)",
+      "source_file": "app\\services\\registries\\rheumatology_registry.py",
+      "source_line": 389,
+      "clinical_representation": {
+        "source_precautions": [
+          "Major muscle groups: 15-30 sec holds",
+          "Gentle intensity — avoid pain provocation",
+          "May serve as entry-level exercise before aerobic",
+          "Moderate evidence but well-tolerated starting point"
+        ],
+        "source_contraindications": [
+          "None"
+        ],
+        "source_default_dosage": {
+          "sets": 1,
+          "reps": "8-10 stretches x 30 sec",
+          "hold_seconds": 30,
+          "frequency": "daily"
+        },
+        "canonical_instruction_en": "Use gentle stretches selected for your tight muscles. For a calf stretch, hold a wall, place one foot behind you and keep that knee straight and heel down. Bend the front knee until a mild calf stretch appears, then release and change sides. Do not bounce or provoke pain; hold for your agreed duration.",
+        "source_metadata_status": "Historical source dosage/precautions retained for provenance, not an individualized prescription; reconciliation governs corrected instruction content."
+      },
+      "instructions": {
+        "en": "Use gentle stretches selected for your tight muscles. For a calf stretch, hold a wall, place one foot behind you and keep that knee straight and heel down. Bend the front knee until a mild calf stretch appears, then release and change sides. Do not bounce or provoke pain; hold for your agreed duration.",
+        "ru": "Используйте мягкие растяжения, подобранные для напряжённых мышц. Для икры обопритесь на стену, поставьте одну ногу назад, удерживая её колено прямым и пятку на полу. Согните переднее колено до лёгкого растяжения икры, затем отпустите и смените сторону. Не пружиньте и не вызывайте боль; удерживайте согласованное время.",
+        "uz-Latn": "Tarang mushaklaringiz uchun tanlangan yengil cho'zishlardan foydalaning. Boldirni cho'zishda devordan ushlab, bir oyoqni orqaga qo'ying, o'sha tizzani to'g'ri va tovonni yerda tuting. Oldingi tizzani boldirda yengil cho'zilish sezilguncha buking, keyin bo'shatib tomonni almashtiring. Tebranmang va og'riq keltirmang; kelishilgan vaqt ushlang.",
+        "uz-Cyrl": "Таранг мушакларингиз учун танланган енгил чўзишлардан фойдаланинг. Болдирни чўзишда девордан ушлаб, бир оёқни орқага қўйинг, ўша тиззани тўғри ва товонни ерда тутинг. Олдинги тиззани болдирда енгил чўзилиш сезилгунча букинг, кейин бўшатиб томонни алмаштиринг. Тебранманг ва оғриқ келтирманг; келишилган вақт ушланг."
+      },
+      "evidence": [
+        {
+          "url": "https://www.nhs.uk/live-well/exercise/how-to-stretch-after-exercising/",
+          "supports": "Selected technique; original fibromyalgia pacing principles individualised."
+        }
+      ]
+    },
+    {
+      "exercise_id": "RHEUM_FIBRO_STRENGTH_001",
+      "canonical_name": "Resistance Training (Fibromyalgia)",
+      "source_file": "app\\services\\registries\\rheumatology_registry.py",
+      "source_line": 422,
+      "clinical_representation": {
+        "source_precautions": [
+          "Start at 40-50% 1RM, 1-2 sets x 8-12 reps",
+          "Major muscle groups 2-3x/week",
+          "Progress load by 5-10% when 12 reps easy",
+          "Equal efficacy to aerobic for pain and function"
+        ],
+        "source_contraindications": [
+          "None"
+        ],
+        "source_default_dosage": {
+          "sets": 2,
+          "reps": 12,
+          "hold_seconds": 0,
+          "frequency": "2-3x/week"
+        },
+        "canonical_instruction_en": "Begin with light resistance chosen with your physiotherapist. For a supported chair rise, place both feet on the floor, lean your trunk forward and push through your legs to stand; sit down slowly. Use arm support if needed. Rest between efforts and increase only when the current load is comfortable without sustained symptom worsening.",
+        "source_reconciliation": "Remove universal 1RM percentages and automatic increases from instructions. Supported chair rise is a concrete selected example; load is individualized.",
+        "source_metadata_status": "Historical source dosage/precautions retained for provenance, not an individualized prescription; reconciliation governs corrected instruction content."
+      },
+      "instructions": {
+        "en": "Begin with light resistance chosen with your physiotherapist. For a supported chair rise, place both feet on the floor, lean your trunk forward and push through your legs to stand; sit down slowly. Use arm support if needed. Rest between efforts and increase only when the current load is comfortable without sustained symptom worsening.",
+        "ru": "Начните с лёгкого сопротивления, выбранного с физиотерапевтом. Для вставания со стула с опорой поставьте обе стопы на пол, наклоните туловище вперёд и выпрямитесь усилием ног; медленно сядьте. При необходимости помогайте руками. Отдыхайте между усилиями и повышайте нагрузку только при комфортной текущей без стойкого ухудшения симптомов.",
+        "uz-Latn": "Fizioterapevt bilan tanlangan yengil qarshilikdan boshlang. Tayanchli stuldan turishda ikkala oyoqni yerga qo'ying, gavdani oldinga egib, oyoqlar bilan itarilib turing; asta o'tiring. Kerak bo'lsa qo'llarga tayaning. Urinishlar orasida dam oling va hozirgi yuk qulay bo'lib, alomatlar davomli kuchaymagandagina oshiring.",
+        "uz-Cyrl": "Физиотерапевт билан танланган енгил қаршиликдан бошланг. Таянчли стулдан туришда иккала оёқни ерга қўйинг, гавдани олдинга эгиб, оёқлар билан итарилиб туринг; аста ўтиринг. Керак бўлса қўлларга таянинг. Уринишлар орасида дам олинг ва ҳозирги юк қулай бўлиб, аломатлар давомли кучаймагандагина оширинг."
+      },
+      "evidence": [
+        {
+          "url": "https://www.nhs.uk/live-well/exercise/strength-exercises/",
+          "supports": "Selected technique; original fibromyalgia pacing principles individualised."
+        }
+      ]
+    },
+    {
+      "exercise_id": "RHEUM_SLE_EXERCISE_001",
+      "canonical_name": "Exercise Program (Systemic Lupus Erythematosus)",
+      "source_file": "app\\services\\registries\\rheumatology_registry.py",
+      "source_line": 454,
+      "clinical_representation": {
+        "source_precautions": [
+          "Moderate aerobic: walking, cycling, swimming",
+          "Avoid UV exposure — indoor or early/late outdoor",
+          "Monitor for exercise-induced flare (rare)",
+          "Improves fatigue, depression, cardiovascular fitness"
+        ],
+        "source_contraindications": [
+          "Active nephritis severe",
+          "Myocarditis",
+          "Severe thrombocytopenia"
+        ],
+        "source_default_dosage": {
+          "sets": 1,
+          "reps": "30 min aerobic + 20 min strength",
+          "hold_seconds": 0,
+          "frequency": "3x/week"
+        },
+        "canonical_instruction_en": "Follow the exercise plan agreed with your lupus team. Start the aerobic part with comfortable walking or cycling, with rests, and add the strengthening movements individually taught. Avoid ultraviolet exposure and pace your effort. Do not start this programme with severe active nephritis, myocarditis or severe thrombocytopenia; report new symptoms or a flare.",
+        "source_metadata_status": "Historical source dosage/precautions retained for provenance, not an individualized prescription; reconciliation governs corrected instruction content."
+      },
+      "instructions": {
+        "en": "Follow the exercise plan agreed with your lupus team. Start the aerobic part with comfortable walking or cycling, with rests, and add the strengthening movements individually taught. Avoid ultraviolet exposure and pace your effort. Do not start this programme with severe active nephritis, myocarditis or severe thrombocytopenia; report new symptoms or a flare.",
+        "ru": "Следуйте плану, согласованному с командой по лечению волчанки. Начните аэробную часть с комфортной ходьбы или велосипеда с отдыхом и добавьте индивидуально обученные укрепляющие движения. Избегайте ультрафиолета и дозируйте усилия. Не начинайте программу при тяжёлом активном нефрите, миокардите или тяжёлой тромбоцитопении; сообщайте о новых симптомах или обострении.",
+        "uz-Latn": "Qizil yugurikni davolovchi jamoa bilan kelishilgan mashq rejasiga amal qiling. Aerob qismini dam bilan qulay yurish yoki velosipeddan boshlang, individual o'rgatilgan kuchaytirish harakatlarini qo'shing. Ultrabinafsha nurlardan saqlaning va kuchni me'yorlang. Og'ir faol nefrit, miokardit yoki og'ir trombotsitopeniyada bu dasturni boshlamang; yangi alomat yoki zo'rayishni xabar qiling.",
+        "uz-Cyrl": "Қизил югурикни даволовчи жамоа билан келишилган машқ режасига амал қилинг. Аероб қисмини дам билан қулай юриш ёки велосипеддан бошланг, индивидуал ўргатилган кучайтириш ҳаракатларини қўшинг. Ултрабинафша нурлардан сақланинг ва кучни меъёрланг. Оғир фаол нефрит, миокардит ёки оғир тромбоцитопенияда бу дастурни бошламанг; янги аломат ёки зўрайишни хабар қилинг."
+      },
+      "evidence": [
+        {
+          "url": "https://www.nhs.uk/conditions/lupus/",
+          "supports": "Technique and disease self-management; source contraindications retained."
+        }
+      ]
+    },
+    {
+      "exercise_id": "RHEUM_SSC_HAND_001",
+      "canonical_name": "Hand Exercise Program (Scleroderma/Systemic Sclerosis)",
+      "source_file": "app\\services\\registries\\rheumatology_registry.py",
+      "source_line": 521,
+      "clinical_representation": {
+        "source_precautions": [
+          "Paraffin wax before exercise to soften skin",
+          "Full fist, hook fist, tabletop, straight fist sequence",
+          "Web space stretching to prevent contracture",
+          "Silicone putty graded resistance"
+        ],
+        "source_contraindications": [
+          "Active digital ulcer on exercising finger"
+        ],
+        "source_default_dosage": {
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": 5,
+          "frequency": "2x daily"
+        },
+        "canonical_instruction_en": "Keep the wrist straight and slowly move from straight fingers to a hook fist, then a full fist. Open the hand; bend the large knuckles with the finger joints straight to make a tabletop, then bend the middle joints for a straight fist. Use a comfortable range. Do not exercise a finger with an active ulcer or use wax without skin and sensation assessment.",
+        "source_reconciliation": "Do not prescribe paraffin to ischemic, ulcerated or insensate skin without assessment. Preserve active digital ulcer exclusion.",
+        "source_metadata_status": "Historical source dosage/precautions retained for provenance, not an individualized prescription; reconciliation governs corrected instruction content."
+      },
+      "instructions": {
+        "en": "Keep the wrist straight and slowly move from straight fingers to a hook fist, then a full fist. Open the hand; bend the large knuckles with the finger joints straight to make a tabletop, then bend the middle joints for a straight fist. Use a comfortable range. Do not exercise a finger with an active ulcer or use wax without skin and sensation assessment.",
+        "ru": "Держите запястье прямым и медленно переходите от прямых пальцев к крючку, затем к полному кулаку. Раскройте кисть; согните пястно-фаланговые суставы при прямых межфаланговых, формируя столик, затем согните средние суставы для прямого кулака. Используйте комфортный диапазон. Не упражняйте палец с активной язвой и не применяйте парафин без оценки кожи и чувствительности.",
+        "uz-Latn": "Bilakni to'g'ri tutib, to'g'ri barmoqlardan ilgak shakliga, keyin to'liq mushtga asta o'ting. Qo'lni oching; barmoq bo'g'imlarini to'g'ri tutib, kaftga tutash bo'g'imlarni bukib stolcha hosil qiling, keyin o'rta bo'g'imlarni bukib uchlari to'g'ri musht qiling. Qulay oraliqda bajaring. Faol yarali barmoqni mashq qildirmang, teri va sezuvchanlik baholanmasdan parafin ishlatmang.",
+        "uz-Cyrl": "Билакни тўғри тутиб, тўғри бармоқлардан илгак шаклига, кейин тўлиқ муштга аста ўтинг. Қўлни очинг; бармоқ бўғимларини тўғри тутиб, кафтга туташ бўғимларни букиб столча ҳосил қилинг, кейин ўрта бўғимларни букиб учлари тўғри мушт қилинг. Қулай оралиқда бажаринг. Фаол ярали бармоқни машқ қилдирманг, тери ва сезувчанлик баҳоланмасдан парафин ишлатманг."
+      },
+      "evidence": [
+        {
+          "url": "https://www.nth.nhs.uk/resources/hand-therapy-tendon-gliding-exercises/",
+          "supports": "Technique and disease self-management; source contraindications retained."
+        }
+      ]
+    },
+    {
+      "exercise_id": "RHEUM_SJOGREN_001",
+      "canonical_name": "Exercise Program (Sjogren Syndrome)",
+      "source_file": "app\\services\\registries\\rheumatology_registry.py",
+      "source_line": 581,
+      "clinical_representation": {
+        "source_precautions": [
+          "Moderate aerobic + resistance: same general rheum principles",
+          "Hydration critical — frequent water breaks",
+          "Avoid dry/dusty exercise environments",
+          "Eye protection if outdoor; lubricating drops before exercise"
+        ],
+        "source_contraindications": [
+          "None"
+        ],
+        "source_default_dosage": {
+          "sets": 1,
+          "reps": "30 min aerobic + 20 min strength",
+          "hold_seconds": 0,
+          "frequency": "3x/week"
+        },
+        "canonical_instruction_en": "Use a physiotherapist-selected mix of aerobic, strength and flexibility activity. Begin the aerobic part with comfortable cycling and regular rests. Keep water available and take sips as needed within any fluid restriction. Avoid dry, dusty environments, protect your eyes outdoors and use prescribed lubricating drops. Adapt activity for fatigue or joint symptoms.",
+        "source_metadata_status": "Historical source dosage/precautions retained for provenance, not an individualized prescription; reconciliation governs corrected instruction content."
+      },
+      "instructions": {
+        "en": "Use a physiotherapist-selected mix of aerobic, strength and flexibility activity. Begin the aerobic part with comfortable cycling and regular rests. Keep water available and take sips as needed within any fluid restriction. Avoid dry, dusty environments, protect your eyes outdoors and use prescribed lubricating drops. Adapt activity for fatigue or joint symptoms.",
+        "ru": "Используйте подобранное физиотерапевтом сочетание аэробной активности, укрепления и гибкости. Начните аэробную часть с комфортного велосипеда и регулярного отдыха. Держите воду рядом и пейте при необходимости, соблюдая ограничения жидкости, если они есть. Избегайте сухой пыльной среды, защищайте глаза на улице и используйте назначенные увлажняющие капли. Адаптируйте нагрузку при усталости или суставных симптомах.",
+        "uz-Latn": "Fizioterapevt tanlagan aerob, kuch va egiluvchanlik faoliyatlari birikmasidan foydalaning. Aerob qismini qulay velosiped haydash va muntazam damdan boshlang. Suvni yaqin tutib, zaruratda ho'plang, suyuqlik cheklovi bo'lsa unga rioya qiling. Quruq, changli joylardan saqlaning, tashqarida ko'zlarni himoya qiling va buyurilgan namlovchi tomchilarni ishlating. Charchoq yoki bo'g'im alomatlariga qarab faoliyatni moslashtiring.",
+        "uz-Cyrl": "Физиотерапевт танлаган аероб, куч ва эгилувчанлик фаолиятлари бирикмасидан фойдаланинг. Аероб қисмини қулай велосипед ҳайдаш ва мунтазам дамдан бошланг. Сувни яқин тутиб, заруратда ҳўпланг, суюқлик чеклови бўлса унга риоя қилинг. Қуруқ, чангли жойлардан сақланинг, ташқарида кўзларни ҳимоя қилинг ва буюрилган намловчи томчиларни ишлатинг. Чарчоқ ёки бўғим аломатларига қараб фаолиятни мослаштиринг."
+      },
+      "evidence": [
+        {
+          "url": "https://111.wales.nhs.uk/Sjogrenssyndrome/",
+          "supports": "Technique and disease self-management; source contraindications retained."
+        }
+      ]
+    },
+    {
+      "exercise_id": "RHEUM_JIA_001",
+      "canonical_name": "Exercise Program (Juvenile Idiopathic Arthritis)",
+      "source_file": "app\\services\\registries\\rheumatology_registry.py",
+      "source_line": 614,
+      "clinical_representation": {
+        "source_precautions": [
+          "Age-appropriate play-based exercise",
+          "Swimming, cycling, low-impact preferred",
+          "Strength training safe from age 8+ with supervision",
+          "School PE participation encouraged with modifications"
+        ],
+        "source_contraindications": [
+          "Active systemic JIA with macrophage activation"
+        ],
+        "source_default_dosage": {
+          "sets": 1,
+          "reps": "age-appropriate 30-60 min",
+          "hold_seconds": 0,
+          "frequency": "3-5x/week"
+        },
+        "canonical_instruction_en": "Choose age-appropriate play with the child and therapy team, such as a short bike ride or supervised swimming. Begin gently, include breaks and adapt school activities when joints flare. Practise prescribed joint movements without forcing pain. Do not exercise during active systemic disease with macrophage activation; seek medical care. Strength work needs individual instruction and supervision.",
+        "source_reconciliation": "Do not use age 8 as universal readiness criterion for strength work. Individual instruction and supervision; preserve systemic macrophage activation exclusion.",
+        "source_metadata_status": "Historical source dosage/precautions retained for provenance, not an individualized prescription; reconciliation governs corrected instruction content."
+      },
+      "instructions": {
+        "en": "Choose age-appropriate play with the child and therapy team, such as a short bike ride or supervised swimming. Begin gently, include breaks and adapt school activities when joints flare. Practise prescribed joint movements without forcing pain. Do not exercise during active systemic disease with macrophage activation; seek medical care. Strength work needs individual instruction and supervision.",
+        "ru": "Выберите с ребёнком и терапевтической командой игру по возрасту, например короткую поездку на велосипеде или плавание под наблюдением. Начинайте мягко, делайте перерывы и адаптируйте школьные занятия при суставном обострении. Выполняйте назначенные движения без форсирования боли. Не упражняйтесь при активном системном заболевании с активацией макрофагов; нужна медицинская помощь. Силовые упражнения требуют индивидуального обучения и наблюдения.",
+        "uz-Latn": "Bola va davolovchi jamoa bilan yoshga mos o'yinni, masalan qisqa velosiped sayri yoki nazoratli suzishni tanlang. Yengil boshlang, tanaffus qiling va bo'g'imlar zo'rayganda maktab faoliyatlarini moslashtiring. Buyurilgan bo'g'im harakatlarini og'riqni zo'rlamasdan bajaring. Makrofaglar faollashuvi bilan faol tizimli kasallikda mashq qilmang; tibbiy yordam oling. Kuch mashqlari individual o'rgatish va nazoratni talab qiladi.",
+        "uz-Cyrl": "Бола ва даволовчи жамоа билан ёшга мос ўйинни, масалан қисқа велосипед сайри ёки назоратли сузишни танланг. Енгил бошланг, танаффус қилинг ва бўғимлар зўрайганда мактаб фаолиятларини мослаштиринг. Буюрилган бўғим ҳаракатларини оғриқни зўрламасдан бажаринг. Макрофаглар фаоллашуви билан фаол тизимли касалликда машқ қилманг; тиббий ёрдам олинг. Куч машқлари индивидуал ўргатиш ва назоратни талаб қилади."
+      },
+      "evidence": [
+        {
+          "url": "https://www.cuh.nhs.uk/patient-information/guide-to-physical-activity-and-exercise-in-juvenile-idiopathic-arthritis-jia/",
+          "supports": "Activity, monitoring and safe progression."
+        }
+      ]
+    },
+    {
+      "exercise_id": "RHEUM_FLARE_DECISION_001",
+      "canonical_name": "Flare vs Non-Flare Exercise Decision Protocol",
+      "source_file": "app\\services\\registries\\rheumatology_registry.py",
+      "source_line": 723,
+      "clinical_representation": {
+        "source_precautions": [
+          "Flare: AROM only, isometrics 30% MVC, reduce volume 50-75%",
+          "Non-flare: full program with progressive resistance",
+          "2-joint rule: if >2 joints flaring, reduce to maintenance",
+          "24-hour rule: if pain elevated >24hr post-exercise, reduce next session"
+        ],
+        "source_contraindications": [
+          "None"
+        ],
+        "source_default_dosage": {
+          "sets": 1,
+          "reps": "decision protocol per session",
+          "hold_seconds": 0,
+          "frequency": "every session"
+        },
+        "canonical_instruction_en": "Before each session, check for increased joint heat, swelling, pain or unusual fatigue. During a flare, shorten activity, add rests and use comfortable gentle joint movement; avoid heavy loading of inflamed joints. When symptoms settle, return gradually to the agreed programme. Persistent worsening or fever needs clinical advice; do not base the decision only on a count of affected joints.",
+        "source_reconciliation": "Remove universal two-joint count rule, fixed MVC and percentage reductions. Decisions use symptoms, clinical flare plan and response; fever or persistent worsening needs review.",
+        "source_metadata_status": "Historical source dosage/precautions retained for provenance, not an individualized prescription; reconciliation governs corrected instruction content."
+      },
+      "instructions": {
+        "en": "Before each session, check for increased joint heat, swelling, pain or unusual fatigue. During a flare, shorten activity, add rests and use comfortable gentle joint movement; avoid heavy loading of inflamed joints. When symptoms settle, return gradually to the agreed programme. Persistent worsening or fever needs clinical advice; do not base the decision only on a count of affected joints.",
+        "ru": "Перед каждым занятием оцените усиление жара суставов, отёка, боли или необычной усталости. При обострении сократите активность, добавьте отдых и мягкие комфортные движения; избегайте тяжёлой нагрузки на воспалённые суставы. После стихания постепенно вернитесь к согласованной программе. Стойкое ухудшение или лихорадка требуют медицинского совета; не принимайте решение только по числу поражённых суставов.",
+        "uz-Latn": "Har mashg'ulotdan oldin bo'g'im issiqligi, shish, og'riq yoki noodatiy charchoq kuchayganini tekshiring. Zo'rayishda faoliyatni qisqartiring, dam va qulay yengil bo'g'im harakatlarini qo'shing; yallig'langan bo'g'imlarga og'ir yuk bermang. Alomatlar tinchigach, kelishilgan dasturga asta qayting. Yomonlashish saqlansa yoki isitma bo'lsa, tibbiy maslahat oling; qarorni faqat zararlangan bo'g'imlar soniga asoslamang.",
+        "uz-Cyrl": "Ҳар машғулотдан олдин бўғим иссиқлиги, шиш, оғриқ ёки ноодатий чарчоқ кучайганини текширинг. Зўрайишда фаолиятни қисқартиринг, дам ва қулай енгил бўғим ҳаракатларини қўшинг; яллиғланган бўғимларга оғир юк берманг. Аломатлар тинчигач, келишилган дастурга аста қайтинг. Ёмонлашиш сақланса ёки иситма бўлса, тиббий маслаҳат олинг; қарорни фақат зарарланган бўғимлар сонига асосламанг."
+      },
+      "evidence": [
+        {
+          "url": "https://www.ouh.nhs.uk/rheumatology/information/patients/advice/flare/",
+          "supports": "Activity, monitoring and safe progression."
+        }
+      ]
+    },
+    {
+      "exercise_id": "RHEUM_BALANCE_FALLS_001",
+      "canonical_name": "Balance and Fall Prevention (Rheumatic Diseases)",
+      "source_file": "app\\services\\registries\\rheumatology_registry.py",
+      "source_line": 766,
+      "clinical_representation": {
+        "source_precautions": [
+          "RA patients have 2x fall risk vs general population",
+          "Address foot deformity and footwear",
+          "Static -> dynamic -> reactive -> dual-task progression",
+          "Combine with lower limb strengthening"
+        ],
+        "source_contraindications": [
+          "None"
+        ],
+        "source_default_dosage": {
+          "sets": 3,
+          "reps": "30 sec per condition",
+          "hold_seconds": 30,
+          "frequency": "3x/week"
+        },
+        "canonical_instruction_en": "Wear suitable footwear and practise beside a stable support with supervision if needed. Stand upright and slowly step sideways, then bring the other foot alongside without crossing. Keep the hips level and reverse direction. Use the hand support to prevent a fall. Progress to harder balance tasks only after assessment, particularly with painful or deformed feet.",
+        "source_metadata_status": "Historical source dosage/precautions retained for provenance, not an individualized prescription; reconciliation governs corrected instruction content."
+      },
+      "instructions": {
+        "en": "Wear suitable footwear and practise beside a stable support with supervision if needed. Stand upright and slowly step sideways, then bring the other foot alongside without crossing. Keep the hips level and reverse direction. Use the hand support to prevent a fall. Progress to harder balance tasks only after assessment, particularly with painful or deformed feet.",
+        "ru": "Наденьте подходящую обувь и практикуйтесь возле устойчивой опоры, при необходимости под наблюдением. Встаньте прямо, медленно шагните в сторону и приставьте другую стопу, не скрещивая ноги. Держите таз ровно и смените направление. Используйте опору рукой для предотвращения падения. К сложным заданиям переходите только после оценки, особенно при болезненных или деформированных стопах.",
+        "uz-Latn": "Mos oyoq kiyim kiyib, kerak bo'lsa nazorat ostida mustahkam tayanch yonida mashq qiling. Tik turib asta yon tomonga qadam qo'ying, keyin oyoqlarni chalishtirmasdan ikkinchi oyoqni yoniga keltiring. Tosni tekis tutib, yo'nalishni almashtiring. Yiqilmaslik uchun qo'l tayanchidan foydalaning. Ayniqsa og'riqli yoki shakli o'zgargan oyoq panjalarida, murakkab muvozanat vazifalariga faqat baholashdan keyin o'ting.",
+        "uz-Cyrl": "Мос оёқ кийим кийиб, керак бўлса назорат остида мустаҳкам таянч ёнида машқ қилинг. Тик туриб аста ён томонга қадам қўйинг, кейин оёқларни чалиштирмасдан иккинчи оёқни ёнига келтиринг. Тосни текис тутиб, йўналишни алмаштиринг. Йиқилмаслик учун қўл таянчидан фойдаланинг. Айниқса оғриқли ёки шакли ўзгарган оёқ панжаларида, мураккаб мувозанат вазифаларига фақат баҳолашдан кейин ўтинг."
+      },
+      "evidence": [
+        {
+          "url": "https://www.nhs.uk/live-well/exercise/balance-exercises/",
+          "supports": "Activity, monitoring and safe progression."
+        }
+      ]
+    },
+    {
+      "exercise_id": "RHEUM_HAND_ISO_010",
+      "canonical_name": "Isometric Hand Exercises - RA",
+      "source_file": "app\\services\\registries\\rheumatology_registry.py",
+      "source_line": 846,
+      "clinical_representation": {
+        "source_precautions": [],
+        "source_contraindications": [
+          "Severe active synovitis"
+        ],
+        "source_default_dosage": {
+          "sets": 2,
+          "reps": 10,
+          "hold_seconds": 5,
+          "frequency": "daily"
+        },
+        "canonical_instruction_en": "After your hand therapist selects this exercise, support the forearm and keep the wrist comfortable. Hold the fingers straight and gently press them together without bending them. Maintain the light contraction for the prescribed hold, then fully relax. Do not squeeze maximally or exercise through joint pain. Avoid during severe active synovitis.",
+        "source_metadata_status": "Historical source dosage/precautions retained for provenance, not an individualized prescription; reconciliation governs corrected instruction content."
+      },
+      "instructions": {
+        "en": "After your hand therapist selects this exercise, support the forearm and keep the wrist comfortable. Hold the fingers straight and gently press them together without bending them. Maintain the light contraction for the prescribed hold, then fully relax. Do not squeeze maximally or exercise through joint pain. Avoid during severe active synovitis.",
+        "ru": "После выбора упражнения кистевым терапевтом поддержите предплечье и удобно расположите запястье. Держите пальцы прямыми и мягко прижимайте друг к другу, не сгибая. Сохраняйте лёгкое сокращение назначенное время, затем полностью расслабьте. Не сжимайте максимально и не упражняйтесь через суставную боль. Избегайте при тяжёлом активном синовите.",
+        "uz-Latn": "Qo'l terapevti bu mashqni tanlagach, bilak oldini tayab, bilak bo'g'imini qulay tuting. Barmoqlarni to'g'ri tutib, bukmasdan bir-biriga yengil bosing. Yengil qisqarishni buyurilgan vaqt saqlab, keyin to'liq bo'shating. Bor kuch bilan siqmang va bo'g'im og'rig'i orqali mashq qilmang. Og'ir faol sinovitda bajarmang.",
+        "uz-Cyrl": "Қўл терапевти бу машқни танлагач, билак олдини таяб, билак бўғимини қулай тутинг. Бармоқларни тўғри тутиб, букмасдан бир-бирига енгил босинг. Енгил қисқаришни буюрилган вақт сақлаб, кейин тўлиқ бўшатинг. Бор куч билан сиқманг ва бўғим оғриғи орқали машқ қилманг. Оғир фаол синовитда бажарманг."
+      },
+      "evidence": [
+        {
+          "url": "https://msk-bexley.nhs.uk/conditions/hand-pain/strengthening-finger-exercises",
+          "supports": "Technique with original disease restrictions."
+        }
+      ]
+    },
+    {
+      "exercise_id": "RHEUM_CYCLING_011",
+      "canonical_name": "Stationary Cycling - Low Impact",
+      "source_file": "app\\services\\registries\\rheumatology_registry.py",
+      "source_line": 866,
+      "clinical_representation": {
+        "source_precautions": [],
+        "source_contraindications": [
+          "Acute knee flare"
+        ],
+        "source_default_dosage": {
+          "duration_minutes": 20,
+          "frequency": "3-5x weekly",
+          "intensity": "RPE 3-4"
+        },
+        "canonical_instruction_en": "Adjust the stationary bike so the knee is nearly straight, not locked, at the bottom of the pedal stroke. Mount safely and begin pedalling smoothly with low resistance. Keep the knees aligned with the feet and use a comfortable pace. Build duration as agreed and stop for increasing joint pain. Postpone during an acute knee flare.",
+        "source_metadata_status": "Historical source dosage/precautions retained for provenance, not an individualized prescription; reconciliation governs corrected instruction content."
+      },
+      "instructions": {
+        "en": "Adjust the stationary bike so the knee is nearly straight, not locked, at the bottom of the pedal stroke. Mount safely and begin pedalling smoothly with low resistance. Keep the knees aligned with the feet and use a comfortable pace. Build duration as agreed and stop for increasing joint pain. Postpone during an acute knee flare.",
+        "ru": "Настройте велотренажёр так, чтобы колено было почти прямым, но не заблокированным в нижней точке педали. Безопасно сядьте и начните плавно крутить педали с малым сопротивлением. Держите колени по направлению стоп и комфортный темп. Увеличивайте длительность по плану и прекратите при нарастающей суставной боли. Отложите при остром обострении колена.",
+        "uz-Latn": "Velotrenajyorni pedal pastda bo'lganda tizza deyarli to'g'ri, lekin qotirilmagan bo'ladigan qilib sozlang. Xavfsiz o'tirib, past qarshilikda pedallarni ravon aylantiring. Tizzalarni oyoq panjalari yo'nalishida va sur'atni qulay tuting. Davomiylikni kelishilgandek oshiring, bo'g'im og'rig'i kuchaysa to'xtating. Tizzaning o'tkir zo'rayishida kechiktiring.",
+        "uz-Cyrl": "Велотренажёрни педал пастда бўлганда тизза деярли тўғри, лекин қотирилмаган бўладиган қилиб созланг. Хавфсиз ўтириб, паст қаршиликда педалларни равон айлантиринг. Тиззаларни оёқ панжалари йўналишида ва суръатни қулай тутинг. Давомийликни келишилгандек оширинг, бўғим оғриғи кучайса тўхтатинг. Тиззанинг ўткир зўрайишида кечиктиринг."
+      },
+      "evidence": [
+        {
+          "url": "https://www.newcastle-hospitals.nhs.uk/services/newcastle-occupational-health-service/information-for-staff/physiotherapy/self-help-leaflets/osteoarthritis-oa-hip-and-knee/",
+          "supports": "Technique with original disease restrictions."
+        }
+      ]
+    },
+    {
+      "exercise_id": "RHEUM_HIP_BAND_013",
+      "canonical_name": "Resistance Band Hip Abduction - OA",
+      "source_file": "app\\services\\registries\\rheumatology_registry.py",
+      "source_line": 907,
+      "clinical_representation": {
+        "source_precautions": [],
+        "source_contraindications": [
+          "Hip replacement precautions"
+        ],
+        "source_default_dosage": {
+          "sets": 2,
+          "reps": 12,
+          "frequency": "3x weekly"
+        },
+        "canonical_instruction_en": "After checking any hip-replacement restrictions, stand holding a stable support with the band fitted as taught around your ankles. Keep your trunk upright and move one straight leg sideways against the band, toes forward. Return slowly without leaning or swinging. Use the prescribed resistance and stop for increasing hip pain.",
+        "source_metadata_status": "Historical source dosage/precautions retained for provenance, not an individualized prescription; reconciliation governs corrected instruction content."
+      },
+      "instructions": {
+        "en": "After checking any hip-replacement restrictions, stand holding a stable support with the band fitted as taught around your ankles. Keep your trunk upright and move one straight leg sideways against the band, toes forward. Return slowly without leaning or swinging. Use the prescribed resistance and stop for increasing hip pain.",
+        "ru": "После проверки ограничений при эндопротезе тазобедренного сустава встаньте у устойчивой опоры с лентой вокруг лодыжек, установленной как обучены. Держите туловище прямо и отведите одну прямую ногу в сторону против ленты, носок вперёд. Медленно верните без наклона и маха. Используйте назначенное сопротивление и прекратите при усилении боли в бедре.",
+        "uz-Latn": "Son bo'g'imi proteziga oid cheklovlarni tekshirgach, lentani o'rgatilgandek to'piqlar atrofida joylashtirib, mustahkam tayanchdan ushlab turing. Gavdani tik tutib, bir to'g'ri oyoqni lenta qarshiligida yon tomonga suring, oyoq uchi oldinga qarasin. Egilmasdan yoki siltamasdan asta qaytaring. Buyurilgan qarshilikdan foydalaning, son og'rig'i kuchaysa to'xtating.",
+        "uz-Cyrl": "Сон бўғими протезига оид чекловларни текширгач, лентани ўргатилгандек тўпиқлар атрофида жойлаштириб, мустаҳкам таянчдан ушлаб туринг. Гавдани тик тутиб, бир тўғри оёқни лента қаршилигида ён томонга суринг, оёқ учи олдинга қарасин. Эгилмасдан ёки силтамасдан аста қайтаринг. Буюрилган қаршиликдан фойдаланинг, сон оғриғи кучайса тўхтатинг."
+      },
+      "evidence": [
+        {
+          "url": "https://www.opalreturntowork.nhs.uk/exercises/standing-hip-abduction/",
+          "supports": "Technique with original disease restrictions."
+        }
+      ]
+    },
+    {
+      "exercise_id": "RHEUM_CERV_ISO_014",
+      "canonical_name": "Cervical Isometrics - Ankylosing Spondylitis",
+      "source_file": "app\\services\\registries\\rheumatology_registry.py",
+      "source_line": 927,
+      "clinical_representation": {
+        "source_precautions": [],
+        "source_contraindications": [
+          "Cervical fracture",
+          "Atlantoaxial subluxation"
+        ],
+        "source_default_dosage": {
+          "sets": 3,
+          "reps": 5,
+          "hold_seconds": 10,
+          "frequency": "daily"
+        },
+        "canonical_instruction_en": "Perform only after your clinician excludes cervical fracture or instability, including atlantoaxial subluxation. Sit supported with the neck in its comfortable neutral position. Place a hand against the side of your head and gently press into it without allowing movement; relax and repeat on the other side. Stop for pain, dizziness, numbness or weakness. Do not force a stiff spine straight.",
+        "source_reconciliation": "Individual cervical stability assessment mandatory in ankylosing spondylitis. Avoid forcing a rigid spine to assumed neutral; preserve fracture and atlantoaxial instability exclusions.",
+        "source_metadata_status": "Historical source dosage/precautions retained for provenance, not an individualized prescription; reconciliation governs corrected instruction content."
+      },
+      "instructions": {
+        "en": "Perform only after your clinician excludes cervical fracture or instability, including atlantoaxial subluxation. Sit supported with the neck in its comfortable neutral position. Place a hand against the side of your head and gently press into it without allowing movement; relax and repeat on the other side. Stop for pain, dizziness, numbness or weakness. Do not force a stiff spine straight.",
+        "ru": "Выполняйте только после исключения врачом перелома или нестабильности шеи, включая атлантоаксиальный подвывих. Сядьте с опорой, оставив шею в удобном нейтральном положении. Положите ладонь сбоку головы и мягко давите в неё без движения; расслабьте и повторите с другой стороны. Прекратите при боли, головокружении, онемении или слабости. Не выпрямляйте ригидный позвоночник силой.",
+        "uz-Latn": "Faqat shifokor bo'yin sinishi yoki beqarorligini, jumladan atlantoaksial yarim chiqishni istisno qilgach bajaring. Bo'yinni qulay neytral holatda tutib, tayanchli o'tiring. Qo'lni bosh yoniga qo'yib, harakatga yo'l qo'ymasdan yengil bosing; bo'shatib boshqa tomonda takrorlang. Og'riq, bosh aylanishi, uvishish yoki zaiflikda to'xtating. Qotib qolgan umurtqani kuch bilan to'g'rilamang.",
+        "uz-Cyrl": "Фақат шифокор бўйин синиши ёки беқарорлигини, жумладан атлантоаксиал ярим чиқишни истисно қилгач бажаринг. Бўйинни қулай нейтрал ҳолатда тутиб, таянчли ўтиринг. Қўлни бош ёнига қўйиб, ҳаракатга йўл қўймасдан енгил босинг; бўшатиб бошқа томонда такрорланг. Оғриқ, бош айланиши, увишиш ёки заифликда тўхтатинг. Қотиб қолган умуртқани куч билан тўғриламанг."
+      },
+      "evidence": [
+        {
+          "url": "https://msk-bexley.nhs.uk/conditions/neck-pain/cervical-spondylosis",
+          "supports": "Selected technique; original contraindications preserved."
+        }
+      ]
+    },
+    {
+      "exercise_id": "RHEUM_FOOT_015",
+      "canonical_name": "Foot Orthotic Exercise - RA Foot Care",
+      "source_file": "app\\services\\registries\\rheumatology_registry.py",
+      "source_line": 947,
+      "clinical_representation": {
+        "source_precautions": [],
+        "source_contraindications": [
+          "Acute foot ulcer"
+        ],
+        "source_default_dosage": {
+          "sets": 2,
+          "reps": 10,
+          "frequency": "daily"
+        },
+        "canonical_instruction_en": "Check the skin and use the footwear and orthoses fitted by your podiatrist. For the selected toe exercise, sit with feet supported on the floor, gently spread the toes, then relax without forcing deformed joints. Check for rubbing after wearing the orthoses. Stop and seek advice for skin damage or increased pain; do not exercise a foot with an acute ulcer.",
+        "source_metadata_status": "Historical source dosage/precautions retained for provenance, not an individualized prescription; reconciliation governs corrected instruction content."
+      },
+      "instructions": {
+        "en": "Check the skin and use the footwear and orthoses fitted by your podiatrist. For the selected toe exercise, sit with feet supported on the floor, gently spread the toes, then relax without forcing deformed joints. Check for rubbing after wearing the orthoses. Stop and seek advice for skin damage or increased pain; do not exercise a foot with an acute ulcer.",
+        "ru": "Проверьте кожу и используйте обувь и ортезы, подобранные специалистом по стопе. Для выбранного упражнения сядьте, поставив стопы на пол, мягко разведите пальцы и расслабьте, не форсируя деформированные суставы. Проверяйте натёртости после ношения ортезов. При повреждении кожи или усилении боли прекратите и обратитесь за советом; не упражняйте стопу с острой язвой.",
+        "uz-Latn": "Terini tekshirib, oyoq mutaxassisi moslagan oyoq kiyim va ortozlardan foydalaning. Tanlangan barmoq mashqida oyoqlarni yerga tayab o'tiring, barmoqlarni yengil yoyib, keyin bo'shating; shakli o'zgargan bo'g'imlarni zo'rlamang. Ortoz kiyilgandan keyin ishqalanish izlarini tekshiring. Teri shikastlanishi yoki og'riq kuchayishida to'xtab, maslahat oling; o'tkir yarali oyoqni mashq qildirmang.",
+        "uz-Cyrl": "Терини текшириб, оёқ мутахассиси мослаган оёқ кийим ва ортозлардан фойдаланинг. Танланган бармоқ машқида оёқларни ерга таяб ўтиринг, бармоқларни енгил ёйиб, кейин бўшатинг; шакли ўзгарган бўғимларни зўрламанг. Ортоз кийилгандан кейин ишқаланиш изларини текширинг. Тери шикастланиши ёки оғриқ кучайишида тўхтаб, маслаҳат олинг; ўткир ярали оёқни машқ қилдирманг."
+      },
+      "evidence": [
+        {
+          "url": "https://www.whittington.nhs.uk/document.ashx?id=16043",
+          "supports": "Selected technique; original contraindications preserved."
+        }
+      ]
+    }
+  ]
+}

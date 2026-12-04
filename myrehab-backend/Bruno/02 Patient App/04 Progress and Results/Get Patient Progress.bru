@@ -1,0 +1,53 @@
+meta {
+  name: Get Patient Progress
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/api/patient/progress
+  body: none
+  auth: bearer
+}
+
+params:query {
+  ~pain_days: 30
+}
+
+auth:bearer {
+  token: {{patientAccessToken}}
+}
+
+docs {
+  # Get Patient Progress
+
+  `GET /api/patient/progress`
+
+  Get all data for patient progress tracking screen in a single call.
+
+  Query params:
+  - pain_days: Number of days of pain history to return (default 30)
+
+  Returns:
+  - Recovery score
+  - Current streak
+  - This week's progress
+  - Week-over-week improvement
+  - Weekly chart data
+  - Pain history
+
+  | | |
+  |---|---|
+  | App | `patient` |
+  | Role required | `patient` |
+  | Auth | Bearer `{{patientAccessToken}}` |
+  | Route group | `patient_read` |
+  | Rollout | `shadow` - reviewed and mounted; the client may build against it. |
+
+  **Retry (safe_client_retry).** Safe to retry on timeout or 5xx with exponential backoff. Nothing changes server-side.
+
+  ## Responses
+  - `200` Successful Response
+  - `422` Validation Error
+
+}

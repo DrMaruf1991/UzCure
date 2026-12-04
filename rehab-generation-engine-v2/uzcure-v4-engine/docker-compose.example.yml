@@ -1,0 +1,20 @@
+# Example: run next to the platform. Joins the platform's Docker network so DATABASE_URL can name its Postgres host.
+# Nothing is published to the internet: the port binds to loopback; put it behind the platform's API/nginx.
+services:
+  uzcure-v4:
+    build: .
+    env_file: .env
+    environment:
+      V4_HOST: 0.0.0.0
+    ports:
+      - "127.0.0.1:8090:8080"
+    volumes:
+      - uzcure_v4_data:/data          # embedding cache (built once per registry content, ~0.03$)
+    restart: unless-stopped
+    networks: [platform]
+volumes:
+  uzcure_v4_data:
+networks:
+  platform:
+    external: true
+    name: CHANGE_ME_platform_network   # docker network ls

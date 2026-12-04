@@ -1,0 +1,83 @@
+{
+ "area": "lead verification",
+ "branch": "main",
+ "base": "de3892f",
+ "resolutions": [
+  {
+   "ids": [
+    "V2-T1"
+   ],
+   "status": "ELIMINATED",
+   "root": "tests/bench/staging_job_replay.py _Snapshots.read: registry pool snapshots are keyed by a hash of pool_for's arguments (candidate_checkpoint.py); W4 (921286f) changed those arguments, so the recorded pool sat under another key and the replay fell through to the refused live source -> registry_source_unreachable after Call 1. Engine behaviour correct (a production miss re-reads the registry, no paid call)",
+   "fix_commit": "eac881d",
+   "test": "tests/bench/test_staging_failed_job_replay.py",
+   "fail_before": "lead run with STAGING_FAILED_JOB_RECORDINGS=scratchpad/W2_recordings.json (jobs a0ec0a4d, aa715cc2, df81cf0a): 3 failed at 921286f, 36642c7 and cc06a76",
+   "pass_after": "lead run 2026-10-04 on main de3892f: 3 passed (aa715cc2 and df81cf0a reach the author past the unanswered REQUIRED question; a0ec0a4d keeps the verified plan)",
+   "note": "Recordings are staging extractions kept outside the repository (PHI rule); the runner needs STAGING_FAILED_JOB_RECORDINGS set to re-measure this file."
+  },
+  {
+   "ids": [
+    "V2-T4"
+   ],
+   "status": "ELIMINATED",
+   "root": "tests/unit/test_no_async_blocking_db.py keyed scanned files by os.path.relpath (backslashes on Windows) while the allow-list holds POSIX paths, so the new-scheduled-job case was never matched on Windows",
+   "fix_commit": "70a4f0b",
+   "test": "tests/unit/test_no_async_blocking_db.py",
+   "fail_before": "lead run on 70a4f0b^ with its own test file, no PYTHONUTF8: 1 failed (test_a_new_scheduled_job_with_session_work_on_the_loop_is_caught), 4 passed; HEAD 5 passed",
+   "pass_after": "full suite on 4cfc7bc: not among the 2 failures",
+   "note": "",
+   "pre_own_test": true
+  },
+  {
+   "ids": [
+    "V2-T5",
+    "V2-T6"
+   ],
+   "status": "ELIMINATED",
+   "root": "tests/unit/test_rejected_citation_keeps_review_requirements.py:47 read_text() without encoding: the Windows locale codec (cp1251) cannot decode the UTF-8 uz fixture (byte 0x98); the class (25 sites in app/tests/scripts/preview, incl. app/services/notification_service.py:759) fixed and guarded",
+   "fix_commit": "040ccd6",
+   "test": "tests/unit/test_rejected_citation_keeps_review_requirements.py; tests/independence/test_text_io_declares_utf8.py",
+   "fail_before": "lead run on 040ccd6^ with its own test file, no PYTHONUTF8: 2 failed (uz [0],[1]: locale codec), 3 passed; HEAD 5 passed",
+   "pass_after": "full suite on 4cfc7bc: not among the 2 failures",
+   "note": "",
+   "pre_own_test": true
+  },
+  {
+   "ids": [
+    "V2-T8"
+   ],
+   "status": "ELIMINATED",
+   "root": "tests/conftest.py built only the tables of models imported before collection; test_agentD_recovery_invariants::test_a2 needs the notifications table that another module happened to create, so run alone it failed",
+   "fix_commit": "e1d3ebd",
+   "test": "tests/unit/test_agentD_recovery_invariants.py",
+   "fail_before": "lead run on e1d3ebd^ with its own test file, file alone: 1 failed (test_a2), 16 passed; HEAD 17 passed",
+   "pass_after": "full suite on 4cfc7bc: not among the 2 failures",
+   "note": "the jobs wave (a59e6b7, HX C-C8(c)) also gave the fixture its table",
+   "pre_own_test": true
+  },
+  {
+   "ids": [
+    "V2-T7"
+   ],
+   "status": "NOT APPLICABLE",
+   "root": "tests/unit/test_the_approved_stop_rule_reaches_the_patient.py imports app.services.plan_slicer, a host reader outside the engine closure (ImportError in v2)",
+   "fix_commit": "",
+   "test": "",
+   "fail_before": "",
+   "pass_after": "",
+   "note": "deselected in tests/v2_non_engine_tests.txt with that reason; it belongs to the assembled host tree (host-integration/assemble.sh), where its schema-isolation part is covered by e1d3ebd's session schema"
+  },
+  {
+   "ids": [
+    "E2-9"
+   ],
+   "status": "ELIMINATED",
+   "root": "jobs/failure_audit.py:74 -> audit_service.py:109 stamped manifest ENGINE_VERSION '6.1.0' (host API) on generation_failed rows while plan rows carry 'v2' (plan_writer.py:504 literal)",
+   "fix_commit": "e3c4472",
+   "test": "tests/unit/test_a_failed_generation_names_the_engine_that_ran.py",
+   "fail_before": "lead run with the identity module present and the fix absent: 2 failed ('6.1.0' == 'v2'; plan rows write a literal)",
+   "pass_after": "3 passed; affected set 108 passed, 90 skipped (PostgreSQL)",
+   "note": "the prompts wave removed audit_service.log's duplicate literal (706664d); this closes the failure_audit half"
+  }
+ ]
+}

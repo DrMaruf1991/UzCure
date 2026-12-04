@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UzCure — Reabilitatsiya platformasi</title>
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/loader.css">
+  <link rel="stylesheet" href="css/landing.css">
+</head>
+<body>
+<div id="app">
+<div id="uz-root" style="position:relative;background:var(--bg-white-0)">
+  <div data-uz-loader="" data-theme="dark"></div>
+
+
+  <nav id="uz-nav" style="position:fixed;top:0;left:0;right:0;z-index:50;color:#FFFFFF;background:rgba(255,255,255,0);border-bottom:1px solid transparent;transition:background .25s ease,border-color .25s ease,color .25s ease,box-shadow .25s ease">
+    <div style="max-width:1120px;margin:0 auto;padding:14px clamp(16px,4vw,32px);display:flex;align-items:center;gap:24px">
+      <a href="#top" style="display:flex;align-items:center;flex:0 0 auto">
+        <span style="position:relative;display:block;height:26px"><img data-logo-light="" src="assets/logo-white.svg" alt="UzCure" style="display:block;height:26px;width:auto;transition:opacity .25s ease"><img data-logo-dark="" src="assets/logo-dark.svg" alt="" aria-hidden="true" style="position:absolute;top:0;left:0;display:block;height:26px;width:auto;opacity:0;transition:opacity .25s ease"></span>
+      </a>
+      <div style="display:flex;gap:2px;margin-left:auto;flex-wrap:wrap">
+        <a href="#imkoniyatlar" style="padding:8px 12px;border-radius:var(--radius-8);font-weight:500;font-size:14px;line-height:20px;color:inherit;opacity:.78;transition:background .15s ease,opacity .15s ease" class="l-h0">Imkoniyatlar</a>
+        <a href="#platforma" style="padding:8px 12px;border-radius:var(--radius-8);font-weight:500;font-size:14px;line-height:20px;color:inherit;opacity:.78;transition:background .15s ease,opacity .15s ease" class="l-h1">Platforma</a>
+        <a href="#tariflar" style="padding:8px 12px;border-radius:var(--radius-8);font-weight:500;font-size:14px;line-height:20px;color:inherit;opacity:.78;transition:background .15s ease,opacity .15s ease" class="l-h2">Tariflar</a>
+        <a href="#savollar" style="padding:8px 12px;border-radius:var(--radius-8);font-weight:500;font-size:14px;line-height:20px;color:inherit;opacity:.78;transition:background .15s ease,opacity .15s ease" class="l-h3">Savollar</a>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px">
+        <div id="uz-lang" style="position:relative">
+          <button type="button" data-lang-btn="" style="display:inline-flex;align-items:center;gap:8px;padding:9px 12px;border-radius:var(--radius-10);border:1px solid rgba(127,127,127,.34);background:rgba(127,127,127,.08);color:inherit;font-family:inherit;font-weight:500;font-size:14px;line-height:20px;cursor:pointer;transition:background .15s ease,border-color .15s ease" class="l-h4">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="opacity:.7"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.5 2.5 15 0 18M12 3c-2.5 2.5-2.5 15 0 18"></path></svg>
+            <span data-lang-label="">O‘zbek</span>
+            <svg data-lang-chev="" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="opacity:.6;transition:transform .2s ease"><path d="M6 9l6 6 6-6"></path></svg>
+          </button>
+          <div data-lang-menu="" style="position:absolute;top:calc(100% + 8px);right:0;width:248px;padding:6px;border:1px solid var(--stroke-soft-200);border-radius:var(--radius-12);background:var(--bg-white-0);box-shadow:var(--shadow-md);opacity:0;visibility:hidden;transform:translateY(-6px) scale(.98);transform-origin:100% 0;transition:opacity .18s ease,transform .18s ease,visibility .18s ease;z-index:70">
+            <div style="padding:8px 10px 6px;font-weight:500;font-size:11px;line-height:12px;letter-spacing:.02em;text-transform:uppercase;color:var(--text-soft-400)">Til tanlash</div>
+            <button type="button" data-lang-opt="O‘zbek" data-lang-native="Yagona reabilitatsiya rejasi" style="width:100%;display:flex;align-items:center;gap:10px;padding:10px;border:0;border-radius:var(--radius-8);background:transparent;color:var(--text-strong-950);font-family:inherit;text-align:left;cursor:pointer;transition:background .15s ease" class="l-h5">
+              <span style="min-width:0;font-weight:500;font-size:14px;line-height:20px">O‘zbek</span>
+              <span data-lang-check="" style="margin-left:auto;color:var(--primary-base);font-size:13px;opacity:0;transition:opacity .15s ease">✓</span>
+            </button>
+            <button type="button" data-lang-opt="Ruscha" style="width:100%;display:flex;align-items:center;gap:10px;padding:10px;border:0;border-radius:var(--radius-8);background:transparent;color:var(--text-strong-950);font-family:inherit;text-align:left;cursor:pointer;transition:background .15s ease" class="l-h6">
+              <span style="min-width:0;font-weight:500;font-size:14px;line-height:20px">Ruscha</span>
+              <span data-lang-check="" style="margin-left:auto;color:var(--primary-base);font-size:13px;opacity:0;transition:opacity .15s ease">✓</span>
+            </button>
+            <button type="button" data-lang-opt="O‘zbek kirill" style="width:100%;display:flex;align-items:center;gap:10px;padding:10px;border:0;border-radius:var(--radius-8);background:transparent;color:var(--text-strong-950);font-family:inherit;text-align:left;cursor:pointer;transition:background .15s ease" class="l-h7">
+              <span style="min-width:0;font-weight:500;font-size:14px;line-height:20px">O‘zbek kirill</span>
+              <span data-lang-check="" style="margin-left:auto;color:var(--primary-base);font-size:13px;opacity:0;transition:opacity .15s ease">✓</span>
+            </button>
+          </div>
+        </div>
+        <a href="login.html" style="padding:10px 16px;border-radius:var(--radius-10);background:var(--primary-base);color:var(--text-white-0);font-weight:500;font-size:14px;line-height:20px;box-shadow:var(--shadow-blue);transition:background .15s ease" class="l-h8">Kirish</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header id="top" style="position:relative;overflow:hidden;min-height:clamp(520px,78vh,720px);display:flex;align-items:stretch;background:#0B1A33">
+    <div aria-hidden="true" style="position:absolute;top:-10%;left:50%;transform:translateX(-50%);width:82%;height:120%;pointer-events:none;background:radial-gradient(50% 50% at 50% 50%,rgba(51,92,255,.28),rgba(51,92,255,0) 70%)"></div>
+    <canvas id="uz-dna" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></canvas>
+    <div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(11,26,51,.55) 0%,rgba(11,26,51,0) 22%,rgba(11,26,51,0) 78%,rgba(11,26,51,.5) 100%)"></div>
+
+    <div style="position:relative;width:100%;max-width:1120px;margin:0 auto;padding:clamp(112px,12vw,148px) clamp(16px,4vw,32px) clamp(40px,5vw,56px);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center">
+      <div style="max-width:760px;display:flex;flex-direction:column;align-items:center">
+        <div style="display:inline-flex;align-items:center;gap:10px;padding:5px 14px 5px 5px;border-radius:var(--radius-full);border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);backdrop-filter:blur(8px);animation:uzrise .5s cubic-bezier(.16,1,.3,1) 0s both">
+          <span style="padding:3px 10px;border-radius:var(--radius-full);background:var(--primary-base);color:#FFFFFF;font-weight:600;font-size:11px;line-height:16px">Yangi</span>
+          <span style="font-weight:500;font-size:12.5px;line-height:16px;color:rgba(255,255,255,.9)">Klinikalar uchun reabilitatsiya platformasi</span>
+        </div>
+
+        <h1 style="margin:24px 0 0;font-family:var(--font-display);font-weight:600;font-size:clamp(40px,6vw,72px);line-height:1.02;letter-spacing:-.03em;color:#FFFFFF;text-wrap:balance;animation:uzrise .5s cubic-bezier(.16,1,.3,1) .06s both">Tiklanish <span style="color:#7C9CFF">boshqariladigan</span> jarayonga aylanadi.</h1>
+
+        <p style="margin:22px 0 0;max-width:48ch;font-weight:400;font-size:17px;line-height:27px;letter-spacing:-.012em;color:rgba(255,255,255,.8);text-wrap:pretty;animation:uzrise .5s cubic-bezier(.16,1,.3,1) .12s both">UzCure shifokor, hamshira, parvarishlovchi, klinika jamoasi va bemorni bitta reabilitatsiya rejasi atrofida birlashtiradi.</p>
+
+        <div style="margin-top:32px;display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:center;animation:uzrise .5s cubic-bezier(.16,1,.3,1) .18s both">
+          <a href="#platforma" style="display:inline-flex;align-items:center;gap:14px;padding:6px 6px 6px 22px;border-radius:var(--radius-full);background:var(--primary-base);color:#FFFFFF;font-weight:600;font-size:15px;line-height:20px;box-shadow:0 14px 34px -14px rgba(124,156,255,.8);transition:background .15s ease,transform .15s ease" class="l-h9">Tizimga kirish
+            <span style="width:38px;height:38px;border-radius:var(--radius-full);display:grid;place-items:center;background:#FFFFFF;color:var(--primary-base);font-size:18px"><i class="ri-arrow-right-up-line"></i></span>
+          </a>
+          <a href="#imkoniyatlar" style="display:inline-flex;align-items:center;padding:14px 22px;border-radius:var(--radius-full);border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.06);backdrop-filter:blur(8px);color:#FFFFFF;font-weight:500;font-size:15px;line-height:20px;transition:background .15s ease,transform .15s ease" class="l-h10">Platformani ko‘rish</a>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- BOG'LANGAN DAVOLASH -->
+  <section data-screen-label="Rejalashtirilgan davolash" style="position:relative;overflow:hidden;background:var(--bg-weak-50);border-bottom:1px solid var(--stroke-soft-200)">
+    <div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;background:radial-gradient(70% 60% at 50% 0%,var(--blue-alpha-10),rgba(247,247,247,0) 70%)"></div>
+    <div style="position:relative;max-width:1120px;margin:0 auto;padding:clamp(56px,7vw,88px) clamp(16px,4vw,32px) clamp(32px,4vw,44px);text-align:center">
+      <span data-reveal="" style="display:inline-block;font-weight:500;font-size:14px;line-height:20px;letter-spacing:.06em;text-transform:uppercase;color:var(--primary-base);animation:uzrise .42s cubic-bezier(.16,1,.3,1) 0.00s both">Rejalashtirilgan davolash</span>
+      <h2 data-reveal="" style="margin:12px auto 0;max-width:26ch;font-family:var(--font-display);font-weight:500;font-size:clamp(28px,3.8vw,44px);line-height:1.12;letter-spacing:-.018em;color:var(--text-strong-950);text-wrap:balance;animation:uzrise .42s cubic-bezier(.16,1,.3,1) 0.03s both">Reabilitatsiya jamoasiga kerak bo‘lgan kundalik xizmatlar.</h2>
+      <p data-reveal="" style="margin:14px auto 0;max-width:60ch;font-weight:400;font-size:16px;line-height:24px;letter-spacing:-.011em;color:var(--text-sub-600);text-wrap:pretty;animation:uzrise .42s cubic-bezier(.16,1,.3,1) 0.06s both">Aloqa, to‘lovlar, tashriflar, hisobotlar va hujjatlar bitta tushunarli jarayonda birlashadi.</p>
+    </div>
+
+    <div style="position:relative;max-width:1120px;margin:0 auto;padding:0 clamp(16px,4vw,32px)">
+      <div style="overflow:hidden;display:flex;flex-direction:column;gap:12px;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)">
+        <div style="display:flex;gap:12px;width:max-content;animation:uzmarquee 34s linear infinite">
+          <span style="flex:0 0 auto;display:inline-flex;align-items:center;gap:12px;padding:14px 22px;border-radius:var(--radius-full);border:1px solid var(--stroke-soft-200);background:var(--bg-white-0);box-shadow:var(--shadow-xs);white-space:nowrap;transition:background .18s ease,border-color .18s ease" class="l-h12"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto;color:var(--primary-base)"><path d="M21 4L3 11l6 2 2 6 10-15z"></path><path d="M9 13l3 3"></path></svg><span style="font-weight:500;font-size:16px;line-height:24px;letter-spacing:-.011em;color:var(--text-strong-950)">Telegram eslatmalari</span></span>
+          <span style="flex:0 0 auto;display:inline-flex;align-items:center;gap:12px;padding:14px 22px;border-radius:var(--radius-full);border:1px solid var(--stroke-soft-200);background:var(--bg-white-0);box-shadow:var(--shadow-xs);white-space:nowrap;transition:background .18s ease,border-color .18s ease" class="l-h13"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto;color:var(--primary-base)"><rect x="2.5" y="5.5" width="19" height="13" rx="2.5"></rect><path d="M2.5 10h19"></path></svg><span style="font-weight:500;font-size:16px;line-height:24px;letter-spacing:-.011em;color:var(--text-strong-950)">To‘lovlar</span></span>
+          <span style="flex:0 0 auto;display:inline-flex;align-items:center;gap:12px;padding:14px 22px;border-radius:var(--radius-full);border:1px solid var(--stroke-soft-200);background:var(--bg-white-0);box-shadow:var(--shadow-xs);white-space:nowrap;transition:background .18s ease,border-color .18s ease" class="l-h14"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto;color:var(--primary-base)"><rect x="3.5" y="4.5" width="17" height="16" rx="2.5"></rect><path d="M3.5 9.5h17M8 3v3M16 3v3"></path></svg><span style="font-weight:500;font-size:16px;line-height:24px;letter-spacing:-.011em;color:var(--text-strong-950)">Tashriflar jadvali</span></span>
+          <span style="flex:0 0 auto;display:inline-flex;align-items:center;gap:12px;padding:14px 22px;border-radius:var(--radius-full);border:1px solid var(--stroke-soft-200);background:var(--bg-white-0);box-shadow:var(--shadow-xs);white-space:nowrap;transition:background .18s ease,border-color .18s ease" class="l-h15"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto;color:var(--primary-base)"><path d="M5 20V10M10 20V5M15 20v-7M20 20v-11"></path></svg><span style="font-weight:500;font-size:16px;line-height:24px;letter-spacing:-.011em;color:var(--text-strong-950)">Klinik hisobotlar</span></span>
+          <span style="flex:0 0 auto;display:inline-flex;align-items:center;gap:12px;padding:14px 22px;border-radius:var(--radius-full);border:1px solid var(--stroke-soft-200);background:var(--bg-white-0);box-shadow:var(--shadow-xs);white-space:nowrap;transition:background .18s ease,border-color .18s ease" class="l-h16"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto;color:var(--primary-base)"><path d="M21 4L3 11l6 2 2 6 10-15z"></path><path d="M9 13l3 3"></path></svg><span style="font-weight:500;font-size:16px;line-height:24px;letter-spacing:-.011em;color:var(--text-strong-950)">Telegram eslatmalari</span></span>
+          <span style="flex:0 0 auto;display:inline-flex;align-items:center;gap:12px;padding:14px 22px;border-radius:var(--radius-full);border:1px solid var(--stroke-soft-200);background:var(--bg-white-0);box-shadow:var(--shadow-xs);white-space:nowrap;transition:background .18s ease,border-color .18s ease" class="l-h17"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto;color:var(--primary-base)"><rect x="2.5" y="5.5" width="19" height="13" rx="2.5"></rect><path d="M2.5 10h19"></path></svg><span style="font-weight:500;font-size:16px;line-height:24px;letter-spacing:-.011em;color:var(--text-strong-950)">To‘lovlar</span></span>
+          <span style="flex:0 0 auto;display:inline-flex;align-items:center;gap:12px;padding:14px 22px;border-radius:var(--radius-full);border:1px solid var(--stroke-soft-200);background:var(--bg-white-0);box-shadow:var(--shadow-xs);white-space:nowrap;transition:background .18s ease,border-color .18s ease" class="l-h18"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto;color:var(--primary-base)"><rect x="3.5" y="4.5" width="17" height="16" rx="2.5"></rect><path d="M3.5 9.5h17M8 3v3M16 3v3"></path></svg><span style="font-weight:500;font-size:16px;line-height:24px;letter-spacing:-.011em;color:var(--text-strong-950)">Tashriflar jadvali</span></span>
+          <span style="flex:0 0 auto;display:inline-flex;align-items:center;gap:12px;padding:14px 22px;border-radius:var(--radius-full);border:1px solid var(--stroke-soft-200);background:var(--bg-white-0);box-shadow:var(--shadow-xs);white-space:nowrap;transition:background .18s ease,border-color .18s ease" class="l-h19"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto;color:var(--primary-base)"><path d="M5 20V10M10 20V5M15 20v-7M20 20v-11"></path></svg><span style="font-weight:500;font-size:16px;line-height:24px;letter-spacing:-.011em;color:var(--text-strong-950)">Klinik hisobotlar</span></span>
+        </div>
+        <div style="display:flex;gap:12px;width:max-content;animation:uzmarquee 40s linear infinite reverse">
+          <span style="flex:0 0 auto;display:inline-flex;align-items:center;gap:12px;padding:14px 22px;border-radius:var(--radius-full);border:1px solid var(--stroke-soft-200);background:var(--bg-white-0);box-shadow:var(--shadow-xs);white-space:nowrap;transition:background .18s ease,border-color .18s ease" class="l-h20"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto;color:var(--primary-base)"><path d="M20.5 12.5a7.5 7.5 0 01-10.9 6.7L4 20.5l1.4-5A7.5 7.5 0 1120.5 12.5z"></path></svg><span style="font-weight:500;font-size:16px;line-height:24px;letter-spacing:-.011em;color:var(--text-strong-950)">Jamoa xabarlari</span></span>
+          <span style="flex:0 0 auto;display:inline-flex;align-items:center;gap:12px;padding:14px 22px;border-radius:var(--radius-full);border:1px solid var(--stroke-soft-200);background:var(--bg-white-0);box-shadow:var(--shadow-xs);white-space:nowrap;transition:background .18s ease,border-color .18s ease" class="l-h21"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto;color:var(--primary-base)"><path d="M14 3.5H7.5A2 2 0 005.5 5.5v13a2 2 0 002 2h9a2 2 0 002-2V8.5L14 3.5z"></path><path d="M14 3.5v5h4.5"></path></svg><span style="font-weight:500;font-size:16px;line-height:24px;letter-spacing:-.011em;color:var(--text-strong-950)">Bemor hujjatlari</span></span>
+          <span style="flex:0 0 auto;display:inline-flex;align-items:center;gap:12px;padding:14px 22px;border-radius:var(--radius-full);border:1px solid var(--stroke-soft-200);background:var(--bg-white-0);box-shadow:var(--shadow-xs);white-space:nowrap;transition:background .18s ease,border-color .18s ease" class="l-h22"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto;color:var(--primary-base)"><circle cx="12" cy="12" r="3"></circle><path d="M12 3v4M12 17v4M3 12h4M17 12h4"></path></svg><span style="font-weight:500;font-size:16px;line-height:24px;letter-spacing:-.011em;color:var(--text-strong-950)">Davolashni muvofiqlashtirish</span></span>
+          <span style="flex:0 0 auto;display:inline-flex;align-items:center;gap:12px;padding:14px 22px;border-radius:var(--radius-full);border:1px solid var(--stroke-soft-200);background:var(--bg-white-0);box-shadow:var(--shadow-xs);white-space:nowrap;transition:background .18s ease,border-color .18s ease" class="l-h23"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto;color:var(--primary-base)"><circle cx="12" cy="5" r="2.2"></circle><circle cx="5" cy="19" r="2.2"></circle><circle cx="19" cy="19" r="2.2"></circle><path d="M12 7.2v4.3m0 0L6.4 17m5.6-5.5L17.6 17"></path></svg><span style="font-weight:500;font-size:16px;line-height:24px;letter-spacing:-.011em;color:var(--text-strong-950)">Klinikalar tarmog‘i</span></span>
+          <span style="flex:0 0 auto;display:inline-flex;align-items:center;gap:12px;padding:14px 22px;border-radius:var(--radius-full);border:1px solid var(--stroke-soft-200);background:var(--bg-white-0);box-shadow:var(--shadow-xs);white-space:nowrap;transition:background .18s ease,border-color .18s ease" class="l-h24"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto;color:var(--primary-base)"><path d="M20.5 12.5a7.5 7.5 0 01-10.9 6.7L4 20.5l1.4-5A7.5 7.5 0 1120.5 12.5z"></path></svg><span style="font-weight:500;font-size:16px;line-height:24px;letter-spacing:-.011em;color:var(--text-strong-950)">Jamoa xabarlari</span></span>
+          <span style="flex:0 0 auto;display:inline-flex;align-items:center;gap:12px;padding:14px 22px;border-radius:var(--radius-full);border:1px solid var(--stroke-soft-200);background:var(--bg-white-0);box-shadow:var(--shadow-xs);white-space:nowrap;transition:background .18s ease,border-color .18s ease" class="l-h25"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto;color:var(--primary-base)"><path d="M14 3.5H7.5A2 2 0 005.5 5.5v13a2 2 0 002 2h9a2 2 0 002-2V8.5L14 3.5z"></path><path d="M14 3.5v5h4.5"></path></svg><span style="font-weight:500;font-size:16px;line-height:24px;letter-spacing:-.011em;color:var(--text-strong-950)">Bemor hujjatlari</span></span>
+          <span style="flex:0 0 auto;display:inline-flex;align-items:center;gap:12px;padding:14px 22px;border-radius:var(--radius-full);border:1px solid var(--stroke-soft-200);background:var(--bg-white-0);box-shadow:var(--shadow-xs);white-space:nowrap;transition:background .18s ease,border-color .18s ease" class="l-h26"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto;color:var(--primary-base)"><circle cx="12" cy="12" r="3"></circle><path d="M12 3v4M12 17v4M3 12h4M17 12h4"></path></svg><span style="font-weight:500;font-size:16px;line-height:24px;letter-spacing:-.011em;color:var(--text-strong-950)">Davolashni muvofiqlashtirish</span></span>
+          <span style="flex:0 0 auto;display:inline-flex;align-items:center;gap:12px;padding:14px 22px;border-radius:var(--radius-full);border:1px solid var(--stroke-soft-200);background:var(--bg-white-0);box-shadow:var(--shadow-xs);white-space:nowrap;transition:background .18s ease,border-color .18s ease" class="l-h27"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto;color:var(--primary-base)"><circle cx="12" cy="5" r="2.2"></circle><circle cx="5" cy="19" r="2.2"></circle><circle cx="19" cy="19" r="2.2"></circle><path d="M12 7.2v4.3m0 0L6.4 17m5.6-5.5L17.6 17"></path></svg><span style="font-weight:500;font-size:16px;line-height:24px;letter-spacing:-.011em;color:var(--text-strong-950)">Klinikalar tarmog‘i</span></span>
+        </div>
+      </div>
+    </div>
+
+    <div style="position:relative;max-width:1120px;margin:0 auto;padding:clamp(36px,4.5vw,52px) clamp(16px,4vw,32px) clamp(56px,7vw,88px);display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:20px;text-align:left">
+        <div data-reveal="" style="padding:20px 0 0;border-top:1px solid var(--stroke-sub-300);animation:uzrise .42s cubic-bezier(.16,1,.3,1) 0.00s both">
+          <div style="font-family:var(--font-display);font-weight:500;font-size:clamp(36px,4.2vw,48px);line-height:1;letter-spacing:-.02em;color:var(--text-strong-950)"><span data-text="c0"></span></div>
+          <div style="margin-top:8px;font-weight:500;font-size:12px;line-height:16px;letter-spacing:.04em;text-transform:uppercase;color:var(--text-soft-400)">Rol kabinetlari</div>
+        </div>
+        <div data-reveal="" style="padding:20px 0 0;border-top:1px solid var(--stroke-sub-300);animation:uzrise .42s cubic-bezier(.16,1,.3,1) 0.04s both">
+          <div style="font-family:var(--font-display);font-weight:500;font-size:clamp(36px,4.2vw,48px);line-height:1;letter-spacing:-.02em;color:var(--text-strong-950)"><span data-text="c1"></span></div>
+          <div style="margin-top:8px;font-weight:500;font-size:12px;line-height:16px;letter-spacing:.04em;text-transform:uppercase;color:var(--text-soft-400)">Klinik imkoniyatlar</div>
+        </div>
+        <div data-reveal="" style="padding:20px 0 0;border-top:1px solid var(--stroke-sub-300);animation:uzrise .42s cubic-bezier(.16,1,.3,1) 0.07s both">
+          <div style="font-family:var(--font-display);font-weight:500;font-size:clamp(36px,4.2vw,48px);line-height:1;letter-spacing:-.02em;color:var(--text-strong-950)"><span data-text="c2"></span></div>
+          <div style="margin-top:8px;font-weight:500;font-size:12px;line-height:16px;letter-spacing:.04em;text-transform:uppercase;color:var(--text-soft-400)">Tarif rejasi</div>
+        </div>
+        <div data-reveal="" style="padding:20px 0 0;border-top:1px solid var(--stroke-sub-300);animation:uzrise .42s cubic-bezier(.16,1,.3,1) 0.11s both">
+          <div style="font-family:var(--font-display);font-weight:500;font-size:clamp(36px,4.2vw,48px);line-height:1;letter-spacing:-.02em;color:var(--text-strong-950)"><span data-text="c3"></span></div>
+          <div style="margin-top:8px;font-weight:500;font-size:12px;line-height:16px;letter-spacing:.04em;text-transform:uppercase;color:var(--text-soft-400)">Davolash bosqichi</div>
+        </div>
+    </div>
+  </section>
+
+  <!-- KLINIK IMKONIYATLAR -->
+  <section id="imkoniyatlar" data-screen-label="Klinik imkoniyatlar" style="border-bottom:1px solid var(--stroke-soft-200)">
+    <div style="max-width:1120px;margin:0 auto;padding:clamp(64px,8vw,104px) clamp(16px,4vw,32px)">
+      <div style="display:flex;gap:24px;flex-wrap:wrap;align-items:center">
+        <div style="max-width:52ch">
+          <span data-reveal="" style="display:inline-block;font-weight:500;font-size:14px;line-height:20px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-soft-400);animation:uzrise .42s cubic-bezier(.16,1,.3,1) 0.00s both">Klinik imkoniyatlar</span>
+          <h2 data-reveal="" style="margin:12px 0 0;font-family:var(--font-display);font-weight:500;font-size:clamp(28px,3.6vw,40px);line-height:1.15;letter-spacing:-.015em;text-wrap:balance;animation:uzrise .42s cubic-bezier(.16,1,.3,1) 0.03s both">Reabilitatsiya jarayoni uchun kerakli barcha vositalar bitta tizimda.</h2>
+        </div>
+        <span data-reveal="" style="margin-left:auto;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:var(--radius-full);background:var(--blue-50);font-weight:500;font-size:13px;line-height:20px;color:var(--primary-base);animation:uzrise .42s cubic-bezier(.16,1,.3,1) 0.06s both"><span style="width:6px;height:6px;border-radius:var(--radius-full);background:var(--primary-base);animation:uzdot 2.4s ease-out infinite"></span>Hozir mavjud</span>
+      </div>
+
+      <div style="margin-top:36px;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;align-items:stretch">
+        <div data-reveal="" style="display:flex;flex-direction:column;padding:24px;border:1px solid var(--stroke-soft-200);border-radius:var(--radius-16);background:var(--bg-white-0);animation:uzrise .42s cubic-bezier(.16,1,.3,1) 0.00s both,box-shadow .18s ease,border-color .18s ease" class="l-h28">
+          <span style="width:40px;height:40px;border-radius:var(--radius-12);display:grid;place-items:center;background:var(--primary-alpha-10);color:var(--primary-base)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3.5h6a1.5 1.5 0 011.5 1.5v0a1.5 1.5 0 01-1.5 1.5H9A1.5 1.5 0 017.5 5v0A1.5 1.5 0 019 3.5z"></path><path d="M16.5 5H18a2 2 0 012 2v11a2 2 0 01-2 2H6a2 2 0 01-2-2V7a2 2 0 012-2h1.5"></path><path d="M8.5 12.5l2 2 4.5-4.5"></path></svg>
+          </span>
+          <h3 style="margin:18px 0 0;font-family:var(--font-display);font-weight:500;font-size:20px;line-height:28px;letter-spacing:-.01em">Klinik rejalar</h3>
+          <p style="margin:8px 0 0;font-weight:400;font-size:14px;line-height:20px;letter-spacing:-.006em;color:var(--text-sub-600)">Shifokor tasdiqlagan kundalik mashqlar va xavfsizlik chegaralari.</p>
+        </div>
+        <div data-reveal="" style="display:flex;flex-direction:column;padding:24px;border:1px solid var(--stroke-soft-200);border-radius:var(--radius-16);background:var(--bg-white-0);animation:uzrise .42s cubic-bezier(.16,1,.3,1) 0.03s both,box-shadow .18s ease,border-color .18s ease" class="l-h29">
+          <span style="width:40px;height:40px;border-radius:var(--radius-12);display:grid;place-items:center;background:var(--primary-alpha-10);color:var(--primary-base)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.4"></circle><circle cx="12" cy="4.5" r="1.8"></circle><circle cx="4.8" cy="17" r="1.8"></circle><circle cx="19.2" cy="17" r="1.8"></circle><path d="M12 6.3v3.3M10.1 13.3l-3.7 2.7M13.9 13.3l3.7 2.7"></path></svg>
+          </span>
+          <h3 style="margin:18px 0 0;font-family:var(--font-display);font-weight:500;font-size:20px;line-height:28px;letter-spacing:-.01em">Davolashni muvofiqlashtirish</h3>
+          <p style="margin:8px 0 0;font-weight:400;font-size:14px;line-height:20px;letter-spacing:-.006em;color:var(--text-sub-600)">Jamoa va bemor bitta tiklanish jadvali bo‘yicha ishlaydi.</p>
+        </div>
+        <div data-reveal="" style="display:flex;flex-direction:column;padding:24px;border:1px solid var(--stroke-soft-200);border-radius:var(--radius-16);background:var(--bg-white-0);animation:uzrise .42s cubic-bezier(.16,1,.3,1) 0.06s both,box-shadow .18s ease,border-color .18s ease" class="l-h30">
+          <span style="width:40px;height:40px;border-radius:var(--radius-12);display:grid;place-items:center;background:var(--primary-alpha-10);color:var(--primary-base)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h9L19 7.5v13a1.5 1.5 0 01-1.5 1.5h-11A1.5 1.5 0 015 20.5v-15A2 2 0 016 3.5z"></path><path d="M14.5 3.7V8h4.3"></path><path d="M8.5 13h7M8.5 17h4.5"></path></svg>
+          </span>
+          <h3 style="margin:18px 0 0;font-family:var(--font-display);font-weight:500;font-size:20px;line-height:28px;letter-spacing:-.01em">Bemor yozuvlari</h3>
+          <p style="margin:8px 0 0;font-weight:400;font-size:14px;line-height:20px;letter-spacing:-.006em;color:var(--text-sub-600)">Natijalar, hujjatlar va xabarlar rolga mos bo‘limlarda saqlanadi.</p>
+        </div>
+        <div data-reveal="" style="display:flex;flex-direction:column;padding:24px;border:1px solid var(--stroke-soft-200);border-radius:var(--radius-16);background:var(--bg-white-0);animation:uzrise .42s cubic-bezier(.16,1,.3,1) 0.09s both,box-shadow .18s ease,border-color .18s ease" class="l-h31">
+          <span style="width:40px;height:40px;border-radius:var(--radius-12);display:grid;place-items:center;background:var(--primary-alpha-10);color:var(--primary-base)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5"></path><path d="M4 19h16"></path><path d="M8 16V11M12.5 16V7.5M17 16v-6"></path></svg>
+          </span>
+          <h3 style="margin:18px 0 0;font-family:var(--font-display);font-weight:500;font-size:20px;line-height:28px;letter-spacing:-.01em">Boshqaruv nazorati</h3>
+          <p style="margin:8px 0 0;font-weight:400;font-size:14px;line-height:20px;letter-spacing:-.006em;color:var(--text-sub-600)">Administrator kirish huquqlari, filiallar, audit va hisobotlarni nazorat qiladi.</p>
+        </div>
+        <div data-reveal="" style="display:flex;flex-direction:column;padding:24px;border:1px solid var(--stroke-soft-200);border-radius:var(--radius-16);background:var(--bg-white-0);animation:uzrise .42s cubic-bezier(.16,1,.3,1) 0.12s both,box-shadow .18s ease,border-color .18s ease" class="l-h32">
+          <span style="width:40px;height:40px;border-radius:var(--radius-12);display:grid;place-items:center;background:var(--primary-alpha-10);color:var(--primary-base)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"></circle><path d="M3.5 12h17M12 3.5c2.6 2.6 2.6 14 0 17M12 3.5c-2.6 2.6-2.6 14 0 17"></path></svg>
+          </span>
+          <h3 style="margin:18px 0 0;font-family:var(--font-display);font-weight:500;font-size:20px;line-height:28px;letter-spacing:-.01em">Ko‘p tilli muloqot</h3>
+          <p style="margin:8px 0 0;font-weight:400;font-size:14px;line-height:20px;letter-spacing:-.006em;color:var(--text-sub-600)">O‘zbekiston va MDH klinikalari talablariga mos uch tilli interfeys.</p>
+        </div>
+        <div data-reveal="" style="display:flex;flex-direction:column;padding:24px;border:1px solid var(--stroke-soft-200);border-radius:var(--radius-16);background:var(--bg-white-0);animation:uzrise .42s cubic-bezier(.16,1,.3,1) 0.15s both,box-shadow .18s ease,border-color .18s ease" class="l-h33">
+          <span style="width:40px;height:40px;border-radius:var(--radius-12);display:grid;place-items:center;background:var(--blue-alpha-10);color:var(--primary-base)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2l7 2.7v5.8c0 4.3-2.9 7.6-7 9.1-4.1-1.5-7-4.8-7-9.1V5.9l7-2.7z"></path><path d="M9 12.2l2.1 2.1L15.2 10"></path></svg>
+          </span>
+          <h3 style="margin:18px 0 0;font-family:var(--font-display);font-weight:500;font-size:20px;line-height:28px;letter-spacing:-.01em">Himoyalangan kirish</h3>
+          <p style="margin:8px 0 0;font-weight:400;font-size:14px;line-height:20px;letter-spacing:-.006em;color:var(--text-sub-600)">Bemor ma’lumoti ochilishidan oldin shaxs va vakolat tekshiriladi.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QAMROV -->
+  <section data-screen-label="Qamrov" style="background:var(--bg-weak-50);border-bottom:1px solid var(--stroke-soft-200)">
+    <div style="max-width:1120px;margin:0 auto;padding:clamp(64px,8vw,104px) clamp(16px,4vw,32px)">
+      <div style="max-width:58ch">
+        <span data-reveal="" style="display:inline-block;font-weight:500;font-size:14px;line-height:20px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-soft-400);animation:uzrise .42s cubic-bezier(.16,1,.3,1) 0.00s both">Qamrov</span>
+        <h2 data-reveal="" style="margin:12px 0 0;font-family:var(--font-display);font-weight:500;font-size:clamp(28px,3.6vw,40px);line-height:1.15;letter-spacing:-.015em;text-wrap:balance;animation:uzrise .42s cubic-bezier(.16,1,.3,1) 0.03s both">Bitta tizimda to‘liq klinik nazorat.</h2>
+        <p data-reveal="" style="margin:16px 0 0;font-weight:400;font-size:16px;line-height:24px;letter-spacing:-.011em;color:var(--text-sub-600);text-wrap:pretty;animation:uzrise .42s cubic-bezier(.16,1,.3,1) 0.06s both">Navbat, tibbiy yozuvlar, to‘lovlar, hisobotlar va davolashni muvofiqlashtirish bitta tizimda ishlaydi.</p>
+      </div>
+
+      <div style="margin-top:36px;display:grid;grid-template-columns:repeat(auto-fit,minmax(288px,1fr));gap:16px;align-items:stretch">
+        <div data-reveal="" style="display:flex;flex-direction:column;padding:20px;border:1px solid var(--stroke-soft-200);border-radius:var(--radius-16);background:var(--bg-white-0);animation:uzrise .42s cubic-bezier(.16,1,.3,1) 0.00s both">
+          <div style="display:flex;align-items:center;gap:10px">
+            <span style="width:32px;height:32px;flex:0 0 auto;border-radius:var(--radius-8);display:grid;place-items:center;background:var(--bg-weak-50);color:var(--primary-base)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="16" rx="2.5"></rect><path d="M3.5 9.5h17M8 3v3M16 3v3"></path></svg></span>
+            <h3 style="margin:0;font-weight:500;font-size:16px;line-height:24px;letter-spacing:-.011em">Asosiy vositalar</h3>
+            <span style="margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-weight:500;font-size:11px;line-height:16px;color:var(--text-soft-400)"><span style="width:6px;height:6px;border-radius:var(--radius-full);background:var(--primary-base);animation:uzdot 2.4s ease-out infinite"></span>Jonli</span>
+          </div>
+          <div style="margin-top:12px;font-weight:500;font-size:11px;line-height:16px;letter-spacing:.04em;text-transform:uppercase;color:var(--text-soft-400)">Haftalik qabul jadvali</div>
+          <div style="margin-top:10px;padding:14px;border-radius:var(--radius-12);background:var(--bg-weak-50);height:164px;display:flex;flex-direction:column">
+            <div style="display:flex;gap:5px">
+                <span style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px">
+                  <span style="font-weight:500;font-size:10px;line-height:12px;color:var(--text-soft-400)">Du</span>
+                  <span style="width:100%;height:28px;border-radius:var(--radius-6);display:grid;place-items:center;background:var(--bg-white-0);border:1px solid var(--stroke-soft-200);font-weight:500;font-size:11px;color:var(--text-sub-600)">9</span>
+                </span>
+                <span style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px">
+                  <span style="font-weight:500;font-size:10px;line-height:12px;color:var(--text-soft-400)">Se</span>
+                  <span style="width:100%;height:28px;border-radius:var(--radius-6);display:grid;place-items:center;background:var(--primary-base);border:1px solid var(--primary-base);font-weight:500;font-size:11px;color:var(--text-white-0)">10</span>
+                </span>
+                <span style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px">
+                  <span style="font-weight:500;font-size:10px;line-height:12px;color:var(--text-soft-400)">Ch</span>
+                  <span style="width:100%;height:28px;border-radius:var(--radius-6);display:grid;place-items:center;background:var(--bg-white-0);border:1px solid var(--stroke-soft-200);font-weight:500;font-size:11px;color:var(--text-sub-600)">11</span>
+                </span>
+                <span style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px">
+                  <span style="font-weight:500;font-size:10px;line-height:12px;color:var(--text-soft-400)">Pa</span>
+                  <span style="width:100%;height:28px;border-radius:var(--radius-6);display:grid;place-items:center;background:var(--blue-100);border:1px solid var(--stroke-soft-200);font-weight:500;font-size:11px;color:var(--text-sub-600)">12</span>
+                </span>
+                <span style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px">
+                  <span style="font-weight:500;font-size:10px;line-height:12px;color:var(--text-soft-400)">Ju</span>
+                  <span style="width:100%;height:28px;border-radius:var(--radius-6);display:grid;place-items:center;background:var(--bg-white-0);border:1px solid var(--stroke-soft-200);font-weight:500;font-size:11px;color:var(--text-sub-600)">13</span>
+                </span>
+                <span style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px">
+                  <span style="font-weight:500;font-size:10px;line-height:12px;color:var(--text-soft-400)">Sh</span>
+                  <span style="width:100%;height:28px;border-radius:var(--radius-6);display:grid;place-items:center;background:var(--blue-100);border:1px solid var(--stroke-soft-200);font-weight:500;font-size:11px;color:var(--text-sub-600)">14</span>
+                </span>
+                <span style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px">
+                  <span style="font-weight:500;font-size:10px;line-height:12px;color:var(--text-soft-400)">Ya</span>
+                  <span style="width:100%;height:28px;border-radius:var(--radius-6);display:grid;place-items:center;background:var(--bg-white-0);border:1px solid var(--stroke-soft-200);font-weight:500;font-size:11px;color:var(--text-sub-600)">15</span>
+                </span>
+            </div>
+            <div style="margin-top:auto;display:flex;flex-direction:column;gap:6px">
+              <span style="display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:var(--radius-8);background:var(--bg-white-0);border:1px solid var(--stroke-soft-200)">
+                <span style="font-family:'DM Mono',var(--font-mono);font-size:11px;color:var(--text-soft-400)">09:30</span>
+                <span style="font-weight:500;font-size:12px;line-height:16px">Qabul</span>
+                <span style="margin-left:auto;font-weight:500;font-size:11px;color:var(--primary-base)">Tasdiqlangan</span>
+              </span>
+              <span style="display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:var(--radius-8);background:var(--bg-white-0);border:1px solid var(--stroke-soft-200)">
+                <span style="font-family:'DM Mono',var(--font-mono);font-size:11px;color:var(--text-soft-400)">11:00</span>
+                <span style="font-weight:500;font-size:12px;line-height:16px">Nazorat tashrifi</span>
+                <span style="margin-left:auto;font-weight:500;font-size:11px;color:var(--primary-base)">Navbatda</span>
+              </span>
+            </div>
+          </div>
+          <div style="margin-top:16px;display:flex;flex-direction:column">
+            <span style="display:flex;align-items:center;gap:10px;padding:10px 0;font-weight:400;font-size:14px;line-height:20px;color:var(--text-sub-600);border-top:1px solid var(--stroke-soft-200)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto;color:var(--primary-base)"><path d="M4 12.5l5 5L20 6.5"></path></svg>Onlayn navbat va qabul</span>
+            <span style="display:flex;align-items:center;gap:10px;padding:10px 0;font-weight:400;font-size:14px;line-height:20px;color:var(--text-sub-600);border-top:1px solid var(--stroke-soft-200)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto;color:var(--primary-base)"><path d="M4 12.5l5 5L20 6.5"></path></svg>Elektron tibbiy karta</span>
+            <span style="display:flex;align-items:center;gap:10px;padding:10px 0;font-weight:400;font-size:14px;line-height:20px;color:var(--text-sub-600);border-top:1px solid var(--stroke-soft-200)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto;color:var(--primary-base)"><path d="M4 12.5l5 5L20 6.5"></path></svg>Bemorlar bazasi va davolash tarixi</span>
+          </div>
+        </div>
+        <div data-reveal="" style="display:flex;flex-direction:column;padding:20px;border:1px solid var(--stroke-soft-200);border-radius:var(--radius-16);background:var(--bg-white-0);animation:uzrise .42s cubic-bezier(.16,1,.3,1) 0.04s both">
+          <div style="display:flex;align-items:center;gap:10px">
+            <span style="width:32px;height:32px;flex:0 0 auto;border-radius:var(--radius-8);display:grid;place-items:center;background:var(--bg-weak-50);color:var(--purple-500)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5"></path><path d="M4 19h16"></path><path d="M8 16v-4M12.5 16V8.5M17 16v-6.5"></path></svg></span>
+            <h3 style="margin:0;font-weight:500;font-size:16px;line-height:24px;letter-spacing:-.011em">Moliyaviy hisobotlar</h3>
+            <span style="margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-weight:500;font-size:11px;line-height:16px;color:var(--text-soft-400)"><span style="width:6px;height:6px;border-radius:var(--radius-full);background:var(--purple-500);animation:uzdot 2.4s ease-out infinite"></span>Jonli</span>
+          </div>
+          <div style="margin-top:12px;font-weight:500;font-size:11px;line-height:16px;letter-spacing:.04em;text-transform:uppercase;color:var(--text-soft-400)">Oylik daromad dinamikasi</div>
+          <div style="margin-top:10px;padding:14px;border-radius:var(--radius-12);background:var(--bg-weak-50);height:164px;display:flex;flex-direction:column">
+            <div style="flex:1;display:flex;align-items:flex-end;gap:7px;min-height:0">
+                <span style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end">
+                  <span data-bar="42" style="width:100%;height:42%;border-radius:var(--radius-4) var(--radius-4) 2px 2px;background:var(--purple-200);animation:uzbar .9s cubic-bezier(.16,1,.3,1) 0s both"></span>
+                  <span style="font-weight:500;font-size:10px;line-height:12px;color:var(--text-soft-400)">Yan</span>
+                </span>
+                <span style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end">
+                  <span data-bar="62" style="width:100%;height:62%;border-radius:var(--radius-4) var(--radius-4) 2px 2px;background:var(--purple-300);animation:uzbar .9s cubic-bezier(.16,1,.3,1) 0.06s both"></span>
+                  <span style="font-weight:500;font-size:10px;line-height:12px;color:var(--text-soft-400)">Fev</span>
+                </span>
+                <span style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end">
+                  <span data-bar="50" style="width:100%;height:50%;border-radius:var(--radius-4) var(--radius-4) 2px 2px;background:var(--purple-200);animation:uzbar .9s cubic-bezier(.16,1,.3,1) 0.12s both"></span>
+                  <span style="font-weight:500;font-size:10px;line-height:12px;color:var(--text-soft-400)">Mar</span>
+                </span>
+                <span style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end">
+                  <span data-bar="78" style="width:100%;height:78%;border-radius:var(--radius-4) var(--radius-4) 2px 2px;background:var(--purple-500);animation:uzbar .9s cubic-bezier(.16,1,.3,1) 0.18s both"></span>
+                  <span style="font-weight:500;font-size:10px;line-height:12px;color:var(--text-soft-400)">Apr</span>
+                </span>
+                <span style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end">
+                  <span data-bar="66" style="width:100%;height:66%;border-radius:var(--radius-4) var(--radius-4) 2px 2px;background:var(--purple-300);animation:uzbar .9s cubic-bezier(.16,1,.3,1) 0.24s both"></span>
+                  <span style="font-weight:500;font-size:10px;line-height:12px;color:var(--text-soft-400)">May</span>
+                </span>
+                <span style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end">
+                  <span data-bar="92" style="width:100%;height:92%;border-radius:var(--radius-4) var(--radius-4) 2px 2px;background:var(--purple-500);animation:uzbar .9s cubic-bezier(.16,1,.3,1) 0.3s both"></span>
+                  <span style="font-weight:500;font-size:10px;line-height:12px;color:var(--text-soft-400)">Iyn</span>
+                </span>
+            </div>
+            <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--stroke-soft-200);display:flex;gap:14px;flex-wrap:wrap">
+              <span style="display:inline-flex;align-items:center;gap:6px;font-weight:500;font-size:11px;line-height:16px;color:var(--text-sub-600)"><span style="width:7px;height:7px;border-radius:2px;background:var(--purple-500)"></span>To‘langan</span>
+              <span style="display:inline-flex;align-items:center;gap:6px;font-weight:500;font-size:11px;line-height:16px;color:var(--text-sub-600)"><span style="width:7px;height:7px;border-radius:2px;background:var(--purple-200)"></span>Qoldiq</span>
+            </div>
+          </div>
+          <div style="margin-top:16px;display:flex;flex-direction:column">
+            <span style="display:flex;align-items:center;gap:10px;padding:10px 0;font-weight:400;font-size:14px;line-height:20px;color:var(--text-sub-600);border-top:1px solid var(--stroke-soft-200)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto;color:var(--primary-base)"><path d="M4 12.5l5 5L20 6.5"></path></svg>Daromad va to‘lovlar</span>
+            <span style="display:flex;align-items:center;gap:10px;padding:10px 0;font-weight:400;font-size:14px;line-height:20px;color:var(--text-sub-600);border-top:1px solid var(--stroke-soft-200)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto;color:var(--primary-base)"><path d="M4 12.5l5 5L20 6.5"></path></svg>Qarz va qoldiq nazorati</span>
+            <span style="display:flex;align-items:center;gap:10px;padding:10px 0;font-weight:400;font-size:14px;line-height:20px;color:var(--text-sub-600);border-top:1px solid var(--stroke-soft-200)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto;color:var(--primary-base)"><path d="M4 12.5l5 5L20 6.5"></path></svg>Xodimlar va klinika yuklamasi</span>
+          </div>
+        </div>
+        <div data-reveal="" style="display:flex;flex-direction:column;padding:20px;border:1px solid var(--stroke-soft-200);border-radius:var(--radius-16);background:var(--bg-white-0);animation:uzrise .42s cubic-bezier(.16,1,.3,1) 0.07s both">
+          <div style="display:flex;align-items:center;gap:10px">
+            <span style="width:32px;height:32px;flex:0 0 auto;border-radius:var(--radius-8);display:grid;place-items:center;background:var(--bg-weak-50);color:var(--teal-500)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5.5-6 4 3.5L21 6"></path><path d="M21 6h-4.5M21 6v4.5"></path></svg></span>
+            <h3 style="margin:0;font-weight:500;font-size:16px;line-height:24px;letter-spacing:-.011em">Umumiy hisobotlar</h3>
+            <span style="margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-weight:500;font-size:11px;line-height:16px;color:var(--text-soft-400)"><span style="width:6px;height:6px;border-radius:var(--radius-full);background:var(--teal-500);animation:uzdot 2.4s ease-out infinite"></span>Jonli</span>
+          </div>
+          <div style="margin-top:12px;font-weight:500;font-size:11px;line-height:16px;letter-spacing:.04em;text-transform:uppercase;color:var(--text-soft-400)">Bemorlar oqimi tendensiyasi</div>
+          <div style="margin-top:10px;padding:14px;border-radius:var(--radius-12);background:var(--bg-weak-50);height:164px;display:flex;flex-direction:column">
+            <div style="position:relative;flex:1;min-height:0">
+              <svg viewBox="0 0 300 96" preserveAspectRatio="none" style="display:block;width:100%;height:100%">
+                <g stroke="var(--stroke-soft-200)" stroke-width="1"><line x1="0" y1="32" x2="300" y2="32"></line><line x1="0" y1="64" x2="300" y2="64"></line><line x1="0" y1="95" x2="300" y2="95"></line></g>
+                <path d="M0 80 L50 64 L100 70 L150 42 L200 50 L250 24 L300 12 L300 96 L0 96 Z" fill="url(#uzqg)"></path>
+                <path d="M0 80 L50 64 L100 70 L150 42 L200 50 L250 24 L300 12" fill="none" stroke="var(--teal-500)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"></path>
+                <defs><linearGradient id="uzqg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="var(--teal-200)" stop-opacity=".75"></stop><stop offset="100%" stop-color="var(--teal-200)" stop-opacity="0"></stop></linearGradient></defs>
+              </svg>
+              <span aria-hidden="true" style="position:absolute;left:99.3333%;top:12.5%;transform:translate(-50%,-50%);width:9px;height:9px;border-radius:var(--radius-full);background:var(--bg-white-0);border:2.4px solid var(--teal-500);box-sizing:border-box"></span>
+            </div>
+            <div style="margin-top:8px;display:flex;justify-content:space-between">
+              <span style="font-weight:500;font-size:10px;line-height:12px;color:var(--text-soft-400)">1-hafta</span>
+              <span style="font-weight:500;font-size:10px;line-height:12px;color:var(--text-soft-400)">3-hafta</span>
+              <span style="font-weight:500;font-size:10px;line-height:12px;color:var(--text-soft-400)">5-hafta</span>
+              <span style="font-weight:500;font-size:10px;line-height:12px;color:var(--text-soft-400)">7-hafta</span>
+            </div>
+            <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--stroke-soft-200);display:flex;gap:14px;flex-wrap:wrap">
+              <span style="display:inline-flex;align-items:center;gap:6px;font-weight:500;font-size:11px;line-height:16px;color:var(--text-sub-600)"><span style="width:7px;height:7px;border-radius:2px;background:var(--teal-500)"></span>Faol bemorlar</span>
+            </div>
+          </div>
+          <div style="margin-top:16px;display:flex;flex-direction:column">
+            <span style="display:flex;align-items:center;gap:10px;padding:10px 0;font-weight:400;font-size:14px;line-height:20px;color:var(--text-sub-600);border-top:1px solid var(--stroke-soft-200)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto;color:var(--primary-base)"><path d="M4 12.5l5 5L20 6.5"></path></svg>Bemorlar oqimi tahlili</span>
+            <span style="display:flex;align-items:center;gap:10px;padding:10px 0;font-weight:400;font-size:14px;line-height:20px;color:var(--text-sub-600);border-top:1px solid var(--stroke-soft-200)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto;color:var(--primary-base)"><path d="M4 12.5l5 5L20 6.5"></path></svg>Xizmatlar statistikasi</span>
+            <span style="display:flex;align-items:center;gap:10px;padding:10px 0;font-weight:400;font-size:14px;line-height:20px;color:var(--text-sub-600);border-top:1px solid var(--stroke-soft-200)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto;color:var(--primary-base)"><path d="M4 12.5l5 5L20 6.5"></path></svg>Reabilitatsiyani jonli kuzatish</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REJA VOSITALARI -->
+  <section id="platforma" data-screen-label="Reja vositalari" style="border-bottom:1px solid var(--stroke-soft-200)">
+    <div style="max-width:1120px;margin:0 auto;padding:clamp(64px,8vw,104px) clamp(16px,4vw,32px)">
+      <div style="max-width:60ch">
+        <span data-reveal="" style="display:inline-block;font-weight:500;font-size:14px;line-height:20px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-soft-400);animation:uzrise .42s cubic-bezier(.16,1,.3,1) 0.00s both">Reja yaratish bosqichlari</span>
+        <h2 data-reveal="" style="margin:12px 0 0;font-family:var(--font-display);font-weight:500;font-size:clamp(28px,3.6vw,40px);line-height:1.15;letter-spacing:-.015em;text-wrap:balance;animation:uzrise .42s cubic-bezier(.16,1,.3,1) 0.03s both">Klinik jihatdan asosli va kuzatib boriladigan reja yaratish.</h2>
+        <p data-reveal="" style="margin:16px 0 0;font-weight:400;font-size:16px;line-height:24px;letter-spacing:-.011em;color:var(--text-sub-600);text-wrap:pretty;animation:uzrise .42s cubic-bezier(.16,1,.3,1) 0.06s both">Reja bemorga yetib borishidan oldin qabul ma’lumotlari, bosqichlar va shifokor tekshiruvidan o‘tadi.</p>
+      </div>
+
+      <div id="uz-steps" style="margin-top:36px;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px">
+        <div data-step-tab="0" style="padding:16px 0 0;border-top:2px solid var(--stroke-soft-200);position:relative;transition:border-color .25s ease">
+          <span data-step-bar="0" style="position:absolute;top:-2px;left:0;width:0;height:2px;background:var(--primary-base)"></span>
+          <span style="font-family:'DM Mono',var(--font-mono);font-weight:500;font-size:12px;color:var(--text-soft-400);transition:color .25s ease" data-step-num="0">01</span>
+          <span style="display:block;margin-top:10px;font-weight:500;font-size:16px;line-height:24px;letter-spacing:-.011em;color:var(--text-strong-950)">Kasallik tarixini kiritish</span>
+          <span style="display:block;margin-top:8px;font-weight:400;font-size:14px;line-height:20px;letter-spacing:-.006em;color:var(--text-sub-600)">Tashxis, sana, qarshi ko‘rsatmalar, og‘riq, maqsadlar va xavf belgilarini kiritish.</span>
+        </div>
+        <div data-step-tab="1" style="padding:16px 0 0;border-top:2px solid var(--stroke-soft-200);position:relative;transition:border-color .25s ease">
+          <span data-step-bar="1" style="position:absolute;top:-2px;left:0;width:0;height:2px;background:var(--primary-base)"></span>
+          <span style="font-family:'DM Mono',var(--font-mono);font-weight:500;font-size:12px;color:var(--text-soft-400);transition:color .25s ease" data-step-num="1">02</span>
+          <span style="display:block;margin-top:10px;font-weight:500;font-size:16px;line-height:24px;letter-spacing:-.011em;color:var(--text-strong-950)">Reja qoralamasi</span>
+          <span style="display:block;margin-top:8px;font-weight:400;font-size:14px;line-height:20px;letter-spacing:-.006em;color:var(--text-sub-600)">Bosqichlar, mashqlar, yuklama, ehtiyot choralari va natijalar.</span>
+        </div>
+        <div data-step-tab="2" style="padding:16px 0 0;border-top:2px solid var(--stroke-soft-200);position:relative;transition:border-color .25s ease">
+          <span data-step-bar="2" style="position:absolute;top:-2px;left:0;width:0;height:2px;background:var(--primary-base)"></span>
+          <span style="font-family:'DM Mono',var(--font-mono);font-weight:500;font-size:12px;color:var(--text-soft-400);transition:color .25s ease" data-step-num="2">03</span>
+          <span style="display:block;margin-top:10px;font-weight:500;font-size:16px;line-height:24px;letter-spacing:-.011em;color:var(--text-strong-950)">Shifokor tekshiruvi</span>
+          <span style="display:block;margin-top:8px;font-weight:400;font-size:14px;line-height:20px;letter-spacing:-.006em;color:var(--text-sub-600)">Mutaxassis tasdiqlamaguncha yoki tahrirlamaguncha reja chiqarilmaydi.</span>
+        </div>
+        <div data-step-tab="3" style="padding:16px 0 0;border-top:2px solid var(--stroke-soft-200);position:relative;transition:border-color .25s ease">
+          <span data-step-bar="3" style="position:absolute;top:-2px;left:0;width:0;height:2px;background:var(--primary-base)"></span>
+          <span style="font-family:'DM Mono',var(--font-mono);font-weight:500;font-size:12px;color:var(--text-soft-400);transition:color .25s ease" data-step-num="3">04</span>
+          <span style="display:block;margin-top:10px;font-weight:500;font-size:16px;line-height:24px;letter-spacing:-.011em;color:var(--text-strong-950)">Bemorga tushunarli yetkazish</span>
+          <span style="display:block;margin-top:8px;font-weight:400;font-size:14px;line-height:20px;letter-spacing:-.006em;color:var(--text-sub-600)">Klinik ma’no o‘zgarmasdan ko‘rsatmalar tarjima qilinadi va soddalashtiriladi.</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- TAHLIL -->
+  <section data-screen-label="Tahlil" style="position:relative;overflow:hidden;background:var(--bg-white-0);border-bottom:1px solid var(--stroke-soft-200)">
+    <div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(var(--stroke-soft-200) 1px,transparent 1px);background-size:22px 22px;mask-image:radial-gradient(70% 60% at 70% 30%,#000,transparent 75%);-webkit-mask-image:radial-gradient(70% 60% at 70% 30%,#000,transparent 75%)"></div>
+    <div style="position:relative;max-width:1120px;margin:0 auto;padding:clamp(64px,8vw,104px) clamp(16px,4vw,32px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:clamp(32px,4vw,56px)">
+      <div style="flex:1 1 320px;max-width:440px;min-width:0">
+        <div data-reveal="" style="animation:uzrise .42s cubic-bezier(.16,1,.3,1) 0s both">
+          <span style="display:inline-flex;align-items:center;gap:8px;padding:5px 12px 5px 6px;border-radius:var(--radius-full);border:1px solid var(--blue-200);background:var(--blue-50);font-weight:500;font-size:12px;line-height:16px;letter-spacing:.04em;text-transform:uppercase;color:var(--primary-base)"><span style="width:20px;height:20px;border-radius:var(--radius-full);display:grid;place-items:center;background:var(--primary-base);color:#FFFFFF;font-size:12px"><i class="ri-line-chart-line"></i></span>Tahlil</span>
+          <h2 style="margin:16px 0 0;font-family:var(--font-display);font-weight:500;font-size:clamp(28px,3.4vw,38px);line-height:1.08;letter-spacing:-.02em;color:var(--text-strong-950);text-wrap:balance">Klinik qarorlar uchun aniq ko‘rsatkichlar.</h2>
+        </div>
+        <p data-reveal="" style="margin:18px 0 0;font-weight:400;font-size:16px;line-height:24px;letter-spacing:-.011em;color:var(--text-sub-600);text-wrap:pretty;animation:uzrise .42s cubic-bezier(.16,1,.3,1) .06s both">Ko‘rsatkichlar shifokor va administrator uchun ixcham va tushunarli ko‘rinishda.</p>
+      </div>
+
+      <div data-reveal="" style="flex:1 1 340px;max-width:420px;min-width:0;padding:20px;border-radius:var(--radius-20);border:1px solid var(--stroke-soft-200);background:var(--bg-white-0);box-shadow:var(--shadow-card);animation:uzrise .5s cubic-bezier(.16,1,.3,1) .08s both">
+        <div style="display:flex;align-items:center;gap:8px">
+          <h3 style="margin:0;flex:1;min-width:0;font-weight:500;font-size:16px;line-height:22px;letter-spacing:-.013em;color:var(--text-strong-950)">Tahlil paneli</h3>
+          <span style="display:inline-flex;align-items:center;gap:6px;padding:2px 8px;border-radius:var(--radius-full);background:var(--blue-50);font-weight:500;font-size:11px;line-height:16px;color:var(--primary-base)"><span style="width:6px;height:6px;border-radius:var(--radius-full);background:var(--primary-base);animation:uzdot 2.4s ease-out infinite"></span>Jonli</span>
+        </div>
+
+        <div style="margin-top:16px;display:flex;align-items:flex-end;gap:14px">
+          <div style="flex:1;min-width:0">
+            <span style="display:block;font-weight:500;font-size:11px;line-height:16px;letter-spacing:.02em;text-transform:uppercase;color:var(--text-soft-400)">Bemor oqimi · Hafta</span>
+            <span style="display:block;margin-top:2px;font-weight:600;font-size:36px;line-height:42px;letter-spacing:-.025em;color:var(--text-strong-950)">72%</span>
+          </div>
+          <svg width="132" height="44" viewBox="0 0 132 44" aria-hidden="true" style="flex:0 0 auto;overflow:visible">
+            <defs><linearGradient id="uzSparkG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#335CFF" stop-opacity=".2"></stop><stop offset="100%" stop-color="#335CFF" stop-opacity="0"></stop></linearGradient></defs>
+            <path d="M0.0,38.0 L22.0,27.7 L44.0,33.3 L66.0,19.1 L88.0,23.8 L110.0,8.0 L132.0,14.3 L132,44 L0,44 Z" fill="url(#uzSparkG)"></path>
+            <path d="M0.0,38.0 L22.0,27.7 L44.0,33.3 L66.0,19.1 L88.0,23.8 L110.0,8.0 L132.0,14.3" fill="none" stroke="var(--primary-base)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+            <circle cx="132" cy="14.3" r="3.5" fill="var(--bg-white-0)" stroke="var(--primary-base)" stroke-width="2"></circle>
+          </svg>
+        </div>
+
+        <div style="margin-top:10px;display:flex;align-items:center;gap:8px">
+          <span aria-hidden="true" style="width:14px;height:2px;flex:0 0 auto;border-radius:1px;background-image:repeating-linear-gradient(90deg,#6895FF 0 4px,transparent 4px 7px)"></span>
+          <span style="flex:1;min-width:0;font-weight:400;font-size:13px;line-height:20px;color:var(--text-sub-600)">Rejaga rioya</span>
+          <span style="font-weight:600;font-size:13px;line-height:20px;font-variant-numeric:tabular-nums;color:var(--text-strong-950)">55%</span>
+        </div>
+
+        <div style="margin-top:16px;padding-top:4px;border-top:1px solid var(--stroke-soft-200)">
+            <div style="padding:12px 0 0">
+              <div style="display:flex;align-items:center;gap:10px">
+                <span style="width:26px;height:26px;flex:0 0 auto;border-radius:var(--radius-8);display:grid;place-items:center;background:var(--blue-50);color:var(--primary-base);font-size:14px"><i class="ri-calendar-check-line"></i></span>
+                <span style="flex:1;min-width:0;font-weight:400;font-size:13px;line-height:20px;color:var(--text-sub-600);overflow:hidden;white-space:nowrap;text-overflow:ellipsis"><span style="color:var(--text-soft-400)">Bugun · </span><span style="color:var(--text-strong-950);font-weight:500">Qabul jadvali</span></span>
+                <span style="flex:0 0 auto;font-weight:600;font-size:13px;line-height:20px;font-variant-numeric:tabular-nums;color:var(--text-strong-950)">72%</span>
+              </div>
+              <div style="margin-top:7px;margin-left:36px;height:4px;border-radius:var(--radius-full);background:var(--bg-soft-200);overflow:hidden"><div style="height:100%;width:72%;border-radius:var(--radius-full);background:var(--primary-base);animation:uzgrow 1.2s cubic-bezier(.16,1,.3,1) 0.2s both"></div></div>
+            </div>
+            <div style="padding:12px 0 0">
+              <div style="display:flex;align-items:center;gap:10px">
+                <span style="width:26px;height:26px;flex:0 0 auto;border-radius:var(--radius-8);display:grid;place-items:center;background:var(--blue-50);color:var(--primary-base);font-size:14px"><i class="ri-heart-pulse-line"></i></span>
+                <span style="flex:1;min-width:0;font-weight:400;font-size:13px;line-height:20px;color:var(--text-sub-600);overflow:hidden;white-space:nowrap;text-overflow:ellipsis"><span style="color:var(--text-soft-400)">Nazorat · </span><span style="color:var(--text-strong-950);font-weight:500">Nazoratdagi bemorlar</span></span>
+                <span style="flex:0 0 auto;font-weight:600;font-size:13px;line-height:20px;font-variant-numeric:tabular-nums;color:var(--text-strong-950)">54%</span>
+              </div>
+              <div style="margin-top:7px;margin-left:36px;height:4px;border-radius:var(--radius-full);background:var(--bg-soft-200);overflow:hidden"><div style="height:100%;width:54%;border-radius:var(--radius-full);background:var(--primary-base);animation:uzgrow 1.2s cubic-bezier(.16,1,.3,1) 0.3s both"></div></div>
+            </div>
+            <div style="padding:12px 0 0">
+              <div style="display:flex;align-items:center;gap:10px">
+                <span style="width:26px;height:26px;flex:0 0 auto;border-radius:var(--radius-8);display:grid;place-items:center;background:var(--blue-50);color:var(--primary-base);font-size:14px"><i class="ri-checkbox-circle-line"></i></span>
+                <span style="flex:1;min-width:0;font-weight:400;font-size:13px;line-height:20px;color:var(--text-sub-600);overflow:hidden;white-space:nowrap;text-overflow:ellipsis"><span style="color:var(--text-soft-400)">Rioya · </span><span style="color:var(--text-strong-950);font-weight:500">Reja bajarilishi</span></span>
+                <span style="flex:0 0 auto;font-weight:600;font-size:13px;line-height:20px;font-variant-numeric:tabular-nums;color:var(--text-strong-950)">86%</span>
+              </div>
+              <div style="margin-top:7px;margin-left:36px;height:4px;border-radius:var(--radius-full);background:var(--bg-soft-200);overflow:hidden"><div style="height:100%;width:86%;border-radius:var(--radius-full);background:var(--primary-base);animation:uzgrow 1.2s cubic-bezier(.16,1,.3,1) 0.4s both"></div></div>
+            </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- XAVFSIZLIK -->
+  <section data-screen-label="Xavfsizlik chegarasi" style="border-bottom:1px solid var(--stroke-soft-200);background:var(--bg-weak-50)">
+    <div style="max-width:1120px;margin:0 auto;padding:clamp(64px,8vw,104px) clamp(16px,4vw,32px);display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:clamp(32px,5vw,56px);align-items:center">
+      <div>
+        <span data-reveal="" style="display:inline-block;font-weight:500;font-size:14px;line-height:20px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-soft-400);animation:uzrise .42s cubic-bezier(.16,1,.3,1) 0.00s both">Klinik xavfsizlik</span>
+        <h2 data-reveal="" style="margin:12px 0 0;font-family:var(--font-display);font-weight:500;font-size:clamp(28px,3.4vw,38px);line-height:1.15;letter-spacing:-.015em;text-wrap:balance;animation:uzrise .42s cubic-bezier(.16,1,.3,1) 0.03s both">Bemor ma’lumotlari faqat vakolatli davolash jamoasiga ko‘rinadi.</h2>
+        <p data-reveal="" style="margin:16px 0 0;max-width:52ch;font-weight:400;font-size:16px;line-height:24px;letter-spacing:-.011em;color:var(--text-sub-600);text-wrap:pretty;animation:uzrise .42s cubic-bezier(.16,1,.3,1) 0.06s both">Shaxs, kirish huquqi va klinik vakolat har bir kirishda tekshiriladi.</p>
+
+        <div style="margin-top:32px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px">
+          <div data-reveal="" style="padding-left:18px;border-left:2px solid var(--primary-base);animation:uzrise .42s cubic-bezier(.16,1,.3,1) 0.00s both">
+            <h3 style="margin:0;font-weight:500;font-size:15px;line-height:24px;letter-spacing:-.011em">Shifokor tasdiqlagan rejalar</h3>
+            <p style="margin:6px 0 0;font-weight:400;font-size:13.5px;line-height:20px;letter-spacing:-.006em;color:var(--text-sub-600)">Reabilitatsiya rejalari bemor foydalanishidan oldin mutaxassislar tomonidan tuziladi va tasdiqlanadi.</p>
+          </div>
+          <div data-reveal="" style="padding-left:18px;border-left:2px solid var(--stroke-soft-200);animation:uzrise .42s cubic-bezier(.16,1,.3,1) 0.04s both">
+            <h3 style="margin:0;font-weight:500;font-size:15px;line-height:24px;letter-spacing:-.011em">Jamoaviy davolash</h3>
+            <p style="margin:6px 0 0;font-weight:400;font-size:13.5px;line-height:20px;letter-spacing:-.006em;color:var(--text-sub-600)">Shifokor, hamshira, parvarishlovchi, klinika jamoasi va bemor birgalikda ishlaydi.</p>
+          </div>
+          <div data-reveal="" style="padding-left:18px;border-left:2px solid var(--stroke-soft-200);animation:uzrise .42s cubic-bezier(.16,1,.3,1) 0.07s both">
+            <h3 style="margin:0;font-weight:500;font-size:15px;line-height:24px;letter-spacing:-.011em">Xavfsiz kirish</h3>
+            <p style="margin:6px 0 0;font-weight:400;font-size:13.5px;line-height:20px;letter-spacing:-.006em;color:var(--text-sub-600)">Rolga asoslangan kirish bemor ma’lumotlari va klinik jarayonlarni himoya qiladi.</p>
+          </div>
+          <div data-reveal="" style="padding-left:18px;border-left:2px solid var(--stroke-soft-200);animation:uzrise .42s cubic-bezier(.16,1,.3,1) 0.11s both">
+            <h3 style="margin:0;font-weight:500;font-size:15px;line-height:24px;letter-spacing:-.011em">Mahalliy amaliyotga mos</h3>
+            <p style="margin:6px 0 0;font-weight:400;font-size:13.5px;line-height:20px;letter-spacing:-.006em;color:var(--text-sub-600)">O‘zbekiston va MDH klinikalari ish jarayonlari uchun ishlab chiqilgan.</p>
+          </div>
+        </div>
+      </div>
+
+      <div data-reveal="" style="position:relative;animation:uzrise .42s cubic-bezier(.16,1,.3,1) 0.06s both">
+        <div style="position:relative;border-radius:var(--radius-24);background:linear-gradient(180deg,var(--blue-50),var(--bg-white-0));border:1px solid var(--stroke-soft-200);overflow:hidden;min-height:360px;display:flex;align-items:flex-end;justify-content:center">
+          <div aria-hidden="true" style="position:absolute;top:-14%;left:50%;width:78%;height:78%;margin-left:-39%;border-radius:var(--radius-full);background:radial-gradient(circle at 50% 50%,var(--blue-alpha-16),rgba(255,255,255,0) 68%);filter:blur(22px);animation:uzcloud 26s ease-in-out infinite"></div>
+          <img src="assets/clinical-doctor.png" alt="UzCure shifokori" style="position:relative;display:block;width:92%;max-width:400px;height:auto;object-fit:contain;filter:drop-shadow(0 26px 40px rgba(14,18,27,.14))">
+          <div style="position:absolute;top:18px;left:18px;display:inline-flex;align-items:center;gap:8px;padding:9px 13px;border-radius:var(--radius-full);background:var(--bg-white-0);border:1px solid var(--stroke-soft-200);box-shadow:var(--shadow-md);font-weight:500;font-size:12px;line-height:16px">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:var(--primary-base)"><path d="M12 3.2l7 2.7v5.8c0 4.3-2.9 7.6-7 9.1-4.1-1.5-7-4.8-7-9.1V5.9l7-2.7z"></path><path d="M9 12.2l2.1 2.1L15.2 10"></path></svg>
+            Vakolat tekshirildi
+          </div>
+          <div style="position:absolute;bottom:18px;right:18px;display:inline-flex;align-items:center;gap:8px;padding:9px 13px;border-radius:var(--radius-full);background:var(--bg-white-0);border:1px solid var(--stroke-soft-200);box-shadow:var(--shadow-md);font-weight:500;font-size:12px;line-height:16px;color:var(--primary-base)">
+            <span style="width:6px;height:6px;border-radius:var(--radius-full);background:var(--primary-base);animation:uzdot 2.4s ease-out infinite"></span>Davolash jamoasi faol
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TARIFLAR -->
+  <section id="tariflar" data-screen-label="Tariflar" style="background:var(--bg-weak-50);border-bottom:1px solid var(--stroke-soft-200)">
+    <div style="max-width:1120px;margin:0 auto;padding:clamp(64px,8vw,104px) clamp(16px,4vw,32px)">
+      <div style="max-width:56ch">
+        <span data-reveal="" style="display:inline-block;font-weight:500;font-size:14px;line-height:20px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-soft-400);animation:uzrise .42s cubic-bezier(.16,1,.3,1) 0.00s both">Tariflar</span>
+        <h2 data-reveal="" style="margin:12px 0 0;font-family:var(--font-display);font-weight:500;font-size:clamp(28px,3.6vw,40px);line-height:1.15;letter-spacing:-.015em;text-wrap:balance;animation:uzrise .42s cubic-bezier(.16,1,.3,1) 0.03s both">Reabilitatsiya jamoasi o‘sishiga mos tariflar.</h2>
+        <p data-reveal="" style="margin:16px 0 0;font-weight:400;font-size:16px;line-height:24px;letter-spacing:-.011em;color:var(--text-sub-600);animation:uzrise .42s cubic-bezier(.16,1,.3,1) 0.06s both">Har bir tarifda xavfsiz kirish va aniq rol vakolatlari saqlanadi.</p>
+      </div>
+
+      <div style="margin-top:36px;border:1px solid var(--stroke-soft-200);border-radius:var(--radius-20);background:var(--bg-white-0);box-shadow:var(--shadow-card);overflow:hidden;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(50%,186px),1fr));align-items:stretch">
+        <div data-reveal="" style="position:relative;display:flex;flex-direction:column;padding:24px 22px;background:var(--bg-white-0);border-left:0;animation:uzrise .42s cubic-bezier(.16,1,.3,1) 0.00s both">
+          <div style="display:flex;align-items:center;gap:10px;min-height:28px">
+            <h3 style="margin:0;font-family:var(--font-display);font-weight:500;font-size:19px;line-height:28px;letter-spacing:-.01em">Oila</h3>
+          </div>
+          <div style="margin-top:14px;display:flex;align-items:baseline;gap:8px">
+            <span style="font-family:var(--font-display);font-weight:500;font-size:24px;line-height:32px;letter-spacing:-.015em">So‘rov</span>
+            <span style="font-weight:400;font-size:13px;line-height:20px;color:var(--text-soft-400)">asosida</span>
+          </div>
+          <p style="margin:10px 0 0;font-weight:400;font-size:13.5px;line-height:20px;color:var(--text-sub-600)">Bitta bemor va oila ko‘magi uchun</p>
+          <p style="margin:12px 0 0;padding-top:12px;border-top:1px solid var(--stroke-soft-200);font-weight:500;font-size:13px;line-height:20px;color:var(--text-strong-950)">Bitta bemorning tiklanishini kuzatayotgan oila uchun.</p>
+          <div style="margin-top:16px;display:flex;flex-direction:column;gap:10px">
+            <span style="display:flex;gap:9px;font-weight:400;font-size:13.5px;line-height:20px;color:var(--text-sub-600)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto;margin-top:3px;color:var(--primary-base)"><path d="M4 12.5l5 5L20 6.5"></path></svg>Bemor rejasini ko‘rish</span>
+            <span style="display:flex;gap:9px;font-weight:400;font-size:13.5px;line-height:20px;color:var(--text-sub-600)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto;margin-top:3px;color:var(--primary-base)"><path d="M4 12.5l5 5L20 6.5"></path></svg>Parvarishlovchi eslatmalari</span>
+            <span style="display:flex;gap:9px;font-weight:400;font-size:13.5px;line-height:20px;color:var(--text-sub-600)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto;margin-top:3px;color:var(--primary-base)"><path d="M4 12.5l5 5L20 6.5"></path></svg>Oila kirish nazorati</span>
+            <span style="display:flex;gap:9px;font-weight:400;font-size:13.5px;line-height:20px;color:var(--text-sub-600)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto;margin-top:3px;color:var(--primary-base)"><path d="M4 12.5l5 5L20 6.5"></path></svg>Natija va hujjatlar tarixi</span>
+            <span style="display:flex;gap:9px;font-weight:400;font-size:13.5px;line-height:20px;color:var(--text-sub-600)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto;margin-top:3px;color:var(--primary-base)"><path d="M4 12.5l5 5L20 6.5"></path></svg>Faqat shifokor tasdiqlagan ko‘rsatmalar</span>
+          </div>
+          <a href="#platforma" style="margin-top:auto;padding-top:22px;display:block;color:inherit">
+            <span style="display:block;padding:12px;border-radius:var(--radius-10);text-align:center;font-weight:500;font-size:14px;line-height:20px;border:1px solid var(--stroke-sub-300);background:var(--bg-white-0);color:var(--text-strong-950);transition:background .15s ease,transform .15s ease" class="l-h41">Tarifni ko‘rish</span>
+          </a>
+        </div>
+        <div data-reveal="" style="position:relative;display:flex;flex-direction:column;padding:24px 22px;background:var(--bg-white-0);border-left:1px solid var(--stroke-soft-200);animation:uzrise .42s cubic-bezier(.16,1,.3,1) 0.04s both">
+          <div style="display:flex;align-items:center;gap:10px;min-height:28px">
+            <h3 style="margin:0;font-family:var(--font-display);font-weight:500;font-size:19px;line-height:28px;letter-spacing:-.01em">Boshlang‘ich</h3>
+            <span style="margin-left:auto;padding:4px 10px;border-radius:var(--radius-full);background:var(--bg-weak-50);border:1px solid var(--stroke-soft-200);color:var(--text-sub-600);font-weight:500;font-size:11px;line-height:16px;white-space:nowrap">1 filial</span>
+          </div>
+          <div style="margin-top:14px;display:flex;align-items:baseline;gap:8px">
+            <span style="font-family:var(--font-display);font-weight:500;font-size:24px;line-height:32px;letter-spacing:-.015em">So‘rov</span>
+            <span style="font-weight:400;font-size:13px;line-height:20px;color:var(--text-soft-400)">asosida</span>
+          </div>
+          <p style="margin:10px 0 0;font-weight:400;font-size:13.5px;line-height:20px;color:var(--text-sub-600)">UzCure tizimini boshlayotgan bitta klinika uchun</p>
+          <p style="margin:12px 0 0;padding-top:12px;border-top:1px solid var(--stroke-soft-200);font-weight:500;font-size:13px;line-height:20px;color:var(--text-strong-950)">Qog‘oz va Excel jadvallaridan raqamli tizimga o‘tayotgan klinika uchun.</p>
+          <div style="margin-top:16px;display:flex;flex-direction:column;gap:10px">
+            <span style="display:flex;gap:9px;font-weight:400;font-size:13.5px;line-height:20px;color:var(--text-sub-600)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto;margin-top:3px;color:var(--primary-base)"><path d="M4 12.5l5 5L20 6.5"></path></svg>Bitta filial</span>
+            <span style="display:flex;gap:9px;font-weight:400;font-size:13.5px;line-height:20px;color:var(--text-sub-600)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto;margin-top:3px;color:var(--primary-base)"><path d="M4 12.5l5 5L20 6.5"></path></svg>Onlayn navbat va qabul</span>
+            <span style="display:flex;gap:9px;font-weight:400;font-size:13.5px;line-height:20px;color:var(--text-sub-600)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto;margin-top:3px;color:var(--primary-base)"><path d="M4 12.5l5 5L20 6.5"></path></svg>Elektron reabilitatsiya kartasi</span>
+            <span style="display:flex;gap:9px;font-weight:400;font-size:13.5px;line-height:20px;color:var(--text-sub-600)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto;margin-top:3px;color:var(--primary-base)"><path d="M4 12.5l5 5L20 6.5"></path></svg>Asosiy klinik hisobotlar</span>
+            <span style="display:flex;gap:9px;font-weight:400;font-size:13.5px;line-height:20px;color:var(--text-sub-600)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto;margin-top:3px;color:var(--primary-base)"><path d="M4 12.5l5 5L20 6.5"></path></svg>Bemor va qabul ma’lumotlari</span>
+          </div>
+          <a href="#platforma" style="margin-top:auto;padding-top:22px;display:block;color:inherit">
+            <span style="display:block;padding:12px;border-radius:var(--radius-10);text-align:center;font-weight:500;font-size:14px;line-height:20px;border:1px solid var(--stroke-sub-300);background:var(--bg-white-0);color:var(--text-strong-950);transition:background .15s ease,transform .15s ease" class="l-h42">Tarifni ko‘rish</span>
+          </a>
+        </div>
+        <div data-reveal="" style="position:relative;display:flex;flex-direction:column;padding:24px 22px;background:var(--bg-weak-50);border-left:1px solid var(--stroke-soft-200);animation:uzrise .42s cubic-bezier(.16,1,.3,1) 0.07s both">
+          <span style="position:absolute;top:0;left:0;right:0;height:3px;background:var(--primary-base)"></span>
+          <div style="display:flex;align-items:center;gap:10px;min-height:28px">
+            <h3 style="margin:0;font-family:var(--font-display);font-weight:500;font-size:19px;line-height:28px;letter-spacing:-.01em">Pro</h3>
+            <span style="margin-left:auto;padding:4px 10px;border-radius:var(--radius-full);background:var(--primary-base);border:1px solid var(--primary-base);color:var(--text-white-0);font-weight:500;font-size:11px;line-height:16px;white-space:nowrap">Mashhur</span>
+          </div>
+          <div style="margin-top:14px;display:flex;align-items:baseline;gap:8px">
+            <span style="font-family:var(--font-display);font-weight:500;font-size:24px;line-height:32px;letter-spacing:-.015em">So‘rov</span>
+            <span style="font-weight:400;font-size:13px;line-height:20px;color:var(--text-soft-400)">asosida</span>
+          </div>
+          <p style="margin:10px 0 0;font-weight:400;font-size:13.5px;line-height:20px;color:var(--text-sub-600)">Kundalik davolashni muvofiqlashtiradigan faol jamoalar uchun</p>
+          <p style="margin:12px 0 0;padding-top:12px;border-top:1px solid var(--stroke-soft-200);font-weight:500;font-size:13px;line-height:20px;color:var(--text-strong-950)">Kunlik bemor oqimi ko‘p bo‘lgan o‘sayotgan klinika uchun.</p>
+          <div style="margin-top:16px;display:flex;flex-direction:column;gap:10px">
+            <span style="display:flex;gap:9px;font-weight:400;font-size:13.5px;line-height:20px;color:var(--text-sub-600)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto;margin-top:3px;color:var(--primary-base)"><path d="M4 12.5l5 5L20 6.5"></path></svg>30 nafargacha xodim</span>
+            <span style="display:flex;gap:9px;font-weight:400;font-size:13.5px;line-height:20px;color:var(--text-sub-600)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto;margin-top:3px;color:var(--primary-base)"><path d="M4 12.5l5 5L20 6.5"></path></svg>Telegram va SMS eslatmalari</span>
+            <span style="display:flex;gap:9px;font-weight:400;font-size:13.5px;line-height:20px;color:var(--text-sub-600)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto;margin-top:3px;color:var(--primary-base)"><path d="M4 12.5l5 5L20 6.5"></path></svg>Moliya va jamoa hisobotlari</span>
+            <span style="display:flex;gap:9px;font-weight:400;font-size:13.5px;line-height:20px;color:var(--text-sub-600)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto;margin-top:3px;color:var(--primary-base)"><path d="M4 12.5l5 5L20 6.5"></path></svg>Yetti rol bo‘yicha hisobot</span>
+            <span style="display:flex;gap:9px;font-weight:400;font-size:13.5px;line-height:20px;color:var(--text-sub-600)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto;margin-top:3px;color:var(--primary-base)"><path d="M4 12.5l5 5L20 6.5"></path></svg>Xabarlar va rejaga rioya nazorati</span>
+          </div>
+          <a href="#platforma" style="margin-top:auto;padding-top:22px;display:block;color:inherit">
+            <span style="display:block;padding:12px;border-radius:var(--radius-10);text-align:center;font-weight:500;font-size:14px;line-height:20px;background:var(--primary-base);color:var(--text-white-0);box-shadow:var(--shadow-blue);transition:background .15s ease,transform .15s ease" class="l-h43">Tarifni ko‘rish</span>
+          </a>
+        </div>
+        <div data-reveal="" style="position:relative;display:flex;flex-direction:column;padding:24px 22px;background:var(--bg-white-0);border-left:1px solid var(--stroke-soft-200);animation:uzrise .42s cubic-bezier(.16,1,.3,1) 0.11s both">
+          <div style="display:flex;align-items:center;gap:10px;min-height:28px">
+            <h3 style="margin:0;font-family:var(--font-display);font-weight:500;font-size:19px;line-height:28px;letter-spacing:-.01em">Klinikalar</h3>
+            <span style="margin-left:auto;padding:4px 10px;border-radius:var(--radius-full);background:var(--bg-weak-50);border:1px solid var(--stroke-soft-200);color:var(--text-sub-600);font-weight:500;font-size:11px;line-height:16px;white-space:nowrap">Maxsus</span>
+          </div>
+          <div style="margin-top:14px;display:flex;align-items:baseline;gap:8px">
+            <span style="font-family:var(--font-display);font-weight:500;font-size:24px;line-height:32px;letter-spacing:-.015em">So‘rov</span>
+            <span style="font-weight:400;font-size:13px;line-height:20px;color:var(--text-soft-400)">asosida</span>
+          </div>
+          <p style="margin:10px 0 0;font-weight:400;font-size:13.5px;line-height:20px;color:var(--text-sub-600)">Markazlashgan boshqaruv kerak bo‘lgan klinika tarmoqlari uchun</p>
+          <p style="margin:12px 0 0;padding-top:12px;border-top:1px solid var(--stroke-soft-200);font-weight:500;font-size:13px;line-height:20px;color:var(--text-strong-950)">Integratsiya va yagona standartni rejalashtirgan klinikalar guruhi uchun.</p>
+          <div style="margin-top:16px;display:flex;flex-direction:column;gap:10px">
+            <span style="display:flex;gap:9px;font-weight:400;font-size:13.5px;line-height:20px;color:var(--text-sub-600)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto;margin-top:3px;color:var(--primary-base)"><path d="M4 12.5l5 5L20 6.5"></path></svg>Ko‘p filialli tizim</span>
+            <span style="display:flex;gap:9px;font-weight:400;font-size:13.5px;line-height:20px;color:var(--text-sub-600)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto;margin-top:3px;color:var(--primary-base)"><path d="M4 12.5l5 5L20 6.5"></path></svg>Bog‘langan klinik tizimlar</span>
+            <span style="display:flex;gap:9px;font-weight:400;font-size:13.5px;line-height:20px;color:var(--text-sub-600)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto;margin-top:3px;color:var(--primary-base)"><path d="M4 12.5l5 5L20 6.5"></path></svg>Tibbiy yozuvlar migratsiyasi</span>
+            <span style="display:flex;gap:9px;font-weight:400;font-size:13.5px;line-height:20px;color:var(--text-sub-600)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto;margin-top:3px;color:var(--primary-base)"><path d="M4 12.5l5 5L20 6.5"></path></svg>Xavfsizlik va audit tekshiruvi</span>
+            <span style="display:flex;gap:9px;font-weight:400;font-size:13.5px;line-height:20px;color:var(--text-sub-600)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:0 0 auto;margin-top:3px;color:var(--primary-base)"><path d="M4 12.5l5 5L20 6.5"></path></svg>Joriy etish va ta’lim</span>
+          </div>
+          <a href="#platforma" style="margin-top:auto;padding-top:22px;display:block;color:inherit">
+            <span style="display:block;padding:12px;border-radius:var(--radius-10);text-align:center;font-weight:500;font-size:14px;line-height:20px;border:1px solid var(--stroke-sub-300);background:var(--bg-white-0);color:var(--text-strong-950);transition:background .15s ease,transform .15s ease" class="l-h44">Tarifni ko‘rish</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section data-screen-label="CTA" style="background:var(--bg-white-0)">
+    <div style="max-width:1120px;margin:0 auto;padding:clamp(56px,7vw,88px) clamp(16px,4vw,32px)">
+      <div data-reveal="" style="position:relative;overflow:hidden;isolation:isolate;border-radius:var(--radius-24);background:var(--primary-base);padding:clamp(36px,5vw,64px);text-align:center;display:flex;flex-direction:column;align-items:center;animation:uzrise .42s cubic-bezier(.16,1,.3,1) 0.00s both">
+        <div aria-hidden="true" style="position:absolute;top:-40%;left:-15%;width:55%;height:180%;z-index:-1;pointer-events:none;background:radial-gradient(circle at 50% 50%,rgba(151,186,255,.55),rgba(151,186,255,0) 62%);filter:blur(20px);animation:uzcloud 22s ease-in-out infinite"></div>
+        <div aria-hidden="true" style="position:absolute;bottom:-50%;right:-12%;width:55%;height:180%;z-index:-1;pointer-events:none;background:radial-gradient(circle at 50% 50%,rgba(31,59,173,.7),rgba(31,59,173,0) 62%);filter:blur(24px);animation:uzcloud 28s ease-in-out infinite reverse"></div>
+        <canvas id="uz-cta" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none"></canvas>
+        <div>
+          <span style="display:inline-block;padding:6px 12px;border-radius:var(--radius-full);background:var(--white-alpha-16);color:var(--text-white-0);font-weight:500;font-size:12px;line-height:16px">Klinik tizim</span>
+          <h2 style="margin:16px 0 0;font-family:var(--font-display);font-weight:500;font-size:clamp(28px,3.6vw,40px);line-height:1.15;letter-spacing:-.015em;color:var(--text-white-0);text-wrap:balance">UzCure tizimida davom eting.</h2>
+          <p style="margin:14px auto 0;max-width:52ch;font-weight:400;font-size:16px;line-height:24px;letter-spacing:-.011em;color:rgba(255,255,255,.88);text-wrap:pretty">Yettita rolning har biri o‘z vazifasiga mos kabinetga kiradi.</p>
+          <div style="margin-top:24px;display:flex;gap:12px;flex-wrap:wrap;justify-content:center">
+            <a href="#top" style="padding:13px 20px;border-radius:var(--radius-10);background:var(--bg-white-0);color:var(--primary-base);font-weight:500;font-size:15px;line-height:20px;transition:background .15s ease" class="l-h45">Xavfsiz kirish →</a>
+            <a href="#platforma" style="padding:13px 20px;border-radius:var(--radius-10);border:1px solid var(--white-alpha-24);color:var(--text-white-0);font-weight:500;font-size:15px;line-height:20px;transition:background .15s ease" class="l-h46">Platformani ko‘rish</a>
+          </div>
+          <p style="margin:16px 0 0;font-weight:500;font-size:13px;line-height:20px;color:rgba(255,255,255,.78)">Kirishdan oldin har bir rol imkoniyatlarini ko‘rib chiqing.</p>
+          <p style="margin:10px 0 0;font-weight:500;font-size:13px;line-height:20px;color:rgba(255,255,255,.78)">Mobil ilova App Store va Google Play’da mavjud.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SAVOLLAR -->
+  <section id="savollar" data-screen-label="Savollar" style="border-top:1px solid var(--stroke-soft-200);background:var(--bg-weak-50)">
+    <div style="max-width:800px;margin:0 auto;padding:clamp(64px,8vw,104px) clamp(16px,4vw,32px)">
+      <div>
+        <span data-reveal="" style="display:inline-block;font-weight:500;font-size:14px;line-height:20px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-soft-400);animation:uzrise .42s cubic-bezier(.16,1,.3,1) 0.00s both">Savollar</span>
+        <h2 data-reveal="" style="margin:12px 0 0;font-family:var(--font-display);font-weight:500;font-size:clamp(26px,3.2vw,36px);line-height:1.15;letter-spacing:-.015em;text-wrap:balance;animation:uzrise .42s cubic-bezier(.16,1,.3,1) 0.03s both">Tizimni joriy etish bo‘yicha qisqa javoblar.</h2>
+        <p data-reveal="" style="margin:14px 0 0;font-weight:400;font-size:16px;line-height:24px;letter-spacing:-.011em;color:var(--text-sub-600);animation:uzrise .42s cubic-bezier(.16,1,.3,1) 0.06s both">Yettita rol — bitta muvofiqlashtirilgan davolash jarayoni.</p>
+
+        <div data-reveal="" style="margin-top:28px;border:1px solid var(--stroke-soft-200);border-radius:var(--radius-16);background:var(--bg-white-0);overflow:hidden;animation:uzrise .42s cubic-bezier(.16,1,.3,1) 0.08s both">
+          <div>
+            <div data-faq="" style="display:flex;align-items:center;gap:14px;padding:18px 20px;cursor:pointer;font-weight:500;font-size:15px;line-height:24px;letter-spacing:-.011em">UzCure nimalarni boshqaradi?
+              <span data-faq-ic="" style="margin-left:auto;width:22px;height:22px;flex:0 0 auto;border-radius:var(--radius-6);display:grid;place-items:center;background:var(--bg-weak-50);color:var(--text-sub-600);font-size:13px;transition:transform .2s ease">+</span>
+            </div>
+            <div data-faq-body="" style="max-height:0;opacity:0;overflow:hidden;transition:max-height .25s ease,opacity .2s ease">
+              <p style="margin:0;padding:0 20px 18px;font-weight:400;font-size:14px;line-height:20px;color:var(--text-sub-600)">Rejalar, natijalar, tashriflar, vazifalar, hujjatlar, hisobotlar va xabarlarni — har bir rol uchun alohida kabinetda.</p>
+            </div>
+          </div>
+          <div style="border-top:1px solid var(--stroke-soft-200)">
+            <div data-faq="" style="display:flex;align-items:center;gap:14px;padding:18px 20px;cursor:pointer;font-weight:500;font-size:15px;line-height:24px;letter-spacing:-.011em">Demo ko‘rinish haqiqiy tizim kirishini almashtiradimi?
+              <span data-faq-ic="" style="margin-left:auto;width:22px;height:22px;flex:0 0 auto;border-radius:var(--radius-6);display:grid;place-items:center;background:var(--bg-weak-50);color:var(--text-sub-600);font-size:13px;transition:transform .2s ease">+</span>
+            </div>
+            <div data-faq-body="" style="max-height:0;opacity:0;overflow:hidden;transition:max-height .25s ease,opacity .2s ease">
+              <p style="margin:0;padding:0 20px 18px;font-weight:400;font-size:14px;line-height:20px;color:var(--text-sub-600)">Yo‘q. Demo faqat jarayon bilan tanishtiradi — haqiqiy kirish shaxs va vakolat tekshirilgandan keyin beriladi.</p>
+            </div>
+          </div>
+          <div style="border-top:1px solid var(--stroke-soft-200)">
+            <div data-faq="" style="display:flex;align-items:center;gap:14px;padding:18px 20px;cursor:pointer;font-weight:500;font-size:15px;line-height:24px;letter-spacing:-.011em">Bu faqat ma’lumot sahifasimi?
+              <span data-faq-ic="" style="margin-left:auto;width:22px;height:22px;flex:0 0 auto;border-radius:var(--radius-6);display:grid;place-items:center;background:var(--bg-weak-50);color:var(--text-sub-600);font-size:13px;transition:transform .2s ease">+</span>
+            </div>
+            <div data-faq-body="" style="max-height:0;opacity:0;overflow:hidden;transition:max-height .25s ease,opacity .2s ease">
+              <p style="margin:0;padding:0 20px 18px;font-weight:400;font-size:14px;line-height:20px;color:var(--text-sub-600)">Yo‘q. Bu klinik tizimga kirish nuqtasi va rollar bo‘yicha jarayon ko‘rinishi.</p>
+            </div>
+          </div>
+          <div style="border-top:1px solid var(--stroke-soft-200)">
+            <div data-faq="" style="display:flex;align-items:center;gap:14px;padding:18px 20px;cursor:pointer;font-weight:500;font-size:15px;line-height:24px;letter-spacing:-.011em">Qaysi rollar tizimga kira oladi?
+              <span data-faq-ic="" style="margin-left:auto;width:22px;height:22px;flex:0 0 auto;border-radius:var(--radius-6);display:grid;place-items:center;background:var(--bg-weak-50);color:var(--text-sub-600);font-size:13px;transition:transform .2s ease">+</span>
+            </div>
+            <div data-faq-body="" style="max-height:0;opacity:0;overflow:hidden;transition:max-height .25s ease,opacity .2s ease">
+              <p style="margin:0;padding:0 20px 18px;font-weight:400;font-size:14px;line-height:20px;color:var(--text-sub-600)">Shifokor, umumiy amaliyot shifokori, klinika administratori, patronaj hamshirasi, bemor, parvarishlovchi va tizim administratori — har biri o‘z vakolatiga mos kabinetga kiradi.</p>
+            </div>
+          </div>
+          <div style="border-top:1px solid var(--stroke-soft-200)">
+            <div data-faq="" style="display:flex;align-items:center;gap:14px;padding:18px 20px;cursor:pointer;font-weight:500;font-size:15px;line-height:24px;letter-spacing:-.011em">Bemor ma’lumotlari qanday himoyalanadi?
+              <span data-faq-ic="" style="margin-left:auto;width:22px;height:22px;flex:0 0 auto;border-radius:var(--radius-6);display:grid;place-items:center;background:var(--bg-weak-50);color:var(--text-sub-600);font-size:13px;transition:transform .2s ease">+</span>
+            </div>
+            <div data-faq-body="" style="max-height:0;opacity:0;overflow:hidden;transition:max-height .25s ease,opacity .2s ease">
+              <p style="margin:0;padding:0 20px 18px;font-weight:400;font-size:14px;line-height:20px;color:var(--text-sub-600)">Har bir kirishda shaxs va klinik vakolat tekshiriladi; ma’lumot faqat vakolatli davolash jamoasiga ko‘rinadi va audit yozuvi saqlanadi.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer style="position:relative;overflow:hidden;background:#0E121B">
+
+    <div style="position:relative;max-width:1120px;margin:0 auto;padding:clamp(56px,7vw,88px) clamp(16px,4vw,32px) 0">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(28px,4vw,48px);align-items:start">
+        <div data-reveal="" style="animation:uzrise .42s cubic-bezier(.16,1,.3,1) 0.00s both">
+          <img src="assets/logo-white.svg" alt="UzCure" style="display:block;height:30px;width:auto">
+          <p style="margin:18px 0 0;max-width:40ch;font-weight:400;font-size:15px;line-height:24px;color:rgba(255,255,255,.72);text-wrap:pretty">UzCure bemor, shifokor, parvarishlovchi va klinika boshqaruvi o‘rtasidagi reabilitatsiya jarayonini muvofiqlashtiradi.</p>
+          <div style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap">
+            <a href="#top" aria-label="Telegram" style="width:40px;height:40px;border-radius:var(--radius-10);display:grid;place-items:center;border:1px solid rgba(255,255,255,.18);color:rgba(255,255,255,.82);transition:background .15s ease,border-color .15s ease,color .15s ease,transform .15s ease" class="l-h47"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4L3 11l6 2 2 6 10-15z"></path><path d="M9 13l3 3"></path></svg></a>
+            <a href="#top" aria-label="Instagram" style="width:40px;height:40px;border-radius:var(--radius-10);display:grid;place-items:center;border:1px solid rgba(255,255,255,.18);color:rgba(255,255,255,.82);transition:background .15s ease,border-color .15s ease,color .15s ease,transform .15s ease" class="l-h48"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"></rect><circle cx="12" cy="12" r="3.8"></circle><circle cx="17.2" cy="6.8" r=".9" fill="currentColor" stroke="none"></circle></svg></a>
+            <a href="#top" aria-label="Facebook" style="width:40px;height:40px;border-radius:var(--radius-10);display:grid;place-items:center;border:1px solid rgba(255,255,255,.18);color:rgba(255,255,255,.82);transition:background .15s ease,border-color .15s ease,color .15s ease,transform .15s ease" class="l-h49"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 8.5h2.2V5.6h-2.6c-2.3 0-3.7 1.4-3.7 3.8v1.4H8.2v3h2.2V21h3.2v-7.2h2.4l.5-3h-2.9V9.7c0-.8.3-1.2 1.4-1.2z"></path></svg></a>
+            <a href="#top" aria-label="YouTube" style="width:40px;height:40px;border-radius:var(--radius-10);display:grid;place-items:center;border:1px solid rgba(255,255,255,.18);color:rgba(255,255,255,.82);transition:background .15s ease,border-color .15s ease,color .15s ease,transform .15s ease" class="l-h50"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.6" y="5.6" width="18.8" height="12.8" rx="4"></rect><path d="M10.4 9.6l5 2.4-5 2.4V9.6z"></path></svg></a>
+            <a href="#top" aria-label="Telefon" style="width:40px;height:40px;border-radius:var(--radius-10);display:grid;place-items:center;border:1px solid rgba(255,255,255,.18);color:rgba(255,255,255,.82);transition:background .15s ease,border-color .15s ease,color .15s ease,transform .15s ease" class="l-h51"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6.2 3.8h3l1.5 3.8-2 1.3a10.5 10.5 0 005.4 5.4l1.3-2 3.8 1.5v3a1.7 1.7 0 01-1.9 1.7A15.4 15.4 0 014.5 5.7 1.7 1.7 0 016.2 3.8z"></path></svg></a>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px">
+          <div data-reveal="" style="animation:uzrise .42s cubic-bezier(.16,1,.3,1) 0.02s both">
+            <div style="font-weight:500;font-size:11px;line-height:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--primary-base)">Sahifa bo‘limlari</div>
+            <div style="margin-top:16px;display:flex;flex-direction:column;gap:9px">
+            <a href="#imkoniyatlar" style="font-weight:400;font-size:14px;line-height:22px;color:rgba(255,255,255,.7);transition:color .15s ease" class="l-h52">Imkoniyatlar</a>
+            <a href="#platforma" style="font-weight:400;font-size:14px;line-height:22px;color:rgba(255,255,255,.7);transition:color .15s ease" class="l-h53">Platforma</a>
+            <a href="#tariflar" style="font-weight:400;font-size:14px;line-height:22px;color:rgba(255,255,255,.7);transition:color .15s ease" class="l-h54">Tariflar</a>
+            <a href="#savollar" style="font-weight:400;font-size:14px;line-height:22px;color:rgba(255,255,255,.7);transition:color .15s ease" class="l-h55">Savollar</a>
+            </div>
+          </div>
+          <div data-reveal="" style="animation:uzrise .42s cubic-bezier(.16,1,.3,1) 0.06s both">
+            <div style="font-weight:500;font-size:11px;line-height:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--primary-base)">Rol kabinetlari</div>
+            <div style="margin-top:16px;display:flex;flex-direction:column;gap:9px">
+            <a href="#top" style="font-weight:400;font-size:14px;line-height:22px;color:rgba(255,255,255,.7);transition:color .15s ease" class="l-h56">Shifokor</a>
+            <a href="#top" style="font-weight:400;font-size:14px;line-height:22px;color:rgba(255,255,255,.7);transition:color .15s ease" class="l-h57">Umumiy amaliyot shifokori</a>
+            <a href="#top" style="font-weight:400;font-size:14px;line-height:22px;color:rgba(255,255,255,.7);transition:color .15s ease" class="l-h58">Klinika administratori</a>
+            <a href="#top" style="font-weight:400;font-size:14px;line-height:22px;color:rgba(255,255,255,.7);transition:color .15s ease" class="l-h59">Patronaj hamshirasi</a>
+            </div>
+          </div>
+          <div data-reveal="" style="animation:uzrise .42s cubic-bezier(.16,1,.3,1) 0.10s both">
+            <div style="font-weight:500;font-size:11px;line-height:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--primary-base)">Aloqa</div>
+            <div style="margin-top:16px;display:flex;flex-direction:column;gap:9px">
+            <a href="#top" style="font-weight:400;font-size:14px;line-height:22px;color:rgba(255,255,255,.7);transition:color .15s ease" class="l-h60">Klinika uchun taklif</a>
+            <a href="#top" style="font-weight:400;font-size:14px;line-height:22px;color:rgba(255,255,255,.7);transition:color .15s ease" class="l-h61">Yordam markazi</a>
+            <a href="#top" style="font-weight:400;font-size:14px;line-height:22px;color:rgba(255,255,255,.7);transition:color .15s ease" class="l-h62">Hujjatlar</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:clamp(40px,5vw,64px);padding:22px 0 36px;border-top:1px solid rgba(255,255,255,.12);display:flex;gap:18px;flex-wrap:wrap;align-items:center">
+        <span style="font-weight:400;font-size:13px;line-height:20px;color:rgba(255,255,255,.56)">Mualliflik huquqi © 2026 UzCure. Barcha huquqlar himoyalangan.</span>
+        <span style="margin-left:auto;display:flex;gap:20px;flex-wrap:wrap">
+          <a href="#top" style="font-weight:400;font-size:13px;line-height:20px;color:rgba(255,255,255,.56);transition:color .15s ease" class="l-h63">Maxfiylik siyosati</a>
+          <a href="#top" style="font-weight:400;font-size:13px;line-height:20px;color:rgba(255,255,255,.56);transition:color .15s ease" class="l-h64">Foydalanish shartlari</a>
+        </span>
+      </div>
+    </div>
+  </footer>
+</div>
+</div>
+<script src="js/runtime.js"></script>
+<script src="js/loader.js"></script>
+<script src="js/landing.js"></script>
+</body>
+</html>

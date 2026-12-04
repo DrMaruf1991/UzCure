@@ -1,0 +1,25 @@
+diff -ruN a/ops/check_committed_secrets.py b/ops/check_committed_secrets.py
+--- a/ops/check_committed_secrets.py	2026-10-06 20:55:24.815188600 +0500
++++ b/ops/check_committed_secrets.py	2026-10-06 20:55:24.966956700 +0500
+@@ -170,9 +170,19 @@
+ ]
+ 
+ 
++_NOT_SOURCE = {".git", "node_modules", "__pycache__", ".venv", "venv", ".pytest_cache"}
++
++
+ def _tracked_files() -> list[Path]:
+-    out = subprocess.run(["git", "ls-files"], capture_output=True, text=True).stdout
+-    return [Path(p) for p in out.splitlines() if p.strip()]
++    # A release export or runtime image has no git binary or no .git: scan the files on disk
++    # instead of failing (a secret scan that cannot list files must not pass or crash).
++    try:
++        run = subprocess.run(["git", "ls-files"], capture_output=True, text=True)
++    except OSError:
++        run = None
++    if run is not None and run.returncode == 0:
++        return [Path(p) for p in run.stdout.splitlines() if p.strip()]
++    return [p for p in Path(".").rglob("*") if p.is_file() and not _NOT_SOURCE.intersection(p.parts)]
+ 
+ 
+ def _staged_files() -> list[Path]:

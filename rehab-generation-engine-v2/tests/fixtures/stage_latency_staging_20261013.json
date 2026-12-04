@@ -1,0 +1,17 @@
+{
+  "source": "staging api-staging.uzcure.com plan_generation_calls, engine 84d10aad, 2026-10-13, synthetic audit jobs (patients 153-156); read-only probe work/silent-roots-20261013/probe-served-models.py",
+  "contract": "four-language AUTHOR wire (d584f991) + four-language VERIFY presentation fidelity",
+  "calls": [
+    {"job": "706f", "stage": "assess_patient_context", "outcome": "completed", "latency_s": 43.826},
+    {"job": "706f", "stage": "author_grounded_rehabilitation_plan", "outcome": "timeout", "latency_s": 133.027},
+    {"job": "47e0", "stage": "assess_patient_context", "outcome": "completed", "latency_s": 40.657},
+    {"job": "47e0", "stage": "author_grounded_rehabilitation_plan", "outcome": "completed", "latency_s": 144.412},
+    {"job": "47e0", "stage": "verify_complete_artifact", "outcome": "timeout", "latency_s": 40.026},
+    {"job": "4df1", "stage": "assess_patient_context", "outcome": "completed", "latency_s": 32.403},
+    {"job": "4df1", "stage": "author_grounded_rehabilitation_plan", "outcome": "completed", "latency_s": 110.334},
+    {"job": "4df1", "stage": "verify_complete_artifact", "outcome": "completed", "latency_s": 39.684},
+    {"job": "61b8", "stage": "assess_patient_context", "outcome": "completed", "latency_s": 43.995},
+    {"job": "61b8", "stage": "author_grounded_rehabilitation_plan", "outcome": "timeout", "latency_s": 137.021}
+  ],
+  "evidence_retrieval_max_s": 18.0
+}

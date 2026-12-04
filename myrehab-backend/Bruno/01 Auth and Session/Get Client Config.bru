@@ -1,0 +1,31 @@
+meta {
+  name: Get Client Config
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/public/client-config
+  body: none
+  auth: none
+}
+
+docs {
+  # Get Client Config
+
+  `GET /api/public/client-config`
+
+  | | |
+  |---|---|
+  | App | `shared` |
+  | Role required | `public` |
+  | Auth | public - no token |
+  | Route group | `shared_auth` |
+  | Rollout | `shadow` - reviewed and mounted; the client may build against it. |
+
+  **Retry (safe_client_retry).** Safe to retry on timeout or 5xx with exponential backoff. Nothing changes server-side.
+
+  ## Responses
+  - `200` Successful Response
+
+}

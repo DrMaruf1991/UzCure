@@ -1,0 +1,43 @@
+meta {
+  name: Remove From History
+  type: http
+  seq: 10
+}
+
+delete {
+  url: {{baseUrl}}/api/patient/learning/history/{{cardId}}
+  body: none
+  auth: bearer
+}
+
+params:path {
+  card_id: {{cardId}}
+}
+
+auth:bearer {
+  token: {{patientAccessToken}}
+}
+
+docs {
+  # Remove From History
+
+  `DELETE /api/patient/learning/history/{card_id}`
+
+  | | |
+  |---|---|
+  | App | `patient` |
+  | Role required | `patient` |
+  | Auth | Bearer `{{patientAccessToken}}` |
+  | Route group | `patient_write` |
+  | Rollout | `disabled` - reviewed and mounted, but NOT cleared for client rollout. It answers if you call it -- confirm with the backend team before shipping a screen on it. |
+
+  **Retry (server_idempotent).** Repeating the call produces the same end state, so a retry is safe -- but it is a WRITE, so retry with backoff, not in a tight loop.
+
+  ## Responses
+  - `200` Successful Response
+  - `422` Validation Error
+
+  ## Variables
+  - `{{cardId}}` - filled in by `GET /api/patient/learning/cards`
+
+}

@@ -1,0 +1,143 @@
+diff --git a/app/api/endpoints/doctor_notifications.py b/app/api/endpoints/doctor_notifications.py
+index 237421d..ac10e4c 100644
+--- a/app/api/endpoints/doctor_notifications.py
++++ b/app/api/endpoints/doctor_notifications.py
+@@ -38,6 +38,7 @@ from app.services.notification_surfaces import (
+     event_types_for_surface,
+     surface_for_event,
+ )
++from app.services.notification_identity import PatientNames
+ from app.services.notification_templates import render, resolve_user_lang
+ from app.services.push_tokens import clear_push_token, push_token_status, register_push_token
+ from app.services import alert_compat as ac
+@@ -224,14 +225,15 @@ def _patient_id_param(params: Optional[Dict[str, Any]]) -> Optional[int]:
+     return None
+ 
+ 
+-def _render_item_strings(n: Notification, lang: str) -> tuple[str, str]:
++def _render_item_strings(n: Notification, lang: str, names: PatientNames) -> tuple[str, str]:
+     template_key = getattr(n, "template_key", None)
+     template_params = getattr(n, "template_params", None) or {}
+     if template_key:
++        # W6-3: stored without the patient's name; it is resolved for this render.
+         return render(
+             template_key,
+             lang,
+-            template_params,
++            names.params(template_params, getattr(n, "patient_id", None), lang),
+             fallback_title=n.title or "",
+             fallback_body=n.body or "",
+         )
+@@ -423,6 +425,7 @@ def get_doctor_notifications(
+     # Optional per-patient bundling for the bell preview. Page view sends
+     # group_by=None so individual rows show.
+     items: List[NotificationItem]
++    names = PatientNames(db)
+     if group_by == "patient":
+         bundled = bundle_by_patient(
+             rows,
+@@ -434,7 +437,7 @@ def get_doctor_notifications(
+                 bundle_title, bundle_body = render(
+                     "per_patient_bundle",
+                     user_lang,
+-                    b.template_params,
++                    names.params(b.template_params, b.patient_id, user_lang),
+                     fallback_title="",
+                     fallback_body=b.body,
+                 )
+@@ -461,7 +464,7 @@ def get_doctor_notifications(
+                 src = next((r for r in rows if r.id == b.single_id), None)
+                 if not src:
+                     continue
+-                title, body = _render_item_strings(src, user_lang)
++                title, body = _render_item_strings(src, user_lang, names)
+                 items.append(
+                     NotificationItem(
+                         id=src.id,
+@@ -485,7 +488,7 @@ def get_doctor_notifications(
+     else:
+         items = []
+         for n in rows:
+-            title, body = _render_item_strings(n, user_lang)
++            title, body = _render_item_strings(n, user_lang, names)
+             items.append(
+                 NotificationItem(
+                     id=n.id,
+@@ -728,7 +731,7 @@ def get_doctor_notification_detail(
+         raise HTTPException(status_code=404, detail=get_message(MessageKey.NOTIFICATION_NOT_FOUND))
+ 
+     lang = resolve_user_lang(db, user_id)
+-    title, message = _render_item_strings(notif, lang)
++    title, message = _render_item_strings(notif, lang, PatientNames(db))
+ 
+     def _iso(value) -> Optional[str]:
+         return value.isoformat() if value else None
+diff --git a/app/api/endpoints/inbox.py b/app/api/endpoints/inbox.py
+index a5f8fae..579e6cf 100644
+--- a/app/api/endpoints/inbox.py
++++ b/app/api/endpoints/inbox.py
+@@ -46,6 +46,7 @@ from app.models.patient import Patient
+ from app.models.doctor_patient import DoctorPatient, active_assignment_filter
+ from app.models.user import User
+ from app.services import alert_compat as ac
++from app.services.notification_identity import PatientNames
+ from app.services.notification_templates import render, resolve_user_lang
+ 
+ router = APIRouter(prefix="/inbox", tags=["Inbox"])
+@@ -307,11 +308,12 @@ def _alert_to_item(n: Notification) -> InboxItem:
+     )
+ 
+ 
+-def _notif_to_item(n: Notification, lang: str) -> InboxItem:
++def _notif_to_item(n: Notification, lang: str, names: PatientNames) -> InboxItem:
++    # W6-3: stored without the patient's name; it is resolved for this render.
+     title, body = render(
+         n.template_key,
+         lang,
+-        n.template_params or {},
++        names.params(n.template_params, n.patient_id, lang),
+         fallback_title=n.title or "",
+         fallback_body=n.body or "",
+     )
+@@ -445,10 +447,11 @@ def inbox_feed(
+         .all()
+     )
+     user_lang = lang or resolve_user_lang(db, current_user.id)
++    names = PatientNames(db)
+     items = [
+         _alert_to_item(row)
+         if row.reference_type == ac.ALERT_REFERENCE_TYPE
+-        else _notif_to_item(row, user_lang)
++        else _notif_to_item(row, user_lang, names)
+         for row in rows
+     ]
+     return InboxFeedResponse(
+diff --git a/app/api/endpoints/patient_notifications.py b/app/api/endpoints/patient_notifications.py
+index dda8c87..1f17d17 100644
+--- a/app/api/endpoints/patient_notifications.py
++++ b/app/api/endpoints/patient_notifications.py
+@@ -21,6 +21,7 @@ from app.db.database import get_db
+ from app.schemas.responses import GenericEndpointResponse
+ from app.api.deps import require_patient, get_user_id_as_int, get_current_clinic_id
+ from app.models.notification import Notification
++from app.services.notification_identity import PatientNames
+ from app.services.notification_templates import render, resolve_user_lang
+ from app.services.push_tokens import clear_push_token, push_token_status, register_push_token
+ 
+@@ -288,13 +289,15 @@ def get_patient_notifications(
+ 
+     notifications = []
++    names = PatientNames(db)
+     for n in notifications_db:
+         template_key = getattr(n, "template_key", None)
+         template_params = getattr(n, "template_params", None) or {}
+         if template_key:
++            # W6-3: stored without the patient's name; it is resolved for this render.
+             rendered_title, rendered_body = render(
+                 template_key,
+                 user_lang,
+-                template_params,
++                names.params(template_params, getattr(n, "patient_id", None), user_lang),
+                 fallback_title=n.title or "",
+                 fallback_body=n.body or "",
+             )

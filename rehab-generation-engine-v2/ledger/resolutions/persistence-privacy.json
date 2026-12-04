@@ -1,0 +1,634 @@
+{
+ "area": "persistence, migrations, data, notifications, privacy",
+ "branch": "fix/ledger-persistence",
+ "base": "de3892f (main 4cfc7bc merged at 69dc72f)",
+ "resolutions": [
+  {
+   "ids": [
+    "E5-1 (diagnosis)",
+    "W6-e"
+   ],
+   "status": "ELIMINATED",
+   "root": "plan_writer._short_plan_text wrote '<diagnosis> - <span>' into plain rehab_plans.plan_text and plan_writer._without_artifact copied plan_metadata.diagnosis_short into plain ai_raw_response, beside the EncryptedText rehab_plans.diagnosis",
+   "fix_commit": "45925aa",
+   "test": "tests/unit/test_plan_row_stores_no_plaintext_diagnosis.py; tests/migrations/test_v1153_plan_rows_without_plaintext_diagnosis.py",
+   "fail_before": "de3892f: 3 failed / 1 passed (the real INSERT stored the diagnosis in plan_text and ai_raw_response); v1153 absent",
+   "pass_after": "python -m pytest -o addopts=\"\" -p no:xdist -q -p no:cacheprovider <files> -> 4 passed; 4 passed",
+   "note": "Decision E5-1/W6-e: no plaintext copy is stored; the encrypted column is the row's one diagnosis. v1153 scrubs stored engine rows (prefix removed, a cut prefix -> NULL, person-written plan_text kept; downgrade restores nothing by design). fbba898 had fixed the NAME only."
+  },
+  {
+   "ids": [
+    "DA-9"
+   ],
+   "status": "NOT APPLICABLE",
+   "root": "app/core/consent_check.py check_ai_consent returned True for plan_generation even when ai_consents.is_withdrawn and swallowed read errors; patient_repo.has_ai_consent had no caller; jobs/worker.py never read consent before dispatch",
+   "fix_commit": "50f2cfb, dd81a96, 5c13254",
+   "test": "tests/features/plan_generation/api/test_the_doctor_decides_a_generation_not_a_consent_flag.py",
+   "fail_before": "de3892f: 5 failed / 2 controls passed (job created and scheduled for a withdrawn consent); 69dc72f: 5 failed / 2 passed (first run, queued pickup, automatic recovery, manual retry, unreadable consent all dispatched)",
+   "pass_after": "python -m pytest -o addopts=\"\" -p no:xdist -q -p no:cacheprovider <files> -> 7 passed; 7 passed",
+   "note": "Owner decision 2026-10-04 reverses DA-9: no consent gate on plan generation; the doctor approves every plan clinically (consent_check restored to its original design; gate commits 50f2cfb/dd81a96 reverted). Guard: tests/features/plan_generation/api/test_the_doctor_decides_a_generation_not_a_consent_flag.py (3 failed on the gated code df3fe92, 3 passed after). Decision DA-9. POST /plans/jobs and /jobs/{id}/retry refuse 403 AI_CONSENT_WITHDRAWN before payload, job or schedule; the worker refuses immediately before run_candidate_generation on every path (typed terminal AI_CONSENT_WITHDRAWN, validation class, not retryable, message authored en/ru/uz/uz-Cyrl in the clinician's language). No record = allowed (restrict model). A read error refuses at admission and goes to the outage path in the worker; nothing is dispatched. 5c13254: test_retry_route's SQLite schema gains the consent table."
+  },
+  {
+   "ids": [
+    "A02-F4"
+   ],
+   "status": "ELIMINATED",
+   "root": "rate_limit_retry_provider.py logged f'{type(exc).__name__}: {exc}' on the quota-exhausted, retrying and retries-exhausted paths; provider messages can quote the request and the host PHI filter masks only patterned identifiers",
+   "fix_commit": "3657a7f",
+   "test": "tests/unit/test_provider_exception_text_never_reaches_logs.py",
+   "fail_before": "de3892f: 3 failed (sentinel case text in the log record)",
+   "pass_after": "python -m pytest -o addopts=\"\" -p no:xdist -q -p no:cacheprovider -> 3 passed",
+   "note": "llm_error_classifier.provider_exception_label: type, HTTP status, envelope type/code; never the message."
+  },
+  {
+   "ids": [
+    "C1-10"
+   ],
+   "status": "ELIMINATED",
+   "root": "candidate_runner.candidate_safety_meta claimed PHI-free but carries disclosure_provenance, disclosed_absences, evidence_query_audit, evidence_need_routing, registry_names_rebound[].was; approval copied __meta into plain rehab_plans.ai_raw_response via plan_writer._without_artifact (artifact only removed)",
+   "fix_commit": "ae62c16",
+   "test": "tests/unit/test_plan_row_safety_meta_holds_no_case_text.py; tests/migrations/test_v1154_plan_rows_without_safety_case_text.py",
+   "fail_before": "de3892f: 2 failed / 2 passed (case sentinel in the plan row; false docstring); v1154 absent",
+   "pass_after": "python -m pytest -o addopts=\"\" -p no:xdist -q -p no:cacheprovider <files> -> 4 passed; 4 passed",
+   "note": "The C1 audit found no plaintext copy; the plain plan row was one. The job keeps the keys encrypted; no plan-row reader uses them. v1154 removes them from stored engine rows (downgrade restores nothing by design)."
+  },
+  {
+   "ids": [
+    "DC-1"
+   ],
+   "status": "ELIMINATED",
+   "root": "notification_templates._ESCALATION_CODE_LABELS had no label for safety_section_awaiting_doctor and acute_activation_review (candidate_runner) or plan_self_check_failed (worker); an unlabelled code rendered as code.replace('_',' ') in English in every language",
+   "fix_commit": "5519336",
+   "test": "tests/unit/test_engine_escalation_codes_are_labelled.py",
+   "fail_before": "de3892f: 24 failed / 3 passed",
+   "pass_after": "python -m pytest -o addopts=\"\" -p no:xdist -q -p no:cacheprovider -> 27 passed",
+   "note": "Authored en/ru/uz/uz-Cyrl labels for the three codes; any unlabelled code renders a localized 'items needing review'."
+  },
+  {
+   "ids": [
+    "DC-2",
+    "W6-b"
+   ],
+   "status": "ELIMINATED",
+   "root": "generation_notifications.py:43-46 copied the patient's full name into notification title/body/template params",
+   "fix_commit": "7b44c3c",
+   "test": "tests/unit/test_completion_notices_name_the_job_not_the_patient.py",
+   "fail_before": "old engine export 6a240767 (PYTHONPATH=old-export): 2 failed (name in template params; /patients link)",
+   "pass_after": "python -m pytest -o addopts=\"\" -p no:xdist -q -p no:cacheprovider -> 2 passed",
+   "note": "Fixed by W6 (7b44c3c + v1151); the named PG/corpus regressions skip here, this file runs on SQLite through the real queue_completion_notices and renders all four languages."
+  },
+  {
+   "ids": [
+    "DC-5",
+    "OM-101"
+   ],
+   "status": "ELIMINATED",
+   "root": "generation_notifications built events with reference_type 'plan_job' and no id (Notification.reference_id is Integer, the job id a UUID), so notification_surfaces.build_deep_link fell back to /patients/{id}",
+   "fix_commit": "cf40e44",
+   "test": "tests/unit/test_completion_notices_name_the_job_not_the_patient.py",
+   "fail_before": "573c9da: 1 failed (/patients/5)",
+   "pass_after": "python -m pytest -o addopts=\"\" -p no:xdist -q -p no:cacheprovider -> 2 passed",
+   "note": "NotificationEvent.reference_key carries the job id into the deep link (/plans/jobs/{job_id})."
+  },
+  {
+   "ids": [
+    "OM-103"
+   ],
+   "status": "OPEN-NEEDS-FIX",
+   "root": "app/core/phi_deid.py withholds unlabelled names only via known_identifiers and has no NER pass (its docstring promised one). Residual root: a name the patient record does not hold, written without a label, is not detected",
+   "fix_commit": "5128217, 57e2473",
+   "test": "tests/unit/test_record_known_people_are_deidentified.py",
+   "fail_before": "69dc72f: 2 failed / 1 residual pin passed (linked caregiver names reached the case text)",
+   "pass_after": "python -m pytest -o addopts=\"\" -p no:xdist -q -p no:cacheprovider -> 3 passed",
+   "note": "Partial: worker._patient_known_identifiers now passes the patient and every linked caregiver name (stored and account names); the docstring states the residual and a test pins it. Closing the residual needs a detector the engine does not have (a fourth model call breaks the 3-call contract; no local NER dependency): owner decision. 57e2473 restores a constant 5128217's edit removed."
+  },
+  {
+   "ids": [
+    "OM-6"
+   ],
+   "status": "ELIMINATED",
+   "root": "candidate_checkpoint.reset_for_retry kept registry:* snapshots on an ordinary retry; registry data is in no prompt or contract hash, so CheckpointExerciseRepo replayed the failed attempt's catalogue",
+   "fix_commit": "612b1d3",
+   "test": "tests/unit/test_a_retry_reads_the_current_registry.py",
+   "fail_before": "69dc72f: 3 failed / 1 control passed",
+   "pass_after": "python -m pytest -o addopts=\"\" -p no:xdist -q -p no:cacheprovider -> 4 passed",
+   "note": "Pins updated to the corrected behaviour with a reason each: test_a_retry_resets_the_layer_that_decided_the_failure (10 cases), test_retry_resumes_from_the_checkpoint (11), test_required_source_checkpoint_recovery (1). Beside an unknown dispatch the checkpoint stays unchanged (C5)."
+  },
+  {
+   "ids": [
+    "OM-3",
+    "R1-04"
+   ],
+   "status": "ELIMINATED",
+   "root": "call_recorder.RecordingLLMProvider took a timeout's usage from the exception (none), so the call row and spend_ledger.record_aborted stayed NULL although wire_spend_budget had reserved the request",
+   "fix_commit": "a7f6cdc",
+   "test": "tests/unit/test_a_timed_out_request_records_its_reserved_spend.py",
+   "fail_before": "612b1d3: 3 failed (row tokens/cost NULL; job spend 0.0; no estimate label)",
+   "pass_after": "python -m pytest -o addopts=\"\" -p no:xdist -q -p no:cacheprovider -> 3 passed",
+   "note": "Decision OM-3/R1-04: the reservation is recorded as spend, labelled usage_basis 'reserved_estimate' (row observation, spend entry, totals.estimated_usage_calls); provider-reported usage stays measured; cancels stay unknown; store=false unchanged. Pins updated: test_provider_observation[timeout], two whole-totals dicts. The admission-scope R1-04 row is listed separately."
+  },
+  {
+   "ids": [
+    "DB-2",
+    "W6-f",
+    "OM-23",
+    "OM-24",
+    "F-07",
+    "L-35 (decrypt half)"
+   ],
+   "status": "ELIMINATED",
+   "root": "candidate_checkpoint.SqlCandidateCheckpoint kept the checkpoint as ONE EncryptedJSON document on plan_generation_jobs.candidate_checkpoint_json: every read/write/reconcile took the job row lock and every write re-encrypted the whole document; SqlJobRepo.get and generation_condition decrypted it whole on every poll",
+   "fix_commit": "deaf85a (entries); 550f530 (test harness: per-session connections, BEGIN IMMEDIATE)",
+   "test": "tests/features/plan_generation/jobs/test_checkpoint_entries_are_rows.py; tests/migrations/test_v1155_plan_generation_checkpoint_entries.py",
+   "fail_before": "57e2473: 4 failed (bench generation: 20 locked checkpoint transactions, 10 whole-document encryptions = 605,080 bytes, largest 96,716 = whole document; poll decrypted 100,812 bytes); v1155 absent",
+   "pass_after": "python -m pytest -o addopts=\"\" -p no:xdist -q -p no:cacheprovider <files> -> 4 passed (11 locked, 11 single-entry encryptions = 145,596 bytes, largest 46,968; poll decrypts no checkpoint payload); 3 passed, 1 skipped (PG); after 550f530 the file is deterministic: 25/25 runs alone and 20/20 under CPU load (env -u PYTHONUTF8, -o addopts=\"\" -p no:xdist)",
+   "note": "Lead: the DB-2 defect (whole-document checkpoint) is in production code, so the proof is the HEAD test on deaf85a^ (lead runner: 4 failed, 0 passed). The harness race fixed by 550f530 (shared StaticPool connection across db_in_thread threads, tests/features/plan_generation/jobs/conftest.py:18-20) was a separate test defect: before 6/10 alone and 4/10 under load failed; after 25/25 and 20/20 passed. Decision DB-2. v1155 additive table plan_generation_checkpoint_entries (plaintext structural key/state, encrypted value, job FK cascade, job-scoped RLS on PG); downgrade refuses while entries exist. PlanGenerationJob.candidate_checkpoint_json is a hybrid over header + rows, so whole-document code is unchanged and pre-v1155 documents read the same. Poll statement pins +1 with reasons. PG gate pending: test_v1155 PG RLS test, schema drift gate. NONDETERMINISM (lead, main 8aab025): test_checkpoint_entries_are_rows.py failed 6/10 runs alone, 4/10 under CPU load (FlushError on the entry INSERT, ClaimNotCurrentError, sqlite3 commit returned NULL). Root is the TEST HARNESS: jobs/conftest.py:18-20 StaticPool hands every session one sqlite3 connection; the pipeline runs 3 evidence retrievals at once (pipeline/sources.py:45,130), each in its own db_in_thread worker, so their transactions interleaved on that connection (measured: 1 connection, 1-2 overlapping cross-thread transactions per run). Not production: each session has its own pooled connection and every entry write holds the job row lock (candidate_checkpoint.py:662); unlocked reads are MVCC-safe. 550f530 gives the file one connection per thread with BEGIN IMMEDIATE. Mutation check: with write() back to a whole-document rewrite, the two counting tests fail (pre_own_test: the harness defect sat in this file)."
+  },
+  {
+   "ids": [
+    "HX L-34"
+   ],
+   "status": "ELIMINATED",
+   "root": "candidate_checkpoint.py:308-399 whole-document rewrite per stage under the row lock (DB-2 root)",
+   "fix_commit": "deaf85a",
+   "test": "tests/features/plan_generation/jobs/test_checkpoint_entries_are_rows.py",
+   "fail_before": "57e2473: 4 failed (measurements in the DB-2 entry)",
+   "pass_after": "python -m pytest -o addopts=\"\" -p no:xdist -q -p no:cacheprovider -> 4 passed",
+   "note": "Decided with DB-2."
+  },
+  {
+   "ids": [
+    "DC-8",
+    "DC-9"
+   ],
+   "status": "ELIMINATED",
+   "root": "DC-8: resolve_dose_times returns [] on any non-clock slot by design (DD-1: a clock subset silently omits doses), now pinned. DC-9: medication_schedule.py kept parse_frequency_to_times_per_day, default_slots_for, _DEFAULT_SLOTS, _NUM_WORD and _is_valid_slot with no caller in v2 or host 6a240767; they invented clock times",
+   "fix_commit": "573c9da",
+   "test": "tests/unit/test_dose_times_are_never_invented.py",
+   "fail_before": "deaf85a: 1 failed / 2 passed (the inventing helpers exist)",
+   "pass_after": "python -m pytest -o addopts=\"\" -p no:xdist -q -p no:cacheprovider -> 3 passed",
+   "note": ""
+  },
+  {
+   "ids": [
+    "RG-11",
+    "OM-66"
+   ],
+   "status": "ELIMINATED",
+   "root": "registry content alembic/data/registry_exercise_text_v1143.json (shipped by v1143): 14 ru/uz-Cyrl texts in 9 exercises kept Latin journal names, eponyms, programme names and Wmax",
+   "fix_commit": "a9a8359",
+   "test": "tests/unit/test_registry_cyrillic_text_keeps_latin_only_as_names_or_codes.py; tests/migrations/test_v1156_registry_cyrillic_text_without_latin_prose.py",
+   "fail_before": "cf40e44: the ratchet with an empty baseline fails (14 violations measured there); v1156 absent",
+   "pass_after": "python -m pytest -o addopts=\"\" -p no:xdist -q -p no:cacheprovider <files> -> 2 passed; 16 passed",
+   "note": "v1156 reviewed data migration: only the Latin words translated or transliterated (journal names in Russian/Uzbek; Mirels/Novak/Miller transliterated as uz-Cyrl already had; programme names transliterated; Wmax as 'maximal workload'); digits asserted unchanged; each text passes looks_compliant, undeclared_prose_words and mixed_script_words; replace-while-shipped, idempotent, symmetric downgrade, hash-pinned data file."
+  },
+  {
+   "ids": [
+    "OM-27"
+   ],
+   "status": "ELIMINATED",
+   "root": "plan_writer._resolve_ledger_plan_id attached the patient's newest evidence_ledger row (generated <= plan created_at + 30 min): wrong in 16/20 replayed deliveries",
+   "fix_commit": "2d517e0",
+   "test": "tests/unit/test_signoff_attaches_the_plans_own_evidence.py",
+   "fail_before": "a9a8359: 3 failed (no plan identity reaches the lookup); behavioural evidence: the ledger's REPLAYED 16/20 (the heuristic's PG interval SQL cannot run on SQLite)",
+   "pass_after": "python -m pytest -o addopts=\"\" -p no:xdist -q -p no:cacheprovider -> 3 passed",
+   "note": "The sign-off uses the plan row's own __meta.evidence_ledger_id, same patient only; none named -> no sign-off (best-effort audit)."
+  },
+  {
+   "ids": [
+    "C7-4"
+   ],
+   "status": "OPEN-NEEDS-FIX",
+   "root": "plan_hash_at_signoff can never match: app/services/rehab/doctor_signoff_service.py:58-77 (host file, absent from the v2 tree)",
+   "fix_commit": "",
+   "test": "",
+   "fail_before": "",
+   "pass_after": "",
+   "note": "The attachment half is OM-27 (eliminated). The hash comparison lives in host code."
+  },
+  {
+   "ids": [
+    "P.3 dose-data"
+   ],
+   "status": "NOT APPLICABLE",
+   "root": "registry data (default doses, dosage ranges, contraindication/precaution strings)",
+   "fix_commit": "",
+   "test": "tests/independence",
+   "fail_before": "",
+   "pass_after": "python -m pytest -o addopts=\"\" -p no:xdist -q -p no:cacheprovider tests/independence -> green",
+   "note": "Decided (ledger/decisions.md P.3): registry dose ranges and precautions are registry content, allowed and reviewed as data, not code thresholds; tests/independence keeps code free of clinical knowledge."
+  },
+  {
+   "ids": [
+    "OM-25"
+   ],
+   "status": "NOT APPLICABLE",
+   "root": "app/services/plan_job_retention.py:43,151-160 is not in the v2 tree (absent at HEAD; only a config constant names retention)",
+   "fix_commit": "",
+   "test": "",
+   "fail_before": "",
+   "pass_after": "",
+   "note": "Retention runs in the host; the row stays open there."
+  },
+  {
+   "ids": [
+    "RG-8",
+    "OM-64"
+   ],
+   "status": "OPEN-NEEDS-FIX",
+   "root": "data/registry-import/exercise_registry_v5_2461.csv arrow artefacts in 21 canonical names; the host seeder (start.sh, not in v2) is insert-only so drift never heals",
+   "fix_commit": "",
+   "test": "",
+   "fail_before": "",
+   "pass_after": "",
+   "note": "Not reached in this wave; root as named by the ledger row, file present at HEAD."
+  },
+  {
+   "ids": [
+    "RG-10"
+   ],
+   "status": "OPEN-NEEDS-FIX",
+   "root": "registry data: 44 duplicate-name groups take pool slots; exercise_repo pool has no name de-duplication",
+   "fix_commit": "",
+   "test": "",
+   "fail_before": "",
+   "pass_after": "",
+   "note": "Not reached in this wave; root as named by the ledger row, file present at HEAD."
+  },
+  {
+   "ids": [
+    "DD-3",
+    "OM-65",
+    "G-D7"
+   ],
+   "status": "OPEN-NEEDS-FIX",
+   "root": "registry clinical metadata exists only in the database; the pinned CSV carries none; host start.sh:72 rebuild path",
+   "fix_commit": "",
+   "test": "",
+   "fail_before": "",
+   "pass_after": "",
+   "note": "Not reached in this wave; root as named by the ledger row, file present at HEAD."
+  },
+  {
+   "ids": [
+    "DD-8"
+   ],
+   "status": "OPEN-NEEDS-FIX",
+   "root": "migration trigger guarding exercise deactivation checks a table plans no longer reference",
+   "fix_commit": "",
+   "test": "",
+   "fail_before": "",
+   "pass_after": "",
+   "note": "Not reached in this wave; root as named by the ledger row, file present at HEAD."
+  },
+  {
+   "ids": [
+    "LM-21",
+    "OM-44",
+    "OM-46",
+    "C-C5"
+   ],
+   "status": "OPEN-NEEDS-FIX",
+   "root": "call_recorder.py:433 / models/plan_generation_call.py: no result-consumed or fallback-reason column; tier decision only in encrypted JSON; no logical-call id",
+   "fix_commit": "",
+   "test": "",
+   "fail_before": "",
+   "pass_after": "",
+   "note": "Not reached in this wave; root as named by the ledger row, file present at HEAD."
+  },
+  {
+   "ids": [
+    "PL-8"
+   ],
+   "status": "OPEN-NEEDS-FIX",
+   "root": "plan_writer._write_sync takes planned_start_date from plan_metadata.start_date, which the author never sets; the review screen requires the doctor's date (frontend startDateMissing): product decision whether a date may be proposed",
+   "fix_commit": "",
+   "test": "",
+   "fail_before": "",
+   "pass_after": "",
+   "note": "Not reached in this wave; root as named by the ledger row, file present at HEAD."
+  },
+  {
+   "ids": [
+    "OM-86",
+    "E5-6",
+    "E5-13"
+   ],
+   "status": "OPEN-NEEDS-FIX",
+   "root": "patient_repo.py:443-457 vitals projection drops 4 fields; plan_writer.py:602-609 leaves 6 plan_visibility_rules columns NULL",
+   "fix_commit": "",
+   "test": "",
+   "fail_before": "",
+   "pass_after": "",
+   "note": "Not reached in this wave; root as named by the ledger row, file present at HEAD."
+  },
+  {
+   "ids": [
+    "OM-87"
+   ],
+   "status": "OPEN-NEEDS-FIX",
+   "root": "plan_writer.py:594,1382 comments claim known_medications feeds safety; no reader",
+   "fix_commit": "",
+   "test": "",
+   "fail_before": "",
+   "pass_after": "",
+   "note": "Not reached in this wave; root as named by the ledger row, file present at HEAD."
+  },
+  {
+   "ids": [
+    "OM-15",
+    "DA-7"
+   ],
+   "status": "OPEN-NEEDS-FIX",
+   "root": "app/core/db_retry.py:116-141 pool checkout timeout not classed as outage; technical_failure.py:88; worker.py:323-330",
+   "fix_commit": "",
+   "test": "",
+   "fail_before": "",
+   "pass_after": "",
+   "note": "Not reached in this wave; root as named by the ledger row, file present at HEAD."
+  },
+  {
+   "ids": [
+    "OM-16",
+    "C4-2"
+   ],
+   "status": "OPEN-NEEDS-FIX",
+   "root": "wire_spend_budget.py:79-85,98 reservation has no outage retry; call_recorder.py:211-223 failure between the pending row and the reservation reads as GENERATION_SPEND_CAP_REACHED",
+   "fix_commit": "",
+   "test": "",
+   "fail_before": "",
+   "pass_after": "",
+   "note": "Not reached in this wave; root as named by the ledger row, file present at HEAD."
+  },
+  {
+   "ids": [
+    "C4-3",
+    "C4-4",
+    "C4-5",
+    "A10",
+    "B-17"
+   ],
+   "status": "OPEN-NEEDS-FIX",
+   "root": "call_recorder.py:299-312 refused never-sent row consumes a slot; unresolved_dispatch.py:430-472 prices abandonment null/Standard; call_ledger._classify_exception maps every ToolCallMissingError to 'truncated'",
+   "fix_commit": "",
+   "test": "",
+   "fail_before": "",
+   "pass_after": "",
+   "note": "7eeceb5 (jobs wave) counts reserved requests in the call contract; these rows are not addressed."
+  },
+  {
+   "ids": [
+    "DB-4",
+    "DB-5",
+    "DD-5",
+    "DD-12",
+    "E4-4",
+    "E4-5"
+   ],
+   "status": "OPEN-NEEDS-FIX",
+   "root": "models + migrations schema hygiene (no CHECK on job status, redundant indexes, zombie table, FKs missing from models, runtime roles write alembic_version, orphan enum)",
+   "fix_commit": "",
+   "test": "",
+   "fail_before": "",
+   "pass_after": "",
+   "note": "Not reached in this wave; root as named by the ledger row, file present at HEAD."
+  },
+  {
+   "ids": [
+    "E4-1",
+    "CB v1145"
+   ],
+   "status": "OPEN-NEEDS-FIX",
+   "root": "app/db/generation_admission.py:99-103: upgrade from empty fails at v1146 under the migration role; non-atomic (PG gate)",
+   "fix_commit": "",
+   "test": "",
+   "fail_before": "",
+   "pass_after": "",
+   "note": "Not reached in this wave; root as named by the ledger row, file present at HEAD."
+  },
+  {
+   "ids": [
+    "DD-9",
+    "E5-3",
+    "E5-4",
+    "E5-5",
+    "E5-8",
+    "E5-9",
+    "E5-14",
+    "DB02-01",
+    "DB02-02",
+    "OM-30"
+   ],
+   "status": "OPEN-NEEDS-FIX",
+   "root": "alembic/versions/*: migrations import live app code, destructive/no-op downgrades, v979-982 alert resolution, v1086 drops recoverable ciphertext, v1100 DROP INDEX CONCURRENTLY inside DO",
+   "fix_commit": "",
+   "test": "",
+   "fail_before": "",
+   "pass_after": "",
+   "note": "Not reached in this wave; root as named by the ledger row, file present at HEAD."
+  },
+  {
+   "ids": [
+    "DA-5",
+    "E2-1",
+    "OM-33",
+    "H2-3.2"
+   ],
+   "status": "OPEN-NEEDS-FIX",
+   "root": "app/db/database.py:519-521; rls_session.py:152-170,194-205; feature_flags.py:17,67-74",
+   "fix_commit": "",
+   "test": "",
+   "fail_before": "",
+   "pass_after": "",
+   "note": "Not reached in this wave; root as named by the ledger row, file present at HEAD."
+  },
+  {
+   "ids": [
+    "E5-10"
+   ],
+   "status": "OPEN-NEEDS-FIX",
+   "root": "13 dormant clinical rule tables keep ORM models and 107 seeded rows (models/migrations)",
+   "fix_commit": "",
+   "test": "",
+   "fail_before": "",
+   "pass_after": "",
+   "note": "Not reached in this wave; root as named by the ledger row, file present at HEAD."
+  },
+  {
+   "ids": [
+    "C7-9",
+    "C7-12",
+    "CB§9 (not_required)"
+   ],
+   "status": "OPEN-NEEDS-FIX",
+   "root": "plan_writer.py:149 dead 'not_required' media branch; repeated /deliver answers 409 once active",
+   "fix_commit": "",
+   "test": "",
+   "fail_before": "",
+   "pass_after": "",
+   "note": "Not reached in this wave; root as named by the ledger row, file present at HEAD."
+  },
+  {
+   "ids": [
+    "DC-6",
+    "DC-7",
+    "E1-7",
+    "E2-5",
+    "E2-6",
+    "E2-7"
+   ],
+   "status": "OPEN-NEEDS-FIX",
+   "root": "app/services/notification_router.py and app/services/escalation_policy.py (byte-identical to 6a240767)",
+   "fix_commit": "",
+   "test": "",
+   "fail_before": "",
+   "pass_after": "",
+   "note": "Not reached in this wave; root as named by the ledger row, file present at HEAD."
+  },
+  {
+   "ids": [
+    "DPB-11"
+   ],
+   "status": "OPEN-NEEDS-FIX",
+   "root": "app/services/teach_back.py: medication teach-back never fires for engine plans",
+   "fix_commit": "",
+   "test": "",
+   "fail_before": "",
+   "pass_after": "",
+   "note": "Not reached in this wave; root as named by the ledger row, file present at HEAD."
+  },
+  {
+   "ids": [
+    "HX D (c2)/(d1)"
+   ],
+   "status": "OPEN-NEEDS-FIX",
+   "root": "app/models/plan_generation_job.py:24 one-in-flight predicate covers queued/running only",
+   "fix_commit": "",
+   "test": "",
+   "fail_before": "",
+   "pass_after": "",
+   "note": "Not reached in this wave; root as named by the ledger row, file present at HEAD."
+  },
+  {
+   "ids": [
+    "HX F-G09",
+    "F-G12",
+    "H2-2.4"
+   ],
+   "status": "OPEN-NEEDS-FIX",
+   "root": "usage rows upserted twice; ledger HMAC never verified; delivery notification lost on replay",
+   "fix_commit": "",
+   "test": "",
+   "fail_before": "",
+   "pass_after": "",
+   "note": "Not reached in this wave; root as named by the ledger row, file present at HEAD."
+  },
+  {
+   "ids": [
+    "HX F-06",
+    "L-36",
+    "F-07",
+    "L-35",
+    "F-08",
+    "F-G04"
+   ],
+   "status": "OPEN-NEEDS-FIX",
+   "root": "job poll path (routes.get_plan_job, job_repo.poll_fingerprint/get): statements per 304, finished plan decrypted before a 304, ETag includes updated_at",
+   "fix_commit": "",
+   "test": "",
+   "fail_before": "",
+   "pass_after": "",
+   "note": "The checkpoint-decrypt half is eliminated by deaf85a (DB-2: the poll decrypts no checkpoint payload); the rest is not measured in this wave."
+  },
+  {
+   "ids": [
+    "HX C-C8(a)"
+   ],
+   "status": "OPEN-NEEDS-FIX",
+   "root": "holds stored as status failed; no outcome column",
+   "fix_commit": "",
+   "test": "",
+   "fail_before": "",
+   "pass_after": "",
+   "note": "Not reached in this wave; root as named by the ledger row, file present at HEAD."
+  },
+  {
+   "ids": [
+    "UA-11",
+    "AGENT-E E-10"
+   ],
+   "status": "OPEN-NEEDS-TEST",
+   "root": "provider_observation.py:153-218; openai_provider.py:760-827",
+   "fix_commit": "",
+   "test": "",
+   "fail_before": "",
+   "pass_after": "",
+   "note": "No regression for the two None-overwrite edge cases written in this wave."
+  },
+  {
+   "ids": [
+    "OM-32",
+    "R1-04"
+   ],
+   "status": "OPEN-NEEDS-TEST",
+   "root": "app/db/generation_admission.py (byte-identical to 6a240767); root NOT VERIFIED",
+   "fix_commit": "",
+   "test": "",
+   "fail_before": "",
+   "pass_after": "",
+   "note": "PG-only. R1-04's decided spend half is the OM-3 entry."
+  },
+  {
+   "ids": [
+    "DD-7",
+    "OM-31"
+   ],
+   "status": "OPEN-NEEDS-TEST",
+   "root": "app/models/evidence_ledger.py; v946:48 _BACKFILL_BLOCKED",
+   "fix_commit": "",
+   "test": "",
+   "fail_before": "",
+   "pass_after": "",
+   "note": "PG gate pending."
+  },
+  {
+   "ids": [
+    "DD-6",
+    "OM-29"
+   ],
+   "status": "OPEN-NEEDS-TEST",
+   "root": "v1100:53-57; plan_writer.py:436-475",
+   "fix_commit": "",
+   "test": "",
+   "fail_before": "",
+   "pass_after": "",
+   "note": "PG gate pending (partial unique index semantics)."
+  },
+  {
+   "ids": [
+    "HX R1-08"
+   ],
+   "status": "OPEN-NEEDS-TEST",
+   "root": "call_recorder.py:226 (fixed by v1148 reservation_token)",
+   "fix_commit": "",
+   "test": "",
+   "fail_before": "",
+   "pass_after": "",
+   "note": "test_paid_reservation_durability.py is skip-only here: PG gate pending."
+  },
+  {
+   "ids": [
+    "HX D T-1",
+    "H2-1.1",
+    "H2-5.3"
+   ],
+   "status": "OPEN-NEEDS-TEST",
+   "root": "app/services/generation_episode.py episode sequence",
+   "fix_commit": "",
+   "test": "",
+   "fail_before": "",
+   "pass_after": "",
+   "note": "No named regression written in this wave."
+  }
+ ]
+}

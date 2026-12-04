@@ -1,0 +1,397 @@
+/* Screen 2 owns presentation only. Job identity, polling, recovery and time
+   remain in PlanGenerationProgress/useJobPoll. One SVG/CSS instance, no canvas. */
+.uz-app .rehab-workflow .rg-stage.rehab-progress-workspace[data-progression-state] {
+  --rg-inst-size: 336px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+  min-width: 0;
+  min-height: 0;
+  padding: 20px 24px;
+  border: 1px solid var(--rg-line);
+  border-radius: 12px;
+  background: var(--rg-surface);
+  box-shadow: 0 2px 8px hsl(var(--uz-primary) / 0.035);
+}
+.uz-app .rehab-workflow .rehab-progress-workspace .rg-progress-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 40px;
+}
+/* The patient line takes the room the controls leave, in every state. The
+   overlay-era rule (rehab-generation.css: live .rg-stage-actions flex-basis
+   100%) made the controls claim the whole row while a run was live, squeezing
+   the patient line onto two lines until the run stopped. */
+.uz-app .rehab-workflow .rehab-progress-workspace .rg-progress-topbar .rg-progress-patient { flex: 1 1 auto; min-width: 0; }
+.uz-app .rehab-workflow .rehab-progress-workspace .rg-progress-topbar .rg-stage-actions { flex: 0 0 auto; flex-basis: auto; justify-content: flex-end; }
+/* ONE SCROLLER: THE WORKFLOW PANEL. The stage was the scroll frame when it had
+   a fixed height (rehab-generation.css: progress stage overflow-y auto,
+   overscroll-behavior contain). Inside the workspace it grows to its content,
+   so it can never scroll, and "contain" stopped the wheel there: at 125-150 %
+   zoom "Back to the case" sat below the fold and could not be reached
+   (measured at 1093x614: workflow 543 of 1028 px, wheel moved nothing). */
+.uz-app .rehab-workflow .rg-stage.rehab-progress-workspace { overflow: visible; overscroll-behavior: auto; }
+/* A control that no longer applies keeps its box, so nothing reflows. */
+.uz-app .rehab-workflow .rehab-progress-workspace .rg-stage-actions [data-reserved] { visibility: hidden; }
+.uz-app .rehab-workflow .rehab-progress-workspace .rg-progress-patient {
+  margin: 0;
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  color: var(--rg-ink);
+}
+.uz-app .rehab-workflow .rehab-progress-workspace .rg-progress-center {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--rg-inst-size) minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  align-content: center;
+  align-items: center;
+  justify-items: center;
+  gap: 4px 24px;
+  min-width: 0;
+  padding: 12px 0 18px;
+  text-align: center;
+}
+.uz-app .rehab-workflow .rg-stage.rehab-progress-workspace .rg-inst-wrap {
+  grid-column: 2;
+  grid-row: 1;
+  container-type: normal;
+  align-self: center;
+  min-height: var(--rg-inst-size);
+  width: var(--rg-inst-size);
+  height: var(--rg-inst-size);
+  flex: none;
+}
+.uz-app .rehab-workflow .rg-stage.rehab-progress-workspace .rg-inst-box {
+  --rg-inst-size: inherit;
+  width: var(--rg-inst-size);
+  height: var(--rg-inst-size);
+}
+.uz-app .rehab-workflow .rehab-progress-workspace .rg-inst-well { fill: hsl(var(--uz-primary) / 0.035); }
+.uz-app .rehab-workflow .rehab-progress-workspace .rg-inst-sweep { animation-duration: 5s; }
+.uz-app .rehab-workflow .rg-stage.rehab-progress-workspace .rg-stage-head {
+  display: block;
+  grid-column: 1 / -1;
+  grid-row: 2;
+  align-self: center;
+  width: min(100%, 680px);
+  text-align: center;
+}
+.uz-app .rehab-workflow .rg-stage.rehab-progress-workspace .rg-stage-title {
+  min-height: 0;
+  gap: 4px;
+}
+.uz-app .rehab-workflow .rg-stage.rehab-progress-workspace .rg-display {
+  margin: 0;
+  font-size: 24px;
+  line-height: 30px;
+  min-block-size: 60px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.uz-app .rehab-workflow .rehab-progress-workspace .rg-stage-title > .rg-body-s {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+}
+.uz-app .rehab-workflow .rg-stage.rehab-progress-workspace .rg-work {
+  grid-column: 3;
+  grid-row: 1;
+  display: block;
+  width: 100%;
+  min-height: 0;
+  border-left: 1px solid var(--rg-line);
+  padding: 4px 0 4px 20px;
+  text-align: left;
+}
+.uz-app .rehab-workflow .rehab-progress-workspace .rg-progress-work-label {
+  margin: 0 0 12px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 20px;
+  color: var(--rg-muted);
+}
+.uz-app .rehab-workflow .rehab-progress-workspace .rg-work-list {
+  display: grid;
+  overflow: visible;
+  gap: 10px;
+  justify-items: start;
+}
+.uz-app .rehab-workflow .rehab-progress-workspace .rg-work-item {
+  font-size: 14px;
+  line-height: 20px;
+  white-space: normal;
+  color: var(--rg-ink);
+}
+.uz-app .rehab-workflow .rehab-progress-workspace .rg-progress-reassurance {
+  margin: 0;
+  color: var(--rg-muted);
+  text-align: center;
+  font-size: 14px;
+  line-height: 20px;
+}
+.uz-app .rehab-workflow .rehab-progress-workspace .rg-progress-milestones {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  list-style: none;
+  padding: 16px 0;
+  margin: 0;
+  border-top: 1px solid var(--rg-line);
+  border-bottom: 1px solid var(--rg-line);
+}
+.uz-app .rehab-workflow .rehab-progress-workspace .rg-progress-milestone {
+  display: flex;
+  align-items: flex-start;
+  min-width: 0;
+  gap: 10px;
+  color: var(--rg-muted);
+}
+.uz-app .rehab-workflow .rehab-progress-workspace .rg-progress-marker {
+  display: grid;
+  place-items: center;
+  flex: 0 0 28px;
+  height: 28px;
+  border: 1px solid var(--rg-line);
+  border-radius: 50%;
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.uz-app .rehab-workflow .rehab-progress-workspace .rg-progress-milestone[data-state='active'] .rg-progress-marker {
+  border: 2px solid var(--rg-brand);
+  color: var(--rg-brand);
+  background: hsl(var(--uz-primary) / 0.07);
+}
+.uz-app .rehab-workflow .rehab-progress-workspace .rg-progress-milestone[data-state='done'] .rg-progress-marker {
+  color: hsl(var(--uz-success-soft-foreground));
+  background: hsl(var(--uz-success) / 0.08);
+}
+.uz-app .rehab-workflow .rehab-progress-workspace .rg-progress-milestone-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 8px;
+  min-width: 0;
+}
+.uz-app .rehab-workflow .rehab-progress-workspace .rg-phase-name {
+  grid-column: 1 / -1;
+  color: var(--rg-ink);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+}
+.uz-app .rehab-workflow .rehab-progress-workspace .rg-progress-milestone-state,
+.uz-app .rehab-workflow .rehab-progress-workspace .rg-progress-milestone-time {
+  font-size: 13px;
+  line-height: 20px;
+}
+.uz-app .rehab-workflow .rehab-progress-workspace .rg-progress-milestone-time { font-variant-numeric: tabular-nums; }
+.uz-app .rehab-workflow .rg-stage.rehab-progress-workspace .rg-substate {
+  --rg-substate-line: 20px;
+  min-height: 0;
+  font-size: 14px;
+  line-height: var(--rg-substate-line);
+}
+/* WHILE A RUN IS LIVE THE SLOT KEEPS ITS HEIGHT. A notice the record earns
+   mid-run (status unavailable, stalled, cancelling) arrived in an empty,
+   zero-height slot and moved the centred instrument (d4639673 set min-height 0
+   and hid the empty slot). Two lines are reserved: the longest notice wraps to
+   two at the narrowest docked width. */
+.uz-app .rehab-workflow .rg-stage.rehab-progress-workspace[data-progression-state="live"] .rg-substate {
+  display: grid;
+  min-height: calc(2 * var(--rg-substate-line));
+}
+.uz-app .rehab-workflow .rg-stage.rehab-progress-workspace .rg-stage-side {
+  padding: 0;
+  border: 0;
+  min-height: 0;
+  justify-content: space-between;
+}
+.uz-app .rehab-workflow .rehab-progress-workspace .rg-eyebrow {
+  font-size: 14px;
+  line-height: 20px;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.uz-app .rehab-workflow .rehab-progress-workspace .rg-numeral { font-size: 22px; line-height: 28px; }
+/* Held/error details remain complete and use the document's scroll owner. */
+.uz-app .rehab-workflow .rg-stage.rehab-progress-workspace:not([data-progression-state='live']):not([data-progression-state='plan_ready']) { --rg-inst-size: 276px; }
+.uz-app .rehab-workflow .rehab-progress-workspace .rg-outcome-detail { max-height: none; overflow: visible; }
+@media (max-height: 800px) {
+  .uz-app .rehab-workflow .rg-stage.rehab-progress-workspace[data-progression-state] { --rg-inst-size: 276px; gap: 8px; padding: 16px 20px; }
+  .uz-app .rehab-workflow .rehab-progress-workspace .rg-progress-milestones { padding: 12px 0; }
+  .uz-app .rehab-workflow .rehab-progress-workspace .rg-progress-center { padding: 4px 0 8px; }
+}
+/* Zoom is a reflow state; retain readable text and allow document scrolling. */
+@media (max-width: 900px), (max-height: 600px) {
+  .uz-app .rehab-workflow .rg-stage.rehab-progress-workspace[data-progression-state] { --rg-inst-size: 160px; }
+  .uz-app .rehab-workflow .rehab-progress-workspace .rg-progress-topbar { flex-wrap: wrap; }
+  .uz-app .rehab-workflow .rehab-progress-workspace .rg-progress-milestones { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .uz-app .rehab-workflow .rehab-progress-workspace .rg-inst-sweep { animation: none; will-change: auto; }
+  .uz-app .rehab-workflow .rehab-progress-workspace .rg-inst-p { transition: none; }
+}
+/* Precision watchface from the supplied HTML reference, rebuilt as React SVG.
+   Sector count comes from clinical phase props, never the reference mock. */
+.uz-app .rehab-workflow .rehab-progress-workspace .rg-watch {
+  position: relative;
+  display: block;
+  perspective: 900px;
+  isolation: isolate;
+}
+.uz-app .rehab-workflow .rehab-progress-workspace .rg-watch-depth {
+  position: absolute;
+  inset: 0;
+  transform: rotateX(9deg);
+  transform-style: preserve-3d;
+}
+.uz-app .rehab-workflow .rehab-progress-workspace .rg-watch-face {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.uz-app .rehab-workflow .rehab-progress-workspace .rg-watch-well {
+  fill: var(--rg-surface);
+  stroke: var(--rg-line);
+  stroke-width: 1;
+}
+.uz-app .rehab-workflow .rehab-progress-workspace .rg-watch-tick {
+  stroke: var(--rg-line);
+  stroke-width: 1;
+}
+.uz-app .rehab-workflow .rehab-progress-workspace .rg-watch-tick[data-major='true'] {
+  stroke: var(--rg-muted);
+  stroke-width: 1.2;
+  opacity: 0.55;
+}
+.uz-app .rehab-workflow .rehab-progress-workspace .rg-watch-seat {
+  fill: none;
+  stroke: var(--rg-line);
+  stroke-width: 20;
+}
+.uz-app .rehab-workflow .rehab-progress-workspace .rg-watch-band {
+  fill: none;
+  stroke: var(--rg-line);
+  stroke-width: 19;
+}
+.uz-app .rehab-workflow .rehab-progress-workspace .rg-watch-edge {
+  fill: none;
+  stroke: var(--rg-surface);
+  stroke-width: 2;
+  opacity: 0.7;
+}
+.uz-app .rehab-workflow .rehab-progress-workspace .rg-watch-sector[data-state='done'] .rg-watch-band {
+  stroke: var(--rg-brand);
+}
+.uz-app .rehab-workflow .rehab-progress-workspace .rg-watch-sector[data-state='active'] .rg-watch-band {
+  stroke: var(--rg-brand);
+  opacity: 0.38;
+}
+.uz-app .rehab-workflow .rehab-progress-workspace .rg-watch-sector[data-state='stopped'] .rg-watch-band,
+.uz-app .rehab-workflow .rehab-progress-workspace .rg-watch-sector[data-state='failed'] .rg-watch-band {
+  stroke: hsl(var(--uz-caution));
+  opacity: 0.65;
+}
+.uz-app .rehab-workflow .rehab-progress-workspace .rg-watch-bracket {
+  fill: none;
+  stroke: var(--rg-muted);
+  stroke-width: 1.4;
+  opacity: 0.45;
+}
+.uz-app .rehab-workflow .rehab-progress-workspace .rg-watch-sector:is([data-state='active'],[data-state='done']) .rg-watch-bracket {
+  stroke: var(--rg-brand);
+  opacity: 1;
+}
+.uz-app .rehab-workflow .rehab-progress-workspace .rg-watch-number {
+  fill: var(--rg-muted);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.uz-app .rehab-workflow .rehab-progress-workspace .rg-watch-head {
+  fill: var(--rg-brand);
+  stroke: var(--rg-surface);
+  stroke-width: 2.5;
+}
+.uz-app .rehab-workflow .rehab-progress-workspace .rg-watch-depth[data-live='true'] .rg-watch-head {
+  animation: rg-watch-alive 2.4s ease-in-out infinite;
+}
+.uz-app .rehab-workflow .rehab-progress-workspace .rg-watch-facet {
+  fill: var(--rg-surface);
+  stroke: var(--rg-brand);
+  stroke-width: 1;
+}
+.uz-app .rehab-workflow .rehab-progress-workspace .rg-watch-facet[data-settled='true'] { fill: var(--rg-brand); }
+.uz-app .rehab-workflow .rehab-progress-workspace .rg-watch-center {
+  position: absolute;
+  inset: 25% 25%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  color: var(--rg-ink);
+  text-align: center;
+}
+.uz-app .rehab-workflow .rehab-progress-workspace .rg-watch-count {
+  font-size: clamp(38px, 3.5vw, 52px);
+  line-height: 1.05;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+.uz-app .rehab-workflow .rehab-progress-workspace .rg-watch-caption {
+  font-size: 13px;
+  line-height: 17px;
+  color: var(--rg-muted);
+}
+@keyframes rg-watch-alive { 50% { opacity: 0.45; } }
+@media (prefers-reduced-motion: reduce) {
+  .uz-app .rehab-workflow .rehab-progress-workspace .rg-watch-depth { transform: none; }
+  .uz-app .rehab-workflow .rehab-progress-workspace .rg-watch-depth[data-live='true'] .rg-watch-head { animation: none; }
+}
+@media (forced-colors: active) {
+  .uz-app .rehab-workflow .rehab-progress-workspace .rg-watch-band,
+  .uz-app .rehab-workflow .rehab-progress-workspace .rg-watch-tick { stroke: GrayText; }
+  .uz-app .rehab-workflow .rehab-progress-workspace .rg-watch-sector[data-state='done'] .rg-watch-band,
+  .uz-app .rehab-workflow .rehab-progress-workspace .rg-watch-head { stroke: Highlight; }
+}
+
+/* Count and durable elapsed belong to the same instrument. No second timer. */
+.uz-app .rehab-workflow .rehab-progress-workspace .rg-watch-center .rg-clock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  margin-top: 10px;
+}
+.uz-app .rehab-workflow .rehab-progress-workspace .rg-watch-center .rg-clock .rg-eyebrow { font-size: 12px; line-height: 18px; }
+.uz-app .rehab-workflow .rehab-progress-workspace .rg-watch-center .rg-numeral { font-size: 20px; line-height: 24px; font-weight: 600; }
+.uz-app .rehab-workflow .rehab-progress-workspace:not([data-progression-state="live"]) .rg-substate:is(:empty, [data-progression-substate='phase']) { display: none; }
+.uz-app .rehab-workflow .rehab-progress-workspace .rg-stage-side:not(:has(.rg-facts > div:not(.sr-only), [data-progression-unplaceable])) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+@media (max-width: 1250px) {
+  .uz-app .rehab-workflow .rehab-progress-workspace .rg-progress-center { column-gap: 16px; }
+  .uz-app .rehab-workflow .rehab-progress-workspace .rg-work { padding-left: 14px; }
+}
+@media (max-width: 900px), (max-height: 600px) {
+  .uz-app .rehab-workflow .rg-stage.rehab-progress-workspace[data-progression-state] { --rg-inst-size: 248px; }
+  .uz-app .rehab-workflow .rehab-progress-workspace .rg-progress-center { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .uz-app .rehab-workflow .rg-stage.rehab-progress-workspace .rg-inst-wrap { grid-column: 1; }
+  .uz-app .rehab-workflow .rg-stage.rehab-progress-workspace .rg-stage-head { grid-column: 1; }
+  .uz-app .rehab-workflow .rg-stage.rehab-progress-workspace .rg-work { grid-column: 1; grid-row: 3; width: min(100%, 560px); border-left: 0; padding: 0; }
+  .uz-app .rehab-workflow .rehab-progress-workspace .rg-work-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

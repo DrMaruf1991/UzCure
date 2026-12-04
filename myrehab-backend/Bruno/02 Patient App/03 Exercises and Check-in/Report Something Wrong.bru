@@ -1,0 +1,45 @@
+meta {
+  name: Report Something Wrong
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/api/checkin/something-wrong
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{patientAccessToken}}
+}
+
+body:json {
+  {
+    "description": "<Description>",
+    "severity": "high"
+  }
+}
+
+docs {
+  # Report Something Wrong
+
+  `POST /api/checkin/something-wrong`
+
+  Record an explicit concern and alert every assigned clinician, with a push.
+
+  | | |
+  |---|---|
+  | App | `patient` |
+  | Role required | `patient` |
+  | Auth | Bearer `{{patientAccessToken}}` |
+  | Route group | `patient_write` |
+  | Rollout | `shadow` - reviewed and mounted; the client may build against it. |
+
+  **Retry (no_automatic_retry).** Never retry automatically. A repeat has a consequence outside the database -- an alert fires, a lockout counter increments, somebody's phone rings.
+
+  ## Responses
+  - `200` Successful Response
+  - `422` Validation Error
+
+}

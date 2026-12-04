@@ -1,0 +1,17 @@
+/* login — keyframes, resets and hover/active states */
+:root{ --primary-base:#335CFF; --primary-darker:#2547D0; }
+  *{ box-sizing:border-box; }
+  body{ margin:0; background:#FFFFFF; color:#0E121B; font-family:var(--font-sans,Inter),system-ui,sans-serif; -webkit-font-smoothing:antialiased; }
+  a{ color:#335CFF; text-decoration:none; }
+  a:hover{ color:#2547D0; }
+  input::placeholder{ color:#A3A3A3; }
+  @keyframes uzrise{ from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:none} }
+  @keyframes uzspin{ to{transform:rotate(360deg)} }
+  @keyframes uzdot{ 0%{box-shadow:0 0 0 0 rgba(51,92,255,.5)} 70%{box-shadow:0 0 0 8px rgba(51,92,255,0)} 100%{box-shadow:0 0 0 0 rgba(51,92,255,0)} }
+
+.l-h0:hover{background:#F7F7F7 !important;color:#0E121B !important}
+.l-h1:hover{background:#F7F7F7 !important}
+.l-h2:hover{background:#2547D0 !important}
+.l-h3:active{transform:scale(.99) !important}
+.l-h4:hover{background:#F7F7F7 !important;border-color:#A3A3A3 !important}
+.l-h5:hover{background:#2547D0 !important}

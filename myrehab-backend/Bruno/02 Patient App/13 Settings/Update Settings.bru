@@ -1,0 +1,59 @@
+meta {
+  name: Update Settings
+  type: http
+  seq: 2
+}
+
+patch {
+  url: {{baseUrl}}/api/patient/settings
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{patientAccessToken}}
+}
+
+body:json {
+  {
+    "language": "<string>",
+    "checkin_reminder_enabled": false,
+    "checkin_reminder_time": "<string>",
+    "medication_reminders": false,
+    "exercise_reminders": false,
+    "exercise_reminder_times": [
+      "<string>"
+    ],
+    "quiet_hours_start": "<string>",
+    "quiet_hours_end": "<string>",
+    "push_enabled": false
+  }
+}
+
+docs {
+  # Update Settings
+
+  `PATCH /api/patient/settings`
+
+  Save one or more controls and return the whole screen as now stored.
+
+  Returning the full state rather than `{"status": "updated"}` is deliberate:
+  several controls are derived (the check-in clock the server chose, the
+  medication times, whether a device is registered), so a client that
+  optimistically renders its own guess will drift from what actually fires.
+
+  | | |
+  |---|---|
+  | App | `patient` |
+  | Role required | `patient` |
+  | Auth | Bearer `{{patientAccessToken}}` |
+  | Route group | `patient_write` |
+  | Rollout | `shadow` - reviewed and mounted; the client may build against it. |
+
+  **Retry (server_idempotent).** Repeating the call produces the same end state, so a retry is safe -- but it is a WRITE, so retry with backoff, not in a tight loop.
+
+  ## Responses
+  - `200` Successful Response
+  - `422` Validation Error
+
+}

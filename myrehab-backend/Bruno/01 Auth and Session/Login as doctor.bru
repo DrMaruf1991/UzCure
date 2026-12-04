@@ -1,0 +1,65 @@
+meta {
+  name: Login as doctor
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/api/auth/login
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "phone": "{{process.env.DOCTOR_PHONE}}",
+    "password": "{{process.env.DOCTOR_PASSWORD}}"
+  }
+}
+
+assert {
+  res.status: eq 200
+}
+
+script:post-response {
+  const first = (v) => Array.isArray(v) ? v[0] : undefined;
+  const pick = (o, ...keys) => { for (const k of keys) { if (o && o[k] !== undefined && o[k] !== null) return o[k]; } };
+  const save = (name, value) => { if (value !== undefined && value !== null) bru.setEnvVar(name, String(value)); };
+
+  // One login fills the token every other request in this collection reads.
+  const body = res.getBody() || {};
+  const role = body.role || "patient";
+  bru.setEnvVar("accessToken", body.access_token);
+  bru.setEnvVar("refreshToken", body.refresh_token);
+  bru.setEnvVar(role + "AccessToken", body.access_token);
+  bru.setEnvVar(role + "RefreshToken", body.refresh_token);
+  if (body.user_id) bru.setEnvVar(role + "UserId", String(body.user_id));
+  if (body.current_clinic_slug) bru.setEnvVar("clinicSlug", body.current_clinic_slug);
+  console.log("signed in as " + role + ", token valid " + body.expires_in + "s");
+}
+
+docs {
+  # Login with phone and password
+
+  `POST /api/auth/login`
+
+  Authenticate with phone number and password. Returns JWT access token (30 min) and refresh token. Also sets HttpOnly cookie for web browsers. Rate limited to 5 requests per minute.
+
+  | | |
+  |---|---|
+  | App | `shared` |
+  | Role required | `public` |
+  | Auth | public - no token |
+  | Route group | `shared_auth` |
+  | Rollout | `shadow` - reviewed and mounted; the client may build against it. |
+
+  **Retry (no_automatic_retry).** Never retry automatically. A repeat has a consequence outside the database -- an alert fires, a lockout counter increments, somebody's phone rings.
+
+  ## Responses
+  - `200` Successful Response
+  - `401` Invalid credentials
+  - `403` Account deactivated
+  - `422` Validation Error
+  - `429` Rate limit exceeded
+
+}

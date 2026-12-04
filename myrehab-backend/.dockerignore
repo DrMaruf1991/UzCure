@@ -1,0 +1,40 @@
+# A bare "__pycache__/" matches only the ROOT directory, so every nested
+# app/**/__pycache__ was copied into the image. Host bytecode then shipped with
+# the build and could shadow the source it was compiled from — the deployed API
+# rejected a request field that the image's own schemas.py declared.
+**/__pycache__
+**/*.pyc
+**/*.pyo
+*.pyc
+.venv
+antenv
+tests
+wheels
+work
+*.zip
+.env
+.git
+
+# The Bruno API collection is a separate repo (submodule) of docs for the
+# mobile team. It has no business in the runtime image.
+Bruno
+
+# Local state and secrets that a checkout holds and a commit does not. The
+# deploy builds from `git archive`, which already omits them; this keeps any
+# other build from the working tree honest too (review-tests-deploy.md §8c).
+# `az acr build` treats a trailing "/" as a literal, unmatchable path segment
+# (az 2.90.0 _archive_utils.py), so every rule here is name-only, no slash.
+firebase
+**/*.db
+.env.*
+.claude
+logs
+app/uploads
+.hypothesis
+.mypy_cache
+.pytest_cache
+.playwright-mcp
+scratchpad
+
+# Plans, reviews and evidence for people; nothing at runtime reads docs/.
+docs

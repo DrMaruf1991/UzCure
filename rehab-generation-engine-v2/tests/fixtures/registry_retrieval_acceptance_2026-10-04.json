@@ -1,0 +1,37 @@
+{
+  "description": "Registry retrieval acceptance set. Replay of 24 recorded staging jobs (2026-10-04): the author was offered a fixed lexical top-40 pool and invented 17 exercises in 7 of 22 plans. Every invented item has registry equivalents. Each need below is the English need text as Call 1 would write it; acceptable_ids are the registry rows that satisfy it (lead's measurement). Measurement data for an evaluation, not engine code.",
+  "source": "scratchpad replay/staging-2026-10-04.json (not in the repository)",
+  "invented_items": 17,
+  "plans_with_invented_items": 7,
+  "plans": 22,
+  "needs": [
+    {
+      "need": "sit-to-stand with arm support",
+      "acceptable_ids": ["GER_FALL_SIT_STAND_001", "HIP_FX_SIT_STAND_001", "STROKE_STS_001"]
+    },
+    {
+      "need": "walking with a walking aid",
+      "acceptable_ids": ["STROKE_WALKER_001", "TKA_GAIT_TRAINING_001", "CR_EXT_ASSIST_WALK_001"]
+    },
+    {
+      "need": "calf and adductor stretch",
+      "acceptable_ids": ["TKA_CALF_STRETCH_001", "SPINE_ADDUCTOR_ROCK_001", "CR_FLEX_CALF_WALL_001"]
+    },
+    {
+      "need": "weight shifting and turning",
+      "acceptable_ids": ["CR_BAL_WEIGHT_SHIFT_001", "ATAXIA_WEIGHT_SHIFT_001"]
+    },
+    {
+      "need": "level walking",
+      "acceptable_ids": ["CR_EXT_HOME_WALK_001", "CR_EXT_DAILY_WALK_001"]
+    },
+    {
+      "need": "aphasia speech therapy",
+      "acceptable_ids": ["STROKE_APHASIA_001"]
+    },
+    {
+      "need": "stairs with a handrail",
+      "acceptable_ids": ["GER_FALL_STAIR_TRAIN_001", "CR_EXT_STAIR_NEG_001"]
+    }
+  ]
+}

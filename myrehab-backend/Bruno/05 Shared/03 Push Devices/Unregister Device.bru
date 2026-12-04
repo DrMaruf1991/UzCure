@@ -1,0 +1,47 @@
+meta {
+  name: Unregister Device
+  type: http
+  seq: 1
+}
+
+delete {
+  url: {{baseUrl}}/api/notifications/devices/
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "token": "<Token>",
+    "platform": "android"
+  }
+}
+
+docs {
+  # Unregister Device
+
+  `DELETE /api/notifications/devices/`
+
+  Detach the token on logout.
+
+  The body is optional on purpose: §4.2 notes that some HTTP stacks drop a
+  DELETE body, and a logout that fails to unregister leaves the next person
+  holding this handset receiving the previous patient's notifications. We
+  hold one token per user, so clearing by caller is exact — the token in the
+  body would only ever name the row we are already deleting.
+
+  | | |
+  |---|---|
+  | App | `shared` |
+  | Role required | `authenticated` |
+  | Auth | Bearer `{{accessToken}}` - whichever role signed in last |
+  | Route group | `device_sync` |
+  | Rollout | `disabled` - reviewed and mounted, but NOT cleared for client rollout. It answers if you call it -- confirm with the backend team before shipping a screen on it. |
+
+  **Retry (server_idempotent).** Repeating the call produces the same end state, so a retry is safe -- but it is a WRITE, so retry with backoff, not in a tight loop.
+
+  ## Responses
+  - `204` Successful Response
+  - `422` Validation Error
+
+}

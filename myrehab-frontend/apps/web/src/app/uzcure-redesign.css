@@ -1,0 +1,904 @@
+/* ============================================================
+   UzCure redesign — tokens, keyframes, resets and hover states.
+
+   A verbatim port of uzcure-static/css/tokens.css, css/landing.css,
+   css/login.css and css/loader.css. Values are copied, not re-derived: this
+   file and the two page trees under it are the 1:1 rebuild of the approved
+   static export, and the static folder stays in the repo as the reference.
+
+   EVERYTHING IS SCOPED TO THE TWO PAGE ROOTS ON PURPOSE.
+
+   The static pages put their tokens on :root, and three of those names —
+   --shadow-xs, --shadow-sm, --shadow-md — are ALREADY declared on :root by the
+   workspace theme (uzcure-theme.css, the @theme inline block), with different
+   values. Publishing this palette globally would silently re-shadow every
+   clinical surface in the product. `.uzc-landing` and `.uzc-login` are the
+   root elements of the two pages this design owns, and custom properties
+   inherit, so scoping there reproduces the static cascade exactly while
+   leaving the rest of the app alone.
+
+   Keyframes stay global because @keyframes cannot be scoped; every name here
+   is already prefixed `uz`.
+   ============================================================ */
+
+/* ── Tokens — uzcure-static/css/tokens.css ─────────────────── */
+
+.uzc-landing,
+.uzc-login {
+  /* Font families. The @font-face rules the static file carries are replaced
+     by next/font (see uzcure-fonts.ts), which serves the same .ttf files.
+
+     The page root wears --font-sans itself, which is what `body{font-family:
+     var(--font-sans)}` does in the export. It cannot be left to the body rule
+     below: --font-uzcure-* are declared on THIS element, so on `body` the
+     var() is undefined, the declaration is invalid at computed-value time, and
+     font-family falls back to whatever <html> inherits — which is Tailwind's
+     default sans stack. Everything that does not name a family explicitly, the
+     body copy of both pages, was rendering in Segoe UI rather than Inter, and
+     every `ch`-based max-width resolved against the wrong glyph. */
+  --font-sans: var(--font-uzcure-sans), "Inter", system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-uzcure-display), "Inter Display", "Inter", system-ui, sans-serif;
+  --font-mono: var(--font-uzcure-mono), "DM Mono", "Geist Mono", ui-monospace, monospace;
+  font-family: var(--font-sans);
+
+  /* Tailwind's preflight puts `line-height: 1.5` on <html>, and every element
+     in these pages that does not state a line-height inherits it. The export
+     inherits `normal` from the UA, so a 16px line box was 24px here against
+     20px there — three pixels on most section headings, and seven on each of
+     the four step tabs. */
+  line-height: normal;
+
+  /* Neutral / Gray */
+  --gray-950: #171717;
+  --gray-900: #1c1c1c;
+  --gray-800: #262626;
+  --gray-700: #333;
+  --gray-600: #5c5c5c;
+  --gray-500: #7b7b7b;
+  --gray-400: #a3a3a3;
+  --gray-300: #d1d1d1;
+  --gray-200: #ebebeb;
+  --gray-100: #f5f5f5;
+  --gray-50: #f7f7f7;
+  --gray-0: #fff;
+
+  /* Neutral / Slate */
+  --slate-950: #0e1218;
+  --slate-900: #181b25;
+  --slate-800: #222530;
+  --slate-700: #2b303b;
+  --slate-600: #525866;
+  --slate-500: #717784;
+  --slate-400: #99a0ae;
+  --slate-300: #cacfd8;
+  --slate-200: #e1e4ea;
+  --slate-100: #f2f5f8;
+  --slate-50: #f5f7fa;
+  --slate-0: #fff;
+
+  /* Blue (primary) */
+  --blue-950: #162664;
+  --blue-900: #1c3286;
+  --blue-800: #2240ad;
+  --blue-700: #2547d0;
+  --blue-600: #2f55e9;
+  --blue-500: #335cff;
+  --blue-400: #6b8eff;
+  --blue-300: #97b0ff;
+  --blue-200: #c0d5ff;
+  --blue-100: #d5e2ff;
+  --blue-50: #ebf1ff;
+
+  /* Orange */
+  --orange-950: #71330a;
+  --orange-900: #96440d;
+  --orange-800: #b75310;
+  --orange-700: #ce5e12;
+  --orange-600: #e16614;
+  --orange-500: #fa7319;
+  --orange-400: #ffa468;
+  --orange-300: #ffc197;
+  --orange-200: #ffd9c0;
+  --orange-100: #ffe6d5;
+  --orange-50: #fff3eb;
+
+  /* Red */
+  --red-950: #681219;
+  --red-900: #8b1822;
+  --red-800: #ad1f2b;
+  --red-700: #d02533;
+  --red-600: #e93544;
+  --red-500: #fb3748;
+  --red-400: #ff6875;
+  --red-300: #ff97a0;
+  --red-200: #ffc0c5;
+  --red-100: #ffd5d8;
+  --red-50: #ffebec;
+
+  /* Green */
+  --green-950: #0b4627;
+  --green-900: #16643b;
+  --green-800: #1a7544;
+  --green-700: #178c4e;
+  --green-600: #1daf61;
+  --green-500: #1fc16b;
+  --green-400: #3ee089;
+  --green-300: #84ebb4;
+  --green-200: #c2f5da;
+  --green-100: #d0fbe9;
+  --green-50: #e3f7ec;
+
+  /* Yellow */
+  --yellow-950: #624c18;
+  --yellow-900: #86661d;
+  --yellow-800: #a78025;
+  --yellow-700: #c99a2c;
+  --yellow-600: #e6a819;
+  --yellow-500: #f6b51e;
+  --yellow-400: #ffd268;
+  --yellow-300: #ffe097;
+  --yellow-200: #ffecc0;
+  --yellow-100: #ffefcc;
+  --yellow-50: #fffaeb;
+
+  /* Purple */
+  --purple-950: #351a75;
+  --purple-900: #3d1d86;
+  --purple-800: #4c25a7;
+  --purple-700: #5b2cc9;
+  --purple-600: #693ee0;
+  --purple-500: #7d52f4;
+  --purple-400: #8c71f6;
+  --purple-300: #a897ff;
+  --purple-200: #cac0ff;
+  --purple-100: #dcd5ff;
+  --purple-50: #efebff;
+
+  /* Sky */
+  --sky-950: #124b68;
+  --sky-900: #18658b;
+  --sky-800: #1f7ead;
+  --sky-700: #2597d0;
+  --sky-600: #35ade9;
+  --sky-500: #47c2ff;
+  --sky-400: #68cdff;
+  --sky-300: #97dcff;
+  --sky-200: #c0eaff;
+  --sky-100: #d5f1ff;
+  --sky-50: #ebf8ff;
+
+  /* Pink */
+  --pink-950: #68123d;
+  --pink-900: #8b1852;
+  --pink-800: #ad1f66;
+  --pink-700: #d0257a;
+  --pink-600: #e9358f;
+  --pink-500: #fb4ba3;
+  --pink-400: #ff68b3;
+  --pink-300: #ff97cb;
+  --pink-200: #ffc0df;
+  --pink-100: #ffd5ea;
+  --pink-50: #ffebf4;
+
+  /* Teal */
+  --teal-950: #0b463e;
+  --teal-900: #16645a;
+  --teal-800: #1a7569;
+  --teal-700: #178c7d;
+  --teal-600: #1daf9c;
+  --teal-500: #22d3bb;
+  --teal-400: #3fdec9;
+  --teal-300: #84ebdd;
+  --teal-200: #c2f5ee;
+  --teal-100: #d0fbf5;
+  --teal-50: #e4fbf8;
+
+  /* Alpha tokens */
+  --blue-alpha-24: rgb(71 108 255 / 24%);
+  --blue-alpha-16: rgb(71 108 255 / 16%);
+  --blue-alpha-10: rgb(71 108 255 / 10%);
+  --orange-alpha-24: rgb(250 115 25 / 24%);
+  --orange-alpha-16: rgb(250 115 25 / 16%);
+  --orange-alpha-10: rgb(250 115 25 / 10%);
+  --red-alpha-24: rgb(251 55 72 / 24%);
+  --red-alpha-16: rgb(251 55 72 / 16%);
+  --red-alpha-10: rgb(251 55 72 / 10%);
+  --green-alpha-24: rgb(31 193 107 / 24%);
+  --green-alpha-16: rgb(31 193 107 / 16%);
+  --green-alpha-10: rgb(31 193 107 / 10%);
+  --yellow-alpha-24: rgb(251 198 75 / 24%);
+  --yellow-alpha-16: rgb(251 198 75 / 16%);
+  --yellow-alpha-10: rgb(251 198 75 / 10%);
+  --purple-alpha-24: rgb(120 77 239 / 24%);
+  --purple-alpha-16: rgb(120 77 239 / 16%);
+  --purple-alpha-10: rgb(120 77 239 / 10%);
+  --white-alpha-24: rgb(255 255 255 / 24%);
+  --white-alpha-16: rgb(255 255 255 / 16%);
+  --white-alpha-10: rgb(255 255 255 / 10%);
+  --black-alpha-24: rgb(23 23 23 / 24%);
+  --black-alpha-16: rgb(23 23 23 / 16%);
+  --black-alpha-10: rgb(23 23 23 / 10%);
+
+  /* Semantic — primary */
+  --primary-darker: var(--blue-700);
+  --primary-base: var(--blue-500);
+  --primary-alpha-16: var(--blue-alpha-16);
+  --primary-alpha-10: var(--blue-alpha-10);
+
+  /* Semantic — background */
+  --bg-surface-800: var(--gray-800);
+  --bg-sub-300: var(--gray-300);
+  --bg-soft-200: var(--gray-200);
+  --bg-weak-50: var(--gray-50);
+  --bg-white-0: var(--gray-0);
+
+  /* Semantic — text */
+  --text-strong-950: var(--gray-950);
+  --text-sub-600: var(--gray-600);
+  --text-soft-400: var(--gray-400);
+  --text-disabled-300: var(--gray-300);
+  --text-white-0: var(--gray-0);
+
+  /* Semantic — stroke */
+  --stroke-strong-950: var(--gray-950);
+  --stroke-sub-300: var(--gray-300);
+  --stroke-soft-200: var(--gray-200);
+  --stroke-white-0: var(--gray-0);
+
+  /* Semantic — icon */
+  --icon-strong-950: var(--gray-950);
+  --icon-sub-600: var(--gray-600);
+  --icon-soft-400: var(--gray-400);
+  --icon-disabled-300: var(--gray-300);
+  --icon-white-0: var(--gray-0);
+
+  /* Semantic — state */
+  --state-success: var(--green-500);
+  --state-warning: var(--yellow-500);
+  --state-error: var(--red-500);
+  --state-info: var(--blue-500);
+
+  /* Corner radius */
+  --radius-2: 2px;
+  --radius-4: 4px;
+  --radius-6: 6px;
+  --radius-8: 8px;
+  --radius-10: 10px;
+  --radius-12: 12px;
+  --radius-16: 16px;
+  --radius-20: 20px;
+  --radius-24: 24px;
+  --radius-28: 28px;
+  --radius-full: 999px;
+
+  /* Shadows */
+  --shadow-xs: none;
+  --shadow-sm: 0 1px 2px rgb(14 18 27 / 6%);
+  --shadow-md: 0 16px 32px -12px rgb(14 18 27 / 10%);
+  --shadow-card:
+    0 0 0 1px rgb(23 23 23 / 4%), 0 1px 1px -0.5px rgb(23 23 23 / 4%),
+    0 3px 3px -1.5px rgb(23 23 23 / 4%), 0 6px 6px -3px rgb(23 23 23 / 4%),
+    0 10px 10px -5px rgb(23 23 23 / 4%), 0 20px 20px -10px rgb(23 23 23 / 4%);
+  --shadow-blue: 0 8px 24px -4px rgb(51 92 255 / 30%);
+  --shadow-orange: 0 8px 24px -4px rgb(250 115 25 / 30%);
+  --shadow-green: 0 8px 24px -4px rgb(31 193 107 / 30%);
+  --shadow-purple: 0 8px 24px -4px rgb(125 82 244 / 30%);
+
+  /* Spacing scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-18: 72px;
+  --space-25: 100px;
+}
+
+/* ── Landing token overrides — uzcure-static/css/landing.css ──
+   landing.css is loaded AFTER tokens.css in index.html, so these values win on
+   the landing page. They are deliberately NOT applied to login, which loads
+   login.css instead. */
+
+.uzc-landing {
+  --primary-base: #335cff;
+  --primary-darker: #2547d0;
+  --primary-dark: #1f3bad;
+  --primary-alpha-10: rgb(51 92 255 / 10%);
+  --primary-alpha-16: rgb(51 92 255 / 16%);
+  --primary-alpha-24: rgb(51 92 255 / 24%);
+  --blue-50: #ebf1ff;
+  --blue-100: #d5e2ff;
+  --blue-200: #c0d5ff;
+  --blue-300: #97baff;
+  --blue-400: #6895ff;
+  --blue-500: #335cff;
+  --blue-700: #2547d0;
+  --blue-800: #1f3bad;
+  --blue-950: #122368;
+  --blue-alpha-10: rgb(51 92 255 / 10%);
+  --blue-alpha-16: rgb(51 92 255 / 16%);
+  --blue-alpha-24: rgb(51 92 255 / 24%);
+  --text-strong-950: #0e121b;
+  --icon-strong-950: #0e121b;
+  --stroke-strong-950: #0e121b;
+  --text-sub-600: #525866;
+  --text-soft-400: #6b7280;
+  --orange-50: #ebf1ff;
+  --orange-100: #d5e2ff;
+  --orange-200: #c0d5ff;
+  --orange-300: #97baff;
+  --orange-500: #335cff;
+  --orange-700: #2547d0;
+  --orange-800: #1f3bad;
+  --purple-50: #ebf1ff;
+  --purple-100: #d5e2ff;
+  --purple-200: #c0d5ff;
+  --purple-300: #97baff;
+  --purple-500: #335cff;
+  --purple-700: #1f3bad;
+  --teal-50: #ebf1ff;
+  --teal-200: #c0d5ff;
+  --teal-500: #335cff;
+  --teal-700: #1f3bad;
+  --stroke-soft-200: #ebebeb;
+  --stroke-sub-300: #d1d1d1;
+  --stroke-white-0: #fff;
+  --bg-white-0: #fff;
+  --bg-weak-50: #f7f7f7;
+  --bg-soft-200: #ebebeb;
+  --shadow-xs: 0 1px 2px 0 rgb(14 18 27 / 6%);
+  --shadow-sm: 0 2px 4px rgb(14 18 27 / 4%);
+  --shadow-md: 0 16px 32px -12px rgb(14 18 27 / 12%);
+  --shadow-card:
+    0 0 0 1px rgb(14 18 27 / 5%), 0 1px 1px -0.5px rgb(14 18 27 / 4%),
+    0 3px 3px -1.5px rgb(14 18 27 / 4%), 0 6px 6px -3px rgb(14 18 27 / 4%),
+    0 12px 12px -6px rgb(14 18 27 / 4%);
+  --shadow-blue: 0 10px 24px -10px rgb(51 92 255 / 55%);
+}
+
+/* ── Login token overrides — uzcure-static/css/login.css ────── */
+
+.uzc-login {
+  --primary-base: #335cff;
+  --primary-darker: #2547d0;
+}
+
+/* ── Isolation from the legacy public stylesheet ────────────
+   globals.css and uzcure-theme.css carry BARE ELEMENT rules — `footer`,
+   `footer a`, `h1`…`h3`, `p`, `span`, `a`, `[type="button"]` — written for the
+   marketing page these two screens replace. The static export has none of
+   them: it resets `*{box-sizing}` and `body{margin}` and states everything
+   else per element, inline.
+
+   Left alone they are not cosmetic. `footer{display:flex}` turned the footer's
+   1120 px column into a 449 px shrink-to-fit flex item, `footer a{min-height:
+   44px;display:inline-flex}` doubled the height of every link list, and
+   `[type="button"]{min-height:2.5rem}` inflated the period tabs and the login
+   mode switch. Measured against the export at 1440 px, the footer alone was
+   352 px too tall.
+
+   So the properties those rules reach for are put back to their initial values
+   inside these two roots. Only properties the redesign never states itself are
+   listed; everything the design does state is inline, and inline still wins
+   over this block. */
+
+.uzc-landing :is(h1, h2, h3, h4, h5, h6),
+.uzc-login :is(h1, h2, h3, h4, h5, h6) {
+  max-width: none;
+  overflow-wrap: normal;
+  text-wrap: wrap;
+}
+
+.uzc-landing :is(p, span, a, li, div),
+.uzc-login :is(p, span, a, li, div) {
+  overflow-wrap: normal;
+}
+
+.uzc-landing footer {
+  display: block;
+  min-height: 0;
+  padding: 0;
+  gap: normal;
+  border-top: 0;
+  color: inherit;
+  font-size: inherit;
+  justify-content: normal;
+  align-items: normal;
+  flex-direction: row;
+}
+
+.uzc-landing footer a {
+  display: inline;
+  min-height: 0;
+  align-items: normal;
+  font-weight: inherit;
+  text-underline-offset: auto;
+}
+
+.uzc-landing :is(button, input, select, textarea, [type="button"], [type="submit"]),
+.uzc-login :is(button, input, select, textarea, [type="button"], [type="submit"]) {
+  min-height: 0;
+  justify-self: auto;
+
+  /* Tailwind's preflight gives form controls `font: inherit`; the export
+     leaves them on the UA's control font, which is 13.3333px in the browser
+     this design was approved in. Controls that state a size state it inline
+     and are unaffected; the two that do not — the step tabs and the login mode
+     switch — were 3px and 4px too tall because they were inheriting 16px. */
+  font-size: 13.3333px;
+}
+
+/* ── Resets ─────────────────────────────────────────────────
+   The static pages own the whole document, so their `*`, `html` and `body`
+   rules are re-expressed here against the two page roots. globals.css paints
+   the app background as a gradient in Manrope; these two pages are flat white
+   in Inter, exactly as the export is. */
+
+.uzc-landing *,
+.uzc-login * {
+  box-sizing: border-box;
+}
+
+html:has(.uzc-landing) {
+  scroll-behavior: smooth;
+}
+
+body:has(.uzc-landing),
+body:has(.uzc-login) {
+  margin: 0;
+  background: #fff;
+  color: #0e121b;
+  -webkit-font-smoothing: antialiased;
+}
+
+.uzc-landing a {
+  color: var(--primary-base);
+  text-decoration: none;
+}
+
+.uzc-landing a:hover {
+  color: var(--primary-darker);
+}
+
+.uzc-landing ::selection {
+  background: var(--blue-100);
+}
+
+.uzc-login a {
+  color: #335cff;
+  text-decoration: none;
+}
+
+.uzc-login a:hover {
+  color: #2547d0;
+}
+
+.uzc-login input::placeholder {
+  color: #a3a3a3;
+}
+
+/* ── Custom scrollbar — landing only, as in landing.css ────── */
+
+html:has(.uzc-landing) {
+  scrollbar-width: thin;
+  scrollbar-color: #97baff transparent;
+}
+
+html:has(.uzc-landing) ::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+html:has(.uzc-landing) ::-webkit-scrollbar-track {
+  background: #f7f7f7;
+}
+
+html:has(.uzc-landing) ::-webkit-scrollbar-thumb {
+  background: #c0d5ff;
+  border-radius: 999px;
+  border: 2px solid #f7f7f7;
+}
+
+html:has(.uzc-landing) ::-webkit-scrollbar-thumb:hover {
+  background: #335cff;
+}
+
+html:has(.uzc-landing) ::-webkit-scrollbar-thumb:active {
+  background: #2547d0;
+}
+
+html:has(.uzc-landing) ::-webkit-scrollbar-corner {
+  background: #f7f7f7;
+}
+
+/* ── Keyframes — landing.css, login.css and loader.css ──────
+   `uzgrow` is declared twice in landing.css, once for scaleX and again, later
+   in the same file, for width. The second declaration is the one that wins and
+   the one the progress fills under the analytics panel actually animate, so it
+   is the one kept here. The scaleX version had no user left in the export. */
+
+@keyframes uzdot {
+  0% { box-shadow: 0 0 0 0 var(--blue-alpha-24); }
+  70% { box-shadow: 0 0 0 8px rgb(51 92 255 / 0%); }
+  100% { box-shadow: 0 0 0 0 rgb(51 92 255 / 0%); }
+}
+
+@keyframes uzbar {
+  from { height: 0; }
+}
+
+@keyframes uzprog {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+@keyframes uzmarquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes uzcloud {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(4%, 3%, 0) scale(1.14); }
+}
+
+@keyframes uzgrow {
+  from { width: 0; }
+}
+
+@keyframes uzrise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* login.css redeclares uzrise with a 12px rise, so the login page gets its own
+   name rather than quietly changing the landing page's entrance. */
+
+@keyframes uzrise-login {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes uzspin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes uzdot-login {
+  0% { box-shadow: 0 0 0 0 rgb(51 92 255 / 50%); }
+  70% { box-shadow: 0 0 0 8px rgb(51 92 255 / 0%); }
+  100% { box-shadow: 0 0 0 0 rgb(51 92 255 / 0%); }
+}
+
+/* loader.css */
+
+/* The loader's `auto` theme (components/uzcure/page-loader.tsx): the element
+   carries both palettes as custom properties; this picks one the same way the
+   workspace tokens do — an explicit data-theme first, then the OS preference.
+   The pre-paint script has set data-theme before this ever renders. */
+.uzl-root {
+  --uzl-bg: var(--uzl-bg-light);
+  --uzl-text: var(--uzl-text-light);
+  --uzl-track: var(--uzl-track-light);
+}
+
+[data-theme='dark'] .uzl-root {
+  --uzl-bg: var(--uzl-bg-dark);
+  --uzl-text: var(--uzl-text-dark);
+  --uzl-track: var(--uzl-track-dark);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .uzl-root {
+    --uzl-bg: var(--uzl-bg-dark);
+    --uzl-text: var(--uzl-text-dark);
+    --uzl-track: var(--uzl-track-dark);
+  }
+}
+
+@keyframes uzl-trace {
+  from { stroke-dashoffset: 420; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes uzl-dot {
+  0%, 80%, 100% { opacity: 0.25; }
+  40% { opacity: 1; }
+}
+
+@keyframes uzl-pulse {
+  0% { transform: scale(0.8); opacity: 0.5; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+
+@keyframes uzl-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ── Hover and active states — landing.css `.l-hN` ──────────
+   The export names them l-h0…l-h64 and login.css restarts the same names at
+   l-h0. Both files are global in the static build, where each page loads only
+   one of them; here they coexist, so each set is scoped to its page root. */
+
+.uzc-landing .l-h0:hover,
+.uzc-landing .l-h1:hover,
+.uzc-landing .l-h2:hover,
+.uzc-landing .l-h3:hover { background: rgb(127 127 127 / 14%) !important; opacity: 1 !important; }
+.uzc-landing .l-h4:hover { background: rgb(127 127 127 / 16%) !important; }
+.uzc-landing .l-h5:hover,
+.uzc-landing .l-h6:hover,
+.uzc-landing .l-h7:hover { background: var(--bg-weak-50) !important; }
+.uzc-landing .l-h8:hover { background: var(--primary-darker) !important; color: var(--text-white-0) !important; }
+.uzc-landing .l-h9:hover { background: #2547d0 !important; transform: translateY(-2px) !important; color: #fff !important; }
+.uzc-landing .l-h10:hover { background: rgb(255 255 255 / 16%) !important; transform: translateY(-2px) !important; color: #fff !important; }
+.uzc-landing .l-h12:hover,
+.uzc-landing .l-h13:hover,
+.uzc-landing .l-h14:hover,
+.uzc-landing .l-h15:hover,
+.uzc-landing .l-h16:hover,
+.uzc-landing .l-h17:hover,
+.uzc-landing .l-h18:hover,
+.uzc-landing .l-h19:hover,
+.uzc-landing .l-h20:hover,
+.uzc-landing .l-h21:hover,
+.uzc-landing .l-h22:hover,
+.uzc-landing .l-h23:hover,
+.uzc-landing .l-h24:hover,
+.uzc-landing .l-h25:hover,
+.uzc-landing .l-h26:hover,
+.uzc-landing .l-h27:hover { background: var(--blue-50) !important; border-color: var(--stroke-sub-300) !important; }
+.uzc-landing .l-h28:hover,
+.uzc-landing .l-h29:hover,
+.uzc-landing .l-h30:hover,
+.uzc-landing .l-h31:hover,
+.uzc-landing .l-h32:hover,
+.uzc-landing .l-h33:hover { box-shadow: var(--shadow-md) !important; border-color: var(--stroke-sub-300) !important; }
+.uzc-landing .l-h41:hover,
+.uzc-landing .l-h42:hover,
+.uzc-landing .l-h44:hover { background: var(--bg-weak-50) !important; color: var(--text-strong-950) !important; transform: translateY(-1px) !important; }
+.uzc-landing .l-h43:hover { background: var(--primary-darker) !important; color: var(--text-white-0) !important; transform: translateY(-1px) !important; }
+.uzc-landing .l-h45:hover { background: var(--blue-50) !important; color: var(--primary-darker) !important; }
+.uzc-landing .l-h46:hover { background: var(--white-alpha-16) !important; color: var(--text-white-0) !important; }
+.uzc-landing .l-h47:hover,
+.uzc-landing .l-h48:hover,
+.uzc-landing .l-h49:hover,
+.uzc-landing .l-h50:hover,
+.uzc-landing .l-h51:hover { background: var(--primary-base) !important; border-color: var(--primary-base) !important; color: #fff !important; transform: translateY(-2px) !important; }
+.uzc-landing .l-h52:hover,
+.uzc-landing .l-h53:hover,
+.uzc-landing .l-h54:hover,
+.uzc-landing .l-h55:hover,
+.uzc-landing .l-h56:hover,
+.uzc-landing .l-h57:hover,
+.uzc-landing .l-h58:hover,
+.uzc-landing .l-h59:hover,
+.uzc-landing .l-h60:hover,
+.uzc-landing .l-h61:hover,
+.uzc-landing .l-h62:hover,
+.uzc-landing .l-h63:hover,
+.uzc-landing .l-h64:hover { color: #fff !important; }
+
+/* ── Hover and active states — login.css `.l-hN` ────────────── */
+
+.uzc-login .l-h0:hover { background: #f7f7f7 !important; color: #0e121b !important; }
+.uzc-login .l-h1:hover { background: #f7f7f7 !important; }
+.uzc-login .l-h2:hover { background: #2547d0 !important; }
+.uzc-login .l-h3:active { transform: scale(0.99) !important; }
+.uzc-login .l-h4:hover { background: #f7f7f7 !important; border-color: #a3a3a3 !important; }
+.uzc-login .l-h5:hover { background: #2547d0 !important; }
+
+/* ══════════════════════════════════════════════════════════════
+   RESPONSIVE BEHAVIOUR BELOW 768px — the one place this port
+   deliberately departs from uzcure-static/.
+
+   The export was drawn for the desktop composition and never given a small
+   layout. Measured on the port before this block existed:
+
+     · the navbar's four links wrapped to two rows at 700px and four at 480px,
+       and at 375px the "Kirish" button started at x=392 in a 375-wide viewport
+       — rendered, but unreachable. At 320px the page scrolled sideways.
+     · the footer kept `repeat(3,minmax(0,1fr))` all the way down, so at 375px
+       "Umumiy amaliyot shifokori" broke across three lines in a 90px column.
+     · every navigation and footer link was a 22px-tall tap target.
+
+   768px and up is untouched: the port is pixel-identical to the export at 768,
+   1280, 1440 and 1920, and these rules never apply there.
+   ══════════════════════════════════════════════════════════════ */
+
+/* !important THROUGHOUT, AND NOT OUT OF LAZINESS.
+
+   Every value in this design is an inline style, because that is how the export
+   writes it and copying it verbatim is the brief. An inline declaration beats
+   any selector, so a media query that has to replace one has no other lever.
+   The blast radius is exactly these two pages below 768px. */
+
+/* The menu button exists in the markup at every width; only the bar changes. */
+.uzc-landing .uzc-nav-toggle {
+  display: none;
+}
+
+.uzc-landing .uzc-nav-sheet {
+  display: none;
+}
+
+@media (width <= 767px) {
+  .uzc-landing .uzc-nav-links,
+  .uzc-landing .uzc-nav-actions {
+    display: none !important;
+  }
+
+  .uzc-landing .uzc-nav-toggle {
+    display: inline-flex;
+  }
+
+  .uzc-landing .uzc-nav-sheet[data-open="true"] {
+    display: block;
+  }
+
+  /* The footer reads as one centred column rather than three squeezed ones. */
+  .uzc-landing .uzc-footer-grid {
+    justify-items: center;
+    text-align: center;
+  }
+
+  .uzc-landing .uzc-footer-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .uzc-landing .uzc-footer-brand p {
+    margin-inline: auto;
+  }
+
+  .uzc-landing .uzc-footer-social {
+    justify-content: center;
+  }
+
+  .uzc-landing .uzc-footer-cols {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 26px !important;
+    width: 100%;
+  }
+
+  .uzc-landing .uzc-footer-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* 40px of touch for a 22px line, without inflating the column: the 9px gap
+     is absorbed into the padding it replaces. */
+  .uzc-landing .uzc-footer-col-links {
+    align-items: center;
+    gap: 0 !important;
+  }
+
+  .uzc-landing .uzc-footer-col-links a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding-inline: 8px;
+  }
+
+  .uzc-landing .uzc-footer-bottom {
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    gap: 14px;
+  }
+
+  .uzc-landing .uzc-footer-legal {
+    margin-left: 0 !important;
+    justify-content: center;
+  }
+
+  .uzc-landing .uzc-footer-legal a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+  }
+
+  /* The clinical-safety section declares `minmax(320px, 1fr)`, a track that
+     cannot shrink below its own floor. At a 320px viewport the column is 288px
+     wide, so the section ran 16px past the right edge and took the whole page
+     with it — 336px of scrollable width on a 320px screen. `min()` lets the
+     floor give way when the container is narrower than it. */
+  .uzc-landing [data-screen-label="Xavfsizlik chegarasi"] > div {
+    grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)) !important;
+  }
+
+  /* The sign-in page's footer links sit alone on their line, so they can carry
+     a touch target without disturbing a paragraph. */
+  .uzc-login main > div:last-child a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+  }
+}
+
+/* Four plans in two 171px columns is where the tariff slab stops being
+   readable: "Boshlang‘ich" clips its own "1 filial" tag against the column
+   edge and the best-for sentence breaks over four lines. One column below
+   560px, with the divider moved from the left edge to the top where a stacked
+   card actually needs it. */
+@media (width <= 559px) {
+  .uzc-landing .uzc-pricing-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .uzc-landing .uzc-plan + .uzc-plan {
+    border-left: 0 !important;
+    border-top: 1px solid var(--stroke-soft-200);
+  }
+}
+
+/* TABLET: THE ORPHANED LAST ROW.
+
+   Three sections lay four or three cards into `repeat(auto-fit,minmax(…,1fr))`.
+   Between 560 and 1023px that arithmetic lands on three columns — so the four
+   stages of "Reja yaratish bosqichlari" and the four tariffs both render 3 + 1,
+   with one card alone on a second row and the first row's columns squeezed to
+   ~190px. Two columns keeps every row full and doubles the column width.
+
+   "Qamrov" takes one column rather than two. It holds three cards, so two
+   columns can only ever be 2 + 1, and its odd card out is not a tariff in a
+   slab but a tall card carrying its own mock widget — left alone beside an
+   empty half-row it reads as a layout fault rather than a third of a set.
+
+   The band starts at 560px, where the tariff slab leaves one column for the
+   phone rule below, and not at 768px: a 700px viewport lands on the same three
+   columns and the same orphan as a 790px one.
+
+   `repeat(2,…)` rather than a wider `minmax`: auto-fit derives the count from
+   the width, so any floor that gives 2 columns at 790px still gives 3 at 900px
+   and the orphan comes straight back in the next 100px of viewport.
+
+   The band ends at 1023px because 1024px is the first width where four columns
+   are comfortable rather than merely possible. */
+@media (560px <= width <= 1023px) {
+  .uzc-landing .uzc-tablet-2col {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .uzc-landing .uzc-tablet-1col {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  /* The tariff dividers are inline `border-left`, drawn for one row of four.
+     In two rows the second row's first card must lose its left rule, and the
+     rows need one between them. */
+  .uzc-landing .uzc-pricing-grid > .uzc-plan:nth-child(odd) {
+    border-left: 0 !important;
+  }
+
+  .uzc-landing .uzc-pricing-grid > .uzc-plan:nth-child(n + 3) {
+    border-top: 1px solid var(--stroke-soft-200);
+  }
+}
+
+/* The bar is fixed, so an in-page anchor would otherwise land underneath it.
+   scroll-margin changes no layout, so this applies at every width. */
+.uzc-landing :is(#top, #imkoniyatlar, #platforma, #tariflar, #savollar) {
+  scroll-margin-top: 78px;
+}
+
+/* Public entry controls use the same minimum target as clinical navigation.
+   Text/icon dimensions do not define the clickable area's dimensions. */
+:is(.uzc-landing, .uzc-login) :is(a[href], button) {
+  min-width: 44px;
+  min-height: 44px;
+}
+:is(.uzc-landing, .uzc-login) a[href] {
+  display: inline-flex;
+  align-items: center;
+}
+.uzc-login label:has(input[type="checkbox"]) {
+  min-height: 44px;
+}

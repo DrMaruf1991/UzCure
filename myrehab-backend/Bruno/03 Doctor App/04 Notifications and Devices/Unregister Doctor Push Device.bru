@@ -1,0 +1,38 @@
+meta {
+  name: Unregister Doctor Push Device
+  type: http
+  seq: 3
+}
+
+delete {
+  url: {{baseUrl}}/api/doctor/notifications/device
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{doctorAccessToken}}
+}
+
+docs {
+  # Unregister Doctor Push Device
+
+  `DELETE /api/doctor/notifications/device`
+
+  Detach the token. Call on logout.
+
+  | | |
+  |---|---|
+  | App | `doctor` |
+  | Role required | `doctor` |
+  | Auth | Bearer `{{doctorAccessToken}}` |
+  | Route group | `doctor_write` |
+  | Rollout | `disabled` - reviewed and mounted, but NOT cleared for client rollout. It answers if you call it -- confirm with the backend team before shipping a screen on it. |
+
+  **Retry (server_idempotent).** Repeating the call produces the same end state, so a retry is safe -- but it is a WRITE, so retry with backoff, not in a tight loop.
+
+  ## Responses
+  - `200` Successful Response
+  - `422` Validation Error
+
+}

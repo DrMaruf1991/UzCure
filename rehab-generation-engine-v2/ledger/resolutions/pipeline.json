@@ -1,0 +1,437 @@
+{
+ "area": "pipeline",
+ "branch": "fix/ledger-pipeline",
+ "base": "1005a07",
+ "resolutions": [
+  {
+   "ids": [
+    "C3-1"
+   ],
+   "status": "ELIMINATED",
+   "root": "app/features/plan_generation/application/llm_functions.py align_source_quote: the best word window could start/end inside a source sentence; pipeline/assessment.py:163 applied it and candidate_pipeline.py (quote re-validation after align_assessment_quotes) accepted the verbatim negation-free span",
+   "fix_commit": "11b93d4",
+   "test": "tests/unit/test_a_realigned_quote_keeps_its_whole_clause.py::test_the_pipeline_never_forwards_a_quote_that_lost_its_negation (+3 tests)",
+   "fail_before": "app at 1005a07: 4 failed; the real pipeline forwarded 'current seizure.' to Call 2 for the source sentence 'No current seizure.'",
+   "pass_after": "python -m pytest -o addopts=\"\" -q -p no:cacheprovider tests/unit/test_a_realigned_quote_keeps_its_whole_clause.py -> 4 passed; staging replay 24 passed, 22 plans",
+   "note": "Fix: the window is located as before (floor and digits guards unchanged) and the whole enclosing sentence(s) are returned. A first variant that scored the widened span refused two legitimate staging alignments (replay job 561aa188 lost its plan) and was replaced before commit. A model's own verbatim partial quote is still accepted by the validator (membership, not entailment); original_sources travel to Calls 2/3."
+  },
+  {
+   "ids": [
+    "A07-3"
+   ],
+   "status": "ELIMINATED",
+   "root": "llm_functions.py validate_assessed_fact_source_quotes: emptiness checked on the raw quote (.strip() keeps U+200B) while index [0] was taken on the normalised, empty quote -> IndexError after paid Call 1",
+   "fix_commit": "11b93d4",
+   "test": "tests/unit/test_an_invisible_quote_is_a_missing_quote.py::test_the_pipeline_survives_a_zero_width_quote_after_call_one (+6 tests)",
+   "fail_before": "app at 1005a07: 7 failed (IndexError: string index out of range, llm_functions.py:775)",
+   "pass_after": "python -m pytest -o addopts=\"\" -q -p no:cacheprovider tests/unit/test_an_invisible_quote_is_a_missing_quote.py -> 7 passed",
+   "note": "Every Unicode Cf character is folded on both sides; SOURCE_QUOTE_MISSING is decided on the normalised quotation."
+  },
+  {
+   "ids": [
+    "A06-3"
+   ],
+   "status": "ELIMINATED",
+   "root": "app/features/plan_generation/domain/dose_applicability.py:114, 180-186: media_state 'not_required' (registry video_status) read as an education item",
+   "fix_commit": "62f22d6",
+   "test": "tests/unit/test_a_media_state_does_not_hide_a_dose_gap.py::test_a_blank_intensity_on_a_no_demonstration_item_is_missing (+1)",
+   "fail_before": "at 1005a07: 2 failed (states not_applicable/education_item)",
+   "pass_after": "python -m pytest -o addopts=\"\" -q -p no:cacheprovider tests/unit/test_a_media_state_does_not_hide_a_dose_gap.py tests/unit/test_dose_applicability.py tests/unit/test_an_exercise_pain_limit_is_its_own.py tests/unit/test_staging_dose_and_registry_boundaries.py -> 31 passed",
+   "note": "The plan carries no item-type field, so blank text dose fields are 'missing' for every item. Frontend: reason code 'education_item' is no longer emitted. test_dose_applicability education test updated (it asserted the proxy)."
+  },
+  {
+   "ids": [
+    "A02-R1"
+   ],
+   "status": "ELIMINATED",
+   "root": "app/features/plan_generation/application/assessment_source_contract.py:27-40 bound five source-id enums with no budget",
+   "fix_commit": "2346187",
+   "test": "tests/unit/test_the_assessment_schema_stays_within_provider_limits.py::test_the_pipeline_dispatches_call_one_within_limits_with_200_sources (+2)",
+   "fail_before": "at 1005a07: 2 failed (_schema_limits reason enum_value_limit with 200 sources)",
+   "pass_after": "python -m pytest -o addopts=\"\" -q -p no:cacheprovider tests/unit/test_the_assessment_schema_stays_within_provider_limits.py tests/unit/test_assessment_source_id_contract.py -> 11 passed",
+   "note": "Uses verifier_source_contract._schema_limits; past any limit the unbound schema is sent; the post-response membership gate still refuses invented ids."
+  },
+  {
+   "ids": [
+    "PL-9",
+    "A03-2b",
+    "A03-2",
+    "OM-79"
+   ],
+   "status": "ELIMINATED",
+   "root": "application/fact_authority.py:63,70 (quote[:1000], result[:80]) mirroring domain/entities.py CaseFact.source_quote max_length=1000 and GeneratedPlan.case_facts max_length=80, narrower than Call 1 facts.maxItems=150",
+   "fix_commit": "04e7774",
+   "test": "tests/unit/test_the_doctor_sees_every_quoted_fact_whole.py::test_the_pipeline_delivers_every_quoted_fact_to_the_doctor (+1)",
+   "fail_before": "at 1005a07: 2 failed (assert 80 == 150)",
+   "pass_after": "python -m pytest -o addopts=\"\" -q -p no:cacheprovider tests/unit/test_the_doctor_sees_every_quoted_fact_whole.py + every test file naming case_facts -> 117 passed",
+   "note": ""
+  },
+  {
+   "ids": [
+    "OM-78"
+   ],
+   "status": "ELIMINATED",
+   "root": "application/pipeline/plan_metadata.py derive_timeline single-phase branch overwrote the authored duration_days with weeks*7 and recorded no problem",
+   "fix_commit": "d07647b",
+   "test": "tests/unit/test_a_single_phase_length_is_not_overwritten_silently.py::test_a_disagreeing_authored_length_is_kept_and_reported",
+   "fail_before": "app reverted to the pre-fix file: 1 failed, 1 passed",
+   "pass_after": "python -m pytest -o addopts=\"\" -q -p no:cacheprovider tests/unit/test_a_single_phase_length_is_not_overwritten_silently.py tests/unit/test_timeline_grounded_once_and_registry_support_server_built.py -> 16 passed",
+   "note": "The schedule still reads the verified total; the authored value is kept in record['authored'] and PHASE_SPLIT_DOES_NOT_MATCH_TOTAL puts the timeline AWAITING_DOCTOR. test_a_single_phase_takes_its_days_from_the_grounded_total updated (it asserted the silent overwrite)."
+  },
+  {
+   "ids": [
+    "C1-5"
+   ],
+   "status": "ELIMINATED",
+   "root": "application/candidate_pipeline.py (unverifiable-fact drop, ~:826) appended 'Could not be confirmed...' to disclosed_absences; the list was reassigned at ~:1059, ~:1134 and ~:3145 before any reader",
+   "fix_commit": "6809cb5",
+   "test": "tests/unit/test_no_disclosure_is_written_to_be_overwritten.py::test_an_unconfirmed_fact_is_disclosed_once_and_the_disclosure_survives",
+   "fail_before": "before the edit: 1 failed (a disclosure was written and then discarded)",
+   "pass_after": "python -m pytest -o addopts=\"\" -q -p no:cacheprovider tests/unit/test_no_disclosure_is_written_to_be_overwritten.py tests/unit/test_one_unquotable_fact_does_not_cost_the_plan.py -> 8 passed",
+   "note": "The doctor's notice is the item's FACT_SOURCE_QUOTE_INVALID finding with the quotation as subject (asserted through to_generation_outcome). The source-pinning test that required the dead write was updated."
+  },
+  {
+   "ids": [
+    "C1-7"
+   ],
+   "status": "ELIMINATED",
+   "root": "application/pipeline/registry_binding.py _dose_registry_supported took the first number of a registry default ('8-12' read as 8)",
+   "fix_commit": "b643b72",
+   "test": "tests/unit/test_a_registry_default_range_keeps_an_in_range_draft.py::test_a_refused_in_range_exercise_is_a_draft_not_removed (+1)",
+   "fail_before": "at 1005a07: 2 failed; the pipeline ended TECHNICAL_FAILURE claim_unverified (all three refused registry exercises removed)",
+   "pass_after": "python -m pytest -o addopts=\"\" -q -p no:cacheprovider tests/unit/test_a_registry_default_range_keeps_an_in_range_draft.py tests/unit/test_a_refused_registry_exercise_is_a_doctor_draft_not_a_lost_plan.py tests/unit/test_staging_dose_and_registry_boundaries.py -> 35 passed",
+   "note": ""
+  },
+  {
+   "ids": [
+    "V2-N1",
+    "W4-d"
+   ],
+   "status": "ELIMINATED",
+   "root": "application/plan_value_contract.py body_source_violations counts an unoffered exercise_id as an invalid source; application/candidate_pipeline.py source_violations stop ended the run UNKNOWN_ID_REFERENCED after two paid calls",
+   "fix_commit": "ef1ef57",
+   "test": "tests/unit/test_an_unoffered_exercise_id_is_withheld_not_fatal.py::test_the_plan_is_delivered_without_the_unoffered_exercise",
+   "fail_before": "app at ef1ef57~1: 1 failed (TECHNICAL_FAILURE unknown_id_referenced), guard test passed",
+   "pass_after": "python -m pytest -o addopts=\"\" -q -p no:cacheprovider tests/unit/test_an_unoffered_exercise_id_is_withheld_not_fatal.py -> 2 passed",
+   "note": "Owner decision (ledger/decisions.md). The id is cleared, the exercise withheld and pruned, UNOFFERED_REGISTRY_EXERCISE_WITHHELD finding (four languages). Every other invalid id still stops. Tests that encoded the stop were updated: test_candidate_body_membership[registry_id], test_verified_external_exercise_fallback::test_forged_canonical_id..., tests/features/plan_generation/jobs/test_retry_resumes_from_the_checkpoint.py (its content-refusal trigger is now an invented PMID)."
+  },
+  {
+   "ids": [
+    "HX L-06",
+    "B-16",
+    "E-03",
+    "E-11",
+    "CB§12"
+   ],
+   "status": "ELIMINATED",
+   "root": "domain/entities.py Phase.exercises min_length=1; application/pipeline/plan_body.py validate_plan_body 'exercises is empty'; application/pipeline/registry_binding.py registry_binding_problems 'the plan prescribes no exercise' -> CLAIM_UNVERIFIED / REGISTRY_BINDING_MISSING after every paid call",
+   "fix_commit": "ef1ef57 (+39254e1, a512487)",
+   "test": "tests/unit/test_a_phase_emptied_by_verification_asks_the_doctor.py::test_a_phase_whose_only_exercises_were_refuted_is_delivered_for_the_doctor",
+   "fail_before": "app at ef1ef57~1: 1 failed (TECHNICAL_FAILURE claim_unverified)",
+   "pass_after": "python -m pytest -o addopts=\"\" -q -p no:cacheprovider tests/unit/test_a_phase_emptied_by_verification_asks_the_doctor.py -> 2 passed",
+   "note": "A verification-emptied phase is delivered empty with a PHASE_EXERCISES_AWAITING_DOCTOR doctor-action finding (four languages); approval refuses until every phase has an exercise (approval_use_case._blank_required_leaves). The author wire schema is byte-identical (sha256 of plan_tool_schema and delivered_plan_schema unchanged), so an author that writes no exercise is still refused before verification. A plan whose every exercise was refused is now delivered for the doctor instead of failing: this changes the P1-T10 generation stop for verification-emptied plans only; the approval guard A-CLIN-2 is unchanged. Frontend must render a phase with exercises: [] (not verified here). The full suite surfaced 14 more tests that pinned the old stop; a512487 updates them to assert the refused content is never delivered and the doctor finding is raised."
+  },
+  {
+   "ids": [
+    "HX F8c"
+   ],
+   "status": "ELIMINATED",
+   "root": "no check that a delivered phases.N.progression_criteria had any cited support (application/candidate_pipeline.py leaf claims)",
+   "fix_commit": "40c06f1",
+   "test": "tests/unit/test_progression_criteria_cite_a_source_or_are_marked_unsourced.py::test_uncited_progression_criteria_are_marked_unsourced",
+   "fail_before": "before the edit: 1 failed, 1 passed",
+   "pass_after": "python -m pytest -o addopts=\"\" -q -p no:cacheprovider tests/unit/test_progression_criteria_cite_a_source_or_are_marked_unsourced.py -> 2 passed",
+   "note": "Owner decision. PROGRESSION_CRITERIA_UNSOURCED doctor finding (four languages); prose unchanged; no progression rule introduced."
+  },
+  {
+   "ids": [
+    "LM-8",
+    "W1-f",
+    "PL-7"
+   ],
+   "status": "ELIMINATED",
+   "root": "Call 3 had no answer slot for an omitted domain (application/llm_functions.py ARTIFACT_VERIFICATION_SCHEMA and VERIFY_COMPLETE_ARTIFACT_PROMPT)",
+   "fix_commit": "c81319a",
+   "test": "tests/unit/test_the_verifier_can_name_a_possibly_missing_domain.py::test_a_grounded_possibly_missing_domain_reaches_the_doctor_and_adds_nothing (+2)",
+   "fail_before": "app without the edit: 2 failed, 1 passed",
+   "pass_after": "python -m pytest -o addopts=\"\" -q -p no:cacheprovider tests/unit/test_the_verifier_can_name_a_possibly_missing_domain.py tests/unit/test_verifier_source_contract.py tests/independence -> 38 passed",
+   "note": "Owner decision. Optional schema field (recorded answers stay valid; the strict wire makes the model answer it); rows kept only when every cited id belongs to the episode; DOMAIN_POSSIBLY_MISSING finding with the domain as subject; the plan is unchanged; one logical verify. Changes the Call 3 prompt and schema: in-flight jobs see CONTRACT_CHANGED at deploy. Live answer quality not verified (no paid calls)."
+  },
+  {
+   "ids": [
+    "PL-2"
+   ],
+   "status": "ELIMINATED",
+   "root": "Call 1 never stated whether a phased progression was needed (application/llm_functions.py PATIENT_CONTEXT_ASSESSMENT_SCHEMA and prompts); the author's phase count was unconstrained",
+   "fix_commit": "86a4caf (+a512487 finding subjects)",
+   "test": "tests/unit/test_call_one_states_the_progression_the_author_follows.py (4 tests)",
+   "fail_before": "before the edit: 4 failed",
+   "pass_after": "python -m pytest -o addopts=\"\" -q -p no:cacheprovider tests/unit/test_call_one_states_the_progression_the_author_follows.py -> 4 passed; staging replay 24 passed, 22 plans; tests/independence green",
+   "note": "Owner decision. Optional progression_need in Call 1 (phased, ordered purposes, grounding source ids); forwarded to the author only when every cited id was supplied; the author prompt writes phases from it; a differing authored count raises PHASE_STRUCTURE_DIFFERS_FROM_ASSESSMENT; the server never adds, removes or rewrites a phase. Changes the Call 1 and Call 2 prompts and the Call 1 schema (contract hash). Live answer quality not verified (no paid calls)."
+  },
+  {
+   "ids": [
+    "HX H3 F3",
+    "CG C-7"
+   ],
+   "status": "NOT APPLICABLE",
+   "root": "prompt_sanitizer.py:165 max_length=15000 (old engine); absent from v2 (git ls-files has no prompt_sanitizer; no 15000 cap on the plan_generation dispatch path)",
+   "fix_commit": "898c0ed",
+   "test": "tests/unit/test_a_long_case_reaches_every_call_whole.py::test_every_call_receives_the_whole_case",
+   "fail_before": "defect injected (Call 1 payload case_text[:15000]): 1 failed; injection reverted",
+   "pass_after": "python -m pytest -o addopts=\"\" -q -p no:cacheprovider tests/unit/test_a_long_case_reaches_every_call_whole.py -> 1 passed",
+   "note": "Lead re-check 2026-10-04: the test passes on 5d6c0b6 (v2 baseline harness = old engine 6a240767 code) and on 6809cb5 (parent of 898c0ed), so the 15000-character cap never sat on the plan_generation dispatch path of the old engine; the test stays as a guard (a mutant that truncates Call 1 to case_text[:15000] fails it). Regression guard only; no v2 code change was needed."
+  },
+  {
+   "ids": [
+    "A-doc"
+   ],
+   "status": "NOT APPLICABLE",
+   "root": "app/features/plan_generation/domain/README.md does not exist in v2 (git ls-files | grep domain/README: empty)",
+   "fix_commit": "",
+   "test": "",
+   "fail_before": "n/a",
+   "pass_after": "n/a",
+   "note": "No document in v2 claims extra='forbid' for the entities."
+  },
+  {
+   "ids": [
+    "HX H3 F8",
+    "A#16",
+    "F11"
+   ],
+   "status": "NOT APPLICABLE",
+   "root": "meds[:5], passage[:4000], top-12 slices: absent from the v2 pipeline and from old-export 6a240767 (grep). Remaining [:N] slices in candidate_pipeline.py are inside finding detail strings whose complete 'paths' list travels alongside; job_repo error_message[:4000] is operator text",
+   "fix_commit": "",
+   "test": "",
+   "fail_before": "grep evidence only",
+   "pass_after": "n/a",
+   "note": "No clinical-content slice remains on the pipeline path."
+  },
+  {
+   "ids": [
+    "A02-F1"
+   ],
+   "status": "OPEN-NEEDS-FIX",
+   "root": "app/features/plan_generation/jobs/worker.py:509-562 (_candidate_case_text / _candidate_source_texts) never read cmd.is_pregnant / cmd.patient_gender; api/routes.py:618-619 store them in the payload; nothing passes them to run_candidate_generation",
+   "fix_commit": "",
+   "test": "",
+   "fail_before": "not reproduced in this session: the root is in jobs/worker.py, which the brief reserves for the recovery agent",
+   "pass_after": "",
+   "note": "Exact fix for the worker owner: in _candidate_source_texts add a server-owned source texts['submitted_fields'] = 'patient_gender: <value>' / 'is_pregnant: <true|false>' lines (non-null fields only), and append the same block to _candidate_case_text under a [source_id=submitted_fields] label, so Calls 1-3 receive and can cite it; the source-id contract, A02-R1 budget and quote validation already handle an extra source. Regression test in the style of tests/features/plan_generation/jobs/test_candidate_source_texts.py."
+  },
+  {
+   "ids": [
+    "LM-2",
+    "C1-9",
+    "OM-82",
+    "C8-11",
+    "B-22b",
+    "L-32"
+   ],
+   "status": "OWNER-DECISION",
+   "root": "application/fact_authority.py:17-46 (provider_source_facts: authority source_quote_only) and :49-77 (doctor projection demotes category to source_excerpt); structured channel CandidatePipeline.run(structured=...) is never supplied by jobs/worker.py",
+   "fix_commit": "",
+   "test": "",
+   "fail_before": "not a reproducible defect: the demotion is the deliberate fail-closed rule (a Call 1 IPS category is an unverified model label)",
+   "pass_after": "",
+   "note": "Question: may Call 1's IPS category reach the doctor/frontend grouping? Options: (a) keep the demotion and have the frontend group by assessment_annotations.category labelled unverified; (b) Call 3 verifies each fact's category (per-fact verdict rows inside the one verify call); (c) wire accepted IPS-coded chart records through run(structured=...) from the worker. CS-8/9 ('pain 6/10 filed as comorbidity') shows that (a) without (b) can mislabel."
+  },
+  {
+   "ids": [
+    "HX CS-8/9 (CURRENT STATE)"
+   ],
+   "status": "OWNER-DECISION",
+   "root": "same root as LM-2: fact categories are unverified Call 1 labels; the Call 1 schema has no per-medication disposition field",
+   "fix_commit": "",
+   "test": "",
+   "fail_before": "not reproduced",
+   "pass_after": "",
+   "note": "Decide with LM-2: option (b) covers category verification; a per-medication disposition is a Call 1 schema addition."
+  },
+  {
+   "ids": [
+    "OM-81",
+    "C5-6"
+   ],
+   "status": "OWNER-DECISION",
+   "root": "app/features/plan_generation/infrastructure/patient_context_snapshot.py:513 SqlPatientRepo(history_limit=None): every chart row is appended to Calls 1/2 (documented as deliberate)",
+   "fix_commit": "",
+   "test": "",
+   "fail_before": "The provider-limit crash part (five enums x N sources) was reproduced and is ELIMINATED under A02-R1 (2346187): 200 sources now produce a plan through the real pipeline",
+   "pass_after": "",
+   "note": "Question: bound the authoritative snapshot? Options: (a) keep unbounded with the A02-R1 fallback; (b) recency cap with a disclosed 'N older records not sent' finding; (c) per-kind caps. Any cap chooses which records the model never sees."
+  },
+  {
+   "ids": [
+    "OM-75"
+   ],
+   "status": "OWNER-DECISION",
+   "root": "app/features/plan_generation/domain/dose_applicability.py:176-178",
+   "fix_commit": "",
+   "test": "",
+   "fail_before": "n/a",
+   "pass_after": "",
+   "note": "Conflicts with owner decision 3 (2026-10-01) recorded at dose_applicability.py:28-32 and pinned by tests/unit/test_dose_applicability.py::test_a_pain_limit_is_the_exercises_own_and_zero_counts_as_stated: an unstated pain limit has no entry by decision. ledger/decisions.md (d5a04d0) does not revisit it. Question: reverse it so a null pain limit shows as 'missing'?"
+  },
+  {
+   "ids": [
+    "OM-54",
+    "L-10",
+    "R1-02"
+   ],
+   "status": "OPEN-NEEDS-TEST",
+   "root": "application/candidate_pipeline.py author-abstention stop ('layer 2 abstained', ~:1505-1515); ledger/decisions.md files L-10/R1-02 under CONTRACT_CHANGED reuse (recovery)",
+   "fix_commit": "",
+   "test": "",
+   "fail_before": "not done in this session",
+   "pass_after": "",
+   "note": "The recovery half belongs to the jobs/recovery agent; a named test for abstention over a non-empty pack is still owed."
+  },
+  {
+   "ids": [
+    "C1-6"
+   ],
+   "status": "OPEN-NEEDS-FIX",
+   "root": "application/pipeline/registry_binding.py:~581 registry_support_statements sets support_state 'SUPPORTED' even when its own text states 'prescribed dose outside the registry range'; pipeline/claim_paths.py:464 copies it to the exercise leaf",
+   "fix_commit": "",
+   "test": "",
+   "fail_before": "not reproduced in this session",
+   "pass_after": "",
+   "note": "Fix direction: derive support_state from _dose_registry_supported (UNSUPPORTED when outside or not registry-backed). Not applied: it changes the verifier input for every out-of-range exercise and needs a replay comparison."
+  },
+  {
+   "ids": [
+    "C1-8"
+   ],
+   "status": "OPEN-NEEDS-FIX",
+   "root": "application/candidate_pipeline.py:~292 unmapped technical codes (CANDIDATE_TECHNICAL_FAILURE, LLM_TIMEOUT, TOOL_CALL_MISSING) default to FailureKind.INVALID_JSON",
+   "fix_commit": "",
+   "test": "",
+   "fail_before": "not reproduced in this session",
+   "pass_after": "",
+   "note": "Changing the default changes retry classification (services/generation_episode.py FAILURE_VALIDATION vs transient; candidate_checkpoint _VERIFIER_OUTPUT reset routing), owned by the recovery agent: coordinate there."
+  },
+  {
+   "ids": [
+    "C2-2",
+    "C2-4",
+    "C2-5"
+   ],
+   "status": "OPEN-NEEDS-FIX",
+   "root": "candidate_delivery.py:172-190; prompt evidence-domain label; prune_plan comment",
+   "fix_commit": "",
+   "test": "",
+   "fail_before": "not investigated in this session",
+   "pass_after": "",
+   "note": ""
+  },
+  {
+   "ids": [
+    "C8-4"
+   ],
+   "status": "OPEN-NEEDS-FIX",
+   "root": "application/pipeline/admission.py:~140 (engine citation/registry checks receive empty lists)",
+   "fix_commit": "",
+   "test": "",
+   "fail_before": "not investigated in this session",
+   "pass_after": "",
+   "note": ""
+  },
+  {
+   "ids": [
+    "C8-7"
+   ],
+   "status": "OPEN-NEEDS-FIX",
+   "root": "projection (PMIDs and interaction sources served although comments say stripped)",
+   "fix_commit": "",
+   "test": "",
+   "fail_before": "not investigated in this session",
+   "pass_after": "",
+   "note": ""
+  },
+  {
+   "ids": [
+    "E2-8",
+    "E2-9"
+   ],
+   "status": "OPEN-NEEDS-FIX",
+   "root": "E2-9: app/services/audit_service.py:361 hardcodes 'engine_version': '6.1.0' (app/core/manifest.py:3 ENGINE_VERSION = '6.1.0'); E2-8: root not located in this session",
+   "fix_commit": "",
+   "test": "",
+   "fail_before": "not reproduced",
+   "pass_after": "",
+   "note": ""
+  },
+  {
+   "ids": [
+    "C5-7",
+    "C5-8",
+    "C8-6(dead)",
+    "E2-4",
+    "DD-10",
+    "OM-12(dead)",
+    "OP-12",
+    "C2-5(dead)",
+    "F-15"
+   ],
+   "status": "OPEN-NEEDS-FIX",
+   "root": "various dead code",
+   "fix_commit": "",
+   "test": "",
+   "fail_before": "not done",
+   "pass_after": "",
+   "note": "Dead-code removal not started."
+  },
+  {
+   "ids": [
+    "OP-11"
+   ],
+   "status": "OPEN-NEEDS-FIX",
+   "root": "application/candidate_pipeline.py _run (largest function after cc06a76)",
+   "fix_commit": "",
+   "test": "",
+   "fail_before": "not done",
+   "pass_after": "",
+   "note": "A decomposition refactor with no behavioural defect to reproduce; not started."
+  },
+  {
+   "ids": [
+    "HX CB§13 (draft id)",
+    "CB§19(b)",
+    "CV§5"
+   ],
+   "status": "OPEN-NEEDS-TEST",
+   "root": "various",
+   "fix_commit": "",
+   "test": "",
+   "fail_before": "not done",
+   "pass_after": "",
+   "note": ""
+  },
+  {
+   "ids": [
+    "HX F-G14"
+   ],
+   "status": "OPEN-NEEDS-TEST",
+   "root": "various (repeated deterministic work)",
+   "fix_commit": "",
+   "test": "",
+   "fail_before": "not done",
+   "pass_after": "",
+   "note": ""
+  },
+  {
+   "ids": [
+    "HX CB§12 (goals)"
+   ],
+   "status": "OPEN-NEEDS-FIX",
+   "root": "application/pipeline/plan_body.py:~61 (goals not disclosable when absent)",
+   "fix_commit": "",
+   "test": "",
+   "fail_before": "not investigated in this session",
+   "pass_after": "",
+   "note": ""
+  }
+ ]
+}

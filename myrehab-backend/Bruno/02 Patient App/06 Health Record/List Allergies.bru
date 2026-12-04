@@ -1,0 +1,49 @@
+meta {
+  name: List Allergies
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/patient-allergies/{{patientId}}
+  body: none
+  auth: bearer
+}
+
+params:query {
+  ~allergy_type: DRUG
+}
+
+params:path {
+  patient_id: {{patientId}}
+}
+
+auth:bearer {
+  token: {{patientAccessToken}}
+}
+
+docs {
+  # List Allergies
+
+  `GET /api/patient-allergies/{patient_id}`
+
+  List a patient's allergies (verified doctor / admin only).
+
+  | | |
+  |---|---|
+  | App | `patient` |
+  | Role required | `patient` |
+  | Auth | Bearer `{{patientAccessToken}}` |
+  | Route group | `patient_read` |
+  | Rollout | `shadow` - reviewed and mounted; the client may build against it. |
+
+  **Retry (safe_client_retry).** Safe to retry on timeout or 5xx with exponential backoff. Nothing changes server-side.
+
+  ## Responses
+  - `200` Successful Response
+  - `422` Validation Error
+
+  ## Variables
+  - `{{patientId}}` - filled in by `GET /api/patient/home`
+
+}

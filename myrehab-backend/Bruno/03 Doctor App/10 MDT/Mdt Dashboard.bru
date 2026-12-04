@@ -1,0 +1,38 @@
+meta {
+  name: Mdt Dashboard
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/mdt/dashboard
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{doctorAccessToken}}
+}
+
+docs {
+  # Mdt Dashboard
+
+  `GET /api/mdt/dashboard`
+
+  Aggregate today's conferences, pending invites, access requests, live hints.
+
+  | | |
+  |---|---|
+  | App | `doctor` |
+  | Role required | `doctor` |
+  | Auth | Bearer `{{doctorAccessToken}}` |
+  | Route group | `doctor_read` |
+  | Rollout | `shadow` - reviewed and mounted; the client may build against it. |
+
+  **Retry (safe_client_retry).** Safe to retry on timeout or 5xx with exponential backoff. Nothing changes server-side.
+
+  ## Responses
+  - `200` Successful Response
+  - `422` Validation Error
+
+}

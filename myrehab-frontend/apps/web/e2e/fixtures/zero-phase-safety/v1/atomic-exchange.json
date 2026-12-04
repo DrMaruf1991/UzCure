@@ -1,0 +1,864 @@
+{
+  "schema": "uzcure-atomic-activation-fixture/1",
+  "succeeded_job": {
+    "generation_completion": {
+      "contract_version": "generation-completion/1.0.0",
+      "state": "complete",
+      "draft_available": true,
+      "plan_available": true,
+      "master_revision": "8b459a59f2166bb126791f02a30fd904ace4e53c2a6ab53761a648f4a8947b26",
+      "required_languages": [
+        "en",
+        "ru",
+        "uz",
+        "uz-cyrl"
+      ],
+      "ready_languages": [
+        "en",
+        "ru",
+        "uz",
+        "uz-cyrl"
+      ],
+      "locale_states": {
+        "en": "READY",
+        "ru": "READY",
+        "uz": "READY",
+        "uz-cyrl": "READY"
+      },
+      "reasons": [],
+      "initial_generation_complete": true
+    },
+    "timing": {
+      "machine_generation_complete": true,
+      "four_language_completion_seconds": null,
+      "four_language_slo_met": null,
+      "contract_version": "generation-timing/1.0.0",
+      "clock_origin": "durable_server_admission",
+      "observed_at": "2026-10-14T13:11:43.901379+00:00",
+      "admitted_at": "2026-10-14T13:11:43.902056+00:00",
+      "first_dispatch_at": null,
+      "current_attempt_started_at": null,
+      "current_attempt_run_seconds": null,
+      "current_attempt_elapsed_seconds": null,
+      "queue_seconds": null,
+      "wait_seconds": null,
+      "generation_seconds": null,
+      "run_seconds": null,
+      "end_to_end_seconds": null,
+      "episode_started_at": null,
+      "episode_first_dispatch_at": null,
+      "episode_queue_seconds": null,
+      "episode_wait_seconds": null,
+      "episode_run_seconds": null,
+      "episode_elapsed_seconds": null,
+      "slo_objective_seconds": 240.0,
+      "slo_exceeded": null,
+      "episode_slo_exceeded": null,
+      "objective_met": null,
+      "outcome": "draft_incomplete",
+      "intervals_known": false,
+      "timing_issues": [
+        "missing_dispatch_transition",
+        "missing_event_history",
+        "observation_precedes_admission"
+      ]
+    },
+    "review": {
+      "contract_version": "plan-review/1.2.0",
+      "revision": 0,
+      "readiness": {
+        "approvable": true,
+        "ready_for_decision": true,
+        "revision": 0,
+        "blockers": []
+      },
+      "decision_queue": [],
+      "notes": [],
+      "counts": {
+        "total": 0,
+        "blocking": 0,
+        "decided": 0,
+        "by_severity": {
+          "critical": 0,
+          "attention": 0,
+          "none": 0
+        },
+        "by_kind": {
+          "acute_review": 0,
+          "critical_interaction": 0,
+          "safety_alert": 0,
+          "required_content": 0,
+          "finding_group": 0,
+          "timeline": 0,
+          "exercise_draft": 0,
+          "disclosure": 0,
+          "source_preparation": 0,
+          "start_date": 0
+        },
+        "by_gate": {
+          "safety_decision": 0,
+          "editable_field": 0,
+          "record": 0
+        },
+        "notes": 0,
+        "notes_by_gate": {
+          "editable_field": 0,
+          "record": 0
+        }
+      },
+      "exercises": [
+        {
+          "path": "phases.0.exercises.0",
+          "registry_id": null,
+          "media": {
+            "status": "none",
+            "quarantine_reason": null,
+            "state": "unavailable",
+            "delivery_reason": null,
+            "label": null,
+            "candidate_url": null,
+            "accepted_without_video": false
+          },
+          "dose": {
+            "sets": {
+              "value": 3,
+              "state": "stated",
+              "unit": "count",
+              "reason": null
+            },
+            "reps": {
+              "value": 12,
+              "state": "stated",
+              "unit": "count",
+              "reason": null
+            },
+            "hold_seconds": {
+              "value": null,
+              "state": "not_applicable",
+              "unit": "second",
+              "reason": "repetition_based"
+            },
+            "duration_minutes": {
+              "value": null,
+              "state": "not_applicable",
+              "unit": "minute",
+              "reason": "repetition_based"
+            },
+            "rest_seconds": {
+              "value": null,
+              "state": "not_stated_ok",
+              "unit": "second",
+              "reason": "schema_optional"
+            },
+            "days_per_week": {
+              "value": 5,
+              "state": "stated",
+              "unit": "days_per_week",
+              "reason": null
+            },
+            "intensity": {
+              "value": null,
+              "state": "not_stated_ok",
+              "unit": "text",
+              "reason": "schema_optional"
+            },
+            "progression": {
+              "value": null,
+              "state": "not_stated_ok",
+              "unit": "text",
+              "reason": "schema_optional"
+            },
+            "regression": {
+              "value": null,
+              "state": "not_stated_ok",
+              "unit": "text",
+              "reason": "schema_optional"
+            }
+          }
+        }
+      ],
+      "plan_fields": [
+        {
+          "path": "plan_metadata.start_date",
+          "unit": "iso_date",
+          "state": "stated"
+        },
+        {
+          "path": "plan_metadata.post_discharge_cap_weeks",
+          "unit": "week",
+          "state": "stated"
+        },
+        {
+          "path": "plan_metadata.reward_day",
+          "unit": "weekday",
+          "state": "not_applicable"
+        }
+      ]
+    },
+    "job_id": "4f9eb2e781da47f0bbc2f6007c5b547b",
+    "status": "succeeded",
+    "progress_step": "done",
+    "episode_status": null,
+    "condition": {
+      "version": 1,
+      "scope": "retained_call_ledger",
+      "history_coverage": "retained_only",
+      "observed_at": "2026-10-14T13:11:44.443842+00:00",
+      "snapshot_state": "observed",
+      "reserved_calls": 0,
+      "physical_call_limit": 3,
+      "remaining_calls": 3,
+      "physical_budget": "within",
+      "stage_ownership": "recognized",
+      "logical_stage_count": 0,
+      "recorded_pending_calls": 0,
+      "dispatch_recovery": {
+        "scope": "retained_checkpoint_and_call_ledger",
+        "checkpoint_state": "not_recorded",
+        "checkpoint_pending_calls": null,
+        "state": "none_observed",
+        "owner_action": "none",
+        "in_flight_until": null,
+        "replay_authorized": false
+      },
+      "reasons": []
+    },
+    "escalation_level": null,
+    "escalation_reasons": [],
+    "verdict": "proceed",
+    "is_actionable": null,
+    "liveness": "terminal",
+    "worker_id": null,
+    "heartbeat_age_seconds": null,
+    "attempt_count": 1,
+    "stage_usage": null,
+    "stage_timeline": [],
+    "clinical_stages": [],
+    "cost_is_partial": null,
+    "unknown_usage_calls": null,
+    "phases": [
+      {
+        "id": "understanding",
+        "state": "done",
+        "started_at": null,
+        "completed_at": null
+      },
+      {
+        "id": "constructing",
+        "state": "done",
+        "started_at": null,
+        "completed_at": null
+      },
+      {
+        "id": "verifying",
+        "state": "done",
+        "started_at": null,
+        "completed_at": null
+      }
+    ],
+    "patient_id": 42,
+    "plan_id": null,
+    "output_language": "en",
+    "edit_count": 0,
+    "has_original_result": false,
+    "result": {
+      "plan_metadata": {
+        "patient_id": "42",
+        "patient_name": "",
+        "diagnosis_short": "Knee osteoarthritis",
+        "start_date": "2026-09-21",
+        "total_duration_weeks": 4,
+        "post_discharge_cap_weeks": 2,
+        "post_discharge_note": "Continue at home"
+      },
+      "diet_plan": {
+        "tailored_for": [],
+        "recommended_foods": [],
+        "foods_to_avoid": [],
+        "supplements": [],
+        "additional_recommendations": []
+      },
+      "actions": {
+        "approve_button": "Approve",
+        "edit_button": "Edit",
+        "reject_button": "Reject"
+      },
+      "verdict": "proceed",
+      "phases": [
+        {
+          "phase_number": 1,
+          "phase_name": "Early",
+          "duration": "Week 1-4",
+          "goal": "Reduce pain",
+          "exercises": [
+            {
+              "name": "Seated knee extension",
+              "sets": 3,
+              "reps": 12,
+              "days_per_week": 5,
+              "dose_applicability": {
+                "sets": {
+                  "state": "stated"
+                },
+                "reps": {
+                  "state": "stated"
+                },
+                "hold_seconds": {
+                  "state": "not_applicable",
+                  "reason": "repetition_based"
+                },
+                "duration_minutes": {
+                  "state": "not_applicable",
+                  "reason": "repetition_based"
+                },
+                "rest_seconds": {
+                  "state": "not_stated_ok",
+                  "reason": "schema_optional"
+                },
+                "days_per_week": {
+                  "state": "stated"
+                },
+                "intensity": {
+                  "state": "not_stated_ok",
+                  "reason": "schema_optional"
+                },
+                "progression": {
+                  "state": "not_stated_ok",
+                  "reason": "schema_optional"
+                },
+                "regression": {
+                  "state": "not_stated_ok",
+                  "reason": "schema_optional"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "medication_schedule": [],
+      "drug_interactions": [],
+      "safety_alerts": [],
+      "__meta": {
+        "presentation": {
+          "contract_version": "clinical_master/1",
+          "scope": "plan_body",
+          "master_revision": "8b459a59f2166bb126791f02a30fd904ace4e53c2a6ab53761a648f4a8947b26",
+          "requested_language": "en",
+          "displayed_language": "en",
+          "requested_view_language": "en",
+          "view_state": "READY",
+          "requested_state": "READY",
+          "authority": "generated",
+          "available_languages": [
+            "en",
+            "ru",
+            "uz",
+            "uz-cyrl"
+          ],
+          "fallback": null,
+          "not_ready": null,
+          "locale_states": {
+            "en": "READY",
+            "ru": "READY",
+            "uz": "READY",
+            "uz-cyrl": "READY"
+          },
+          "plan_available": true,
+          "presentation_revision": "d478ba4c204648b8b130fd2f94ba9c8338685fbec01e943f319be0fee80d8e3f",
+          "editable": true,
+          "refresh": {
+            "eligible": false,
+            "reason": "PRESENTATIONS_CURRENT"
+          }
+        }
+      },
+      "output_language": "en"
+    },
+    "error_code": null,
+    "failure_class": null,
+    "outcome_kind": null,
+    "retryable": null,
+    "server_time": "2026-10-14T13:11:44.443859+00:00",
+    "error_detail": null,
+    "error_message": null,
+    "self_report": null,
+    "self_check": {
+      "contract_version": "job-self-check/2",
+      "consistent": true,
+      "violations": []
+    },
+    "created_at": "2026-10-14T13:11:43.902056+00:00",
+    "configuration_hold": null,
+    "wait": null,
+    "outcome": "draft_incomplete",
+    "generation_deadline_at": "2026-10-14T13:17:43.902056+00:00",
+    "started_at": null,
+    "completed_at": "2026-10-14T13:11:43.901379+00:00"
+  },
+  "approve_request": {
+    "expected_patient_id": 42,
+    "expected_edit_count": 0,
+    "expected_master_revision": "8b459a59f2166bb126791f02a30fd904ace4e53c2a6ab53761a648f4a8947b26",
+    "note": "Reviewed against the case; supervision arranged.",
+    "critical_safety_acknowledged": false,
+    "finding_dispositions": []
+  },
+  "approve_response": {
+    "status": 201,
+    "body": {
+      "job_id": "4f9eb2e781da47f0bbc2f6007c5b547b",
+      "plan_id": 1,
+      "patient_id": 42,
+      "status": "delivered",
+      "version_number": 1.0,
+      "reviewed_edit_count": 0,
+      "activated_edit_count": 0,
+      "approved_at": "2026-10-14T13:11:44.572861+00:00",
+      "delivered_at": "2026-10-14T13:11:44.583631+00:00",
+      "visibility_max_phase": 1,
+      "output_language": "en",
+      "replayed": false
+    }
+  },
+  "approved_job": {
+    "generation_completion": {
+      "contract_version": "generation-completion/1.0.0",
+      "state": "complete",
+      "draft_available": true,
+      "plan_available": true,
+      "master_revision": "8b459a59f2166bb126791f02a30fd904ace4e53c2a6ab53761a648f4a8947b26",
+      "required_languages": [
+        "en",
+        "ru",
+        "uz",
+        "uz-cyrl"
+      ],
+      "ready_languages": [
+        "en",
+        "ru",
+        "uz",
+        "uz-cyrl"
+      ],
+      "locale_states": {
+        "en": "READY",
+        "ru": "READY",
+        "uz": "READY",
+        "uz-cyrl": "READY"
+      },
+      "reasons": [],
+      "initial_generation_complete": true
+    },
+    "timing": {
+      "machine_generation_complete": true,
+      "four_language_completion_seconds": null,
+      "four_language_slo_met": null,
+      "contract_version": "generation-timing/1.0.0",
+      "clock_origin": "durable_server_admission",
+      "observed_at": "2026-10-14T13:11:43.901379+00:00",
+      "admitted_at": "2026-10-14T13:11:43.902056+00:00",
+      "first_dispatch_at": null,
+      "current_attempt_started_at": null,
+      "current_attempt_run_seconds": null,
+      "current_attempt_elapsed_seconds": null,
+      "queue_seconds": null,
+      "wait_seconds": null,
+      "generation_seconds": null,
+      "run_seconds": null,
+      "end_to_end_seconds": null,
+      "episode_started_at": null,
+      "episode_first_dispatch_at": null,
+      "episode_queue_seconds": null,
+      "episode_wait_seconds": null,
+      "episode_run_seconds": null,
+      "episode_elapsed_seconds": null,
+      "slo_objective_seconds": 240.0,
+      "slo_exceeded": null,
+      "episode_slo_exceeded": null,
+      "objective_met": null,
+      "outcome": "draft_incomplete",
+      "intervals_known": false,
+      "timing_issues": [
+        "missing_dispatch_transition",
+        "observation_precedes_admission"
+      ]
+    },
+    "review": {
+      "contract_version": "plan-review/1.2.0",
+      "revision": 0,
+      "readiness": {
+        "approvable": false,
+        "ready_for_decision": false,
+        "revision": 0,
+        "blockers": [
+          {
+            "reason": "ALREADY_APPROVED",
+            "details": {
+              "status": "approved"
+            },
+            "resolution": "job_state"
+          }
+        ]
+      },
+      "decision_queue": [],
+      "notes": [],
+      "counts": {
+        "total": 0,
+        "blocking": 0,
+        "decided": 0,
+        "by_severity": {
+          "critical": 0,
+          "attention": 0,
+          "none": 0
+        },
+        "by_kind": {
+          "acute_review": 0,
+          "critical_interaction": 0,
+          "safety_alert": 0,
+          "required_content": 0,
+          "finding_group": 0,
+          "timeline": 0,
+          "exercise_draft": 0,
+          "disclosure": 0,
+          "source_preparation": 0,
+          "start_date": 0
+        },
+        "by_gate": {
+          "safety_decision": 0,
+          "editable_field": 0,
+          "record": 0
+        },
+        "notes": 0,
+        "notes_by_gate": {
+          "editable_field": 0,
+          "record": 0
+        }
+      },
+      "exercises": [
+        {
+          "path": "phases.0.exercises.0",
+          "registry_id": null,
+          "media": {
+            "status": "none",
+            "quarantine_reason": null,
+            "state": "unavailable",
+            "delivery_reason": null,
+            "label": null,
+            "candidate_url": null,
+            "accepted_without_video": false
+          },
+          "dose": {
+            "sets": {
+              "value": 3,
+              "state": "stated",
+              "unit": "count",
+              "reason": null
+            },
+            "reps": {
+              "value": 12,
+              "state": "stated",
+              "unit": "count",
+              "reason": null
+            },
+            "hold_seconds": {
+              "value": null,
+              "state": "not_applicable",
+              "unit": "second",
+              "reason": "repetition_based"
+            },
+            "duration_minutes": {
+              "value": null,
+              "state": "not_applicable",
+              "unit": "minute",
+              "reason": "repetition_based"
+            },
+            "rest_seconds": {
+              "value": null,
+              "state": "not_stated_ok",
+              "unit": "second",
+              "reason": "schema_optional"
+            },
+            "days_per_week": {
+              "value": 5,
+              "state": "stated",
+              "unit": "days_per_week",
+              "reason": null
+            },
+            "intensity": {
+              "value": null,
+              "state": "not_stated_ok",
+              "unit": "text",
+              "reason": "schema_optional"
+            },
+            "progression": {
+              "value": null,
+              "state": "not_stated_ok",
+              "unit": "text",
+              "reason": "schema_optional"
+            },
+            "regression": {
+              "value": null,
+              "state": "not_stated_ok",
+              "unit": "text",
+              "reason": "schema_optional"
+            }
+          }
+        }
+      ],
+      "plan_fields": [
+        {
+          "path": "plan_metadata.start_date",
+          "unit": "iso_date",
+          "state": "stated"
+        },
+        {
+          "path": "plan_metadata.post_discharge_cap_weeks",
+          "unit": "week",
+          "state": "stated"
+        },
+        {
+          "path": "plan_metadata.reward_day",
+          "unit": "weekday",
+          "state": "not_applicable"
+        }
+      ]
+    },
+    "job_id": "4f9eb2e781da47f0bbc2f6007c5b547b",
+    "status": "approved",
+    "progress_step": "done",
+    "episode_status": null,
+    "condition": {
+      "version": 1,
+      "scope": "retained_call_ledger",
+      "history_coverage": "retained_only",
+      "observed_at": "2026-10-14T13:11:44.727795+00:00",
+      "snapshot_state": "observed",
+      "reserved_calls": 0,
+      "physical_call_limit": 3,
+      "remaining_calls": 3,
+      "physical_budget": "within",
+      "stage_ownership": "recognized",
+      "logical_stage_count": 0,
+      "recorded_pending_calls": 0,
+      "dispatch_recovery": {
+        "scope": "retained_checkpoint_and_call_ledger",
+        "checkpoint_state": "not_recorded",
+        "checkpoint_pending_calls": null,
+        "state": "none_observed",
+        "owner_action": "none",
+        "in_flight_until": null,
+        "replay_authorized": false
+      },
+      "reasons": []
+    },
+    "escalation_level": null,
+    "escalation_reasons": [],
+    "verdict": "proceed",
+    "is_actionable": null,
+    "liveness": "terminal",
+    "worker_id": null,
+    "heartbeat_age_seconds": null,
+    "attempt_count": 1,
+    "stage_usage": null,
+    "stage_timeline": [],
+    "clinical_stages": [],
+    "cost_is_partial": null,
+    "unknown_usage_calls": null,
+    "phases": [
+      {
+        "id": "understanding",
+        "state": "done",
+        "started_at": null,
+        "completed_at": null
+      },
+      {
+        "id": "constructing",
+        "state": "done",
+        "started_at": null,
+        "completed_at": null
+      },
+      {
+        "id": "verifying",
+        "state": "done",
+        "started_at": null,
+        "completed_at": null
+      }
+    ],
+    "patient_id": 42,
+    "plan_id": 1,
+    "output_language": "en",
+    "edit_count": 0,
+    "has_original_result": false,
+    "result": {
+      "plan_metadata": {
+        "patient_id": "42",
+        "patient_name": "",
+        "diagnosis_short": "Knee osteoarthritis",
+        "start_date": "2026-09-21",
+        "total_duration_weeks": 4,
+        "post_discharge_cap_weeks": 2,
+        "post_discharge_note": "Continue at home"
+      },
+      "diet_plan": {
+        "tailored_for": [],
+        "recommended_foods": [],
+        "foods_to_avoid": [],
+        "supplements": [],
+        "additional_recommendations": []
+      },
+      "actions": {
+        "approve_button": "Approve",
+        "edit_button": "Edit",
+        "reject_button": "Reject"
+      },
+      "verdict": "proceed",
+      "phases": [
+        {
+          "phase_number": 1,
+          "phase_name": "Early",
+          "duration": "Week 1-4",
+          "goal": "Reduce pain",
+          "exercises": [
+            {
+              "name": "Seated knee extension",
+              "sets": 3,
+              "reps": 12,
+              "days_per_week": 5,
+              "dose_applicability": {
+                "sets": {
+                  "state": "stated"
+                },
+                "reps": {
+                  "state": "stated"
+                },
+                "hold_seconds": {
+                  "state": "not_applicable",
+                  "reason": "repetition_based"
+                },
+                "duration_minutes": {
+                  "state": "not_applicable",
+                  "reason": "repetition_based"
+                },
+                "rest_seconds": {
+                  "state": "not_stated_ok",
+                  "reason": "schema_optional"
+                },
+                "days_per_week": {
+                  "state": "stated"
+                },
+                "intensity": {
+                  "state": "not_stated_ok",
+                  "reason": "schema_optional"
+                },
+                "progression": {
+                  "state": "not_stated_ok",
+                  "reason": "schema_optional"
+                },
+                "regression": {
+                  "state": "not_stated_ok",
+                  "reason": "schema_optional"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "medication_schedule": [],
+      "drug_interactions": [],
+      "safety_alerts": [],
+      "__meta": {
+        "presentation": {
+          "contract_version": "clinical_master/1",
+          "scope": "plan_body",
+          "master_revision": "8b459a59f2166bb126791f02a30fd904ace4e53c2a6ab53761a648f4a8947b26",
+          "requested_language": "en",
+          "displayed_language": "en",
+          "requested_view_language": "en",
+          "view_state": "READY",
+          "requested_state": "READY",
+          "authority": "generated",
+          "available_languages": [
+            "en",
+            "ru",
+            "uz",
+            "uz-cyrl"
+          ],
+          "fallback": null,
+          "not_ready": null,
+          "locale_states": {
+            "en": "READY",
+            "ru": "READY",
+            "uz": "READY",
+            "uz-cyrl": "READY"
+          },
+          "plan_available": true,
+          "presentation_revision": "d478ba4c204648b8b130fd2f94ba9c8338685fbec01e943f319be0fee80d8e3f",
+          "editable": true,
+          "refresh": {
+            "eligible": false,
+            "reason": "NOT_CURRENT_DRAFT"
+          }
+        }
+      },
+      "output_language": "en"
+    },
+    "error_code": null,
+    "failure_class": null,
+    "outcome_kind": null,
+    "retryable": null,
+    "server_time": "2026-10-14T13:11:44.728377+00:00",
+    "error_detail": null,
+    "error_message": null,
+    "self_report": null,
+    "self_check": {
+      "contract_version": "job-self-check/2",
+      "consistent": true,
+      "violations": []
+    },
+    "created_at": "2026-10-14T13:11:43.902056+00:00",
+    "configuration_hold": null,
+    "wait": null,
+    "outcome": "draft_incomplete",
+    "generation_deadline_at": "2026-10-14T13:17:43.902056+00:00",
+    "started_at": null,
+    "completed_at": "2026-10-14T13:11:43.901379+00:00"
+  },
+  "activation_response": {
+    "status": 200,
+    "body": {
+      "job_id": "4f9eb2e781da47f0bbc2f6007c5b547b",
+      "plan_id": 1,
+      "patient_id": 42,
+      "status": "delivered",
+      "version_number": 1.0,
+      "reviewed_edit_count": 0,
+      "activated_edit_count": 0,
+      "approved_at": "2026-10-14T13:11:44.572861+00:00",
+      "delivered_at": "2026-10-14T13:11:44.583631+00:00",
+      "visibility_max_phase": 1,
+      "output_language": "en",
+      "replayed": true
+    }
+  },
+  "provenance": {
+    "backend_commit": "acf7f21982674812a8dd8a60ccf6678ddb635915",
+    "synthetic": true,
+    "producer_command": "python -m pytest tests/independence/test_export_safety_atomic_activation.py",
+    "source_sha256": {
+      "tests/independence/test_export_safety_atomic_activation.py": "9b391baa3fb6924447b1c761b443688aabc3c973fd699662e0168c39365805a2",
+      "tests/features/plan_generation/contract/scenarios.py": "2355a16877decec31e6475d05a65c67cc09f0f85909f9371f8ab96fea2d690cb",
+      "tests/features/plan_generation/contract/synthetic_presentations.py": "398858af2d0d6d2187230f55c9ede6e87b616539d935a943d05ff5e21d930bf0",
+      "tests/features/plan_generation/api/review_route_harness.py": "c4ffedf19308392bff20f4feaa8f4cc825dc9543c256980f3e5d7336b21bde9c",
+      "app/features/plan_generation/api/routes.py": "b02a02a33adb605fc510800dff2bf7904f05fc0990bb64c10beeff851203e344",
+      "app/features/plan_generation/application/activate_use_case.py": "bb391f2a32808e79b1ccec67f357c72b4ff68a73833a1a57f2034ce705003ab6",
+      "app/features/plan_generation/application/approval_use_case.py": "8e2324d02b213ec623956c0014ec8e968c7adf9b8091093adcb5552d20ed7b0b",
+      "app/features/plan_generation/infrastructure/activation_transaction.py": "c894af662bed21e8f6fcabebd183265851b21c2e54cbfd54f926812b6624ba13",
+      "app/features/plan_generation/infrastructure/plan_writer.py": "da00fccfc0b47e754055d17d94ee5d74481467e0ac981b618a19070de74c6d3b"
+    },
+    "captured_at": "2026-10-14T13:11:44.742708+00:00",
+    "owners": [
+      "SqlPlanWriter",
+      "SqlActivationTransaction"
+    ],
+    "provider_calls": 0
+  }
+}

@@ -1,0 +1,683 @@
+{
+ "source": {
+  "repository": "myrehab-frontend",
+  "commit": "17cfda73e3f1fe836001b12d3b1c661517085b15",
+  "files": [
+   "apps/web/src/locales/*.json",
+   "apps/web/src/lib/plan-escalations.ts",
+   "apps/web/src/lib/fact-categories.ts"
+  ]
+ },
+ "escalation": {
+  "plan_withheld": [
+   "escPlanWithheld",
+   "Plan withheld: {verdict}"
+  ],
+  "allergy_hit": [
+   "escAllergyHit",
+   "{n} allergy conflict(s) found"
+  ],
+  "pregnant": [
+   "escPregnant",
+   "Pregnancy requires clinician review"
+  ],
+  "caution_verdict": [
+   "escCautionVerdict",
+   "The pipeline returned a caution verdict"
+  ],
+  "block_ddi": [
+   "escBlockDdi",
+   "{n} blocking drug interaction(s)"
+  ],
+  "exercise_contraindication": [
+   "escExerciseContra",
+   "{n} exercise contraindication(s)"
+  ],
+  "invented_fraction_exceeded": [
+   "escInventedFraction",
+   "Too many exercises were generated outside the registry"
+  ],
+  "invented_without_video": [
+   "escInventedNoVideo",
+   "{n} generated exercise(s) have no demonstration video"
+  ],
+  "ungrounded_invention_withheld": [
+   "escUngroundedWithheld",
+   "{n} exercise(s) withheld for lack of evidence"
+  ],
+  "operated_side_mismatch": [
+   "escOperatedSide",
+   "The operated side does not match the case history"
+  ],
+  "fabricated_patient_data": [
+   "escFabricatedData",
+   "{n} patient value(s) could not be traced to the case history"
+  ],
+  "medication_omitted": [
+   "escMedicationOmitted",
+   "A medication from the case history is missing from the plan"
+  ],
+  "stopped_medication_scheduled": [
+   "escStoppedMedScheduled",
+   "A stopped medication is scheduled in the plan"
+  ],
+  "weight_bearing_exceeded": [
+   "escWeightBearing",
+   "The weight-bearing prescription exceeds what was authorised"
+  ],
+  "language_inconsistent": [
+   "escLanguageInconsistent",
+   "The plan mixes languages and needs review"
+  ],
+  "ai_generated_review_required": [
+   "escAiReviewRequired",
+   "AI-generated: clinician review required"
+  ],
+  "segmentation_fell_back": [
+   "escSegmentationFallback",
+   "Plan assembly fell back to a simpler strategy"
+  ],
+  "budget_exceeded": [
+   "escBudgetExceeded",
+   "The generation exceeded its compute budget"
+  ],
+  "clinical_context_requires_clinician_input": [
+   "escClinicalContextInput",
+   "{n} clinical context item(s) require clinician input"
+  ],
+  "case_claim_not_independently_entailed": [
+   "escClaimNotEntailed",
+   "{n} statement(s) about the case could not be confirmed independently from the case history"
+  ],
+  "evidence_source_without_pmids": [
+   "escEvidenceNoPmids",
+   "An evidence source carries no PubMed identifiers"
+  ],
+  "invalid_grounding_source": [
+   "escInvalidGrounding",
+   "A cited source is not a valid grounding source"
+  ],
+  "pmid_not_in_retrieved_passages": [
+   "escPmidNotRetrieved",
+   "A cited PubMed identifier was not among the retrieved passages"
+  ],
+  "provider_marked_unsupported": [
+   "escProviderUnsupported",
+   "The model marked part of its own output as unsupported"
+  ],
+  "unverifiable_claim_withheld": [
+   "escUnverifiableWithheld",
+   "{n} unverifiable claim(s) were withheld"
+  ],
+  "verifier_cited_undeclared_evidence": [
+   "escVerifierUndeclared",
+   "The verifier cited evidence that was not declared"
+  ],
+  "derived_channel_declared": [
+   "escDerivedChannel",
+   "A derived evidence channel was declared"
+  ],
+  "external_channel_not_declared": [
+   "escExternalChannel",
+   "An external evidence channel was used without being declared"
+  ],
+  "fact_source_quote": [
+   "escFactSourceQuote",
+   "A stated fact could not be matched to its source quote"
+  ],
+  "MODEL_PROPOSED_DISPOSITION": [
+   "escModelProposedDisposition",
+   "The model proposed a clinical disposition that a clinician must make"
+  ],
+  "record_case_conflict": [
+   "planWhyRecordConflict",
+   "The patient record and the case history describe different episodes."
+  ],
+  "pregnancy_unconfirmed": [
+   "planWhyPregnancy",
+   "Pregnancy status is unconfirmed for this patient."
+  ],
+  "acute_activation_review": [
+   "escAcuteActivationReview",
+   "Possible current acute condition flagged for doctor review"
+  ],
+  "safety_section_awaiting_doctor": [
+   "escSafetySectionAwaiting",
+   "{n} safety section(s) must be written or confirmed before approval"
+  ],
+  "plan_self_check_failed": [
+   "escPlanSelfCheckFailed",
+   "{n} plan self-check finding(s) need review"
+  ]
+ },
+ "verdict": {
+  "proceed": [
+   "planVerdictProceed",
+   "Proceed"
+  ],
+  "caution": [
+   "epTagCaution",
+   "Caution"
+  ],
+  "contraindicated": [
+   "planVerdictContra",
+   "Contraindicated"
+  ],
+  "insufficient_information": [
+   "planVerdictInsufficient",
+   "Insufficient information"
+  ],
+  "evidence_unavailable": [
+   "planAbstainEvidence",
+   "Required evidence is unavailable"
+  ]
+ },
+ "factCategory": {
+  "demographics": [
+   "planFactCat_demographics",
+   "Age and sex"
+  ],
+  "index_condition": [
+   "planCtx_diagnosis",
+   "Diagnosis"
+  ],
+  "comorbidity": [
+   "planCtx_comorbidity",
+   "Comorbidities"
+  ],
+  "past_problem": [
+   "planFactCat_pastProblem",
+   "Past conditions"
+  ],
+  "allergy": [
+   "planCtx_allergy",
+   "Allergies"
+  ],
+  "medication": [
+   "planCtx_medication",
+   "Medications"
+  ],
+  "immunization": [
+   "planFactCat_immunization",
+   "Immunizations"
+  ],
+  "diagnostic_result": [
+   "planCtx_investigation",
+   "Investigations and measurements"
+  ],
+  "vital_sign": [
+   "planFactCat_vitalSign",
+   "Vital signs"
+  ],
+  "procedure": [
+   "planCtx_procedure",
+   "Procedures and history"
+  ],
+  "medical_device": [
+   "planFactCat_medicalDevice",
+   "Medical devices and aids"
+  ],
+  "functional_status": [
+   "planCtx_function",
+   "Function and mobility"
+  ],
+  "alert": [
+   "planCtx_safety",
+   "Precautions and restrictions"
+  ],
+  "plan_of_care": [
+   "planFactCat_planOfCare",
+   "Care already planned"
+  ],
+  "patient_story": [
+   "planCtx_goal",
+   "Goals stated in the case"
+  ],
+  "social_history": [
+   "planCtx_social",
+   "Home and social context"
+  ],
+  "pregnancy": [
+   "planFactCat_pregnancy",
+   "Pregnancy"
+  ],
+  "advance_directive": [
+   "planFactCat_advanceDirective",
+   "Advance directives"
+  ],
+  "identifier": [
+   "planCtx_other",
+   "Other findings"
+  ]
+ },
+ "otherFacts": [
+  "planCtx_other",
+  "Other findings"
+ ],
+ "messages": {
+  "en": {
+   "epTagCaution": "Caution",
+   "escAiReviewRequired": "AI-generated: clinician review required",
+   "escAllergyHit": "{n} allergy conflict(s) found",
+   "escBlockDdi": "{n} blocking drug interaction(s)",
+   "escBudgetExceeded": "The generation exceeded its compute budget",
+   "escCautionVerdict": "The system returned a caution verdict",
+   "escExerciseContra": "{n} exercise contraindication(s)",
+   "escFabricatedData": "{n} patient value(s) could not be traced to the case history",
+   "escInventedFraction": "Too many exercises were generated outside the registry",
+   "escInventedNoVideo": "Generated exercises without a demonstration video: {n}",
+   "escLanguageInconsistent": "The plan mixes languages and needs review",
+   "escMedicationOmitted": "A medication from the case history is missing from the plan",
+   "escOperatedSide": "The operated side in the plan does not match the case",
+   "escPlanWithheld": "The exercise plan was withheld for a safety reason",
+   "escPregnant": "Pregnancy requires clinician review",
+   "escSegmentationFallback": "Plan assembly fell back to a simpler strategy",
+   "escStoppedMedScheduled": "A stopped medication is scheduled in the plan",
+   "escUngroundedWithheld": "{n} generated exercise(s) without grounding were withheld",
+   "escWeightBearing": "The weight-bearing prescription exceeds what was authorised",
+   "planAbstainEvidence": "Required evidence is unavailable",
+   "planVerdictContra": "Contraindicated",
+   "planVerdictInsufficient": "Insufficient information",
+   "planVerdictProceed": "Proceed",
+   "planWhyPregnancy": "Pregnancy status is unconfirmed for this patient.",
+   "planWhyRecordConflict": "The patient record and the case history describe different episodes.",
+   "escClaimNotEntailed": "{n} statement(s) about the case could not be confirmed independently from the case history",
+   "escEvidenceNoPmids": "An evidence source carries no PubMed identifiers",
+   "escInvalidGrounding": "A cited source is not a valid grounding source",
+   "escPmidNotRetrieved": "A cited PubMed identifier was not among the retrieved passages",
+   "escProviderUnsupported": "The model marked part of its own output as unsupported",
+   "escUnverifiableWithheld": "{n} unverifiable claim(s) were withheld",
+   "escVerifierUndeclared": "The verifier cited evidence that was not declared",
+   "escDerivedChannel": "A derived evidence channel was declared",
+   "escExternalChannel": "An external evidence channel was used without being declared",
+   "escFactSourceQuote": "A stated fact could not be matched to its source quote",
+   "escModelProposedDisposition": "The model proposed a clinical disposition that a clinician must make",
+   "finding.CLAIM_UNVERIFIED": "Independent verification could not confirm this statement. Decide whether it stays in the plan.",
+   "finding.REQUIRED_EVIDENCE_COVERAGE_GAP": "A required evidence question has no usable source. Decide on this gap before approving the plan.",
+   "finding.REQUIRED_EVIDENCE_NOT_SEARCHED": "A required evidence question was not searched because the search limit was reached. Decide on this gap before approving the plan.",
+   "finding.UNRESOLVED_INTAKE_COVERAGE": "The plan has no independently supported recommendation for a required need. Decide how the plan addresses it before approval.",
+   "finding.EXERCISE_DOSE_AWAITING_DOCTOR": "This exercise has no stated dose. Set or confirm the dose before approving the plan.",
+   "finding.AI_EXERCISE_REGISTRY_REVIEW": "This exercise is not from the internal exercise registry. Review it before approving the plan.",
+   "finding.VERIFICATION_DISSENT": "A second independent check did not support this item, although the first check did. Review it before approval.",
+   "finding.ACUTE_RISK_UNRESOLVED": "The case records a current acute concern that is not resolved. Patient activation waits for your decision.",
+   "finding.SOURCE_QUOTE_MISMATCH": "A fact's quotation did not match the case text, so the fact was not used. Check the original wording.",
+   "finding.SOURCE_PREPARATION_REDACTION": "Words after a patient label that might identify the patient were withheld from AI processing. Check the original case text for clinical information the plan lacks.",
+   "finding.VERIFIER_OMITTED_CLAIM": "Verification returned no verdict on this part, so it was removed from the plan. Check whether it needs your own wording.",
+   "finding.MEDICATION_IDENTITY_WITHHELD": "The medication and its dose and schedule were removed because its identity could not be retained. Review whether the plan still needs it.",
+   "finding.PATH_WITHHELD": "Verification withheld this part of the plan. Decide how to proceed.",
+   "finding.CLINICAL_SAFETY_REVIEW": "Clinical safety concerns require doctor review before patient delivery.",
+   "finding.DISCLOSURE_AWAITING_DOCTOR": "Confirm the stated missing information before approving the plan. Its wording was not independently verified in the plan language.",
+   "finding.CLINICAL_PROPOSAL_AWAITING_DOCTOR": "These proposals lack verified evidence. Review each one before sending the plan to the patient.",
+   "finding.EVIDENCE_RETRACTION_STATUS_LIMITED": "Retraction checks covered supplied publication metadata and the local registry only. Current worldwide status is unconfirmed; doctor review is required.",
+   "finding.SUPPLEMENTARY_SEARCHES_NOT_REQUESTED": "Only required evidence questions were searched. Supplementary searches were not performed.",
+   "finding.generic": "Verification recorded a finding on this plan. Decide how to proceed.",
+   "finding.FACT_SOURCE_QUOTE_ALIGNED": "A quotation from the case was matched to the exact wording of the source text; no number changed. Check that this fact reads as the record states it.",
+   "finding.FACT_SOURCE_QUOTE_INVALID": "A fact taken from the case did not quote the submitted text word for word, so it was not used. Check whether the plan needs it.",
+   "finding.UNVERIFIABLE_FACTS_WITHHELD": "A fact that could not be confirmed against the submitted text was left out, and the plan was written without it. Check that the plan does not depend on it.",
+   "finding.EVIDENCE_QUERIES_CAPPED": "Some evidence questions for this case were not searched because of the search limit. Check that the plan's main recommendations are supported.",
+   "finding.DECLARED_LANGUAGE_MISMATCH": "The plan was labelled with a different language from the one requested. Check that the plan reads in the patient's language.",
+   "finding.UNREPAIRABLE_CLAIMS_WITHHELD": "Verification rejected this part of the plan and it could not be repaired, so it was removed from the plan. Check whether the plan still needs it.",
+   "finding.TIMELINE_AWAITING_DOCTOR": "Verification did not accept the programme length from the sources, so it was kept as a proposal. Confirm or change it before approving.",
+   "finding.UNREPAIRED_CLAIMS_WITHHELD": "Verification rejected this part and the one correction could not fix it from the sources, so it was removed from the plan. Check whether it needs your own wording.",
+   "finding.REPAIRED_CLAIMS_NEED_DOCTOR_REVIEW": "This part was corrected automatically after verification rejected it, and was not verified again. Confirm the corrected text.",
+   "finding.UNVERIFIED_CLAIMS_WITHHELD": "Verification found no support for this part, so it was removed from the plan. Check whether it needs your own wording.",
+   "finding.WRONG_OUTPUT_SCRIPT_WITHHELD": "This text was still not in the plan language's alphabet after one correction, so it was left empty for you to write, or the exercise was removed. Write it before approving.",
+   "finding.SAFETY_SECTION_AWAITING_DOCTOR": "Verification did not support what was written in this safety section, so it was left empty for you to write. Write it before approving.",
+   "finding.UNDISCLOSED_EMPTY_SECTIONS": "This section is empty and the plan does not say why. Check whether this patient needs it.",
+   "finding.MIXED_SCRIPT_WORDS_REPAIRED": "Words that mixed Cyrillic and Latin letters were converted to one alphabet. Check that they read correctly.",
+   "finding.PRIVACY_RESIDUAL_IDENTIFIER": "A value that identifies the patient remained in the record after it was withheld. Check the case text and documents for identifiers.",
+   "finding.MODEL_PROPOSED_DISPOSITION": "The case assessment proposed holding or blocking this case. Read its stated reason and decide whether the plan may proceed.",
+   "finding.PRIVACY_FIELD_QUARANTINED": "Parts of the record were treated as identifying information and were not used. Check that the plan is not missing clinical facts from them.",
+   "finding.REQUIRED_FACT_MISSING": "A fact the clinical policy requires for this case is missing from the record. Check the case history before approving.",
+   "finding.FACT_CONTRADICTION": "The record contradicts itself on a fact the plan depends on. Check which value is correct.",
+   "finding.ACUTE_SIGNAL_PRESENT": "The record carries an acute warning sign that has not been ruled out. Confirm it has been assessed before rehabilitation starts.",
+   "finding.PRIVACY_FIELD_NOT_ALLOWED": "Part of the record may not be sent for plan generation under the privacy policy, so it was not used. Check whether the plan needs it.",
+   "finding.EVIDENCE_NOT_VERIFIED": "A citation could not be matched to the evidence retrieved for this case. Check the statement it supports.",
+   "finding.REGISTRY_ID_INVALID": "An exercise referred to an entry that is not in the exercise catalog. Check that exercise.",
+   "finding.FACT_SUPERSEDED_BY_CLINICIAN": "The record and a clinician's later entry disagree on a fact; the clinician's entry was used. Check that it is current.",
+   "finding.FACT_INTERNALLY_INCONSISTENT_SOURCE": "One source document disagrees with itself on a fact. Check which value the plan should use.",
+   "escClinicalContextInput": "{n} clinical context item(s) require clinician input",
+   "planCtx_diagnosis": "Diagnosis",
+   "planCtx_function": "Function and mobility",
+   "planCtx_comorbidity": "Comorbidities",
+   "planCtx_medication": "Medications",
+   "planCtx_allergy": "Allergies",
+   "planCtx_investigation": "Investigations and measurements",
+   "planCtx_procedure": "Procedures and history",
+   "planCtx_safety": "Precautions and restrictions",
+   "planCtx_goal": "Goals stated in the case",
+   "planCtx_social": "Home and social context",
+   "planCtx_other": "Other findings",
+   "finding.EXERCISE_AWAITING_DOCTOR": "This registry exercise was not independently supported as written and is delivered as a draft. Confirm it, edit it or remove it.",
+   "escAcuteActivationReview": "Possible current acute condition flagged for doctor review",
+   "escSafetySectionAwaiting": "{n} safety section(s) must be written or confirmed before approval",
+   "escPlanSelfCheckFailed": "{n} plan self-check finding(s) need review",
+   "planFactCat_demographics": "Age and sex",
+   "planFactCat_pastProblem": "Past conditions",
+   "planFactCat_immunization": "Immunizations",
+   "planFactCat_vitalSign": "Vital signs",
+   "planFactCat_medicalDevice": "Medical devices and aids",
+   "planFactCat_planOfCare": "Care already planned",
+   "planFactCat_pregnancy": "Pregnancy",
+   "planFactCat_advanceDirective": "Advance directives"
+  },
+  "ru": {
+   "epTagCaution": "Осторожность",
+   "escAiReviewRequired": "Создано ИИ: требуется проверка врача",
+   "escAllergyHit": "Найдено конфликтов с аллергией: {n}",
+   "escBlockDdi": "Блокирующих лекарственных взаимодействий: {n}",
+   "escBudgetExceeded": "Генерация превысила вычислительный бюджет",
+   "escCautionVerdict": "Система вернула вердикт «осторожность»",
+   "escExerciseContra": "Противопоказаний к упражнениям: {n}",
+   "escFabricatedData": "Значений пациента без подтверждения в истории: {n}",
+   "escInventedFraction": "Слишком много упражнений создано вне реестра",
+   "escInventedNoVideo": "Сгенерированных упражнений без видео: {n}",
+   "escLanguageInconsistent": "План содержит смешение языков и требует проверки",
+   "escMedicationOmitted": "В плане отсутствует препарат из истории болезни",
+   "escOperatedSide": "Оперированная сторона в плане не совпадает со случаем",
+   "escPlanWithheld": "План упражнений удержан по соображениям безопасности",
+   "escPregnant": "Беременность требует врачебной проверки",
+   "escSegmentationFallback": "Сборка плана перешла на упрощённую стратегию",
+   "escStoppedMedScheduled": "В плане назначен отменённый препарат",
+   "escUngroundedWithheld": "Удержано сгенерированных упражнений без обоснования: {n}",
+   "escWeightBearing": "Назначенная нагрузка превышает разрешённую",
+   "planAbstainEvidence": "Необходимые доказательства недоступны",
+   "planVerdictContra": "Противопоказано",
+   "planVerdictInsufficient": "Недостаточно данных",
+   "planVerdictProceed": "Продолжать",
+   "planWhyPregnancy": "Статус беременности у пациентки не подтверждён.",
+   "planWhyRecordConflict": "Карта пациента и история болезни описывают разные случаи.",
+   "escClaimNotEntailed": "Утверждений о случае, не подтверждённых независимо по анамнезу: {n}",
+   "escEvidenceNoPmids": "Источник доказательств не содержит идентификаторов PubMed",
+   "escInvalidGrounding": "Процитированный источник не является допустимым обоснованием",
+   "escPmidNotRetrieved": "Процитированный идентификатор PubMed отсутствует среди найденных фрагментов",
+   "escProviderUnsupported": "Модель пометила часть своего вывода как необоснованную",
+   "escUnverifiableWithheld": "Удержано непроверяемых утверждений: {n}",
+   "escVerifierUndeclared": "Верификатор сослался на незаявленные доказательства",
+   "escDerivedChannel": "Заявлен производный канал доказательств",
+   "escExternalChannel": "Внешний канал доказательств использован без заявления",
+   "escFactSourceQuote": "Указанный факт не удалось сопоставить с цитатой источника",
+   "escModelProposedDisposition": "Модель предложила клиническое решение, которое должен принять врач",
+   "finding.CLAIM_UNVERIFIED": "Независимая проверка не смогла подтвердить это утверждение. Решите, остаётся ли оно в плане.",
+   "finding.REQUIRED_EVIDENCE_COVERAGE_GAP": "Для обязательного вопроса доказательной базы нет пригодного источника. Примите решение по этому пробелу до утверждения плана.",
+   "finding.REQUIRED_EVIDENCE_NOT_SEARCHED": "Поиск по обязательному вопросу доказательной базы не выполнялся, так как достигнут лимит поиска. Примите решение по этому пробелу до утверждения плана.",
+   "finding.UNRESOLVED_INTAKE_COVERAGE": "В плане нет независимо подтверждённой рекомендации по обязательной потребности. Решите, как план её учитывает, до утверждения.",
+   "finding.EXERCISE_DOSE_AWAITING_DOCTOR": "Для этого упражнения не указана дозировка. Укажите или подтвердите её до утверждения плана.",
+   "finding.AI_EXERCISE_REGISTRY_REVIEW": "Это упражнение не из внутреннего реестра упражнений. Проверьте его до утверждения плана.",
+   "finding.VERIFICATION_DISSENT": "Повторная независимая проверка не подтвердила этот пункт, хотя первая проверка его подтвердила. Проверьте его до утверждения.",
+   "finding.ACUTE_RISK_UNRESOLVED": "В истории болезни отмечено текущее острое состояние, которое не разрешено. Активация для пациента ожидает вашего решения.",
+   "finding.SOURCE_QUOTE_MISMATCH": "Цитата факта не совпала с текстом истории болезни, поэтому факт не использован. Проверьте исходную формулировку.",
+   "finding.SOURCE_PREPARATION_REDACTION": "Слова после метки пациента, которые могли бы его идентифицировать, не передавались ИИ. Проверьте исходный текст на клиническую информацию, которой нет в плане.",
+   "finding.VERIFIER_OMITTED_CLAIM": "Проверка не вынесла заключения по этой части, поэтому она удалена из плана. Проверьте, нужна ли здесь ваша собственная формулировка.",
+   "finding.MEDICATION_IDENTITY_WITHHELD": "Препарат, его дозировка и схема приёма удалены, поскольку не удалось сохранить его наименование. Проверьте, нужен ли он в плане.",
+   "finding.PATH_WITHHELD": "Проверка изъяла эту часть плана. Решите, как действовать дальше.",
+   "finding.CLINICAL_SAFETY_REVIEW": "Клинические вопросы безопасности требуют проверки врача перед передачей плана пациенту.",
+   "finding.DISCLOSURE_AWAITING_DOCTOR": "Подтвердите указанные недостающие сведения перед утверждением плана. Их формулировка на языке плана не прошла независимую проверку.",
+   "finding.CLINICAL_PROPOSAL_AWAITING_DOCTOR": "Эти предложения не подтверждены проверенными доказательствами. Рассмотрите каждое перед отправкой плана пациенту.",
+   "finding.EVIDENCE_RETRACTION_STATUS_LIMITED": "Проверка отзыва публикаций охватывала только предоставленные метаданные и локальный реестр. Актуальный статус во всём мире не подтверждён; требуется проверка врача.",
+   "finding.SUPPLEMENTARY_SEARCHES_NOT_REQUESTED": "Поиск выполнен только по необходимым вопросам доказательной базы. Дополнительные поиски не проводились.",
+   "finding.generic": "Проверка зафиксировала замечание к этому плану. Решите, как действовать дальше.",
+   "finding.FACT_SOURCE_QUOTE_ALIGNED": "Цитата из случая сопоставлена с точной формулировкой исходного текста; ни одно число не изменилось. Проверьте, что этот факт соответствует записи.",
+   "finding.FACT_SOURCE_QUOTE_INVALID": "Факт, взятый из случая, не цитировал отправленный текст дословно, поэтому не использовался. Проверьте, нужен ли он плану.",
+   "finding.UNVERIFIABLE_FACTS_WITHHELD": "Факт, который не удалось подтвердить по отправленному тексту, исключён, и план составлен без него. Проверьте, что план от него не зависит.",
+   "finding.EVIDENCE_QUERIES_CAPPED": "Часть вопросов по доказательствам для этого случая не искалась из-за ограничения поиска. Проверьте, что основные рекомендации плана подкреплены.",
+   "finding.DECLARED_LANGUAGE_MISMATCH": "План был помечен другим языком, чем запрошенный. Проверьте, что план написан на языке пациента.",
+   "finding.UNREPAIRABLE_CLAIMS_WITHHELD": "Проверка отклонила эту часть плана, и её не удалось исправить, поэтому она удалена из плана. Проверьте, нужна ли она плану.",
+   "finding.TIMELINE_AWAITING_DOCTOR": "Проверка не приняла длительность программы по источникам, поэтому она сохранена как предложение. Подтвердите или измените её перед утверждением.",
+   "finding.UNREPAIRED_CLAIMS_WITHHELD": "Проверка отклонила эту часть, и единственное исправление не смогло устранить ошибку по источникам, поэтому она удалена из плана. Проверьте, нужна ли здесь ваша собственная формулировка.",
+   "finding.REPAIRED_CLAIMS_NEED_DOCTOR_REVIEW": "Эта часть исправлена автоматически после отклонения проверкой и повторно не проверялась. Подтвердите исправленный текст.",
+   "finding.UNVERIFIED_CLAIMS_WITHHELD": "Проверка не нашла подтверждения этой части, поэтому она удалена из плана. Проверьте, нужна ли здесь ваша собственная формулировка.",
+   "finding.WRONG_OUTPUT_SCRIPT_WITHHELD": "Этот текст и после одного исправления был не в алфавите языка плана, поэтому оставлен пустым для вас, или упражнение удалено. Заполните его перед одобрением.",
+   "finding.SAFETY_SECTION_AWAITING_DOCTOR": "Проверка не подтвердила написанное в этом разделе безопасности, поэтому он оставлен пустым, чтобы его написали вы. Заполните его перед одобрением.",
+   "finding.UNDISCLOSED_EMPTY_SECTIONS": "Этот раздел пуст, и план не объясняет почему. Проверьте, нужен ли он этому пациенту.",
+   "finding.MIXED_SCRIPT_WORDS_REPAIRED": "Слова, в которых смешались кириллица и латиница, приведены к одному алфавиту. Проверьте, что они читаются правильно.",
+   "finding.PRIVACY_RESIDUAL_IDENTIFIER": "После исключения в записи осталось значение, позволяющее установить личность пациента. Проверьте текст случая и документы на наличие идентификаторов.",
+   "finding.MODEL_PROPOSED_DISPOSITION": "Оценка случая предложила приостановить или заблокировать этот случай. Прочитайте указанную причину и решите, можно ли продолжать план.",
+   "finding.PRIVACY_FIELD_QUARANTINED": "Части записи отнесены к идентифицирующим данным и не использовались. Проверьте, не упущены ли в плане клинические факты из них.",
+   "finding.REQUIRED_FACT_MISSING": "В записи отсутствует факт, который клинические правила требуют для этого случая. Проверьте историю болезни перед одобрением.",
+   "finding.FACT_CONTRADICTION": "Запись противоречит сама себе в факте, от которого зависит план. Проверьте, какое значение верно.",
+   "finding.ACUTE_SIGNAL_PRESENT": "В записи есть острый тревожный признак, который не исключён. Подтвердите, что он оценён, прежде чем начинать реабилитацию.",
+   "finding.PRIVACY_FIELD_NOT_ALLOWED": "Часть записи по правилам конфиденциальности нельзя передавать для создания плана, поэтому она не использовалась. Проверьте, нужна ли она плану.",
+   "finding.EVIDENCE_NOT_VERIFIED": "Ссылку не удалось сопоставить с доказательствами, найденными для этого случая. Проверьте утверждение, которое она подкрепляет.",
+   "finding.REGISTRY_ID_INVALID": "Упражнение ссылается на запись, которой нет в каталоге упражнений. Проверьте это упражнение.",
+   "finding.FACT_SUPERSEDED_BY_CLINICIAN": "Запись и более поздняя запись врача расходятся в факте; использована запись врача. Проверьте, что она актуальна.",
+   "finding.FACT_INTERNALLY_INCONSISTENT_SOURCE": "Один исходный документ противоречит сам себе в факте. Проверьте, какое значение должен использовать план.",
+   "escClinicalContextInput": "{n} пункт(а) клинического контекста требуют данных от врача",
+   "planCtx_diagnosis": "Диагноз",
+   "planCtx_function": "Функция и мобильность",
+   "planCtx_comorbidity": "Сопутствующие заболевания",
+   "planCtx_medication": "Лекарства",
+   "planCtx_allergy": "Аллергии",
+   "planCtx_investigation": "Обследования и измерения",
+   "planCtx_procedure": "Процедуры и анамнез",
+   "planCtx_safety": "Меры предосторожности и ограничения",
+   "planCtx_goal": "Цели, указанные в истории болезни",
+   "planCtx_social": "Быт и социальные условия",
+   "planCtx_other": "Другие данные",
+   "finding.EXERCISE_AWAITING_DOCTOR": "Это упражнение из реестра не получило независимого подтверждения в текущей формулировке и передано как черновик. Подтвердите, измените или удалите его.",
+   "escAcuteActivationReview": "Отмечено возможное текущее острое состояние для проверки врачом",
+   "escSafetySectionAwaiting": "Разделы безопасности ({n}) нужно заполнить или подтвердить до утверждения",
+   "escPlanSelfCheckFailed": "Замечания самопроверки плана ({n}) требуют проверки",
+   "planFactCat_demographics": "Возраст и пол",
+   "planFactCat_pastProblem": "Перенесённые заболевания",
+   "planFactCat_immunization": "Прививки",
+   "planFactCat_vitalSign": "Показатели жизнедеятельности",
+   "planFactCat_medicalDevice": "Медицинские изделия и средства опоры",
+   "planFactCat_planOfCare": "Уже назначенное лечение",
+   "planFactCat_pregnancy": "Беременность",
+   "planFactCat_advanceDirective": "Предварительные распоряжения"
+  },
+  "uz": {
+   "epTagCaution": "Diqqat",
+   "escAiReviewRequired": "SI tomonidan yaratilgan: shifokor tekshiruvi zarur",
+   "escAllergyHit": "{n} ta allergiya ziddiyati topildi",
+   "escBlockDdi": "{n} ta bloklovchi dori oʻzaro taʼsiri",
+   "escBudgetExceeded": "Yaratish hisoblash byudjetidan oshdi",
+   "escCautionVerdict": "Tizim ehtiyot choralari xulosasini qaytardi",
+   "escExerciseContra": "{n} ta mashq uchun qarshi koʻrsatma",
+   "escFabricatedData": "{n} ta bemor qiymati kasallik tarixida tasdiqlanmadi",
+   "escInventedFraction": "Reyestrdan tashqari juda koʻp mashq yaratilgan",
+   "escInventedNoVideo": "{n} ta yaratilgan mashqda namoyish videosi yoʻq",
+   "escLanguageInconsistent": "Reja tillari aralashgan, tekshirish kerak",
+   "escMedicationOmitted": "Kasallik tarixidagi dori rejada yoʻq",
+   "escOperatedSide": "Rejadagi operatsiya qilingan tomon holatga mos kelmaydi",
+   "escPlanWithheld": "Mashqlar rejasi xavfsizlik sababli ushlab qolindi",
+   "escPregnant": "Homiladorlik shifokor tekshiruvini talab qiladi",
+   "escSegmentationFallback": "Reja yigʻilishi soddaroq usulga oʻtdi",
+   "escStoppedMedScheduled": "Bekor qilingan dori rejaga kiritilgan",
+   "escUngroundedWithheld": "Asossiz yaratilgan {n} ta mashq ushlab qolindi",
+   "escWeightBearing": "Belgilangan yuklama ruxsat etilganidan oshadi",
+   "planAbstainEvidence": "Zarur dalillar mavjud emas",
+   "planVerdictContra": "Qarshi koʻrsatilgan",
+   "planVerdictInsufficient": "Maʼlumot yetarli emas",
+   "planVerdictProceed": "Davom etish",
+   "planWhyPregnancy": "Bemorning homiladorlik holati tasdiqlanmagan.",
+   "planWhyRecordConflict": "Bemor kartasi va kasallik tarixi turli holatlarni tasvirlaydi.",
+   "escClaimNotEntailed": "Holat haqidagi {n} ta bayonotni anamnezdan mustaqil tasdiqlab boʻlmadi",
+   "escEvidenceNoPmids": "Dalil manbasida PubMed identifikatorlari yoʻq",
+   "escInvalidGrounding": "Keltirilgan manba yaroqli asos manbasi emas",
+   "escPmidNotRetrieved": "Keltirilgan PubMed identifikatori topilgan parchalar orasida yoʻq",
+   "escProviderUnsupported": "Model oʻz natijasining bir qismini asossiz deb belgiladi",
+   "escUnverifiableWithheld": "Tekshirib boʻlmaydigan {n} ta daʼvo ushlab qolindi",
+   "escVerifierUndeclared": "Tekshiruvchi eʼlon qilinmagan dalilga tayandi",
+   "escDerivedChannel": "Hosila dalil kanali eʼlon qilindi",
+   "escExternalChannel": "Tashqi dalil kanali eʼlon qilinmasdan ishlatildi",
+   "escFactSourceQuote": "Koʻrsatilgan faktni manba iqtibosiga moslab boʻlmadi",
+   "escModelProposedDisposition": "Model shifokor qabul qilishi kerak boʻlgan klinik qarorni taklif qildi",
+   "finding.CLAIM_UNVERIFIED": "Mustaqil tekshiruv bu bayonotni tasdiqlay olmadi. U rejada qolishini hal qiling.",
+   "finding.REQUIRED_EVIDENCE_COVERAGE_GAP": "Majburiy dalil savoli uchun yaroqli manba topilmadi. Rejani tasdiqlashdan oldin bu boʻshliq boʻyicha qaror qabul qiling.",
+   "finding.REQUIRED_EVIDENCE_NOT_SEARCHED": "Qidiruv chegarasiga yetilgani sababli majburiy dalil savoli boʻyicha qidiruv oʻtkazilmadi. Rejani tasdiqlashdan oldin bu boʻshliq boʻyicha qaror qabul qiling.",
+   "finding.UNRESOLVED_INTAKE_COVERAGE": "Rejada majburiy ehtiyoj boʻyicha mustaqil tasdiqlangan tavsiya yoʻq. Tasdiqlashdan oldin reja unga qanday javob berishini hal qiling.",
+   "finding.EXERCISE_DOSE_AWAITING_DOCTOR": "Bu mashq uchun dozalash koʻrsatilmagan. Rejani tasdiqlashdan oldin uni belgilang yoki tasdiqlang.",
+   "finding.AI_EXERCISE_REGISTRY_REVIEW": "Bu mashq ichki mashqlar reyestridan emas. Rejani tasdiqlashdan oldin uni tekshiring.",
+   "finding.VERIFICATION_DISSENT": "Takroriy mustaqil tekshiruv bu bandni tasdiqlamadi, garchi birinchi tekshiruv uni tasdiqlagan boʻlsa ham. Tasdiqlashdan oldin uni tekshiring.",
+   "finding.ACUTE_RISK_UNRESOLVED": "Kasallik tarixida hal qilinmagan joriy oʻtkir holat qayd etilgan. Bemor uchun faollashtirish sizning qaroringizni kutmoqda.",
+   "finding.SOURCE_QUOTE_MISMATCH": "Faktning iqtibosi holat matniga mos kelmadi, shuning uchun fakt ishlatilmadi. Asl ifodani tekshiring.",
+   "finding.SOURCE_PREPARATION_REDACTION": "Bemor belgisidan keyingi, uni tanitishi mumkin boʻlgan soʻzlar sunʼiy intellektga yuborilmadi. Rejada yetishmayotgan klinik maʼlumot uchun asl holat matnini tekshiring.",
+   "finding.VERIFIER_OMITTED_CLAIM": "Tekshiruv bu qism boʻyicha xulosa bermadi, shuning uchun u rejadan olib tashlandi. Bu yerda oʻz ifodangiz kerakmi, tekshiring.",
+   "finding.MEDICATION_IDENTITY_WITHHELD": "Dori nomini saqlab bo‘lmagani uchun dori, uning dozasi va qabul qilish jadvali olib tashlandi. Rejada unga ehtiyoj borligini tekshiring.",
+   "finding.PATH_WITHHELD": "Tekshiruv rejaning bu qismini chiqarib tashladi. Qanday davom etishni hal qiling.",
+   "finding.CLINICAL_SAFETY_REVIEW": "Klinik xavfsizlik masalalari rejani bemorga yuborishdan oldin shifokor tekshiruvini talab qiladi.",
+   "finding.DISCLOSURE_AWAITING_DOCTOR": "Rejani tasdiqlashdan oldin koʻrsatilgan yetishmayotgan maʼlumotlarni tasdiqlang. Ularning reja tilidagi ifodasi mustaqil tekshirilmagan.",
+   "finding.CLINICAL_PROPOSAL_AWAITING_DOCTOR": "Bu takliflar tekshirilgan dalillar bilan tasdiqlanmagan. Rejani bemorga yuborishdan oldin har birini koʻrib chiqing.",
+   "finding.EVIDENCE_RETRACTION_STATUS_LIMITED": "Maqolalarning qaytarib olinishi faqat taqdim etilgan metamaʼlumotlar va mahalliy reyestr boʻyicha tekshirildi. Dunyo boʻyicha joriy holat tasdiqlanmagan; shifokor tekshiruvi zarur.",
+   "finding.SUPPLEMENTARY_SEARCHES_NOT_REQUESTED": "Faqat zarur dalil savollari boʻyicha qidiruv bajarildi. Qoʻshimcha qidiruvlar oʻtkazilmadi.",
+   "finding.generic": "Tekshiruv bu reja boʻyicha topilma qayd etdi. Qanday davom etishni hal qiling.",
+   "finding.FACT_SOURCE_QUOTE_ALIGNED": "Holatdan olingan iqtibos manba matnining aniq ifodasiga moslashtirildi; birorta raqam oʻzgarmadi. Bu fakt yozuvdagidek oʻqilishini tekshiring.",
+   "finding.FACT_SOURCE_QUOTE_INVALID": "Holatdan olingan fakt yuborilgan matnni soʻzma-soʻz keltirmadi, shuning uchun ishlatilmadi. Reja unga muhtojmi, tekshiring.",
+   "finding.UNVERIFIABLE_FACTS_WITHHELD": "Yuborilgan matn boʻyicha tasdiqlab boʻlmagan fakt chiqarib tashlandi va reja usiz tuzildi. Reja unga bogʻliq emasligini tekshiring.",
+   "finding.EVIDENCE_QUERIES_CAPPED": "Qidiruv chegarasi sababli bu holat boʻyicha dalillarga oid ayrim savollar qidirilmadi. Rejaning asosiy tavsiyalari asoslanganini tekshiring.",
+   "finding.DECLARED_LANGUAGE_MISMATCH": "Reja soʻralgan tildan boshqa til bilan belgilangan edi. Reja bemor tilida yozilganini tekshiring.",
+   "finding.UNREPAIRABLE_CLAIMS_WITHHELD": "Tekshiruv rejaning bu qismini rad etdi va uni tuzatib boʻlmadi, shuning uchun u rejadan olib tashlandi. Reja unga hali ham muhtojmi, tekshiring.",
+   "finding.TIMELINE_AWAITING_DOCTOR": "Tekshiruv dastur davomiyligini manbalar asosida qabul qilmadi, shuning uchun u taklif sifatida saqlandi. Tasdiqlashdan oldin uni tasdiqlang yoki oʻzgartiring.",
+   "finding.UNREPAIRED_CLAIMS_WITHHELD": "Tekshiruv bu qismni rad etdi va yagona tuzatish uni manbalar asosida toʻgʻrilay olmadi, shuning uchun u rejadan olib tashlandi. Bu yerda oʻz ifodangiz kerakmi, tekshiring.",
+   "finding.REPAIRED_CLAIMS_NEED_DOCTOR_REVIEW": "Bu qism tekshiruv rad etganidan keyin avtomatik tuzatildi va qayta tekshirilmadi. Tuzatilgan matnni tasdiqlang.",
+   "finding.UNVERIFIED_CLAIMS_WITHHELD": "Tekshiruv bu qism uchun tasdiq topmadi, shuning uchun u rejadan olib tashlandi. Bu yerda oʻz ifodangiz kerakmi, tekshiring.",
+   "finding.WRONG_OUTPUT_SCRIPT_WITHHELD": "Bu matn bitta tuzatishdan keyin ham reja tilining alifbosida emas edi, shuning uchun siz yozishingiz uchun boʻsh qoldirildi yoki mashq olib tashlandi. Tasdiqlashdan oldin uni yozing.",
+   "finding.SAFETY_SECTION_AWAITING_DOCTOR": "Tekshiruv bu xavfsizlik boʻlimida yozilganini tasdiqlamadi, shuning uchun u siz yozishingiz uchun boʻsh qoldirildi. Tasdiqlashdan oldin uni yozing.",
+   "finding.UNDISCLOSED_EMPTY_SECTIONS": "Bu boʻlim boʻsh va reja buning sababini aytmaydi. Bu bemorga u kerakmi, tekshiring.",
+   "finding.MIXED_SCRIPT_WORDS_REPAIRED": "Kirill va lotin harflari aralashgan soʻzlar bitta alifboga keltirildi. Ular toʻgʻri oʻqilishini tekshiring.",
+   "finding.PRIVACY_RESIDUAL_IDENTIFIER": "Chiqarib tashlangandan keyin ham yozuvda bemorni aniqlab beradigan qiymat qoldi. Holat matni va hujjatlarda identifikatorlar bor-yoʻqligini tekshiring.",
+   "finding.MODEL_PROPOSED_DISPOSITION": "Holatni baholash bu holatni toʻxtatib turish yoki bloklashni taklif qildi. Koʻrsatilgan sababni oʻqing va reja davom etishi mumkinmi, hal qiling.",
+   "finding.PRIVACY_FIELD_QUARANTINED": "Yozuvning ayrim qismlari shaxsni aniqlovchi maʼlumot deb hisoblanib, ishlatilmadi. Rejada ulardagi klinik faktlar tushib qolmaganini tekshiring.",
+   "finding.REQUIRED_FACT_MISSING": "Klinik qoidalar bu holat uchun talab qiladigan fakt yozuvda yoʻq. Tasdiqlashdan oldin kasallik tarixini tekshiring.",
+   "finding.FACT_CONTRADICTION": "Yozuv reja bogʻliq boʻlgan faktda oʻziga zid. Qaysi qiymat toʻgʻri ekanini tekshiring.",
+   "finding.ACUTE_SIGNAL_PRESENT": "Yozuvda istisno qilinmagan oʻtkir ogohlantiruvchi belgi bor. Reabilitatsiya boshlanishidan oldin u baholanganini tasdiqlang.",
+   "finding.PRIVACY_FIELD_NOT_ALLOWED": "Maxfiylik qoidalariga koʻra yozuvning bir qismini reja yaratish uchun yuborib boʻlmaydi, shuning uchun u ishlatilmadi. Reja unga muhtojmi, tekshiring.",
+   "finding.EVIDENCE_NOT_VERIFIED": "Havolani bu holat uchun topilgan dalillar bilan moslashtirib boʻlmadi. U asoslayotgan bayonotni tekshiring.",
+   "finding.REGISTRY_ID_INVALID": "Mashq mashqlar katalogida yoʻq yozuvga ishora qiladi. Bu mashqni tekshiring.",
+   "finding.FACT_SUPERSEDED_BY_CLINICIAN": "Yozuv va shifokorning keyingi yozuvi faktda farq qiladi; shifokor yozuvi ishlatildi. U dolzarb ekanini tekshiring.",
+   "finding.FACT_INTERNALLY_INCONSISTENT_SOURCE": "Bitta manba hujjati faktda oʻziga zid. Reja qaysi qiymatdan foydalanishi kerakligini tekshiring.",
+   "escClinicalContextInput": "{n} klinik kontekst bandi boʻyicha shifokor maʼlumoti kerak",
+   "planCtx_diagnosis": "Tashxis",
+   "planCtx_function": "Funksiya va harakatchanlik",
+   "planCtx_comorbidity": "Hamroh kasalliklar",
+   "planCtx_medication": "Dori-darmonlar",
+   "planCtx_allergy": "Allergiyalar",
+   "planCtx_investigation": "Tekshiruvlar va oʻlchovlar",
+   "planCtx_procedure": "Muolajalar va anamnez",
+   "planCtx_safety": "Ehtiyot choralari va cheklovlar",
+   "planCtx_goal": "Kasallik tarixida koʻrsatilgan maqsadlar",
+   "planCtx_social": "Uy va ijtimoiy sharoit",
+   "planCtx_other": "Boshqa maʼlumotlar",
+   "finding.EXERCISE_AWAITING_DOCTOR": "Reyestrdagi bu mashq yozilganidek mustaqil tasdiqlanmadi va qoralama sifatida yetkazildi. Uni tasdiqlang, tahrirlang yoki olib tashlang.",
+   "escAcuteActivationReview": "Shifokor koʻrigi uchun hozirgi oʻtkir holat ehtimoli belgilangan",
+   "escSafetySectionAwaiting": "{n} ta xavfsizlik boʻlimi tasdiqlashdan oldin yozilishi yoki tasdiqlanishi kerak",
+   "escPlanSelfCheckFailed": "{n} ta reja oʻz-oʻzini tekshirish natijasi koʻrib chiqilishi kerak",
+   "planFactCat_demographics": "Yosh va jins",
+   "planFactCat_pastProblem": "Oʻtkazilgan kasalliklar",
+   "planFactCat_immunization": "Emlashlar",
+   "planFactCat_vitalSign": "Hayotiy koʻrsatkichlar",
+   "planFactCat_medicalDevice": "Tibbiy buyumlar va yordamchi vositalar",
+   "planFactCat_planOfCare": "Allaqachon rejalashtirilgan davolash",
+   "planFactCat_pregnancy": "Homiladorlik",
+   "planFactCat_advanceDirective": "Oldindan berilgan koʻrsatmalar"
+  },
+  "uz-Cyrl": {
+   "epTagCaution": "Диққат",
+   "escAiReviewRequired": "СИ томонидан яратилган: шифокор текшируви зарур",
+   "escAllergyHit": "{n} та аллергия зиддияти топилди",
+   "escBlockDdi": "{n} та блокловчи дори ўзаро таъсири",
+   "escBudgetExceeded": "Яратиш ҳисоблаш бюджетидан ошди",
+   "escCautionVerdict": "Тизим эҳтиёт чоралари хулосасини қайтарди",
+   "escExerciseContra": "{n} та машқ учун қарши кўрсатма",
+   "escFabricatedData": "{n} та бемор қиймати касаллик тарихида тасдиқланмади",
+   "escInventedFraction": "Реестрдан ташқари жуда кўп машқ яратилган",
+   "escInventedNoVideo": "{n} та яратилган машқда намойиш видеоси йўқ",
+   "escLanguageInconsistent": "Режа тиллари аралашган, текшириш керак",
+   "escMedicationOmitted": "Касаллик тарихидаги дори режада йўқ",
+   "escOperatedSide": "Режадаги операция қилинган томон ҳолатга мос келмайди",
+   "escPlanWithheld": "Машқлар режаси хавфсизлик сабабли ушлаб қолинди",
+   "escPregnant": "Ҳомиладорлик шифокор текширувини талаб қилади",
+   "escSegmentationFallback": "Режа йиғилиши соддароқ усулга ўтди",
+   "escStoppedMedScheduled": "Бекор қилинган дори режага киритилган",
+   "escUngroundedWithheld": "Асоссиз яратилган {n} та машқ ушлаб қолинди",
+   "escWeightBearing": "Белгиланган юклама рухсат этилганидан ошади",
+   "planAbstainEvidence": "Зарур далиллар мавжуд эмас",
+   "planVerdictContra": "Қарши кўрсатилган",
+   "planVerdictInsufficient": "Маълумот етарли эмас",
+   "planVerdictProceed": "Давом этиш",
+   "planWhyPregnancy": "Беморнинг ҳомиладорлик ҳолати тасдиқланмаган.",
+   "planWhyRecordConflict": "Бемор картаси ва касаллик тарихи турли ҳолатларни тасвирлайди.",
+   "escClaimNotEntailed": "Ҳолат ҳақидаги {n} та баёнотни анамнездан мустақил тасдиқлаб бўлмади",
+   "escEvidenceNoPmids": "Далил манбасида PubMed идентификаторлари йўқ",
+   "escInvalidGrounding": "Келтирилган манба яроқли асос манбаси эмас",
+   "escPmidNotRetrieved": "Келтирилган PubMed идентификатори топилган парчалар орасида йўқ",
+   "escProviderUnsupported": "Модел ўз натижасининг бир қисмини асоссиз деб белгилади",
+   "escUnverifiableWithheld": "Текшириб бўлмайдиган {n} та даъво ушлаб қолинди",
+   "escVerifierUndeclared": "Текширувчи эълон қилинмаган далилга таянди",
+   "escDerivedChannel": "Ҳосила далил канали эълон қилинди",
+   "escExternalChannel": "Ташқи далил канали эълон қилинмасдан ишлатилди",
+   "escFactSourceQuote": "Кўрсатилган фактни манба иқтибосига мослаб бўлмади",
+   "escModelProposedDisposition": "Модел шифокор қабул қилиши керак бўлган клиник қарорни таклиф қилди",
+   "finding.CLAIM_UNVERIFIED": "Мустақил текширув бу баёнотни тасдиқлай олмади. У режада қолишини ҳал қилинг.",
+   "finding.REQUIRED_EVIDENCE_COVERAGE_GAP": "Мажбурий далил саволи учун яроқли манба топилмади. Режани тасдиқлашдан олдин бу бўшлиқ бўйича қарор қабул қилинг.",
+   "finding.REQUIRED_EVIDENCE_NOT_SEARCHED": "Қидирув чегарасига етилгани сабабли мажбурий далил саволи бўйича қидирув ўтказилмади. Режани тасдиқлашдан олдин бу бўшлиқ бўйича қарор қабул қилинг.",
+   "finding.UNRESOLVED_INTAKE_COVERAGE": "Режада мажбурий эҳтиёж бўйича мустақил тасдиқланган тавсия йўқ. Тасдиқлашдан олдин режа унга қандай жавоб беришини ҳал қилинг.",
+   "finding.EXERCISE_DOSE_AWAITING_DOCTOR": "Бу машқ учун дозалаш кўрсатилмаган. Режани тасдиқлашдан олдин уни белгиланг ёки тасдиқланг.",
+   "finding.AI_EXERCISE_REGISTRY_REVIEW": "Бу машқ ички машқлар реестридан эмас. Режани тасдиқлашдан олдин уни текширинг.",
+   "finding.VERIFICATION_DISSENT": "Такрорий мустақил текширув бу бандни тасдиқламади, гарчи биринчи текширув уни тасдиқлаган бўлса ҳам. Тасдиқлашдан олдин уни текширинг.",
+   "finding.ACUTE_RISK_UNRESOLVED": "Касаллик тарихида ҳал қилинмаган жорий ўткир ҳолат қайд этилган. Бемор учун фаоллаштириш сизнинг қарорингизни кутмоқда.",
+   "finding.SOURCE_QUOTE_MISMATCH": "Фактнинг иқтибоси ҳолат матнига мос келмади, шунинг учун факт ишлатилмади. Асл ифодани текширинг.",
+   "finding.SOURCE_PREPARATION_REDACTION": "Бемор белгисидан кейинги, уни танитиши мумкин бўлган сўзлар сунъий интеллектга юборилмади. Режада етишмаётган клиник маълумот учун асл ҳолат матнини текширинг.",
+   "finding.VERIFIER_OMITTED_CLAIM": "Текширув бу қисм бўйича хулоса бермади, шунинг учун у режадан олиб ташланди. Бу ерда ўз ифодангиз керакми, текширинг.",
+   "finding.MEDICATION_IDENTITY_WITHHELD": "Дори номини сақлаб бўлмагани учун дори, унинг дозаси ва қабул қилиш жадвали олиб ташланди. Режада унга эҳтиёж борлигини текширинг.",
+   "finding.PATH_WITHHELD": "Текширув режанинг бу қисмини чиқариб ташлади. Қандай давом этишни ҳал қилинг.",
+   "finding.CLINICAL_SAFETY_REVIEW": "Клиник хавфсизлик масалалари режани беморга юборишдан олдин шифокор текширувини талаб қилади.",
+   "finding.DISCLOSURE_AWAITING_DOCTOR": "Режани тасдиқлашдан олдин кўрсатилган етишмаётган маълумотларни тасдиқланг. Уларнинг режа тилидаги ифодаси мустақил текширилмаган.",
+   "finding.CLINICAL_PROPOSAL_AWAITING_DOCTOR": "Бу таклифлар текширилган далиллар билан тасдиқланмаган. Режани беморга юборишдан олдин ҳар бирини кўриб чиқинг.",
+   "finding.EVIDENCE_RETRACTION_STATUS_LIMITED": "Мақолаларнинг қайтариб олиниши фақат тақдим этилган метамаълумотлар ва маҳаллий реестр бўйича текширилди. Дунё бўйича жорий ҳолат тасдиқланмаган; шифокор текшируви зарур.",
+   "finding.SUPPLEMENTARY_SEARCHES_NOT_REQUESTED": "Фақат зарур далил саволлари бўйича қидирув бажарилди. Қўшимча қидирувлар ўтказилмади.",
+   "finding.generic": "Текширув бу режа бўйича топилма қайд этди. Қандай давом этишни ҳал қилинг.",
+   "finding.FACT_SOURCE_QUOTE_ALIGNED": "Ҳолатдан олинган иқтибос манба матнининг аниқ ифодасига мослаштирилди; бирорта рақам ўзгармади. Бу факт ёзувдагидек ўқилишини текширинг.",
+   "finding.FACT_SOURCE_QUOTE_INVALID": "Ҳолатдан олинган факт юборилган матнни сўзма-сўз келтирмади, шунинг учун ишлатилмади. Режа унга муҳтожми, текширинг.",
+   "finding.UNVERIFIABLE_FACTS_WITHHELD": "Юборилган матн бўйича тасдиқлаб бўлмаган факт чиқариб ташланди ва режа усиз тузилди. Режа унга боғлиқ эмаслигини текширинг.",
+   "finding.EVIDENCE_QUERIES_CAPPED": "Қидирув чегараси сабабли бу ҳолат бўйича далилларга оид айрим саволлар қидирилмади. Режанинг асосий тавсиялари асосланганини текширинг.",
+   "finding.DECLARED_LANGUAGE_MISMATCH": "Режа сўралган тилдан бошқа тил билан белгиланган эди. Режа бемор тилида ёзилганини текширинг.",
+   "finding.UNREPAIRABLE_CLAIMS_WITHHELD": "Текширув режанинг бу қисмини рад этди ва уни тузатиб бўлмади, шунинг учун у режадан олиб ташланди. Режа унга ҳали ҳам муҳтожми, текширинг.",
+   "finding.TIMELINE_AWAITING_DOCTOR": "Текширув дастур давомийлигини манбалар асосида қабул қилмади, шунинг учун у таклиф сифатида сақланди. Тасдиқлашдан олдин уни тасдиқланг ёки ўзгартиринг.",
+   "finding.UNREPAIRED_CLAIMS_WITHHELD": "Текширув бу қисмни рад этди ва ягона тузатиш уни манбалар асосида тўғрилай олмади, шунинг учун у режадан олиб ташланди. Бу ерда ўз ифодангиз керакми, текширинг.",
+   "finding.REPAIRED_CLAIMS_NEED_DOCTOR_REVIEW": "Бу қисм текширув рад этганидан кейин автоматик тузатилди ва қайта текширилмади. Тузатилган матнни тасдиқланг.",
+   "finding.UNVERIFIED_CLAIMS_WITHHELD": "Текширув бу қисм учун тасдиқ топмади, шунинг учун у режадан олиб ташланди. Бу ерда ўз ифодангиз керакми, текширинг.",
+   "finding.WRONG_OUTPUT_SCRIPT_WITHHELD": "Бу матн битта тузатишдан кейин ҳам режа тилининг алифбосида эмас эди, шунинг учун сиз ёзишингиз учун бўш қолдирилди ёки машқ олиб ташланди. Тасдиқлашдан олдин уни ёзинг.",
+   "finding.SAFETY_SECTION_AWAITING_DOCTOR": "Текширув бу хавфсизлик бўлимида ёзилганини тасдиқламади, шунинг учун у сиз ёзишингиз учун бўш қолдирилди. Тасдиқлашдан олдин уни ёзинг.",
+   "finding.UNDISCLOSED_EMPTY_SECTIONS": "Бу бўлим бўш ва режа бунинг сабабини айтмайди. Бу беморга у керакми, текширинг.",
+   "finding.MIXED_SCRIPT_WORDS_REPAIRED": "Кирилл ва лотин ҳарфлари аралашган сўзлар битта алифбога келтирилди. Улар тўғри ўқилишини текширинг.",
+   "finding.PRIVACY_RESIDUAL_IDENTIFIER": "Чиқариб ташлангандан кейин ҳам ёзувда беморни аниқлаб берадиган қиймат қолди. Ҳолат матни ва ҳужжатларда идентификаторлар бор-йўқлигини текширинг.",
+   "finding.MODEL_PROPOSED_DISPOSITION": "Ҳолатни баҳолаш бу ҳолатни тўхтатиб туриш ёки блоклашни таклиф қилди. Кўрсатилган сабабни ўқинг ва режа давом этиши мумкинми, ҳал қилинг.",
+   "finding.PRIVACY_FIELD_QUARANTINED": "Ёзувнинг айрим қисмлари шахсни аниқловчи маълумот деб ҳисобланиб, ишлатилмади. Режада улардаги клиник фактлар тушиб қолмаганини текширинг.",
+   "finding.REQUIRED_FACT_MISSING": "Клиник қоидалар бу ҳолат учун талаб қиладиган факт ёзувда йўқ. Тасдиқлашдан олдин касаллик тарихини текширинг.",
+   "finding.FACT_CONTRADICTION": "Ёзув режа боғлиқ бўлган фактда ўзига зид. Қайси қиймат тўғри эканини текширинг.",
+   "finding.ACUTE_SIGNAL_PRESENT": "Ёзувда истисно қилинмаган ўткир огоҳлантирувчи белги бор. Реабилитация бошланишидан олдин у баҳоланганини тасдиқланг.",
+   "finding.PRIVACY_FIELD_NOT_ALLOWED": "Махфийлик қоидаларига кўра ёзувнинг бир қисмини режа яратиш учун юбориб бўлмайди, шунинг учун у ишлатилмади. Режа унга муҳтожми, текширинг.",
+   "finding.EVIDENCE_NOT_VERIFIED": "Ҳаволани бу ҳолат учун топилган далиллар билан мослаштириб бўлмади. У асослаётган баёнотни текширинг.",
+   "finding.REGISTRY_ID_INVALID": "Машқ машқлар каталогида йўқ ёзувга ишора қилади. Бу машқни текширинг.",
+   "finding.FACT_SUPERSEDED_BY_CLINICIAN": "Ёзув ва шифокорнинг кейинги ёзуви фактда фарқ қилади; шифокор ёзуви ишлатилди. У долзарб эканини текширинг.",
+   "finding.FACT_INTERNALLY_INCONSISTENT_SOURCE": "Битта манба ҳужжати фактда ўзига зид. Режа қайси қийматдан фойдаланиши кераклигини текширинг.",
+   "escClinicalContextInput": "{n} клиник контекст банди бўйича шифокор маълумоти керак",
+   "planCtx_diagnosis": "Ташхис",
+   "planCtx_function": "Функция ва ҳаракатчанлик",
+   "planCtx_comorbidity": "Ҳамроҳ касалликлар",
+   "planCtx_medication": "Дори-дармонлар",
+   "planCtx_allergy": "Аллергиялар",
+   "planCtx_investigation": "Текширувлар ва ўлчовлар",
+   "planCtx_procedure": "Муолажалар ва анамнез",
+   "planCtx_safety": "Эҳтиёт чоралари ва чекловлар",
+   "planCtx_goal": "Касаллик тарихида кўрсатилган мақсадлар",
+   "planCtx_social": "Уй ва ижтимоий шароит",
+   "planCtx_other": "Бошқа маълумотлар",
+   "finding.EXERCISE_AWAITING_DOCTOR": "Реестрдаги бу машқ ёзилганидек мустақил тасдиқланмади ва қоралама сифатида етказилди. Уни тасдиқланг, таҳрирланг ёки олиб ташланг.",
+   "escAcuteActivationReview": "Шифокор кўриги учун ҳозирги ўткир ҳолат эҳтимоли белгиланган",
+   "escSafetySectionAwaiting": "{n} та хавфсизлик бўлими тасдиқлашдан олдин ёзилиши ёки тасдиқланиши керак",
+   "escPlanSelfCheckFailed": "{n} та режа ўз-ўзини текшириш натижаси кўриб чиқилиши керак",
+   "planFactCat_demographics": "Ёш ва жинс",
+   "planFactCat_pastProblem": "Ўтказилган касалликлар",
+   "planFactCat_immunization": "Эмлашлар",
+   "planFactCat_vitalSign": "Ҳаётий кўрсаткичлар",
+   "planFactCat_medicalDevice": "Тиббий буюмлар ва ёрдамчи воситалар",
+   "planFactCat_planOfCare": "Аллақачон режалаштирилган даволаш",
+   "planFactCat_pregnancy": "Ҳомиладорлик",
+   "planFactCat_advanceDirective": "Олдиндан берилган кўрсатмалар"
+  }
+ }
+}

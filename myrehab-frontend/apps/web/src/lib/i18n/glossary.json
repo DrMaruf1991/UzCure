@@ -1,0 +1,6 @@
+{
+  "assignedPatients": {
+    "description": "The doctor's own assigned-patient cohort — the roster this doctor is clinically responsible for (backend: assignment_role on PatientSummary/Patient360, and the MDT invite source \"own clinic / assigned patient\"). Distinct from a GP's territorial catchment (\"attachment\"/\"prikreplenie\", gpCaseload*/gpPurpose*/nsTerritory keys) and from the per-patient \"Assigned: <date>\" field label (p360Assigned), which is a different part of speech naming a fact about one patient rather than the cohort noun.",
+    "keys": ["menuAssignedPatients", "wl2QueueEmpty", "mdtTermAssigned"]
+  }
+}

@@ -1,0 +1,45 @@
+meta {
+  name: Get Doctor Audit Finance
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/api/doctor/audit/finance
+  body: none
+  auth: bearer
+}
+
+params:query {
+  ~from: 2026-09-05
+  ~to: 2026-09-05
+  ~period: daily
+  ~currency: <string>
+  ~page: 1
+  ~limit: 50
+}
+
+auth:bearer {
+  token: {{doctorAccessToken}}
+}
+
+docs {
+  # Get Doctor Audit Finance
+
+  `GET /api/doctor/audit/finance`
+
+  | | |
+  |---|---|
+  | App | `doctor` |
+  | Role required | `doctor` |
+  | Auth | Bearer `{{doctorAccessToken}}` |
+  | Route group | `doctor_read` |
+  | Rollout | `shadow` - reviewed and mounted; the client may build against it. |
+
+  **Retry (safe_client_retry).** Safe to retry on timeout or 5xx with exponential backoff. Nothing changes server-side.
+
+  ## Responses
+  - `200` Successful Response
+  - `422` Validation Error
+
+}

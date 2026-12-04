@@ -1,0 +1,4480 @@
+{
+ "tests/api/test_generation_episode.py": {
+  "head": [
+   60,
+   0,
+   0
+  ],
+  "main": [
+   60,
+   0,
+   0
+  ],
+  "pre_base": [
+   58,
+   0,
+   2
+  ]
+ },
+ "tests/bench/test_staging_failed_job_replay.py": {
+  "head": [
+   3,
+   0,
+   0
+  ],
+  "head_commit": "de3892f",
+  "main": [
+   3,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "e1d3ebd": [
+    0,
+    0,
+    3
+   ]
+  }
+ },
+ "tests/features/plan_generation/api/test_a_colleague_joins_the_running_generation.py": {
+  "head": [
+   1,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "9c4904b": [
+    0,
+    0,
+    1
+   ]
+  }
+ },
+ "tests/features/plan_generation/api/test_a_failed_newer_job_never_strands_the_last_good_plan.py": {
+  "head": [
+   0,
+   9,
+   0
+  ],
+  "main": [
+   0,
+   9,
+   0
+  ],
+  "pre_base": null
+ },
+ "tests/features/plan_generation/api/test_a_join_captures_no_chart.py": {
+  "head": [
+   2,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "a27f616": null
+  }
+ },
+ "tests/features/plan_generation/api/test_a_structured_refusal_keeps_its_code.py": {
+  "head": [
+   1,
+   0,
+   0
+  ]
+ },
+ "tests/features/plan_generation/api/test_a_superseded_job_refuses_edits_sqlite.py": {
+  "head": [
+   2,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "150c0bb": null
+  }
+ },
+ "tests/features/plan_generation/api/test_an_approved_job_leads_to_its_plan.py": {
+  "head": [
+   2,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "24025de": [
+    0,
+    0,
+    2
+   ]
+  }
+ },
+ "tests/features/plan_generation/api/test_an_edited_dose_time_is_a_clock.py": {
+  "head": [
+   5,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "26e5238": [
+    0,
+    0,
+    5
+   ]
+  }
+ },
+ "tests/features/plan_generation/api/test_approval_gates_do_not_depend_on_the_producer_label.py": {
+  "head": [
+   7,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "32ed339": [
+    2,
+    0,
+    5
+   ]
+  }
+ },
+ "tests/features/plan_generation/api/test_doctor_added_monitoring_never_reaches_approval.py": {
+  "head": [
+   2,
+   0,
+   0
+  ]
+ },
+ "tests/features/plan_generation/api/test_document_provenance.py": {
+  "head": [
+   5,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "b9d509f": [
+    1,
+    0,
+    4
+   ]
+  }
+ },
+ "tests/features/plan_generation/api/test_every_engine_route_names_its_role.py": {
+  "head": [
+   2,
+   0,
+   0
+  ]
+ },
+ "tests/features/plan_generation/api/test_generate_request_states_its_real_limits.py": {
+  "head": [
+   5,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "3f9672c": [
+    4,
+    0,
+    1
+   ],
+   "4b23fdd": [
+    1,
+    0,
+    4
+   ]
+  }
+ },
+ "tests/features/plan_generation/api/test_generation_admission.py": {
+  "head": [
+   0,
+   9,
+   0
+  ],
+  "pre_by_commit": {
+   "b9d509f": [
+    0,
+    9,
+    0
+   ]
+  }
+ },
+ "tests/features/plan_generation/api/test_generation_timing.py": {
+  "head": [
+   0,
+   1,
+   0
+  ],
+  "pre": "historical"
+ },
+ "tests/features/plan_generation/api/test_identical_findings_are_decided_separately.py": {
+  "head": [
+   3,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "4015c1b": null
+  }
+ },
+ "tests/features/plan_generation/api/test_identical_input_returns_its_plan.py": {
+  "head": [
+   8,
+   1,
+   0
+  ],
+  "pre_by_commit": {
+   "438fb3d": null
+  }
+ },
+ "tests/features/plan_generation/api/test_language_resolution.py": {
+  "head": [
+   12,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "6a3f134": [
+    8,
+    0,
+    4
+   ]
+  }
+ },
+ "tests/features/plan_generation/api/test_only_a_signed_policy_governs_and_every_job_names_it.py": {
+  "head": [
+   11,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "166895e": [
+    7,
+    0,
+    4
+   ]
+  }
+ },
+ "tests/features/plan_generation/api/test_plan_limit_counts_only_plans_in_use.py": {
+  "head": [
+   0,
+   3,
+   0
+  ],
+  "main": [
+   0,
+   3,
+   0
+  ],
+  "pre_base": null
+ },
+ "tests/features/plan_generation/api/test_plan_limit_counts_only_plans_in_use_sqlite.py": {
+  "head": [
+   3,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "150c0bb": [
+    1,
+    0,
+    2
+   ]
+  }
+ },
+ "tests/features/plan_generation/api/test_rejecting_a_running_job_stops_its_work.py": {
+  "head": [
+   2,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "51ac63d": [
+    1,
+    0,
+    1
+   ]
+  }
+ },
+ "tests/features/plan_generation/api/test_retry_route.py": {
+  "head": [
+   28,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "b9d509f": [
+    27,
+    0,
+    1
+   ],
+   "ca452b3": [
+    26,
+    0,
+    2
+   ]
+  }
+ },
+ "tests/features/plan_generation/api/test_review_and_terminal_writes_are_fenced.py": {
+  "head": [
+   10,
+   0,
+   0
+  ]
+ },
+ "tests/features/plan_generation/api/test_the_doctor_decides_a_generation_not_a_consent_flag.py": {
+  "head": [
+   3,
+   0,
+   0
+  ]
+ },
+ "tests/features/plan_generation/api/test_the_doctor_read_carries_no_unread_audit.py": {
+  "head": [
+   2,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "6eef986": [
+    0,
+    0,
+    2
+   ]
+  }
+ },
+ "tests/features/plan_generation/infrastructure/test_a_known_request_id_is_never_replaced_by_none.py": {
+  "head": [
+   4,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "05c84c9": [
+    2,
+    0,
+    2
+   ]
+  }
+ },
+ "tests/features/plan_generation/infrastructure/test_author_fast_transport.py": {
+  "head": [
+   36,
+   0,
+   0
+  ]
+ },
+ "tests/features/plan_generation/infrastructure/test_cached_input_pricing.py": {
+  "head": [
+   18,
+   0,
+   0
+  ],
+  "pre": "historical"
+ },
+ "tests/features/plan_generation/infrastructure/test_fast_tier_only_when_the_deadline_needs_it.py": {
+  "head": [
+   8,
+   0,
+   0
+  ],
+  "pre": "historical"
+ },
+ "tests/features/plan_generation/infrastructure/test_fixture_mode_runs_the_candidate_offline.py": {
+  "head": [
+   7,
+   0,
+   0
+  ]
+ },
+ "tests/features/plan_generation/infrastructure/test_language_check.py": {
+  "head": [
+   16,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "01be063": [
+    15,
+    0,
+    1
+   ]
+  }
+ },
+ "tests/features/plan_generation/infrastructure/test_paid_reservation_durability.py": {
+  "head": [
+   0,
+   5,
+   0
+  ],
+  "pre": "historical"
+ },
+ "tests/features/plan_generation/infrastructure/test_patient_single_flight.py": {
+  "head": [
+   12,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "9c4904b": [
+    9,
+    0,
+    3
+   ]
+  }
+ },
+ "tests/features/plan_generation/infrastructure/test_physical_dispatch_accounting.py": {
+  "head": [
+   7,
+   0,
+   0
+  ]
+ },
+ "tests/features/plan_generation/infrastructure/test_provider_observation.py": {
+  "head": [
+   28,
+   0,
+   0
+  ],
+  "main": [
+   28,
+   0,
+   0
+  ],
+  "pre_base": [
+   11,
+   0,
+   17
+  ]
+ },
+ "tests/features/plan_generation/infrastructure/test_stream_degeneration_watchdog.py": {
+  "head": [
+   20,
+   0,
+   0
+  ],
+  "pre": "historical"
+ },
+ "tests/features/plan_generation/jobs/test_a_cancel_says_who_cancelled.py": {
+  "head": [
+   2,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "06639b7": [
+    0,
+    0,
+    2
+   ]
+  }
+ },
+ "tests/features/plan_generation/jobs/test_a_lost_lease_never_buys_or_aborts_paid_work.py": {
+  "head": [
+   3,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "3c8bb5f": null
+  }
+ },
+ "tests/features/plan_generation/jobs/test_a_new_job_adopts_the_dead_jobs_paid_answers.py": {
+  "head": [
+   8,
+   0,
+   0
+  ],
+  "main": [
+   7,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "7b44c3c": [
+    5,
+    0,
+    3
+   ]
+  }
+ },
+ "tests/features/plan_generation/jobs/test_a_newer_request_fails_closed_unclaimed.py": {
+  "head": [
+   2,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "0d74b87": [
+    1,
+    0,
+    1
+   ],
+   "8fc32b5": [
+    1,
+    0,
+    1
+   ]
+  }
+ },
+ "tests/features/plan_generation/jobs/test_a_paid_answer_survives_a_database_blip.py": {
+  "head": [
+   1,
+   0,
+   0
+  ],
+  "pre": "historical"
+ },
+ "tests/features/plan_generation/jobs/test_a_pool_checkout_timeout_is_an_outage.py": {
+  "head": [
+   4,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "8aab025": [
+    0,
+    0,
+    4
+   ]
+  }
+ },
+ "tests/features/plan_generation/jobs/test_a_retry_rebuys_only_the_failed_verify_batch.py": {
+  "head": [
+   1,
+   0,
+   0
+  ]
+ },
+ "tests/features/plan_generation/jobs/test_a_withdrawn_consent_stops_every_dispatch.py": {
+  "head": [
+   7,
+   0,
+   0
+  ]
+ },
+ "tests/features/plan_generation/jobs/test_an_ai_service_outage_waits_and_resumes.py": {
+  "head": [
+   9,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "99b36d5": [
+    0,
+    0,
+    9
+   ]
+  }
+ },
+ "tests/features/plan_generation/jobs/test_an_interrupted_call_never_blocks_the_patient.py": {
+  "head": [
+   15,
+   0,
+   0
+  ],
+  "pre": "historical"
+ },
+ "tests/features/plan_generation/jobs/test_candidate_source_texts.py": {
+  "head": [
+   9,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "0d74b87": [
+    8,
+    0,
+    1
+   ]
+  }
+ },
+ "tests/features/plan_generation/jobs/test_checkpoint_entries_are_rows.py": {
+  "head": [
+   4,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "57e2473": [
+    0,
+    0,
+    4
+   ]
+  }
+ },
+ "tests/features/plan_generation/jobs/test_closing_the_tab_never_cancels_a_generation.py": {
+  "head": [
+   2,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "51ac63d": [
+    2,
+    0,
+    0
+   ]
+  }
+ },
+ "tests/features/plan_generation/jobs/test_displaced_worker_abandons_run.py": {
+  "head": [
+   4,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "e669183": [
+    3,
+    1,
+    0
+   ]
+  }
+ },
+ "tests/features/plan_generation/jobs/test_generation_logs_carry_the_job_id.py": {
+  "head": [
+   2,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "1005a07": [
+    1,
+    0,
+    1
+   ]
+  }
+ },
+ "tests/features/plan_generation/jobs/test_possibly_billed_spend_is_its_wire_reservation.py": {
+  "head": [
+   5,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "551b1df": [
+    2,
+    0,
+    3
+   ]
+  }
+ },
+ "tests/features/plan_generation/jobs/test_recovery_is_guarded_isolated_and_audited.py": {
+  "head": [
+   6,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "a59e6b7": [
+    0,
+    0,
+    6
+   ]
+  }
+ },
+ "tests/features/plan_generation/jobs/test_retry_budget_uses_the_shared_physical_cap.py": {
+  "head": [
+   3,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "39ef600": [
+    1,
+    0,
+    2
+   ]
+  }
+ },
+ "tests/features/plan_generation/jobs/test_retry_resumes_from_the_checkpoint.py": {
+  "head": [
+   23,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "ca452b3": [
+    9,
+    0,
+    14
+   ]
+  }
+ },
+ "tests/features/plan_generation/jobs/test_shutdown_drains_running_generations.py": {
+  "head": [
+   5,
+   0,
+   0
+  ],
+  "main": [
+   5,
+   0,
+   0
+  ],
+  "pre_base": [
+   0,
+   0,
+   5
+  ]
+ },
+ "tests/features/plan_generation/jobs/test_submitted_sex_and_pregnancy_reach_call_1.py": {
+  "head": [
+   3,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "d488afb": [
+    1,
+    0,
+    2
+   ]
+  }
+ },
+ "tests/features/plan_generation/jobs/test_the_call_ledger_states_its_accounting_facts.py": {
+  "head": [
+   4,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "6f6ffef": [
+    0,
+    0,
+    4
+   ]
+  }
+ },
+ "tests/features/plan_generation/jobs/test_the_event_loop_never_waits_on_a_session.py": {
+  "head": [
+   2,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "06639b7": [
+    0,
+    0,
+    2
+   ]
+  }
+ },
+ "tests/features/plan_generation/jobs/test_the_generation_clock_starts_at_first_dispatch.py": {
+  "head": [
+   5,
+   0,
+   0
+  ],
+  "main": [
+   5,
+   0,
+   0
+  ],
+  "pre_base": [
+   2,
+   0,
+   3
+  ]
+ },
+ "tests/features/plan_generation/jobs/test_the_lease_covers_the_bookkeeping.py": {
+  "head": [
+   1,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "043716a": [
+    0,
+    0,
+    1
+   ]
+  }
+ },
+ "tests/features/plan_generation/jobs/test_the_provider_request_id_is_kept_from_stream_open.py": {
+  "head": [
+   2,
+   0,
+   0
+  ],
+  "main": [
+   2,
+   0,
+   0
+  ],
+  "pre_base": [
+   0,
+   0,
+   2
+  ]
+ },
+ "tests/features/plan_generation/jobs/test_the_worker_never_fails_a_generation.py": {
+  "head": [
+   12,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "0d74b87": [
+    1,
+    0,
+    11
+   ]
+  }
+ },
+ "tests/features/plan_generation/jobs/test_usage_lost_to_an_outage_is_replayed.py": {
+  "head": [
+   1,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "05329ff": [
+    0,
+    0,
+    1
+   ]
+  }
+ },
+ "tests/features/plan_generation/jobs/test_worker.py": {
+  "head": [
+   18,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "0d74b87": [
+    16,
+    0,
+    2
+   ]
+  }
+ },
+ "tests/features/plan_generation/test_budget_self_report.py": {
+  "head": [
+   8,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "23c322a": [
+    3,
+    0,
+    5
+   ]
+  }
+ },
+ "tests/features/plan_generation/test_engine_settings_are_all_read.py": {
+  "head": [
+   3,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "98e5b76": [
+    0,
+    0,
+    3
+   ]
+  }
+ },
+ "tests/features/plan_generation/test_generation_timing_contract.py": {
+  "head": [
+   16,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "1d34d96": [
+    4,
+    0,
+    12
+   ],
+   "23c322a": [
+    0,
+    0,
+    16
+   ]
+  }
+ },
+ "tests/features/plan_generation/test_job_watchdog_outlasts_the_generation_deadline.py": {
+  "head": [
+   3,
+   0,
+   0
+  ],
+  "main": [
+   3,
+   0,
+   0
+  ],
+  "pre_base": null
+ },
+ "tests/features/plan_generation/test_one_attempt_clock_bounds_every_stage.py": {
+  "head": [
+   33,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "1d34d96": [
+    0,
+    0,
+    33
+   ]
+  }
+ },
+ "tests/features/plan_generation/test_timeout_budget_follows_running_model.py": {
+  "head": [
+   6,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "08e4e49": [
+    4,
+    0,
+    2
+   ]
+  }
+ },
+ "tests/features/security/test_notification_delivery_rls.py": {
+  "head": [
+   0,
+   34,
+   0
+  ],
+  "main": [
+   0,
+   34,
+   0
+  ],
+  "pre_base": [
+   0,
+   34,
+   0
+  ]
+ },
+ "tests/independence/test_engine_isolation.py": {
+  "head": [
+   3,
+   0,
+   0
+  ],
+  "main": [
+   3,
+   0,
+   0
+  ],
+  "pre_base": [
+   3,
+   0,
+   0
+  ]
+ },
+ "tests/independence/test_host_features_stay_outside_the_engine.py": {
+  "head": [
+   2,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "2359d10": [
+    1,
+    0,
+    1
+   ]
+  }
+ },
+ "tests/independence/test_model_facing_text_carries_no_clinical_vocabulary.py": {
+  "head": [
+   5,
+   0,
+   0
+  ],
+  "main": [
+   5,
+   0,
+   0
+  ],
+  "pre_base": [
+   0,
+   0,
+   5
+  ]
+ },
+ "tests/independence/test_no_hardcoded_clinical_data.py": {
+  "head": [
+   4,
+   0,
+   0
+  ],
+  "main": [
+   2,
+   0,
+   0
+  ],
+  "pre_base": [
+   1,
+   0,
+   1
+  ],
+  "pre_by_commit": {
+   "0f7ff65": [
+    4,
+    0,
+    0
+   ],
+   "f498441": [
+    3,
+    0,
+    1
+   ]
+  }
+ },
+ "tests/independence/test_no_language_lexicons_or_clinical_examples.py": {
+  "head": [
+   29,
+   1,
+   0
+  ],
+  "pre_by_commit": {
+   "3c0ed50": [
+    26,
+    1,
+    3
+   ],
+   "42911a2": [
+    26,
+    1,
+    3
+   ],
+   "68d8c64": [
+    26,
+    1,
+    3
+   ],
+   "dea60cf": [
+    26,
+    1,
+    3
+   ],
+   "f498441": [
+    26,
+    1,
+    3
+   ]
+  }
+ },
+ "tests/independence/test_real_api_gate.py": {
+  "head": [
+   10,
+   0,
+   0
+  ],
+  "main": [
+   10,
+   0,
+   0
+  ],
+  "pre_base": [
+   9,
+   0,
+   1
+  ]
+ },
+ "tests/independence/test_text_io_declares_utf8.py": {
+  "head": [
+   1,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "d5a04d0": null
+  }
+ },
+ "tests/migrations/test_erasure_real_schema.py": {
+  "head": [
+   0,
+   5,
+   0
+  ],
+  "main": [
+   0,
+   5,
+   0
+  ],
+  "pre_base": [
+   0,
+   5,
+   0
+  ]
+ },
+ "tests/migrations/test_v1101_retires_exactly_what_it_retired.py": {
+  "head": [
+   4,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "dfa7491": [
+    0,
+    0,
+    4
+   ]
+  }
+ },
+ "tests/migrations/test_v1151_generation_notices_without_patient_name.py": {
+  "head": [
+   0,
+   1,
+   0
+  ],
+  "main": [
+   0,
+   1,
+   0
+  ],
+  "pre_base": [
+   0,
+   1,
+   0
+  ]
+ },
+ "tests/migrations/test_v1152_plan_rows_without_patient_name.py": {
+  "head": [
+   1,
+   0,
+   0
+  ],
+  "main": [
+   1,
+   0,
+   0
+  ],
+  "pre_base": [
+   0,
+   0,
+   1
+  ]
+ },
+ "tests/migrations/test_v1153_plan_rows_without_plaintext_diagnosis.py": {
+  "head": [
+   4,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "de3892f": [
+    0,
+    0,
+    4
+   ]
+  }
+ },
+ "tests/migrations/test_v1154_plan_rows_without_safety_case_text.py": {
+  "head": [
+   4,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "3657a7f": [
+    0,
+    0,
+    4
+   ]
+  }
+ },
+ "tests/migrations/test_v1155_plan_generation_checkpoint_entries.py": {
+  "head": [
+   3,
+   1,
+   0
+  ],
+  "pre_by_commit": {
+   "57e2473": [
+    0,
+    1,
+    3
+   ]
+  }
+ },
+ "tests/migrations/test_v1156_registry_cyrillic_text_without_latin_prose.py": {
+  "head": [
+   16,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "01be063": [
+    16,
+    0,
+    0
+   ],
+   "cf40e44": null
+  }
+ },
+ "tests/migrations/test_v1157_registry_rows_unapproved_by_default.py": {
+  "head": [
+   3,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "8aab025": [
+    0,
+    0,
+    3
+   ]
+  }
+ },
+ "tests/migrations/test_v1158_registry_canonical_names_follow_the_reviewed_source.py": {
+  "head": [
+   3,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "52e6717": [
+    0,
+    0,
+    3
+   ]
+  }
+ },
+ "tests/migrations/test_v1160_plan_generation_call_ledger_facts.py": {
+  "head": [
+   2,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "6f6ffef": [
+    0,
+    0,
+    2
+   ]
+  }
+ },
+ "tests/migrations/test_v1165_visibility_switch_defaults.py": {
+  "head": [
+   4,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "6bd8b10": [
+    0,
+    0,
+    4
+   ]
+  }
+ },
+ "tests/migrations/test_v1170_active_job_indexes_cover_approving.py": {
+  "head": [
+   2,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "92ba3cf": [
+    0,
+    0,
+    2
+   ]
+  }
+ },
+ "tests/migrations/test_v1171_deactivation_guard_reads_plan_exercises.py": {
+  "head": [
+   1,
+   1,
+   0
+  ],
+  "pre_by_commit": {
+   "26a063a": [
+    0,
+    1,
+    1
+   ]
+  }
+ },
+ "tests/migrations/test_v1172_drop_dormant_clinical_rule_tables.py": {
+  "head": [
+   16,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "6cd5ff9": [
+    0,
+    0,
+    16
+   ]
+  }
+ },
+ "tests/migrations/test_v1173_plan_job_schema_hygiene.py": {
+  "head": [
+   8,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "a1dd58e": [
+    0,
+    0,
+    8
+   ]
+  }
+ },
+ "tests/replay/test_staging_replay.py": {
+  "head": [
+   24,
+   0,
+   0
+  ],
+  "main": [
+   24,
+   0,
+   0
+  ],
+  "pre_base": [
+   24,
+   0,
+   0
+  ]
+ },
+ "tests/services/test_exercise_schedule.py": {
+  "head": [
+   11,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "abe25b9": [
+    2,
+    0,
+    9
+   ]
+  }
+ },
+ "tests/services/test_medication_course_dates_match_the_live_schema.py": {
+  "head": [
+   6,
+   0,
+   0
+  ],
+  "main": [
+   6,
+   0,
+   0
+  ],
+  "pre_base": [
+   1,
+   0,
+   5
+  ]
+ },
+ "tests/services/test_ncbi_throttle_is_waited_out_not_fatal.py": {
+  "head": [
+   3,
+   0,
+   0
+  ],
+  "pre": "historical"
+ },
+ "tests/services/test_reanchor_course_window.py": {
+  "head": [
+   5,
+   0,
+   0
+  ],
+  "main": [
+   5,
+   0,
+   0
+  ],
+  "pre_base": [
+   1,
+   0,
+   4
+  ]
+ },
+ "tests/unit/test_a_clinical_stop_is_never_a_technical_failure_to_the_doctor.py": {
+  "head": [
+   9,
+   0,
+   0
+  ]
+ },
+ "tests/unit/test_a_completed_answer_survives_a_hung_stream_close.py": {
+  "head": [
+   2,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "d5a04d0": [
+    1,
+    0,
+    1
+   ]
+  }
+ },
+ "tests/unit/test_a_completed_generation_is_not_replayed_forever.py": {
+  "head": [
+   11,
+   0,
+   0
+  ],
+  "pre": "historical"
+ },
+ "tests/unit/test_a_current_emergency_is_never_downgraded.py": {
+  "head": [
+   7,
+   0,
+   0
+  ],
+  "pre": "historical"
+ },
+ "tests/unit/test_a_display_state_never_answers_a_media_question.py": {
+  "head": [
+   3,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "9855a8c": [
+    1,
+    0,
+    2
+   ]
+  }
+ },
+ "tests/unit/test_a_doctor_attention_plan_needs_a_decision.py": {
+  "head": [
+   6,
+   0,
+   0
+  ],
+  "main": [
+   6,
+   0,
+   0
+  ],
+  "pre_base": [
+   2,
+   0,
+   4
+  ]
+ },
+ "tests/unit/test_a_failed_generation_names_the_engine_that_ran.py": {
+  "head": [
+   3,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "42b5cdf": null
+  }
+ },
+ "tests/unit/test_a_failed_self_check_reaches_the_doctor_and_gates_approval.py": {
+  "head": [
+   6,
+   0,
+   0
+  ],
+  "main": [
+   6,
+   0,
+   0
+  ],
+  "pre_base": null
+ },
+ "tests/unit/test_a_half_open_breaker_admits_one_probe.py": {
+  "head": [
+   4,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "6b1cd42": [
+    0,
+    0,
+    4
+   ]
+  }
+ },
+ "tests/unit/test_a_held_case_rechecks_its_repair.py": {
+  "head": [
+   2,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "da1daf4": [
+    1,
+    0,
+    1
+   ]
+  }
+ },
+ "tests/unit/test_a_hold_is_only_a_clinical_question.py": {
+  "head": [
+   47,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "3c0ed50": null
+  }
+ },
+ "tests/unit/test_a_local_error_is_never_read_as_a_provider_status.py": {
+  "head": [
+   15,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "ad9e6f5": [
+    4,
+    0,
+    11
+   ]
+  }
+ },
+ "tests/unit/test_a_long_case_reaches_every_call_whole.py": {
+  "head": [
+   1,
+   0,
+   0
+  ]
+ },
+ "tests/unit/test_a_media_answer_is_a_confirmed_asset.py": {
+  "head": [
+   5,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "f8134ef": null
+  }
+ },
+ "tests/unit/test_a_media_question_never_blocks_approval.py": {
+  "head": [
+   6,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "f145c8c": [
+    1,
+    0,
+    5
+   ]
+  }
+ },
+ "tests/unit/test_a_media_state_does_not_hide_a_dose_gap.py": {
+  "head": [
+   2,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "11b93d4": [
+    0,
+    0,
+    2
+   ]
+  }
+ },
+ "tests/unit/test_a_never_sent_request_takes_no_call_slot.py": {
+  "head": [
+   6,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "551b1df": [
+    0,
+    0,
+    6
+   ]
+  }
+ },
+ "tests/unit/test_a_phase_emptied_by_verification_asks_the_doctor.py": {
+  "head": [
+   2,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "b643b72": [
+    1,
+    0,
+    1
+   ]
+  }
+ },
+ "tests/unit/test_a_realigned_quote_keeps_its_whole_clause.py": {
+  "head": [
+   4,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "1005a07": [
+    0,
+    0,
+    4
+   ]
+  }
+ },
+ "tests/unit/test_a_recheck_dissent_reaches_the_doctor.py": {
+  "head": [
+   9,
+   0,
+   0
+  ],
+  "main": [
+   9,
+   0,
+   0
+  ],
+  "pre_base": [
+   2,
+   0,
+   7
+  ]
+ },
+ "tests/unit/test_a_recorded_medicine_is_scheduled_or_declared_omitted.py": {
+  "head": [
+   3,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "41a0b29": [
+    2,
+    0,
+    1
+   ]
+  }
+ },
+ "tests/unit/test_a_refused_item_inside_a_section_is_never_delivered_unmarked.py": {
+  "head": [
+   7,
+   0,
+   0
+  ],
+  "main": [
+   7,
+   0,
+   0
+  ],
+  "pre_base": [
+   1,
+   0,
+   6
+  ]
+ },
+ "tests/unit/test_a_registry_default_range_keeps_an_in_range_draft.py": {
+  "head": [
+   2,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "d07647b": [
+    0,
+    0,
+    2
+   ]
+  }
+ },
+ "tests/unit/test_a_registry_video_awaits_the_doctors_confirmation.py": {
+  "head": [
+   14,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "c50cd65": null
+  }
+ },
+ "tests/unit/test_a_repair_cannot_unbind_a_registry_exercise.py": {
+  "head": [
+   2,
+   0,
+   0
+  ],
+  "pre": "historical"
+ },
+ "tests/unit/test_a_repair_is_bought_only_when_the_context_holds_the_fix.py": {
+  "head": [
+   4,
+   0,
+   0
+  ],
+  "pre": "historical"
+ },
+ "tests/unit/test_a_repeated_delivery_is_replayed_after_activation.py": {
+  "head": [
+   8,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "10ebeba": [
+    4,
+    0,
+    4
+   ]
+  }
+ },
+ "tests/unit/test_a_replay_is_exhausted_and_keeps_failure_classes.py": {
+  "head": [
+   7,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "f5c2d16": [
+    1,
+    0,
+    6
+   ]
+  }
+ },
+ "tests/unit/test_a_reserved_call_without_usage_is_still_counted.py": {
+  "head": [
+   3,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "ee2751f": [
+    1,
+    0,
+    2
+   ]
+  }
+ },
+ "tests/unit/test_a_retry_reads_the_current_registry.py": {
+  "head": [
+   4,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "5c13254": [
+    1,
+    0,
+    3
+   ]
+  }
+ },
+ "tests/unit/test_a_running_generation_can_state_its_own_stage_times.py": {
+  "head": [
+   11,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "25078e6": [
+    10,
+    0,
+    1
+   ]
+  }
+ },
+ "tests/unit/test_a_single_phase_length_is_not_overwritten_silently.py": {
+  "head": [
+   2,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "04e7774": [
+    1,
+    0,
+    1
+   ]
+  }
+ },
+ "tests/unit/test_a_spent_generation_budget_is_not_an_evidence_outage.py": {
+  "head": [
+   2,
+   0,
+   0
+  ],
+  "main": [
+   2,
+   0,
+   0
+  ],
+  "pre_base": [
+   1,
+   0,
+   1
+  ]
+ },
+ "tests/unit/test_a_timed_out_request_records_its_reserved_spend.py": {
+  "head": [
+   3,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "612b1d3": [
+    0,
+    0,
+    3
+   ]
+  }
+ },
+ "tests/unit/test_a_truncated_answer_is_rebought_only_with_a_changed_request.py": {
+  "head": [
+   3,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "3c0ed50": null,
+   "72848c6": null
+  }
+ },
+ "tests/unit/test_a_wrong_script_leaf_is_a_translation_not_a_transliteration.py": {
+  "head": [
+   1,
+   0,
+   0
+  ]
+ },
+ "tests/unit/test_absence_disclosure_reads_no_english_words.py": {
+  "head": [
+   3,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "84bc5c9": [
+    2,
+    0,
+    1
+   ]
+  }
+ },
+ "tests/unit/test_acute_judgement_fixtures_reach_the_doctor.py": {
+  "head": [
+   17,
+   0,
+   0
+  ]
+ },
+ "tests/unit/test_agentD_recovery_invariants.py": {
+  "head": [
+   17,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "3c8bb5f": [
+    14,
+    0,
+    3
+   ],
+   "70a4f0b": [
+    16,
+    0,
+    1
+   ],
+   "92ba3cf": [
+    14,
+    0,
+    3
+   ]
+  }
+ },
+ "tests/unit/test_agentD_recovery_invariants.py::test_a1_the_claim_is_a_compare_and_swap_so_only_one_worker_ever_starts": {
+  "head": [
+   1,
+   0,
+   0
+  ],
+  "pre": "historical"
+ },
+ "tests/unit/test_agentD_recovery_invariants.py::test_a2_the_fence_is_a_process_id_so_a_same_process_reclaim_passes_it": {
+  "head": [
+   0,
+   0,
+   1
+  ],
+  "pre": "historical"
+ },
+ "tests/unit/test_agentD_recovery_invariants.py::test_a3_a_cross_process_worker_is_fenced_out_of_every_terminal_write": {
+  "head": [
+   1,
+   0,
+   0
+  ],
+  "pre": "historical"
+ },
+ "tests/unit/test_agentD_recovery_invariants.py::test_a4_a_db_error_in_the_progress_report_lets_the_displaced_run_keep_paying": {
+  "head": [
+   1,
+   0,
+   0
+  ],
+  "pre": "historical"
+ },
+ "tests/unit/test_agentD_recovery_invariants.py::test_a5_the_heartbeat_also_fails_open_so_nothing_bounds_the_double_spend": {
+  "head": [
+   1,
+   0,
+   0
+  ],
+  "pre": "historical"
+ },
+ "tests/unit/test_agentD_recovery_invariants.py::test_b3_a_requeued_attempts_spend_is_not_recoverable_by_arithmetic": {
+  "head": [
+   1,
+   0,
+   0
+  ],
+  "pre": "historical"
+ },
+ "tests/unit/test_agentD_recovery_invariants.py::test_b4_but_the_write_ahead_call_ledger_keeps_both_attempts": {
+  "head": [
+   1,
+   0,
+   0
+  ],
+  "pre": "historical"
+ },
+ "tests/unit/test_agentD_recovery_invariants.py::test_c1_a_second_in_flight_row_with_the_same_hash_is_rejected_by_the_database": {
+  "head": [
+   1,
+   0,
+   0
+  ],
+  "pre": "historical"
+ },
+ "tests/unit/test_agentD_recovery_invariants.py::test_c2_the_index_stops_protecting_the_moment_the_job_leaves_queued_or_running": {
+  "head": [
+   1,
+   0,
+   0
+  ],
+  "pre": "historical"
+ },
+ "tests/unit/test_agentD_recovery_invariants.py::test_c3_a_lost_dedupe_lookup_degrades_to_the_index_and_not_to_a_second_bill": {
+  "head": [
+   1,
+   0,
+   0
+  ],
+  "pre": "historical"
+ },
+ "tests/unit/test_agentD_recovery_invariants.py::test_d1_an_approving_job_is_neither_replayed_nor_blocked": {
+  "head": [
+   1,
+   0,
+   0
+  ],
+  "pre": "historical"
+ },
+ "tests/unit/test_agentD_recovery_invariants.py::test_d2_the_replay_window_is_measured_but_nothing_asserts_it_costs_nothing": {
+  "head": [
+   1,
+   0,
+   0
+  ],
+  "pre": "historical"
+ },
+ "tests/unit/test_agentD_recovery_invariants.py::test_e1_the_pending_row_is_committed_before_the_provider_is_ever_called": {
+  "head": [
+   1,
+   0,
+   0
+  ],
+  "pre": "historical"
+ },
+ "tests/unit/test_agentD_recovery_invariants.py::test_e2_a_call_that_never_returns_is_still_recorded_and_typed": {
+  "head": [
+   1,
+   0,
+   0
+  ],
+  "pre": "historical"
+ },
+ "tests/unit/test_agentD_recovery_invariants.py::test_e3_a_call_made_outside_a_generation_context_is_refused_and_recorded_nowhere": {
+  "head": [
+   1,
+   0,
+   0
+  ],
+  "pre": "historical"
+ },
+ "tests/unit/test_agentD_recovery_invariants.py::test_x1_the_attempt_number_now_comes_from_the_job_rows_own_claim_counter": {
+  "head": [
+   1,
+   0,
+   0
+  ],
+  "pre": "historical"
+ },
+ "tests/unit/test_agentD_recovery_invariants.py::test_x2_two_attempts_collide_on_the_ledgers_natural_key_when_attempt_no_is_wrong": {
+  "head": [
+   1,
+   0,
+   0
+  ],
+  "pre": "historical"
+ },
+ "tests/unit/test_agentF_language_multiplier_is_the_measured_ratio.py": {
+  "head": [
+   14,
+   0,
+   0
+  ],
+  "pre": "historical"
+ },
+ "tests/unit/test_an_acute_or_held_case_still_gets_a_plan_with_its_review_state.py": {
+  "head": [
+   4,
+   0,
+   0
+  ]
+ },
+ "tests/unit/test_an_edit_never_deletes_server_findings.py": {
+  "head": [
+   3,
+   0,
+   0
+  ],
+  "main": [
+   3,
+   0,
+   0
+  ],
+  "pre_base": [
+   0,
+   0,
+   3
+  ]
+ },
+ "tests/unit/test_an_invisible_quote_is_a_missing_quote.py": {
+  "head": [
+   7,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "1005a07": [
+    0,
+    0,
+    7
+   ]
+  }
+ },
+ "tests/unit/test_an_omitted_declared_need_is_detected_without_a_verifier_channel.py": {
+  "head": [
+   4,
+   0,
+   0
+  ],
+  "main": [
+   4,
+   0,
+   0
+  ],
+  "pre_base": [
+   1,
+   0,
+   3
+  ]
+ },
+ "tests/unit/test_an_undated_plan_is_approved_to_start_on_its_approval_date.py": {
+  "head": [
+   5,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "69cd4f7": [
+    1,
+    0,
+    4
+   ]
+  }
+ },
+ "tests/unit/test_an_undated_plan_starts_on_its_approval_date.py": {
+  "head": [
+   3,
+   0,
+   0
+  ]
+ },
+ "tests/unit/test_an_unlinked_evidence_gap_is_disclosed.py": {
+  "head": [
+   1,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "706664d": [
+    0,
+    0,
+    1
+   ]
+  }
+ },
+ "tests/unit/test_an_unmapped_call_failure_is_not_called_malformed.py": {
+  "head": [
+   30,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "bd5601b": [
+    28,
+    0,
+    1
+   ]
+  }
+ },
+ "tests/unit/test_an_unoffered_exercise_id_is_withheld_not_fatal.py": {
+  "head": [
+   2,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "3c0ed50": null,
+   "b643b72": null
+  }
+ },
+ "tests/unit/test_an_unsent_reservation_is_not_spend.py": {
+  "head": [
+   6,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "bdf6ab2": [
+    2,
+    0,
+    4
+   ]
+  }
+ },
+ "tests/unit/test_an_unstated_dose_is_representable_and_named.py": {
+  "head": [
+   8,
+   0,
+   0
+  ],
+  "main": [
+   8,
+   0,
+   0
+  ],
+  "pre_base": [
+   0,
+   0,
+   8
+  ]
+ },
+ "tests/unit/test_author_request_carries_what_the_author_needs.py": {
+  "head": [
+   7,
+   0,
+   0
+  ],
+  "main": [
+   7,
+   0,
+   0
+  ],
+  "pre_base": [
+   2,
+   0,
+   5
+  ]
+ },
+ "tests/unit/test_boot_refuses_an_unknown_environment_and_admits_by_default.py": {
+  "head": [
+   9,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "03f5f52": [
+    3,
+    0,
+    6
+   ]
+  }
+ },
+ "tests/unit/test_cadence_is_the_structured_integer_or_not_stated.py": {
+  "head": [
+   16,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "abe25b9": [
+    3,
+    0,
+    13
+   ]
+  }
+ },
+ "tests/unit/test_calendar_fields_go_to_the_doctor_not_to_a_paid_repair.py": {
+  "head": [
+   2,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "eb3969d": [
+    0,
+    0,
+    2
+   ]
+  }
+ },
+ "tests/unit/test_call_one_asks_what_it_needs_and_caches_what_repeats.py": {
+  "head": [
+   5,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "69603a6": [
+    0,
+    0,
+    5
+   ]
+  }
+ },
+ "tests/unit/test_call_one_states_the_progression_the_author_follows.py": {
+  "head": [
+   4,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "39254e1": [
+    0,
+    0,
+    4
+   ]
+  }
+ },
+ "tests/unit/test_cancel_actually_stops_the_generation.py": {
+  "head": [
+   4,
+   0,
+   0
+  ],
+  "pre": "historical"
+ },
+ "tests/unit/test_candidate_clinical_attacks.py": {
+  "head": [
+   30,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "3c0ed50": null
+  }
+ },
+ "tests/unit/test_candidate_evidence_failure_kind.py": {
+  "head": [
+   5,
+   0,
+   0
+  ],
+  "main": [
+   5,
+   0,
+   0
+  ],
+  "pre_base": [
+   1,
+   0,
+   4
+  ],
+  "pre_by_commit": {
+   "3c0ed50": null
+  }
+ },
+ "tests/unit/test_candidate_failure_classification.py": {
+  "head": [
+   12,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "3c0ed50": null
+  }
+ },
+ "tests/unit/test_candidate_final_plan_contract.py": {
+  "head": [
+   5,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "3c0ed50": null
+  }
+ },
+ "tests/unit/test_candidate_media_and_binding.py": {
+  "head": [
+   25,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "3c0ed50": null
+  }
+ },
+ "tests/unit/test_candidate_three_stage_pipeline.py": {
+  "head": [
+   41,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "3c0ed50": null
+  }
+ },
+ "tests/unit/test_captured_ncbi_failure_audit.py": {
+  "head": [
+   16,
+   0,
+   0
+  ],
+  "pre": "historical"
+ },
+ "tests/unit/test_checkpoint_readonly_lease.py": {
+  "head": [
+   5,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "5b99320": [
+    4,
+    0,
+    0
+   ]
+  }
+ },
+ "tests/unit/test_citation_scope_refusals_buy_no_repair.py": {
+  "head": [
+   3,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "28bd4b7": [
+    1,
+    0,
+    2
+   ]
+  }
+ },
+ "tests/unit/test_codex_candidate_findings_wave2_2026_09_05.py": {
+  "head": [
+   11,
+   0,
+   0
+  ],
+  "pre": "historical",
+  "pre_by_commit": {
+   "3c0ed50": null
+  }
+ },
+ "tests/unit/test_completion_notices_name_the_job_not_the_patient.py": {
+  "head": [
+   2,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "573c9da": [
+    1,
+    0,
+    1
+   ],
+   "a7f8d4e": [
+    0,
+    0,
+    2
+   ]
+  }
+ },
+ "tests/unit/test_complex_authoring_never_gets_less_effort.py": {
+  "head": [
+   3,
+   0,
+   0
+  ],
+  "main": [
+   3,
+   0,
+   0
+  ],
+  "pre_base": [
+   1,
+   0,
+   2
+  ]
+ },
+ "tests/unit/test_complexity_counts_what_the_case_contains.py": {
+  "head": [
+   4,
+   0,
+   0
+  ],
+  "main": [
+   4,
+   0,
+   0
+  ],
+  "pre_base": [
+   0,
+   0,
+   4
+  ]
+ },
+ "tests/unit/test_confirmed_plan_media.py": {
+  "head": [
+   53,
+   0,
+   0
+  ]
+ },
+ "tests/unit/test_disclosure_fallback_speaks_the_plan_language.py": {
+  "head": [
+   2,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "720d5fc": [
+    0,
+    0,
+    2
+   ]
+  }
+ },
+ "tests/unit/test_dispatch_is_never_blocked_by_recovery.py": {
+  "head": [
+   5,
+   0,
+   0
+  ],
+  "pre": "historical"
+ },
+ "tests/unit/test_dose_applicability.py": {
+  "head": [
+   7,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "abe25b9": [
+    5,
+    0,
+    2
+   ]
+  }
+ },
+ "tests/unit/test_dose_times_are_never_invented.py": {
+  "head": [
+   3,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "deaf85a": [
+    2,
+    0,
+    1
+   ]
+  }
+ },
+ "tests/unit/test_drug_label_source.py": {
+  "head": [
+   8,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "6fbddb7": null
+  }
+ },
+ "tests/unit/test_empty_plan_goals_are_disclosed.py": {
+  "head": [
+   2,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "e55e12b": [
+    1,
+    0,
+    1
+   ]
+  }
+ },
+ "tests/unit/test_engine_escalation_codes_are_labelled.py": {
+  "head": [
+   27,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "ae62c16": [
+    3,
+    0,
+    24
+   ]
+  }
+ },
+ "tests/unit/test_engine_server_strings_are_authored_in_four_languages.py": {
+  "head": [
+   40,
+   0,
+   0
+  ]
+ },
+ "tests/unit/test_engine_visibility_rule_states_every_switch.py": {
+  "head": [
+   3,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "6bd8b10": [
+    1,
+    0,
+    2
+   ]
+  }
+ },
+ "tests/unit/test_every_alert_states_a_severity_the_screen_renders_red.py": {
+  "head": [
+   10,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "2508f82": [
+    0,
+    0,
+    10
+   ]
+  }
+ },
+ "tests/unit/test_every_progress_stage_has_a_backend_boundary.py": {
+  "head": [
+   3,
+   0,
+   0
+  ]
+ },
+ "tests/unit/test_every_recorded_vital_reaches_patient360.py": {
+  "head": [
+   3,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "6bd8b10": [
+    1,
+    0,
+    2
+   ]
+  }
+ },
+ "tests/unit/test_every_session_states_its_tenant_kind_whatever_the_policy.py": {
+  "head": [
+   5,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "8aab025": [
+    0,
+    0,
+    5
+   ]
+  }
+ },
+ "tests/unit/test_every_test_module_is_collected.py": {
+  "head": [
+   1,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "6098258": [
+    0,
+    0,
+    1
+   ]
+  }
+ },
+ "tests/unit/test_evidence_cache_seeds_no_disease_list.py": {
+  "head": [
+   1,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "0f7ff65": [
+    1,
+    0,
+    0
+   ]
+  }
+ },
+ "tests/unit/test_evidence_cache_writer_has_no_scope_list.py": {
+  "head": [
+   6,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "dfa7491": [
+    3,
+    0,
+    3
+   ]
+  }
+ },
+ "tests/unit/test_evidence_domain_contract.py": {
+  "head": [
+   2,
+   0,
+   0
+  ],
+  "pre": "historical"
+ },
+ "tests/unit/test_evidence_gap_findings_localized.py": {
+  "head": [
+   3,
+   0,
+   0
+  ],
+  "main": [
+   3,
+   0,
+   0
+  ],
+  "pre_base": null
+ },
+ "tests/unit/test_evidence_needs_generate_broadly.py": {
+  "head": [
+   13,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "aece0fa": [
+    1,
+    0,
+    12
+   ]
+  }
+ },
+ "tests/unit/test_evidence_retrieval_ledger_rows.py": {
+  "head": [
+   8,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "54b7fa8": [
+    5,
+    0,
+    3
+   ],
+   "625aa7c": [
+    4,
+    0,
+    4
+   ],
+   "e1d4fa0": [
+    7,
+    0,
+    1
+   ]
+  }
+ },
+ "tests/unit/test_evidence_rows_carry_what_the_model_reads.py": {
+  "head": [
+   1,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "75c437d": [
+    0,
+    0,
+    1
+   ]
+  }
+ },
+ "tests/unit/test_evidence_runtime_projection.py": {
+  "head": [
+   9,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "6eef986": [
+    8,
+    0,
+    1
+   ]
+  }
+ },
+ "tests/unit/test_evidence_search_adds_no_server_vocabulary.py": {
+  "head": [
+   12,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "9bf87c6": [
+    6,
+    0,
+    6
+   ]
+  }
+ },
+ "tests/unit/test_evidence_search_is_asked_once_across_jobs.py": {
+  "head": [
+   9,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "5b84449": [
+    7,
+    0,
+    2
+   ],
+   "b0819dd": [
+    5,
+    0,
+    4
+   ]
+  }
+ },
+ "tests/unit/test_exact_pubmed_cache.py": {
+  "head": [
+   16,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "6fbddb7": [
+    15,
+    0,
+    1
+   ],
+   "e1d4fa0": [
+    15,
+    0,
+    1
+   ]
+  }
+ },
+ "tests/unit/test_failure_codes_tell_the_truth.py": {
+  "head": [
+   69,
+   0,
+   0
+  ],
+  "main": [
+   69,
+   0,
+   0
+  ],
+  "pre_base": [
+   25,
+   0,
+   43
+  ]
+ },
+ "tests/unit/test_frequency_labels_are_read_or_left_unknown.py": {
+  "head": [
+   19,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "d1eeb7b": [
+    8,
+    0,
+    11
+   ]
+  }
+ },
+ "tests/unit/test_g0_call_ledger.py": {
+  "head": [
+   8,
+   0,
+   0
+  ],
+  "pre": "historical"
+ },
+ "tests/unit/test_g15_config_contract.py": {
+  "head": [
+   9,
+   0,
+   0
+  ],
+  "pre": "historical"
+ },
+ "tests/unit/test_g1_routing_budgets_dead_mechanics.py": {
+  "head": [
+   4,
+   0,
+   0
+  ],
+  "pre": "historical"
+ },
+ "tests/unit/test_g2e_language_repair.py": {
+  "head": [
+   1,
+   0,
+   0
+  ],
+  "pre": "historical",
+  "pre_by_commit": {
+   "01be063": [
+    1,
+    0,
+    0
+   ]
+  }
+ },
+ "tests/unit/test_gdpr_erasure_reports_every_failed_step.py": {
+  "head": [
+   3,
+   0,
+   0
+  ],
+  "main": [
+   3,
+   0,
+   0
+  ],
+  "pre_base": null
+ },
+ "tests/unit/test_generate_broadly_warn_precisely.py": {
+  "head": [
+   28,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "3c0ed50": null
+  }
+ },
+ "tests/unit/test_generation_admission_bounds.py": {
+  "head": [
+   3,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "b9d509f": [
+    0,
+    0,
+    3
+   ]
+  }
+ },
+ "tests/unit/test_generation_condition_counts_paid_waste.py": {
+  "head": [
+   5,
+   0,
+   0
+  ],
+  "main": [
+   5,
+   0,
+   0
+  ],
+  "pre_base": [
+   0,
+   0,
+   5
+  ]
+ },
+ "tests/unit/test_generation_notices_follow_the_job.py": {
+  "head": [
+   6,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "0491716": [
+    1,
+    0,
+    5
+   ]
+  }
+ },
+ "tests/unit/test_identifier_subfields_are_quarantined_not_fatal.py": {
+  "head": [
+   5,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "3c0ed50": null
+  }
+ },
+ "tests/unit/test_in_memory_evidence_cache_honours_max_age.py": {
+  "head": [
+   2,
+   0,
+   0
+  ],
+  "main": [
+   2,
+   0,
+   0
+  ],
+  "pre_base": [
+   0,
+   0,
+   2
+  ]
+ },
+ "tests/unit/test_internal_intervention_routing.py": {
+  "head": [
+   5,
+   1,
+   0
+  ],
+  "pre": "historical"
+ },
+ "tests/unit/test_known_identity_never_dispatched.py": {
+  "head": [
+   2,
+   0,
+   0
+  ],
+  "main": [
+   2,
+   0,
+   0
+  ],
+  "pre_base": [
+   0,
+   0,
+   2
+  ]
+ },
+ "tests/unit/test_language_gate_reads_only_authored_prose_in_its_own_language.py": {
+  "head": [
+   19,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "0ba67f1": [
+    8,
+    0,
+    11
+   ]
+  }
+ },
+ "tests/unit/test_llm_error_classifier.py": {
+  "head": [
+   24,
+   0,
+   0
+  ],
+  "pre": "historical"
+ },
+ "tests/unit/test_media_confirmation_is_in_the_edit_history.py": {
+  "head": [
+   2,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "4ca0b1f": [
+    1,
+    0,
+    1
+   ]
+  }
+ },
+ "tests/unit/test_media_import_reaches_a_host_over_ipv4.py": {
+  "head": [
+   3,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "64774bf": [
+    0,
+    0,
+    3
+   ]
+  }
+ },
+ "tests/unit/test_medication_timing_is_structured_never_read_from_words.py": {
+  "head": [
+   14,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "2359d10": null
+  }
+ },
+ "tests/unit/test_never_fail_admission.py": {
+  "head": [
+   3,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "b9d509f": [
+    1,
+    0,
+    2
+   ]
+  }
+ },
+ "tests/unit/test_never_fail_internal_stops.py": {
+  "head": [
+   24,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "3c0ed50": null
+  }
+ },
+ "tests/unit/test_no_async_blocking_db.py": {
+  "head": [
+   5,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "040ccd6": [
+    4,
+    0,
+    1
+   ]
+  }
+ },
+ "tests/unit/test_no_disclosure_is_written_to_be_overwritten.py": {
+  "head": [
+   1,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "86a4caf": [
+    0,
+    0,
+    1
+   ]
+  }
+ },
+ "tests/unit/test_no_medication_list_without_a_reader.py": {
+  "head": [
+   3,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "3d9cd24": [
+    0,
+    0,
+    3
+   ]
+  }
+ },
+ "tests/unit/test_no_paid_dispatch_without_a_ledger.py": {
+  "head": [
+   20,
+   0,
+   0
+  ],
+  "pre": "historical"
+ },
+ "tests/unit/test_no_unlisted_or_unattributed_paid_stage.py": {
+  "head": [
+   2,
+   0,
+   0
+  ]
+ },
+ "tests/unit/test_no_verify_batch_outlives_the_generation.py": {
+  "head": [
+   1,
+   0,
+   0
+  ]
+ },
+ "tests/unit/test_one_generation_deadline_bounds_every_call.py": {
+  "head": [
+   5,
+   0,
+   0
+  ],
+  "pre": "historical"
+ },
+ "tests/unit/test_one_missing_registry_translation_never_stops_the_job.py": {
+  "head": [
+   1,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "4a33b31": [
+    0,
+    0,
+    1
+   ]
+  }
+ },
+ "tests/unit/test_one_plan_schema_one_table_one_cap.py": {
+  "head": [
+   6,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "3c0ed50": [
+    5,
+    0,
+    1
+   ]
+  }
+ },
+ "tests/unit/test_one_pool_slot_per_exercise_name.py": {
+  "head": [
+   3,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "60844f9": [
+    1,
+    0,
+    2
+   ]
+  }
+ },
+ "tests/unit/test_only_a_truncation_is_recorded_truncated.py": {
+  "head": [
+   11,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "551b1df": [
+    3,
+    0,
+    8
+   ]
+  }
+ },
+ "tests/unit/test_only_c1_stage_labels_reach_a_provider.py": {
+  "head": [
+   3,
+   0,
+   0
+  ]
+ },
+ "tests/unit/test_orchestrator_registry_first_end_to_end.py": {
+  "head": [
+   5,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "ba615d3": null
+  }
+ },
+ "tests/unit/test_partial_delivery_holds_only_the_affected_element.py": {
+  "head": [
+   7,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "5cb5baa": [
+    2,
+    0,
+    5
+   ]
+  }
+ },
+ "tests/unit/test_patient_age_is_counted_on_the_clinic_day.py": {
+  "head": [
+   1,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "419a678": [
+    0,
+    0,
+    1
+   ]
+  }
+ },
+ "tests/unit/test_patient_context_snapshot.py": {
+  "head": [
+   14,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "0d74b87": [
+    13,
+    0,
+    1
+   ]
+  }
+ },
+ "tests/unit/test_patient_row_contraindications_are_the_authored_field.py": {
+  "head": [
+   2,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "c3f0163": [
+    1,
+    0,
+    1
+   ]
+  }
+ },
+ "tests/unit/test_per_question_evidence_coverage.py": {
+  "head": [
+   19,
+   0,
+   0
+  ],
+  "main": [
+   19,
+   0,
+   0
+  ],
+  "pre_base": [
+   10,
+   0,
+   9
+  ]
+ },
+ "tests/unit/test_phi_deid_roots.py": {
+  "head": [
+   12,
+   0,
+   0
+  ],
+  "main": [
+   12,
+   0,
+   0
+  ],
+  "pre_base": [
+   0,
+   0,
+   12
+  ]
+ },
+ "tests/unit/test_phi_key_absence_is_fatal.py": {
+  "head": [
+   11,
+   1,
+   0
+  ],
+  "main": [
+   11,
+   1,
+   0
+  ],
+  "pre_base": [
+   5,
+   1,
+   6
+  ]
+ },
+ "tests/unit/test_phi_rotation_covers_every_encrypted_column.py": {
+  "head": [
+   3,
+   0,
+   0
+  ],
+  "main": [
+   3,
+   0,
+   0
+  ],
+  "pre_base": [
+   0,
+   0,
+   3
+  ]
+ },
+ "tests/unit/test_plan_row_safety_meta_holds_no_case_text.py": {
+  "head": [
+   4,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "3657a7f": [
+    2,
+    0,
+    2
+   ]
+  }
+ },
+ "tests/unit/test_plan_row_stores_no_patient_name.py": {
+  "head": [
+   2,
+   0,
+   0
+  ],
+  "main": [
+   2,
+   0,
+   0
+  ],
+  "pre_base": [
+   1,
+   0,
+   1
+  ]
+ },
+ "tests/unit/test_plan_row_stores_no_plaintext_diagnosis.py": {
+  "head": [
+   4,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "de3892f": [
+    1,
+    0,
+    3
+   ]
+  }
+ },
+ "tests/unit/test_plan_text_speaks_the_plan_language.py": {
+  "head": [
+   6,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "eed4abc": [
+    0,
+    0,
+    6
+   ]
+  }
+ },
+ "tests/unit/test_presented_evidence_is_citable_evidence.py": {
+  "head": [
+   2,
+   0,
+   0
+  ],
+  "pre": "historical"
+ },
+ "tests/unit/test_proceed_or_caution_is_read_from_the_run.py": {
+  "head": [
+   2,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "652b99e": [
+    0,
+    0,
+    2
+   ]
+  }
+ },
+ "tests/unit/test_programme_length_is_confirmed_not_repaired.py": {
+  "head": [
+   2,
+   0,
+   0
+  ],
+  "pre": "historical"
+ },
+ "tests/unit/test_progression_criteria_cite_a_source_or_are_marked_unsourced.py": {
+  "head": [
+   2,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "ef1ef57": [
+    1,
+    0,
+    1
+   ]
+  }
+ },
+ "tests/unit/test_prompts_state_what_the_pipeline_does.py": {
+  "head": [
+   2,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "630f887": [
+    0,
+    0,
+    2
+   ]
+  }
+ },
+ "tests/unit/test_provenance_states_follow_the_verdict.py": {
+  "head": [
+   3,
+   0,
+   0
+  ],
+  "main": [
+   3,
+   0,
+   0
+  ],
+  "pre_base": [
+   1,
+   0,
+   2
+  ]
+ },
+ "tests/unit/test_provider_exception_text_never_reaches_logs.py": {
+  "head": [
+   3,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "50f2cfb": [
+    0,
+    0,
+    3
+   ]
+  }
+ },
+ "tests/unit/test_publication_filter_is_per_question_type.py": {
+  "head": [
+   7,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "6fbddb7": null
+  }
+ },
+ "tests/unit/test_pubmed_metadata_and_passages_fetch_together.py": {
+  "head": [
+   3,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "b0819dd": [
+    0,
+    0,
+    3
+   ]
+  }
+ },
+ "tests/unit/test_question_reaches_pubmed_unscreened.py": {
+  "head": [
+   2,
+   0,
+   0
+  ],
+  "main": [
+   2,
+   0,
+   0
+  ],
+  "pre_base": [
+   0,
+   0,
+   2
+  ]
+ },
+ "tests/unit/test_rate_limited_calls_do_not_retry_in_lockstep.py": {
+  "head": [
+   2,
+   0,
+   0
+  ]
+ },
+ "tests/unit/test_reasoning_effort_does_not_change_the_cache_prefix.py": {
+  "head": [
+   1,
+   0,
+   0
+  ]
+ },
+ "tests/unit/test_recommendation_coverage.py": {
+  "head": [
+   53,
+   0,
+   0
+  ],
+  "main": [
+   53,
+   0,
+   0
+  ],
+  "pre_base": [
+   45,
+   0,
+   8
+  ],
+  "pre_by_commit": {
+   "3c0ed50": null
+  }
+ },
+ "tests/unit/test_record_known_people_are_deidentified.py": {
+  "head": [
+   3,
+   0,
+   0
+  ]
+ },
+ "tests/unit/test_recovery_waits_what_the_provider_asked_with_jitter.py": {
+  "head": [
+   3,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "fabd4a4": [
+    0,
+    0,
+    3
+   ]
+  }
+ },
+ "tests/unit/test_refuteD_candidate_controls.py": {
+  "head": [
+   12,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "3c0ed50": null
+  }
+ },
+ "tests/unit/test_registry_cyrillic_text_keeps_latin_only_as_names_or_codes.py": {
+  "head": [
+   2,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "cf40e44": [
+    0,
+    0,
+    2
+   ]
+  }
+ },
+ "tests/unit/test_registry_exact_lookup_reads_every_owned_name.py": {
+  "head": [
+   7,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "269fc8b": [
+    7,
+    0,
+    0
+   ]
+  }
+ },
+ "tests/unit/test_registry_first_orchestration_rules.py": {
+  "head": [
+   23,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "ba615d3": null
+  }
+ },
+ "tests/unit/test_registry_first_policy_bundle.py": {
+  "head": [
+   5,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "1a8ac2e": [
+    2,
+    0,
+    3
+   ]
+  }
+ },
+ "tests/unit/test_registry_media_candidates.py": {
+  "head": [
+   11,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "c50cd65": [
+    8,
+    0,
+    3
+   ]
+  }
+ },
+ "tests/unit/test_registry_name_matching_is_unicode_normalised.py": {
+  "head": [
+   6,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "ad097cd": [
+    1,
+    0,
+    5
+   ]
+  }
+ },
+ "tests/unit/test_registry_names_are_cacheable.py": {
+  "head": [
+   1,
+   0,
+   0
+  ],
+  "main": [
+   1,
+   0,
+   0
+  ],
+  "pre_base": [
+   0,
+   0,
+   1
+  ]
+ },
+ "tests/unit/test_registry_names_follow_the_reviewed_source.py": {
+  "head": [
+   3,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "52e6717": [
+    0,
+    0,
+    3
+   ]
+  }
+ },
+ "tests/unit/test_registry_naming_contract.py": {
+  "head": [
+   6,
+   0,
+   0
+  ],
+  "pre": "historical"
+ },
+ "tests/unit/test_registry_owned_name_roundtrip.py": {
+  "head": [
+   13,
+   0,
+   0
+  ],
+  "pre": "historical"
+ },
+ "tests/unit/test_registry_pool_empty_message_speaks_the_plan_language.py": {
+  "head": [
+   4,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "8b00350": [
+    3,
+    0,
+    1
+   ]
+  }
+ },
+ "tests/unit/test_registry_pool_read_is_measured.py": {
+  "head": [
+   1,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "c08bbcf": [
+    0,
+    0,
+    1
+   ]
+  }
+ },
+ "tests/unit/test_registry_pool_size_has_one_source.py": {
+  "head": [
+   2,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "abbd003": [
+    0,
+    0,
+    2
+   ]
+  }
+ },
+ "tests/unit/test_registry_roots_w4.py": {
+  "head": [
+   20,
+   0,
+   0
+  ],
+  "main": [
+   20,
+   0,
+   0
+  ],
+  "pre_base": [
+   2,
+   0,
+   18
+  ]
+ },
+ "tests/unit/test_registry_version_provenance.py": {
+  "head": [
+   8,
+   3,
+   0
+  ],
+  "pre": "historical"
+ },
+ "tests/unit/test_rejected_citation_keeps_review_requirements.py": {
+  "head": [
+   5,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "d5a04d0": [
+    3,
+    0,
+    2
+   ]
+  }
+ },
+ "tests/unit/test_required_disclosure_localization.py": {
+  "head": [
+   29,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "3c0ed50": null
+  }
+ },
+ "tests/unit/test_required_evidence_staging_candidate.py": {
+  "head": [
+   9,
+   0,
+   0
+  ],
+  "main": [
+   9,
+   0,
+   0
+  ],
+  "pre_base": [
+   8,
+   0,
+   1
+  ]
+ },
+ "tests/unit/test_retraction_is_checked_against_current_pubmed.py": {
+  "head": [
+   4,
+   0,
+   0
+  ]
+ },
+ "tests/unit/test_retrieval_roots_w3.py": {
+  "head": [
+   36,
+   0,
+   0
+  ],
+  "main": [
+   36,
+   0,
+   0
+  ],
+  "pre_base": [
+   1,
+   0,
+   35
+  ]
+ },
+ "tests/unit/test_runtime_failure_restart_privacy.py": {
+  "head": [
+   5,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "0d74b87": [
+    4,
+    0,
+    1
+   ]
+  }
+ },
+ "tests/unit/test_safety_domains_are_searched_whenever_relevant.py": {
+  "head": [
+   7,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "5aaec47": null
+  }
+ },
+ "tests/unit/test_safety_evidence_reaches_the_live_policy.py": {
+  "head": [
+   4,
+   0,
+   0
+  ],
+  "main": [
+   4,
+   0,
+   0
+  ],
+  "pre_base": [
+   0,
+   0,
+   4
+  ]
+ },
+ "tests/unit/test_safety_evidence_reaches_the_verifier.py": {
+  "head": [
+   4,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "68d8c64": [
+    2,
+    0,
+    2
+   ]
+  }
+ },
+ "tests/unit/test_safety_query_label_boundaries.py": {
+  "head": [
+   22,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "68d8c64": [
+    2,
+    0,
+    20
+   ]
+  }
+ },
+ "tests/unit/test_safety_review_keeps_the_first_calls_words.py": {
+  "head": [
+   2,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "40379c7": [
+    0,
+    0,
+    2
+   ]
+  }
+ },
+ "tests/unit/test_schema_synthesis_honours_max_items.py": {
+  "head": [
+   7,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "39da35f": [
+    3,
+    0,
+    4
+   ]
+  }
+ },
+ "tests/unit/test_script_check_controlled_vocabulary.py": {
+  "head": [
+   27,
+   0,
+   0
+  ],
+  "pre": "historical",
+  "pre_by_commit": {
+   "01be063": [
+    27,
+    0,
+    0
+   ]
+  }
+ },
+ "tests/unit/test_shared_evidence_keeps_every_asking_domain.py": {
+  "head": [
+   1,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "b8aec5e": [
+    0,
+    0,
+    1
+   ]
+  }
+ },
+ "tests/unit/test_signoff_attaches_the_plans_own_evidence.py": {
+  "head": [
+   3,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "a9a8359": [
+    0,
+    0,
+    3
+   ]
+  }
+ },
+ "tests/unit/test_source_preparation_review_gate.py": {
+  "head": [
+   16,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "3c0ed50": null
+  }
+ },
+ "tests/unit/test_startup_secret_guards.py": {
+  "head": [
+   7,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "39fba16": [
+    6,
+    0,
+    1
+   ]
+  }
+ },
+ "tests/unit/test_teach_back_reaches_engine_plans_and_the_care_team.py": {
+  "head": [
+   8,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "c254378": [
+    1,
+    0,
+    7
+   ]
+  }
+ },
+ "tests/unit/test_the_assessment_schema_stays_within_provider_limits.py": {
+  "head": [
+   3,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "62f22d6": [
+    1,
+    0,
+    2
+   ]
+  }
+ },
+ "tests/unit/test_the_candidate_is_the_only_pipeline.py": {
+  "head": [
+   40,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "b9d509f": [
+    39,
+    0,
+    1
+   ]
+  }
+ },
+ "tests/unit/test_the_delivery_notice_commits_with_the_delivery.py": {
+  "head": [
+   3,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "5a73aa9": [
+    0,
+    0,
+    3
+   ]
+  }
+ },
+ "tests/unit/test_the_doctor_sees_every_quoted_fact_whole.py": {
+  "head": [
+   2,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "2346187": [
+    0,
+    0,
+    2
+   ]
+  }
+ },
+ "tests/unit/test_the_engine_boots_without_a_vendor_it_never_routes.py": {
+  "head": [
+   3,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "39fba16": [
+    0,
+    0,
+    3
+   ]
+  }
+ },
+ "tests/unit/test_the_engine_reaches_only_the_provider_it_routes.py": {
+  "head": [
+   13,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "0f2a0b7": [
+    0,
+    0,
+    13
+   ]
+  }
+ },
+ "tests/unit/test_the_evidence_window_keeps_what_it_answered.py": {
+  "head": [
+   1,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "d63073d": [
+    0,
+    0,
+    1
+   ]
+  }
+ },
+ "tests/unit/test_the_job_record_carries_the_c4_hold.py": {
+  "head": [
+   7,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "3c0ed50": null
+  }
+ },
+ "tests/unit/test_the_language_verdict_is_the_verifiers_not_a_word_list.py": {
+  "head": [
+   6,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "a821a65": [
+    1,
+    0,
+    5
+   ]
+  }
+ },
+ "tests/unit/test_the_live_verifier_gets_its_measured_reasoning_reserve.py": {
+  "head": [
+   3,
+   0,
+   0
+  ],
+  "main": [
+   3,
+   0,
+   0
+  ],
+  "pre_base": [
+   2,
+   0,
+   1
+  ]
+ },
+ "tests/unit/test_the_local_fixture_answers_every_call_3_stage_at_no_cost.py": {
+  "head": [
+   2,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "f5c2d16": [
+    0,
+    0,
+    2
+   ]
+  }
+ },
+ "tests/unit/test_the_logical_call_contract_is_a_code_property.py": {
+  "head": [
+   5,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "207e00e": [
+    0,
+    0,
+    5
+   ]
+  }
+ },
+ "tests/unit/test_the_policy_bundle_is_read_whole_and_cannot_change.py": {
+  "head": [
+   9,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "3ea3ec3": [
+    8,
+    0,
+    1
+   ],
+   "8c8cd49": [
+    2,
+    0,
+    7
+   ]
+  }
+ },
+ "tests/unit/test_the_provider_factory_neither_blocks_nor_leaks.py": {
+  "head": [
+   3,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "d7b0149": [
+    0,
+    0,
+    3
+   ]
+  }
+ },
+ "tests/unit/test_the_registry_support_row_says_what_its_text_says.py": {
+  "head": [
+   2,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "31bbaed": [
+    1,
+    0,
+    1
+   ]
+  }
+ },
+ "tests/unit/test_the_request_carries_no_unread_force_tool.py": {
+  "head": [
+   3,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "e74a0c5": [
+    1,
+    0,
+    2
+   ]
+  }
+ },
+ "tests/unit/test_the_request_offers_no_sampling_knob_it_drops.py": {
+  "head": [
+   3,
+   0,
+   0
+  ]
+ },
+ "tests/unit/test_the_signed_artifact_is_persisted_once.py": {
+  "head": [
+   10,
+   0,
+   0
+  ]
+ },
+ "tests/unit/test_the_verifier_can_name_a_possibly_missing_domain.py": {
+  "head": [
+   3,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "40c06f1": [
+    1,
+    0,
+    2
+   ]
+  }
+ },
+ "tests/unit/test_the_verifier_time_is_reserved_before_authoring.py": {
+  "head": [
+   1,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "aa1fdd4": [
+    0,
+    0,
+    1
+   ]
+  }
+ },
+ "tests/unit/test_the_withheld_record_matches_what_was_delivered.py": {
+  "head": [
+   4,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "d42b41c": [
+    0,
+    0,
+    4
+   ]
+  }
+ },
+ "tests/unit/test_unchecked_sources_are_disclosed_whatever_the_policy.py": {
+  "head": [
+   3,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "5a7a358": [
+    1,
+    0,
+    2
+   ]
+  }
+ },
+ "tests/unit/test_unreviewed_registry_row_never_reaches_the_pool.py": {
+  "head": [
+   6,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "8aab025": [
+    0,
+    0,
+    6
+   ]
+  }
+ },
+ "tests/unit/test_unusable_first_form_does_not_end_the_search.py": {
+  "head": [
+   2,
+   0,
+   0
+  ],
+  "main": [
+   2,
+   0,
+   0
+  ],
+  "pre_base": [
+   0,
+   0,
+   2
+  ]
+ },
+ "tests/unit/test_uzbek_latin_normaliser_stand_ins.py": {
+  "head": [
+   9,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "05fe50c": [
+    1,
+    0,
+    8
+   ]
+  }
+ },
+ "tests/unit/test_uzbek_orthography_normalised.py": {
+  "head": [
+   20,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "5401b3b": [
+    19,
+    0,
+    1
+   ]
+  }
+ },
+ "tests/unit/test_uzbek_script_conversion_is_orthography_not_guesswork.py": {
+  "head": [
+   16,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "9a38cb3": [
+    3,
+    0,
+    13
+   ]
+  }
+ },
+ "tests/unit/test_verification_is_one_call_until_it_overflows.py": {
+  "head": [
+   11,
+   0,
+   0
+  ],
+  "pre": "historical"
+ },
+ "tests/unit/test_verified_external_exercise_fallback.py": {
+  "head": [
+   13,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "ba615d3": [
+    11,
+    0,
+    2
+   ]
+  }
+ },
+ "tests/unit/test_verifier_contract_asks_what_is_read.py": {
+  "head": [
+   5,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "c8cffe1": [
+    1,
+    0,
+    4
+   ]
+  }
+ },
+ "tests/unit/test_verifier_source_contract.py": {
+  "head": [
+   16,
+   0,
+   0
+  ]
+ },
+ "tests/unit/test_verify_request_carries_nothing_twice.py": {
+  "head": [
+   10,
+   0,
+   0
+  ],
+  "main": [
+   10,
+   0,
+   0
+  ],
+  "pre_base": [
+   0,
+   0,
+   10
+  ]
+ },
+ "tests/unit/test_video_binds_after_verification.py": {
+  "head": [
+   2,
+   0,
+   0
+  ],
+  "pre_by_commit": {
+   "39e24a4": [
+    2,
+    0,
+    0
+   ]
+  }
+ },
+ "tests/unit/test_withdrawn_ai_consent_refuses_generation.py": {
+  "head": [
+   7,
+   0,
+   0
+  ]
+ }
+}

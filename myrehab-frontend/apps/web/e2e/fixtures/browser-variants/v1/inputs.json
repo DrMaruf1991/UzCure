@@ -1,0 +1,813 @@
+{
+  "synthetic": true,
+  "source_commit": "592cbe79b09a90c5ead6cfd08aedf7feda5c488f",
+  "source_sha256": {
+    "e2e/fixtures/rehab-generation.ts": "4ce746a2093565d7d63546d0bd1ed9ebed473943e7fdff8de0d56515591b7eff",
+    "e2e/fixtures/rehab-generation-native.ts": "affa28cbe4916052c9ff570449b93abf21f87eb3f6b4e990fe69982f3758f287",
+    "e2e/media-answer-at-approval.spec.ts": "b8b4086a8da8fd47b223108f3e63cbea0b873cd6c99c15a2cc6f89f073df8a75",
+    "e2e/plan-edit.spec.ts": "0f0970adb298b7652794303a58f0d70e90a9e85aa772d84b220266eac438bfb4"
+  },
+  "default_job": {
+    "job_id": "rgvisualplan0001",
+    "status": "succeeded",
+    "progress_step": "done",
+    "patient_id": 42,
+    "verdict": "proceed",
+    "is_actionable": true,
+    "escalation_level": "escalated",
+    "escalation_reasons": [
+      {
+        "code": "invented_without_video",
+        "count": 1
+      },
+      {
+        "code": "clinical_gaps_disclosed",
+        "count": 2
+      }
+    ],
+    "liveness": "terminal",
+    "edit_count": 0,
+    "output_language": "en",
+    "phases": [
+      {
+        "id": "assess_patient_context",
+        "index": 0,
+        "label_key": "generation.phase.assess_patient_context",
+        "label_default": "assess patient context",
+        "state": "done",
+        "physical_calls": 1
+      },
+      {
+        "id": "author_grounded_rehabilitation_plan",
+        "index": 1,
+        "label_key": "generation.phase.author_grounded_rehabilitation_plan",
+        "label_default": "author grounded rehabilitation plan",
+        "state": "done",
+        "physical_calls": 1
+      },
+      {
+        "id": "verify_complete_artifact",
+        "index": 2,
+        "label_key": "generation.phase.verify_complete_artifact",
+        "label_default": "verify complete artifact",
+        "state": "done",
+        "physical_calls": 1
+      }
+    ],
+    "result": {
+      "plan_metadata": {
+        "patient_name": "Dilshod Karimov",
+        "patient_id": "42",
+        "diagnosis_short": "Post-stroke left hemiparesis, subacute phase",
+        "start_date": "2026-09-08",
+        "total_duration_weeks": 8,
+        "total_duration_days": 56,
+        "post_discharge_note": "Begin the home programme after the ward physiotherapist confirms safe transfers.",
+        "reward_day": "Sunday: a lighter day with walking only"
+      },
+      "verdict": "proceed",
+      "decision": "proceed",
+      "is_actionable": true,
+      "requires_doctor_review": true,
+      "abstention_reason": "",
+      "phases": [
+        {
+          "phase_number": 1,
+          "phase_name": "Standing balance and safe transfers",
+          "duration": "Weeks 1-3",
+          "goal": "Stand for two minutes unsupported and transfer bed to chair without help",
+          "entry_criteria": "Sits unsupported for five minutes; blood pressure below 160/100 before exercise",
+          "progression_criteria": "Berg Balance above 36 and no near-fall for one week",
+          "regression_criteria": "A fall, or resting systolic blood pressure above 170 mmHg",
+          "exercises": [
+            {
+              "name": "Sit-to-stand from a raised chair",
+              "dose_applicability": {
+                "sets": {
+                  "state": "stated"
+                },
+                "reps": {
+                  "state": "stated"
+                },
+                "rest_seconds": {
+                  "state": "stated"
+                },
+                "days_per_week": {
+                  "state": "stated"
+                },
+                "stop_if_pain_exceeds": {
+                  "state": "stated"
+                },
+                "intensity": {
+                  "state": "stated"
+                },
+                "progression": {
+                  "state": "stated"
+                },
+                "regression": {
+                  "state": "stated"
+                },
+                "hold_seconds": {
+                  "state": "not_applicable",
+                  "reason": "repetition_based"
+                },
+                "duration_minutes": {
+                  "state": "not_applicable",
+                  "reason": "repetition_based"
+                }
+              },
+              "sets": 3,
+              "reps": 8,
+              "rest_seconds": 60,
+              "frequency": "Twice daily",
+              "days_per_week": 6,
+              "intensity": "Light to moderate effort",
+              "laterality": "bilateral",
+              "weight_bearing": "WBAT",
+              "instructions": "Feet shoulder-width apart, lean the nose over the toes, push through both legs and stand tall; sit down slowly over three seconds.",
+              "stop_if_pain_exceeds": 4,
+              "monitoring": "Dizziness on standing; rest and re-check blood pressure if it occurs",
+              "progression": "Lower the chair by one cushion when eight repetitions are easy",
+              "regression": "Use arm support if the knee gives way",
+              "precautions": "Supervised until the first week is completed without a near-fall",
+              "contraindications": "",
+              "origin": "registry",
+              "evidence_source": "AHA/ASA stroke rehabilitation guideline 2016",
+              "evidence_level": "A",
+              "has_video": true,
+              "video_url": "https://media.example.invalid/sit-to-stand.mp4",
+              "media_state": "available"
+            },
+            {
+              "name": "Weight shift in standing at the kitchen counter",
+              "sets": 2,
+              "hold_seconds": 10,
+              "reps": 10,
+              "frequency": "Daily",
+              "days_per_week": 7,
+              "intensity": "Light",
+              "laterality": "left",
+              "instructions": "Hands resting on the counter, shift weight onto the left leg and hold; keep the hip over the foot.",
+              "stop_if_pain_exceeds": 3,
+              "monitoring": "Left knee hyperextension",
+              "progression": "Lift the fingertips off the counter for the hold",
+              "regression": "Return to both hands on the counter",
+              "precautions": "",
+              "contraindications": "",
+              "origin": "registry",
+              "evidence_source": "Cochrane 2016 balance training after stroke",
+              "evidence_level": "B",
+              "has_video": false,
+              "video_url": "",
+              "media_state": "not_required"
+            },
+            {
+              "name": "Seated ankle dorsiflexion with a resistance band",
+              "dose_applicability": {
+                "sets": {
+                  "state": "stated"
+                },
+                "reps": {
+                  "state": "stated"
+                },
+                "stop_if_pain_exceeds": {
+                  "state": "stated"
+                },
+                "intensity": {
+                  "state": "stated"
+                },
+                "progression": {
+                  "state": "stated"
+                },
+                "regression": {
+                  "state": "stated"
+                },
+                "rest_seconds": {
+                  "state": "missing"
+                },
+                "days_per_week": {
+                  "state": "inherited",
+                  "value": 7,
+                  "source": "frequency_label"
+                },
+                "hold_seconds": {
+                  "state": "not_applicable",
+                  "reason": "repetition_based"
+                },
+                "duration_minutes": {
+                  "state": "not_applicable",
+                  "reason": "repetition_based"
+                }
+              },
+              "sets": 3,
+              "reps": 12,
+              "frequency": "Daily",
+              "days_per_week": 7,
+              "intensity": "Light band",
+              "laterality": "left",
+              "instructions": "Band around the forefoot anchored to the chair leg; pull the toes up towards the shin and lower slowly.",
+              "stop_if_pain_exceeds": 3,
+              "monitoring": "Calf cramp",
+              "progression": "Medium band when twelve repetitions are easy for two sessions",
+              "regression": "Perform without the band",
+              "precautions": "Loosen the band if the foot goes pale or numb",
+              "contraindications": "",
+              "origin": "ai_suggested",
+              "evidence_source": "",
+              "evidence_level": "",
+              "has_video": false,
+              "video_url": "",
+              "media_state": "unavailable"
+            }
+          ]
+        },
+        {
+          "phase_number": 2,
+          "phase_name": "Gait re-education and stairs",
+          "duration": "Weeks 4-6",
+          "goal": "Walk 100 m indoors with a stick and climb six steps with the rail",
+          "entry_criteria": "Two minutes standing unsupported; transfers independent",
+          "progression_criteria": "Ten-metre walk under 20 s with a stick",
+          "regression_criteria": "Knee buckling on the left more than once in a session",
+          "exercises": [
+            {
+              "name": "Step-ups onto a 10 cm block",
+              "sets": 3,
+              "reps": 8,
+              "frequency": "Daily",
+              "days_per_week": 6,
+              "intensity": "Moderate",
+              "laterality": "left",
+              "instructions": "Lead with the left leg, place the whole foot on the block, straighten the knee fully before stepping down.",
+              "stop_if_pain_exceeds": 4,
+              "monitoring": "Heart rate above 120 or breathlessness that stops speech",
+              "progression": "15 cm block",
+              "regression": "5 cm block or hand support",
+              "precautions": "Rail or spouse within reach",
+              "contraindications": "Do not perform if resting blood pressure is above 160/100 or after a fall in the last 24 hours",
+              "origin": "registry",
+              "evidence_source": "AHA/ASA stroke rehabilitation guideline 2016",
+              "evidence_level": "A",
+              "has_video": true,
+              "video_url": "https://media.example.invalid/step-up.mp4",
+              "media_state": "available"
+            }
+          ]
+        },
+        {
+          "phase_number": 3,
+          "phase_name": "Community walking and endurance",
+          "duration": "Weeks 7-8",
+          "goal": "Walk 400 m outdoors with a stick and rest breaks",
+          "entry_criteria": "100 m indoors with a stick and no near-fall for two weeks",
+          "progression_criteria": "Six-minute walk distance above 200 m",
+          "regression_criteria": "Two rest breaks needed within 100 m",
+          "exercises": [
+            {
+              "name": "Outdoor interval walking",
+              "duration_minutes": 20,
+              "frequency": "Every other day",
+              "days_per_week": 4,
+              "intensity": "Talk-test: able to speak in full sentences",
+              "laterality": "bilateral",
+              "instructions": "Walk three minutes, rest one minute seated, repeat five times; spouse alongside for the first week.",
+              "stop_if_pain_exceeds": 4,
+              "monitoring": "Chest pain, new weakness or speech change: stop and call the clinic",
+              "progression": "Four-minute intervals",
+              "regression": "Two-minute intervals",
+              "precautions": "Flat route, daylight, mobile phone carried",
+              "contraindications": "",
+              "origin": "registry",
+              "evidence_source": "Cochrane 2020 fitness training after stroke",
+              "evidence_level": "A",
+              "has_video": false,
+              "video_url": "",
+              "media_state": "not_required"
+            }
+          ]
+        }
+      ],
+      "medication_schedule": [
+        {
+          "medication": "Amlodipine",
+          "dose": "5 mg",
+          "route": "oral",
+          "time": "08:00",
+          "dose_times": [
+            "08:00"
+          ],
+          "instructions": "Take before the morning session; check blood pressure 30 minutes later on exercise days."
+        },
+        {
+          "medication": "Metformin",
+          "dose": "1000 mg",
+          "route": "oral",
+          "dose_times": [
+            "08:00",
+            "20:00"
+          ],
+          "instructions": "With meals; carry glucose tablets during outdoor walking."
+        }
+      ],
+      "drug_interactions": [
+        {
+          "title": "Amlodipine + exertion",
+          "severity": "Caution",
+          "description": "Vasodilation with exercise can cause dizziness on standing; rise slowly after floor or seated exercises.",
+          "source": "deterministic"
+        }
+      ],
+      "diet_plan": {
+        "additional_recommendations": [
+          "Protein 1.2 g/kg/day to support muscle recovery",
+          "Salt below 5 g/day for blood-pressure control"
+        ]
+      },
+      "safety_alerts": [
+        {
+          "finding_id": "a1b2c3d4e5f6",
+          "alert": "Documented near-fall on day 12",
+          "detail": "Standing exercises are supervised for the first week; no single-leg work until Berg above 36."
+        }
+      ],
+      "__meta": {
+        "safety": {
+          "pipeline": "three-layer",
+          "clamps": [
+            {
+              "exercise_id": "OCC_DRESSING_008",
+              "changes": [
+                "duration 10->15"
+              ]
+            }
+          ],
+          "media_bindings": [
+            {
+              "claim_path": "phases.0.exercises.0",
+              "registry_id": "STS-001",
+              "media_state": "BOUND",
+              "reason": "catalog demonstration"
+            },
+            {
+              "claim_path": "phases.0.exercises.1",
+              "registry_id": "WS-004",
+              "media_state": "NOT_REQUIRED",
+              "reason": "no movement to demonstrate beyond the instruction"
+            },
+            {
+              "claim_path": "phases.0.exercises.2",
+              "registry_id": null,
+              "media_state": "DOCTOR_MAY_ADD",
+              "reason": "a demonstration would help and the catalog has none"
+            },
+            {
+              "claim_path": "phases.1.exercises.0",
+              "registry_id": "STEP-002",
+              "media_state": "BOUND",
+              "reason": "catalog demonstration"
+            },
+            {
+              "claim_path": "phases.2.exercises.0",
+              "registry_id": "WALK-010",
+              "media_state": "NOT_REQUIRED",
+              "reason": "walking needs no demonstration"
+            }
+          ]
+        }
+      }
+    },
+    "created_at": "2026-09-05T09:00:00Z",
+    "started_at": "2026-09-05T09:00:01Z",
+    "completed_at": "2026-09-05T09:04:40Z"
+  },
+  "russian_job": {
+    "job_id": "rgvisualplan0001",
+    "status": "succeeded",
+    "progress_step": "done",
+    "patient_id": 42,
+    "verdict": "proceed",
+    "is_actionable": true,
+    "escalation_level": "escalated",
+    "escalation_reasons": [
+      {
+        "code": "invented_without_video",
+        "count": 1
+      },
+      {
+        "code": "clinical_gaps_disclosed",
+        "count": 2
+      }
+    ],
+    "liveness": "terminal",
+    "edit_count": 0,
+    "output_language": "ru",
+    "phases": [
+      {
+        "id": "assess_patient_context",
+        "index": 0,
+        "label_key": "generation.phase.assess_patient_context",
+        "label_default": "assess patient context",
+        "state": "done",
+        "physical_calls": 1
+      },
+      {
+        "id": "author_grounded_rehabilitation_plan",
+        "index": 1,
+        "label_key": "generation.phase.author_grounded_rehabilitation_plan",
+        "label_default": "author grounded rehabilitation plan",
+        "state": "done",
+        "physical_calls": 1
+      },
+      {
+        "id": "verify_complete_artifact",
+        "index": 2,
+        "label_key": "generation.phase.verify_complete_artifact",
+        "label_default": "verify complete artifact",
+        "state": "done",
+        "physical_calls": 1
+      }
+    ],
+    "result": {
+      "plan_metadata": {
+        "patient_name": "Дильшод Каримов",
+        "patient_id": "42",
+        "diagnosis_short": "Постинсультный левосторонний гемипарез, подострая фаза",
+        "start_date": "2026-09-08",
+        "total_duration_weeks": 8,
+        "total_duration_days": 56,
+        "post_discharge_note": "Домашнюю программу начинать после того, как физиотерапевт отделения подтвердит безопасность перемещений.",
+        "reward_day": "Воскресенье: облегчённый день, только ходьба"
+      },
+      "verdict": "proceed",
+      "decision": "proceed",
+      "is_actionable": true,
+      "requires_doctor_review": true,
+      "abstention_reason": "",
+      "phases": [
+        {
+          "phase_number": 1,
+          "phase_name": "Стойка и безопасные перемещения",
+          "duration": "Недели 1–3",
+          "goal": "Стоять две минуты без опоры и пересаживаться с кровати на стул без помощи",
+          "entry_criteria": "Сидит без опоры пять минут; артериальное давление ниже 160/100 перед занятием",
+          "progression_criteria": "Шкала Берга выше 36 и ни одного эпизода почти падения за неделю",
+          "regression_criteria": "Падение или систолическое давление в покое выше 170 мм рт. ст.",
+          "exercises": [
+            {
+              "name": "Вставание со стула с приподнятым сиденьем",
+              "dose_applicability": {
+                "sets": {
+                  "state": "stated"
+                },
+                "reps": {
+                  "state": "stated"
+                },
+                "rest_seconds": {
+                  "state": "stated"
+                },
+                "days_per_week": {
+                  "state": "stated"
+                },
+                "stop_if_pain_exceeds": {
+                  "state": "stated"
+                },
+                "intensity": {
+                  "state": "stated"
+                },
+                "progression": {
+                  "state": "stated"
+                },
+                "regression": {
+                  "state": "stated"
+                },
+                "hold_seconds": {
+                  "state": "not_applicable",
+                  "reason": "repetition_based"
+                },
+                "duration_minutes": {
+                  "state": "not_applicable",
+                  "reason": "repetition_based"
+                }
+              },
+              "sets": 3,
+              "reps": 8,
+              "rest_seconds": 60,
+              "frequency": "Дважды в день",
+              "days_per_week": 6,
+              "intensity": "Лёгкая или умеренная нагрузка",
+              "laterality": "bilateral",
+              "weight_bearing": "WBAT",
+              "instructions": "Стопы на ширине плеч, нос над носками, оттолкнуться обеими ногами и выпрямиться; садиться медленно, за три секунды.",
+              "stop_if_pain_exceeds": 4,
+              "monitoring": "Головокружение при вставании; отдых и повторное измерение давления при его появлении",
+              "progression": "Понизить стул на одну подушку, когда восемь повторений даются легко",
+              "regression": "Опора на руки, если колено подгибается",
+              "precautions": "Первую неделю под присмотром, пока не пройдёт неделя без почти падений",
+              "contraindications": "",
+              "origin": "registry",
+              "evidence_source": "AHA/ASA stroke rehabilitation guideline 2016",
+              "evidence_level": "A",
+              "has_video": true,
+              "video_url": "https://media.example.invalid/sit-to-stand.mp4",
+              "media_state": "available"
+            },
+            {
+              "name": "Перенос веса стоя у кухонной стойки",
+              "sets": 2,
+              "hold_seconds": 10,
+              "reps": 10,
+              "frequency": "Ежедневно",
+              "days_per_week": 7,
+              "intensity": "Лёгкая",
+              "laterality": "left",
+              "instructions": "Руки на стойке, перенести вес на левую ногу и удерживать; бедро над стопой.",
+              "stop_if_pain_exceeds": 3,
+              "monitoring": "Переразгибание левого колена",
+              "progression": "Оторвать кончики пальцев от стойки на время удержания",
+              "regression": "Вернуться к опоре обеими руками",
+              "precautions": "",
+              "contraindications": "",
+              "origin": "registry",
+              "evidence_source": "Cochrane 2016 balance training after stroke",
+              "evidence_level": "B",
+              "has_video": false,
+              "video_url": "",
+              "media_state": "not_required"
+            },
+            {
+              "name": "Тыльное сгибание стопы сидя с эспандером",
+              "dose_applicability": {
+                "sets": {
+                  "state": "stated"
+                },
+                "reps": {
+                  "state": "stated"
+                },
+                "stop_if_pain_exceeds": {
+                  "state": "stated"
+                },
+                "intensity": {
+                  "state": "stated"
+                },
+                "progression": {
+                  "state": "stated"
+                },
+                "regression": {
+                  "state": "stated"
+                },
+                "rest_seconds": {
+                  "state": "missing"
+                },
+                "days_per_week": {
+                  "state": "inherited",
+                  "value": 7,
+                  "source": "frequency_label"
+                },
+                "hold_seconds": {
+                  "state": "not_applicable",
+                  "reason": "repetition_based"
+                },
+                "duration_minutes": {
+                  "state": "not_applicable",
+                  "reason": "repetition_based"
+                }
+              },
+              "sets": 3,
+              "reps": 12,
+              "frequency": "Ежедневно",
+              "days_per_week": 7,
+              "intensity": "Лёгкая лента",
+              "laterality": "left",
+              "instructions": "Лента вокруг переднего отдела стопы, закреплена за ножку стула; тянуть носок к голени и медленно опускать.",
+              "stop_if_pain_exceeds": 3,
+              "monitoring": "Судорога икры",
+              "progression": "Лента средней жёсткости, когда двенадцать повторений легко даются два занятия подряд",
+              "regression": "Выполнять без ленты",
+              "precautions": "Ослабить ленту, если стопа бледнеет или немеет",
+              "contraindications": "",
+              "origin": "ai_suggested",
+              "evidence_source": "",
+              "evidence_level": "",
+              "has_video": false,
+              "video_url": "",
+              "media_state": "unavailable"
+            }
+          ]
+        },
+        {
+          "phase_number": 2,
+          "phase_name": "Восстановление ходьбы и лестница",
+          "duration": "Недели 4–6",
+          "goal": "Пройти 100 м в помещении с тростью и подняться на шесть ступеней с перилами",
+          "entry_criteria": "Две минуты стоя без опоры; перемещения самостоятельно",
+          "progression_criteria": "Десятиметровый тест ходьбы быстрее 20 с с тростью",
+          "regression_criteria": "Подгибание левого колена более одного раза за занятие",
+          "exercises": [
+            {
+              "name": "Подъёмы на ступеньку 10 см",
+              "sets": 3,
+              "reps": 8,
+              "frequency": "Ежедневно",
+              "days_per_week": 6,
+              "intensity": "Умеренная",
+              "laterality": "left",
+              "instructions": "Начинать с левой ноги, ставить всю стопу на ступеньку, полностью выпрямить колено перед спуском.",
+              "stop_if_pain_exceeds": 4,
+              "monitoring": "Пульс выше 120 или одышка, мешающая говорить",
+              "progression": "Ступенька 15 см",
+              "regression": "Ступенька 5 см или опора на руку",
+              "precautions": "Перила или супруга в пределах досягаемости",
+              "contraindications": "Не выполнять, если систолическое давление в покое выше 160/100 или было падение за последние сутки",
+              "origin": "registry",
+              "evidence_source": "AHA/ASA stroke rehabilitation guideline 2016",
+              "evidence_level": "A",
+              "has_video": true,
+              "video_url": "https://media.example.invalid/step-up.mp4",
+              "media_state": "available"
+            }
+          ]
+        },
+        {
+          "phase_number": 3,
+          "phase_name": "Ходьба вне дома и выносливость",
+          "duration": "Недели 7–8",
+          "goal": "Пройти 400 м на улице с тростью и остановками для отдыха",
+          "entry_criteria": "100 м в помещении с тростью и без почти падений две недели",
+          "progression_criteria": "Шестиминутный тест ходьбы более 200 м",
+          "regression_criteria": "Две остановки для отдыха на первых 100 м",
+          "exercises": [
+            {
+              "name": "Интервальная ходьба на улице",
+              "duration_minutes": 20,
+              "frequency": "Через день",
+              "days_per_week": 4,
+              "intensity": "Разговорный темп",
+              "laterality": "bilateral",
+              "instructions": "Идти три минуты, отдыхать минуту сидя, повторить пять раз; первую неделю рядом супруга.",
+              "stop_if_pain_exceeds": 4,
+              "monitoring": "Боль в груди, новая слабость или нарушение речи: остановиться и позвонить в клинику",
+              "progression": "Четырёхминутные интервалы",
+              "regression": "Двухминутные интервалы",
+              "precautions": "Ровная дорога, светлое время, телефон с собой",
+              "contraindications": "",
+              "origin": "registry",
+              "evidence_source": "Cochrane 2020 fitness training after stroke",
+              "evidence_level": "A",
+              "has_video": false,
+              "video_url": "",
+              "media_state": "not_required"
+            }
+          ]
+        }
+      ],
+      "medication_schedule": [
+        {
+          "medication": "Амлодипин",
+          "dose": "5 мг",
+          "route": "oral",
+          "time": "08:00",
+          "dose_times": [
+            "08:00"
+          ],
+          "instructions": "Принимать перед утренним занятием; измерить давление через 30 минут в дни занятий."
+        },
+        {
+          "medication": "Метформин",
+          "dose": "1000 мг",
+          "route": "oral",
+          "dose_times": [
+            "08:00",
+            "20:00"
+          ],
+          "instructions": "Во время еды; на прогулках иметь при себе таблетки глюкозы."
+        }
+      ],
+      "drug_interactions": [
+        {
+          "title": "Амлодипин + физическая нагрузка",
+          "severity": "Caution",
+          "description": "Вазодилатация при нагрузке может вызвать головокружение при вставании; подниматься медленно после упражнений сидя или на полу.",
+          "source": "deterministic"
+        }
+      ],
+      "diet_plan": {
+        "additional_recommendations": [
+          "Белок 1,2 г/кг в сутки для восстановления мышц",
+          "Соль менее 5 г в сутки для контроля давления"
+        ]
+      },
+      "safety_alerts": [
+        {
+          "alert": "Задокументировано почти падение на 12-й день",
+          "detail": "Упражнения стоя первую неделю под присмотром; без упражнений на одной ноге, пока шкала Берга не превысит 36."
+        }
+      ],
+      "__meta": {
+        "safety": {
+          "pipeline": "three-layer",
+          "clamps": [
+            {
+              "exercise_id": "OCC_DRESSING_008",
+              "changes": [
+                "duration 10->15"
+              ]
+            }
+          ],
+          "media_bindings": [
+            {
+              "claim_path": "phases.0.exercises.0",
+              "registry_id": "STS-001",
+              "media_state": "BOUND",
+              "reason": "catalog demonstration"
+            },
+            {
+              "claim_path": "phases.0.exercises.1",
+              "registry_id": "WS-004",
+              "media_state": "NOT_REQUIRED",
+              "reason": "no movement to demonstrate beyond the instruction"
+            },
+            {
+              "claim_path": "phases.0.exercises.2",
+              "registry_id": null,
+              "media_state": "DOCTOR_MAY_ADD",
+              "reason": "a demonstration would help and the catalog has none"
+            },
+            {
+              "claim_path": "phases.1.exercises.0",
+              "registry_id": "STEP-002",
+              "media_state": "BOUND",
+              "reason": "catalog demonstration"
+            },
+            {
+              "claim_path": "phases.2.exercises.0",
+              "registry_id": "WALK-010",
+              "media_state": "NOT_REQUIRED",
+              "reason": "walking needs no demonstration"
+            }
+          ]
+        }
+      }
+    },
+    "created_at": "2026-09-05T09:00:00Z",
+    "started_at": "2026-09-05T09:00:01Z",
+    "completed_at": "2026-09-05T09:04:40Z"
+  },
+  "media_job": {
+    "job_id": "media-answer-job-0001",
+    "status": "succeeded",
+    "progress_step": "done",
+    "patient_id": 7,
+    "verdict": "proceed",
+    "is_actionable": true,
+    "liveness": "terminal",
+    "edit_count": 2,
+    "result": {
+      "verdict": "proceed",
+      "plan_metadata": {
+        "patient_name": "Media answer patient",
+        "diagnosis_short": "Knee rehabilitation",
+        "start_date": "2026-09-28",
+        "total_duration_weeks": 6
+      },
+      "phases": [
+        {
+          "phase_number": 1,
+          "phase_name": "Early loading",
+          "duration": "Weeks 1-2",
+          "exercises": [
+            {
+              "name": "Quadriceps setting",
+              "sets": 3,
+              "reps": 10,
+              "media_state": "not_required",
+              "video_url": ""
+            },
+            {
+              "name": "Seated knee extension",
+              "sets": 3,
+              "reps": 12,
+              "video_url": ""
+            }
+          ]
+        }
+      ],
+      "__meta": {
+        "safety": {
+          "pipeline": "three-layer",
+          "media_bindings": [
+            {
+              "claim_path": "phases.0.exercises.0",
+              "media_state": "NOT_REQUIRED",
+              "reason": "no movement to demonstrate"
+            },
+            {
+              "claim_path": "phases.0.exercises.1",
+              "media_state": "DOCTOR_MAY_ADD",
+              "reason": "a demonstration would help and the catalog has none"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

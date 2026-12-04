@@ -1,0 +1,57 @@
+meta {
+  name: Invite Family Member
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/api/patient/family-access
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{patientAccessToken}}
+}
+
+body:json {
+  {
+    "name": "<Name>",
+    "phone": "<string>",
+    "relation": "<string>",
+    "permissions": {}
+  }
+}
+
+docs {
+  # Invite Family Member
+
+  `POST /api/patient/family-access`
+
+  Backs the "+ Invite someone else" row.
+
+  Unsent permissions fall to the column defaults rather than to "everything":
+  `can_view_labs` and `can_message_doctor` start off, so an invite created
+  with no `permissions` block grants the ordinary rehab view and not the
+  patient's bloodwork.
+
+  The token is returned HERE and nowhere else. It is a bearer credential —
+  whoever holds it can claim the link — so it must not appear in the list
+  payload, where a screenshot of the family screen would become an access
+  grant.
+
+  | | |
+  |---|---|
+  | App | `patient` |
+  | Role required | `patient` |
+  | Auth | Bearer `{{patientAccessToken}}` |
+  | Route group | `patient_write` |
+  | Rollout | `shadow` - reviewed and mounted; the client may build against it. |
+
+  **Retry (no_automatic_retry).** Never retry automatically. A repeat has a consequence outside the database -- an alert fires, a lockout counter increments, somebody's phone rings.
+
+  ## Responses
+  - `201` Successful Response
+  - `422` Validation Error
+
+}

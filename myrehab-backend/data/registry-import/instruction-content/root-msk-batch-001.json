@@ -1,0 +1,798 @@
+{
+  "schema_version": 1,
+  "source_file": "app/services/registries/msk_registry.py",
+  "dose_policy": "Patient-specific effort, load, hold time, sets and repetitions are prescribed separately; original numeric source suggestions remain in clinical_representation for audit, not automatic prescription.",
+  "records": [
+    {
+      "exercise_id": "ACL_QUAD_SET_001",
+      "canonical_name": "Quadriceps Setting",
+      "source_file": "app\\services\\registries\\msk_registry.py",
+      "source_line": 6691,
+      "source_row_sha256": "6d3407a36fcc80c7eda75519f8fe6bc16cc72b5b6daf0842a502eda103a28a39",
+      "clinical_representation": {
+        "canonical_instruction": "Lie with the prescribed leg straight. Pull your toes towards you and tighten the front thigh muscle, pressing the back of the knee into the bed. Hold and relax as prescribed. If you cannot activate the muscle, ask your therapist about the planned assistance; do not set up electrical stimulation yourself.",
+        "source_precautions": [
+          "Ensure full knee extension",
+          "Add NMES if quad activation poor"
+        ],
+        "source_contraindications": [],
+        "patient_specific_dose_separate": true
+      },
+      "instructions": {
+        "en": "Lie with the prescribed leg straight. Pull your toes towards you and tighten the front thigh muscle, pressing the back of the knee into the bed. Hold and relax as prescribed. If you cannot activate the muscle, ask your therapist about the planned assistance; do not set up electrical stimulation yourself.",
+        "ru": "Лягте, выпрямив назначенную ногу. Потяните носок на себя и напрягите переднюю мышцу бедра, прижимая заднюю поверхность колена к кровати. Удерживайте и расслабляйте по назначению. Если мышца не включается, обсудите со специалистом помощь; не настраивайте электростимуляцию самостоятельно.",
+        "uz-Latn": "Belgilangan oyoqni to‘g‘ri tutib yoting. Oyoq uchini o‘zingizga tortib, sonning old mushagini taranglashtiring va tizza orqasini to‘shakka bosing. Belgilanganidek ushlab turing va bo‘shashtiring. Mushakni faollashtira olmasangiz, yordam usulini mutaxassis bilan muhokama qiling; elektr stimulyatsiyasini o‘zingiz sozlamang.",
+        "uz-Cyrl": "Белгиланган оёқни тўғри тутиб ётинг. Оёқ учини ўзингизга тортиб, соннинг олд мушагини таранглаштиринг ва тизза орқасини тўшакка босинг. Белгиланганидек ушлаб туринг ва бўшаштиринг. Мушакни фаоллаштира олмасангиз, ёрдам усулини мутахассис билан муҳокама қилинг; электр стимуляциясини ўзингиз созламанг."
+      },
+      "evidence_sources": [
+        "https://www.swbh.nhs.uk/wp-content/uploads/2012/07/Bed-exercises-ML4816.pdf"
+      ]
+    },
+    {
+      "exercise_id": "ACL_HEEL_SLIDE_001",
+      "canonical_name": "Heel Slides",
+      "source_file": "app\\services\\registries\\msk_registry.py",
+      "source_line": 6724,
+      "source_row_sha256": "502f9ff88bcf96c12660ac8dc01a0a3a964892cc500990e77ea3066cb8f2ee40",
+      "clinical_representation": {
+        "canonical_instruction": "Lie on your back with the leg supported. Slide your heel towards your buttock to bend the knee, then slide it away to straighten. Stay within your surgical range limit. After meniscus repair, respect the prescribed restriction, including a 90-degree limit for 4–6 weeks when required by your protocol.",
+        "source_precautions": [
+          "Progress ROM per protocol",
+          "Meniscus repair: limit to 90 deg for 4-6 weeks"
+        ],
+        "source_contraindications": [],
+        "patient_specific_dose_separate": true
+      },
+      "instructions": {
+        "en": "Lie on your back with the leg supported. Slide your heel towards your buttock to bend the knee, then slide it away to straighten. Stay within your surgical range limit. After meniscus repair, respect the prescribed restriction, including a 90-degree limit for 4–6 weeks when required by your protocol.",
+        "ru": "Лягте на спину, поддерживая ногу на поверхности. Скользите пяткой к ягодице, сгибая колено, затем от себя, выпрямляя его. Соблюдайте послеоперационный предел движения. После сшивания мениска следуйте назначенному ограничению, включая предел 90 градусов на 4–6 недель, если этого требует ваш протокол.",
+        "uz-Latn": "Oyoq tayanchda turgan holda chalqancha yoting. Tizzani bukish uchun tovonni dumba tomon, yozish uchun esa uzoqqa sirpantiring. Operatsiyadan keyingi harakat chegarasidan chiqmang. Menisk tikilgandan keyingi belgilangan cheklovga, protokol talab qilsa 4–6 hafta davomida 90 daraja chegarasiga amal qiling.",
+        "uz-Cyrl": "Оёқ таянчда турган ҳолда чалқанча ётинг. Тиззани букиш учун товонни думба томон, ёзиш учун эса узоққа сирпантиринг. Операциядан кейинги ҳаракат чегарасидан чиқманг. Мениск тикилгандан кейинги белгиланган чекловга, протокол талаб қилса 4–6 ҳафта давомида 90 даража чегарасига амал қилинг."
+      },
+      "evidence_sources": [
+        "https://www.sath.nhs.uk/wp-content/uploads/2023/08/05222-Princess-Royal-Hospital-Telford-JP-Knee-Guide.pdf"
+      ]
+    },
+    {
+      "exercise_id": "ACL_SLR_FLEX_001",
+      "canonical_name": "Straight Leg Raise - Flexion",
+      "source_file": "app\\services\\registries\\msk_registry.py",
+      "source_line": 6750,
+      "source_row_sha256": "7755697945ed68ded7daffd77275a4f8e94727cdb28ebdb435ab399eb2e87267",
+      "clinical_representation": {
+        "canonical_instruction": "Lie on your back with the other knee bent. First tighten the front thigh muscle of the exercising leg until its knee is straight. Lift that leg within the prescribed height, then lower slowly without bending the knee. If the knee sags or bends, stop and ask for the prescribed assisted version.",
+        "source_precautions": [
+          "Perform quad set first to lock knee",
+          "No lag allowed"
+        ],
+        "source_contraindications": [],
+        "patient_specific_dose_separate": true
+      },
+      "instructions": {
+        "en": "Lie on your back with the other knee bent. First tighten the front thigh muscle of the exercising leg until its knee is straight. Lift that leg within the prescribed height, then lower slowly without bending the knee. If the knee sags or bends, stop and ask for the prescribed assisted version.",
+        "ru": "Лягте на спину, согнув другое колено. Сначала напрягите переднюю мышцу бедра упражняемой ноги, полностью выпрямив колено. Поднимите эту ногу до назначенной высоты, затем медленно опустите, не сгибая колено. Если колено провисает или сгибается, остановитесь и запросите назначенный вариант с помощью.",
+        "uz-Latn": "Boshqa tizzani bukib chalqancha yoting. Avval mashq qilayotgan oyoqning old son mushagini taranglashtirib, tizzani to‘g‘rilang. Oyoqni belgilangan balandlikkacha ko‘tarib, tizzani bukmasdan sekin tushiring. Tizza osilib bukilsa, to‘xtating va belgilangan yordamli variantni so‘rang.",
+        "uz-Cyrl": "Бошқа тиззани букиб чалқанча ётинг. Аввал машқ қилаётган оёқнинг олд сон мушагини таранглаштириб, тиззани тўғриланг. Оёқни белгиланган баландликкача кўтариб, тиззани букмасдан секин туширинг. Тизза осилиб букилса, тўхтатинг ва белгиланган ёрдамли вариантни сўранг."
+      },
+      "evidence_sources": [
+        "https://www.southtees.nhs.uk/resources/straight-leg-raise/"
+      ]
+    },
+    {
+      "exercise_id": "ACL_SLR_ABD_001",
+      "canonical_name": "Straight Leg Raise - Abduction",
+      "source_file": "app\\services\\registries\\msk_registry.py",
+      "source_line": 6778,
+      "source_row_sha256": "da0ba09bfe0cece1e8de9fb5bd8698a566f33c69bdfe04411a9fa88c86d02b60",
+      "clinical_representation": {
+        "canonical_instruction": "Lie on your side with the lower leg bent and the upper leg straight. Lift the upper leg sideways, keeping it aligned with your body and the toes pointing forwards. Keep your pelvis still without rolling backwards. Lower slowly and repeat as prescribed.",
+        "source_precautions": [
+          "Keep pelvis stable",
+          "No rotation"
+        ],
+        "source_contraindications": [],
+        "patient_specific_dose_separate": true
+      },
+      "instructions": {
+        "en": "Lie on your side with the lower leg bent and the upper leg straight. Lift the upper leg sideways, keeping it aligned with your body and the toes pointing forwards. Keep your pelvis still without rolling backwards. Lower slowly and repeat as prescribed.",
+        "ru": "Лягте на бок, согнув нижнюю ногу и выпрямив верхнюю. Поднимайте верхнюю ногу в сторону, сохраняя её на линии туловища и направляя носок вперёд. Удерживайте таз неподвижным, не заваливаясь назад. Медленно опустите и повторяйте по назначению.",
+        "uz-Latn": "Pastki oyoqni bukib, yuqoridagi oyoqni to‘g‘ri tutib yonboshlang. Yuqori oyoqni tana bilan bir chiziqda va oyoq uchini oldinga qaratib yon tomonga ko‘taring. Tosni qimirlatmay, orqaga ag‘darilmay turing. Sekin tushiring va belgilanganidek takrorlang.",
+        "uz-Cyrl": "Пастки оёқни букиб, юқоридаги оёқни тўғри тутиб ёнбошланг. Юқори оёқни тана билан бир чизиқда ва оёқ учини олдинга қаратиб ён томонга кўтаринг. Тосни қимирлатмай, орқага ағдарилмай туринг. Секин туширинг ва белгиланганидек такрорланг."
+      },
+      "evidence_sources": [
+        "https://www.dynamichealth.nhs.uk/help-and-advice/osteoarthritis-oa/"
+      ]
+    },
+    {
+      "exercise_id": "HAND_LUMBRICAL_STR_001",
+      "canonical_name": "Lumbrical Stretch",
+      "source_file": "app\\services\\registries\\msk_registry.py",
+      "source_line": 9982,
+      "source_row_sha256": "c356f43853b2848cfa7e3e6a885a3093935c481f323956e616d00876296d327e",
+      "clinical_representation": {
+        "canonical_instruction": "Keep the large knuckles at the base of your fingers straight. Gently bend the middle and end finger joints into a hook, using the assistance shown by your hand therapist if prescribed. Hold without forcing. Do not use this stretch with an acute dislocation of a large knuckle joint.",
+        "source_precautions": [
+          "MCP extension with IP flexion",
+          "Opposite of intrinsic plus position",
+          "Gentle sustained stretch",
+          "Table-top position"
+        ],
+        "source_contraindications": [
+          "Acute MCP dislocation"
+        ],
+        "patient_specific_dose_separate": true
+      },
+      "instructions": {
+        "en": "Keep the large knuckles at the base of your fingers straight. Gently bend the middle and end finger joints into a hook, using the assistance shown by your hand therapist if prescribed. Hold without forcing. Do not use this stretch with an acute dislocation of a large knuckle joint.",
+        "ru": "Держите прямыми крупные суставы у основания пальцев. Мягко согните средние и концевые суставы в крючок, при назначении используя помощь, показанную специалистом по кисти. Удерживайте без усилия через сопротивление. Не применяйте растяжение при остром вывихе сустава у основания пальца.",
+        "uz-Latn": "Barmoqlar asosidagi katta bo‘g‘imlarni to‘g‘ri tuting. O‘rta va uchki bo‘g‘imlarni ohista ilgak shaklida buking; belgilangan bo‘lsa qo‘l mutaxassisi ko‘rsatgan yordamni qo‘llang. Kuch bilan majburlamay ushlab turing. Barmoq asosidagi katta bo‘g‘im yangi chiqqan bo‘lsa, bu cho‘zishni bajarmang.",
+        "uz-Cyrl": "Бармоқлар асосидаги катта бўғимларни тўғри тутинг. Ўрта ва учки бўғимларни оҳиста илгак шаклида букинг; белгиланган бўлса қўл мутахассиси кўрсатган ёрдамни қўлланг. Куч билан мажбурламай ушлаб туринг. Бармоқ асосидаги катта бўғим янги чиққан бўлса, бу чўзишни бажарманг."
+      },
+      "evidence_sources": [
+        "https://msk-bexley.nhs.uk/conditions/hand-pain/passive-finger-exercises",
+        "https://www.fhft.nhs.uk/patients-and-visitors/patient-information-library/hand-exercises-advice-sheet"
+      ],
+      "source_correction": {
+        "field": "precautions",
+        "issue": "Tabletop positioning is not the lumbrical stretch described by the canonical muscle target.",
+        "resolution": "MCP extension with finger interphalangeal flexion; remove conflicting tabletop instruction when integrating metadata."
+      }
+    },
+    {
+      "exercise_id": "OA_CYCLING_001",
+      "canonical_name": "Cycling Program (OA)",
+      "source_file": "app\\services\\registries\\msk_registry.py",
+      "source_line": 11273,
+      "source_row_sha256": "1264e2f16a8924d06ebbc104038a9413e3801d920c6996f41d32c73314ba2cf5",
+      "clinical_representation": {
+        "canonical_instruction": "Set the cycle seat so the knee remains slightly bent, about 25–30 degrees, at the bottom of the pedal stroke. Begin with the prescribed low resistance and pedal within your tolerated range. Increase duration according to your plan. Do not cycle during a severe acute knee effusion.",
+        "source_precautions": [
+          "Seat height for 25-30 deg knee flexion at bottom",
+          "Low resistance initially",
+          "10-30 min progressive duration",
+          "Maintains ROM + cardiovascular fitness"
+        ],
+        "source_contraindications": [
+          "Acute knee effusion severe"
+        ],
+        "patient_specific_dose_separate": true
+      },
+      "instructions": {
+        "en": "Set the cycle seat so the knee remains slightly bent, about 25–30 degrees, at the bottom of the pedal stroke. Begin with the prescribed low resistance and pedal within your tolerated range. Increase duration according to your plan. Do not cycle during a severe acute knee effusion.",
+        "ru": "Настройте сиденье велосипеда так, чтобы в нижней точке педали колено оставалось слегка согнутым, примерно на 25–30 градусов. Начните с назначенного небольшого сопротивления и вращайте педали в переносимом диапазоне. Увеличивайте длительность по плану. Не выполняйте при выраженном остром выпоте в коленном суставе.",
+        "uz-Latn": "Velosiped o‘rindig‘ini pedal eng pastda bo‘lganda tizza biroz, taxminan 25–30 daraja bukilib turadigan qilib sozlang. Belgilangan kam qarshilikdan boshlang va pedalni ko‘tara oladigan oraliqda aylantiring. Davomiylikni rejaga muvofiq oshiring. Tizzada o‘tkir va ko‘p suyuqlik yig‘ilganda velosiped mashqini bajarmang.",
+        "uz-Cyrl": "Велосипед ўриндиғини педаль энг пастда бўлганда тизза бироз, тахминан 25–30 даража букилиб турадиган қилиб созланг. Белгиланган кам қаршиликдан бошланг ва педални кўтара оладиган оралиқда айлантиринг. Давомийликни режага мувофиқ оширинг. Тиззада ўткир ва кўп суюқлик йиғилганда велосипед машқини бажарманг."
+      }
+    },
+    {
+      "exercise_id": "OA_SWIM_001",
+      "canonical_name": "Swimming/Aquatic Exercise (OA)",
+      "source_file": "app\\services\\registries\\msk_registry.py",
+      "source_line": 11306,
+      "source_row_sha256": "12adaf94fc2257debae24a8c84e7bb936b28c32ba0f24e2cf4d8a2679544b76d",
+      "clinical_representation": {
+        "canonical_instruction": "Use the pool exercise or swimming movements selected for your ability and affected joints. Follow the prescribed water temperature, support and session duration; adapt the stroke rather than forcing a restricted joint. Do not enter the programme with an open wound, uncontrolled incontinence or severe fear of water; consult the supervising team.",
+        "source_precautions": [
+          "Water temp 28-33C",
+          "Buoyancy reduces joint loading by 50-90%",
+          "All strokes adapt to ability",
+          "Ideal for multi-joint OA"
+        ],
+        "source_contraindications": [
+          "Open wound",
+          "Incontinence",
+          "Severe hydrophobia"
+        ],
+        "patient_specific_dose_separate": true
+      },
+      "instructions": {
+        "en": "Use the pool exercise or swimming movements selected for your ability and affected joints. Follow the prescribed water temperature, support and session duration; adapt the stroke rather than forcing a restricted joint. Do not enter the programme with an open wound, uncontrolled incontinence or severe fear of water; consult the supervising team.",
+        "ru": "Используйте упражнения в бассейне или плавательные движения, выбранные с учётом возможностей и поражённых суставов. Соблюдайте назначенные температуру воды, поддержку и длительность; адаптируйте стиль, не заставляя ограниченный сустав двигаться силой. При открытой ране, неконтролируемом недержании или сильном страхе воды сначала обратитесь к наблюдающей команде.",
+        "uz-Latn": "Imkoniyatingiz va zararlangan bo‘g‘imlarga mos tanlangan hovuz yoki suzish harakatlarini bajaring. Belgilangan suv harorati, yordam va mashg‘ulot davomiyligiga amal qiling; cheklangan bo‘g‘imni majburlamay, suzish usulini moslang. Ochiq yara, nazorat qilinmaydigan tuta olmaslik yoki suvdan kuchli qo‘rquv bo‘lsa, avval nazorat qiluvchi jamoaga murojaat qiling.",
+        "uz-Cyrl": "Имкониятингиз ва зарарланган бўғимларга мос танланган ҳовуз ёки сузиш ҳаракатларини бажаринг. Белгиланган сув ҳарорати, ёрдам ва машғулот давомийлигига амал қилинг; чекланган бўғимни мажбурламай, сузиш усулини мосланг. Очиқ яра, назорат қилинмайдиган тута олмаслик ёки сувдан кучли қўрқув бўлса, аввал назорат қилувчи жамоага мурожаат қилинг."
+      }
+    },
+    {
+      "exercise_id": "SHLD_LAT_PULL_001",
+      "canonical_name": "Lat Pulldown Rehabilitation",
+      "source_file": "app\\services\\registries\\msk_registry.py",
+      "source_line": 9459,
+      "source_row_sha256": "5ddedab3df57cc1f7ff2b02c3307282b61a0223d571059c3dc168a6f9747c07b",
+      "clinical_representation": {
+        "canonical_instruction": "Use the prescribed wide or narrow grip. Pull the handle down in front of your body while drawing your shoulder blades down; never pull behind your neck. Control the return against resistance. Do not perform while postoperative overhead restrictions are active, including the initial 12-week restriction when specified by your surgical plan.",
+        "source_precautions": [
+          "Wide or narrow grip",
+          "Front pulldown only (avoid behind neck)",
+          "Control eccentric phase",
+          "Scapular depression cue"
+        ],
+        "source_contraindications": [
+          "Overhead restriction post-surgery <12 weeks"
+        ],
+        "patient_specific_dose_separate": true
+      },
+      "instructions": {
+        "en": "Use the prescribed wide or narrow grip. Pull the handle down in front of your body while drawing your shoulder blades down; never pull behind your neck. Control the return against resistance. Do not perform while postoperative overhead restrictions are active, including the initial 12-week restriction when specified by your surgical plan.",
+        "ru": "Используйте назначенный широкий или узкий хват. Тяните рукоять вниз перед собой, опуская лопатки; никогда не тяните за шею. Контролируйте возврат против сопротивления. Не выполняйте, пока действуют послеоперационные ограничения над головой, включая начальное 12-недельное ограничение, если оно предусмотрено хирургическим планом.",
+        "uz-Latn": "Belgilangan keng yoki tor ushlashdan foydalaning. Kuraklarni pastga tushirib, tutqichni tana oldidan pastga torting; hech qachon bo‘yin orqasiga tortmang. Qarshilikka qarshi qaytishni nazorat qiling. Operatsiyadan keyingi bosh usti harakat cheklovlari, jumladan jarrohlik rejasida belgilangan dastlabki 12 haftalik cheklov amal qilayotganda bajarmang.",
+        "uz-Cyrl": "Белгиланган кенг ёки тор ушлашдан фойдаланинг. Куракларни пастга тушириб, тутқични тана олдидан пастга тортинг; ҳеч қачон бўйин орқасига тортманг. Қаршиликка қарши қайтишни назорат қилинг. Операциядан кейинги бош усти ҳаракат чекловлари, жумладан жарроҳлик режасида белгиланган дастлабки 12 ҳафталик чеклов амал қилаётганда бажарманг."
+      }
+    },
+    {
+      "exercise_id": "SHLD_DELTOID_RAISE_001",
+      "canonical_name": "Deltoid Raises (Rehab Progression)",
+      "source_file": "app\\services\\registries\\msk_registry.py",
+      "source_line": 9492,
+      "source_row_sha256": "c43914e2bdee26c4713d5463c57b5c6259ab3d7ccbf4da5db84d9782658a12ec",
+      "clinical_representation": {
+        "canonical_instruction": "With the prescribed light weight and your thumb pointing up, raise your arm in the prescribed direction. Initially stay below 90 degrees. Progress from front or side raises to overhead work only as directed. Do not perform with active shoulder impingement causing pain above 4/10.",
+        "source_precautions": [
+          "Start below 90° elevation",
+          "Thumb-up position reduces impingement",
+          "Light weight high rep initially",
+          "Progress: front raise, lateral raise, overhead"
+        ],
+        "source_contraindications": [
+          "Active impingement with pain >4/10"
+        ],
+        "patient_specific_dose_separate": true
+      },
+      "instructions": {
+        "en": "With the prescribed light weight and your thumb pointing up, raise your arm in the prescribed direction. Initially stay below 90 degrees. Progress from front or side raises to overhead work only as directed. Do not perform with active shoulder impingement causing pain above 4/10.",
+        "ru": "С назначенным лёгким весом и большим пальцем вверх поднимайте руку в указанном направлении. Сначала оставайтесь ниже 90 градусов. Переходите от подъёмов вперёд или в сторону к работе над головой только по указанию. Не выполняйте при активном импинджменте плеча с болью выше 4/10.",
+        "uz-Latn": "Belgilangan yengil yuk bilan, bosh barmoqni yuqoriga qaratib, qo‘lni belgilangan yo‘nalishda ko‘taring. Avval 90 darajadan pastda qoling. Oldinga yoki yonga ko‘tarishdan bosh ustidagi mashqqa faqat ko‘rsatma bilan o‘ting. Yelkadagi faol siqilish sindromida og‘riq 4/10 dan yuqori bo‘lsa, bajarmang.",
+        "uz-Cyrl": "Белгиланган енгил юк билан, бош бармоқни юқорига қаратиб, қўлни белгиланган йўналишда кўтаринг. Аввал 90 даражадан пастда қолинг. Олдинга ёки ёнга кўтаришдан бош устидаги машққа фақат кўрсатма билан ўтинг. Елкадаги фаол сиқилиш синдромида оғриқ 4/10 дан юқори бўлса, бажарманг."
+      }
+    },
+    {
+      "exercise_id": "SHLD_PERTURB_001",
+      "canonical_name": "Shoulder Perturbation Drills",
+      "source_file": "app\\services\\registries\\msk_registry.py",
+      "source_line": 9525,
+      "source_row_sha256": "c5ffd4e37120f71e088aa56ad883f7db48ce8b4abd4c75cfa15d1b5b9c0593fa",
+      "clinical_representation": {
+        "canonical_instruction": "Begin in the supported arm position demonstrated by your therapist. Maintain shoulder control while the therapist or instructed partner applies the prescribed small challenges. Use ball work or unpredictable challenges only at the prescribed progression stage. Do not perform within 2 weeks of an acute shoulder-instability episode.",
+        "source_precautions": [
+          "Unexpected external forces in supported position",
+          "Ball toss against wall",
+          "Partner perturbations",
+          "Progress: predictable to random"
+        ],
+        "source_contraindications": [
+          "Acute instability episode <2 weeks"
+        ],
+        "patient_specific_dose_separate": true
+      },
+      "instructions": {
+        "en": "Begin in the supported arm position demonstrated by your therapist. Maintain shoulder control while the therapist or instructed partner applies the prescribed small challenges. Use ball work or unpredictable challenges only at the prescribed progression stage. Do not perform within 2 weeks of an acute shoulder-instability episode.",
+        "ru": "Начните в положении с опорой для руки, показанном специалистом. Сохраняйте контроль плеча, пока специалист или обученный помощник создаёт назначенные небольшие возмущения. Используйте мяч или непредсказуемые воздействия только на назначенном этапе прогрессии. Не выполняйте в течение 2 недель после острого эпизода нестабильности плеча.",
+        "uz-Latn": "Mutaxassis ko‘rsatgan, qo‘l tayangan holatdan boshlang. Mutaxassis yoki o‘rgatilgan yordamchi belgilangan kichik tashqi ta’sirlarni qo‘llaganda yelkani nazoratda tuting. To‘p yoki oldindan bilinmaydigan ta’sirlarni faqat belgilangan rivojlanish bosqichida qo‘llang. Yelka beqarorligining o‘tkir epizodidan keyingi 2 hafta ichida bajarmang.",
+        "uz-Cyrl": "Мутахассис кўрсатган, қўл таянган ҳолатдан бошланг. Мутахассис ёки ўргатилган ёрдамчи белгиланган кичик ташқи таъсирларни қўллаганда елкани назоратда тутинг. Тўп ёки олдиндан билинмайдиган таъсирларни фақат белгиланган ривожланиш босқичида қўлланг. Елка беқарорлигининг ўткир эпизодидан кейинги 2 ҳафта ичида бажарманг."
+      }
+    },
+    {
+      "exercise_id": "FX_CALLUS_ROM_001",
+      "canonical_name": "Callus-Safe ROM Exercises",
+      "source_file": "app\\services\\registries\\msk_registry.py",
+      "source_line": 11556,
+      "source_row_sha256": "c16bcdb36b95d0b710bf541509a56edac59fb9148a5cf756b4a702c45a6443b9",
+      "clinical_representation": {
+        "canonical_instruction": "Keep the fracture site immobilised as instructed. Initially, gently move only the adjacent joints that your surgeon has permitted, using your own muscles within the allowed range. Progress the movements only when the healing stage and surgical instructions permit. Do not proceed with unstable fixation or a non-union under movement restriction.",
+        "source_precautions": [
+          "Adjacent joint ROM only initially",
+          "Fracture site immobilized",
+          "Gentle AROM within surgeon parameters",
+          "Progress per healing phase (6-8-12 weeks)"
+        ],
+        "source_contraindications": [
+          "Unstable fixation",
+          "Non-union with movement restriction"
+        ],
+        "patient_specific_dose_separate": true
+      },
+      "instructions": {
+        "en": "Keep the fracture site immobilised as instructed. Initially, gently move only the adjacent joints that your surgeon has permitted, using your own muscles within the allowed range. Progress the movements only when the healing stage and surgical instructions permit. Do not proceed with unstable fixation or a non-union under movement restriction.",
+        "ru": "Сохраняйте неподвижность области перелома согласно указаниям. Сначала мягко двигайте только разрешёнными хирургом соседними суставами, собственными мышцами и в разрешённом диапазоне. Расширяйте движения лишь с учётом стадии заживления и указаний хирурга. Не продолжайте при нестабильной фиксации или несращении с ограничением движений.",
+        "uz-Latn": "Sinish joyini ko‘rsatmaga muvofiq qimirlatmay tuting. Avval faqat jarroh ruxsat bergan qo‘shni bo‘g‘imlarni o‘z mushaklaringiz bilan ruxsat etilgan oraliqda ohista harakatlantiring. Harakatni faqat bitish bosqichi va jarroh ko‘rsatmasi ruxsat berganda kengaytiring. Fiksatsiya beqaror bo‘lsa yoki bitmagan sinishda harakat cheklangan bo‘lsa, davom etmang.",
+        "uz-Cyrl": "Синиш жойини кўрсатмага мувофиқ қимирлатмай тутинг. Аввал фақат жарроҳ рухсат берган қўшни бўғимларни ўз мушакларингиз билан рухсат этилган оралиқда оҳиста ҳаракатлантиринг. Ҳаракатни фақат битиш босқичи ва жарроҳ кўрсатмаси рухсат берганда кенгайтиринг. Фиксация беқарор бўлса ёки битмаган синишда ҳаракат чекланган бўлса, давом этманг."
+      }
+    },
+    {
+      "exercise_id": "FX_PROTECT_ISO_001",
+      "canonical_name": "Protected Isometrics (Post-Fracture)",
+      "source_file": "app\\services\\registries\\msk_registry.py",
+      "source_line": 11584,
+      "source_row_sha256": "55dd41f42b70663a498bf8da00270e5a0d31809365dd33cd0587fbfc6dfa8264",
+      "clinical_representation": {
+        "canonical_instruction": "Keep your cast or brace in the prescribed position. Gently tighten the indicated muscle without moving the joint or fracture site, then relax. Use the prescribed low effort, hold time and repetitions. Stop if the contraction causes pain at the fracture site.",
+        "source_precautions": [
+          "Gentle muscle setting without joint movement",
+          "Within cast or brace",
+          "Prevents atrophy during immobilization",
+          "20-30% MVC maximum initially"
+        ],
+        "source_contraindications": [
+          "Pain at fracture site with contraction"
+        ],
+        "patient_specific_dose_separate": true
+      },
+      "instructions": {
+        "en": "Keep your cast or brace in the prescribed position. Gently tighten the indicated muscle without moving the joint or fracture site, then relax. Use the prescribed low effort, hold time and repetitions. Stop if the contraction causes pain at the fracture site.",
+        "ru": "Сохраняйте назначенное положение гипса или ортеза. Мягко напрягите указанную мышцу, не двигая суставом или областью перелома, затем расслабьтесь. Соблюдайте назначенные небольшое усилие, время удержания и повторения. Прекратите, если сокращение вызывает боль в месте перелома.",
+        "uz-Latn": "Gips yoki ortezni belgilangan holatda saqlang. Bo‘g‘imni yoki sinish joyini qimirlatmasdan ko‘rsatilgan mushakni ohista taranglashtiring, so‘ng bo‘shashtiring. Belgilangan yengil kuch, ushlab turish vaqti va takrorlarga amal qiling. Qisqarish sinish joyida og‘riq keltirsa, to‘xtating.",
+        "uz-Cyrl": "Гипс ёки ортезни белгиланган ҳолатда сақланг. Бўғимни ёки синиш жойини қимирлатмасдан кўрсатилган мушакни оҳиста таранглаштиринг, сўнг бўшаштиринг. Белгиланган енгил куч, ушлаб туриш вақти ва такрорларга амал қилинг. Қисқариш синиш жойида оғриқ келтирса, тўхтатинг."
+      }
+    },
+    {
+      "exercise_id": "RA_LOW_ROM_001",
+      "canonical_name": "Low-Load ROM (Inflammatory Arthritis)",
+      "source_file": "app\\services\\registries\\msk_registry.py",
+      "source_line": 11833,
+      "source_row_sha256": "05c16bcef417f2e6ff7c45228b1d244a80b4f1a9b71b0f2ecb5e4ffed00ac503",
+      "clinical_representation": {
+        "canonical_instruction": "Gently move the affected joints using your own muscles through the range prescribed for you. During active inflammation, do not add resistance. Adapt the intensity to the flare and stiffness. Use warm-water preparation only if it has been advised for your current joint condition.",
+        "source_precautions": [
+          "Gentle AROM during flare",
+          "No resistance during active inflammation",
+          "Morning stiffness management",
+          "Warm water immersion before exercise"
+        ],
+        "source_contraindications": [
+          "None (adapt intensity)"
+        ],
+        "patient_specific_dose_separate": true
+      },
+      "instructions": {
+        "en": "Gently move the affected joints using your own muscles through the range prescribed for you. During active inflammation, do not add resistance. Adapt the intensity to the flare and stiffness. Use warm-water preparation only if it has been advised for your current joint condition.",
+        "ru": "Мягко двигайте поражёнными суставами собственными мышцами в назначенном диапазоне. При активном воспалении не добавляйте сопротивление. Адаптируйте интенсивность к обострению и скованности. Подготовку тёплой водой применяйте только если она рекомендована для текущего состояния суставов.",
+        "uz-Latn": "Zararlangan bo‘g‘imlarni o‘z mushaklaringiz bilan sizga belgilangan oraliqda ohista harakatlantiring. Faol yallig‘lanishda qo‘shimcha qarshilik qo‘shmang. Shiddatni zo‘rayish va qotishga moslang. Iliq suv bilan tayyorlashdan faqat bo‘g‘imning hozirgi holati uchun tavsiya qilingan bo‘lsa foydalaning.",
+        "uz-Cyrl": "Зарарланган бўғимларни ўз мушакларингиз билан сизга белгиланган оралиқда оҳиста ҳаракатлантиринг. Фаол яллиғланишда қўшимча қаршилик қўшманг. Шиддатни зўрайиш ва қотишга мосланг. Илиқ сув билан тайёрлашдан фақат бўғимнинг ҳозирги ҳолати учун тавсия қилинган бўлса фойдаланинг."
+      }
+    },
+    {
+      "exercise_id": "RA_ISO_ENDURE_001",
+      "canonical_name": "Isometric Endurance (Inflammatory Arthritis)",
+      "source_file": "app\\services\\registries\\msk_registry.py",
+      "source_line": 11866,
+      "source_row_sha256": "35a6fcb96cfcf314740f43cadc6267027d09a62d1a93f170a23672bb1cce852c",
+      "clinical_representation": {
+        "canonical_instruction": "Hold the joint at the prescribed angle and tighten the target muscle without moving the joint. Use your prescribed effort and hold duration. Practise other angles only as directed; progress to movement against resistance after the flare resolves and your clinician permits it. Do not perform during a severe acute joint flare.",
+        "source_precautions": [
+          "30-50% MVC sustained holds",
+          "No joint movement stress",
+          "Multiple angles",
+          "Transition to isotonic when flare resolves"
+        ],
+        "source_contraindications": [
+          "Acute joint flare severe"
+        ],
+        "patient_specific_dose_separate": true
+      },
+      "instructions": {
+        "en": "Hold the joint at the prescribed angle and tighten the target muscle without moving the joint. Use your prescribed effort and hold duration. Practise other angles only as directed; progress to movement against resistance after the flare resolves and your clinician permits it. Do not perform during a severe acute joint flare.",
+        "ru": "Удерживайте сустав под назначенным углом и напрягите нужную мышцу без движения сустава. Соблюдайте назначенные усилие и длительность удержания. Другие углы используйте только по указанию; переходите к движениям с сопротивлением после стихания обострения и разрешения специалиста. Не выполняйте при тяжёлом остром обострении суставных симптомов.",
+        "uz-Latn": "Bo‘g‘imni belgilangan burchakda tutib, uni qimirlatmasdan kerakli mushakni taranglashtiring. Belgilangan kuch va ushlab turish davomiyligiga amal qiling. Boshqa burchaklarni faqat ko‘rsatma bilan qo‘llang; zo‘rayish bosilgach va mutaxassis ruxsat bergach qarshilikka qarshi harakatga o‘ting. Bo‘g‘imdagi og‘ir o‘tkir zo‘rayishda bajarmang.",
+        "uz-Cyrl": "Бўғимни белгиланган бурчакда тутиб, уни қимирлатмасдан керакли мушакни таранглаштиринг. Белгиланган куч ва ушлаб туриш давомийлигига амал қилинг. Бошқа бурчакларни фақат кўрсатма билан қўлланг; зўрайиш босилгач ва мутахассис рухсат бергач қаршиликка қарши ҳаракатга ўтинг. Бўғимдаги оғир ўткир зўрайишда бажарманг."
+      }
+    },
+    {
+      "exercise_id": "RA_FATIGUE_PACE_001",
+      "canonical_name": "Fatigue Pacing Drills (Inflammatory Arthritis)",
+      "source_file": "app\\services\\registries\\msk_registry.py",
+      "source_line": 11903,
+      "source_row_sha256": "cffeef048f74b5ca132103baae3c5178652d768d99928b183b90e1284ef625fc",
+      "clinical_representation": {
+        "canonical_instruction": "Plan alternating periods of activity and rest. Begin at the manageable baseline agreed with your clinician, rather than exhausting your available energy. Increase activity gradually according to the plan. Avoid doing excessive activity on a better day followed by prolonged inactivity from fatigue.",
+        "source_precautions": [
+          "Alternate activity and rest periods",
+          "Baseline: 50% of max tolerance",
+          "Gradual 10% increase per week",
+          "Avoid boom-bust cycle"
+        ],
+        "source_contraindications": [
+          "None"
+        ],
+        "patient_specific_dose_separate": true
+      },
+      "instructions": {
+        "en": "Plan alternating periods of activity and rest. Begin at the manageable baseline agreed with your clinician, rather than exhausting your available energy. Increase activity gradually according to the plan. Avoid doing excessive activity on a better day followed by prolonged inactivity from fatigue.",
+        "ru": "Планируйте чередование активности и отдыха. Начинайте с посильного уровня, согласованного со специалистом, не истощая запас сил. Увеличивайте активность постепенно по плану. Избегайте чрезмерной нагрузки в хороший день с последующим длительным бездействием из-за усталости.",
+        "uz-Latn": "Faollik va dam olish davrlarini navbatlashtirib rejalashtiring. Kuchni tugatib qo‘ymasdan, mutaxassis bilan kelishilgan uddalasa bo‘ladigan boshlang‘ich darajadan boshlang. Faollikni rejaga muvofiq asta oshiring. Yaxshi kunda ortiqcha ish qilib, keyin charchoq sabab uzoq harakatsiz qolishdan saqlaning.",
+        "uz-Cyrl": "Фаоллик ва дам олиш даврларини навбатлаштириб режалаштиринг. Кучни тугатиб қўймасдан, мутахассис билан келишилган уддаласа бўладиган бошланғич даражадан бошланг. Фаолликни режага мувофиқ аста оширинг. Яхши кунда ортиқча иш қилиб, кейин чарчоқ сабаб узоқ ҳаракатсиз қолишдан сақланинг."
+      }
+    },
+    {
+      "exercise_id": "RA_ENERGY_CONSERVE_001",
+      "canonical_name": "Energy Conservation (Inflammatory Arthritis)",
+      "source_file": "app\\services\\registries\\msk_registry.py",
+      "source_line": 11974,
+      "source_row_sha256": "ed4f90ffa017e857c1c8b63ad313ba4dbe3dc0e74ae3069ed1e246e92b49b177",
+      "clinical_representation": {
+        "canonical_instruction": "Plan your tasks, prioritise the important ones and pace them across the day. Leave out unnecessary work and sit for tasks when possible. Use the methods demonstrated to reduce effort, including positioning objects so gravity assists the task. Build rest into your routine before exhaustion.",
+        "source_precautions": [
+          "Plan-prioritize-pace principles",
+          "Eliminate unnecessary tasks",
+          "Sit when possible",
+          "Use gravity and momentum"
+        ],
+        "source_contraindications": [
+          "None"
+        ],
+        "patient_specific_dose_separate": true
+      },
+      "instructions": {
+        "en": "Plan your tasks, prioritise the important ones and pace them across the day. Leave out unnecessary work and sit for tasks when possible. Use the methods demonstrated to reduce effort, including positioning objects so gravity assists the task. Build rest into your routine before exhaustion.",
+        "ru": "Планируйте задачи, выделяйте важные и распределяйте их в течение дня. Исключайте ненужную работу и по возможности выполняйте дела сидя. Используйте показанные способы уменьшить усилие, в том числе расположение предметов так, чтобы сила тяжести помогала действию. Планируйте отдых до истощения сил.",
+        "uz-Latn": "Vazifalarni rejalashtiring, muhimlarini ustuvor qilib, kun davomida taqsimlang. Keraksiz ishlarni chiqarib tashlang va imkon bo‘lsa o‘tirib bajaring. Kuchni tejash uchun ko‘rsatilgan usullardan, jumladan buyumlarni tortish kuchi yordam beradigan qilib joylashtirishdan foydalaning. Holdan toyishdan oldin dam olishni rejalashtiring.",
+        "uz-Cyrl": "Вазифаларни режалаштиринг, муҳимларини устувор қилиб, кун давомида тақсимланг. Кераксиз ишларни чиқариб ташланг ва имкон бўлса ўтириб бажаринг. Кучни тежаш учун кўрсатилган усуллардан, жумладан буюмларни тортиш кучи ёрдам берадиган қилиб жойлаштиришдан фойдаланинг. Ҳолдан тойишдан олдин дам олишни режалаштиринг."
+      }
+    },
+    {
+      "exercise_id": "RA_HEAT_MOB_001",
+      "canonical_name": "Heat-Assisted Mobility (Inflammatory Arthritis)",
+      "source_file": "app\\services\\registries\\msk_registry.py",
+      "source_line": 12007,
+      "source_row_sha256": "53f3ff36ac693a83f3cbb3c335bbfe3a01292f1dfeab6345e9c5ef75fff43935",
+      "clinical_representation": {
+        "canonical_instruction": "If advised for your current joint condition, use the prescribed warm-water or supervised wax treatment before your mobility exercises. Follow the specified temperature and duration, then perform the prescribed movements. Do not apply heat to a hot, acutely inflamed joint or use this routine during an acute flare.",
+        "source_precautions": [
+          "Paraffin wax hands 10 min then exercise",
+          "Warm shower/pool before session",
+          "Reduces stiffness and pain for exercise window",
+          "Not during acute flare"
+        ],
+        "source_contraindications": [
+          "Acute hot inflamed joint (use cold instead)"
+        ],
+        "patient_specific_dose_separate": true
+      },
+      "instructions": {
+        "en": "If advised for your current joint condition, use the prescribed warm-water or supervised wax treatment before your mobility exercises. Follow the specified temperature and duration, then perform the prescribed movements. Do not apply heat to a hot, acutely inflamed joint or use this routine during an acute flare.",
+        "ru": "Если это рекомендовано для текущего состояния суставов, перед упражнениями применяйте назначенную тёплую воду или парафин под наблюдением. Соблюдайте указанные температуру и длительность, затем выполняйте назначенные движения. Не прогревайте горячий, остро воспалённый сустав и не применяйте этот комплекс при остром обострении.",
+        "uz-Latn": "Bo‘g‘imlarning hozirgi holati uchun tavsiya qilingan bo‘lsa, harakat mashqlaridan oldin belgilangan iliq suv yoki nazorat ostidagi parafin muolajasidan foydalaning. Ko‘rsatilgan harorat va davomiylikka amal qilib, keyin belgilangan harakatlarni bajaring. Issiq, o‘tkir yallig‘langan bo‘g‘imni isitmay, o‘tkir zo‘rayishda bu tartibni qo‘llamang.",
+        "uz-Cyrl": "Бўғимларнинг ҳозирги ҳолати учун тавсия қилинган бўлса, ҳаракат машқларидан олдин белгиланган илиқ сув ёки назорат остидаги парафин муолажасидан фойдаланинг. Кўрсатилган ҳарорат ва давомийликка амал қилиб, кейин белгиланган ҳаракатларни бажаринг. Иссиқ, ўткир яллиғланган бўғимни иситмай, ўткир зўрайишда бу тартибни қўлламанг."
+      }
+    },
+    {
+      "exercise_id": "PAIN_MOTOR_IMAGERY_001",
+      "canonical_name": "Motor Imagery (MSK Pain)",
+      "source_file": "app\\services\\registries\\msk_registry.py",
+      "source_line": 12386,
+      "source_row_sha256": "67a77bac1c1cb5032a02024f5cab585259f6c601aef31a30860724502f1d77ea",
+      "clinical_representation": {
+        "canonical_instruction": "Follow the graded motor-imagery stage selected for you: distinguish left from right, imagine the movement, or practise with a mirror. During imagined movement, mentally rehearse the prescribed action without physically performing it. Keep rehearsal pain-free and progress between stages only as directed.",
+        "source_precautions": [
+          "Left/right discrimination -> imagined movement -> mirror therapy",
+          "GMI protocol 3 stages",
+          "Pain-free mental rehearsal",
+          "Cortical reorganization target"
+        ],
+        "source_contraindications": [
+          "None"
+        ],
+        "patient_specific_dose_separate": true
+      },
+      "instructions": {
+        "en": "Follow the graded motor-imagery stage selected for you: distinguish left from right, imagine the movement, or practise with a mirror. During imagined movement, mentally rehearse the prescribed action without physically performing it. Keep rehearsal pain-free and progress between stages only as directed.",
+        "ru": "Следуйте назначенному этапу градуированного двигательного воображения: различение левой и правой стороны, представление движения или практика с зеркалом. На этапе воображения мысленно репетируйте назначенное действие, не выполняя его физически. Репетиция должна быть безболезненной; переходите между этапами только по указанию.",
+        "uz-Latn": "Siz uchun tanlangan bosqichli harakat tasavvuri bosqichiga amal qiling: chap va o‘ngni ajratish, harakatni tasavvur qilish yoki oyna bilan mashq qilish. Tasavvur bosqichida belgilangan harakatni jismonan bajarmay, xayolan takrorlang. Xayoliy mashq og‘riqsiz bo‘lsin; bosqichlar orasida faqat ko‘rsatma bilan o‘ting.",
+        "uz-Cyrl": "Сиз учун танланган босқичли ҳаракат тасаввури босқичига амал қилинг: чап ва ўнгни ажратиш, ҳаракатни тасаввур қилиш ёки ойна билан машқ қилиш. Тасаввур босқичида белгиланган ҳаракатни жисмонан бажармай, хаёлан такрорланг. Хаёлий машқ оғриқсиз бўлсин; босқичлар орасида фақат кўрсатма билан ўтинг."
+      }
+    },
+    {
+      "exercise_id": "PAIN_MIRROR_001",
+      "canonical_name": "Mirror Therapy (MSK Pain)",
+      "source_file": "app\\services\\registries\\msk_registry.py",
+      "source_line": 12419,
+      "source_row_sha256": "7dc2258633cfaabe246f9ab144168b676ee72bbc5bda55389bc5e310e0f69252",
+      "clinical_representation": {
+        "canonical_instruction": "Position the mirror as shown so the reflection of your unaffected limb appears in place of the affected limb. Watch that reflection while performing the prescribed movements with the unaffected limb. Begin with the agreed simple movements and increase complexity gradually according to your graded motor-imagery plan.",
+        "source_precautions": [
+          "Unaffected limb reflected as affected",
+          "Graded movement complexity",
+          "10-15 min sessions",
+          "Stage 3 of GMI protocol"
+        ],
+        "source_contraindications": [
+          "None"
+        ],
+        "patient_specific_dose_separate": true
+      },
+      "instructions": {
+        "en": "Position the mirror as shown so the reflection of your unaffected limb appears in place of the affected limb. Watch that reflection while performing the prescribed movements with the unaffected limb. Begin with the agreed simple movements and increase complexity gradually according to your graded motor-imagery plan.",
+        "ru": "Установите зеркало, как показано, чтобы отражение непоражённой конечности выглядело как поражённая. Наблюдайте за отражением, выполняя назначенные движения непоражённой конечностью. Начинайте с согласованных простых движений и постепенно усложняйте их согласно плану градуированного двигательного воображения.",
+        "uz-Latn": "Oynani ko‘rsatilganidek joylashtiring: zararlanmagan qo‘l yoki oyoq aksi zararlangan a’zo o‘rnida ko‘rinsin. Zararlanmagan a’zo bilan belgilangan harakatlarni bajarib, aksni kuzating. Kelishilgan oddiy harakatlardan boshlang va bosqichli harakat tasavvuri rejasiga muvofiq asta murakkablashtiring.",
+        "uz-Cyrl": "Ойнани кўрсатилганидек жойлаштиринг: зарарланмаган қўл ёки оёқ акси зарарланган аъзо ўрнида кўринсин. Зарарланмаган аъзо билан белгиланган ҳаракатларни бажариб, аксни кузатинг. Келишилган оддий ҳаракатлардан бошланг ва босқичли ҳаракат тасаввури режасига мувофиқ аста мураккаблаштиринг."
+      }
+    },
+    {
+      "exercise_id": "PAIN_PNE_001",
+      "canonical_name": "Pain Neuroscience Education Drills",
+      "source_file": "app\\services\\registries\\msk_registry.py",
+      "source_line": 12489,
+      "source_row_sha256": "d77d1d8a98469527099f3a0e4f725dbf991c58b52dcd9aa60242c59490717645",
+      "clinical_representation": {
+        "canonical_instruction": "Work through the prescribed pain-education material with your clinician. Discuss how the nervous system produces pain and why pain intensity does not always correspond directly to tissue damage. Relate the explanation to your own agreed activity plan and practise the prescribed graded exercises. Do not use the explanation to dismiss new symptoms.",
+        "source_precautions": [
+          "Education on pain neurophysiology",
+          "Danger vs damage reconceptualization",
+          "Combined with graded exercise",
+          "Reduces fear-avoidance beliefs"
+        ],
+        "source_contraindications": [
+          "None"
+        ],
+        "patient_specific_dose_separate": true
+      },
+      "instructions": {
+        "en": "Work through the prescribed pain-education material with your clinician. Discuss how the nervous system produces pain and why pain intensity does not always correspond directly to tissue damage. Relate the explanation to your own agreed activity plan and practise the prescribed graded exercises. Do not use the explanation to dismiss new symptoms.",
+        "ru": "Изучайте назначенный материал о боли вместе со специалистом. Обсудите, как нервная система формирует боль и почему её интенсивность не всегда прямо соответствует повреждению тканей. Свяжите объяснение с согласованным планом активности и выполняйте назначенные постепенные упражнения. Не используйте это объяснение, чтобы игнорировать новые симптомы.",
+        "uz-Latn": "Og‘riq haqidagi belgilangan materialni mutaxassis bilan o‘rganing. Asab tizimi og‘riqni qanday hosil qilishi va nega og‘riq kuchi doim to‘qima shikastiga bevosita mos kelmasligini muhokama qiling. Tushuntirishni kelishilgan faollik rejangiz bilan bog‘lab, belgilangan bosqichli mashqlarni bajaring. Bu tushuntirish bilan yangi alomatlarni e’tiborsiz qoldirmang.",
+        "uz-Cyrl": "Оғриқ ҳақидаги белгиланган материални мутахассис билан ўрганинг. Асаб тизими оғриқни қандай ҳосил қилиши ва нега оғриқ кучи доим тўқима шикастига бевосита мос келмаслигини муҳокама қилинг. Тушунтиришни келишилган фаоллик режангиз билан боғлаб, белгиланган босқичли машқларни бажаринг. Бу тушунтириш билан янги аломатларни эътиборсиз қолдирманг."
+      }
+    },
+    {
+      "exercise_id": "MSK_SUBMAX_ISO_001",
+      "canonical_name": "Submaximal Isometrics (Universal)",
+      "source_file": "app\\services\\registries\\msk_registry.py",
+      "source_line": 8637,
+      "source_row_sha256": "f2a829f4f83961d34da69b855c44a7b9ccee53450c12a340679c59e24d55bb5a",
+      "clinical_representation": {
+        "canonical_instruction": "At the joint position shown by your therapist, gently tighten the target muscle without moving the joint. Keep the contraction pain-free and use the prescribed effort and hold time. Practise other joint angles only as directed. Do not perform this exercise at an unstable fracture site.",
+        "source_precautions": [
+          "Start 20-30% MVC",
+          "Pain-free range only",
+          "Multiple angles for joint coverage",
+          "Progress to maximal over weeks"
+        ],
+        "source_contraindications": [
+          "Unstable fracture at site"
+        ],
+        "patient_specific_dose_separate": true
+      },
+      "instructions": {
+        "en": "At the joint position shown by your therapist, gently tighten the target muscle without moving the joint. Keep the contraction pain-free and use the prescribed effort and hold time. Practise other joint angles only as directed. Do not perform this exercise at an unstable fracture site.",
+        "ru": "В положении сустава, показанном специалистом, мягко напрягите нужную мышцу, не двигая суставом. Сокращение должно быть безболезненным; соблюдайте назначенные усилие и время удержания. Другие углы сустава используйте только по указанию. Не выполняйте упражнение в области нестабильного перелома.",
+        "uz-Latn": "Mutaxassis ko‘rsatgan bo‘g‘im holatida kerakli mushakni bo‘g‘imni qimirlatmasdan yengil taranglashtiring. Qisqarish og‘riqsiz bo‘lsin; belgilangan kuch va ushlab turish vaqtiga amal qiling. Boshqa bo‘g‘im burchaklarini faqat ko‘rsatma bilan qo‘llang. Beqaror sinish joyida mashqni bajarmang.",
+        "uz-Cyrl": "Мутахассис кўрсатган бўғим ҳолатида керакли мушакни бўғимни қимирлатмасдан енгил таранглаштиринг. Қисқариш оғриқсиз бўлсин; белгиланган куч ва ушлаб туриш вақтига амал қилинг. Бошқа бўғим бурчакларини фақат кўрсатма билан қўлланг. Беқарор синиш жойида машқни бажарманг."
+      }
+    },
+    {
+      "exercise_id": "MSK_POSTURAL_CORR_001",
+      "canonical_name": "Postural Correction Drills (MSK)",
+      "source_file": "app\\services\\registries\\msk_registry.py",
+      "source_line": 8795,
+      "source_row_sha256": "d0240ef06c0fc18833f2c8a0685c5adf20024ca39586d27a5088e421eda2170e",
+      "clinical_representation": {
+        "canonical_instruction": "Use a mirror or the agreed photograph to check your posture. Gently draw your chin back, bring your shoulder blades back and place your pelvis in a neutral position as shown. Adjust your workstation and take frequent short movement breaks instead of holding one position continuously.",
+        "source_precautions": [
+          "Mirror/photo feedback",
+          "Chin tuck, scapular retraction, pelvic neutral",
+          "Workstation ergonomics",
+          "Frequent micro-breaks"
+        ],
+        "source_contraindications": [
+          "None"
+        ],
+        "patient_specific_dose_separate": true
+      },
+      "instructions": {
+        "en": "Use a mirror or the agreed photograph to check your posture. Gently draw your chin back, bring your shoulder blades back and place your pelvis in a neutral position as shown. Adjust your workstation and take frequent short movement breaks instead of holding one position continuously.",
+        "ru": "Проверяйте осанку по зеркалу или согласованной фотографии. Мягко отведите подбородок назад, сведите лопатки и установите таз в нейтральное положение, как вам показали. Настройте рабочее место и часто делайте короткие перерывы для движения вместо непрерывного удержания одной позы.",
+        "uz-Latn": "Qomatingizni oyna yoki kelishilgan surat orqali tekshiring. Ko‘rsatilganidek iyakni ohista orqaga torting, kuraklarni orqaga yaqinlashtiring va tosni neytral holatga keltiring. Ish joyini moslang va bir holatni uzluksiz saqlash o‘rniga tez-tez qisqa harakat tanaffuslari qiling.",
+        "uz-Cyrl": "Қоматингизни ойна ёки келишилган сурат орқали текширинг. Кўрсатилганидек иякни оҳиста орқага тортинг, куракларни орқага яқинлаштиринг ва тосни нейтрал ҳолатга келтиринг. Иш жойини мосланг ва бир ҳолатни узлуксиз сақлаш ўрнига тез-тез қисқа ҳаракат танаффуслари қилинг."
+      }
+    },
+    {
+      "exercise_id": "MSK_END_RANGE_001",
+      "canonical_name": "End-Range Holds (Joint Mobility)",
+      "source_file": "app\\services\\registries\\msk_registry.py",
+      "source_line": 8838,
+      "source_row_sha256": "8c20bf1d20dfbfbab73512f1bc99b003d522dca0a6e697dcabe32a474b3280b8",
+      "clinical_representation": {
+        "canonical_instruction": "Move the specified joint to the end of the range demonstrated by your therapist. Maintain a gentle, low-load stretch for the prescribed time. Add gravity assistance or weight only as prescribed. Do not perform this exercise with an unstable fracture or acute inflammation at the joint.",
+        "source_precautions": [
+          "Hold at end-range 30-90 sec",
+          "Low load sustained stretch",
+          "Tissue creep principle",
+          "Progress: gravity-assisted to weighted"
+        ],
+        "source_contraindications": [
+          "Unstable fracture",
+          "Acute inflammation"
+        ],
+        "patient_specific_dose_separate": true
+      },
+      "instructions": {
+        "en": "Move the specified joint to the end of the range demonstrated by your therapist. Maintain a gentle, low-load stretch for the prescribed time. Add gravity assistance or weight only as prescribed. Do not perform this exercise with an unstable fracture or acute inflammation at the joint.",
+        "ru": "Переместите указанный сустав до границы диапазона, показанного специалистом. Сохраняйте мягкое растяжение с небольшой нагрузкой в течение назначенного времени. Добавляйте помощь силы тяжести или груз только по назначению. Не выполняйте упражнение при нестабильном переломе или остром воспалении сустава.",
+        "uz-Latn": "Belgilangan bo‘g‘imni mutaxassis ko‘rsatgan harakat chegarasiga olib boring. Belgilangan vaqt davomida kam yuklama bilan yengil cho‘zishni saqlang. Tortish kuchi yordamidan yoki qo‘shimcha yukdan faqat belgilanganida foydalaning. Beqaror sinish yoki bo‘g‘imning o‘tkir yallig‘lanishida mashqni bajarmang.",
+        "uz-Cyrl": "Белгиланган бўғимни мутахассис кўрсатган ҳаракат чегарасига олиб боринг. Белгиланган вақт давомида кам юклама билан енгил чўзишни сақланг. Тортиш кучи ёрдамидан ёки қўшимча юкдан фақат белгиланганида фойдаланинг. Беқарор синиш ёки бўғимнинг ўткир яллиғланишида машқни бажарманг."
+      }
+    },
+    {
+      "exercise_id": "MSK_CAPSULAR_STRETCH_001",
+      "canonical_name": "Capsular Stretching (Joint-Specific)",
+      "source_file": "app\\services\\registries\\msk_registry.py",
+      "source_line": 8877,
+      "source_row_sha256": "aca3c94ca8f30eab62155af97b10d5dd40019aeec4655d9d372203e66aa23d53",
+      "clinical_representation": {
+        "canonical_instruction": "Use the joint-specific stretch demonstrated for your restricted joint capsule. Apply a gentle, sustained low load in the prescribed direction and for the prescribed hold time. Do not substitute a different stretch or force the joint. Do not perform capsular stretching with joint instability or an acute fracture.",
+        "source_precautions": [
+          "Target specific capsular restriction (anterior/posterior/inferior)",
+          "Cross-body stretch for posterior shoulder",
+          "Sleeper stretch",
+          "Low-load sustained"
+        ],
+        "source_contraindications": [
+          "Joint instability",
+          "Acute fracture"
+        ],
+        "patient_specific_dose_separate": true
+      },
+      "instructions": {
+        "en": "Use the joint-specific stretch demonstrated for your restricted joint capsule. Apply a gentle, sustained low load in the prescribed direction and for the prescribed hold time. Do not substitute a different stretch or force the joint. Do not perform capsular stretching with joint instability or an acute fracture.",
+        "ru": "Используйте показанное вам растяжение для конкретного ограничения суставной капсулы. Прикладывайте небольшую длительную нагрузку в назначенном направлении и удерживайте назначенное время. Не заменяйте упражнение другим растяжением и не давите на сустав силой. Не растягивайте капсулу при нестабильности сустава или свежем переломе.",
+        "uz-Latn": "Bo‘g‘im kapsulasidagi aynan sizdagi cheklov uchun ko‘rsatilgan cho‘zish usulini qo‘llang. Belgilangan yo‘nalishda kam kuch bilan davomli cho‘zing va belgilangan vaqt ushlab turing. Boshqa cho‘zish usuliga almashtirmang, bo‘g‘imni kuch bilan majburlamang. Bo‘g‘im beqarorligida yoki yangi sinishda kapsulani cho‘zmang.",
+        "uz-Cyrl": "Бўғим капсуласидаги айнан сиздаги чеклов учун кўрсатилган чўзиш усулини қўлланг. Белгиланган йўналишда кам куч билан давомли чўзинг ва белгиланган вақт ушлаб туринг. Бошқа чўзиш усулига алмаштирманг, бўғимни куч билан мажбурламанг. Бўғим беқарорлигида ёки янги синишда капсулани чўзманг."
+      }
+    },
+    {
+      "exercise_id": "MSK_ISOTONIC_001",
+      "canonical_name": "Isotonic Strengthening (MSK Universal)",
+      "source_file": "app\\services\\registries\\msk_registry.py",
+      "source_line": 9075,
+      "source_row_sha256": "cc4fc33bca31d70299af8054024c3b5f7347ce037b8dc62969048fdaaa0645c6",
+      "clinical_representation": {
+        "canonical_instruction": "Perform the prescribed strengthening movement through the permitted range. Control both lifting and lowering, taking 2–3 seconds for each phase. Use your prescribed resistance and progress it only when the current exercise is pain-free and progression is authorised. Do not exercise an unstable fracture or a tendon repaired less than 6 weeks ago.",
+        "source_precautions": [
+          "Full ROM concentric + eccentric",
+          "Start 50-60% 1RM",
+          "2-3 sec each phase",
+          "Progress load when 3x12 pain-free"
+        ],
+        "source_contraindications": [
+          "Unstable fracture",
+          "Acute tendon repair <6 weeks"
+        ],
+        "patient_specific_dose_separate": true
+      },
+      "instructions": {
+        "en": "Perform the prescribed strengthening movement through the permitted range. Control both lifting and lowering, taking 2–3 seconds for each phase. Use your prescribed resistance and progress it only when the current exercise is pain-free and progression is authorised. Do not exercise an unstable fracture or a tendon repaired less than 6 weeks ago.",
+        "ru": "Выполняйте назначенное силовое движение в разрешённом диапазоне. Контролируйте подъём и опускание, затрачивая 2–3 секунды на каждую фазу. Используйте назначенное сопротивление; увеличивайте его только при безболезненном выполнении и разрешении на прогрессию. Не нагружайте нестабильный перелом или сухожилие, восстановленное менее 6 недель назад.",
+        "uz-Latn": "Belgilangan kuchaytiruvchi harakatni ruxsat etilgan oraliqda bajaring. Ko‘tarish va tushirishni nazorat qilib, har bir bosqichga 2–3 soniya ajrating. Belgilangan qarshilikdan foydalaning; faqat mashq og‘riqsiz bajarilganda va oshirishga ruxsat berilganda uni oshiring. Beqaror sinishni yoki 6 haftadan kam vaqt oldin tikilgan payni yuklamang.",
+        "uz-Cyrl": "Белгиланган кучайтирувчи ҳаракатни рухсат этилган оралиқда бажаринг. Кўтариш ва туширишни назорат қилиб, ҳар бир босқичга 2–3 сония ажратинг. Белгиланган қаршиликдан фойдаланинг; фақат машқ оғриқсиз бажарилганда ва оширишга рухсат берилганда уни оширинг. Беқарор синишни ёки 6 ҳафтадан кам вақт олдин тикилган пайни юкламанг."
+      }
+    },
+    {
+      "exercise_id": "MSK_ISO_ENDURE_001",
+      "canonical_name": "Isometric Endurance Training (MSK)",
+      "source_file": "app\\services\\registries\\msk_registry.py",
+      "source_line": 9159,
+      "source_row_sha256": "ea4c38a977af1e7408dfb9bdd8be63329bba85dd24cbcb4d39ecade1906db061",
+      "clinical_representation": {
+        "canonical_instruction": "In the prescribed position, tighten the target muscle and hold it without moving the joint. Breathe continuously throughout the hold. Use your individual prescribed effort, hold time and repetitions; do not automatically use a high-force tendon protocol for every condition. Do not perform this exercise with uncontrolled high blood pressure.",
+        "source_precautions": [
+          "45-60 sec holds for pain inhibition (tendinopathy)",
+          "70% MVC for analgesic effect",
+          "Breathe continuously",
+          "5 reps x 45 sec = Rio protocol"
+        ],
+        "source_contraindications": [
+          "Uncontrolled hypertension"
+        ],
+        "patient_specific_dose_separate": true
+      },
+      "instructions": {
+        "en": "In the prescribed position, tighten the target muscle and hold it without moving the joint. Breathe continuously throughout the hold. Use your individual prescribed effort, hold time and repetitions; do not automatically use a high-force tendon protocol for every condition. Do not perform this exercise with uncontrolled high blood pressure.",
+        "ru": "В назначенном положении напрягите нужную мышцу и удерживайте сокращение, не двигая суставом. Непрерывно дышите во время удержания. Соблюдайте индивидуально назначенные усилие, время и число повторений; не применяйте автоматически интенсивный протокол для сухожилия при любом заболевании. Не выполняйте упражнение при неконтролируемом повышенном артериальном давлении.",
+        "uz-Latn": "Belgilangan holatda kerakli mushakni taranglashtirib, bo‘g‘imni qimirlatmasdan ushlab turing. Ushlab turish davomida muntazam nafas oling. Sizga alohida belgilangan kuch, vaqt va takrorlar soniga amal qiling; pay uchun kuchli zo‘riqish protokolini har qanday holatga avtomatik qo‘llamang. Qon bosimi nazorat qilinmayotganida mashqni bajarmang.",
+        "uz-Cyrl": "Белгиланган ҳолатда керакли мушакни таранглаштириб, бўғимни қимирлатмасдан ушлаб туринг. Ушлаб туриш давомида мунтазам нафас олинг. Сизга алоҳида белгиланган куч, вақт ва такрорлар сонига амал қилинг; пай учун кучли зўриқиш протоколини ҳар қандай ҳолатга автоматик қўлламанг. Қон босими назорат қилинмаётганида машқни бажарманг."
+      }
+    },
+    {
+      "exercise_id": "OA_FUNC_LIFT_001",
+      "canonical_name": "Functional Lifting Drills (OA/MSK)",
+      "source_file": "app\\services\\registries\\msk_registry.py",
+      "source_line": 11405,
+      "source_row_sha256": "a38273dbce0865d5b06640efebbe4f7948320b8128966f75d6bbf0561762c051",
+      "clinical_representation": {
+        "canonical_instruction": "Keep the object close to your body. Hinge at your hips while maintaining a neutral spine, then lift using the prescribed movement and load. Progress from light loads or to lifting from floor to waist only as directed. Do not perform this exercise with acute spinal instability.",
+        "source_precautions": [
+          "Hip hinge pattern",
+          "Load close to body",
+          "Neutral spine",
+          "Progress: light to heavy, floor to waist"
+        ],
+        "source_contraindications": [
+          "Acute spinal instability"
+        ],
+        "patient_specific_dose_separate": true
+      },
+      "instructions": {
+        "en": "Keep the object close to your body. Hinge at your hips while maintaining a neutral spine, then lift using the prescribed movement and load. Progress from light loads or to lifting from floor to waist only as directed. Do not perform this exercise with acute spinal instability.",
+        "ru": "Держите предмет близко к телу. Сгибайтесь в тазобедренных суставах, сохраняя нейтральное положение позвоночника, затем поднимайте предмет назначенным способом и с назначенной нагрузкой. Увеличивайте лёгкий вес или переходите к подъёму с пола до пояса только по указанию. Не выполняйте упражнение при острой нестабильности позвоночника.",
+        "uz-Latn": "Buyumni tanaga yaqin tuting. Umurtqani neytral saqlab, son bo‘g‘imlaridan egiling, so‘ng belgilangan harakat va yuklama bilan ko‘taring. Yengil yukni oshirishga yoki poldan bel balandligigacha ko‘tarishga faqat ko‘rsatma bilan o‘ting. Umurtqaning o‘tkir beqarorligida mashqni bajarmang.",
+        "uz-Cyrl": "Буюмни танага яқин тутинг. Умуртқани нейтрал сақлаб, сон бўғимларидан эгилинг, сўнг белгиланган ҳаракат ва юклама билан кўтаринг. Енгил юкни оширишга ёки полдан бел баландлигигача кўтаришга фақат кўрсатма билан ўтинг. Умуртқанинг ўткир беқарорлигида машқни бажарманг."
+      }
+    },
+    {
+      "exercise_id": "OA_BAND_CIRCUIT_001",
+      "canonical_name": "Resistance Band Circuits (OA)",
+      "source_file": "app\\services\\registries\\msk_registry.py",
+      "source_line": 11372,
+      "source_row_sha256": "44565719bb0ff9b0ac5d6e72207e3f0c36113ab0b0f4a7d0d15ba90facb4855f",
+      "clinical_representation": {
+        "canonical_instruction": "Arrange the prescribed band exercises as a circuit covering the selected joints. Use light-to-moderate prescribed resistance and keep each movement within a pain-free range. Follow the exercise order, repetitions and rests in your plan. Do not perform the circuit during a severe acute joint flare.",
+        "source_precautions": [
+          "6-8 exercises covering major joints",
+          "Light to moderate resistance",
+          "Pain-free ROM",
+          "Home-friendly equipment"
+        ],
+        "source_contraindications": [
+          "Acute joint flare severe"
+        ],
+        "patient_specific_dose_separate": true
+      },
+      "instructions": {
+        "en": "Arrange the prescribed band exercises as a circuit covering the selected joints. Use light-to-moderate prescribed resistance and keep each movement within a pain-free range. Follow the exercise order, repetitions and rests in your plan. Do not perform the circuit during a severe acute joint flare.",
+        "ru": "Объедините назначенные упражнения с лентой в круг для выбранных суставов. Используйте назначенное лёгкое или умеренное сопротивление и выполняйте каждое движение в безболезненном диапазоне. Соблюдайте указанные в плане порядок, повторения и отдых. Не выполняйте комплекс при тяжёлом остром обострении суставных симптомов.",
+        "uz-Latn": "Belgilangan bo‘g‘imlar uchun lenta mashqlarini aylana ketma-ketlikda joylashtiring. Belgilangan yengil yoki o‘rtacha qarshilikdan foydalanib, har bir harakatni og‘riqsiz oraliqda bajaring. Rejadagi mashqlar tartibi, takrorlar va dam olishga amal qiling. Bo‘g‘imdagi og‘ir o‘tkir zo‘rayish paytida majmuani bajarmang.",
+        "uz-Cyrl": "Белгиланган бўғимлар учун лента машқларини айлана кетма-кетликда жойлаштиринг. Белгиланган енгил ёки ўртача қаршиликдан фойдаланиб, ҳар бир ҳаракатни оғриқсиз оралиқда бажаринг. Режадаги машқлар тартиби, такрорлар ва дам олишга амал қилинг. Бўғимдаги оғир ўткир зўрайиш пайтида мажмуани бажарманг."
+      }
+    },
+    {
+      "exercise_id": "OA_GLOBAL_STRETCH_001",
+      "canonical_name": "Global Stretching Program (OA)",
+      "source_file": "app\\services\\registries\\msk_registry.py",
+      "source_line": 11476,
+      "source_row_sha256": "1d21c1cb57aa313c7336e9e470738ee43839daf93cc999858f5a8c83cfad2ad7",
+      "clinical_representation": {
+        "canonical_instruction": "Warm up before stretching. Perform the prescribed stretches for the major muscle groups in the seated or standing positions shown to you. Maintain each stretch for the prescribed hold time and follow the prescribed sequence. Use the position adapted to your joint limitations.",
+        "source_precautions": [
+          "All major muscle groups",
+          "Hold 30 sec each",
+          "Warm up before stretching",
+          "Seated and standing options"
+        ],
+        "source_contraindications": [
+          "None"
+        ],
+        "patient_specific_dose_separate": true
+      },
+      "instructions": {
+        "en": "Warm up before stretching. Perform the prescribed stretches for the major muscle groups in the seated or standing positions shown to you. Maintain each stretch for the prescribed hold time and follow the prescribed sequence. Use the position adapted to your joint limitations.",
+        "ru": "Перед растяжкой разомнитесь. Выполняйте назначенные растяжения основных групп мышц в показанных положениях сидя или стоя. Удерживайте каждое растяжение назначенное время и соблюдайте последовательность. Используйте положение, адаптированное к ограничениям ваших суставов.",
+        "uz-Latn": "Cho‘zishdan oldin badan qizdiring. Asosiy mushak guruhlari uchun belgilangan cho‘zishlarni ko‘rsatilgan o‘tirgan yoki tik turgan holatlarda bajaring. Har bir cho‘zishni belgilangan vaqt saqlang va ketma-ketlikka amal qiling. Bo‘g‘im cheklovlaringizga moslashtirilgan holatdan foydalaning.",
+        "uz-Cyrl": "Чўзишдан олдин бадан қиздиринг. Асосий мушак гуруҳлари учун белгиланган чўзишларни кўрсатилган ўтирган ёки тик турган ҳолатларда бажаринг. Ҳар бир чўзишни белгиланган вақт сақланг ва кетма-кетликка амал қилинг. Бўғим чекловларингизга мослаштирилган ҳолатдан фойдаланинг."
+      }
+    },
+    {
+      "exercise_id": "OA_YOGA_MSK_001",
+      "canonical_name": "Yoga-Based Therapy (MSK)",
+      "source_file": "app\\services\\registries\\msk_registry.py",
+      "source_line": 11518,
+      "source_row_sha256": "1ac2f50a030b94c5edd459c886e378df3e3cdcfa004e0e3ef663b3ce949b9035",
+      "clinical_representation": {
+        "canonical_instruction": "Use the modified yoga positions selected for your joint limitations, including chair-supported positions when prescribed. Coordinate breathing with movement and avoid extreme joint positions. Follow your prescribed sequence and duration. Do not use this programme on an unstable joint.",
+        "source_precautions": [
+          "Modified poses for joint limitations",
+          "Chair yoga option",
+          "Avoid extreme ROM positions",
+          "Breath-movement coordination"
+        ],
+        "source_contraindications": [
+          "Unstable joint"
+        ],
+        "patient_specific_dose_separate": true
+      },
+      "instructions": {
+        "en": "Use the modified yoga positions selected for your joint limitations, including chair-supported positions when prescribed. Coordinate breathing with movement and avoid extreme joint positions. Follow your prescribed sequence and duration. Do not use this programme on an unstable joint.",
+        "ru": "Используйте адаптированные позы йоги, выбранные с учётом ограничений суставов, в том числе с опорой на стул, если назначено. Согласуйте дыхание с движением и избегайте крайних положений суставов. Соблюдайте назначенные последовательность и длительность. Не выполняйте программу для нестабильного сустава.",
+        "uz-Latn": "Bo‘g‘im cheklovlaringizga mos tanlangan yoga holatlaridan, belgilangan bo‘lsa stulga tayangan holatlardan foydalaning. Nafasni harakat bilan muvofiqlashtiring va bo‘g‘imni haddan tashqari holatlarga olib bormang. Belgilangan ketma-ketlik va davomiylikka amal qiling. Beqaror bo‘g‘im uchun bu dasturni bajarmang.",
+        "uz-Cyrl": "Бўғим чекловларингизга мос танланган йога ҳолатларидан, белгиланган бўлса стулга таянган ҳолатлардан фойдаланинг. Нафасни ҳаракат билан мувофиқлаштиринг ва бўғимни ҳаддан ташқари ҳолатларга олиб борманг. Белгиланган кетма-кетлик ва давомийликка амал қилинг. Беқарор бўғим учун бу дастурни бажарманг."
+      }
+    }
+  ]
+}

@@ -1,0 +1,137 @@
+diff --git a/app/api/endpoints/doctor/patients.py b/app/api/endpoints/doctor/patients.py
+index a68b89fb..86f886a5 100644
+--- a/app/api/endpoints/doctor/patients.py
++++ b/app/api/endpoints/doctor/patients.py
+@@ -314,6 +314,10 @@ def get_doctor_patient_overview(
+     doctor_user_id = get_user_id_as_int(current_user)
+     patient = get_patient_or_404(db, patient_id, clinic_id)
+     link = verify_doctor_owns_patient(db, doctor_user_id, patient.id, clinic_id)
++    # Patient 360 R9 (2026-10-18): recorded before the sections' savepoints (own commit).
++    from app.services.admin_audit import record_phi_read
++
++    record_phi_read(db, actor=current_user, patient_id=patient.id, resource="patient_overview")
+     identity = patient_detail(patient, link)
+     errors: List[str] = []
+ 
+diff --git a/app/api/endpoints/doctor_patient.py b/app/api/endpoints/doctor_patient.py
+index 3cc66726..7029fc23 100644
+--- a/app/api/endpoints/doctor_patient.py
++++ b/app/api/endpoints/doctor_patient.py
+@@ -503,6 +503,11 @@ def get_patient_chart(
+     doctor_id = get_user_id_as_int(current_user)
+     patient = get_patient_or_404(db, patient_id, clinic_id)
+     verify_doctor_owns_patient(db, doctor_id, patient.id, clinic_id)
++    # Patient 360 R9 (2026-10-18): the chart is a PHI read; it is recorded like every other one
++    # (record_phi_read: hash-chained audit_logs row, own commit, never fatal).
++    from app.services.admin_audit import record_phi_read
++
++    record_phi_read(db, actor=current_user, patient_id=patient.id, resource="patient_chart")
+     return build_patient_chart(db, patient, clinic_id, doctor_id=doctor_id, lang=lang)
+ 
+ 
+diff --git a/tests/api/test_patient_chart_read_is_audited.py b/tests/api/test_patient_chart_read_is_audited.py
+new file mode 100644
+index 00000000..3678ffae
+--- /dev/null
++++ b/tests/api/test_patient_chart_read_is_audited.py
+@@ -0,0 +1,63 @@
++"""Patient 360 R9 (2026-10-18): reading a patient's chart is a recorded PHI read.
++
++Before: /api/doctor-patient/patient/{id}/chart and /api/doctor/patients/{id}/overview returned the
++full chart and left no access record (record_phi_read was called by /api/patients/{id} and the MDT
++record only). Now each read writes one hash-chained audit row naming the doctor and the patient.
++"""
++import pytest
++
++from app.api.endpoints import doctor_patient as chart_module
++from app.api.endpoints.doctor import patients as overview_module
++from app.models.audit_log import AuditLog
++from app.schemas.responses import PatientChart
++from tests.doctor_api_harness import TestingSession, client, db_session, engine, seed_doctor  # noqa: F401
++from tests.fixture_schema import create_tables, drop_tables
++
++
++@pytest.fixture
++def audited(monkeypatch, db_session):
++    # The chart has its own tests and reads a dozen tables; this checks the access record.
++    stub = lambda db, patient, clinic_id, **kw: PatientChart(patient_id=patient.id)  # noqa: E731
++    monkeypatch.setattr(chart_module, "build_patient_chart", stub)
++    monkeypatch.setattr(overview_module, "build_patient_chart", stub)
++    create_tables(engine, [AuditLog.__table__])
++    yield
++    drop_tables(engine, [AuditLog.__table__])
++
++
++def _reads(event):
++    db = TestingSession()
++    try:
++        return [(r.actor_id, r.resource_id) for r in db.query(AuditLog).filter(AuditLog.event_type == event)]
++    finally:
++        db.close()
++
++
++def test_the_chart_read_is_recorded_once_naming_doctor_and_patient(client, db_session, audited):
++    test_client, auth_as = client
++    ctx = seed_doctor(db_session, patients=1)
++    patient = ctx.patients[0]
++    auth_as(ctx.doctor_user, clinic_id=ctx.clinic.id)
++    assert _reads("phi.read.patient_chart") == []
++    res = test_client.get(f"/api/doctor-patient/patient/{patient.id}/chart")
++    assert res.status_code == 200, res.text
++    assert _reads("phi.read.patient_chart") == [(ctx.doctor_user.id, str(patient.id))]
++
++
++def test_the_overview_read_is_recorded_once(client, db_session, audited):
++    test_client, auth_as = client
++    ctx = seed_doctor(db_session, patients=1)
++    patient = ctx.patients[0]
++    auth_as(ctx.doctor_user, clinic_id=ctx.clinic.id)
++    res = test_client.get(f"/api/doctor/patients/{patient.id}/overview")
++    assert res.status_code == 200, res.text
++    assert _reads("phi.read.patient_overview") == [(ctx.doctor_user.id, str(patient.id))]
++
++
++def test_a_refused_read_records_nothing(client, db_session, audited):
++    test_client, auth_as = client
++    ctx = seed_doctor(db_session, patients=1)
++    auth_as(ctx.doctor_user, clinic_id=ctx.clinic.id)
++    res = test_client.get("/api/doctor-patient/patient/999999/chart")
++    assert res.status_code in (403, 404)
++    assert _reads("phi.read.patient_chart") == []
+diff --git a/tests/services/test_patient_chart_context.py b/tests/services/test_patient_chart_context.py
+index e838e8f6..38a5c172 100644
+--- a/tests/services/test_patient_chart_context.py
++++ b/tests/services/test_patient_chart_context.py
+@@ -31,9 +31,11 @@ def test_context_preserves_false_zero_history_allergy_and_lab_provenance():
+     clinical,rehab=_build_context(db,patient,7)
+     api=PatientChart(patient_id=42,clinical_context=clinical,rehabilitation_context=rehab).model_dump(mode='json')
+     items={x['field']:x for x in api['clinical_context']+api['rehabilitation_context']}
+-    # Patient360 renders recorded values only for an explicit present/stale
+-    # state; omitting this made real values disappear as unknown.
+-    assert items and all(item.get('field_state') == 'present' for item in items.values())
++    # Since 2026-10-18 (engine chart_vocabulary) every vocabulary field is returned with its state:
++    # a recorded value is `present`; a field nothing records is `not_recorded`, never omitted.
++    recorded={'diagnosis','primary_diagnosis','functional_level','baseline_pain','red_flags','medications','patient_goals','walking_aid','allergy','investigation','caregiver_support'}
++    assert all(items[f]['field_state'] == 'present' for f in recorded)
++    assert all(item['field_state'] == 'not_recorded' and item['value'] is None for f, item in items.items() if f not in recorded)
+     assert items['red_flags']['value']=={'chest_pain':False}
+     assert items['baseline_pain']['value']==0
+     assert items['medications']['value'][0]['dose']=='5 mg twice daily'
+@@ -54,9 +56,16 @@ def test_context_rejects_wrong_clinic_before_source_queries():
+ 
+ 
+ def test_context_does_not_claim_unavailable_sources_are_recorded():
++    from app.schemas import chart_vocabulary as vocab
++
+     db = MagicMock()
+     db.query.return_value.filter.return_value.first.return_value = None
+     db.query.return_value.filter.return_value.order_by.return_value.all.return_value = []
++    db.query.return_value.filter.return_value.all.return_value = []
+     patient = SimpleNamespace(id=42, clinic_id=7, diagnosis=None, has_caregiver=False,
+                               caregiver_relationship=None, updated_at=None)
+-    assert _build_context(db, patient, 7) == ([], [])
++    clinical, rehab = _build_context(db, patient, 7)
++    # nothing recorded is said as `not_recorded` for every vocabulary field; nothing is claimed present
++    assert [e.field for e in clinical] == list(vocab.CLINICAL_FIELDS)
++    assert [e.field for e in rehab] == list(vocab.REHABILITATION_FIELDS)
++    assert {e.field_state for e in clinical + rehab} == {'not_recorded'}

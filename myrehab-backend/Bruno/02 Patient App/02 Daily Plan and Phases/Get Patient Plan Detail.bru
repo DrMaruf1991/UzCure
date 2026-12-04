@@ -1,0 +1,53 @@
+meta {
+  name: Get Patient Plan Detail
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/api/patient/plan
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{patientAccessToken}}
+}
+
+script:post-response {
+  const first = (v) => Array.isArray(v) ? v[0] : undefined;
+  const pick = (o, ...keys) => { for (const k of keys) { if (o && o[k] !== undefined && o[k] !== null) return o[k]; } };
+  const save = (name, value) => { if (value !== undefined && value !== null) bru.setEnvVar(name, String(value)); };
+
+  const b = res.getBody() || {};
+  save("planId", pick(b, "plan_id", "id") ?? pick(b.plan || {}, "id", "plan_id"));
+}
+
+docs {
+  # Get Patient Plan Detail
+
+  `GET /api/patient/plan`
+
+  Get all data for patient plan detail screen in a single call.
+
+  Returns:
+  - Plan status, duration, exercise count, completion stats
+  - Today's exercises list
+  - Recovery phase info
+  - Plan goals and diagnosis
+
+  | | |
+  |---|---|
+  | App | `patient` |
+  | Role required | `patient` |
+  | Auth | Bearer `{{patientAccessToken}}` |
+  | Route group | `patient_read` |
+  | Rollout | `shadow` - reviewed and mounted; the client may build against it. |
+
+  **Retry (safe_client_retry).** Safe to retry on timeout or 5xx with exponential backoff. Nothing changes server-side.
+
+  ## Responses
+  - `200` Successful Response
+  - `422` Validation Error
+
+}

@@ -1,0 +1,44 @@
+meta {
+  name: Resend OTP code
+  type: http
+  seq: 13
+}
+
+post {
+  url: {{baseUrl}}/api/auth/otp/resend
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "flow": "register",
+    "registration_id": "<string>",
+    "phone": "<string>"
+  }
+}
+
+docs {
+  # Resend OTP code
+
+  `POST /api/auth/otp/resend`
+
+  Resend a one-time password for registration verification or password reset. Rate limited to 3 requests per minute to prevent SMS abuse.
+
+  | | |
+  |---|---|
+  | App | `shared` |
+  | Role required | `public` |
+  | Auth | public - no token |
+  | Route group | `shared_auth` |
+  | Rollout | `shadow` - reviewed and mounted; the client may build against it. |
+
+  **Retry (one_time_credential).** The response carries a credential that is valid once -- an OTP, a join token, a rotated refresh token. Retrying invalidates the one you already have. Store the first response before doing anything else.
+
+  ## Responses
+  - `200` Successful Response
+  - `422` Validation Error
+  - `429` Rate limit exceeded
+  - `503` OTP delivery failed (SMS provider unavailable)
+
+}

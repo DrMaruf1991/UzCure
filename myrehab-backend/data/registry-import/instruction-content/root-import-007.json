@@ -1,0 +1,1970 @@
+{
+  "schema_version": 1,
+  "records": [
+    {
+      "exercise_id": "ICUPICS_010",
+      "canonical_name": "Marching in Place in ICU",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2232,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Marching stage of screened ICU mobility ladder with team and line supervision.",
+          "generated_plan_histories_used": false
+        },
+        "procedural_sources": [
+          {
+            "path": "app/services/registries/pulmonary_registry.py",
+            "line": 1564,
+            "exercise_id": "PULM_ICU_MOBILITY_001",
+            "precautions": [
+              "5-level ladder: PROM in bed -> sitting EOB -> standing -> marching -> walking",
+              "Safety screen before each session (RASS, hemodynamics, lines)",
+              "Can mobilize intubated patients with adequate team",
+              "Reduces ventilator days, ICU LOS, and delirium"
+            ],
+            "contraindications": [
+              "Active CPR",
+              "Unstable airway",
+              "MAP <65 on high vasopressors"
+            ]
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "After the ICU team checks your readiness and secures tubes and lines, stand with the prescribed aid and staff support. Lift and replace each foot in turn without moving forward. Keep movements small and breathe normally. Staff monitor your response and help you sit if dizzy, unstable or unusually breathless; never start with an unstable airway or circulation.",
+        "canonical_english_before_localization": "After the ICU team checks your readiness and secures tubes and lines, stand with the prescribed aid and staff support. Lift and replace each foot in turn without moving forward. Keep movements small and breathe normally. Staff monitor your response and help you sit if dizzy, unstable or unusually breathless; never start with an unstable airway or circulation.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "After the ICU team checks your readiness and secures tubes and lines, stand with the prescribed aid and staff support. Lift and replace each foot in turn without moving forward. Keep movements small and breathe normally. Staff monitor your response and help you sit if dizzy, unstable or unusually breathless; never start with an unstable airway or circulation.",
+        "ru": "После проверки готовности командой ОРИТ и закрепления трубок и линий встаньте с назначенной опорой и помощью персонала. Поочерёдно поднимайте и ставьте стопы, не продвигаясь вперёд. Двигайтесь небольшими движениями и дышите нормально. Персонал наблюдает и помогает сесть при головокружении, неустойчивости или необычной одышке; не начинайте при нестабильных дыхательных путях или кровообращении.",
+        "uz-Latn": "Intensiv terapiya jamoasi tayyorlikni tekshirib, naycha va liniyalarni mahkamlagach, belgilangan tayanch va xodim yordami bilan turing. Oldinga yurmay oyoqlarni navbat bilan ko'tarib qayta qo'ying. Kichik harakat qiling, odatdagidek nafas oling. Xodim javobingizni kuzatib, bosh aylanishi, beqarorlik yoki odatdan tashqari hansirashda o'tirishga yordam beradi; nafas yo'li yoki qon aylanishi beqaror bo'lsa boshlamang.",
+        "uz-Cyrl": "Интенсив терапия жамоаси тайёрликни текшириб, найча ва линияларни маҳкамлагач, белгиланган таянч ва ходим ёрдами билан туринг. Олдинга юрмай оёқларни навбат билан кўтариб қайта қўйинг. Кичик ҳаракат қилинг, одатдагидек нафас олинг. Ходим жавобингизни кузатиб, бош айланиши, беқарорлик ёки одатдан ташқари ҳансирашда ўтиришга ёрдам беради; нафас йўли ёки қон айланиши беқарор бўлса бошламанг."
+      }
+    },
+    {
+      "exercise_id": "ICUPICS_011",
+      "canonical_name": "ICU Corridor Walking",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2233,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Walking stage after ICU mobility safety screen, individually selected route and monitoring.",
+          "generated_plan_histories_used": false
+        },
+        "procedural_sources": [
+          {
+            "path": "app/services/registries/pulmonary_registry.py",
+            "line": 1564,
+            "exercise_id": "PULM_ICU_MOBILITY_001",
+            "precautions": [
+              "5-level ladder: PROM in bed -> sitting EOB -> standing -> marching -> walking",
+              "Safety screen before each session (RASS, hemodynamics, lines)",
+              "Can mobilize intubated patients with adequate team",
+              "Reduces ventilator days, ICU LOS, and delirium"
+            ],
+            "contraindications": [
+              "Active CPR",
+              "Unstable airway",
+              "MAP <65 on high vasopressors"
+            ]
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Walk only after the ICU team clears you and arranges staff, walking aid and line management. Begin along the agreed clear corridor at a comfortable pace, keeping the aid close and following staff cues. Pause or sit in the prepared chair before exhaustion. Report dizziness, chest pain or increasing breathlessness immediately; do not continue with unstable breathing or circulation.",
+        "canonical_english_before_localization": "Walk only after the ICU team clears you and arranges staff, walking aid and line management. Begin along the agreed clear corridor at a comfortable pace, keeping the aid close and following staff cues. Pause or sit in the prepared chair before exhaustion. Report dizziness, chest pain or increasing breathlessness immediately; do not continue with unstable breathing or circulation.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "Walk only after the ICU team clears you and arranges staff, walking aid and line management. Begin along the agreed clear corridor at a comfortable pace, keeping the aid close and following staff cues. Pause or sit in the prepared chair before exhaustion. Report dizziness, chest pain or increasing breathlessness immediately; do not continue with unstable breathing or circulation.",
+        "ru": "Идите только после разрешения команды ОРИТ и организации персонала, опоры и контроля линий. Начните по согласованному свободному коридору в удобном темпе, держите опору близко и выполняйте подсказки персонала. Остановитесь или сядьте в подготовленное кресло до истощения. Сразу сообщайте о головокружении, боли в груди или нарастающей одышке; при нестабильном дыхании или кровообращении не продолжайте.",
+        "uz-Latn": "Faqat intensiv terapiya jamoasi ruxsat berib, xodimlar, yurish tayanchi va liniya nazoratini tashkil qilgach yuring. Kelishilgan ochiq yo'lakda qulay sur'atda, tayanchni yaqin tutib, xodim ko'rsatmalariga amal qiling. Holdan toyishdan oldin to'xtang yoki tayyor kursiga o'tiring. Bosh aylanishi, ko'krak og'rig'i yoki kuchayayotgan hansirashni darhol ayting; nafas yoki qon aylanishi beqaror bo'lsa davom etmang.",
+        "uz-Cyrl": "Фақат интенсив терапия жамоаси рухсат бериб, ходимлар, юриш таянчи ва линия назоратини ташкил қилгач юринг. Келишилган очиқ йўлакда қулай суръатда, таянчни яқин тутиб, ходим кўрсатмаларига амал қилинг. Ҳолдан тойишдан олдин тўхтанг ёки тайёр курсига ўтиринг. Бош айланиши, кўкрак оғриғи ёки кучаяётган ҳансирашни дарҳол айтинг; нафас ёки қон айланиши беқарор бўлса давом этманг."
+      }
+    },
+    {
+      "exercise_id": "ICUPICS_012",
+      "canonical_name": "Ventilator-Aware Mobilization",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2234,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Ventilated mobilization requires screened stability and an adequately staffed airway/equipment team.",
+          "generated_plan_histories_used": false
+        },
+        "procedural_sources": [
+          {
+            "path": "app/services/registries/pulmonary_registry.py",
+            "line": 1564,
+            "exercise_id": "PULM_ICU_MOBILITY_001",
+            "precautions": [
+              "5-level ladder: PROM in bed -> sitting EOB -> standing -> marching -> walking",
+              "Safety screen before each session (RASS, hemodynamics, lines)",
+              "Can mobilize intubated patients with adequate team",
+              "Reduces ventilator days, ICU LOS, and delirium"
+            ],
+            "contraindications": [
+              "Active CPR",
+              "Unstable airway",
+              "MAP <65 on high vasopressors"
+            ]
+          }
+        ],
+        "external_support": [
+          {
+            "url": "https://www.ruh.nhs.uk/patients/services/wards/critical_care_services/documents/csp_physiowork_critical_care.pdf",
+            "supports": "Ventilated mobilization requires screened stability and an adequately staffed airway/equipment team.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Let the ICU team choose the movement level and assign staff to support you, the airway and ventilator tubing. Follow the agreed cue to sit, stand or step while the team moves the equipment with you and monitors breathing and circulation. Stop on their signal or if the tube pulls or breathing worsens. Do not disconnect tubing, alter settings or mobilize alone.",
+        "canonical_english_before_localization": "Let the ICU team choose the movement level and assign staff to support you, the airway and ventilator tubing. Follow the agreed cue to sit, stand or step while the team moves the equipment with you and monitors breathing and circulation. Stop on their signal or if the tube pulls or breathing worsens. Do not disconnect tubing, alter settings or mobilize alone.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "Let the ICU team choose the movement level and assign staff to support you, the airway and ventilator tubing. Follow the agreed cue to sit, stand or step while the team moves the equipment with you and monitors breathing and circulation. Stop on their signal or if the tube pulls or breathing worsens. Do not disconnect tubing, alter settings or mobilize alone.",
+        "ru": "Команда ОРИТ выбирает уровень движения и назначает персонал для поддержки вас, дыхательных путей и контура аппарата. По согласованному сигналу садитесь, вставайте или шагайте, пока команда перемещает оборудование и контролирует дыхание и кровообращение. Остановитесь по сигналу, при натяжении трубки или ухудшении дыхания. Не отсоединяйте трубки, не меняйте настройки и не двигайтесь самостоятельно.",
+        "uz-Latn": "Intensiv terapiya jamoasi harakat darajasini tanlab, sizni, nafas yo'lini va ventilator naychalarini tutish uchun xodim ajratsin. Kelishilgan ishora bilan o'tiring, turing yoki qadam bosing; jamoa uskunani birga siljitib, nafas va qon aylanishini kuzatadi. Ularning ishorasida, naycha tortilganda yoki nafas yomonlashganda to'xtang. Naychani uzmang, sozlamani o'zgartirmang yoki yolg'iz harakatlanmang.",
+        "uz-Cyrl": "Интенсив терапия жамоаси ҳаракат даражасини танлаб, сизни, нафас йўлини ва вентилатор найчаларини тутиш учун ходим ажратсин. Келишилган ишора билан ўтиринг, туринг ёки қадам босинг; жамоа ускунани бирга силжитиб, нафас ва қон айланишини кузатади. Уларнинг ишорасида, найча тортилганда ёки нафас ёмонлашганда тўхтанг. Найчани узманг, созламани ўзгартирманг ёки ёлғиз ҳаракатланманг."
+      }
+    },
+    {
+      "exercise_id": "ICUPICS_013",
+      "canonical_name": "Breathing Control After Ventilation",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2235,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Relaxed breathing control during recovery after ventilation, without modifying oxygen or ventilator prescriptions.",
+          "generated_plan_histories_used": false
+        },
+        "external_support": [
+          {
+            "url": "https://www.nth.nhs.uk/resources/critical-care-rehabilitation-manual-the-road-to-recovery/",
+            "supports": "Relaxed breathing control during recovery after ventilation, without modifying oxygen or ventilator prescriptions.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Rest in a comfortable supported position and relax your shoulders. Take a gentle breath in, through the nose if comfortable, then let the breath out softly without pushing. Return to your own easy rhythm between deeper breaths if these were prescribed. Stop if dizzy or breathing becomes harder, and tell staff; do not change prescribed oxygen or breathing support.",
+        "canonical_english_before_localization": "Rest in a comfortable supported position and relax your shoulders. Take a gentle breath in, through the nose if comfortable, then let the breath out softly without pushing. Return to your own easy rhythm between deeper breaths if these were prescribed. Stop if dizzy or breathing becomes harder, and tell staff; do not change prescribed oxygen or breathing support.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "Rest in a comfortable supported position and relax your shoulders. Take a gentle breath in, through the nose if comfortable, then let the breath out softly without pushing. Return to your own easy rhythm between deeper breaths if these were prescribed. Stop if dizzy or breathing becomes harder, and tell staff; do not change prescribed oxygen or breathing support.",
+        "ru": "Отдыхайте в удобном положении с опорой, расслабьте плечи. Мягко вдохните, через нос если удобно, затем спокойно выдохните без выталкивания. Между более глубокими вдохами, если они назначены, возвращайтесь к своему спокойному ритму. При головокружении или затруднении дыхания прекратите и сообщите персоналу; не меняйте назначенный кислород или дыхательную поддержку.",
+        "uz-Latn": "Qulay tayanchli holatda dam olib, yelkalarni bo'shating. Qulay bo'lsa burundan yengil nafas oling, keyin zo'riqtirmay yumshoq chiqaring. Chuqurroq nafaslar belgilangan bo'lsa, ular orasida o'zingizning erkin ritmingizga qayting. Bosh aylansa yoki nafas qiyinlashsa to'xtab xodimga ayting; belgilangan kislorod yoki nafas yordamini o'zgartirmang.",
+        "uz-Cyrl": "Қулай таянчли ҳолатда дам олиб, елкаларни бўшатинг. Қулай бўлса бурундан енгил нафас олинг, кейин зўриқтирмай юмшоқ чиқаринг. Чуқурроқ нафаслар белгиланган бўлса, улар орасида ўзингизнинг эркин ритмингизга қайтинг. Бош айланса ёки нафас қийинлашса тўхтаб ходимга айтинг; белгиланган кислород ёки нафас ёрдамини ўзгартирманг."
+      }
+    },
+    {
+      "exercise_id": "ICUPICS_014",
+      "canonical_name": "Inspiratory Muscle Training in ICU",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2236,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Physiotherapist-supervised threshold inspiratory training with measured individually prescribed load; no ventilator manipulation by patient.",
+          "generated_plan_histories_used": false
+        },
+        "external_support": [
+          {
+            "url": "https://pubmed.ncbi.nlm.nih.gov/30007823/",
+            "supports": "Physiotherapist-supervised threshold inspiratory training with measured individually prescribed load; no ventilator manipulation by patient.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Perform this only with the ICU physiotherapist after respiratory assessment. They fit the threshold trainer and prescribe the resistance and rest periods. Breathe in through the device against that resistance, then breathe out as instructed and rest between sets. Report distress or dizziness at once. Staff manage any airway connection; never detach the ventilator or increase resistance yourself.",
+        "canonical_english_before_localization": "Perform this only with the ICU physiotherapist after respiratory assessment. They fit the threshold trainer and prescribe the resistance and rest periods. Breathe in through the device against that resistance, then breathe out as instructed and rest between sets. Report distress or dizziness at once. Staff manage any airway connection; never detach the ventilator or increase resistance yourself.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "Perform this only with the ICU physiotherapist after respiratory assessment. They fit the threshold trainer and prescribe the resistance and rest periods. Breathe in through the device against that resistance, then breathe out as instructed and rest between sets. Report distress or dizziness at once. Staff manage any airway connection; never detach the ventilator or increase resistance yourself.",
+        "ru": "Выполняйте только с физиотерапевтом ОРИТ после оценки дыхания. Он устанавливает пороговый тренажёр и назначает сопротивление и отдых. Вдыхайте через устройство против сопротивления, затем выдыхайте по инструкции и отдыхайте между подходами. Сразу сообщайте о дискомфорте или головокружении. Соединения дыхательного контура выполняет персонал; никогда сами не отключайте аппарат и не повышайте сопротивление.",
+        "uz-Latn": "Buni faqat nafas baholangach intensiv terapiya fizioterapevti bilan bajaring. U chegaraviy nafas trenajyorini o'rnatib, qarshilik va damni belgilaydi. Moslama orqali qarshilikka qarshi nafas olib, ko'rsatilgandek chiqaring va to'plamlar orasida dam oling. Bezovtalik yoki bosh aylanishini darhol ayting. Nafas yo'li ulanishini xodim boshqaradi; ventilatorni o'zingiz uzmang yoki qarshilikni oshirmang.",
+        "uz-Cyrl": "Буни фақат нафас баҳолангач интенсив терапия физиотерапевти билан бажаринг. У чегаравий нафас тренажёрини ўрнатиб, қаршилик ва дамни белгилайди. Мослама орқали қаршиликка қарши нафас олиб, кўрсатилгандек чиқаринг ва тўпламлар орасида дам олинг. Безовталик ёки бош айланишини дарҳол айтинг. Нафас йўли уланишини ходим бошқаради; вентилаторни ўзингиз узманг ёки қаршиликни оширманг."
+      }
+    },
+    {
+      "exercise_id": "ICUPICS_015",
+      "canonical_name": "Airway Clearance Positioning",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2237,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Respiratory physiotherapist selects secretion drainage position by affected lung area and tolerance.",
+          "generated_plan_histories_used": false
+        },
+        "external_support": [
+          {
+            "url": "https://www.cuh.nhs.uk/patient-information/postural-drainage/",
+            "supports": "Respiratory physiotherapist selects secretion drainage position by affected lung area and tolerance.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Ask the respiratory physiotherapist which supported lying or sitting position targets your secretions safely. Have staff help you into that position without pulling lines, then use only the breathing and huffing method they taught. Return to a comfortable upright position if reflux, dizziness or breathing difficulty occurs. Do not add a head-down tilt or percussion unless specifically prescribed.",
+        "canonical_english_before_localization": "Ask the respiratory physiotherapist which supported lying or sitting position targets your secretions safely. Have staff help you into that position without pulling lines, then use only the breathing and huffing method they taught. Return to a comfortable upright position if reflux, dizziness or breathing difficulty occurs. Do not add a head-down tilt or percussion unless specifically prescribed.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "Ask the respiratory physiotherapist which supported lying or sitting position targets your secretions safely. Have staff help you into that position without pulling lines, then use only the breathing and huffing method they taught. Return to a comfortable upright position if reflux, dizziness or breathing difficulty occurs. Do not add a head-down tilt or percussion unless specifically prescribed.",
+        "ru": "Уточните у дыхательного физиотерапевта безопасное положение лёжа или сидя с опорой для удаления вашей мокроты. Персонал помогает принять его без натяжения линий; используйте только обученный способ дыхания и хаффинга. При рефлюксе, головокружении или затруднении дыхания вернитесь в удобное вертикальное положение. Не добавляйте наклон головой вниз или перкуссию без специального назначения.",
+        "uz-Latn": "Nafas fizioterapevtidan balg'am uchun xavfsiz tayanchli yotish yoki o'tirish holatini aniqlang. Xodim liniyalarni tortmay holatga kelishga yordam bersin; faqat o'rgatilgan nafas va huff usulini bajaring. Refluks, bosh aylanishi yoki nafas qiyinlashganda qulay tik holatga qayting. Maxsus belgilanmasa boshni pastga egish yoki ko'krakni qoqishni qo'shmang.",
+        "uz-Cyrl": "Нафас физиотерапевтидан балғам учун хавфсиз таянчли ётиш ёки ўтириш ҳолатини аниқланг. Ходим линияларни тортмай ҳолатга келишга ёрдам берсин; фақат ўргатилган нафас ва ҳуфф усулини бажаринг. Рефлукс, бош айланиши ёки нафас қийинлашганда қулай тик ҳолатга қайтинг. Махсус белгиланмаса бошни пастга эгиш ёки кўкракни қоқишни қўшманг."
+      }
+    },
+    {
+      "exercise_id": "ICUPICS_016",
+      "canonical_name": "Delirium Orientation Activity",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2238,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Calm reorientation with orientation board and familiar information; delirium changes reported to staff.",
+          "generated_plan_histories_used": false
+        },
+        "external_support": [
+          {
+            "url": "https://www.fhft.nhs.uk/patients-and-visitors/patient-information-library/delirium-management-icu",
+            "supports": "Calm reorientation with orientation board and familiar information; delirium changes reported to staff.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Speak calmly, introduce yourself and explain that the person is in intensive care. Point to the date and clock or orientation board, and offer a familiar photograph or topic. Give time to respond without arguing about confused beliefs or repeatedly testing memory. Keep the interaction brief if tiring and tell staff about new or worsening confusion.",
+        "canonical_english_before_localization": "Speak calmly, introduce yourself and explain that the person is in intensive care. Point to the date and clock or orientation board, and offer a familiar photograph or topic. Give time to respond without arguing about confused beliefs or repeatedly testing memory. Keep the interaction brief if tiring and tell staff about new or worsening confusion.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "Speak calmly, introduce yourself and explain that the person is in intensive care. Point to the date and clock or orientation board, and offer a familiar photograph or topic. Give time to respond without arguing about confused beliefs or repeatedly testing memory. Keep the interaction brief if tiring and tell staff about new or worsening confusion.",
+        "ru": "Говорите спокойно, представьтесь и объясните, что человек в реанимации. Покажите дату, часы или доску ориентации, предложите знакомое фото или тему. Дайте время ответить, не спорьте со спутанными убеждениями и не проверяйте память многократно. Сократите общение при усталости, сообщите персоналу о новой или усиливающейся спутанности.",
+        "uz-Latn": "Tinch gapiring, o'zingizni tanishtiring va odam intensiv terapiyada ekanini tushuntiring. Sana, soat yoki yo'nalish taxtasini ko'rsating, tanish surat yoki mavzu taklif qiling. Chalkash fikrlar bilan bahslashmay, xotirani qayta-qayta tekshirmay javobga vaqt bering. Charchasa muloqotni qisqartiring, yangi yoki kuchaygan chalkashlikni xodimga ayting.",
+        "uz-Cyrl": "Тинч гапиринг, ўзингизни таништиринг ва одам интенсив терапияда эканини тушунтиринг. Сана, соат ёки йўналиш тахтасини кўрсатинг, таниш сурат ёки мавзу таклиф қилинг. Чалкаш фикрлар билан баҳслашмай, хотирани қайта-қайта текширмай жавобга вақт беринг. Чарчаса мулоқотни қисқартиринг, янги ёки кучайган чалкашликни ходимга айтинг."
+      }
+    },
+    {
+      "exercise_id": "ICUPICS_017",
+      "canonical_name": "Sleep-Wake Routine in ICU",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2239,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Staff-coordinated day-night routine with daytime engagement and reduced night stimulation.",
+          "generated_plan_histories_used": false
+        },
+        "external_support": [
+          {
+            "url": "https://leaflets.ekhuft.nhs.uk/delirium-in-critical-care/html/",
+            "supports": "Staff-coordinated day-night routine with daytime engagement and reduced night stimulation.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Agree a day-and-night routine with ICU staff. Use daylight and short suitable conversations or activities when awake during the day; at night reduce unnecessary light and noise and settle comfortably. Ask staff to coordinate care with rest where feasible. Do not remove monitors or skip essential treatment to protect sleep, and report persistent sleep disruption or confusion.",
+        "canonical_english_before_localization": "Agree a day-and-night routine with ICU staff. Use daylight and short suitable conversations or activities when awake during the day; at night reduce unnecessary light and noise and settle comfortably. Ask staff to coordinate care with rest where feasible. Do not remove monitors or skip essential treatment to protect sleep, and report persistent sleep disruption or confusion.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "Agree a day-and-night routine with ICU staff. Use daylight and short suitable conversations or activities when awake during the day; at night reduce unnecessary light and noise and settle comfortably. Ask staff to coordinate care with rest where feasible. Do not remove monitors or skip essential treatment to protect sleep, and report persistent sleep disruption or confusion.",
+        "ru": "Согласуйте с персоналом режим дня и ночи. Днём при бодрствовании используйте дневной свет, короткие подходящие разговоры или занятия; ночью уменьшайте лишний свет и шум и устраивайтесь удобно. Просите по возможности согласовывать уход с отдыхом. Не снимайте мониторы и не пропускайте необходимое лечение ради сна; сообщайте о стойком нарушении сна или спутанности.",
+        "uz-Latn": "Xodimlar bilan kun-tun tartibini kelishing. Kunduzi uyg'oq paytda kunduzgi yorug'lik, qisqa mos suhbat yoki mashg'ulotdan foydalaning; tunda ortiqcha yorug'lik va shovqinni kamaytirib qulay joylashing. Imkon bo'lsa parvarishni dam bilan moslashtirishni so'rang. Uyqu uchun monitorlarni yechmang yoki zarur davoni qoldirmang; davomli uyqu buzilishi yoki chalkashlikni ayting.",
+        "uz-Cyrl": "Ходимлар билан кун-тун тартибини келишинг. Кундузи уйғоқ пайтда кундузги ёруғлик, қисқа мос суҳбат ёки машғулотдан фойдаланинг; тунда ортиқча ёруғлик ва шовқинни камайтириб қулай жойлашинг. Имкон бўлса парваришни дам билан мослаштиришни сўранг. Уйқу учун мониторларни ечманг ёки зарур давони қолдирманг; давомли уйқу бузилиши ёки чалкашликни айтинг."
+      }
+    },
+    {
+      "exercise_id": "ICUPICS_018",
+      "canonical_name": "Cognitive Stimulation in ICU",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2240,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Simple familiar cognitive engagement matched to alertness and tolerance in ICU.",
+          "generated_plan_histories_used": false
+        },
+        "external_support": [
+          {
+            "url": "https://www.uclh.nhs.uk/our-services/find-service/critical-care/ways-you-can-support-your-loved-one",
+            "supports": "Simple familiar cognitive engagement matched to alertness and tolerance in ICU.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "When the person is alert enough, offer a familiar photograph, short passage or conversation about a favourite activity. Present one topic at a time and allow an unhurried response. Use their glasses or hearing aid when available and appropriate. Stop if attention fades or the activity causes distress; let staff know about a new change in alertness rather than pushing through it.",
+        "canonical_english_before_localization": "When the person is alert enough, offer a familiar photograph, short passage or conversation about a favourite activity. Present one topic at a time and allow an unhurried response. Use their glasses or hearing aid when available and appropriate. Stop if attention fades or the activity causes distress; let staff know about a new change in alertness rather than pushing through it.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "When the person is alert enough, offer a familiar photograph, short passage or conversation about a favourite activity. Present one topic at a time and allow an unhurried response. Use their glasses or hearing aid when available and appropriate. Stop if attention fades or the activity causes distress; let staff know about a new change in alertness rather than pushing through it.",
+        "ru": "При достаточном бодрствовании предложите знакомое фото, короткий текст или разговор о любимом занятии. Давайте одну тему за раз и время для неспешного ответа. Используйте очки или слуховой аппарат, если доступны и подходят. Завершите при снижении внимания или стрессе; о новом изменении бодрствования сообщайте персоналу, не заставляйте продолжать.",
+        "uz-Latn": "Odam yetarlicha hushyor bo'lsa, tanish surat, qisqa matn yoki sevimli mashg'ulot haqida suhbat taklif qiling. Bir paytda bitta mavzu bering, shoshilmay javobga vaqt qoldiring. Bor va mos bo'lsa ko'zoynak yoki eshitish moslamasidan foydalaning. Diqqat so'nsa yoki bezovtalik bo'lsa tugating; hushyorlikdagi yangi o'zgarishni zo'riqtirib davom etmay xodimga ayting.",
+        "uz-Cyrl": "Одам етарлича ҳушёр бўлса, таниш сурат, қисқа матн ёки севимли машғулот ҳақида суҳбат таклиф қилинг. Бир пайтда битта мавзу беринг, шошилмай жавобга вақт қолдиринг. Бор ва мос бўлса кўзойнак ёки эшитиш мосламасидан фойдаланинг. Диққат сўнса ёки безовталик бўлса тугатинг; ҳушёрликдаги янги ўзгаришни зўриқтириб давом этмай ходимга айтинг."
+      }
+    },
+    {
+      "exercise_id": "ICUPICS_019",
+      "canonical_name": "Upper Limb Functional Task in ICU",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2241,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Occupational therapist selects manageable self-care task and support during critical illness recovery.",
+          "generated_plan_histories_used": false
+        },
+        "external_support": [
+          {
+            "url": "https://www.kingstonandrichmond.nhs.uk/patients-and-families/patient-leaflets/ICU-rehab-after-stay",
+            "supports": "Occupational therapist selects manageable self-care task and support during critical illness recovery.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "With the occupational therapist, choose a small self-care task such as bringing a washcloth to the face. Sit supported, place the item within easy reach and use the arm as actively as comfortable, with help where needed. Keep lines free of tension and pause before fatigue. Do not use food or drink as the task until swallowing safety is confirmed.",
+        "canonical_english_before_localization": "With the occupational therapist, choose a small self-care task such as bringing a washcloth to the face. Sit supported, place the item within easy reach and use the arm as actively as comfortable, with help where needed. Keep lines free of tension and pause before fatigue. Do not use food or drink as the task until swallowing safety is confirmed.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "With the occupational therapist, choose a small self-care task such as bringing a washcloth to the face. Sit supported, place the item within easy reach and use the arm as actively as comfortable, with help where needed. Keep lines free of tension and pause before fatigue. Do not use food or drink as the task until swallowing safety is confirmed.",
+        "ru": "С эрготерапевтом выберите небольшую задачу ухода, например поднести салфетку к лицу. Сядьте с опорой, предмет близко, двигайте рукой активно в комфортных пределах с необходимой помощью. Не натягивайте линии и отдыхайте до усталости. Не используйте еду или питьё как задачу до подтверждения безопасности глотания.",
+        "uz-Latn": "Ergoterapevt bilan yuzga nam mato olib borish kabi kichik o'zini parvarishlash ishini tanlang. Tayanchli o'tirib, buyumni yaqin qo'ying va qo'lni qulay darajada faol, kerakli yordam bilan ishlating. Liniyalar tortilmasin, charchashdan oldin tanaffus qiling. Yutish xavfsizligi tasdiqlanmaguncha ovqat yoki ichimlikni vazifa sifatida ishlatmang.",
+        "uz-Cyrl": "Эрготерапевт билан юзга нам мато олиб бориш каби кичик ўзини парваришлаш ишини танланг. Таянчли ўтириб, буюмни яқин қўйинг ва қўлни қулай даражада фаол, керакли ёрдам билан ишлатинг. Линиялар тортилмасин, чарчашдан олдин танаффус қилинг. Ютиш хавфсизлиги тасдиқланмагунча овқат ёки ичимликни вазифа сифатида ишлатманг."
+      }
+    },
+    {
+      "exercise_id": "ICUPICS_020",
+      "canonical_name": "Post-ICU Fatigue Pacing",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2242,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Post-critical illness fatigue pacing by planned short tasks and rest with gradual adjustment.",
+          "generated_plan_histories_used": false
+        },
+        "external_support": [
+          {
+            "url": "https://www.nth.nhs.uk/resources/critical-care-rehabilitation-manual-the-road-to-recovery/",
+            "supports": "Post-critical illness fatigue pacing by planned short tasks and rest with gradual adjustment.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Choose the most important task for the day and divide it into manageable parts. Alternate activity with planned rest before exhaustion, and spread demanding tasks across the week. Note how you feel later as well as during activity, then adjust the next day's workload with your rehabilitation team. New chest pain, fainting or severe breathlessness needs medical assessment, not pacing alone.",
+        "canonical_english_before_localization": "Choose the most important task for the day and divide it into manageable parts. Alternate activity with planned rest before exhaustion, and spread demanding tasks across the week. Note how you feel later as well as during activity, then adjust the next day's workload with your rehabilitation team. New chest pain, fainting or severe breathlessness needs medical assessment, not pacing alone.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "Choose the most important task for the day and divide it into manageable parts. Alternate activity with planned rest before exhaustion, and spread demanding tasks across the week. Note how you feel later as well as during activity, then adjust the next day's workload with your rehabilitation team. New chest pain, fainting or severe breathlessness needs medical assessment, not pacing alone.",
+        "ru": "Выберите важнейшую задачу дня и разделите на посильные части. Чередуйте активность с запланированным отдыхом до истощения, распределяйте трудные дела по неделе. Отмечайте самочувствие после и во время нагрузки, затем корректируйте следующий день с командой реабилитации. Новая боль в груди, обморок или тяжёлая одышка требуют медицинской оценки, а не только дозирования нагрузки.",
+        "uz-Latn": "Kunning eng muhim ishini tanlab, bajara oladigan qismlarga bo'ling. Holdan toyishdan oldin rejalangan dam bilan faoliyatni almashtiring, og'ir ishlarni hafta bo'ylab taqsimlang. Ish payti va undan keyingi holatni qayd etib, keyingi kun yukini reabilitatsiya jamoasi bilan moslang. Yangi ko'krak og'rig'i, hushdan ketish yoki og'ir hansirash faqat damlashni emas, tibbiy baholashni talab qiladi.",
+        "uz-Cyrl": "Куннинг энг муҳим ишини танлаб, бажара оладиган қисмларга бўлинг. Ҳолдан тойишдан олдин режаланган дам билан фаолиятни алмаштиринг, оғир ишларни ҳафта бўйлаб тақсимланг. Иш пайти ва ундан кейинги ҳолатни қайд этиб, кейинги кун юкини реабилитация жамоаси билан мосланг. Янги кўкрак оғриғи, ҳушдан кетиш ёки оғир ҳансираш фақат дамлашни эмас, тиббий баҳолашни талаб қилади."
+      }
+    },
+    {
+      "exercise_id": "ICUPICS_021",
+      "canonical_name": "Post-ICU Strength Circuit",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2243,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Post-ICU strengthening combines only individually selected exercises with rest, not a universal circuit prescription.",
+          "generated_plan_histories_used": false
+        },
+        "external_support": [
+          {
+            "url": "https://www.royalberkshire.nhs.uk/media/lvalq2re/icu-rehabilitation-programme_sep25.pdf",
+            "supports": "Post-ICU strengthening combines only individually selected exercises with rest, not a universal circuit prescription.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Arrange the strengthening exercises selected and demonstrated by your physiotherapist in the agreed order. Set up the required chair or support, complete each movement slowly within a comfortable range and rest before the next exercise. Keep breathing and stop if significant pain, dizziness or unusual breathlessness develops. Add resistance or repetitions only according to your progression plan.",
+        "canonical_english_before_localization": "Arrange the strengthening exercises selected and demonstrated by your physiotherapist in the agreed order. Set up the required chair or support, complete each movement slowly within a comfortable range and rest before the next exercise. Keep breathing and stop if significant pain, dizziness or unusual breathlessness develops. Add resistance or repetitions only according to your progression plan.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "Arrange the strengthening exercises selected and demonstrated by your physiotherapist in the agreed order. Set up the required chair or support, complete each movement slowly within a comfortable range and rest before the next exercise. Keep breathing and stop if significant pain, dizziness or unusual breathlessness develops. Add resistance or repetitions only according to your progression plan.",
+        "ru": "Расположите выбранные и показанные физиотерапевтом силовые упражнения в согласованном порядке. Подготовьте стул или опору, медленно выполните каждое движение в комфортной амплитуде и отдыхайте перед следующим. Продолжайте дышать, прекратите при значительной боли, головокружении или необычной одышке. Добавляйте сопротивление или повторы только по плану прогрессии.",
+        "uz-Latn": "Fizioterapevt tanlab ko'rsatgan kuch mashqlarini kelishilgan tartibda joylashtiring. Kerakli kursi yoki tayanchni tayyorlab, har harakatni qulay oraliqda sekin bajaring va keyingisidan oldin dam oling. Nafasni davom ettiring; sezilarli og'riq, bosh aylanishi yoki noodatiy hansirashda to'xtang. Qarshilik yoki takrorni faqat rivojlantirish rejasiga muvofiq oshiring.",
+        "uz-Cyrl": "Физиотерапевт танлаб кўрсатган куч машқларини келишилган тартибда жойлаштиринг. Керакли курси ёки таянчни тайёрлаб, ҳар ҳаракатни қулай оралиқда секин бажаринг ва кейингисидан олдин дам олинг. Нафасни давом эттиринг; сезиларли оғриқ, бош айланиши ёки ноодатий ҳансирашда тўхтанг. Қаршилик ёки такрорни фақат ривожлантириш режасига мувофиқ оширинг."
+      }
+    },
+    {
+      "exercise_id": "ICUPICS_022",
+      "canonical_name": "Return to Activities of Daily Living After ICU",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2244,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Goal-based graded return to daily self-care with occupational therapy support.",
+          "generated_plan_histories_used": false
+        },
+        "external_support": [
+          {
+            "url": "https://www.kingstonandrichmond.nhs.uk/patients-and-families/patient-leaflets/ICU-rehab-after-stay",
+            "supports": "Goal-based graded return to daily self-care with occupational therapy support.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Choose an everyday goal with the occupational therapist, such as washing or dressing. Gather what you need within reach, sit for the task if balance or stamina is limited, and practise one manageable part before adding the next. Use the recommended aid or helper and rest when needed. Review difficulty and fatigue before progressing to longer or less-supported activity.",
+        "canonical_english_before_localization": "Choose an everyday goal with the occupational therapist, such as washing or dressing. Gather what you need within reach, sit for the task if balance or stamina is limited, and practise one manageable part before adding the next. Use the recommended aid or helper and rest when needed. Review difficulty and fatigue before progressing to longer or less-supported activity.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "Choose an everyday goal with the occupational therapist, such as washing or dressing. Gather what you need within reach, sit for the task if balance or stamina is limited, and practise one manageable part before adding the next. Use the recommended aid or helper and rest when needed. Review difficulty and fatigue before progressing to longer or less-supported activity.",
+        "ru": "Выберите с эрготерапевтом бытовую цель, например умывание или одевание. Соберите необходимое в пределах досягаемости, сядьте при ограниченных равновесии или выносливости и освойте одну посильную часть перед добавлением следующей. Используйте рекомендованное приспособление или помощника, отдыхайте по необходимости. Оцените трудность и усталость до увеличения длительности или уменьшения поддержки.",
+        "uz-Latn": "Ergoterapevt bilan yuvinish yoki kiyinish kabi kundalik maqsad tanlang. Zarur narsalarni yetadigan joyga yig'ing, muvozanat yoki chidamlilik cheklansa o'tirib bajaring va keyingisini qo'shishdan oldin bitta yengil qismini mashq qiling. Tavsiya etilgan moslama yoki yordamchidan foydalanib, kerakda dam oling. Uzoqroq yoki kamroq yordamli faoliyatdan oldin qiyinchilik va charchoqni baholang.",
+        "uz-Cyrl": "Эрготерапевт билан ювиниш ёки кийиниш каби кундалик мақсад танланг. Зарур нарсаларни етадиган жойга йиғинг, мувозанат ёки чидамлилик чекланса ўтириб бажаринг ва кейингисини қўшишдан олдин битта енгил қисмини машқ қилинг. Тавсия этилган мослама ёки ёрдамчидан фойдаланиб, керакда дам олинг. Узоқроқ ёки камроқ ёрдамли фаолиятдан олдин қийинчилик ва чарчоқни баҳоланг."
+      }
+    },
+    {
+      "exercise_id": "ICUPICS_023",
+      "canonical_name": "Caregiver Mobilization Education",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2245,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Caregiver participates only in clinician-taught screened ICU mobility and demonstrates back the assigned role.",
+          "generated_plan_histories_used": false
+        },
+        "procedural_sources": [
+          {
+            "path": "app/services/registries/pulmonary_registry.py",
+            "line": 1564,
+            "exercise_id": "PULM_ICU_MOBILITY_001",
+            "precautions": [
+              "5-level ladder: PROM in bed -> sitting EOB -> standing -> marching -> walking",
+              "Safety screen before each session (RASS, hemodynamics, lines)",
+              "Can mobilize intubated patients with adequate team",
+              "Reduces ventilator days, ICU LOS, and delirium"
+            ],
+            "contraindications": [
+              "Active CPR",
+              "Unstable airway",
+              "MAP <65 on high vasopressors"
+            ]
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Ask the ICU therapist to demonstrate your exact assisting role before helping with movement. Identify the planned destination, required aid, staff and stop signal, then practise the assigned support under supervision. Let staff manage airway and lines. Do not lift under the arms or attempt an untrained transfer; stop and call staff if the person becomes dizzy, unstable or distressed.",
+        "canonical_english_before_localization": "Ask the ICU therapist to demonstrate your exact assisting role before helping with movement. Identify the planned destination, required aid, staff and stop signal, then practise the assigned support under supervision. Let staff manage airway and lines. Do not lift under the arms or attempt an untrained transfer; stop and call staff if the person becomes dizzy, unstable or distressed.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "Ask the ICU therapist to demonstrate your exact assisting role before helping with movement. Identify the planned destination, required aid, staff and stop signal, then practise the assigned support under supervision. Let staff manage airway and lines. Do not lift under the arms or attempt an untrained transfer; stop and call staff if the person becomes dizzy, unstable or distressed.",
+        "ru": "Перед помощью попросите терапевта ОРИТ показать вашу точную роль. Уточните место перемещения, опору, персонал и сигнал остановки, затем под наблюдением отработайте назначенную поддержку. Дыхательные пути и линии ведёт персонал. Не поднимайте под мышки и не выполняйте необученную пересадку; при головокружении, неустойчивости или стрессе остановитесь и зовите персонал.",
+        "uz-Latn": "Harakatga yordamdan oldin intensiv terapiya terapevtidan aniq rolingizni ko'rsatishni so'rang. Manzil, kerakli tayanch, xodim va to'xtash ishorasini aniqlab, belgilangan yordamni nazoratda mashq qiling. Nafas yo'li va liniyalarni xodim boshqarsin. Qo'ltiqdan ko'tarmang yoki o'rganilmagan ko'chirishni bajarmang; bosh aylanishi, beqarorlik yoki stressda to'xtab xodimni chaqiring.",
+        "uz-Cyrl": "Ҳаракатга ёрдамдан олдин интенсив терапия терапевтидан аниқ ролингизни кўрсатишни сўранг. Манзил, керакли таянч, ходим ва тўхташ ишорасини аниқлаб, белгиланган ёрдамни назоратда машқ қилинг. Нафас йўли ва линияларни ходим бошқарсин. Қўлтиқдан кўтарманг ёки ўрганилмаган кўчиришни бажарманг; бош айланиши, беқарорлик ёки стрессда тўхтаб ходимни чақиринг."
+      }
+    },
+    {
+      "exercise_id": "ICUPICS_024",
+      "canonical_name": "Medical-Line Safety Awareness During ICU Mobility",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2246,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Line awareness before and during ICU movement, with clinical staff controlling devices and connections.",
+          "generated_plan_histories_used": false
+        },
+        "procedural_sources": [
+          {
+            "path": "app/services/registries/pulmonary_registry.py",
+            "line": 1564,
+            "exercise_id": "PULM_ICU_MOBILITY_001",
+            "precautions": [
+              "5-level ladder: PROM in bed -> sitting EOB -> standing -> marching -> walking",
+              "Safety screen before each session (RASS, hemodynamics, lines)",
+              "Can mobilize intubated patients with adequate team",
+              "Reduces ventilator days, ICU LOS, and delirium"
+            ],
+            "contraindications": [
+              "Active CPR",
+              "Unstable airway",
+              "MAP <65 on high vasopressors"
+            ]
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Before moving, ask staff to identify every attached tube, drain and cable and arrange enough slack for the planned movement. Wait for their signal and keep the route clear. Tell them immediately if something pulls, leaks, disconnects or alarms, and stop moving until checked. Never unplug, clamp, reconnect or reposition a medical line yourself.",
+        "canonical_english_before_localization": "Before moving, ask staff to identify every attached tube, drain and cable and arrange enough slack for the planned movement. Wait for their signal and keep the route clear. Tell them immediately if something pulls, leaks, disconnects or alarms, and stop moving until checked. Never unplug, clamp, reconnect or reposition a medical line yourself.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "Before moving, ask staff to identify every attached tube, drain and cable and arrange enough slack for the planned movement. Wait for their signal and keep the route clear. Tell them immediately if something pulls, leaks, disconnects or alarms, and stop moving until checked. Never unplug, clamp, reconnect or reposition a medical line yourself.",
+        "ru": "Перед движением попросите персонал проверить все трубки, дренажи и кабели и обеспечить достаточную свободу для движения. Дождитесь сигнала и освободите путь. Сразу сообщите о натяжении, течи, отсоединении или тревоге и остановитесь до проверки. Никогда сами не отключайте, не пережимайте, не подключайте и не перемещайте медицинскую линию.",
+        "uz-Latn": "Harakatdan oldin xodimdan barcha naycha, drenaj va kabellarni aniqlab, rejalangan harakat uchun yetarli bo'shlik qoldirishni so'rang. Ishorasini kuting, yo'lni ochiq tuting. Biror narsa tortilsa, oqsa, uzilsa yoki signal bersa darhol ayting va tekshirilguncha harakatni to'xtating. Tibbiy liniyani o'zingiz uzmang, qisib qo'ymang, qayta ulamang yoki siljitmang.",
+        "uz-Cyrl": "Ҳаракатдан олдин ходимдан барча найча, дренаж ва кабелларни аниқлаб, режаланган ҳаракат учун етарли бўшлик қолдиришни сўранг. Ишорасини кутинг, йўлни очиқ тутинг. Бирор нарса тортилса, оқса, узилса ёки сигнал берса дарҳол айтинг ва текширилгунча ҳаракатни тўхтатинг. Тиббий линияни ўзингиз узманг, қисиб қўйманг, қайта уламанг ёки силжитманг."
+      }
+    },
+    {
+      "exercise_id": "LYMP_001",
+      "canonical_name": "Diaphragmatic Breathing for Lymph Flow",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2313,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Relaxed abdominal breathing component of lymphatic self-care.",
+          "generated_plan_histories_used": false
+        },
+        "external_support": [
+          {
+            "url": "https://www.royaldevon.nhs.uk/media/fwhpdcwz/head-and-neck-simple-lymphatic-drainage-sld.pdf",
+            "supports": "Relaxed abdominal breathing component of lymphatic self-care.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Sit or lie comfortably with relaxed shoulders and hands resting on the abdomen. Breathe in gently, feeling the abdomen rise, then breathe out slowly and let it settle. Keep the breaths comfortable rather than maximal and pause if dizzy. Use the breathing sequence taught by your lymphoedema therapist; it complements the rest of your care.",
+        "canonical_english_before_localization": "Sit or lie comfortably with relaxed shoulders and hands resting on the abdomen. Breathe in gently, feeling the abdomen rise, then breathe out slowly and let it settle. Keep the breaths comfortable rather than maximal and pause if dizzy. Use the breathing sequence taught by your lymphoedema therapist; it complements the rest of your care.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "Sit or lie comfortably with relaxed shoulders and hands resting on the abdomen. Breathe in gently, feeling the abdomen rise, then breathe out slowly and let it settle. Keep the breaths comfortable rather than maximal and pause if dizzy. Use the breathing sequence taught by your lymphoedema therapist; it complements the rest of your care.",
+        "ru": "Сядьте или лягте удобно, расслабьте плечи, ладони на животе. Мягко вдохните, чувствуя подъём живота, затем медленно выдохните и дайте ему опуститься. Дышите комфортно, не максимально глубоко, при головокружении сделайте паузу. Используйте последовательность, обученную специалистом по лимфедеме; она дополняет остальной уход.",
+        "uz-Latn": "Qulay o'tiring yoki yoting, yelkalar bo'sh, qo'llar qorin ustida. Qorin ko'tarilishini sezib yengil nafas oling, keyin sekin chiqarib pasayishiga imkon bering. Maksimal emas, qulay nafas oling, bosh aylansa tanaffus qiling. Limfedema terapevti o'rgatgan ketma-ketlikdan foydalaning; bu boshqa parvarishni to'ldiradi.",
+        "uz-Cyrl": "Қулай ўтиринг ёки ётинг, елкалар бўш, қўллар қорин устида. Қорин кўтарилишини сезиб енгил нафас олинг, кейин секин чиқариб пасайишига имкон беринг. Максимал эмас, қулай нафас олинг, бош айланса танаффус қилинг. Лимфедема терапевти ўргатган кетма-кетликдан фойдаланинг; бу бошқа парваришни тўлдиради."
+      }
+    },
+    {
+      "exercise_id": "LYMP_002",
+      "canonical_name": "Upper Limb Lymphatic Exercise",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2314,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Gentle rhythmic arm pumping with prescribed compression; active cellulitis excluded.",
+          "generated_plan_histories_used": false
+        },
+        "procedural_sources": [
+          {
+            "path": "app/services/registries/womens_health_registry.py",
+            "line": 787,
+            "exercise_id": "WH_LYMPH_DECONGEST_001",
+            "precautions": [
+              "Wear compression garment during exercise",
+              "Gentle rhythmic movements"
+            ],
+            "contraindications": [
+              "Active cellulitis/infection of affected arm"
+            ]
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Wear your prescribed compression garment and sit comfortably. Begin with relaxed breathing, then gently shrug the shoulders, bend and straighten the elbows, circle the wrists and open and close the hands. Move slowly and rhythmically within comfort. Stop for increased pain or swelling, and do not perform the routine during active cellulitis or arm infection.",
+        "canonical_english_before_localization": "Wear your prescribed compression garment and sit comfortably. Begin with relaxed breathing, then gently shrug the shoulders, bend and straighten the elbows, circle the wrists and open and close the hands. Move slowly and rhythmically within comfort. Stop for increased pain or swelling, and do not perform the routine during active cellulitis or arm infection.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "Wear your prescribed compression garment and sit comfortably. Begin with relaxed breathing, then gently shrug the shoulders, bend and straighten the elbows, circle the wrists and open and close the hands. Move slowly and rhythmically within comfort. Stop for increased pain or swelling, and do not perform the routine during active cellulitis or arm infection.",
+        "ru": "Наденьте назначенную компрессию и сядьте удобно. Начните спокойным дыханием, затем мягко поднимайте плечи, сгибайте и разгибайте локти, вращайте кистями, раскрывайте и сжимайте ладони. Двигайтесь медленно и ритмично в комфортных пределах. При усилении боли или отёка прекратите; при активном целлюлите или инфекции руки комплекс не выполняйте.",
+        "uz-Latn": "Belgilangan kompressiyani kiyib, qulay o'tiring. Tinch nafasdan boshlang, keyin yelkalarni yengil ko'taring, tirsaklarni bukib yozing, bilakni aylantiring va kaftlarni ochib yoping. Qulay oraliqda sekin, ritmik harakat qiling. Og'riq yoki shish oshsa to'xtating; faol sellulit yoki qo'l infeksiyasida bajarmang.",
+        "uz-Cyrl": "Белгиланган компрессияни кийиб, қулай ўтиринг. Тинч нафасдан бошланг, кейин елкаларни енгил кўтаринг, тирсакларни букиб ёзинг, билакни айлантиринг ва кафтларни очиб ёпинг. Қулай оралиқда секин, ритмик ҳаракат қилинг. Оғриқ ёки шиш ошса тўхтатинг; фаол селлулит ёки қўл инфексиясида бажарманг."
+      }
+    },
+    {
+      "exercise_id": "LYMP_003",
+      "canonical_name": "Lower Limb Lymphatic Exercise",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2315,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Seated lower-limb lymphatic exercise with ankle circles, heel movement and knee extension.",
+          "generated_plan_histories_used": false
+        },
+        "external_support": [
+          {
+            "url": "https://doclibrary-rcht.cornwall.nhs.uk/DocumentsLibrary/RoyalCornwallHospitalsTrust/PatientInformation/Therapies/RCHT1636ExerciseAndActivityForLymphoedema.pdf",
+            "supports": "Seated lower-limb lymphatic exercise with ankle circles, heel movement and knee extension.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Sit supported with your feet on the floor and wear compression if prescribed. Slowly circle each ankle in both directions, return the feet to the floor, then lift and lower the heels. Straighten and bend each knee in turn within comfort. Avoid straining; stop for pain, dizziness or a new increase in swelling and contact your therapist.",
+        "canonical_english_before_localization": "Sit supported with your feet on the floor and wear compression if prescribed. Slowly circle each ankle in both directions, return the feet to the floor, then lift and lower the heels. Straighten and bend each knee in turn within comfort. Avoid straining; stop for pain, dizziness or a new increase in swelling and contact your therapist.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "Sit supported with your feet on the floor and wear compression if prescribed. Slowly circle each ankle in both directions, return the feet to the floor, then lift and lower the heels. Straighten and bend each knee in turn within comfort. Avoid straining; stop for pain, dizziness or a new increase in swelling and contact your therapist.",
+        "ru": "Сядьте с опорой, стопы на полу, компрессия если назначена. Медленно вращайте каждым голеностопом в обе стороны, верните стопы на пол, затем поднимайте и опускайте пятки. Поочерёдно разгибайте и сгибайте колени в комфортных пределах. Не напрягайтесь чрезмерно; при боли, головокружении или новом усилении отёка прекратите и свяжитесь с терапевтом.",
+        "uz-Latn": "Tayanchli o'tiring, oyoqlar polda, belgilangan bo'lsa kompressiya kiying. Har to'piqni ikki yo'nalishda sekin aylantirib, oyoqlarni polga qaytaring, keyin tovonlarni ko'tarib tushiring. Har tizzani navbat bilan qulay darajada yozib buking. Zo'riqmang; og'riq, bosh aylanishi yoki shish yangidan oshsa to'xtab terapevtga murojaat qiling.",
+        "uz-Cyrl": "Таянчли ўтиринг, оёқлар полда, белгиланган бўлса компрессия кийинг. Ҳар тўпиқни икки йўналишда секин айлантириб, оёқларни полга қайтаринг, кейин товонларни кўтариб туширинг. Ҳар тиззани навбат билан қулай даражада ёзиб букинг. Зўриқманг; оғриқ, бош айланиши ёки шиш янгидан ошса тўхтаб терапевтга мурожаат қилинг."
+      }
+    },
+    {
+      "exercise_id": "LYMP_004",
+      "canonical_name": "Self-Manual Lymphatic Drainage Technique",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2316,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Practitioner-selected simple drainage sequence using light skin stretch toward functioning drainage areas, not deep tissue massage.",
+          "generated_plan_histories_used": false
+        },
+        "external_support": [
+          {
+            "url": "https://www.gatesheadhealth.nhs.uk/resources/simple-lymphatic-drainage-for-legs/",
+            "supports": "Practitioner-selected simple drainage sequence using light skin stretch toward functioning drainage areas, not deep tissue massage.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Use only the drainage route and sequence demonstrated for your affected area. In a comfortable position, place the flat hand on bare skin, gently stretch the skin in the taught direction, then release while maintaining contact. Start with the preparation areas before the swollen area as instructed. Do not knead deeply or massage during infection or illness; ask your therapist if the route is unclear.",
+        "canonical_english_before_localization": "Use only the drainage route and sequence demonstrated for your affected area. In a comfortable position, place the flat hand on bare skin, gently stretch the skin in the taught direction, then release while maintaining contact. Start with the preparation areas before the swollen area as instructed. Do not knead deeply or massage during infection or illness; ask your therapist if the route is unclear.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "Use only the drainage route and sequence demonstrated for your affected area. In a comfortable position, place the flat hand on bare skin, gently stretch the skin in the taught direction, then release while maintaining contact. Start with the preparation areas before the swollen area as instructed. Do not knead deeply or massage during infection or illness; ask your therapist if the route is unclear.",
+        "ru": "Используйте только показанные для вашей зоны маршрут и порядок дренажа. В удобной позе положите плоскую ладонь на кожу, мягко растяните кожу в обученном направлении, затем отпустите, сохраняя контакт. Сначала подготовительные зоны, затем отёчная область по инструкции. Не разминайте глубоко и не массируйте при инфекции или недомогании; если маршрут неясен, спросите терапевта.",
+        "uz-Latn": "Faqat zararlangan joyingiz uchun ko'rsatilgan drenaj yo'li va tartibidan foydalaning. Qulay holatda tekis kaftni yalang'och teriga qo'yib, o'rgatilgan tomonga yengil cho'zing, keyin aloqani saqlab bo'shating. Ko'rsatilgandek avval tayyorlov joylari, keyin shishgan joy bilan ishlang. Chuqur uqalash yoki infeksiya va betoblikda massaj qilmang; yo'l noaniq bo'lsa terapevtdan so'rang.",
+        "uz-Cyrl": "Фақат зарарланган жойингиз учун кўрсатилган дренаж йўли ва тартибидан фойдаланинг. Қулай ҳолатда текис кафтни яланғоч терига қўйиб, ўргатилган томонга енгил чўзинг, кейин алоқани сақлаб бўшатинг. Кўрсатилгандек аввал тайёрлов жойлари, кейин шишган жой билан ишланг. Чуқур уқалаш ёки инфексия ва бетобликда массаж қилманг; йўл ноаниқ бўлса терапевтдан сўранг."
+      }
+    },
+    {
+      "exercise_id": "LYMP_005",
+      "canonical_name": "Compression Sleeve Donning",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2317,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Application of fitted arm compression without folds or constricting top, with neurovascular symptoms requiring removal.",
+          "generated_plan_histories_used": false
+        },
+        "external_support": [
+          {
+            "url": "https://www.hey.nhs.uk/patient-leaflet/upper-body-lymphoedema/",
+            "supports": "Application of fitted arm compression without folds or constricting top, with neurovascular symptoms requiring removal.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Use the sleeve fitted for you on clean, dry skin. Apply it with the taught donning aid if needed, easing the fabric evenly along the arm rather than pulling only at the top. Smooth every crease and do not roll the upper edge. Check the fingers and comfort; remove it and seek advice for new numbness, tingling, pain or blue fingers.",
+        "canonical_english_before_localization": "Use the sleeve fitted for you on clean, dry skin. Apply it with the taught donning aid if needed, easing the fabric evenly along the arm rather than pulling only at the top. Smooth every crease and do not roll the upper edge. Check the fingers and comfort; remove it and seek advice for new numbness, tingling, pain or blue fingers.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "Use the sleeve fitted for you on clean, dry skin. Apply it with the taught donning aid if needed, easing the fabric evenly along the arm rather than pulling only at the top. Smooth every crease and do not roll the upper edge. Check the fingers and comfort; remove it and seek advice for new numbness, tingling, pain or blue fingers.",
+        "ru": "Используйте подобранный рукав на чистой сухой коже. При необходимости применяйте обученное приспособление, равномерно распределяйте ткань по руке, не тяните только за верх. Разгладьте складки, не закатывайте верхний край. Проверьте пальцы и комфорт; при новом онемении, покалывании, боли или посинении пальцев снимите и обратитесь за советом.",
+        "uz-Latn": "Sizga moslangan yengni toza, quruq teriga kiying. Kerak bo'lsa o'rgatilgan kiydirish moslamasidan foydalanib, faqat tepasidan tortmay matoni qo'l bo'ylab tekis taqsimlang. Barcha burmalarni tekislang, yuqori chetni qayirmang. Barmoqlar va qulaylikni tekshiring; yangi uvishish, sanchish, og'riq yoki barmoqlar ko'karishida yechib maslahat oling.",
+        "uz-Cyrl": "Сизга мосланган енгни тоза, қуруқ терига кийинг. Керак бўлса ўргатилган кийдириш мосламасидан фойдаланиб, фақат тепасидан тортмай матони қўл бўйлаб текис тақсимланг. Барча бурмаларни текисланг, юқори четни қайирманг. Бармоқлар ва қулайликни текширинг; янги увишиш, санчиш, оғриқ ёки бармоқлар кўкаришида ечиб маслаҳат олинг."
+      }
+    },
+    {
+      "exercise_id": "LYMP_006",
+      "canonical_name": "Compression Stocking Donning",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2318,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Fitted stocking donned heel-aligned and smoothed proximally without constriction.",
+          "generated_plan_histories_used": false
+        },
+        "external_support": [
+          {
+            "url": "https://dchft.nhs.uk/leaflets/advice-for-applying-and-wearing-compression-garments/",
+            "supports": "Fitted stocking donned heel-aligned and smoothed proximally without constriction.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Sit securely and use only your fitted stocking. Turn it inside out to the heel, place the foot in and align the heel, then ease the fabric up the leg section by section. Smooth wrinkles without folding the top or pulling on it forcefully. Use the recommended donning aid if needed; remove the stocking and seek advice if pain, altered sensation or toe discoloration develops.",
+        "canonical_english_before_localization": "Sit securely and use only your fitted stocking. Turn it inside out to the heel, place the foot in and align the heel, then ease the fabric up the leg section by section. Smooth wrinkles without folding the top or pulling on it forcefully. Use the recommended donning aid if needed; remove the stocking and seek advice if pain, altered sensation or toe discoloration develops.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "Sit securely and use only your fitted stocking. Turn it inside out to the heel, place the foot in and align the heel, then ease the fabric up the leg section by section. Smooth wrinkles without folding the top or pulling on it forcefully. Use the recommended donning aid if needed; remove the stocking and seek advice if pain, altered sensation or toe discoloration develops.",
+        "ru": "Сядьте устойчиво, используйте только подобранный чулок. Выверните до пятки, вставьте стопу и совместите пятку, затем постепенно распределите ткань вверх по ноге. Разгладьте складки, не загибайте верх и не тяните силой. При необходимости используйте рекомендованное приспособление; при боли, изменении чувствительности или цвета пальцев снимите чулок и обратитесь за советом.",
+        "uz-Latn": "Barqaror o'tiring, faqat sizga mos paypoqdan foydalaning. Tovongacha ichini tashqariga ag'darib, oyoqni kiriting va tovonni moslang, keyin matoni qismma-qism oyoq bo'ylab yuqoriga yoying. Tepasini qayirmay yoki kuch bilan tortmay burmalarni tekislang. Kerakda tavsiya etilgan moslamani ishlating; og'riq, sezgi yoki barmoq rangi o'zgarishida paypoqni yechib maslahat oling.",
+        "uz-Cyrl": "Барқарор ўтиринг, фақат сизга мос пайпоқдан фойдаланинг. Товонгача ичини ташқарига ағдариб, оёқни киритинг ва товонни мосланг, кейин матони қисмма-қисм оёқ бўйлаб юқорига ёйинг. Тепасини қайирмай ёки куч билан тортмай бурмаларни текисланг. Керакда тавсия этилган мосламани ишлатинг; оғриқ, сезги ёки бармоқ ранги ўзгаришида пайпоқни ечиб маслаҳат олинг."
+      }
+    },
+    {
+      "exercise_id": "LYMP_007",
+      "canonical_name": "Compression Bandaging Education",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2319,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Clinician-applied lymphatic compression bandaging requires training, monitoring and removal for neurovascular warning signs.",
+          "generated_plan_histories_used": false
+        },
+        "external_support": [
+          {
+            "url": "https://patientinfolibrary.royalmarsden.nhs.uk/sites/default/files/documents/RS-1520-03.pdf",
+            "supports": "Clinician-applied lymphatic compression bandaging requires training, monitoring and removal for neurovascular warning signs.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Have your lymphoedema clinician demonstrate the exact padding, bandage sequence and tension prescribed for you before self-application. Keep the layers smooth and use only the supplied system. Check comfort, skin and fingers or toes regularly. Remove the bandages and contact the team for pain, numbness, tingling or color change; do not tighten or improvise layers to treat increased swelling.",
+        "canonical_english_before_localization": "Have your lymphoedema clinician demonstrate the exact padding, bandage sequence and tension prescribed for you before self-application. Keep the layers smooth and use only the supplied system. Check comfort, skin and fingers or toes regularly. Remove the bandages and contact the team for pain, numbness, tingling or color change; do not tighten or improvise layers to treat increased swelling.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "Have your lymphoedema clinician demonstrate the exact padding, bandage sequence and tension prescribed for you before self-application. Keep the layers smooth and use only the supplied system. Check comfort, skin and fingers or toes regularly. Remove the bandages and contact the team for pain, numbness, tingling or color change; do not tighten or improvise layers to treat increased swelling.",
+        "ru": "До самостоятельного наложения специалист должен показать назначенные подкладки, последовательность и натяжение. Сохраняйте слои гладкими и используйте только выданную систему. Регулярно проверяйте комфорт, кожу, пальцы рук или ног. При боли, онемении, покалывании или изменении цвета снимите бинты и свяжитесь с командой; не затягивайте и не добавляйте слои самостоятельно при усилении отёка.",
+        "uz-Latn": "O'zingiz bog'lashdan oldin limfedema mutaxassisi belgilangan yumshoq qatlam, bint tartibi va tarangligini ko'rsatsin. Qatlamlar tekis bo'lsin, faqat berilgan tizimni ishlating. Qulaylik, teri va qo'l-oyoq barmoqlarini muntazam tekshiring. Og'riq, uvishish, sanchish yoki rang o'zgarishida bintni yechib jamoaga murojaat qiling; shish ortganda o'zingiz siqmang yoki qatlam qo'shmang.",
+        "uz-Cyrl": "Ўзингиз боғлашдан олдин лимфедема мутахассиси белгиланган юмшоқ қатлам, бинт тартиби ва таранглигини кўрсатсин. Қатламлар текис бўлсин, фақат берилган тизимни ишлатинг. Қулайлик, тери ва қўл-оёқ бармоқларини мунтазам текширинг. Оғриқ, увишиш, санчиш ёки ранг ўзгаришида бинтни ечиб жамоага мурожаат қилинг; шиш ортганда ўзингиз сиқманг ёки қатлам қўшманг."
+      }
+    },
+    {
+      "exercise_id": "LYMP_008",
+      "canonical_name": "Skin Care for Lymphedema",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2320,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Daily hygiene, drying, moisturising and skin protection for lymphoedema.",
+          "generated_plan_histories_used": false
+        },
+        "external_support": [
+          {
+            "url": "https://www.nhs.uk/conditions/lymphoedema/prevention/",
+            "supports": "Daily hygiene, drying, moisturising and skin protection for lymphoedema.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Wash the affected skin gently, dry it carefully including folds, and apply the moisturiser recommended for you. Inspect for cracks, cuts or redness and protect the skin during household or outdoor work. Avoid very hot water and tight jewellery or clothing. Seek prompt medical advice for new warmth, redness, pain or other infection signs.",
+        "canonical_english_before_localization": "Wash the affected skin gently, dry it carefully including folds, and apply the moisturiser recommended for you. Inspect for cracks, cuts or redness and protect the skin during household or outdoor work. Avoid very hot water and tight jewellery or clothing. Seek prompt medical advice for new warmth, redness, pain or other infection signs.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "Wash the affected skin gently, dry it carefully including folds, and apply the moisturiser recommended for you. Inspect for cracks, cuts or redness and protect the skin during household or outdoor work. Avoid very hot water and tight jewellery or clothing. Seek prompt medical advice for new warmth, redness, pain or other infection signs.",
+        "ru": "Мягко мойте поражённую кожу, тщательно высушивайте складки и наносите рекомендованное увлажняющее средство. Проверяйте трещины, порезы и красноту, защищайте кожу при домашних и наружных работах. Избегайте очень горячей воды и тесных украшений или одежды. При новом жаре кожи, красноте, боли или признаках инфекции быстро обращайтесь за медицинским советом.",
+        "uz-Latn": "Zararlangan terini yengil yuvib, burmalarigacha ehtiyotkor quriting va tavsiya etilgan namlagich surting. Yoriq, kesik yoki qizarishni tekshirib, uy yoki tashqi ishda terini asrang. Juda issiq suv, tor taqinchoq va kiyimdan saqlaning. Yangi issiqlik, qizarish, og'riq yoki infeksiya belgisida tez tibbiy maslahat oling.",
+        "uz-Cyrl": "Зарарланган терини енгил ювиб, бурмаларигача эҳтиёткор қуритинг ва тавсия этилган намлагич суртинг. Ёриқ, кесик ёки қизаришни текшириб, уй ёки ташқи ишда терини асранг. Жуда иссиқ сув, тор тақинчоқ ва кийимдан сақланинг. Янги иссиқлик, қизариш, оғриқ ёки инфексия белгисида тез тиббий маслаҳат олинг."
+      }
+    },
+    {
+      "exercise_id": "LYMP_009",
+      "canonical_name": "Education on Cellulitis Warning Signs",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2321,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Recognition and urgent medical escalation of cellulitis and systemic deterioration.",
+          "generated_plan_histories_used": false
+        },
+        "external_support": [
+          {
+            "url": "https://www.nhs.uk/conditions/cellulitis/",
+            "supports": "Recognition and urgent medical escalation of cellulitis and systemic deterioration.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Check for a new area of hot, painful, swollen skin, with redness that may be less visible on darker skin. Fever, chills or feeling unwell can accompany cellulitis. Seek urgent medical assessment rather than exercising or massaging through it. If you become confused, faint, breathe rapidly or feel severely unwell, seek emergency help.",
+        "canonical_english_before_localization": "Check for a new area of hot, painful, swollen skin, with redness that may be less visible on darker skin. Fever, chills or feeling unwell can accompany cellulitis. Seek urgent medical assessment rather than exercising or massaging through it. If you become confused, faint, breathe rapidly or feel severely unwell, seek emergency help.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "Check for a new area of hot, painful, swollen skin, with redness that may be less visible on darker skin. Fever, chills or feeling unwell can accompany cellulitis. Seek urgent medical assessment rather than exercising or massaging through it. If you become confused, faint, breathe rapidly or feel severely unwell, seek emergency help.",
+        "ru": "Проверяйте новый участок горячей, болезненной, отёчной кожи; краснота может быть менее заметна на тёмной коже. Возможны температура, озноб и недомогание. Срочно обратитесь за медицинской оценкой, не продолжайте через это упражнения или массаж. При спутанности, предобмороке, частом дыхании или тяжёлом состоянии вызывайте экстренную помощь.",
+        "uz-Latn": "Terida yangi issiq, og'riqli, shishgan joyni tekshiring; to'q terida qizarish kamroq ko'rinishi mumkin. Isitma, titroq yoki betoblik sellulitga qo'shilishi mumkin. Mashq yoki massajni davom ettirmay shoshilinch tibbiy baholashga murojaat qiling. Chalkashlik, hushdan ketgudek holat, tez nafas yoki og'ir betoblikda tez yordam chaqiring.",
+        "uz-Cyrl": "Терида янги иссиқ, оғриқли, шишган жойни текширинг; тўқ терида қизариш камроқ кўриниши мумкин. Иситма, титроқ ёки бетоблик селлулитга қўшилиши мумкин. Машқ ёки массажни давом эттирмай шошилинч тиббий баҳолашга мурожаат қилинг. Чалкашлик, ҳушдан кетгудек ҳолат, тез нафас ёки оғир бетобликда тез ёрдам чақиринг."
+      }
+    },
+    {
+      "exercise_id": "LYMP_010",
+      "canonical_name": "Shoulder Mobility After Breast Cancer",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2322,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Graded comfortable shoulder elevation after breast surgery within individual surgical restrictions.",
+          "generated_plan_histories_used": false
+        },
+        "external_support": [
+          {
+            "url": "https://www.plymouthhospitals.nhs.uk/display-pil/pil-physiotherapy-for-breast-surgery-7032",
+            "supports": "Graded comfortable shoulder elevation after breast surgery within individual surgical restrictions.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Follow the shoulder range allowed by your breast surgery team. Sitting or standing steadily, slowly raise the affected arm forward within that range, then lower it with control. If taught, walk the fingers up a wall for assistance. Keep breathing and ease back for pain or wound pulling; do not force overhead motion or bypass reconstruction restrictions.",
+        "canonical_english_before_localization": "Follow the shoulder range allowed by your breast surgery team. Sitting or standing steadily, slowly raise the affected arm forward within that range, then lower it with control. If taught, walk the fingers up a wall for assistance. Keep breathing and ease back for pain or wound pulling; do not force overhead motion or bypass reconstruction restrictions.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "Follow the shoulder range allowed by your breast surgery team. Sitting or standing steadily, slowly raise the affected arm forward within that range, then lower it with control. If taught, walk the fingers up a wall for assistance. Keep breathing and ease back for pain or wound pulling; do not force overhead motion or bypass reconstruction restrictions.",
+        "ru": "Соблюдайте разрешённую хирургом амплитуду плеча. Устойчиво сидя или стоя медленно поднимайте поражённую руку вперёд в этой амплитуде и плавно опускайте. Если обучили, помогайте пальцами подниматься по стене. Дышите и уменьшайте движение при боли или натяжении раны; не форсируйте подъём над головой и не нарушайте ограничения реконструкции.",
+        "uz-Latn": "Ko'krak jarrohlik jamoasi ruxsat bergan yelka oralig'iga amal qiling. Barqaror o'tirib yoki turib, zararlangan qo'lni shu oraliqda oldinga sekin ko'taring, keyin nazorat bilan tushiring. O'rgatilgan bo'lsa devor bo'ylab barmoqlar bilan yurib yordam bering. Nafas oling, og'riq yoki yara tortilishida kamaytiring; bosh ustiga kuchlab ko'tarmang yoki rekonstruksiya cheklovlarini buzmang.",
+        "uz-Cyrl": "Кўкрак жарроҳлик жамоаси рухсат берган елка оралиғига амал қилинг. Барқарор ўтириб ёки туриб, зарарланган қўлни шу оралиқда олдинга секин кўтаринг, кейин назорат билан туширинг. Ўргатилган бўлса девор бўйлаб бармоқлар билан юриб ёрдам беринг. Нафас олинг, оғриқ ёки яра тортилишида камайтиринг; бош устига кучлаб кўтарманг ёки реконструксия чекловларини бузманг."
+      }
+    },
+    {
+      "exercise_id": "LYMP_011",
+      "canonical_name": "Progressive Resistance with Lymphedema",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2323,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Very light clinician-selected resistance, slow progression and swelling monitoring; active cellulitis excluded.",
+          "generated_plan_histories_used": false
+        },
+        "procedural_sources": [
+          {
+            "path": "app/services/registries/womens_health_registry.py",
+            "line": 820,
+            "exercise_id": "WH_LYMPH_RESISTANCE_001",
+            "precautions": [
+              "Compression garment ON",
+              "Start VERY light",
+              "Progress slowly",
+              "Monitor arm volume"
+            ],
+            "contraindications": [
+              "Active cellulitis"
+            ]
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Use your prescribed compression and the very light resistance selected by your therapist. Perform the taught arm-strengthening movements slowly with normal breathing and controlled lowering. Increase the load only gradually according to the plan, checking swelling and heaviness afterward. Stop and seek advice for worsening symptoms; do not train during active cellulitis.",
+        "canonical_english_before_localization": "Use your prescribed compression and the very light resistance selected by your therapist. Perform the taught arm-strengthening movements slowly with normal breathing and controlled lowering. Increase the load only gradually according to the plan, checking swelling and heaviness afterward. Stop and seek advice for worsening symptoms; do not train during active cellulitis.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "Use your prescribed compression and the very light resistance selected by your therapist. Perform the taught arm-strengthening movements slowly with normal breathing and controlled lowering. Increase the load only gradually according to the plan, checking swelling and heaviness afterward. Stop and seek advice for worsening symptoms; do not train during active cellulitis.",
+        "ru": "Используйте назначенную компрессию и очень лёгкое сопротивление, выбранное терапевтом. Выполняйте обученные силовые движения рук медленно, с обычным дыханием и контролируемым опусканием. Повышайте нагрузку только постепенно по плану, проверяя после отёк и тяжесть. При ухудшении симптомов прекратите и обратитесь за советом; при активном целлюлите не тренируйтесь.",
+        "uz-Latn": "Belgilangan kompressiya va terapevt tanlagan juda yengil qarshilikdan foydalaning. O'rgatilgan qo'l kuch harakatlarini sekin, odatiy nafas va nazoratli tushirish bilan bajaring. Yukni faqat reja bo'yicha asta oshirib, keyin shish va og'irlikni tekshiring. Belgilar kuchaysa to'xtab maslahat oling; faol sellulitda mashq qilmang.",
+        "uz-Cyrl": "Белгиланган компрессия ва терапевт танлаган жуда енгил қаршиликдан фойдаланинг. Ўргатилган қўл куч ҳаракатларини секин, одатий нафас ва назоратли тушириш билан бажаринг. Юкни фақат режа бўйича аста ошириб, кейин шиш ва оғирликни текширинг. Белгилар кучайса тўхтаб маслаҳат олинг; фаол селлулитда машқ қилманг."
+      }
+    },
+    {
+      "exercise_id": "LYMP_012",
+      "canonical_name": "Walking with Lower Limb Lymphedema",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2324,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Comfortable walking with prescribed compression and avoidance of prolonged immobility or overexertion.",
+          "generated_plan_histories_used": false
+        },
+        "external_support": [
+          {
+            "url": "https://www.hey.nhs.uk/patient-leaflet/lower-body-lymphoedema/",
+            "supports": "Comfortable walking with prescribed compression and avoidance of prolonged immobility or overexertion.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Wear supportive footwear and your prescribed compression, and choose a level route with a place to rest. Walk at a comfortable pace for the amount agreed with your clinician, then rest with the legs supported if advised. Build up gradually without straining. Stop for pain, dizziness or worsening swelling and seek advice; an acutely hot, painful limb needs assessment.",
+        "canonical_english_before_localization": "Wear supportive footwear and your prescribed compression, and choose a level route with a place to rest. Walk at a comfortable pace for the amount agreed with your clinician, then rest with the legs supported if advised. Build up gradually without straining. Stop for pain, dizziness or worsening swelling and seek advice; an acutely hot, painful limb needs assessment.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "Wear supportive footwear and your prescribed compression, and choose a level route with a place to rest. Walk at a comfortable pace for the amount agreed with your clinician, then rest with the legs supported if advised. Build up gradually without straining. Stop for pain, dizziness or worsening swelling and seek advice; an acutely hot, painful limb needs assessment.",
+        "ru": "Наденьте поддерживающую обувь и назначенную компрессию, выберите ровный путь с местом отдыха. Идите в удобном темпе в согласованном объёме, затем отдыхайте с поддержкой ног, если рекомендовано. Наращивайте постепенно без перенапряжения. При боли, головокружении или усилении отёка прекратите и обратитесь за советом; остро горячая болезненная конечность требует обследования.",
+        "uz-Latn": "Tayanchli poyabzal va belgilangan kompressiyani kiyib, dam joyi bor tekis yo'l tanlang. Klinitsist bilan kelishilgan miqdorda qulay sur'atda yuring, keyin tavsiya bo'lsa oyoqlarni tayanchga qo'yib dam oling. Zo'riqmay asta oshiring. Og'riq, bosh aylanishi yoki shish kuchayishida to'xtab maslahat oling; birdan issiq va og'riqli oyoq tekshiruv talab qiladi.",
+        "uz-Cyrl": "Таянчли поябзал ва белгиланган компрессияни кийиб, дам жойи бор текис йўл танланг. Клиницист билан келишилган миқдорда қулай суръатда юринг, кейин тавсия бўлса оёқларни таянчга қўйиб дам олинг. Зўриқмай аста оширинг. Оғриқ, бош айланиши ёки шиш кучайишида тўхтаб маслаҳат олинг; бирдан иссиқ ва оғриқли оёқ текширув талаб қилади."
+      }
+    },
+    {
+      "exercise_id": "LYMP_013",
+      "canonical_name": "Aquatic Exercise for Lymphedema",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2325,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Gentle water activity after suitability assessment, compression in water individualized.",
+          "generated_plan_histories_used": false
+        },
+        "external_support": [
+          {
+            "url": "https://doclibrary-rcht.cornwall.nhs.uk/DocumentsLibrary/RoyalCornwallHospitalsTrust/PatientInformation/Therapies/RCHT1636ExerciseAndActivityForLymphoedema.pdf",
+            "supports": "Gentle water activity after suitability assessment, compression in water individualized.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Once your clinician confirms pool exercise is suitable, enter and leave using safe assistance or rails. In comfortable-depth water, perform the agreed gentle walking or limb movements without straining. Rest as needed and check the skin afterward. Ask whether to wear compression in water; do not enter with active skin infection or an unprotected wound.",
+        "canonical_english_before_localization": "Once your clinician confirms pool exercise is suitable, enter and leave using safe assistance or rails. In comfortable-depth water, perform the agreed gentle walking or limb movements without straining. Rest as needed and check the skin afterward. Ask whether to wear compression in water; do not enter with active skin infection or an unprotected wound.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "Once your clinician confirms pool exercise is suitable, enter and leave using safe assistance or rails. In comfortable-depth water, perform the agreed gentle walking or limb movements without straining. Rest as needed and check the skin afterward. Ask whether to wear compression in water; do not enter with active skin infection or an unprotected wound.",
+        "ru": "После подтверждения пригодности бассейна входите и выходите с безопасной помощью или поручнями. В воде удобной глубины выполняйте согласованную лёгкую ходьбу или движения конечностями без напряжения. Отдыхайте и осмотрите кожу после. Уточните компрессию в воде; при активной кожной инфекции или незащищённой ране не входите.",
+        "uz-Latn": "Klinitsist hovuz mashqi mosligini tasdiqlagach, xavfsiz yordam yoki tutqich bilan kirib chiqing. Qulay chuqurlikda kelishilgan yengil yurish yoki qo'l-oyoq harakatlarini zo'riqmay bajaring. Kerakda dam olib, keyin terini tekshiring. Suvda kompressiya kiyishni aniqlang; faol teri infeksiyasi yoki himoyalanmagan yara bilan kirmang.",
+        "uz-Cyrl": "Клиницист ҳовуз машқи мослигини тасдиқлагач, хавфсиз ёрдам ёки тутқич билан кириб чиқинг. Қулай чуқурликда келишилган енгил юриш ёки қўл-оёқ ҳаракатларини зўриқмай бажаринг. Керакда дам олиб, кейин терини текширинг. Сувда компрессия кийишни аниқланг; фаол тери инфексияси ёки ҳимояланмаган яра билан кирманг."
+      }
+    },
+    {
+      "exercise_id": "LYMP_014",
+      "canonical_name": "Scar Mobility After Cancer Surgery",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2326,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Gentle scar mobility only after full wound closure and recovery from radiation skin reaction.",
+          "generated_plan_histories_used": false
+        },
+        "external_support": [
+          {
+            "url": "https://www.plymouthhospitals.nhs.uk/display-pil/pil-physiotherapy-for-breast-surgery-7032",
+            "supports": "Gentle scar mobility only after full wound closure and recovery from radiation skin reaction.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Start only after the wound is fully healed and dry and your team permits scar massage. With fingertips and the recommended plain moisturiser, gently move the scar and nearby tight skin in small circles or side-to-side movements. Check pressure carefully where sensation is reduced. Stop for irritation or pain; do not massage an open wound or skin undergoing radiotherapy or still recovering from its reaction.",
+        "canonical_english_before_localization": "Start only after the wound is fully healed and dry and your team permits scar massage. With fingertips and the recommended plain moisturiser, gently move the scar and nearby tight skin in small circles or side-to-side movements. Check pressure carefully where sensation is reduced. Stop for irritation or pain; do not massage an open wound or skin undergoing radiotherapy or still recovering from its reaction.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "Start only after the wound is fully healed and dry and your team permits scar massage. With fingertips and the recommended plain moisturiser, gently move the scar and nearby tight skin in small circles or side-to-side movements. Check pressure carefully where sensation is reduced. Stop for irritation or pain; do not massage an open wound or skin undergoing radiotherapy or still recovering from its reaction.",
+        "ru": "Начинайте лишь после полного заживления и высыхания раны с разрешения команды. Подушечками пальцев с рекомендованным простым увлажнителем мягко смещайте рубец и соседнюю тугую кожу небольшими кругами или в стороны. Осторожно проверяйте давление при сниженной чувствительности. Прекратите при раздражении или боли; не массируйте открытую рану, кожу во время лучевой терапии или до восстановления после её реакции.",
+        "uz-Latn": "Yara to'liq bitib quruq bo'lgach va jamoa ruxsati bilan boshlang. Barmoq uchlari va tavsiya etilgan oddiy namlagich bilan chandiq hamda yonidagi tarang terini kichik aylana yoki yonma-yon yengil siljiting. Sezgi kamaygan joyda bosimni ehtiyot tekshiring. Ta'sirlanish yoki og'riqda to'xtang; ochiq yara, radioterapiya olayotgan yoki uning reaksiyasidan hali tiklanmagan terini massaj qilmang.",
+        "uz-Cyrl": "Яра тўлиқ битиб қуруқ бўлгач ва жамоа рухсати билан бошланг. Бармоқ учлари ва тавсия этилган оддий намлагич билан чандиқ ҳамда ёнидаги таранг терини кичик айлана ёки ёнма-ён енгил силжитинг. Сезги камайган жойда босимни эҳтиёт текширинг. Таъсирланиш ёки оғриқда тўхтанг; очиқ яра, радиотерапия олаётган ёки унинг реаксиясидан ҳали тикланмаган терини массаж қилманг."
+      }
+    },
+    {
+      "exercise_id": "LYMP_015",
+      "canonical_name": "Chest Wall Mobility After Mastectomy",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2327,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Beginner chest stretch after surgical clearance with longitudinal towel support and relaxed shoulders.",
+          "generated_plan_histories_used": false
+        },
+        "external_support": [
+          {
+            "url": "https://www.plymouthhospitals.nhs.uk/display-pil/pil-physiotherapy-for-breast-surgery-7032",
+            "supports": "Beginner chest stretch after surgical clearance with longitudinal towel support and relaxed shoulders.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "When your surgical team allows this stretch, lie on the bed or mat with a small rolled towel lengthwise along the spine. Keep the arms comfortably by the sides and allow the shoulders to relax back for a gentle chest stretch. Breathe normally and return slowly. Do not force the shoulders down or continue through pain, wound pulling or reconstruction restrictions.",
+        "canonical_english_before_localization": "When your surgical team allows this stretch, lie on the bed or mat with a small rolled towel lengthwise along the spine. Keep the arms comfortably by the sides and allow the shoulders to relax back for a gentle chest stretch. Breathe normally and return slowly. Do not force the shoulders down or continue through pain, wound pulling or reconstruction restrictions.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "When your surgical team allows this stretch, lie on the bed or mat with a small rolled towel lengthwise along the spine. Keep the arms comfortably by the sides and allow the shoulders to relax back for a gentle chest stretch. Breathe normally and return slowly. Do not force the shoulders down or continue through pain, wound pulling or reconstruction restrictions.",
+        "ru": "После разрешения хирургической команды лягте на кровать или коврик с небольшим валиком из полотенца вдоль позвоночника. Руки удобно по сторонам, расслабляйте плечи назад для мягкого растяжения груди. Дышите нормально, возвращайтесь медленно. Не прижимайте плечи силой и не продолжайте при боли, натяжении раны или вопреки ограничениям реконструкции.",
+        "uz-Latn": "Jarrohlik jamoasi ruxsat bergach, umurtqa bo'ylab kichik o'ralgan sochiq bilan karavot yoki gilamchaga yoting. Qo'llarni yonlarda qulay tutib, ko'krakni yengil cho'zish uchun yelkalarni orqaga bo'shating. Odatiy nafas olib sekin qayting. Yelkalarni kuch bilan bosmang, og'riq, yara tortilishi yoki rekonstruksiya cheklovlariga qarshi davom etmang.",
+        "uz-Cyrl": "Жарроҳлик жамоаси рухсат бергач, умуртқа бўйлаб кичик ўралган сочиқ билан каравот ёки гиламчага ётинг. Қўлларни ёнларда қулай тутиб, кўкракни енгил чўзиш учун елкаларни орқага бўшатинг. Одатий нафас олиб секин қайтинг. Елкаларни куч билан босманг, оғриқ, яра тортилиши ёки реконструксия чекловларига қарши давом этманг."
+      }
+    },
+    {
+      "exercise_id": "LYMP_016",
+      "canonical_name": "Axillary Web Syndrome Stretching",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2328,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Comfortable shoulder range/stretch for assessed axillary cording, avoiding forced cord release.",
+          "generated_plan_histories_used": false
+        },
+        "external_support": [
+          {
+            "url": "https://www.plymouthhospitals.nhs.uk/display-pil/pil-physiotherapy-for-breast-surgery-7032",
+            "supports": "Comfortable shoulder range/stretch for assessed axillary cording, avoiding forced cord release.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Have the physiotherapist assess the cord and show the stretch that fits your surgical restrictions. Slowly move the arm outward and upward only to a gentle tolerable tension, then ease back. Keep breathing and use support as taught. Do not snap, forcefully stretch or deeply massage a cord yourself; report increasing pain, swelling or reduced movement.",
+        "canonical_english_before_localization": "Have the physiotherapist assess the cord and show the stretch that fits your surgical restrictions. Slowly move the arm outward and upward only to a gentle tolerable tension, then ease back. Keep breathing and use support as taught. Do not snap, forcefully stretch or deeply massage a cord yourself; report increasing pain, swelling or reduced movement.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "Have the physiotherapist assess the cord and show the stretch that fits your surgical restrictions. Slowly move the arm outward and upward only to a gentle tolerable tension, then ease back. Keep breathing and use support as taught. Do not snap, forcefully stretch or deeply massage a cord yourself; report increasing pain, swelling or reduced movement.",
+        "ru": "Попросите физиотерапевта оценить тяж и показать растяжение с учётом хирургических ограничений. Медленно отводите руку наружу и вверх лишь до мягкого переносимого натяжения, затем ослабляйте. Дышите, используйте обученную поддержку. Не пытайтесь разорвать, силой растянуть или глубоко массировать тяж самостоятельно; сообщайте об усилении боли, отёка или ограничении движения.",
+        "uz-Latn": "Fizioterapevt tortilgan tasmani baholab, jarrohlik cheklovlariga mos cho'zishni ko'rsatsin. Qo'lni tashqariga-yuqoriga faqat yengil chidasa bo'ladigan taranglikkacha sekin siljitib, keyin bo'shating. Nafas oling, o'rgatilgan tayanchdan foydalaning. Tasmani o'zingiz uzishga, kuchlab cho'zishga yoki chuqur massaj qilishga urinmang; og'riq, shish yoki harakat cheklovi oshsa ayting.",
+        "uz-Cyrl": "Физиотерапевт тортилган тасмани баҳолаб, жарроҳлик чекловларига мос чўзишни кўрсатсин. Қўлни ташқарига-юқорига фақат енгил чидаса бўладиган тарангликкача секин силжитиб, кейин бўшатинг. Нафас олинг, ўргатилган таянчдан фойдаланинг. Тасмани ўзингиз узишга, кучлаб чўзишга ёки чуқур массаж қилишга уринманг; оғриқ, шиш ёки ҳаракат чеклови ошса айтинг."
+      }
+    },
+    {
+      "exercise_id": "LYMP_017",
+      "canonical_name": "Genital Lymphedema Self-Care Education",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2329,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Genital-region skin hygiene, monitoring and individually assessed supportive garments without self-bandaging.",
+          "generated_plan_histories_used": false
+        },
+        "external_support": [
+          {
+            "url": "https://www.uclh.nhs.uk/patients-and-visitors/patient-information-pages/reducing-risk-lymphoedema-lower-limb-genital-area",
+            "supports": "Genital-region skin hygiene, monitoring and individually assessed supportive garments without self-bandaging.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Gently clean and carefully dry the genital skin and folds, inspecting for soreness, breaks or fluid leakage. Use only the skin products and supportive garments recommended by your lymphoedema team, keeping clothing comfortable and non-constricting. Report increasing swelling or urinary difficulty. Hot painful skin, fever or feeling unwell requires prompt medical advice; do not improvise genital compression or massage.",
+        "canonical_english_before_localization": "Gently clean and carefully dry the genital skin and folds, inspecting for soreness, breaks or fluid leakage. Use only the skin products and supportive garments recommended by your lymphoedema team, keeping clothing comfortable and non-constricting. Report increasing swelling or urinary difficulty. Hot painful skin, fever or feeling unwell requires prompt medical advice; do not improvise genital compression or massage.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "Gently clean and carefully dry the genital skin and folds, inspecting for soreness, breaks or fluid leakage. Use only the skin products and supportive garments recommended by your lymphoedema team, keeping clothing comfortable and non-constricting. Report increasing swelling or urinary difficulty. Hot painful skin, fever or feeling unwell requires prompt medical advice; do not improvise genital compression or massage.",
+        "ru": "Мягко очищайте и тщательно высушивайте кожу гениталий и складки, проверяя болезненность, повреждения и подтекание жидкости. Используйте лишь рекомендованные средства и поддерживающее бельё, одежда удобная и не сдавливающая. Сообщайте об усилении отёка или затруднении мочеиспускания. Горячая болезненная кожа, температура или недомогание требуют быстрого медицинского совета; не импровизируйте компрессию или массаж гениталий.",
+        "uz-Latn": "Jinsiy a'zo terisi va burmalarini yengil tozalab ehtiyot quriting, achishish, shikast yoki suyuqlik chiqishini tekshiring. Faqat limfedema jamoasi tavsiya etgan vosita va tayanchli kiyimni ishlating, kiyim qulay va siqmaydigan bo'lsin. Shish oshishi yoki siyish qiyinlashishini ayting. Issiq og'riqli teri, isitma yoki betoblikda tez tibbiy maslahat oling; jinsiy a'zoga o'zingizcha kompressiya yoki massaj qilmang.",
+        "uz-Cyrl": "Жинсий аъзо териси ва бурмаларини енгил тозалаб эҳтиёт қуритинг, ачишиш, шикаст ёки суюқлик чиқишини текширинг. Фақат лимфедема жамоаси тавсия этган восита ва таянчли кийимни ишлатинг, кийим қулай ва сиқмайдиган бўлсин. Шиш ошиши ёки сийиш қийинлашишини айтинг. Иссиқ оғриқли тери, иситма ёки бетобликда тез тиббий маслаҳат олинг; жинсий аъзога ўзингизча компрессия ёки массаж қилманг."
+      }
+    },
+    {
+      "exercise_id": "LYMP_018",
+      "canonical_name": "Head and Neck Lymphedema Exercise",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2330,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Gentle neck and shoulder mobility component for head-neck lymphoedema within assessed restrictions.",
+          "generated_plan_histories_used": false
+        },
+        "external_support": [
+          {
+            "url": "https://www.royaldevon.nhs.uk/media/fwhpdcwz/head-and-neck-simple-lymphatic-drainage-sld.pdf",
+            "supports": "Gentle neck and shoulder mobility component for head-neck lymphoedema within assessed restrictions.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Sit comfortably and follow the range your therapist permits after surgery or radiotherapy. Slowly look up and down, then turn to look left and right. Lift and lower the shoulders and gently roll them forward and backward. Keep movements easy and breathe normally; stop for pain, dizziness or worsening swelling and seek urgent help for breathing difficulty.",
+        "canonical_english_before_localization": "Sit comfortably and follow the range your therapist permits after surgery or radiotherapy. Slowly look up and down, then turn to look left and right. Lift and lower the shoulders and gently roll them forward and backward. Keep movements easy and breathe normally; stop for pain, dizziness or worsening swelling and seek urgent help for breathing difficulty.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "Sit comfortably and follow the range your therapist permits after surgery or radiotherapy. Slowly look up and down, then turn to look left and right. Lift and lower the shoulders and gently roll them forward and backward. Keep movements easy and breathe normally; stop for pain, dizziness or worsening swelling and seek urgent help for breathing difficulty.",
+        "ru": "Сядьте удобно и соблюдайте амплитуду, разрешённую после операции или лучевой терапии. Медленно посмотрите вверх и вниз, затем повернитесь взглядом влево и вправо. Поднимайте и опускайте плечи, мягко вращайте вперёд и назад. Двигайтесь легко и дышите нормально; при боли, головокружении или усилении отёка прекратите, при затруднении дыхания срочно зовите помощь.",
+        "uz-Latn": "Qulay o'tirib, operatsiya yoki radioterapiyadan keyin terapevt ruxsat bergan oraliqqa amal qiling. Sekin yuqori-pastga, keyin chap-o'ngga burilib qarang. Yelkalarni ko'tarib tushiring, yengil oldinga-orqaga aylantiring. Erkin harakat qilib odatiy nafas oling; og'riq, bosh aylanishi yoki shish oshsa to'xtating, nafas qiyinlashsa shoshilinch yordam so'rang.",
+        "uz-Cyrl": "Қулай ўтириб, операция ёки радиотерапиядан кейин терапевт рухсат берган оралиққа амал қилинг. Секин юқори-пастга, кейин чап-ўнгга бурилиб қаранг. Елкаларни кўтариб туширинг, енгил олдинга-орқага айлантиринг. Эркин ҳаракат қилиб одатий нафас олинг; оғриқ, бош айланиши ёки шиш ошса тўхтатинг, нафас қийинлашса шошилинч ёрдам сўранг."
+      }
+    },
+    {
+      "exercise_id": "LYMP_019",
+      "canonical_name": "Face and Neck Self-Drainage",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2331,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Individualized face-neck light skin drainage after preparation, avoiding infection and untreated radiation reaction.",
+          "generated_plan_histories_used": false
+        },
+        "external_support": [
+          {
+            "url": "https://www.royaldevon.nhs.uk/media/fwhpdcwz/head-and-neck-simple-lymphatic-drainage-sld.pdf",
+            "supports": "Individualized face-neck light skin drainage after preparation, avoiding infection and untreated radiation reaction.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Use the route demonstrated by your lymphoedema therapist after any required chest and collarbone preparation. With light flat-finger contact, gently move facial skin toward the selected ear region, then along the taught neck route; release between movements. Never press deeply on the neck. Do not massage during cellulitis, over painful areas or radiation-damaged skin until cleared; report any new unexplained lump.",
+        "canonical_english_before_localization": "Use the route demonstrated by your lymphoedema therapist after any required chest and collarbone preparation. With light flat-finger contact, gently move facial skin toward the selected ear region, then along the taught neck route; release between movements. Never press deeply on the neck. Do not massage during cellulitis, over painful areas or radiation-damaged skin until cleared; report any new unexplained lump.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "Use the route demonstrated by your lymphoedema therapist after any required chest and collarbone preparation. With light flat-finger contact, gently move facial skin toward the selected ear region, then along the taught neck route; release between movements. Never press deeply on the neck. Do not massage during cellulitis, over painful areas or radiation-damaged skin until cleared; report any new unexplained lump.",
+        "ru": "Используйте маршрут, показанный специалистом, после необходимой подготовки груди и ключиц. Лёгким контактом плоских пальцев мягко смещайте кожу лица к выбранной области уха, затем по обученному пути на шее; отпускайте между движениями. Не давите глубоко на шею. Не массируйте при целлюлите, болезненные зоны или повреждённую облучением кожу до разрешения; сообщайте о новом необъяснимом уплотнении.",
+        "uz-Latn": "Zarur ko'krak va o'mrov tayyorlovidan keyin limfedema terapevti ko'rsatgan yo'ldan foydalaning. Tekis barmoqlarning yengil tegishi bilan yuz terisini tanlangan quloq tomonga, keyin o'rgatilgan bo'yin yo'li bo'ylab siljiting; harakatlar orasida bo'shating. Bo'yinni chuqur bosmang. Sellulitda, og'riqli joy yoki nurdan zararlangan terida ruxsatsiz massaj qilmang; yangi izohsiz tugunni ayting.",
+        "uz-Cyrl": "Зарур кўкрак ва ўмров тайёрловидан кейин лимфедема терапевти кўрсатган йўлдан фойдаланинг. Текис бармоқларнинг енгил тегиши билан юз терисини танланган қулоқ томонга, кейин ўргатилган бўйин йўли бўйлаб силжитинг; ҳаракатлар орасида бўшатинг. Бўйинни чуқур босманг. Селлулитда, оғриқли жой ёки нурдан зарарланган терида рухсатсиз массаж қилманг; янги изоҳсиз тугунни айтинг."
+      }
+    },
+    {
+      "exercise_id": "LYMP_020",
+      "canonical_name": "Travel and Compression Education",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2332,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Travel planning for established lymphoedema with prescribed compression and movement breaks.",
+          "generated_plan_histories_used": false
+        },
+        "external_support": [
+          {
+            "url": "https://doclibrary-rcht.cornwall.nhs.uk/GET/d10348062",
+            "supports": "Travel planning for established lymphoedema with prescribed compression and movement breaks.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Before travel, check the fit and wear plan for your existing compression garment with the lymphoedema team. Pack skin-care supplies and avoid constricting clothing. During long periods sitting, make comfortable ankle or hand movements and take safe walking breaks when possible. Do not buy stronger compression yourself; seek advice if swelling or garment discomfort increases.",
+        "canonical_english_before_localization": "Before travel, check the fit and wear plan for your existing compression garment with the lymphoedema team. Pack skin-care supplies and avoid constricting clothing. During long periods sitting, make comfortable ankle or hand movements and take safe walking breaks when possible. Do not buy stronger compression yourself; seek advice if swelling or garment discomfort increases.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "Before travel, check the fit and wear plan for your existing compression garment with the lymphoedema team. Pack skin-care supplies and avoid constricting clothing. During long periods sitting, make comfortable ankle or hand movements and take safe walking breaks when possible. Do not buy stronger compression yourself; seek advice if swelling or garment discomfort increases.",
+        "ru": "Перед поездкой уточните посадку и режим вашей компрессии у команды. Возьмите средства ухода, избегайте тесной одежды. При долгом сидении делайте удобные движения голеностопами или кистями и по возможности безопасные перерывы на ходьбу. Не покупайте самостоятельно более сильную компрессию; при усилении отёка или дискомфорта от изделия обратитесь за советом.",
+        "uz-Latn": "Safardan oldin mavjud kompressiya kiyimining mosligi va kiyish rejasini jamoa bilan tekshiring. Teri parvarish vositalarini oling, siquvchi kiyimdan saqlaning. Uzoq o'tirganda to'piq yoki qo'llarni qulay harakatlantirib, imkon bo'lsa xavfsiz yurish tanaffuslari qiling. Kuchliroq kompressiyani o'zingiz olmang; shish yoki kiyim noqulayligi oshsa maslahat oling.",
+        "uz-Cyrl": "Сафардан олдин мавжуд компрессия кийимининг мослиги ва кийиш режасини жамоа билан текширинг. Тери парвариш воситаларини олинг, сиқувчи кийимдан сақланинг. Узоқ ўтирганда тўпиқ ёки қўлларни қулай ҳаракатлантириб, имкон бўлса хавфсиз юриш танаффуслари қилинг. Кучлироқ компрессияни ўзингиз олманг; шиш ёки кийим ноқулайлиги ошса маслаҳат олинг."
+      }
+    },
+    {
+      "exercise_id": "LYMP_021",
+      "canonical_name": "Weight Management for Lymphedema",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2333,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Balanced nutrition and individually appropriate activity support weight management, without promising oedema cure.",
+          "generated_plan_histories_used": false
+        },
+        "external_support": [
+          {
+            "url": "https://www.nhs.uk/conditions/lymphoedema/prevention/",
+            "supports": "Balanced nutrition and individually appropriate activity support weight management, without promising oedema cure.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Discuss an appropriate weight goal with your clinician or dietitian. Plan balanced meals and regular activity suited to your mobility, making small sustainable changes and reviewing progress. Continue your prescribed lymphoedema care while doing this. Do not use crash diets or restrict fluids to reduce swelling; unexplained weight loss or rapid swelling needs medical review.",
+        "canonical_english_before_localization": "Discuss an appropriate weight goal with your clinician or dietitian. Plan balanced meals and regular activity suited to your mobility, making small sustainable changes and reviewing progress. Continue your prescribed lymphoedema care while doing this. Do not use crash diets or restrict fluids to reduce swelling; unexplained weight loss or rapid swelling needs medical review.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "Discuss an appropriate weight goal with your clinician or dietitian. Plan balanced meals and regular activity suited to your mobility, making small sustainable changes and reviewing progress. Continue your prescribed lymphoedema care while doing this. Do not use crash diets or restrict fluids to reduce swelling; unexplained weight loss or rapid swelling needs medical review.",
+        "ru": "Обсудите подходящую цель веса с врачом или диетологом. Планируйте сбалансированное питание и регулярную доступную активность, вносите небольшие устойчивые изменения и оценивайте прогресс. Продолжайте назначенный уход за лимфедемой. Не используйте резкие диеты или ограничение жидкости для уменьшения отёка; необъяснимая потеря веса или быстрый отёк требуют медицинской оценки.",
+        "uz-Latn": "Klinitsist yoki dietolog bilan mos vazn maqsadini muhokama qiling. Muvozanatli ovqat va harakatingizga mos muntazam faoliyatni rejalab, kichik davomli o'zgarishlar kiriting va natijani ko'ring. Belgilangan limfedema parvarishini davom ettiring. Shishni kamaytirish uchun keskin parhez yoki suyuqlik cheklashdan foydalanmang; sababsiz ozish yoki tez shish tibbiy ko'rik talab qiladi.",
+        "uz-Cyrl": "Клиницист ёки диетолог билан мос вазн мақсадини муҳокама қилинг. Мувозанатли овқат ва ҳаракатингизга мос мунтазам фаолиятни режалаб, кичик давомли ўзгаришлар киритинг ва натижани кўринг. Белгиланган лимфедема парваришини давом эттиринг. Шишни камайтириш учун кескин парҳез ёки суюқлик чеклашдан фойдаланманг; сабабсиз озиш ёки тез шиш тиббий кўрик талаб қилади."
+      }
+    },
+    {
+      "exercise_id": "LYMP_022",
+      "canonical_name": "Lymphedema Flare Response Plan",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2334,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Flare response distinguishes garment discomfort and infection from routine lymphoedema management.",
+          "generated_plan_histories_used": false
+        },
+        "external_support": [
+          {
+            "url": "https://www.wwl.nhs.uk/leaflets/download/wwl-633eefdcb660a1.51640742",
+            "supports": "Flare response distinguishes garment discomfort and infection from routine lymphoedema management.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "If swelling increases, check the skin and garment fit and contact your lymphoedema team for the agreed flare plan. Remove a garment that causes pain, numbness or tingling and seek advice; do not tighten it or add massage. Hot painful skin, fever or feeling unwell needs urgent assessment for infection. Sudden swelling with chest pain or breathlessness needs emergency help.",
+        "canonical_english_before_localization": "If swelling increases, check the skin and garment fit and contact your lymphoedema team for the agreed flare plan. Remove a garment that causes pain, numbness or tingling and seek advice; do not tighten it or add massage. Hot painful skin, fever or feeling unwell needs urgent assessment for infection. Sudden swelling with chest pain or breathlessness needs emergency help.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "If swelling increases, check the skin and garment fit and contact your lymphoedema team for the agreed flare plan. Remove a garment that causes pain, numbness or tingling and seek advice; do not tighten it or add massage. Hot painful skin, fever or feeling unwell needs urgent assessment for infection. Sudden swelling with chest pain or breathlessness needs emergency help.",
+        "ru": "При усилении отёка проверьте кожу и посадку изделия, свяжитесь с командой для согласованного плана. Снимите компрессию, вызывающую боль, онемение или покалывание, обратитесь за советом; не затягивайте и не добавляйте массаж. Горячая болезненная кожа, температура или недомогание требуют срочной оценки инфекции. Внезапный отёк с болью в груди или одышкой требует экстренной помощи.",
+        "uz-Latn": "Shish oshsa teri va kiyim mosligini tekshirib, kelishilgan kuchayish rejasi uchun limfedema jamoasiga murojaat qiling. Og'riq, uvishish yoki sanchish beradigan kiyimni yechib maslahat oling; siqmang yoki massaj qo'shmang. Issiq og'riqli teri, isitma yoki betoblikda infeksiyaga shoshilinch baho kerak. Birdan shish bilan ko'krak og'rig'i yoki hansirashda tez yordam kerak.",
+        "uz-Cyrl": "Шиш ошса тери ва кийим мослигини текшириб, келишилган кучайиш режаси учун лимфедема жамоасига мурожаат қилинг. Оғриқ, увишиш ёки санчиш берадиган кийимни ечиб маслаҳат олинг; сиқманг ёки массаж қўшманг. Иссиқ оғриқли тери, иситма ёки бетобликда инфексияга шошилинч баҳо керак. Бирдан шиш билан кўкрак оғриғи ёки ҳансирашда тез ёрдам керак."
+      }
+    },
+    {
+      "exercise_id": "SPINCORDINJU_003",
+      "canonical_name": "SCI Long Sitting Balance",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2365,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Imported identity reconciled to native procedure NEURO_SCI_TRUNK_LONG_SIT_001; same movement and safety scope, distinct ID retained.",
+          "generated_plan_histories_used": false
+        },
+        "procedural_sources": [
+          {
+            "path": "app/services/registries/neuro_registry.py",
+            "line": 1626,
+            "exercise_id": "NEURO_SCI_TRUNK_LONG_SIT_001",
+            "precautions": [
+              "Support behind if needed",
+              "Monitor blood pressure"
+            ],
+            "contraindications": [
+              "Severe hamstring tightness",
+              "Unable to achieve position"
+            ]
+          }
+        ],
+        "external_support": [
+          {
+            "url": "https://sci.washington.edu/exercise/SELF%20RANGE%20OF%20MOTION%20PROGRAM.pdf",
+            "supports": "Imported identity reconciled to native procedure NEURO_SCI_TRUNK_LONG_SIT_001; same movement and safety scope, distinct ID retained.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "On a firm bed or mat, sit with both legs straight in front and the back supported as needed. Use your hands for support and maintain an upright trunk for the assigned time; do not pull your head towards the knees or force tight hamstrings. Monitor blood pressure and stop with dizziness. Do not perform if severe hamstring tightness prevents the position or you cannot achieve it safely.",
+        "canonical_english_before_localization": "On a firm bed or mat, sit with both legs straight in front and the back supported as needed. Use your hands for support and maintain an upright trunk for the assigned time; do not pull your head towards the knees or force tight hamstrings. Monitor blood pressure and stop with dizziness. Do not perform if severe hamstring tightness prevents the position or you cannot achieve it safely.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "On a firm bed or mat, sit with both legs straight in front and the back supported as needed. Use your hands for support and maintain an upright trunk for the assigned time; do not pull your head towards the knees or force tight hamstrings. Monitor blood pressure and stop with dizziness. Do not perform if severe hamstring tightness prevents the position or you cannot achieve it safely.",
+        "ru": "На устойчивой кровати или мате сядьте с прямыми ногами перед собой и при необходимости опорой спины. Опирайтесь руками и сохраняйте вертикальное положение туловища назначенное время; не тяните голову к коленям и не растягивайте тугие мышцы задней поверхности бедра силой. Контролируйте давление и остановитесь при головокружении. Не выполняйте, если выраженное укорочение этих мышц мешает положению или не можете безопасно его принять.",
+        "uz-Latn": "Barqaror karavot yoki to'shakda oyoqlarni oldinga to'g'ri uzatib, kerak bo'lsa orqani tayab o'tiring. Qo'llarga tayanib, gavdani belgilangan vaqt tik tuting; boshni tizzalarga tortmang va son orqa mushaklarini zo'rlab cho'zmang. Qon bosimini kuzating, bosh aylansa to'xtang. Son orqa mushaklari kuchli qisqarib bu holatga to'sqinlik qilsa yoki xavfsiz o'tira olmasangiz bajarmang.",
+        "uz-Cyrl": "Барқарор каравот ёки тўшакда оёқларни олдинга тўғри узатиб, керак бўлса орқани таяб ўтиринг. Қўлларга таяниб, гавдани белгиланган вақт тик тутинг; бошни тиззаларга тортманг ва сон орқа мушакларини зўрлаб чўзманг. Қон босимини кузатинг, бош айланса тўхтанг. Сон орқа мушаклари кучли қисқариб бу ҳолатга тўсқинлик қилса ёки хавфсиз ўтира олмасангиз бажарманг."
+      }
+    },
+    {
+      "exercise_id": "SPINCORDINJU_004",
+      "canonical_name": "SCI Short Sitting Balance",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2366,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Imported identity reconciled to native procedure NEURO_SCI_TRUNK_CTRL_SIT_001; same movement and safety scope, distinct ID retained.",
+          "generated_plan_histories_used": false
+        },
+        "procedural_sources": [
+          {
+            "path": "app/services/registries/neuro_registry.py",
+            "line": 1545,
+            "exercise_id": "NEURO_SCI_TRUNK_CTRL_SIT_001",
+            "precautions": [
+              "Guard closely",
+              "Progress gradually"
+            ],
+            "contraindications": [
+              "Unstable spine",
+              "Unable to sit with maximum assist"
+            ]
+          }
+        ],
+        "external_support": [
+          {
+            "url": "https://www.rightdecisions.scot.nhs.uk/the-queen-elizabeth-national-spinal-injuries-unit/your-inpatient-journey/rehabilitation/",
+            "supports": "Imported identity reconciled to native procedure NEURO_SCI_TRUNK_CTRL_SIT_001; same movement and safety scope, distinct ID retained.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Practise only after spinal stability and sitting tolerance are confirmed. Sit on the surface arranged by the therapist with the prescribed foot and hand support and close guarding. Find the upright midline position, then make the small weight shifts or reaches demonstrated and return to centre without losing control. Stop for dizziness, new pain or unsafe balance; do not practise if sitting remains impossible even with maximum assistance.",
+        "canonical_english_before_localization": "Practise only after spinal stability and sitting tolerance are confirmed. Sit on the surface arranged by the therapist with the prescribed foot and hand support and close guarding. Find the upright midline position, then make the small weight shifts or reaches demonstrated and return to centre without losing control. Stop for dizziness, new pain or unsafe balance; do not practise if sitting remains impossible even with maximum assistance.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "Practise only after spinal stability and sitting tolerance are confirmed. Sit on the surface arranged by the therapist with the prescribed foot and hand support and close guarding. Find the upright midline position, then make the small weight shifts or reaches demonstrated and return to centre without losing control. Stop for dizziness, new pain or unsafe balance; do not practise if sitting remains impossible even with maximum assistance.",
+        "ru": "Выполняйте только после подтверждения стабильности позвоночника и переносимости сидения. Сядьте на подготовленную терапевтом поверхность с назначенной опорой стопами и руками и близкой страховкой. Найдите вертикальное среднее положение, затем выполняйте показанные малые переносы веса или дотягивания и возвращайтесь в центр без потери контроля. При головокружении, новой боли или небезопасном равновесии остановитесь; не выполняйте, если сидеть невозможно даже с максимальной помощью.",
+        "uz-Latn": "Faqat umurtqa barqarorligi va o‘tirishga chidam tasdiqlangach mashq qiling. Terapevt tayyorlagan yuzada buyurilgan oyoq va qo‘l tayanchi hamda yaqin himoya bilan o‘tiring. Tik o‘rta holatni toping, keyin ko‘rsatilgan kichik vazn ko‘chirish yoki uzatishlarni bajarib nazoratni yo‘qotmay markazga qayting. Bosh aylanishi, yangi og‘riq yoki xavfli muvozanatda to‘xtang; eng katta yordam bilan ham o‘tirish imkonsiz bo‘lsa bajarmang.",
+        "uz-Cyrl": "Фақат умуртқа барқарорлиги ва ўтиришга чидам тасдиқлангач машқ қилинг. Терапевт тайёрлаган юзада буюрилган оёқ ва қўл таянчи ҳамда яқин ҳимоя билан ўтиринг. Тик ўрта ҳолатни топинг, кейин кўрсатилган кичик вазн кўчириш ёки узатишларни бажариб назоратни йўқотмай марказга қайтинг. Бош айланиши, янги оғриқ ёки хавфли мувозанатда тўхтанг; энг катта ёрдам билан ҳам ўтириш имконсиз бўлса бажарманг."
+      }
+    },
+    {
+      "exercise_id": "SPINCORDINJU_006",
+      "canonical_name": "SCI Sliding Board Transfer",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2368,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Imported identity reconciled to native procedure NEURO_SCI_TRANS_SLIDE_001; same movement and safety scope, distinct ID retained.",
+          "generated_plan_histories_used": false
+        },
+        "procedural_sources": [
+          {
+            "path": "app/services/registries/neuro_registry.py",
+            "line": 1683,
+            "exercise_id": "NEURO_SCI_TRANS_SLIDE_001",
+            "precautions": [
+              "Check skin before and after",
+              "Secure board placement"
+            ],
+            "contraindications": [
+              "Unable to sit unsupported",
+              "Skin breakdown"
+            ]
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Practise with a trained helper after transfer assessment. Secure both surfaces and wheelchair brakes, place the transfer board firmly as taught, and move across using the individually taught weight-shift sequence without dragging exposed skin. Protect the hands from pinching and inspect skin before and after. Remove the board only once sitting is secure. Do not use this protocol if you cannot sit unsupported or have skin breakdown at the transfer contact area.",
+        "canonical_english_before_localization": "Practise with a trained helper after transfer assessment. Secure both surfaces and wheelchair brakes, place the transfer board firmly as taught, and move across using the individually taught weight-shift sequence without dragging exposed skin. Protect the hands from pinching and inspect skin before and after. Remove the board only once sitting is secure. Do not use this protocol if you cannot sit unsupported or have skin breakdown at the transfer contact area.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "Practise with a trained helper after transfer assessment. Secure both surfaces and wheelchair brakes, place the transfer board firmly as taught, and move across using the individually taught weight-shift sequence without dragging exposed skin. Protect the hands from pinching and inspect skin before and after. Remove the board only once sitting is secure. Do not use this protocol if you cannot sit unsupported or have skin breakdown at the transfer contact area.",
+        "ru": "Занимайтесь с обученным помощником после оценки пересаживания. Зафиксируйте обе поверхности и тормоза коляски, надёжно установите доску освоенным способом и перемещайтесь по ней индивидуально обученной последовательностью переноса веса, не волоча открытую кожу. Берегите руки от защемления, осматривайте кожу до и после. Убирайте доску только после устойчивой посадки. Не применяйте протокол, если не можете сидеть без опоры или имеется повреждение кожи в зоне контакта при пересаживании.",
+        "uz-Latn": "Ko'chib o'tish baholangach, o'rgatilgan yordamchi bilan mashq qiling. Ikkala sirt va aravacha tormozini mahkamlang, ko'chish taxtasini o'rgatilganidek xavfsiz qo'ying va ochiq terini ishqalab sudramay, individual vazn ko'chirish ketma-ketligi bilan o'ting. Qo'llarni qisilib qolishdan saqlang, oldin va keyin terini tekshiring. Faqat barqaror o'tirgach taxtani oling. Tayanchsiz o'tira olmasangiz yoki ko'chishda tegadigan joyda teri shikasti bo'lsa, protokolni qo'llamang.",
+        "uz-Cyrl": "Кўчиб ўтиш баҳолангач, ўргатилган ёрдамчи билан машқ қилинг. Иккала сирт ва аравача тормозини маҳкамланг, кўчиш тахтасини ўргатилганидек хавфсиз қўйинг ва очиқ терини ишқалаб судрамай, индивидуал вазн кўчириш кетма-кетлиги билан ўтинг. Қўлларни қисилиб қолишдан сақланг, олдин ва кейин терини текширинг. Фақат барқарор ўтиргач тахтани олинг. Таянчсиз ўтира олмасангиз ёки кўчишда тегадиган жойда тери шикасти бўлса, протоколни қўлламанг."
+      }
+    },
+    {
+      "exercise_id": "SPINCORDINJU_007",
+      "canonical_name": "SCI Floor Transfer",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2369,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Imported identity reconciled to native procedure NEURO_SCI_TRANS_FLOOR_001; same movement and safety scope, distinct ID retained.",
+          "generated_plan_histories_used": false
+        },
+        "procedural_sources": [
+          {
+            "path": "app/services/registries/neuro_registry.py",
+            "line": 1737,
+            "exercise_id": "NEURO_SCI_TRANS_FLOOR_001",
+            "precautions": [
+              "Practice on mats first",
+              "Requires good technique"
+            ],
+            "contraindications": [
+              "Poor upper body strength",
+              "Shoulder injury"
+            ]
+          }
+        ],
+        "external_support": [
+          {
+            "url": "https://www.uhn.ca/TorontoRehab/Spinal-Cord-Rehab/Spinal-Cord-Essentials/Documents/Mobility/SCE2-Ma4-Floor-To-Chair-Transfer.pdf",
+            "supports": "Imported identity reconciled to native procedure NEURO_SCI_TRANS_FLOOR_001; same movement and safety scope, distinct ID retained.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Practise first on mats with a therapist and trained assistance. Secure the wheelchair beside you and sit on its cushion with legs positioned as taught. Place one hand on the frame and the other near your hip on the floor; push through the hands, leaning towards the floor hand, to bring the hips onto the seat edge. Move the floor hand to the frame and lift backwards into the seat, keeping hands ahead of the hips. Arrange a safe transfer to replace the cushion and check skin. Do not perform with poor upper-body strength or shoulder injury; after a fall, rule out injury before moving.",
+        "canonical_english_before_localization": "Practise first on mats with a therapist and trained assistance. Secure the wheelchair beside you and sit on its cushion with legs positioned as taught. Place one hand on the frame and the other near your hip on the floor; push through the hands, leaning towards the floor hand, to bring the hips onto the seat edge. Move the floor hand to the frame and lift backwards into the seat, keeping hands ahead of the hips. Arrange a safe transfer to replace the cushion and check skin. Do not perform with poor upper-body strength or shoulder injury; after a fall, rule out injury before moving.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "Practise first on mats with a therapist and trained assistance. Secure the wheelchair beside you and sit on its cushion with legs positioned as taught. Place one hand on the frame and the other near your hip on the floor; push through the hands, leaning towards the floor hand, to bring the hips onto the seat edge. Move the floor hand to the frame and lift backwards into the seat, keeping hands ahead of the hips. Arrange a safe transfer to replace the cushion and check skin. Do not perform with poor upper-body strength or shoulder injury; after a fall, rule out injury before moving.",
+        "ru": "Сначала практикуйте на матах с терапевтом и обученной помощью. Зафиксируйте коляску рядом и сядьте на её подушку, расположив ноги как обучили. Одну руку поставьте на раму, другую на пол около таза; отталкивайтесь руками, наклоняясь к руке на полу, чтобы поднять таз на край сиденья. Перенесите руку с пола на раму и приподниманиями сдвиньтесь назад, держа руки впереди таза. Организуйте безопасное пересаживание для возвращения подушки и проверьте кожу. Не выполняйте при слабости верхней части тела или травме плеча; после падения исключите травму до перемещения.",
+        "uz-Latn": "Avval to'shaklarda terapevt va o'rgatilgan yordam bilan mashq qiling. Aravachani yoningizga mahkamlab, uning yostig'iga oyoqlarni o'rgatilganidek qo'yib o'tiring. Bir qo'lni ramaga, boshqasini son yonida polga qo'ying; poldagi qo'l tomon egilib, qo'llar bilan itariling va dumbani o'rindiq chetiga olib chiqing. Poldagi qo'lni ramaga o'tkazib, qo'llarni sondan oldinda tutgan holda ko'tarilib orqaga suriling. Yostiqni qaytarish uchun xavfsiz ko'chishni tashkil qilib, terini tekshiring. Gavda yuqori qismi kuchsiz yoki yelka jarohati bo'lsa bajarmang; yiqilgach ko'chishdan oldin jarohat yo'qligini tekshiring.",
+        "uz-Cyrl": "Аввал тўшакларда терапевт ва ўргатилган ёрдам билан машқ қилинг. Аравачани ёнингизга маҳкамлаб, унинг ёстиғига оёқларни ўргатилганидек қўйиб ўтиринг. Бир қўлни рамага, бошқасини сон ёнида полга қўйинг; полдаги қўл томон эгилиб, қўллар билан итарилинг ва думбани ўриндиқ четига олиб чиқинг. Полдаги қўлни рамага ўтказиб, қўлларни сондан олдинда тутган ҳолда кўтарилиб орқага сурилинг. Ёстиқни қайтариш учун хавфсиз кўчишни ташкил қилиб, терини текширинг. Гавда юқори қисми кучсиз ёки елка жароҳати бўлса бажарманг; йиқилгач кўчишдан олдин жароҳат йўқлигини текширинг."
+      }
+    },
+    {
+      "exercise_id": "SPINCORDINJU_008",
+      "canonical_name": "SCI Wheelchair Propulsion",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2370,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Imported identity reconciled to native procedure NEURO_SCI_UL_WC_PROP_001; same movement and safety scope, distinct ID retained.",
+          "generated_plan_histories_used": false
+        },
+        "procedural_sources": [
+          {
+            "path": "app/services/registries/neuro_registry.py",
+            "line": 1319,
+            "exercise_id": "NEURO_SCI_UL_WC_PROP_001",
+            "precautions": [
+              "Proper technique essential",
+              "Prevent shoulder overuse"
+            ],
+            "contraindications": [
+              "Shoulder injury",
+              "Unstable spine"
+            ]
+          }
+        ],
+        "external_support": [
+          {
+            "url": "https://pva.org/wp-content/uploads/2021/09/cpg_upperlimb.pdf",
+            "supports": "Imported identity reconciled to native procedure NEURO_SCI_UL_WC_PROP_001; same movement and safety scope, distinct ID retained.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Use the fitted manual wheelchair on a clear level surface after propulsion training. Apply smooth controlled pushes to the hand rims, allowing recovery between strokes rather than rapid forceful pushes. Keep the technique and seating position taught to reduce shoulder strain, and practise turning and stopping at a manageable speed. Rest for arm fatigue and stop for shoulder pain. Do not train with shoulder injury or an unstable spine.",
+        "canonical_english_before_localization": "Use the fitted manual wheelchair on a clear level surface after propulsion training. Apply smooth controlled pushes to the hand rims, allowing recovery between strokes rather than rapid forceful pushes. Keep the technique and seating position taught to reduce shoulder strain, and practise turning and stopping at a manageable speed. Rest for arm fatigue and stop for shoulder pain. Do not train with shoulder injury or an unstable spine.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "Use the fitted manual wheelchair on a clear level surface after propulsion training. Apply smooth controlled pushes to the hand rims, allowing recovery between strokes rather than rapid forceful pushes. Keep the technique and seating position taught to reduce shoulder strain, and practise turning and stopping at a manageable speed. Rest for arm fatigue and stop for shoulder pain. Do not train with shoulder injury or an unstable spine.",
+        "ru": "Используйте подобранную механическую коляску на свободной ровной поверхности после обучения движению. Плавно и контролируемо толкайте ободы, давая рукам восстановиться между толчками вместо частых резких усилий. Соблюдайте освоенную технику и посадку для уменьшения нагрузки на плечи, отрабатывайте поворот и остановку на удобной скорости. Отдыхайте при усталости рук, прекращайте при боли в плече. Не тренируйтесь при травме плеча или нестабильном позвоночнике.",
+        "uz-Latn": "Yuritishni o'rgangach, moslangan qo'l aravachasini ochiq tekis yuzada ishlating. G'ildirak gardishlarini ravon nazoratli itaring; tez kuchli itarish o'rniga urinishlar orasida qo'llarga tiklanish imkonini bering. Yelka zo'riqishini kamaytirish uchun o'rgatilgan usul va o'tirish holatini saqlang, qulay tezlikda burilish va to'xtashni mashq qiling. Qo'l charchasa dam oling, yelka og'risa to'xtang. Yelka shikasti yoki beqaror umurtqada mashq qilmang.",
+        "uz-Cyrl": "Юритишни ўргангач, мосланган қўл аравачасини очиқ текис юзада ишлатинг. Ғилдирак гардишларини равон назоратли итаринг; тез кучли итариш ўрнига уринишлар орасида қўлларга тикланиш имконини беринг. Елка зўриқишини камайтириш учун ўргатилган усул ва ўтириш ҳолатини сақланг, қулай тезликда бурилиш ва тўхташни машқ қилинг. Қўл чарчаса дам олинг, елка оғриса тўхтанг. Елка шикасти ёки беқарор умуртқада машқ қилманг."
+      }
+    },
+    {
+      "exercise_id": "SPINCORDINJU_011",
+      "canonical_name": "SCI Car Transfer",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2373,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Imported identity reconciled to native procedure NEURO_SCI_TRANS_CAR_001; same movement and safety scope, distinct ID retained.",
+          "generated_plan_histories_used": false
+        },
+        "procedural_sources": [
+          {
+            "path": "app/services/registries/neuro_registry.py",
+            "line": 1764,
+            "exercise_id": "NEURO_SCI_TRANS_CAR_001",
+            "precautions": [
+              "Practice technique",
+              "Use adaptive equipment"
+            ],
+            "contraindications": [
+              "Poor sitting balance",
+              "Severe spasticity"
+            ]
+          }
+        ],
+        "external_support": [
+          {
+            "url": "https://www.uhn.ca/TorontoRehab/Spinal-Cord-Rehab/Spinal-Cord-Essentials/Documents/Mobility/SCE2-Ma3-Car-Transfer-With-Assistance.pdf",
+            "supports": "Imported identity reconciled to native procedure NEURO_SCI_TRANS_CAR_001; same movement and safety scope, distinct ID retained.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Practise with your therapist and trained helper. Bring the wheelchair close to the car seat at a slight angle, lock brakes and remove the near armrest and footrest. Move the car seat back. If prescribed, secure a transfer board with adequate support on both seats. Lean forwards with the head away from the car and use coordinated small lifts with the helper to move the hips across. Once stable on the car seat, bring the legs in with assistance and remove the board. Do not perform with poor sitting balance or severe spasticity.",
+        "canonical_english_before_localization": "Practise with your therapist and trained helper. Bring the wheelchair close to the car seat at a slight angle, lock brakes and remove the near armrest and footrest. Move the car seat back. If prescribed, secure a transfer board with adequate support on both seats. Lean forwards with the head away from the car and use coordinated small lifts with the helper to move the hips across. Once stable on the car seat, bring the legs in with assistance and remove the board. Do not perform with poor sitting balance or severe spasticity.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "Practise with your therapist and trained helper. Bring the wheelchair close to the car seat at a slight angle, lock brakes and remove the near armrest and footrest. Move the car seat back. If prescribed, secure a transfer board with adequate support on both seats. Lean forwards with the head away from the car and use coordinated small lifts with the helper to move the hips across. Once stable on the car seat, bring the legs in with assistance and remove the board. Do not perform with poor sitting balance or severe spasticity.",
+        "ru": "Практикуйте с терапевтом и обученным помощником. Подведите коляску близко к сиденью автомобиля под небольшим углом, включите тормоза и уберите ближние подлокотник и подножку. Отодвиньте сиденье автомобиля назад. Если назначено, надёжно положите доску с достаточной опорой на оба сиденья. Наклонитесь вперёд, направляя голову от автомобиля, и согласованными небольшими приподниманиями с помощником переместите таз. Устойчиво сев, занесите ноги с помощью и уберите доску. Не выполняйте при плохом равновесии сидя или выраженной спастичности.",
+        "uz-Latn": "Terapevt va o'rgatilgan yordamchi bilan mashq qiling. Aravachani avtomobil o'rindig'iga kichik burchakda yaqinlashtirib, tormozini yoqing, yaqin qo'l va oyoq tayanchlarini oling. Avtomobil o'rindig'ini orqaga suring. Buyurilsa, ko'chirish taxtasini ikkala o'rindiqqa yetarli tayangan holda mahkamlang. Boshni avtomobildan teskari tomonga qaratib oldinga egiling, yordamchi bilan uyg'un kichik ko'tarilishlarda dumbani o'tkazing. O'rindiqda barqarorlashgach yordam bilan oyoqlarni ichkariga olib, taxtani oling. O'tirish muvozanati yomon yoki kuchli spastiklikda bajarmang.",
+        "uz-Cyrl": "Терапевт ва ўргатилган ёрдамчи билан машқ қилинг. Аравачани автомобил ўриндиғига кичик бурчакда яқинлаштириб, тормозини ёқинг, яқин қўл ва оёқ таянчларини олинг. Автомобил ўриндиғини орқага суринг. Буюрилса, кўчириш тахтасини иккала ўриндиққа етарли таянган ҳолда маҳкамланг. Бошни автомобилдан тескари томонга қаратиб олдинга эгилинг, ёрдамчи билан уйғун кичик кўтарилишларда думбани ўтказинг. Ўриндиқда барқарорлашгач ёрдам билан оёқларни ичкарига олиб, тахтани олинг. Ўтириш мувозанати ёмон ёки кучли спастикликда бажарманг."
+      }
+    },
+    {
+      "exercise_id": "SPINCORDINJU_012",
+      "canonical_name": "SCI Standing Frame Training",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2374,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Imported identity reconciled to native procedure NEURO_SCI_LL_STAND_FRAME_001; same movement and safety scope, distinct ID retained.",
+          "generated_plan_histories_used": false
+        },
+        "procedural_sources": [
+          {
+            "path": "app/services/registries/neuro_registry.py",
+            "line": 1457,
+            "exercise_id": "NEURO_SCI_LL_STAND_FRAME_001",
+            "precautions": [
+              "Gradual increase in time",
+              "Monitor blood pressure"
+            ],
+            "contraindications": [
+              "Severe orthostatic hypotension",
+              "Lower limb fractures"
+            ]
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Have trained staff fit the standing frame supports and secure your feet, knees and trunk as individually prescribed. Raise toward the selected standing angle gradually while staff monitor blood pressure, skin pressure and symptoms. Stay only for the prescribed duration, then return down in a controlled way; extend time only as directed. Stop and lower safely for dizziness, faintness or pain. Do not use with severe orthostatic hypotension or lower-limb fractures.",
+        "canonical_english_before_localization": "Have trained staff fit the standing frame supports and secure your feet, knees and trunk as individually prescribed. Raise toward the selected standing angle gradually while staff monitor blood pressure, skin pressure and symptoms. Stay only for the prescribed duration, then return down in a controlled way; extend time only as directed. Stop and lower safely for dizziness, faintness or pain. Do not use with severe orthostatic hypotension or lower-limb fractures.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "Have trained staff fit the standing frame supports and secure your feet, knees and trunk as individually prescribed. Raise toward the selected standing angle gradually while staff monitor blood pressure, skin pressure and symptoms. Stay only for the prescribed duration, then return down in a controlled way; extend time only as directed. Stop and lower safely for dizziness, faintness or pain. Do not use with severe orthostatic hypotension or lower-limb fractures.",
+        "ru": "Обученный персонал настраивает опоры вертикализатора и фиксирует стопы, колени и туловище по индивидуальному назначению. Поднимайтесь к выбранному углу постепенно, пока персонал контролирует давление, давление на кожу и симптомы. Оставайтесь только назначенное время, затем контролируемо опускайтесь; увеличивайте время лишь по указанию. При головокружении, предобмороке или боли остановитесь и безопасно опуститесь. Не применяйте при выраженной ортостатической гипотензии или переломах нижних конечностей.",
+        "uz-Latn": "O'rgatilgan xodimlar tik turish ramasi tayanchlarini moslab, panja, tizza va gavdani individual ko'rsatma bo'yicha mahkamlasin. Xodimlar qon bosimi, teriga bosim va alomatlarni kuzatganda tanlangan tik turish burchagiga asta ko'tariling. Faqat belgilangan vaqt qolib, keyin nazoratli tushiring; vaqtni faqat ko'rsatma bo'yicha uzaytiring. Bosh aylanishi, hush ketayotgandek bo'lish yoki og'riqda to'xtab xavfsiz tushiring. Kuchli ortostatik gipotenziya yoki oyoq sinishlarida qo'llamang.",
+        "uz-Cyrl": "Ўргатилган ходимлар тик туриш рамаси таянчларини мослаб, панжа, тизза ва гавдани индивидуал кўрсатма бўйича маҳкамласин. Ходимлар қон босими, терига босим ва аломатларни кузатганда танланган тик туриш бурчагига аста кўтарилинг. Фақат белгиланган вақт қолиб, кейин назоратли туширинг; вақтни фақат кўрсатма бўйича узайтиринг. Бош айланиши, ҳуш кетаётгандек бўлиш ёки оғриқда тўхтаб хавфсиз туширинг. Кучли ортостатик гипотензия ёки оёқ синишларида қўлламанг."
+      }
+    },
+    {
+      "exercise_id": "SPINCORDINJU_013",
+      "canonical_name": "SCI Upper Limb Strengthening",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2375,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Imported identity reconciled to native procedure SCI_UE_PRT_001; same movement and safety scope, distinct ID retained.",
+          "generated_plan_histories_used": false
+        },
+        "procedural_sources": [
+          {
+            "path": "app/services/registries/neuro_registry.py",
+            "line": 3377,
+            "exercise_id": "SCI_UE_PRT_001",
+            "precautions": [
+              "Monitor for autonomic dysreflexia (T6 and above)",
+              "Proper positioning",
+              "Shoulder protection"
+            ],
+            "contraindications": [
+              "Unstable spine",
+              "Acute autonomic dysreflexia"
+            ]
+          }
+        ],
+        "external_support": [
+          {
+            "url": "https://pva.org/wp-content/uploads/2021/09/cpg_upperlimb.pdf",
+            "supports": "Imported identity reconciled to native procedure SCI_UE_PRT_001; same movement and safety scope, distinct ID retained.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Use the supported position and shoulder-safe arm movement demonstrated by your therapist with the prescribed resistance. Keep the shoulder controlled and increase load only after review. Do not train with an unstable spine or acute autonomic dysreflexia; stop immediately and follow your emergency plan for symptoms of dysreflexia, especially with an injury at or above T6.",
+        "canonical_english_before_localization": "Use the supported position and shoulder-safe arm movement demonstrated by your therapist with the prescribed resistance. Keep the shoulder controlled and increase load only after review. Do not train with an unstable spine or acute autonomic dysreflexia; stop immediately and follow your emergency plan for symptoms of dysreflexia, especially with an injury at or above T6.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "Use the supported position and shoulder-safe arm movement demonstrated by your therapist with the prescribed resistance. Keep the shoulder controlled and increase load only after review. Do not train with an unstable spine or acute autonomic dysreflexia; stop immediately and follow your emergency plan for symptoms of dysreflexia, especially with an injury at or above T6.",
+        "ru": "Используйте показанные терапевтом положение с опорой и безопасное для плеча движение руки с назначенным сопротивлением. Контролируйте плечо и увеличивайте нагрузку только после оценки. Не тренируйтесь при нестабильном позвоночнике или острой автономной дисрефлексии; при её симптомах немедленно остановитесь и следуйте экстренному плану, особенно при травме на уровне T6 или выше.",
+        "uz-Latn": "Terapevt ko‘rsatgan tayanchli holat va yelkaga xavfsiz qo‘l harakatini belgilangan qarshilikda bajaring. Yelkani nazorat qilib, yukni faqat baholashdan keyin oshiring. Umurtqa beqarorligi yoki o‘tkir avtonom disrefleksiyada mashq qilmang; uning alomatlarida, ayniqsa T6 yoki undan yuqori jarohatda, darhol to‘xtab shoshilinch rejangizga amal qiling.",
+        "uz-Cyrl": "Терапевт кўрсатган таянчли ҳолат ва елкага хавфсиз қўл ҳаракатини белгиланган қаршиликда бажаринг. Елкани назорат қилиб, юкни фақат баҳолашдан кейин оширинг. Умуртқа беқарорлиги ёки ўткир автоном дисрефлексияда машқ қилманг; унинг аломатларида, айниқса Т6 ёки ундан юқори жароҳатда, дарҳол тўхтаб шошилинч режангизга амал қилинг."
+      }
+    },
+    {
+      "exercise_id": "SPINCORDINJU_001",
+      "canonical_name": "SCI Bed Mobility Rolling",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2363,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Side-rolling component of spinally protected bed mobility, individualized support for SCI motor impairment.",
+          "generated_plan_histories_used": false
+        },
+        "external_support": [
+          {
+            "url": "https://www.hey.nhs.uk/patient-leaflet/guide-wearing-aspen-cto/",
+            "supports": "Side-rolling component of spinally protected bed mobility, individualized support for SCI motor impairment.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Practise only after the spinal team clears bed movement and teaches your assisted rolling method. Arrange the arms and legs as shown, then turn onto your side with shoulders and pelvis moving together while the helper supports parts you cannot control. Keep the prescribed brace and spinal precautions. Do not pull on an arm or twist the trunk; stop for new pain or neurological symptoms.",
+        "canonical_english_before_localization": "Practise only after the spinal team clears bed movement and teaches your assisted rolling method. Arrange the arms and legs as shown, then turn onto your side with shoulders and pelvis moving together while the helper supports parts you cannot control. Keep the prescribed brace and spinal precautions. Do not pull on an arm or twist the trunk; stop for new pain or neurological symptoms.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "Practise only after the spinal team clears bed movement and teaches your assisted rolling method. Arrange the arms and legs as shown, then turn onto your side with shoulders and pelvis moving together while the helper supports parts you cannot control. Keep the prescribed brace and spinal precautions. Do not pull on an arm or twist the trunk; stop for new pain or neurological symptoms.",
+        "ru": "Практикуйте только после разрешения спинальной команды и обучения вашему способу поворота с помощью. Расположите руки и ноги как показано, затем повернитесь на бок, плечи и таз движутся вместе, помощник поддерживает неконтролируемые части тела. Соблюдайте назначенный ортез и ограничения позвоночника. Не тяните за руку и не скручивайте туловище; прекратите при новой боли или неврологических симптомах.",
+        "uz-Latn": "Faqat umurtqa jamoasi yotoq harakatiga ruxsat berib, yordamli ag'darilish usulingizni o'rgatgach mashq qiling. Qo'l-oyoqlarni ko'rsatilgandek joylab, yelka va tosni birga yonboshga buring; yordamchi nazorat qila olmaydigan qismlarni tutsin. Belgilangan ortez va umurtqa cheklovlariga amal qiling. Qo'ldan tortmang yoki gavdani burab yubormang; yangi og'riq yoki nevrologik belgida to'xtang.",
+        "uz-Cyrl": "Фақат умуртқа жамоаси ётоқ ҳаракатига рухсат бериб, ёрдамли ағдарилиш усулингизни ўргатгач машқ қилинг. Қўл-оёқларни кўрсатилгандек жойлаб, елка ва тосни бирга ёнбошга буринг; ёрдамчи назорат қила олмайдиган қисмларни тутсин. Белгиланган ортез ва умуртқа чекловларига амал қилинг. Қўлдан тортманг ёки гавдани бураб юборманг; янги оғриқ ёки неврологик белгида тўхтанг."
+      }
+    },
+    {
+      "exercise_id": "SPINCORDINJU_002",
+      "canonical_name": "SCI Supine-to-Sit Transfer",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2364,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Assessed side-lying to edge sitting, with assisted legs and upper-body support adapted to SCI level.",
+          "generated_plan_histories_used": false
+        },
+        "external_support": [
+          {
+            "url": "https://www.hey.nhs.uk/patient-leaflet/guide-wearing-aspen-cto/",
+            "supports": "Assessed side-lying to edge sitting, with assisted legs and upper-body support adapted to SCI level.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "After your therapist confirms this method is suitable, roll onto your side with the prescribed assistance. Bring the legs over the bed edge with help as needed while pushing through the arms to raise the trunk; the helper supports movement you cannot perform. Sit with feet and trunk supported and pause to check dizziness. Follow spinal and brace restrictions and do not attempt this alone before clearance.",
+        "canonical_english_before_localization": "After your therapist confirms this method is suitable, roll onto your side with the prescribed assistance. Bring the legs over the bed edge with help as needed while pushing through the arms to raise the trunk; the helper supports movement you cannot perform. Sit with feet and trunk supported and pause to check dizziness. Follow spinal and brace restrictions and do not attempt this alone before clearance.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "After your therapist confirms this method is suitable, roll onto your side with the prescribed assistance. Bring the legs over the bed edge with help as needed while pushing through the arms to raise the trunk; the helper supports movement you cannot perform. Sit with feet and trunk supported and pause to check dizziness. Follow spinal and brace restrictions and do not attempt this alone before clearance.",
+        "ru": "После подтверждения пригодности метода повернитесь на бок с назначенной помощью. Перенесите ноги за край кровати с нужной помощью и оттолкнитесь руками для подъёма туловища; помощник поддерживает недоступные движения. Сядьте с опорой стоп и туловища, сделайте паузу для оценки головокружения. Соблюдайте ограничения позвоночника и ортеза, до разрешения самостоятельно не выполняйте.",
+        "uz-Latn": "Terapevt usul mosligini tasdiqlagach, belgilangan yordam bilan yonboshga ag'dariling. Oyoqlarni kerakli yordam bilan karavot chetidan tushirib, gavdani ko'tarish uchun qo'llar bilan itariling; yordamchi bajara olmaydigan harakatni tutsin. Oyoq va gavda tayanchi bilan o'tirib, bosh aylanishini tekshirish uchun kuting. Umurtqa va ortez cheklovlariga amal qiling, ruxsatgacha yolg'iz urinmang.",
+        "uz-Cyrl": "Терапевт усул мослигини тасдиқлагач, белгиланган ёрдам билан ёнбошга ағдарилинг. Оёқларни керакли ёрдам билан каравот четидан тушириб, гавдани кўтариш учун қўллар билан итарилинг; ёрдамчи бажара олмайдиган ҳаракатни тутсин. Оёқ ва гавда таянчи билан ўтириб, бош айланишини текшириш учун кутинг. Умуртқа ва ортез чекловларига амал қилинг, рухсатгача ёлғиз уринманг."
+      }
+    },
+    {
+      "exercise_id": "SPINCORDINJU_005",
+      "canonical_name": "SCI Pressure Relief Training",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2367,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Individually selected pressure relief using supported lean or prescribed tilt; schedule individualized.",
+          "generated_plan_histories_used": false
+        },
+        "external_support": [
+          {
+            "url": "https://msktc.org/sci/factsheets/how-do-pressure-reliefs-weight-shifts",
+            "supports": "Individually selected pressure relief using supported lean or prescribed tilt; schedule individualized.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Use the pressure-relief method selected for your strength, balance and wheelchair. With brakes on, lean sideways onto the approved support far enough to unload one buttock, then return safely and repeat on the other side; use prescribed tilt instead if leaning is unsafe. Follow your individual hold time and schedule. Check skin and do not rely on pain to tell you when pressure is excessive.",
+        "canonical_english_before_localization": "Use the pressure-relief method selected for your strength, balance and wheelchair. With brakes on, lean sideways onto the approved support far enough to unload one buttock, then return safely and repeat on the other side; use prescribed tilt instead if leaning is unsafe. Follow your individual hold time and schedule. Check skin and do not rely on pain to tell you when pressure is excessive.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "Use the pressure-relief method selected for your strength, balance and wheelchair. With brakes on, lean sideways onto the approved support far enough to unload one buttock, then return safely and repeat on the other side; use prescribed tilt instead if leaning is unsafe. Follow your individual hold time and schedule. Check skin and do not rely on pain to tell you when pressure is excessive.",
+        "ru": "Используйте разгрузку, выбранную по силе, равновесию и коляске. С включёнными тормозами наклонитесь в сторону на разрешённую опору, чтобы разгрузить одну ягодицу, безопасно вернитесь и повторите с другой стороны; если наклон небезопасен, используйте назначенный наклон кресла. Соблюдайте личную длительность и график. Осматривайте кожу, не полагайтесь на боль как сигнал чрезмерного давления.",
+        "uz-Latn": "Kuch, muvozanat va aravachangizga mos tanlangan bosimdan bo'shatish usulidan foydalaning. Tormoz yoqilganda tasdiqlangan tayanchga yonboshlab, bir dumba bosimini oling, xavfsiz qaytib ikkinchi tomonda takrorlang; egilish xavfli bo'lsa belgilangan kreslo qiyaligidan foydalaning. Shaxsiy tutish vaqti va jadvalga amal qiling. Terini tekshiring, ortiqcha bosimni bilishda og'riqqagina tayanmang.",
+        "uz-Cyrl": "Куч, мувозанат ва аравачангизга мос танланган босимдан бўшатиш усулидан фойдаланинг. Тормоз ёқилганда тасдиқланган таянчга ёнбошлаб, бир думба босимини олинг, хавфсиз қайтиб иккинчи томонда такрорланг; эгилиш хавфли бўлса белгиланган кресло қиялигидан фойдаланинг. Шахсий тутиш вақти ва жадвалга амал қилинг. Терини текширинг, ортиқча босимни билишда оғриққагина таянманг."
+      }
+    },
+    {
+      "exercise_id": "SPINCORDINJU_009",
+      "canonical_name": "SCI Wheelchair Wheelie",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2371,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Stationary wheelie is advanced trained skill with spotter and individual chair setup; no unsupported trial.",
+          "generated_plan_histories_used": false
+        },
+        "procedural_sources": [
+          {
+            "path": "app/services/registries/neuro_registry.py",
+            "line": 3502,
+            "exercise_id": "SCI_WHEELCHAIR_SKILLS_001",
+            "precautions": [
+              "Appropriate wheelchair fit",
+              "Spotter for advanced skills"
+            ],
+            "contraindications": [
+              "Unstable spine",
+              "Pressure injuries"
+            ]
+          }
+        ],
+        "external_support": [
+          {
+            "url": "https://www.neuropt.org/docs/default-source/sci-sig/fact-sheets/manual-wheelchair-skills--performing-a-wheelchair-wheelie.pdf?sfvrsn=35875343_2",
+            "supports": "Stationary wheelie is advanced trained skill with spotter and individual chair setup; no unsupported trial.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Practise only with a wheelchair-skills therapist and trained spotter on a clear level surface after chair setup is checked. From the taught rearward hand-rim position, make the controlled forward push that raises the front casters while the rear wheels stay down. Use small rim corrections to balance and lower the casters as taught. Do not throw the trunk backward or practise alone; do not train with an unstable spine or pressure injury.",
+        "canonical_english_before_localization": "Practise only with a wheelchair-skills therapist and trained spotter on a clear level surface after chair setup is checked. From the taught rearward hand-rim position, make the controlled forward push that raises the front casters while the rear wheels stay down. Use small rim corrections to balance and lower the casters as taught. Do not throw the trunk backward or practise alone; do not train with an unstable spine or pressure injury.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "Practise only with a wheelchair-skills therapist and trained spotter on a clear level surface after chair setup is checked. From the taught rearward hand-rim position, make the controlled forward push that raises the front casters while the rear wheels stay down. Use small rim corrections to balance and lower the casters as taught. Do not throw the trunk backward or practise alone; do not train with an unstable spine or pressure injury.",
+        "ru": "Практикуйте только с терапевтом по навыкам коляски и обученным страхующим на свободной ровной поверхности после проверки коляски. Из обученного заднего положения рук на ободах сделайте контролируемый толчок вперёд для подъёма передних колёс, задние остаются на земле. Малыми коррекциями ободов удерживайте баланс и опускайте колёса как обучили. Не бросайте туловище назад и не практикуйте один; при нестабильном позвоночнике или пролежне не тренируйтесь.",
+        "uz-Latn": "Faqat aravacha ko'nikmalari terapevti va o'rgatilgan himoyachi bilan, aravacha tekshirilgach ochiq tekis yuzada mashq qiling. Qo'llarning gardishdagi o'rgatilgan orqa holatidan nazoratli oldinga itarib, old g'ildiraklarni ko'taring, orqa g'ildiraklar yerda qolsin. Gardishni kichik tuzatib muvozanatni saqlang va o'rgatilgandek tushiring. Gavdani orqaga otmang yoki yolg'iz mashq qilmang; beqaror umurtqa yoki bosim yarasida bajarmang.",
+        "uz-Cyrl": "Фақат аравача кўникмалари терапевти ва ўргатилган ҳимоячи билан, аравача текширилгач очиқ текис юзада машқ қилинг. Қўлларнинг гардишдаги ўргатилган орқа ҳолатидан назоратли олдинга итариб, олд ғилдиракларни кўтаринг, орқа ғилдираклар ерда қолсин. Гардишни кичик тузатиб мувозанатни сақланг ва ўргатилгандек туширинг. Гавдани орқага отманг ёки ёлғиз машқ қилманг; беқарор умуртқа ёки босим ярасида бажарманг."
+      }
+    },
+    {
+      "exercise_id": "SPINCORDINJU_010",
+      "canonical_name": "SCI Curb Negotiation",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2372,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Caregiver-assisted curb variant selected explicitly; trained caregiver controls chair, upward forward and downward backward.",
+          "generated_plan_histories_used": false
+        },
+        "procedural_sources": [
+          {
+            "path": "app/services/registries/neuro_registry.py",
+            "line": 3502,
+            "exercise_id": "SCI_WHEELCHAIR_SKILLS_001",
+            "precautions": [
+              "Appropriate wheelchair fit",
+              "Spotter for advanced skills"
+            ],
+            "contraindications": [
+              "Unstable spine",
+              "Pressure injuries"
+            ]
+          }
+        ],
+        "external_support": [
+          {
+            "url": "https://www.neuropt.org/docs/default-source/sci-sig/fact-sheets/manual-wheelchair-skills--navigating-curbs-dependently.pdf?sfvrsn=34875343_2",
+            "supports": "Caregiver-assisted curb variant selected explicitly; trained caregiver controls chair, upward forward and downward backward.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Use the caregiver-assisted method only after both of you are trained and the curb and chair are suitable. To go up, face the curb while the caregiver tips the casters clear, places them safely on top and rolls the rear wheels up. To go down, the caregiver controls the rear wheels backward down first, then clears and lowers the casters. Keep hands and feet protected; do not attempt alone or use this method on stairs.",
+        "canonical_english_before_localization": "Use the caregiver-assisted method only after both of you are trained and the curb and chair are suitable. To go up, face the curb while the caregiver tips the casters clear, places them safely on top and rolls the rear wheels up. To go down, the caregiver controls the rear wheels backward down first, then clears and lowers the casters. Keep hands and feet protected; do not attempt alone or use this method on stairs.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "Use the caregiver-assisted method only after both of you are trained and the curb and chair are suitable. To go up, face the curb while the caregiver tips the casters clear, places them safely on top and rolls the rear wheels up. To go down, the caregiver controls the rear wheels backward down first, then clears and lowers the casters. Keep hands and feet protected; do not attempt alone or use this method on stairs.",
+        "ru": "Используйте вариант с помощником только после обучения обоих и проверки бордюра и коляски. Для подъёма встаньте лицом к бордюру; помощник приподнимает передние колёса, ставит их надёжно наверх и вкатывает задние. Для спуска помощник сначала контролируемо опускает задние колёса задним ходом, затем выводит и опускает передние. Берегите руки и стопы; не выполняйте один и не используйте на лестницах.",
+        "uz-Latn": "Yordamchili usulni faqat ikkingiz ham o'rgangach, bordyur va aravacha mos bo'lsa ishlating. Chiqishda bordyurga qarang: yordamchi old g'ildiraklarni ko'tarib, ustiga xavfsiz qo'yadi va orqa g'ildiraklarni chiqaradi. Tushishda yordamchi avval orqa g'ildiraklarni orqaga nazorat bilan tushiradi, keyin old g'ildiraklarni chetdan o'tkazib qo'ndiradi. Qo'l-oyoqlarni asrang; yolg'iz urinmang yoki usulni zinada ishlatmang.",
+        "uz-Cyrl": "Ёрдамчили усулни фақат иккингиз ҳам ўргангач, бордюр ва аравача мос бўлса ишлатинг. Чиқишда бордюрга қаранг: ёрдамчи олд ғилдиракларни кўтариб, устига хавфсиз қўяди ва орқа ғилдиракларни чиқаради. Тушишда ёрдамчи аввал орқа ғилдиракларни орқага назорат билан туширади, кейин олд ғилдиракларни четдан ўтказиб қўндиради. Қўл-оёқларни асранг; ёлғиз уринманг ёки усулни зинада ишлатманг."
+      }
+    }
+  ]
+}

@@ -1,0 +1,511 @@
+{
+ "area": "jobs+recovery",
+ "branch": "fix/ledger-jobs",
+ "base": "1005a07",
+ "resolutions": [
+  {
+   "ids": [
+    "N3"
+   ],
+   "status": "ELIMINATED",
+   "root": "app/core/request_context.py:11-23 valid_request_id (hyphenated UUID only) applied to job ids that job_repo.py:486 mints as uuid4().hex",
+   "fix_commit": "25078e6",
+   "test": "tests/features/plan_generation/jobs/test_generation_logs_carry_the_job_id.py",
+   "fail_before": "sources at 1005a07 (scratchpad/fb.sh), same test: 1 failed, 1 passed (job id bound as '')",
+   "pass_after": "2 passed",
+   "note": "valid_job_id accepts both UUID spellings, refuses free text."
+  },
+  {
+   "ids": [
+    "A05-3"
+   ],
+   "status": "ELIMINATED",
+   "root": "app/features/plan_generation/infrastructure/stage_timeline.py:61-63 terminal set lacked approving/approved/rejected",
+   "fix_commit": "3c8bb5f",
+   "test": "tests/unit/test_a_running_generation_can_state_its_own_stage_times.py::test_a_reviewed_job_stops_the_clock_too",
+   "fail_before": "sources at 1005a07 (scratchpad/fb.sh), same test: 1 failed, 10 passed",
+   "pass_after": "11 passed; poll/timeline suites 81 passed",
+   "note": "Finished = any status other than queued/running."
+  },
+  {
+   "ids": [
+    "HX R6-02"
+   ],
+   "status": "ELIMINATED",
+   "root": "app/features/plan_generation/jobs/worker.py _heartbeat_loop (old :1090): lost ownership cancelled the owner task mid-request",
+   "fix_commit": "a59e6b7",
+   "test": "tests/features/plan_generation/jobs/test_a_lost_lease_never_buys_or_aborts_paid_work.py::test_a_lease_lost_mid_call_lets_the_paid_request_land_and_buys_no_other",
+   "fail_before": "sources at 1005a07 (scratchpad/fb.sh), same test: 1 failed, 2 passed (call row 'cancelled', receipt lost)",
+   "pass_after": "3 passed (row 'completed' with usage, finalised by the reservation holder; second request refused by the claim fence)",
+   "note": "call_recorder counts requests on the wire per job (calls_in_flight); the heartbeat lets them land; the next reservation stops the run. No-request-in-flight displacement still cancels at once."
+  },
+  {
+   "ids": [
+    "HX C-C2 Gap1"
+   ],
+   "status": "ELIMINATED",
+   "root": "worker.py report()/_heartbeat_loop swallow DB errors (deliberate: a blip must not kill paid work); the spend bound is call_recorder._insert_pending claim_is_current(exclusive=True)",
+   "fix_commit": "a59e6b7",
+   "test": "tests/features/plan_generation/jobs/test_a_lost_lease_never_buys_or_aborts_paid_work.py::test_a_displaced_run_whose_progress_write_fails_dispatches_nothing; tests/unit/test_agentD_recovery_invariants.py::test_a4_*, test_a5_*",
+   "fail_before": "mutation: reservation fence removed (elif False) -> 1 failed (displaced run dispatched)",
+   "pass_after": "1 passed; agentD 17 passed",
+   "note": "The fence predates baseline 6a240767, so no pre-fix engine without it exists; fail-before is the fence-removal mutation. agentD a4/a5 rewritten from 'defect pinned' to the invariant."
+  },
+  {
+   "ids": [
+    "HX C-C8(c)"
+   ],
+   "status": "ELIMINATED",
+   "root": "tests/unit/test_agentD_recovery_invariants.py db fixture lacked the notifications table mark_succeeded writes (test-isolation root of V2-T8)",
+   "fix_commit": "a59e6b7",
+   "test": "tests/unit/test_agentD_recovery_invariants.py::test_a2_the_fence_is_a_process_id_so_a_same_process_reclaim_passes_it",
+   "fail_before": "1005a07 run alone: 0 passed, 1 failed (no such table: notifications)",
+   "pass_after": "run alone: 1 passed",
+   "note": "In-run fence is the claim's attempt number (test_a_displaced_claim_writes_nothing); outside a run the process id, by design."
+  },
+  {
+   "ids": [
+    "OM-12",
+    "A05-2"
+   ],
+   "status": "ELIMINATED",
+   "root": "app/features/plan_generation/jobs/recovery.py _force_fail (old :449-477) updated by id only",
+   "fix_commit": "043716a",
+   "test": "tests/features/plan_generation/jobs/test_recovery_is_guarded_isolated_and_audited.py::test_force_fail_never_overwrites_what_an_owner_did_after_the_requeue",
+   "fail_before": "sources at 1005a07 (scratchpad/fb.sh), same test: 6 failed (whole file)",
+   "pass_after": "6 passed",
+   "note": "Guard: status queued AND worker_id IS NULL; returns whether it applied."
+  },
+  {
+   "ids": [
+    "OM-10",
+    "C6-8"
+   ],
+   "status": "ELIMINATED",
+   "root": "job_repo.py mark_failed had no landed re-read after a lost commit ack; recovery.py exhausted/unschedulable paths and worker CANDIDATE_JOB_BUDGET_EXHAUSTED path wrote no ai_audit_logs row",
+   "fix_commit": "043716a",
+   "test": "tests/features/plan_generation/jobs/test_recovery_is_guarded_isolated_and_audited.py (landed, exhausted orphan, budget exhausted)",
+   "fail_before": "sources at 1005a07 (scratchpad/fb.sh), same test: failed",
+   "pass_after": "passed",
+   "note": "PROCESS_RESTART and CANDIDATE_JOB_BUDGET_EXHAUSTED now leave generation_failed audit rows; mark_failed returns True for its own landed commit."
+  },
+  {
+   "ids": [
+    "OM-11",
+    "C6-4"
+   ],
+   "status": "ELIMINATED",
+   "root": "recovery.py recover_stuck_approvals loaded whole rows (old :547-552, 601) and one raise stopped the sweep; worker._sweep_stuck_jobs ran the notice reconcile after it unguarded",
+   "fix_commit": "043716a",
+   "test": "tests/features/plan_generation/jobs/test_recovery_is_guarded_isolated_and_audited.py (unreadable approving row; failing approval repair)",
+   "fail_before": "sources at 1005a07 (scratchpad/fb.sh), same test: failed (ValueError escaped; reconcile never ran)",
+   "pass_after": "passed",
+   "note": "Per-row decision on ids + decision columns; unreadable rows named in result.unreadable."
+  },
+  {
+   "ids": [
+    "OM-9",
+    "C6-9"
+   ],
+   "status": "ELIMINATED",
+   "root": "worker.py _run_job_inner cancelled the heartbeat before bookkeeping (old :1864-1878, 1936-1941); recover_orphaned_jobs re-queued the finished job",
+   "fix_commit": "05329ff",
+   "test": "tests/features/plan_generation/jobs/test_the_lease_covers_the_bookkeeping.py",
+   "fail_before": "1005a07 worker: 1 failed (sweep resumed=['slow-books'], plan discarded)",
+   "pass_after": "1 passed",
+   "note": "Bookkeeping beat (abandon_on_loss=False) keeps the lease and never cancels."
+  },
+  {
+   "ids": [
+    "OM-14"
+   ],
+   "status": "ELIMINATED",
+   "root": "worker.py terminal finally wrote usage rows once after the terminal write spent its ~65 s outage retry; nothing replayed them later",
+   "fix_commit": "06639b7",
+   "test": "tests/features/plan_generation/jobs/test_usage_lost_to_an_outage_is_replayed.py",
+   "fail_before": "sources at 1005a07 (scratchpad/fb.sh), same test: 1 failed",
+   "pass_after": "1 passed (rows rebuilt, idempotent on a second sweep)",
+   "note": "usage_reconciliation.replay_unlogged_terminal_usage on the sweep clock, 48 h window, 20 jobs/pass. The job-row summary (record_usage, claim-fenced) is not rebuilt by the sweep."
+  },
+  {
+   "ids": [
+    "UA-2",
+    "UA-4"
+   ],
+   "status": "ELIMINATED",
+   "root": "worker.py _dispatcher_loop started a new 15 s-bounded poll while an abandoned one still held its connection; Session.close ran on the event loop (heartbeat, unreadable-job path, run finally)",
+   "fix_commit": "a73df57",
+   "test": "tests/features/plan_generation/jobs/test_the_event_loop_never_waits_on_a_session.py",
+   "fail_before": "sources at 1005a07 (scratchpad/fb.sh), same test: 2 failed",
+   "pass_after": "2 passed",
+   "note": "Single-flight poll; _close_off_loop closes in the executor."
+  },
+  {
+   "ids": [
+    "C6-6",
+    "C6-7",
+    "C-C2 Gap3"
+   ],
+   "status": "ELIMINATED",
+   "root": "recovery.py docstrings described the removed startup sweep; worker.py logged every cancel as plan_v2_job_cancelled_for_shutdown",
+   "fix_commit": "a73df57",
+   "test": "tests/features/plan_generation/jobs/test_a_cancel_says_who_cancelled.py",
+   "fail_before": "sources at 1005a07 (scratchpad/fb.sh), same test: 2 failed",
+   "pass_after": "2 passed",
+   "note": "Cancel reasons: cancelled_by_request, shutdown_drain, ownership_lost, row_not_running."
+  },
+  {
+   "ids": [
+    "OM-13",
+    "HX CS-6 (CURRENT STATE)"
+   ],
+   "status": "ELIMINATED",
+   "root": "worker.py validated GeneratePlanCommand (extra=forbid, entities.py:119) only after mark_running",
+   "fix_commit": "98e5b76",
+   "test": "tests/features/plan_generation/jobs/test_a_newer_request_fails_closed_unclaimed.py",
+   "fail_before": "sources at 1005a07 (scratchpad/fb.sh), same test: 1 failed, 1 passed (claim consumed, UNEXPECTED_ERROR)",
+   "pass_after": "2 passed",
+   "note": "Owner decision CS-6 (fail closed) honoured: JOB_VERSION_UNSUPPORTED (transient) / JOB_PAYLOAD_UNREADABLE, fail_unclaimed, no claim burned."
+  },
+  {
+   "ids": [
+    "RC-4 (LLM_MAX_RETRIES, os.getenv names)",
+    "C8-6",
+    "OM-21",
+    "H2-4.2",
+    "H1-N11"
+   ],
+   "status": "ELIMINATED",
+   "root": "app/core/config.py:393-401 three retry settings read by nothing (engine and host); rate_limit_retry_provider.py:54,56 and wire_spend_budget.py:50-52 os.getenv names had no typo detection",
+   "fix_commit": "207e00e",
+   "test": "tests/features/plan_generation/test_engine_settings_are_all_read.py",
+   "fail_before": "sources at 1005a07 (scratchpad/fb.sh), same test: 3 failed",
+   "pass_after": "3 passed",
+   "note": "Unknown PLAN_V2_/PLAN_V3_/PLAN_GENERATION_ names are reported at ERROR on settings load (not refused: a refusal at boot could block a deploy over a stale harmless variable)."
+  },
+  {
+   "ids": [
+    "RC-4 (retry cooldown)",
+    "HX C-C4",
+    "D-16",
+    "A F8#12"
+   ],
+   "status": "OWNER-DECISION",
+   "root": "app/features/plan_generation/application/ports.py:687-700 CooldownGuard port and GenerationCooldownActive exist with no implementation; host rate_limit.py:222 describes a FailureCooldownGuard that does not exist",
+   "fix_commit": "",
+   "test": "",
+   "fail_before": "",
+   "pass_after": "",
+   "note": "Question: after a technical failure, a hold or a cancel, should a fresh Generate for identical input be refused (429) for N seconds? Adoption (ce7054d, test_after_a_429_...) already replays a failed/cancelled donor's completed calls, so only the failed stage is re-bought; a hold re-buys the assessment by design (the retry rule resets the layer that decided it); a success older than the 10-min replay window re-runs everything. decisions.md does not cover RC-4/C-C4."
+  },
+  {
+   "ids": [
+    "X-§M"
+   ],
+   "status": "ELIMINATED",
+   "root": "dispatch_budget.py:20 cap 6; no code refused a recheck without a repair or a repair without a verification",
+   "fix_commit": "1cec938",
+   "test": "tests/unit/test_the_logical_call_contract_is_a_code_property.py",
+   "fail_before": "sources at 1005a07 (scratchpad/fb.sh), same test: 5 failed",
+   "pass_after": "5 passed; offline replay 24 passed",
+   "note": "Owner decision X-§M/LM-1: MAX_PHYSICAL_CALLS_PER_JOB=5; call_recorder._assert_logical_call_contract inside the reservation transaction; 17 tests that pinned six updated to the decision."
+  },
+  {
+   "ids": [
+    "HX C-C2 Gap2"
+   ],
+   "status": "NOT APPLICABLE",
+   "root": "design: only DELETE /jobs/{job_id} (routes.cancel_plan_job) cancels; no route reacts to a disconnect; frontend beforeunload handlers only warn about unsaved edits",
+   "fix_commit": "9c4904b",
+   "test": "tests/features/plan_generation/jobs/test_closing_the_tab_never_cancels_a_generation.py",
+   "fail_before": "1005a07 HEAD: 2 passed (property already held); injected mutant cancel call site: 1 failed",
+   "pass_after": "2 passed",
+   "note": "Owner decision Gap2: a closed tab does not cancel. The test guards it."
+  },
+  {
+   "ids": [
+    "RC-6",
+    "D-5",
+    "TD14",
+    "CV§9G"
+   ],
+   "status": "ELIMINATED",
+   "root": "app/features/plan_generation/infrastructure/request_receipts.py:288-295 refused another doctor; routes.require_job_access scoped reads to the creating doctor",
+   "fix_commit": "55e3591, ee2751f",
+   "test": "tests/features/plan_generation/api/test_a_colleague_joins_the_running_generation.py; tests/features/plan_generation/infrastructure/test_patient_single_flight.py",
+   "fail_before": "sources at 1005a07 (scratchpad/fb.sh), same test: 3 failed, 10 passed",
+   "pass_after": "13 passed; api suite 182 passed",
+   "note": "Owner decision RC-6: colleague joins queued/running only; per-job read grant (joined_by_colleague event); cancel/retry/approve/edit stay the creator's; same-clinic and patient-assignment checks unchanged."
+  },
+  {
+   "ids": [
+    "OM-5",
+    "L-10",
+    "R1-02"
+   ],
+   "status": "ELIMINATED",
+   "root": "job_repo.py requeue_for_manual_retry (old :1682-1685) set candidate_checkpoint_json=None on CONTRACT_CHANGED; candidate_checkpoint._document refused any other contract hash",
+   "fix_commit": "26433fa",
+   "test": "tests/features/plan_generation/jobs/test_retry_resumes_from_the_checkpoint.py (re_buys_only_what_changed, re_buys_a_changed_stage, adopts_a_carried_checkpoint) ; tests/features/plan_generation/api/test_retry_route.py::test_a_contract_changed_job_is_retryable_and_its_retry_keeps_every_completed_call",
+   "fail_before": "sources at the pre-change branch HEAD (scratchpad/fb2.sh), same test: 3 failed, 47 passed",
+   "pass_after": "50 passed (+1 identity test)",
+   "note": "Owner decision OM-5: completed llm entries (keyed stage+prompt_sha) and evidence snapshots carried; registry snapshots, unfinished records and retry claims dropped; hashes re-stamped only for the same request/subject."
+  },
+  {
+   "ids": [
+    "OM-6"
+   ],
+   "status": "OPEN-NEEDS-FIX",
+   "root": "candidate_checkpoint.py reset_for_retry keeps registry:* snapshots on an ordinary retry (registry data in no contract hash); CheckpointExerciseRepo.pool_for/vocabulary (:957-981) replay them",
+   "fix_commit": "26433fa (CONTRACT_CHANGED half)",
+   "test": "",
+   "fail_before": "",
+   "pass_after": "",
+   "note": "Half fixed: a CONTRACT_CHANGED retry drops registry snapshots. Ordinary-retry fix designed and run (drop registry:* in reset_for_retry; an unchanged catalogue replays every answer by prompt hash) but it changes 21 tests that pin retained snapshot sets; reverted for want of time, not on evidence."
+  },
+  {
+   "ids": [
+    "A02-F1"
+   ],
+   "status": "ELIMINATED",
+   "root": "app/features/plan_generation/jobs/worker.py:509-562 _candidate_case_text/_candidate_source_texts never carried GeneratePlanCommand.patient_gender/is_pregnant",
+   "fix_commit": "bd5601b",
+   "test": "tests/features/plan_generation/jobs/test_submitted_sex_and_pregnancy_reach_call_1.py",
+   "fail_before": "branch before fix: 2 failed, 1 passed (Call 1 issued without them)",
+   "pass_after": "3 passed",
+   "note": "'submitted_fields' source: structural labels + values only, through the same de-identifying source path."
+  },
+  {
+   "ids": [
+    "C1-8"
+   ],
+   "status": "ELIMINATED",
+   "root": "app/features/plan_generation/application/candidate_pipeline.py:~292 layer-call map defaulted unknown codes to INVALID_JSON (retryable)",
+   "fix_commit": "ca452b3",
+   "test": "tests/unit/test_an_unmapped_call_failure_is_not_called_malformed.py",
+   "fail_before": "candidate_pipeline.py at merged HEAD: 1 failed ('invalid_json' for a ValueError)",
+   "pass_after": "30 passed",
+   "note": "New FailureKind.UNCLASSIFIED_TECHNICAL_FAILURE (technical, not retryable) in CANDIDATE_TECHNICAL_KINDS; TOOL_CALL_MISSING, LLM_TIMEOUT, EVIDENCE_SOURCE_UNREACHABLE, LOGICAL_CALL_CONTRACT_REFUSED mapped explicitly."
+  },
+  {
+   "ids": [
+    "LM-18",
+    "OM-22",
+    "H1-N8 (remainder)"
+   ],
+   "status": "ELIMINATED",
+   "root": "app/features/plan_generation/application/candidate_recovery.py:~379 fixed 1/2/4 s sleep, no jitter, Retry-After ignored",
+   "fix_commit": "5e65449",
+   "test": "tests/unit/test_recovery_waits_what_the_provider_asked_with_jitter.py",
+   "fail_before": "sources at the pre-change branch HEAD (scratchpad/fb2.sh), same test: 3 failed",
+   "pass_after": "3 passed",
+   "note": "pause = _jittered(max(step, retry_after_seconds(exc))); not waited when the generation deadline cannot fund the retry."
+  },
+  {
+   "ids": [
+    "LM-19 (residual)"
+   ],
+   "status": "ELIMINATED",
+   "root": "app/features/plan_generation/jobs/worker.py resolve_timeout_budget fell back to PLAN_V2_MODEL when active_primary_model raised or was empty",
+   "fix_commit": "fabd4a4",
+   "test": "tests/features/plan_generation/test_timeout_budget_follows_running_model.py",
+   "fail_before": "sources at the pre-change branch HEAD (scratchpad/fb2.sh), same test: 2 failed, 4 passed",
+   "pass_after": "6 passed",
+   "note": "Records 'unknown' (source routed_model_unknown)."
+  },
+  {
+   "ids": [
+    "HX A F5 (candidate_recovery call site)"
+   ],
+   "status": "OPEN-NEEDS-FIX",
+   "root": "candidate_recovery.py:92 recovery_request sets force_tool=True; LLMRequest.force_tool (ports.py:255) is read by no adapter on main de3892f",
+   "fix_commit": "",
+   "test": "",
+   "fail_before": "",
+   "pass_after": "",
+   "note": "Kept consistent with main: the field and the pipeline/verification call sites (candidate_pipeline.py:3637, 3707; pipeline/verification.py:493, 937) still set it. Owned by the prompts agent; delete this use when the field is deleted."
+  },
+  {
+   "ids": [
+    "V2-A1 (A02-F3)"
+   ],
+   "status": "ELIMINATED",
+   "root": "app/features/plan_generation/application/generation_condition.py:~218-230 read calls FROM llm_usage_logs only",
+   "fix_commit": "7eeceb5",
+   "test": "tests/unit/test_a_reserved_call_without_usage_is_still_counted.py",
+   "fail_before": "sources at the pre-change branch HEAD (scratchpad/fb2.sh), same test: 2 failed, 1 passed",
+   "pass_after": "3 passed",
+   "note": "Reservations with no usage row join the count; context_overflow/budget_refused are no request."
+  },
+  {
+   "ids": [
+    "HX L-08",
+    "F-01",
+    "R1-06"
+   ],
+   "status": "ELIMINATED",
+   "root": "generation_episode/open_or_join gave the next Generate an empty checkpoint; fixed by ce7054d adopt_completed_calls",
+   "fix_commit": "ce7054d (adoption fix; regression test added in f1cd7ed)",
+   "test": "tests/features/plan_generation/jobs/test_a_new_job_adopts_the_dead_jobs_paid_answers.py::test_after_a_429_the_next_generate_buys_only_the_layer_that_hit_it",
+   "fail_before": "throwaway worktree 5d6c0b6 (pre-fix engine + harness): failed (assessment bought again) Lead re-run 2026-10-04 on ce7054d^ with the HEAD test file: 3 failed, 5 passed (\"the completed assessment was bought a second time\").",
+   "pass_after": "passed (8 passed in file)",
+   "note": ""
+  },
+  {
+   "ids": [
+    "HX L-09",
+    "R1-01"
+   ],
+   "status": "NOT APPLICABLE",
+   "root": "candidate_checkpoint.reset_for_retry branch (a) resets only the unfinished batch; content-judged verify failures re-author by design, which changes every verify request",
+   "fix_commit": "f1cd7ed (test)",
+   "test": "tests/features/plan_generation/jobs/test_a_retry_rebuys_only_the_failed_verify_batch.py",
+   "fail_before": "5d6c0b6: 1 passed (already held at baseline)",
+   "pass_after": "1 passed",
+   "note": "No identical verify request is bought twice: after a content refusal the author is re-bought, so the verify prompts differ."
+  },
+  {
+   "ids": [
+    "OM-1",
+    "OM-2"
+   ],
+   "status": "NOT APPLICABLE",
+   "root": "unresolved_dispatch.in_flight_until = started_at + recorded deadline_s + 1 + grace; every v2 call deadline is cut to the 180 s generation deadline",
+   "fix_commit": "",
+   "test": "tests/features/plan_generation/jobs/test_an_interrupted_call_never_blocks_the_patient.py::test_an_unanswered_call_holds_the_patient_until_its_deadline_then_a_new_generate_is_admitted, ::test_a_shutdown_mid_call_never_joins_the_dead_job_and_releases_after_its_deadline",
+   "fail_before": "5d6c0b6: both passed (bounded hold already at baseline)",
+   "pass_after": "passed",
+   "note": "The 409 is the intended no-repurchase hold while a request may still be in flight, bounded by that request's own deadline; after it a fresh Generate is admitted (and adopts completed answers)."
+  },
+  {
+   "ids": [
+    "HX C-C8(d)"
+   ],
+   "status": "NOT APPLICABLE",
+   "root": "job_repo.mark_running is a single-row compare-and-swap (UPDATE ... WHERE id=? AND status='queued'), not a SELECT ... FOR UPDATE queue pick; SKIP LOCKED has nothing to skip",
+   "fix_commit": "",
+   "test": "tests/unit/test_agentD_recovery_invariants.py::test_a1_the_claim_is_a_compare_and_swap_so_only_one_worker_ever_starts",
+   "fail_before": "",
+   "pass_after": "1 passed",
+   "note": "PostgreSQL-only proof owed: lock wait of two concurrent claimers on one row (tests/gates concurrency gate, needs TEST_DATABASE_URL)."
+  },
+  {
+   "ids": [
+    "V2-C85",
+    "C8-5",
+    "OM-20"
+   ],
+   "status": "OPEN-NEEDS-FIX",
+   "root": "settings.py:82-118 unprofiled models (gpt-6-sol) get the Opus 1020/660 default; app/core/config.py:263 LLM_TIMEOUT_OPENAI default 1080 s",
+   "fix_commit": "",
+   "test": "",
+   "fail_before": "",
+   "pass_after": "",
+   "note": "Measured on merged main: the profile is inert on the normal path (watchdog replaced by candidate_three_stage_budget <= 900 s; every call cut to the 180 s generation deadline; PLAN_V2_PROVIDER_TIMEOUT_SECONDS read by no adapter after de3892f deleted Anthropic). The 1080 s abandonment window is LLM_TIMEOUT_OPENAI via unresolved_dispatch.unrecorded_deadline_seconds, a provider-config value (provider wave). A change dropping only the 660 was a no-op (1080 dominates) and was reverted."
+  },
+  {
+   "ids": [
+    "RC-7"
+   ],
+   "status": "OPEN-NEEDS-FIX",
+   "root": "app/features/plan_generation/infrastructure/request_receipts.py enqueue_submission calls prepare_payload() (Patient360 capture) before active_job()/_patient_in_flight(), so a join assembles and discards the snapshot",
+   "fix_commit": "",
+   "test": "",
+   "fail_before": "",
+   "pass_after": "",
+   "note": "Fix needs the patient id before payload preparation (route signature change); not done."
+  },
+  {
+   "ids": [
+    "RC-8"
+   ],
+   "status": "OPEN-NEEDS-FIX",
+   "root": "worker.py _IDLE_POLL_SECONDS=5.0 per-process wake only (no cross-process signal)",
+   "fix_commit": "",
+   "test": "",
+   "fail_before": "",
+   "pass_after": "",
+   "note": "PostgreSQL LISTEN/NOTIFY needs one dedicated connection per process against a pool sized one-generation-per-connection; PostgreSQL-only, not attempted (Docker barred). Forensic queue wait p95 0.038 s, max 4.42 s."
+  },
+  {
+   "ids": [
+    "OM-3",
+    "R1-04"
+   ],
+   "status": "OWNER-DECISION",
+   "root": "candidate_recovery.py timeout path re-sends; openai_provider store=False, no retrieval by response id",
+   "fix_commit": "",
+   "test": "",
+   "fail_before": "",
+   "pass_after": "",
+   "note": "Question: enable background mode + store=true (vendor retains PHI ~30 days) to retrieve an answer completed after a client timeout, or accept the re-send? Unknown usage of timed-out calls stays NULL by fact (stream never reported it)."
+  },
+  {
+   "ids": [
+    "OM-4"
+   ],
+   "status": "OWNER-DECISION",
+   "root": "candidate_recovery.py:316-380 C2: one technical retry per stage after LLM_TRUNCATED",
+   "fix_commit": "",
+   "test": "",
+   "fail_before": "",
+   "pass_after": "",
+   "note": "A truncated answer is incomplete, not completed work; the retry with a larger envelope is contract C2. Question: keep the one retry or fail truncation without retry?"
+  },
+  {
+   "ids": [
+    "HX R1-03",
+    "R2-01",
+    "B§1/C3",
+    "C-C7(c)"
+   ],
+   "status": "OWNER-DECISION",
+   "root": "candidate_recovery.py:125-143 _recoverable, :312-324 refusal of truncated/schema-invalid answers; output ceilings in candidate_budget (provider/budget area)",
+   "fix_commit": "",
+   "test": "",
+   "fail_before": "",
+   "pass_after": "",
+   "note": "Same question as OM-4 for billed, refused answers (14 truncations $2.88 measured); forensic recommendation: keep, alert on truncation rate."
+  },
+  {
+   "ids": [
+    "HX R5-04",
+    "L-33"
+   ],
+   "status": "OPEN-NEEDS-FIX",
+   "root": "application/pipeline/outcome.py:~328 and candidate_pipeline.py:~1948 (pipeline files): an unresolved optional repair/recheck ends DISPATCH_UNRESOLVED",
+   "fix_commit": "",
+   "test": "",
+   "fail_before": "",
+   "pass_after": "",
+   "note": "Pipeline-owned root (not edited per brief). Fix: for repair/recheck, withhold the rejected paths and deliver."
+  },
+  {
+   "ids": [
+    "OM-92"
+   ],
+   "status": "OPEN-NEEDS-TEST",
+   "root": "pipeline progress-step labelling of the remaining stops (application/pipeline/*)",
+   "fix_commit": "",
+   "test": "",
+   "fail_before": "",
+   "pass_after": "",
+   "note": "Pipeline-owned; no test written here."
+  },
+  {
+   "ids": [
+    "OB-2",
+    "CB§7",
+    "H1-N5",
+    "CAP (progress)"
+   ],
+   "status": "OPEN-NEEDS-FIX",
+   "root": "10-substate progression contract vs backend stages (clinical_stages)",
+   "fix_commit": "",
+   "test": "",
+   "fail_before": "",
+   "pass_after": "",
+   "note": "Not investigated in this session; frontend/progress contract."
+  }
+ ]
+}

@@ -1,0 +1,53 @@
+meta {
+  name: Create Patient Goal
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{baseUrl}}/api/patients/{{patientId}}/goals
+  body: json
+  auth: bearer
+}
+
+params:path {
+  patient_id: {{patientId}}
+}
+
+auth:bearer {
+  token: {{patientAccessToken}}
+}
+
+body:json {
+  {
+    "goal_text": "<Goal Text>",
+    "category": "mobility",
+    "priority": 1
+  }
+}
+
+docs {
+  # Create Patient Goal
+
+  `POST /api/patients/{patient_id}/goals`
+
+  Create a goal for a patient. Doctor only.
+
+  | | |
+  |---|---|
+  | App | `patient` |
+  | Role required | `patient` |
+  | Auth | Bearer `{{patientAccessToken}}` |
+  | Route group | `patient_write` |
+  | Rollout | `disabled` - reviewed and mounted, but NOT cleared for client rollout. It answers if you call it -- confirm with the backend team before shipping a screen on it. |
+
+  **Retry (requires_idempotency_key).** Repeating the call can create a DUPLICATE row. The server does not de-duplicate these today, so never retry automatically -- surface the failure and let the person decide.
+
+  ## Responses
+  - `200` Successful Response
+  - `422` Validation Error
+
+  ## Variables
+  - `{{patientId}}` - filled in by `GET /api/patient/home`
+
+}

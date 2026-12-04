@@ -1,0 +1,58 @@
+meta {
+  name: Get Doctor Patient Overview
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/api/doctor/patients/{{patientId}}/overview
+  body: none
+  auth: bearer
+}
+
+params:query {
+  ~lang: {{lang}}
+  ~vitals_limit: 20
+}
+
+params:path {
+  patient_id: {{patientId}}
+}
+
+auth:bearer {
+  token: {{doctorAccessToken}}
+}
+
+docs {
+  # Get Doctor Patient Overview
+
+  `GET /api/doctor/patients/{patient_id}/overview`
+
+  Patient 360 in one call: the reads the screen made, with access checked once.
+
+  Access is exactly `/doctor-patient/patient/{id}`'s: 404 for a patient not
+  enrolled in this clinic, 403 for one this doctor is not assigned to. Each
+  section is built by the function its own endpoint uses, so the screen
+  cannot disagree with them. A section that fails comes back null and is
+  named in `errors` instead of failing the screen. Each runs in a SAVEPOINT:
+  on Postgres one failed statement aborts the transaction, and without the
+  savepoint every later section would fail with it.
+
+  | | |
+  |---|---|
+  | App | `doctor` |
+  | Role required | `doctor` |
+  | Auth | Bearer `{{doctorAccessToken}}` |
+  | Route group | `doctor_read` |
+  | Rollout | `shadow` - reviewed and mounted; the client may build against it. |
+
+  **Retry (safe_client_retry).** Safe to retry on timeout or 5xx with exponential backoff. Nothing changes server-side.
+
+  ## Responses
+  - `200` Successful Response
+  - `422` Validation Error
+
+  ## Variables
+  - `{{patientId}}` - filled in by `GET /api/patient/home`
+
+}

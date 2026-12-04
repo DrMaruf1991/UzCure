@@ -1,0 +1,2510 @@
+{
+  "schema": "uzcure-long-rejection-exchange/1",
+  "synthetic": true,
+  "source_input": {
+    "plan_metadata": {
+      "patient_name": "Dilshod Karimov",
+      "patient_id": "42",
+      "diagnosis_short": "Post-stroke left hemiparesis, subacute phase",
+      "start_date": "2026-09-08",
+      "total_duration_weeks": 8,
+      "total_duration_days": 56,
+      "post_discharge_note": "Begin the home programme after the ward physiotherapist confirms safe transfers.",
+      "reward_day": "Sunday: a lighter day with walking only",
+      "post_discharge_cap_weeks": 0
+    },
+    "verdict": "proceed",
+    "decision": "proceed",
+    "is_actionable": true,
+    "requires_doctor_review": true,
+    "abstention_reason": "",
+    "phases": [
+      {
+        "phase_number": 1,
+        "phase_name": "Standing balance and safe transfers",
+        "duration": "Weeks 1-3",
+        "goal": "Stand for two minutes unsupported and transfer bed to chair without help",
+        "entry_criteria": "Sits unsupported for five minutes; blood pressure below 160/100 before exercise",
+        "progression_criteria": "Berg Balance above 36 and no near-fall for one week",
+        "regression_criteria": "A fall, or resting systolic blood pressure above 170 mmHg",
+        "exercises": [
+          {
+            "name": "Sit-to-stand from a raised chair",
+            "dose_applicability": {
+              "sets": {
+                "state": "stated"
+              },
+              "reps": {
+                "state": "stated"
+              },
+              "rest_seconds": {
+                "state": "stated"
+              },
+              "days_per_week": {
+                "state": "stated"
+              },
+              "stop_if_pain_exceeds": {
+                "state": "stated"
+              },
+              "intensity": {
+                "state": "stated"
+              },
+              "progression": {
+                "state": "stated"
+              },
+              "regression": {
+                "state": "stated"
+              },
+              "hold_seconds": {
+                "state": "not_applicable",
+                "reason": "repetition_based"
+              },
+              "duration_minutes": {
+                "state": "not_applicable",
+                "reason": "repetition_based"
+              }
+            },
+            "sets": 3,
+            "reps": 8,
+            "rest_seconds": 60,
+            "frequency": "Twice daily",
+            "days_per_week": 6,
+            "intensity": "Light to moderate effort",
+            "laterality": "bilateral",
+            "weight_bearing": "WBAT",
+            "instructions": "Feet shoulder-width apart, lean the nose over the toes, push through both legs and stand tall; sit down slowly over three seconds.",
+            "stop_if_pain_exceeds": 4,
+            "monitoring": "Dizziness on standing; rest and re-check blood pressure if it occurs",
+            "progression": "Lower the chair by one cushion when eight repetitions are easy",
+            "regression": "Use arm support if the knee gives way",
+            "precautions": "Supervised until the first week is completed without a near-fall",
+            "contraindications": "",
+            "origin": "registry",
+            "evidence_source": "AHA/ASA stroke rehabilitation guideline 2016",
+            "evidence_level": "A",
+            "has_video": true,
+            "video_url": "https://media.example.invalid/sit-to-stand.mp4",
+            "media_state": "available"
+          },
+          {
+            "name": "Weight shift in standing at the kitchen counter",
+            "sets": 2,
+            "hold_seconds": 10,
+            "reps": 10,
+            "frequency": "Daily",
+            "days_per_week": 7,
+            "intensity": "Light",
+            "laterality": "left",
+            "instructions": "Hands resting on the counter, shift weight onto the left leg and hold; keep the hip over the foot.",
+            "stop_if_pain_exceeds": 3,
+            "monitoring": "Left knee hyperextension",
+            "progression": "Lift the fingertips off the counter for the hold",
+            "regression": "Return to both hands on the counter",
+            "precautions": "",
+            "contraindications": "",
+            "origin": "registry",
+            "evidence_source": "Cochrane 2016 balance training after stroke",
+            "evidence_level": "B",
+            "has_video": false,
+            "video_url": "",
+            "media_state": "not_required"
+          },
+          {
+            "name": "Seated ankle dorsiflexion with a resistance band",
+            "dose_applicability": {
+              "sets": {
+                "state": "stated"
+              },
+              "reps": {
+                "state": "stated"
+              },
+              "stop_if_pain_exceeds": {
+                "state": "stated"
+              },
+              "intensity": {
+                "state": "stated"
+              },
+              "progression": {
+                "state": "stated"
+              },
+              "regression": {
+                "state": "stated"
+              },
+              "rest_seconds": {
+                "state": "missing"
+              },
+              "days_per_week": {
+                "state": "inherited",
+                "value": 7,
+                "source": "frequency_label"
+              },
+              "hold_seconds": {
+                "state": "not_applicable",
+                "reason": "repetition_based"
+              },
+              "duration_minutes": {
+                "state": "not_applicable",
+                "reason": "repetition_based"
+              }
+            },
+            "sets": 3,
+            "reps": 12,
+            "frequency": "Daily",
+            "days_per_week": 7,
+            "intensity": "Light band",
+            "laterality": "left",
+            "instructions": "Band around the forefoot anchored to the chair leg; pull the toes up towards the shin and lower slowly.",
+            "stop_if_pain_exceeds": 3,
+            "monitoring": "Calf cramp",
+            "progression": "Medium band when twelve repetitions are easy for two sessions",
+            "regression": "Perform without the band",
+            "precautions": "Loosen the band if the foot goes pale or numb",
+            "contraindications": "",
+            "origin": "ai_suggested",
+            "evidence_source": "",
+            "evidence_level": "",
+            "has_video": false,
+            "video_url": "",
+            "media_state": "unavailable"
+          }
+        ]
+      },
+      {
+        "phase_number": 2,
+        "phase_name": "Gait re-education and stairs",
+        "duration": "Weeks 4-6",
+        "goal": "Walk 100 m indoors with a stick and climb six steps with the rail",
+        "entry_criteria": "Two minutes standing unsupported; transfers independent",
+        "progression_criteria": "Ten-metre walk under 20 s with a stick",
+        "regression_criteria": "Knee buckling on the left more than once in a session",
+        "exercises": [
+          {
+            "name": "Step-ups onto a 10 cm block",
+            "sets": 3,
+            "reps": 8,
+            "frequency": "Daily",
+            "days_per_week": 6,
+            "intensity": "Moderate",
+            "laterality": "left",
+            "instructions": "Lead with the left leg, place the whole foot on the block, straighten the knee fully before stepping down.",
+            "stop_if_pain_exceeds": 4,
+            "monitoring": "Heart rate above 120 or breathlessness that stops speech",
+            "progression": "15 cm block",
+            "regression": "5 cm block or hand support",
+            "precautions": "Rail or spouse within reach",
+            "contraindications": "Do not perform if resting blood pressure is above 160/100 or after a fall in the last 24 hours",
+            "origin": "registry",
+            "evidence_source": "AHA/ASA stroke rehabilitation guideline 2016",
+            "evidence_level": "A",
+            "has_video": true,
+            "video_url": "https://media.example.invalid/step-up.mp4",
+            "media_state": "available"
+          }
+        ]
+      },
+      {
+        "phase_number": 3,
+        "phase_name": "Community walking and endurance",
+        "duration": "Weeks 7-8",
+        "goal": "Walk 400 m outdoors with a stick and rest breaks",
+        "entry_criteria": "100 m indoors with a stick and no near-fall for two weeks",
+        "progression_criteria": "Six-minute walk distance above 200 m",
+        "regression_criteria": "Two rest breaks needed within 100 m",
+        "exercises": [
+          {
+            "name": "Outdoor interval walking",
+            "duration_minutes": 20,
+            "frequency": "Every other day",
+            "days_per_week": 4,
+            "intensity": "Talk-test: able to speak in full sentences",
+            "laterality": "bilateral",
+            "instructions": "Walk three minutes, rest one minute seated, repeat five times; spouse alongside for the first week.",
+            "stop_if_pain_exceeds": 4,
+            "monitoring": "Chest pain, new weakness or speech change: stop and call the clinic",
+            "progression": "Four-minute intervals",
+            "regression": "Two-minute intervals",
+            "precautions": "Flat route, daylight, mobile phone carried",
+            "contraindications": "",
+            "origin": "registry",
+            "evidence_source": "Cochrane 2020 fitness training after stroke",
+            "evidence_level": "A",
+            "has_video": false,
+            "video_url": "",
+            "media_state": "not_required"
+          }
+        ]
+      }
+    ],
+    "medication_schedule": [
+      {
+        "medication": "Amlodipine",
+        "dose": "5 mg",
+        "route": "oral",
+        "time": "08:00",
+        "dose_times": [
+          "08:00"
+        ],
+        "instructions": "Take before the morning session; check blood pressure 30 minutes later on exercise days.",
+        "duration": ""
+      },
+      {
+        "medication": "Metformin",
+        "dose": "1000 mg",
+        "route": "oral",
+        "dose_times": [
+          "08:00",
+          "20:00"
+        ],
+        "instructions": "With meals; carry glucose tablets during outdoor walking.",
+        "time": "",
+        "duration": ""
+      }
+    ],
+    "drug_interactions": [
+      {
+        "title": "Amlodipine + exertion",
+        "severity": "Caution",
+        "description": "Vasodilation with exercise can cause dizziness on standing; rise slowly after floor or seated exercises.",
+        "source": "deterministic"
+      }
+    ],
+    "diet_plan": {
+      "additional_recommendations": [
+        "Protein 1.2 g/kg/day to support muscle recovery",
+        "Salt below 5 g/day for blood-pressure control"
+      ]
+    },
+    "safety_alerts": [
+      {
+        "finding_id": "a1b2c3d4e5f6",
+        "alert": "Documented near-fall on day 12",
+        "detail": "Standing exercises are supervised for the first week; no single-leg work until Berg above 36."
+      }
+    ],
+    "__meta": {
+      "safety": {
+        "pipeline": "three-layer",
+        "clamps": [
+          {
+            "exercise_id": "OCC_DRESSING_008",
+            "changes": [
+              "duration 10->15"
+            ]
+          }
+        ],
+        "media_bindings": [
+          {
+            "claim_path": "phases.0.exercises.0",
+            "registry_id": "STS-001",
+            "media_state": "BOUND",
+            "reason": "catalog demonstration"
+          },
+          {
+            "claim_path": "phases.0.exercises.1",
+            "registry_id": "WS-004",
+            "media_state": "NOT_REQUIRED",
+            "reason": "no movement to demonstrate beyond the instruction"
+          },
+          {
+            "claim_path": "phases.0.exercises.2",
+            "registry_id": null,
+            "media_state": "DOCTOR_MAY_ADD",
+            "reason": "a demonstration would help and the catalog has none"
+          },
+          {
+            "claim_path": "phases.1.exercises.0",
+            "registry_id": "STEP-002",
+            "media_state": "BOUND",
+            "reason": "catalog demonstration"
+          },
+          {
+            "claim_path": "phases.2.exercises.0",
+            "registry_id": "WALK-010",
+            "media_state": "NOT_REQUIRED",
+            "reason": "walking needs no demonstration"
+          }
+        ]
+      }
+    },
+    "actions": {
+      "approve_button": "Approve",
+      "edit_button": "Edit",
+      "reject_button": "Reject"
+    }
+  },
+  "declared_completions": {
+    "actions": {
+      "approve_button": "Approve",
+      "edit_button": "Edit",
+      "reject_button": "Reject"
+    },
+    "plan_metadata.post_discharge_cap_weeks": 0,
+    "medication_schedule.0.duration": "",
+    "medication_schedule.1.time": "",
+    "medication_schedule.1.duration": ""
+  },
+  "succeeded_job": {
+    "generation_completion": {
+      "contract_version": "generation-completion/1.0.0",
+      "state": "complete",
+      "draft_available": true,
+      "plan_available": true,
+      "master_revision": "25a95a27e649de18f6e1578183fc581e456b31c352092c941187873d69a56871",
+      "required_languages": [
+        "en",
+        "ru",
+        "uz",
+        "uz-cyrl"
+      ],
+      "ready_languages": [
+        "en",
+        "ru",
+        "uz",
+        "uz-cyrl"
+      ],
+      "locale_states": {
+        "en": "READY",
+        "ru": "READY",
+        "uz": "READY",
+        "uz-cyrl": "READY"
+      },
+      "reasons": [],
+      "initial_generation_complete": true
+    },
+    "timing": {
+      "machine_generation_complete": true,
+      "four_language_completion_seconds": null,
+      "four_language_slo_met": null,
+      "contract_version": "generation-timing/1.0.0",
+      "clock_origin": "durable_server_admission",
+      "observed_at": "2026-10-14T13:13:21.552074+00:00",
+      "admitted_at": "2026-10-14T13:13:21.552655+00:00",
+      "first_dispatch_at": null,
+      "current_attempt_started_at": null,
+      "current_attempt_run_seconds": null,
+      "current_attempt_elapsed_seconds": null,
+      "queue_seconds": null,
+      "wait_seconds": null,
+      "generation_seconds": null,
+      "run_seconds": null,
+      "end_to_end_seconds": null,
+      "episode_started_at": null,
+      "episode_first_dispatch_at": null,
+      "episode_queue_seconds": null,
+      "episode_wait_seconds": null,
+      "episode_run_seconds": null,
+      "episode_elapsed_seconds": null,
+      "slo_objective_seconds": 240.0,
+      "slo_exceeded": null,
+      "episode_slo_exceeded": null,
+      "objective_met": null,
+      "outcome": "draft_incomplete",
+      "intervals_known": false,
+      "timing_issues": [
+        "missing_dispatch_transition",
+        "missing_event_history",
+        "observation_precedes_admission"
+      ]
+    },
+    "review": {
+      "contract_version": "plan-review/1.2.0",
+      "revision": 0,
+      "readiness": {
+        "approvable": true,
+        "ready_for_decision": true,
+        "revision": 0,
+        "blockers": []
+      },
+      "decision_queue": [],
+      "notes": [],
+      "counts": {
+        "total": 0,
+        "blocking": 0,
+        "decided": 0,
+        "by_severity": {
+          "critical": 0,
+          "attention": 0,
+          "none": 0
+        },
+        "by_kind": {
+          "acute_review": 0,
+          "critical_interaction": 0,
+          "safety_alert": 0,
+          "required_content": 0,
+          "finding_group": 0,
+          "timeline": 0,
+          "exercise_draft": 0,
+          "disclosure": 0,
+          "source_preparation": 0,
+          "start_date": 0
+        },
+        "by_gate": {
+          "safety_decision": 0,
+          "editable_field": 0,
+          "record": 0
+        },
+        "notes": 0,
+        "notes_by_gate": {
+          "editable_field": 0,
+          "record": 0
+        }
+      },
+      "exercises": [
+        {
+          "path": "phases.0.exercises.0",
+          "registry_id": "STS-001",
+          "media": {
+            "status": "none",
+            "quarantine_reason": null,
+            "state": "unavailable",
+            "delivery_reason": null,
+            "label": "unavailable",
+            "candidate_url": null,
+            "accepted_without_video": false
+          },
+          "dose": {
+            "sets": {
+              "value": 3,
+              "state": "stated",
+              "unit": "count",
+              "reason": null
+            },
+            "reps": {
+              "value": 8,
+              "state": "stated",
+              "unit": "count",
+              "reason": null
+            },
+            "hold_seconds": {
+              "value": null,
+              "state": "not_applicable",
+              "unit": "second",
+              "reason": "repetition_based"
+            },
+            "duration_minutes": {
+              "value": null,
+              "state": "not_applicable",
+              "unit": "minute",
+              "reason": "repetition_based"
+            },
+            "rest_seconds": {
+              "value": 60,
+              "state": "stated",
+              "unit": "second",
+              "reason": null
+            },
+            "days_per_week": {
+              "value": 6,
+              "state": "stated",
+              "unit": "days_per_week",
+              "reason": null
+            },
+            "stop_if_pain_exceeds": {
+              "value": 4,
+              "state": "stated",
+              "unit": "nrs_0_10",
+              "reason": null
+            },
+            "intensity": {
+              "value": "Light to moderate effort",
+              "state": "stated",
+              "unit": "text",
+              "reason": null
+            },
+            "progression": {
+              "value": "Lower the chair by one cushion when eight repetitions are easy",
+              "state": "stated",
+              "unit": "text",
+              "reason": null
+            },
+            "regression": {
+              "value": "Use arm support if the knee gives way",
+              "state": "stated",
+              "unit": "text",
+              "reason": null
+            }
+          }
+        },
+        {
+          "path": "phases.0.exercises.1",
+          "registry_id": "WS-004",
+          "media": {
+            "status": "not_required",
+            "quarantine_reason": null,
+            "state": "not_required",
+            "delivery_reason": null,
+            "label": "not_required",
+            "candidate_url": null,
+            "accepted_without_video": false
+          },
+          "dose": {
+            "sets": {
+              "value": 2,
+              "state": "stated",
+              "unit": "count",
+              "reason": null
+            },
+            "reps": {
+              "value": 10,
+              "state": "stated",
+              "unit": "count",
+              "reason": null
+            },
+            "hold_seconds": {
+              "value": 10,
+              "state": "stated",
+              "unit": "second",
+              "reason": null
+            },
+            "duration_minutes": {
+              "value": null,
+              "state": "not_applicable",
+              "unit": "minute",
+              "reason": "repetition_based"
+            },
+            "rest_seconds": {
+              "value": null,
+              "state": "not_stated_ok",
+              "unit": "second",
+              "reason": "schema_optional"
+            },
+            "days_per_week": {
+              "value": 7,
+              "state": "stated",
+              "unit": "days_per_week",
+              "reason": null
+            },
+            "stop_if_pain_exceeds": {
+              "value": 3,
+              "state": "stated",
+              "unit": "nrs_0_10",
+              "reason": null
+            },
+            "intensity": {
+              "value": "Light",
+              "state": "stated",
+              "unit": "text",
+              "reason": null
+            },
+            "progression": {
+              "value": "Lift the fingertips off the counter for the hold",
+              "state": "stated",
+              "unit": "text",
+              "reason": null
+            },
+            "regression": {
+              "value": "Return to both hands on the counter",
+              "state": "stated",
+              "unit": "text",
+              "reason": null
+            }
+          }
+        },
+        {
+          "path": "phases.0.exercises.2",
+          "registry_id": null,
+          "media": {
+            "status": "none",
+            "quarantine_reason": null,
+            "state": "unavailable",
+            "delivery_reason": null,
+            "label": "unavailable",
+            "candidate_url": null,
+            "accepted_without_video": false
+          },
+          "dose": {
+            "sets": {
+              "value": 3,
+              "state": "stated",
+              "unit": "count",
+              "reason": null
+            },
+            "reps": {
+              "value": 12,
+              "state": "stated",
+              "unit": "count",
+              "reason": null
+            },
+            "hold_seconds": {
+              "value": null,
+              "state": "not_applicable",
+              "unit": "second",
+              "reason": "repetition_based"
+            },
+            "duration_minutes": {
+              "value": null,
+              "state": "not_applicable",
+              "unit": "minute",
+              "reason": "repetition_based"
+            },
+            "rest_seconds": {
+              "value": null,
+              "state": "not_stated_ok",
+              "unit": "second",
+              "reason": "schema_optional"
+            },
+            "days_per_week": {
+              "value": 7,
+              "state": "stated",
+              "unit": "days_per_week",
+              "reason": null
+            },
+            "stop_if_pain_exceeds": {
+              "value": 3,
+              "state": "stated",
+              "unit": "nrs_0_10",
+              "reason": null
+            },
+            "intensity": {
+              "value": "Light band",
+              "state": "stated",
+              "unit": "text",
+              "reason": null
+            },
+            "progression": {
+              "value": "Medium band when twelve repetitions are easy for two sessions",
+              "state": "stated",
+              "unit": "text",
+              "reason": null
+            },
+            "regression": {
+              "value": "Perform without the band",
+              "state": "stated",
+              "unit": "text",
+              "reason": null
+            }
+          }
+        },
+        {
+          "path": "phases.1.exercises.0",
+          "registry_id": "STEP-002",
+          "media": {
+            "status": "none",
+            "quarantine_reason": null,
+            "state": "unavailable",
+            "delivery_reason": null,
+            "label": "unavailable",
+            "candidate_url": null,
+            "accepted_without_video": false
+          },
+          "dose": {
+            "sets": {
+              "value": 3,
+              "state": "stated",
+              "unit": "count",
+              "reason": null
+            },
+            "reps": {
+              "value": 8,
+              "state": "stated",
+              "unit": "count",
+              "reason": null
+            },
+            "hold_seconds": {
+              "value": null,
+              "state": "not_applicable",
+              "unit": "second",
+              "reason": "repetition_based"
+            },
+            "duration_minutes": {
+              "value": null,
+              "state": "not_applicable",
+              "unit": "minute",
+              "reason": "repetition_based"
+            },
+            "rest_seconds": {
+              "value": null,
+              "state": "not_stated_ok",
+              "unit": "second",
+              "reason": "schema_optional"
+            },
+            "days_per_week": {
+              "value": 6,
+              "state": "stated",
+              "unit": "days_per_week",
+              "reason": null
+            },
+            "stop_if_pain_exceeds": {
+              "value": 4,
+              "state": "stated",
+              "unit": "nrs_0_10",
+              "reason": null
+            },
+            "intensity": {
+              "value": "Moderate",
+              "state": "stated",
+              "unit": "text",
+              "reason": null
+            },
+            "progression": {
+              "value": "15 cm block",
+              "state": "stated",
+              "unit": "text",
+              "reason": null
+            },
+            "regression": {
+              "value": "5 cm block or hand support",
+              "state": "stated",
+              "unit": "text",
+              "reason": null
+            }
+          }
+        },
+        {
+          "path": "phases.2.exercises.0",
+          "registry_id": "WALK-010",
+          "media": {
+            "status": "not_required",
+            "quarantine_reason": null,
+            "state": "not_required",
+            "delivery_reason": null,
+            "label": "not_required",
+            "candidate_url": null,
+            "accepted_without_video": false
+          },
+          "dose": {
+            "sets": {
+              "value": null,
+              "state": "not_applicable",
+              "unit": "count",
+              "reason": "time_based"
+            },
+            "reps": {
+              "value": null,
+              "state": "not_applicable",
+              "unit": "count",
+              "reason": "time_based"
+            },
+            "hold_seconds": {
+              "value": null,
+              "state": "not_applicable",
+              "unit": "second",
+              "reason": "time_based"
+            },
+            "duration_minutes": {
+              "value": 20,
+              "state": "stated",
+              "unit": "minute",
+              "reason": null
+            },
+            "rest_seconds": {
+              "value": null,
+              "state": "not_applicable",
+              "unit": "second",
+              "reason": "time_based"
+            },
+            "days_per_week": {
+              "value": 4,
+              "state": "stated",
+              "unit": "days_per_week",
+              "reason": null
+            },
+            "stop_if_pain_exceeds": {
+              "value": 4,
+              "state": "stated",
+              "unit": "nrs_0_10",
+              "reason": null
+            },
+            "intensity": {
+              "value": "Talk-test: able to speak in full sentences",
+              "state": "stated",
+              "unit": "text",
+              "reason": null
+            },
+            "progression": {
+              "value": "Four-minute intervals",
+              "state": "stated",
+              "unit": "text",
+              "reason": null
+            },
+            "regression": {
+              "value": "Two-minute intervals",
+              "state": "stated",
+              "unit": "text",
+              "reason": null
+            }
+          }
+        }
+      ],
+      "plan_fields": [
+        {
+          "path": "plan_metadata.start_date",
+          "unit": "iso_date",
+          "state": "stated"
+        },
+        {
+          "path": "plan_metadata.post_discharge_cap_weeks",
+          "unit": "week",
+          "state": "not_applicable"
+        },
+        {
+          "path": "plan_metadata.reward_day",
+          "unit": "weekday",
+          "state": "stated"
+        }
+      ]
+    },
+    "job_id": "414a78b6c7b24cfebd7bac3c0cb09183",
+    "status": "succeeded",
+    "progress_step": "done",
+    "episode_status": null,
+    "condition": {
+      "version": 1,
+      "scope": "retained_call_ledger",
+      "history_coverage": "retained_only",
+      "observed_at": "2026-10-14T13:13:22.095823+00:00",
+      "snapshot_state": "observed",
+      "reserved_calls": 0,
+      "physical_call_limit": 3,
+      "remaining_calls": 3,
+      "physical_budget": "within",
+      "stage_ownership": "recognized",
+      "logical_stage_count": 0,
+      "recorded_pending_calls": 0,
+      "dispatch_recovery": {
+        "scope": "retained_checkpoint_and_call_ledger",
+        "checkpoint_state": "not_recorded",
+        "checkpoint_pending_calls": null,
+        "state": "none_observed",
+        "owner_action": "none",
+        "in_flight_until": null,
+        "replay_authorized": false
+      },
+      "reasons": []
+    },
+    "escalation_level": null,
+    "escalation_reasons": [],
+    "verdict": "proceed",
+    "is_actionable": true,
+    "liveness": "terminal",
+    "worker_id": null,
+    "heartbeat_age_seconds": null,
+    "attempt_count": 1,
+    "stage_usage": null,
+    "stage_timeline": [],
+    "clinical_stages": [],
+    "cost_is_partial": null,
+    "unknown_usage_calls": null,
+    "phases": [
+      {
+        "id": "understanding",
+        "state": "done",
+        "started_at": null,
+        "completed_at": null
+      },
+      {
+        "id": "constructing",
+        "state": "done",
+        "started_at": null,
+        "completed_at": null
+      },
+      {
+        "id": "verifying",
+        "state": "done",
+        "started_at": null,
+        "completed_at": null
+      }
+    ],
+    "patient_id": 42,
+    "plan_id": null,
+    "output_language": "en",
+    "edit_count": 0,
+    "has_original_result": false,
+    "result": {
+      "plan_metadata": {
+        "patient_name": "Dilshod Karimov",
+        "patient_id": "42",
+        "diagnosis_short": "Post-stroke left hemiparesis, subacute phase",
+        "start_date": "2026-09-08",
+        "total_duration_weeks": 8,
+        "total_duration_days": 56,
+        "post_discharge_note": "Begin the home programme after the ward physiotherapist confirms safe transfers.",
+        "reward_day": "Sunday: a lighter day with walking only",
+        "post_discharge_cap_weeks": 0
+      },
+      "verdict": "proceed",
+      "decision": "proceed",
+      "is_actionable": true,
+      "requires_doctor_review": true,
+      "abstention_reason": "",
+      "phases": [
+        {
+          "phase_number": 1,
+          "phase_name": "Standing balance and safe transfers",
+          "duration": "Weeks 1-3",
+          "goal": "Stand for two minutes unsupported and transfer bed to chair without help",
+          "entry_criteria": "Sits unsupported for five minutes; blood pressure below 160/100 before exercise",
+          "progression_criteria": "Berg Balance above 36 and no near-fall for one week",
+          "regression_criteria": "A fall, or resting systolic blood pressure above 170 mmHg",
+          "exercises": [
+            {
+              "name": "Sit-to-stand from a raised chair",
+              "dose_applicability": {
+                "sets": {
+                  "state": "stated"
+                },
+                "reps": {
+                  "state": "stated"
+                },
+                "hold_seconds": {
+                  "state": "not_applicable",
+                  "reason": "repetition_based"
+                },
+                "duration_minutes": {
+                  "state": "not_applicable",
+                  "reason": "repetition_based"
+                },
+                "rest_seconds": {
+                  "state": "stated"
+                },
+                "days_per_week": {
+                  "state": "stated"
+                },
+                "stop_if_pain_exceeds": {
+                  "state": "stated"
+                },
+                "intensity": {
+                  "state": "stated"
+                },
+                "progression": {
+                  "state": "stated"
+                },
+                "regression": {
+                  "state": "stated"
+                }
+              },
+              "sets": 3,
+              "reps": 8,
+              "rest_seconds": 60,
+              "frequency": "Twice daily",
+              "days_per_week": 6,
+              "intensity": "Light to moderate effort",
+              "laterality": "bilateral",
+              "weight_bearing": "WBAT",
+              "instructions": "Feet shoulder-width apart, lean the nose over the toes, push through both legs and stand tall; sit down slowly over three seconds.",
+              "stop_if_pain_exceeds": 4,
+              "monitoring": "Dizziness on standing; rest and re-check blood pressure if it occurs",
+              "progression": "Lower the chair by one cushion when eight repetitions are easy",
+              "regression": "Use arm support if the knee gives way",
+              "precautions": "Supervised until the first week is completed without a near-fall",
+              "contraindications": "",
+              "origin": "registry",
+              "evidence_source": "AHA/ASA stroke rehabilitation guideline 2016",
+              "evidence_level": "A",
+              "has_video": false,
+              "video_url": "",
+              "media_state": "unavailable"
+            },
+            {
+              "name": "Weight shift in standing at the kitchen counter",
+              "sets": 2,
+              "hold_seconds": 10,
+              "reps": 10,
+              "frequency": "Daily",
+              "days_per_week": 7,
+              "intensity": "Light",
+              "laterality": "left",
+              "instructions": "Hands resting on the counter, shift weight onto the left leg and hold; keep the hip over the foot.",
+              "stop_if_pain_exceeds": 3,
+              "monitoring": "Left knee hyperextension",
+              "progression": "Lift the fingertips off the counter for the hold",
+              "regression": "Return to both hands on the counter",
+              "precautions": "",
+              "contraindications": "",
+              "origin": "registry",
+              "evidence_source": "Cochrane 2016 balance training after stroke",
+              "evidence_level": "B",
+              "has_video": false,
+              "video_url": "",
+              "media_state": "not_required",
+              "dose_applicability": {
+                "sets": {
+                  "state": "stated"
+                },
+                "reps": {
+                  "state": "stated"
+                },
+                "hold_seconds": {
+                  "state": "stated"
+                },
+                "duration_minutes": {
+                  "state": "not_applicable",
+                  "reason": "repetition_based"
+                },
+                "rest_seconds": {
+                  "state": "not_stated_ok",
+                  "reason": "schema_optional"
+                },
+                "days_per_week": {
+                  "state": "stated"
+                },
+                "stop_if_pain_exceeds": {
+                  "state": "stated"
+                },
+                "intensity": {
+                  "state": "stated"
+                },
+                "progression": {
+                  "state": "stated"
+                },
+                "regression": {
+                  "state": "stated"
+                }
+              }
+            },
+            {
+              "name": "Seated ankle dorsiflexion with a resistance band",
+              "dose_applicability": {
+                "sets": {
+                  "state": "stated"
+                },
+                "reps": {
+                  "state": "stated"
+                },
+                "hold_seconds": {
+                  "state": "not_applicable",
+                  "reason": "repetition_based"
+                },
+                "duration_minutes": {
+                  "state": "not_applicable",
+                  "reason": "repetition_based"
+                },
+                "rest_seconds": {
+                  "state": "not_stated_ok",
+                  "reason": "schema_optional"
+                },
+                "days_per_week": {
+                  "state": "stated"
+                },
+                "stop_if_pain_exceeds": {
+                  "state": "stated"
+                },
+                "intensity": {
+                  "state": "stated"
+                },
+                "progression": {
+                  "state": "stated"
+                },
+                "regression": {
+                  "state": "stated"
+                }
+              },
+              "sets": 3,
+              "reps": 12,
+              "frequency": "Daily",
+              "days_per_week": 7,
+              "intensity": "Light band",
+              "laterality": "left",
+              "instructions": "Band around the forefoot anchored to the chair leg; pull the toes up towards the shin and lower slowly.",
+              "stop_if_pain_exceeds": 3,
+              "monitoring": "Calf cramp",
+              "progression": "Medium band when twelve repetitions are easy for two sessions",
+              "regression": "Perform without the band",
+              "precautions": "Loosen the band if the foot goes pale or numb",
+              "contraindications": "",
+              "origin": "ai_suggested",
+              "evidence_source": "",
+              "evidence_level": "",
+              "has_video": false,
+              "video_url": "",
+              "media_state": "unavailable"
+            }
+          ]
+        },
+        {
+          "phase_number": 2,
+          "phase_name": "Gait re-education and stairs",
+          "duration": "Weeks 4-6",
+          "goal": "Walk 100 m indoors with a stick and climb six steps with the rail",
+          "entry_criteria": "Two minutes standing unsupported; transfers independent",
+          "progression_criteria": "Ten-metre walk under 20 s with a stick",
+          "regression_criteria": "Knee buckling on the left more than once in a session",
+          "exercises": [
+            {
+              "name": "Step-ups onto a 10 cm block",
+              "sets": 3,
+              "reps": 8,
+              "frequency": "Daily",
+              "days_per_week": 6,
+              "intensity": "Moderate",
+              "laterality": "left",
+              "instructions": "Lead with the left leg, place the whole foot on the block, straighten the knee fully before stepping down.",
+              "stop_if_pain_exceeds": 4,
+              "monitoring": "Heart rate above 120 or breathlessness that stops speech",
+              "progression": "15 cm block",
+              "regression": "5 cm block or hand support",
+              "precautions": "Rail or spouse within reach",
+              "contraindications": "Do not perform if resting blood pressure is above 160/100 or after a fall in the last 24 hours",
+              "origin": "registry",
+              "evidence_source": "AHA/ASA stroke rehabilitation guideline 2016",
+              "evidence_level": "A",
+              "has_video": false,
+              "video_url": "",
+              "media_state": "unavailable",
+              "dose_applicability": {
+                "sets": {
+                  "state": "stated"
+                },
+                "reps": {
+                  "state": "stated"
+                },
+                "hold_seconds": {
+                  "state": "not_applicable",
+                  "reason": "repetition_based"
+                },
+                "duration_minutes": {
+                  "state": "not_applicable",
+                  "reason": "repetition_based"
+                },
+                "rest_seconds": {
+                  "state": "not_stated_ok",
+                  "reason": "schema_optional"
+                },
+                "days_per_week": {
+                  "state": "stated"
+                },
+                "stop_if_pain_exceeds": {
+                  "state": "stated"
+                },
+                "intensity": {
+                  "state": "stated"
+                },
+                "progression": {
+                  "state": "stated"
+                },
+                "regression": {
+                  "state": "stated"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "phase_number": 3,
+          "phase_name": "Community walking and endurance",
+          "duration": "Weeks 7-8",
+          "goal": "Walk 400 m outdoors with a stick and rest breaks",
+          "entry_criteria": "100 m indoors with a stick and no near-fall for two weeks",
+          "progression_criteria": "Six-minute walk distance above 200 m",
+          "regression_criteria": "Two rest breaks needed within 100 m",
+          "exercises": [
+            {
+              "name": "Outdoor interval walking",
+              "duration_minutes": 20,
+              "frequency": "Every other day",
+              "days_per_week": 4,
+              "intensity": "Talk-test: able to speak in full sentences",
+              "laterality": "bilateral",
+              "instructions": "Walk three minutes, rest one minute seated, repeat five times; spouse alongside for the first week.",
+              "stop_if_pain_exceeds": 4,
+              "monitoring": "Chest pain, new weakness or speech change: stop and call the clinic",
+              "progression": "Four-minute intervals",
+              "regression": "Two-minute intervals",
+              "precautions": "Flat route, daylight, mobile phone carried",
+              "contraindications": "",
+              "origin": "registry",
+              "evidence_source": "Cochrane 2020 fitness training after stroke",
+              "evidence_level": "A",
+              "has_video": false,
+              "video_url": "",
+              "media_state": "not_required",
+              "dose_applicability": {
+                "sets": {
+                  "state": "not_applicable",
+                  "reason": "time_based"
+                },
+                "reps": {
+                  "state": "not_applicable",
+                  "reason": "time_based"
+                },
+                "hold_seconds": {
+                  "state": "not_applicable",
+                  "reason": "time_based"
+                },
+                "duration_minutes": {
+                  "state": "stated"
+                },
+                "rest_seconds": {
+                  "state": "not_applicable",
+                  "reason": "time_based"
+                },
+                "days_per_week": {
+                  "state": "stated"
+                },
+                "stop_if_pain_exceeds": {
+                  "state": "stated"
+                },
+                "intensity": {
+                  "state": "stated"
+                },
+                "progression": {
+                  "state": "stated"
+                },
+                "regression": {
+                  "state": "stated"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "medication_schedule": [
+        {
+          "medication": "Amlodipine",
+          "dose": "5 mg",
+          "route": "oral",
+          "time": "08:00",
+          "dose_times": [
+            "08:00"
+          ],
+          "instructions": "Take before the morning session; check blood pressure 30 minutes later on exercise days.",
+          "duration": ""
+        },
+        {
+          "medication": "Metformin",
+          "dose": "1000 mg",
+          "route": "oral",
+          "dose_times": [
+            "08:00",
+            "20:00"
+          ],
+          "instructions": "With meals; carry glucose tablets during outdoor walking.",
+          "time": "",
+          "duration": ""
+        }
+      ],
+      "drug_interactions": [
+        {
+          "title": "Amlodipine + exertion",
+          "severity": "Caution",
+          "description": "Vasodilation with exercise can cause dizziness on standing; rise slowly after floor or seated exercises.",
+          "source": "deterministic",
+          "alert_severity": "attention"
+        }
+      ],
+      "diet_plan": {
+        "additional_recommendations": [
+          "Protein 1.2 g/kg/day to support muscle recovery",
+          "Salt below 5 g/day for blood-pressure control"
+        ]
+      },
+      "safety_alerts": [
+        {
+          "finding_id": "9288559a3877",
+          "alert": "Documented near-fall on day 12",
+          "detail": "Standing exercises are supervised for the first week; no single-leg work until Berg above 36.",
+          "alert_severity": "none"
+        }
+      ],
+      "__meta": {
+        "safety": {
+          "pipeline": "three-layer",
+          "clamps": [
+            {
+              "exercise_id": "OCC_DRESSING_008",
+              "changes": [
+                "duration 10->15"
+              ]
+            }
+          ],
+          "media_bindings": [
+            {
+              "claim_path": "phases.0.exercises.0",
+              "registry_id": "STS-001",
+              "media_state": "DOCTOR_MAY_ADD",
+              "reason": "Preview and confirm this demonstration for the exercise, or accept without a video.",
+              "reason_code": "REGISTRY_MEDIA_CONTENT_REVIEW_REQUIRED"
+            },
+            {
+              "claim_path": "phases.0.exercises.1",
+              "registry_id": "WS-004",
+              "media_state": "NOT_REQUIRED",
+              "reason": "no movement to demonstrate beyond the instruction"
+            },
+            {
+              "claim_path": "phases.0.exercises.2",
+              "registry_id": null,
+              "media_state": "DOCTOR_MAY_ADD",
+              "reason": "a demonstration would help and the catalog has none"
+            },
+            {
+              "claim_path": "phases.1.exercises.0",
+              "registry_id": "STEP-002",
+              "media_state": "DOCTOR_MAY_ADD",
+              "reason": "Preview and confirm this demonstration for the exercise, or accept without a video.",
+              "reason_code": "REGISTRY_MEDIA_CONTENT_REVIEW_REQUIRED"
+            },
+            {
+              "claim_path": "phases.2.exercises.0",
+              "registry_id": "WALK-010",
+              "media_state": "NOT_REQUIRED",
+              "reason": "walking needs no demonstration"
+            }
+          ]
+        },
+        "presentation": {
+          "contract_version": "clinical_master/1",
+          "scope": "plan_body",
+          "master_revision": "25a95a27e649de18f6e1578183fc581e456b31c352092c941187873d69a56871",
+          "requested_language": "en",
+          "displayed_language": "en",
+          "requested_view_language": "en",
+          "view_state": "READY",
+          "requested_state": "READY",
+          "authority": "generated",
+          "available_languages": [
+            "en",
+            "ru",
+            "uz",
+            "uz-cyrl"
+          ],
+          "fallback": null,
+          "not_ready": null,
+          "locale_states": {
+            "en": "READY",
+            "ru": "READY",
+            "uz": "READY",
+            "uz-cyrl": "READY"
+          },
+          "plan_available": true,
+          "presentation_revision": "912ded3932f7b14f2175cfd499a74a7e680e45865ad8300a60c099b2a84786dd",
+          "editable": true,
+          "refresh": {
+            "eligible": false,
+            "reason": "PRESENTATIONS_CURRENT"
+          }
+        }
+      },
+      "actions": {
+        "approve_button": "Approve",
+        "edit_button": "Edit",
+        "reject_button": "Reject"
+      },
+      "output_language": "en"
+    },
+    "error_code": null,
+    "failure_class": null,
+    "outcome_kind": null,
+    "retryable": null,
+    "server_time": "2026-10-14T13:13:22.095840+00:00",
+    "error_detail": null,
+    "error_message": null,
+    "self_report": null,
+    "self_check": {
+      "contract_version": "job-self-check/2",
+      "consistent": true,
+      "violations": []
+    },
+    "created_at": "2026-10-14T13:13:21.552655+00:00",
+    "configuration_hold": null,
+    "wait": null,
+    "outcome": "draft_incomplete",
+    "generation_deadline_at": "2026-10-14T13:19:21.552655+00:00",
+    "started_at": null,
+    "completed_at": "2026-10-14T13:13:21.552074+00:00"
+  },
+  "reject_request": {},
+  "reject_response": {
+    "status": 200,
+    "body": {
+      "job_id": "414a78b6c7b24cfebd7bac3c0cb09183",
+      "status": "rejected",
+      "rejected_at": "2026-10-14T13:13:22.130544+00:00",
+      "rejection_reason": null
+    }
+  },
+  "rejected_job": {
+    "generation_completion": {
+      "contract_version": "generation-completion/1.0.0",
+      "state": "complete",
+      "draft_available": true,
+      "plan_available": true,
+      "master_revision": "25a95a27e649de18f6e1578183fc581e456b31c352092c941187873d69a56871",
+      "required_languages": [
+        "en",
+        "ru",
+        "uz",
+        "uz-cyrl"
+      ],
+      "ready_languages": [
+        "en",
+        "ru",
+        "uz",
+        "uz-cyrl"
+      ],
+      "locale_states": {
+        "en": "READY",
+        "ru": "READY",
+        "uz": "READY",
+        "uz-cyrl": "READY"
+      },
+      "reasons": [],
+      "initial_generation_complete": true
+    },
+    "timing": {
+      "machine_generation_complete": true,
+      "four_language_completion_seconds": null,
+      "four_language_slo_met": null,
+      "contract_version": "generation-timing/1.0.0",
+      "clock_origin": "durable_server_admission",
+      "observed_at": "2026-10-14T13:13:21.552074+00:00",
+      "admitted_at": "2026-10-14T13:13:21.552655+00:00",
+      "first_dispatch_at": null,
+      "current_attempt_started_at": null,
+      "current_attempt_run_seconds": null,
+      "current_attempt_elapsed_seconds": null,
+      "queue_seconds": null,
+      "wait_seconds": null,
+      "generation_seconds": null,
+      "run_seconds": null,
+      "end_to_end_seconds": null,
+      "episode_started_at": null,
+      "episode_first_dispatch_at": null,
+      "episode_queue_seconds": null,
+      "episode_wait_seconds": null,
+      "episode_run_seconds": null,
+      "episode_elapsed_seconds": null,
+      "slo_objective_seconds": 240.0,
+      "slo_exceeded": null,
+      "episode_slo_exceeded": null,
+      "objective_met": null,
+      "outcome": "draft_incomplete",
+      "intervals_known": false,
+      "timing_issues": [
+        "observation_precedes_admission"
+      ]
+    },
+    "review": {
+      "contract_version": "plan-review/1.2.0",
+      "revision": 0,
+      "readiness": {
+        "approvable": false,
+        "ready_for_decision": false,
+        "revision": 0,
+        "blockers": [
+          {
+            "reason": "PLAN_REJECTED",
+            "details": {
+              "status": "rejected"
+            },
+            "resolution": "job_state"
+          }
+        ]
+      },
+      "decision_queue": [],
+      "notes": [],
+      "counts": {
+        "total": 0,
+        "blocking": 0,
+        "decided": 0,
+        "by_severity": {
+          "critical": 0,
+          "attention": 0,
+          "none": 0
+        },
+        "by_kind": {
+          "acute_review": 0,
+          "critical_interaction": 0,
+          "safety_alert": 0,
+          "required_content": 0,
+          "finding_group": 0,
+          "timeline": 0,
+          "exercise_draft": 0,
+          "disclosure": 0,
+          "source_preparation": 0,
+          "start_date": 0
+        },
+        "by_gate": {
+          "safety_decision": 0,
+          "editable_field": 0,
+          "record": 0
+        },
+        "notes": 0,
+        "notes_by_gate": {
+          "editable_field": 0,
+          "record": 0
+        }
+      },
+      "exercises": [
+        {
+          "path": "phases.0.exercises.0",
+          "registry_id": "STS-001",
+          "media": {
+            "status": "none",
+            "quarantine_reason": null,
+            "state": "unavailable",
+            "delivery_reason": null,
+            "label": "unavailable",
+            "candidate_url": null,
+            "accepted_without_video": false
+          },
+          "dose": {
+            "sets": {
+              "value": 3,
+              "state": "stated",
+              "unit": "count",
+              "reason": null
+            },
+            "reps": {
+              "value": 8,
+              "state": "stated",
+              "unit": "count",
+              "reason": null
+            },
+            "hold_seconds": {
+              "value": null,
+              "state": "not_applicable",
+              "unit": "second",
+              "reason": "repetition_based"
+            },
+            "duration_minutes": {
+              "value": null,
+              "state": "not_applicable",
+              "unit": "minute",
+              "reason": "repetition_based"
+            },
+            "rest_seconds": {
+              "value": 60,
+              "state": "stated",
+              "unit": "second",
+              "reason": null
+            },
+            "days_per_week": {
+              "value": 6,
+              "state": "stated",
+              "unit": "days_per_week",
+              "reason": null
+            },
+            "stop_if_pain_exceeds": {
+              "value": 4,
+              "state": "stated",
+              "unit": "nrs_0_10",
+              "reason": null
+            },
+            "intensity": {
+              "value": "Light to moderate effort",
+              "state": "stated",
+              "unit": "text",
+              "reason": null
+            },
+            "progression": {
+              "value": "Lower the chair by one cushion when eight repetitions are easy",
+              "state": "stated",
+              "unit": "text",
+              "reason": null
+            },
+            "regression": {
+              "value": "Use arm support if the knee gives way",
+              "state": "stated",
+              "unit": "text",
+              "reason": null
+            }
+          }
+        },
+        {
+          "path": "phases.0.exercises.1",
+          "registry_id": "WS-004",
+          "media": {
+            "status": "not_required",
+            "quarantine_reason": null,
+            "state": "not_required",
+            "delivery_reason": null,
+            "label": "not_required",
+            "candidate_url": null,
+            "accepted_without_video": false
+          },
+          "dose": {
+            "sets": {
+              "value": 2,
+              "state": "stated",
+              "unit": "count",
+              "reason": null
+            },
+            "reps": {
+              "value": 10,
+              "state": "stated",
+              "unit": "count",
+              "reason": null
+            },
+            "hold_seconds": {
+              "value": 10,
+              "state": "stated",
+              "unit": "second",
+              "reason": null
+            },
+            "duration_minutes": {
+              "value": null,
+              "state": "not_applicable",
+              "unit": "minute",
+              "reason": "repetition_based"
+            },
+            "rest_seconds": {
+              "value": null,
+              "state": "not_stated_ok",
+              "unit": "second",
+              "reason": "schema_optional"
+            },
+            "days_per_week": {
+              "value": 7,
+              "state": "stated",
+              "unit": "days_per_week",
+              "reason": null
+            },
+            "stop_if_pain_exceeds": {
+              "value": 3,
+              "state": "stated",
+              "unit": "nrs_0_10",
+              "reason": null
+            },
+            "intensity": {
+              "value": "Light",
+              "state": "stated",
+              "unit": "text",
+              "reason": null
+            },
+            "progression": {
+              "value": "Lift the fingertips off the counter for the hold",
+              "state": "stated",
+              "unit": "text",
+              "reason": null
+            },
+            "regression": {
+              "value": "Return to both hands on the counter",
+              "state": "stated",
+              "unit": "text",
+              "reason": null
+            }
+          }
+        },
+        {
+          "path": "phases.0.exercises.2",
+          "registry_id": null,
+          "media": {
+            "status": "none",
+            "quarantine_reason": null,
+            "state": "unavailable",
+            "delivery_reason": null,
+            "label": "unavailable",
+            "candidate_url": null,
+            "accepted_without_video": false
+          },
+          "dose": {
+            "sets": {
+              "value": 3,
+              "state": "stated",
+              "unit": "count",
+              "reason": null
+            },
+            "reps": {
+              "value": 12,
+              "state": "stated",
+              "unit": "count",
+              "reason": null
+            },
+            "hold_seconds": {
+              "value": null,
+              "state": "not_applicable",
+              "unit": "second",
+              "reason": "repetition_based"
+            },
+            "duration_minutes": {
+              "value": null,
+              "state": "not_applicable",
+              "unit": "minute",
+              "reason": "repetition_based"
+            },
+            "rest_seconds": {
+              "value": null,
+              "state": "not_stated_ok",
+              "unit": "second",
+              "reason": "schema_optional"
+            },
+            "days_per_week": {
+              "value": 7,
+              "state": "stated",
+              "unit": "days_per_week",
+              "reason": null
+            },
+            "stop_if_pain_exceeds": {
+              "value": 3,
+              "state": "stated",
+              "unit": "nrs_0_10",
+              "reason": null
+            },
+            "intensity": {
+              "value": "Light band",
+              "state": "stated",
+              "unit": "text",
+              "reason": null
+            },
+            "progression": {
+              "value": "Medium band when twelve repetitions are easy for two sessions",
+              "state": "stated",
+              "unit": "text",
+              "reason": null
+            },
+            "regression": {
+              "value": "Perform without the band",
+              "state": "stated",
+              "unit": "text",
+              "reason": null
+            }
+          }
+        },
+        {
+          "path": "phases.1.exercises.0",
+          "registry_id": "STEP-002",
+          "media": {
+            "status": "none",
+            "quarantine_reason": null,
+            "state": "unavailable",
+            "delivery_reason": null,
+            "label": "unavailable",
+            "candidate_url": null,
+            "accepted_without_video": false
+          },
+          "dose": {
+            "sets": {
+              "value": 3,
+              "state": "stated",
+              "unit": "count",
+              "reason": null
+            },
+            "reps": {
+              "value": 8,
+              "state": "stated",
+              "unit": "count",
+              "reason": null
+            },
+            "hold_seconds": {
+              "value": null,
+              "state": "not_applicable",
+              "unit": "second",
+              "reason": "repetition_based"
+            },
+            "duration_minutes": {
+              "value": null,
+              "state": "not_applicable",
+              "unit": "minute",
+              "reason": "repetition_based"
+            },
+            "rest_seconds": {
+              "value": null,
+              "state": "not_stated_ok",
+              "unit": "second",
+              "reason": "schema_optional"
+            },
+            "days_per_week": {
+              "value": 6,
+              "state": "stated",
+              "unit": "days_per_week",
+              "reason": null
+            },
+            "stop_if_pain_exceeds": {
+              "value": 4,
+              "state": "stated",
+              "unit": "nrs_0_10",
+              "reason": null
+            },
+            "intensity": {
+              "value": "Moderate",
+              "state": "stated",
+              "unit": "text",
+              "reason": null
+            },
+            "progression": {
+              "value": "15 cm block",
+              "state": "stated",
+              "unit": "text",
+              "reason": null
+            },
+            "regression": {
+              "value": "5 cm block or hand support",
+              "state": "stated",
+              "unit": "text",
+              "reason": null
+            }
+          }
+        },
+        {
+          "path": "phases.2.exercises.0",
+          "registry_id": "WALK-010",
+          "media": {
+            "status": "not_required",
+            "quarantine_reason": null,
+            "state": "not_required",
+            "delivery_reason": null,
+            "label": "not_required",
+            "candidate_url": null,
+            "accepted_without_video": false
+          },
+          "dose": {
+            "sets": {
+              "value": null,
+              "state": "not_applicable",
+              "unit": "count",
+              "reason": "time_based"
+            },
+            "reps": {
+              "value": null,
+              "state": "not_applicable",
+              "unit": "count",
+              "reason": "time_based"
+            },
+            "hold_seconds": {
+              "value": null,
+              "state": "not_applicable",
+              "unit": "second",
+              "reason": "time_based"
+            },
+            "duration_minutes": {
+              "value": 20,
+              "state": "stated",
+              "unit": "minute",
+              "reason": null
+            },
+            "rest_seconds": {
+              "value": null,
+              "state": "not_applicable",
+              "unit": "second",
+              "reason": "time_based"
+            },
+            "days_per_week": {
+              "value": 4,
+              "state": "stated",
+              "unit": "days_per_week",
+              "reason": null
+            },
+            "stop_if_pain_exceeds": {
+              "value": 4,
+              "state": "stated",
+              "unit": "nrs_0_10",
+              "reason": null
+            },
+            "intensity": {
+              "value": "Talk-test: able to speak in full sentences",
+              "state": "stated",
+              "unit": "text",
+              "reason": null
+            },
+            "progression": {
+              "value": "Four-minute intervals",
+              "state": "stated",
+              "unit": "text",
+              "reason": null
+            },
+            "regression": {
+              "value": "Two-minute intervals",
+              "state": "stated",
+              "unit": "text",
+              "reason": null
+            }
+          }
+        }
+      ],
+      "plan_fields": [
+        {
+          "path": "plan_metadata.start_date",
+          "unit": "iso_date",
+          "state": "stated"
+        },
+        {
+          "path": "plan_metadata.post_discharge_cap_weeks",
+          "unit": "week",
+          "state": "not_applicable"
+        },
+        {
+          "path": "plan_metadata.reward_day",
+          "unit": "weekday",
+          "state": "stated"
+        }
+      ]
+    },
+    "job_id": "414a78b6c7b24cfebd7bac3c0cb09183",
+    "status": "rejected",
+    "progress_step": "done",
+    "episode_status": null,
+    "condition": {
+      "version": 1,
+      "scope": "retained_call_ledger",
+      "history_coverage": "retained_only",
+      "observed_at": "2026-10-14T13:13:22.311230+00:00",
+      "snapshot_state": "observed",
+      "reserved_calls": 0,
+      "physical_call_limit": 3,
+      "remaining_calls": 3,
+      "physical_budget": "within",
+      "stage_ownership": "recognized",
+      "logical_stage_count": 0,
+      "recorded_pending_calls": 0,
+      "dispatch_recovery": {
+        "scope": "retained_checkpoint_and_call_ledger",
+        "checkpoint_state": "not_recorded",
+        "checkpoint_pending_calls": null,
+        "state": "none_observed",
+        "owner_action": "none",
+        "in_flight_until": null,
+        "replay_authorized": false
+      },
+      "reasons": []
+    },
+    "escalation_level": null,
+    "escalation_reasons": [],
+    "verdict": "proceed",
+    "is_actionable": true,
+    "liveness": "terminal",
+    "worker_id": null,
+    "heartbeat_age_seconds": null,
+    "attempt_count": 1,
+    "stage_usage": null,
+    "stage_timeline": [],
+    "clinical_stages": [],
+    "cost_is_partial": null,
+    "unknown_usage_calls": null,
+    "phases": [
+      {
+        "id": "understanding",
+        "state": "done",
+        "started_at": null,
+        "completed_at": null
+      },
+      {
+        "id": "constructing",
+        "state": "done",
+        "started_at": null,
+        "completed_at": null
+      },
+      {
+        "id": "verifying",
+        "state": "done",
+        "started_at": null,
+        "completed_at": null
+      }
+    ],
+    "patient_id": 42,
+    "plan_id": null,
+    "output_language": "en",
+    "edit_count": 0,
+    "has_original_result": false,
+    "result": {
+      "plan_metadata": {
+        "patient_name": "Dilshod Karimov",
+        "patient_id": "42",
+        "diagnosis_short": "Post-stroke left hemiparesis, subacute phase",
+        "start_date": "2026-09-08",
+        "total_duration_weeks": 8,
+        "total_duration_days": 56,
+        "post_discharge_note": "Begin the home programme after the ward physiotherapist confirms safe transfers.",
+        "reward_day": "Sunday: a lighter day with walking only",
+        "post_discharge_cap_weeks": 0
+      },
+      "verdict": "proceed",
+      "decision": "proceed",
+      "is_actionable": true,
+      "requires_doctor_review": true,
+      "abstention_reason": "",
+      "phases": [
+        {
+          "phase_number": 1,
+          "phase_name": "Standing balance and safe transfers",
+          "duration": "Weeks 1-3",
+          "goal": "Stand for two minutes unsupported and transfer bed to chair without help",
+          "entry_criteria": "Sits unsupported for five minutes; blood pressure below 160/100 before exercise",
+          "progression_criteria": "Berg Balance above 36 and no near-fall for one week",
+          "regression_criteria": "A fall, or resting systolic blood pressure above 170 mmHg",
+          "exercises": [
+            {
+              "name": "Sit-to-stand from a raised chair",
+              "dose_applicability": {
+                "sets": {
+                  "state": "stated"
+                },
+                "reps": {
+                  "state": "stated"
+                },
+                "hold_seconds": {
+                  "state": "not_applicable",
+                  "reason": "repetition_based"
+                },
+                "duration_minutes": {
+                  "state": "not_applicable",
+                  "reason": "repetition_based"
+                },
+                "rest_seconds": {
+                  "state": "stated"
+                },
+                "days_per_week": {
+                  "state": "stated"
+                },
+                "stop_if_pain_exceeds": {
+                  "state": "stated"
+                },
+                "intensity": {
+                  "state": "stated"
+                },
+                "progression": {
+                  "state": "stated"
+                },
+                "regression": {
+                  "state": "stated"
+                }
+              },
+              "sets": 3,
+              "reps": 8,
+              "rest_seconds": 60,
+              "frequency": "Twice daily",
+              "days_per_week": 6,
+              "intensity": "Light to moderate effort",
+              "laterality": "bilateral",
+              "weight_bearing": "WBAT",
+              "instructions": "Feet shoulder-width apart, lean the nose over the toes, push through both legs and stand tall; sit down slowly over three seconds.",
+              "stop_if_pain_exceeds": 4,
+              "monitoring": "Dizziness on standing; rest and re-check blood pressure if it occurs",
+              "progression": "Lower the chair by one cushion when eight repetitions are easy",
+              "regression": "Use arm support if the knee gives way",
+              "precautions": "Supervised until the first week is completed without a near-fall",
+              "contraindications": "",
+              "origin": "registry",
+              "evidence_source": "AHA/ASA stroke rehabilitation guideline 2016",
+              "evidence_level": "A",
+              "has_video": false,
+              "video_url": "",
+              "media_state": "unavailable"
+            },
+            {
+              "name": "Weight shift in standing at the kitchen counter",
+              "sets": 2,
+              "hold_seconds": 10,
+              "reps": 10,
+              "frequency": "Daily",
+              "days_per_week": 7,
+              "intensity": "Light",
+              "laterality": "left",
+              "instructions": "Hands resting on the counter, shift weight onto the left leg and hold; keep the hip over the foot.",
+              "stop_if_pain_exceeds": 3,
+              "monitoring": "Left knee hyperextension",
+              "progression": "Lift the fingertips off the counter for the hold",
+              "regression": "Return to both hands on the counter",
+              "precautions": "",
+              "contraindications": "",
+              "origin": "registry",
+              "evidence_source": "Cochrane 2016 balance training after stroke",
+              "evidence_level": "B",
+              "has_video": false,
+              "video_url": "",
+              "media_state": "not_required",
+              "dose_applicability": {
+                "sets": {
+                  "state": "stated"
+                },
+                "reps": {
+                  "state": "stated"
+                },
+                "hold_seconds": {
+                  "state": "stated"
+                },
+                "duration_minutes": {
+                  "state": "not_applicable",
+                  "reason": "repetition_based"
+                },
+                "rest_seconds": {
+                  "state": "not_stated_ok",
+                  "reason": "schema_optional"
+                },
+                "days_per_week": {
+                  "state": "stated"
+                },
+                "stop_if_pain_exceeds": {
+                  "state": "stated"
+                },
+                "intensity": {
+                  "state": "stated"
+                },
+                "progression": {
+                  "state": "stated"
+                },
+                "regression": {
+                  "state": "stated"
+                }
+              }
+            },
+            {
+              "name": "Seated ankle dorsiflexion with a resistance band",
+              "dose_applicability": {
+                "sets": {
+                  "state": "stated"
+                },
+                "reps": {
+                  "state": "stated"
+                },
+                "hold_seconds": {
+                  "state": "not_applicable",
+                  "reason": "repetition_based"
+                },
+                "duration_minutes": {
+                  "state": "not_applicable",
+                  "reason": "repetition_based"
+                },
+                "rest_seconds": {
+                  "state": "not_stated_ok",
+                  "reason": "schema_optional"
+                },
+                "days_per_week": {
+                  "state": "stated"
+                },
+                "stop_if_pain_exceeds": {
+                  "state": "stated"
+                },
+                "intensity": {
+                  "state": "stated"
+                },
+                "progression": {
+                  "state": "stated"
+                },
+                "regression": {
+                  "state": "stated"
+                }
+              },
+              "sets": 3,
+              "reps": 12,
+              "frequency": "Daily",
+              "days_per_week": 7,
+              "intensity": "Light band",
+              "laterality": "left",
+              "instructions": "Band around the forefoot anchored to the chair leg; pull the toes up towards the shin and lower slowly.",
+              "stop_if_pain_exceeds": 3,
+              "monitoring": "Calf cramp",
+              "progression": "Medium band when twelve repetitions are easy for two sessions",
+              "regression": "Perform without the band",
+              "precautions": "Loosen the band if the foot goes pale or numb",
+              "contraindications": "",
+              "origin": "ai_suggested",
+              "evidence_source": "",
+              "evidence_level": "",
+              "has_video": false,
+              "video_url": "",
+              "media_state": "unavailable"
+            }
+          ]
+        },
+        {
+          "phase_number": 2,
+          "phase_name": "Gait re-education and stairs",
+          "duration": "Weeks 4-6",
+          "goal": "Walk 100 m indoors with a stick and climb six steps with the rail",
+          "entry_criteria": "Two minutes standing unsupported; transfers independent",
+          "progression_criteria": "Ten-metre walk under 20 s with a stick",
+          "regression_criteria": "Knee buckling on the left more than once in a session",
+          "exercises": [
+            {
+              "name": "Step-ups onto a 10 cm block",
+              "sets": 3,
+              "reps": 8,
+              "frequency": "Daily",
+              "days_per_week": 6,
+              "intensity": "Moderate",
+              "laterality": "left",
+              "instructions": "Lead with the left leg, place the whole foot on the block, straighten the knee fully before stepping down.",
+              "stop_if_pain_exceeds": 4,
+              "monitoring": "Heart rate above 120 or breathlessness that stops speech",
+              "progression": "15 cm block",
+              "regression": "5 cm block or hand support",
+              "precautions": "Rail or spouse within reach",
+              "contraindications": "Do not perform if resting blood pressure is above 160/100 or after a fall in the last 24 hours",
+              "origin": "registry",
+              "evidence_source": "AHA/ASA stroke rehabilitation guideline 2016",
+              "evidence_level": "A",
+              "has_video": false,
+              "video_url": "",
+              "media_state": "unavailable",
+              "dose_applicability": {
+                "sets": {
+                  "state": "stated"
+                },
+                "reps": {
+                  "state": "stated"
+                },
+                "hold_seconds": {
+                  "state": "not_applicable",
+                  "reason": "repetition_based"
+                },
+                "duration_minutes": {
+                  "state": "not_applicable",
+                  "reason": "repetition_based"
+                },
+                "rest_seconds": {
+                  "state": "not_stated_ok",
+                  "reason": "schema_optional"
+                },
+                "days_per_week": {
+                  "state": "stated"
+                },
+                "stop_if_pain_exceeds": {
+                  "state": "stated"
+                },
+                "intensity": {
+                  "state": "stated"
+                },
+                "progression": {
+                  "state": "stated"
+                },
+                "regression": {
+                  "state": "stated"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "phase_number": 3,
+          "phase_name": "Community walking and endurance",
+          "duration": "Weeks 7-8",
+          "goal": "Walk 400 m outdoors with a stick and rest breaks",
+          "entry_criteria": "100 m indoors with a stick and no near-fall for two weeks",
+          "progression_criteria": "Six-minute walk distance above 200 m",
+          "regression_criteria": "Two rest breaks needed within 100 m",
+          "exercises": [
+            {
+              "name": "Outdoor interval walking",
+              "duration_minutes": 20,
+              "frequency": "Every other day",
+              "days_per_week": 4,
+              "intensity": "Talk-test: able to speak in full sentences",
+              "laterality": "bilateral",
+              "instructions": "Walk three minutes, rest one minute seated, repeat five times; spouse alongside for the first week.",
+              "stop_if_pain_exceeds": 4,
+              "monitoring": "Chest pain, new weakness or speech change: stop and call the clinic",
+              "progression": "Four-minute intervals",
+              "regression": "Two-minute intervals",
+              "precautions": "Flat route, daylight, mobile phone carried",
+              "contraindications": "",
+              "origin": "registry",
+              "evidence_source": "Cochrane 2020 fitness training after stroke",
+              "evidence_level": "A",
+              "has_video": false,
+              "video_url": "",
+              "media_state": "not_required",
+              "dose_applicability": {
+                "sets": {
+                  "state": "not_applicable",
+                  "reason": "time_based"
+                },
+                "reps": {
+                  "state": "not_applicable",
+                  "reason": "time_based"
+                },
+                "hold_seconds": {
+                  "state": "not_applicable",
+                  "reason": "time_based"
+                },
+                "duration_minutes": {
+                  "state": "stated"
+                },
+                "rest_seconds": {
+                  "state": "not_applicable",
+                  "reason": "time_based"
+                },
+                "days_per_week": {
+                  "state": "stated"
+                },
+                "stop_if_pain_exceeds": {
+                  "state": "stated"
+                },
+                "intensity": {
+                  "state": "stated"
+                },
+                "progression": {
+                  "state": "stated"
+                },
+                "regression": {
+                  "state": "stated"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "medication_schedule": [
+        {
+          "medication": "Amlodipine",
+          "dose": "5 mg",
+          "route": "oral",
+          "time": "08:00",
+          "dose_times": [
+            "08:00"
+          ],
+          "instructions": "Take before the morning session; check blood pressure 30 minutes later on exercise days.",
+          "duration": ""
+        },
+        {
+          "medication": "Metformin",
+          "dose": "1000 mg",
+          "route": "oral",
+          "dose_times": [
+            "08:00",
+            "20:00"
+          ],
+          "instructions": "With meals; carry glucose tablets during outdoor walking.",
+          "time": "",
+          "duration": ""
+        }
+      ],
+      "drug_interactions": [
+        {
+          "title": "Amlodipine + exertion",
+          "severity": "Caution",
+          "description": "Vasodilation with exercise can cause dizziness on standing; rise slowly after floor or seated exercises.",
+          "source": "deterministic",
+          "alert_severity": "attention"
+        }
+      ],
+      "diet_plan": {
+        "additional_recommendations": [
+          "Protein 1.2 g/kg/day to support muscle recovery",
+          "Salt below 5 g/day for blood-pressure control"
+        ]
+      },
+      "safety_alerts": [
+        {
+          "finding_id": "9288559a3877",
+          "alert": "Documented near-fall on day 12",
+          "detail": "Standing exercises are supervised for the first week; no single-leg work until Berg above 36.",
+          "alert_severity": "none"
+        }
+      ],
+      "__meta": {
+        "safety": {
+          "pipeline": "three-layer",
+          "clamps": [
+            {
+              "exercise_id": "OCC_DRESSING_008",
+              "changes": [
+                "duration 10->15"
+              ]
+            }
+          ],
+          "media_bindings": [
+            {
+              "claim_path": "phases.0.exercises.0",
+              "registry_id": "STS-001",
+              "media_state": "DOCTOR_MAY_ADD",
+              "reason": "Preview and confirm this demonstration for the exercise, or accept without a video.",
+              "reason_code": "REGISTRY_MEDIA_CONTENT_REVIEW_REQUIRED"
+            },
+            {
+              "claim_path": "phases.0.exercises.1",
+              "registry_id": "WS-004",
+              "media_state": "NOT_REQUIRED",
+              "reason": "no movement to demonstrate beyond the instruction"
+            },
+            {
+              "claim_path": "phases.0.exercises.2",
+              "registry_id": null,
+              "media_state": "DOCTOR_MAY_ADD",
+              "reason": "a demonstration would help and the catalog has none"
+            },
+            {
+              "claim_path": "phases.1.exercises.0",
+              "registry_id": "STEP-002",
+              "media_state": "DOCTOR_MAY_ADD",
+              "reason": "Preview and confirm this demonstration for the exercise, or accept without a video.",
+              "reason_code": "REGISTRY_MEDIA_CONTENT_REVIEW_REQUIRED"
+            },
+            {
+              "claim_path": "phases.2.exercises.0",
+              "registry_id": "WALK-010",
+              "media_state": "NOT_REQUIRED",
+              "reason": "walking needs no demonstration"
+            }
+          ]
+        },
+        "presentation": {
+          "contract_version": "clinical_master/1",
+          "scope": "plan_body",
+          "master_revision": "25a95a27e649de18f6e1578183fc581e456b31c352092c941187873d69a56871",
+          "requested_language": "en",
+          "displayed_language": "en",
+          "requested_view_language": "en",
+          "view_state": "READY",
+          "requested_state": "READY",
+          "authority": "generated",
+          "available_languages": [
+            "en",
+            "ru",
+            "uz",
+            "uz-cyrl"
+          ],
+          "fallback": null,
+          "not_ready": null,
+          "locale_states": {
+            "en": "READY",
+            "ru": "READY",
+            "uz": "READY",
+            "uz-cyrl": "READY"
+          },
+          "plan_available": true,
+          "presentation_revision": "912ded3932f7b14f2175cfd499a74a7e680e45865ad8300a60c099b2a84786dd",
+          "editable": true,
+          "refresh": {
+            "eligible": false,
+            "reason": "NOT_CURRENT_DRAFT"
+          }
+        }
+      },
+      "actions": {
+        "approve_button": "Approve",
+        "edit_button": "Edit",
+        "reject_button": "Reject"
+      },
+      "output_language": "en"
+    },
+    "error_code": null,
+    "failure_class": null,
+    "outcome_kind": null,
+    "retryable": null,
+    "server_time": "2026-10-14T13:13:22.311244+00:00",
+    "error_detail": null,
+    "error_message": null,
+    "self_report": null,
+    "self_check": {
+      "contract_version": "job-self-check/2",
+      "consistent": true,
+      "violations": []
+    },
+    "created_at": "2026-10-14T13:13:21.552655+00:00",
+    "configuration_hold": null,
+    "wait": null,
+    "outcome": "draft_incomplete",
+    "generation_deadline_at": "2026-10-14T13:19:21.552655+00:00",
+    "started_at": null,
+    "completed_at": "2026-10-14T13:13:21.552074+00:00"
+  },
+  "activation_response": {
+    "status": 404,
+    "body": {
+      "success": false,
+      "error": {
+        "code": "NOT_FOUND",
+        "message": "No activation receipt exists for this plan generation job.",
+        "details": [],
+        "request_id": "533a0136-8216-4ef7-a2bf-e5efe6225f71"
+      }
+    }
+  },
+  "provenance": {
+    "backend_commit": "acf7f21982674812a8dd8a60ccf6678ddb635915",
+    "source_sha256": {
+      "tests/independence/test_export_long_empty_rejection.py": "776876915f7f6020f2f68adb2345fb130e992e1a9d5d4736a1fd0159a741335a",
+      "tests/independence/test_export_legacy_owner_variants.py": "d34a9961e01a508986aa040c9a2adc704526bc2b0bcee7e60b318e3204247ac4",
+      "app/features/plan_generation/application/approval_use_case.py": "8e2324d02b213ec623956c0014ec8e968c7adf9b8091093adcb5552d20ed7b0b",
+      "app/features/plan_generation/application/plan_presentations.py": "0b698b9d97e3f7449fcbd9f94a8eae865e79aaa2a10447207307225195d679eb",
+      "app/features/plan_generation/api/routes.py": "b02a02a33adb605fc510800dff2bf7904f05fc0990bb64c10beeff851203e344"
+    },
+    "input_sha256": "8fc6a9cfe93f8455763db709f7346ee879ad1fbe76f97917960df8e6fe166521",
+    "completion_sha256": "e6b589f7056e5ef363c981e32024c62349ae31c91ecb7c5a9f4bb8d597fb3dee",
+    "provider_calls": 0,
+    "persisted_plans": 0,
+    "activation_receipts": 0,
+    "captured_at": "2026-10-14T13:13:22.328248+00:00"
+  }
+}

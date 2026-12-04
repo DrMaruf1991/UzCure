@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "source_file": "app/services/registries/msk_registry.py",
+  "source_fields": ["precautions", "contraindications", "canonical_name"],
+  "dose_policy": "Distance, load, hold duration and repetitions are patient-specific prescription fields.",
+  "records": [
+    {
+      "exercise_id": "SPINE_NEUTRAL_STS_001",
+      "canonical_name": "Neutral Spine Sit-to-Stand Practice",
+      "source_line": 12561,
+      "name_corrections": {
+        "en": "Standing Up from Sitting with a Neutral Spine",
+        "ru": "Вставание со стула с сохранением нейтрального положения позвоночника",
+        "uz-Latn": "Umurtqani neytral holatda saqlab o‘rindan turish",
+        "uz-Cyrl": "Умуртқани нейтрал ҳолатда сақлаб ўриндан туриш"
+      },
+      "instructions": {
+        "en": "From sitting, lean forward at your hips so your nose moves over your toes, then stand. Preserve the natural curve of your lower back throughout; do not round your spine under load. Use the armrests for assistance if needed. Follow your prescribed repetitions.",
+        "ru": "Сидя, наклонитесь вперёд в тазобедренных суставах, перемещая нос над носками стоп, затем встаньте. Сохраняйте естественный изгиб поясницы на протяжении движения; не округляйте позвоночник под нагрузкой. При необходимости помогайте себе подлокотниками. Выполняйте назначенное число повторений.",
+        "uz-Latn": "O‘tirgan holatdan son bo‘g‘imlaridan oldinga egiling: burun oyoq uchlari ustiga siljisin, keyin turing. Harakat davomida belning tabiiy egri holatini saqlang; yuk tushganda umurtqani bukib yumaloqlamang. Zarur bo‘lsa, stulning qo‘l tayanchlaridan foydalaning. Belgilangan takrorlar soniga amal qiling.",
+        "uz-Cyrl": "Ўтирган ҳолатдан сон бўғимларидан олдинга эгилинг: бурун оёқ учлари устига силжисин, кейин туринг. Ҳаракат давомида белнинг табиий эгри ҳолатини сақланг; юк тушганда умуртқани букиб юмалоқламанг. Зарур бўлса, стулнинг қўл таянчларидан фойдаланинг. Белгиланган такрорлар сонига амал қилинг."
+      }
+    },
+    {
+      "exercise_id": "SPINE_SUITCASE_CARRY_001",
+      "canonical_name": "Suitcase Carry (Anti-Lateral Flexion)",
+      "source_line": 12637,
+      "name_corrections": {
+        "en": "Walking with a Weight in One Hand (Suitcase Carry)",
+        "ru": "Ходьба с грузом в одной руке",
+        "uz-Latn": "Bir qo‘lda yuk ko‘tarib yurish",
+        "uz-Cyrl": "Бир қўлда юк кўтариб юриш"
+      },
+      "instructions": {
+        "en": "Hold the prescribed weight in one hand. Walk upright with your abdominal muscles braced, resisting any sideways bend towards the weight. Use the prescribed distance and change sides as directed. Increase load gradually only as prescribed. Do not perform this exercise with acute spinal instability.",
+        "ru": "Держите назначенный вес в одной руке. Идите, сохраняя вертикальное положение и напряжение мышц живота, не наклоняясь в сторону груза. Соблюдайте назначенную дистанцию и меняйте стороны согласно указаниям. Увеличивайте нагрузку постепенно только по назначению. Не выполняйте упражнение при острой нестабильности позвоночника.",
+        "uz-Latn": "Belgilangan yukni bir qo‘lda ushlang. Qorin mushaklarini tarang tutib, yuk tomoniga yonboshlab egilmasdan tik yuring. Belgilangan masofaga amal qiling va ko‘rsatmaga muvofiq qo‘lni almashtiring. Yukni faqat belgilangan tartibda asta oshiring. Umurtqaning o‘tkir beqarorligida mashqni bajarmang.",
+        "uz-Cyrl": "Белгиланган юкни бир қўлда ушланг. Қорин мушакларини таранг тутиб, юк томонига ёнбошлаб эгилмасдан тик юринг. Белгиланган масофага амал қилинг ва кўрсатмага мувофиқ қўлни алмаштиринг. Юкни фақат белгиланган тартибда аста оширинг. Умуртқанинг ўткир беқарорлигида машқни бажарманг."
+      }
+    },
+    {
+      "exercise_id": "SPINE_FARMER_CARRY_001",
+      "canonical_name": "Farmer Carry (Symmetrical Loaded Walk)",
+      "source_line": 12679,
+      "instructions": {
+        "en": "Hold equal prescribed weights in both hands. Walk with an upright posture, keeping your shoulders stable. Follow your prescribed distance and load. Do not perform this exercise with acute spinal instability.",
+        "ru": "Держите в обеих руках одинаковые назначенные грузы. Идите, сохраняя вертикальное положение тела и стабильное положение плеч. Соблюдайте назначенные дистанцию и нагрузку. Не выполняйте упражнение при острой нестабильности позвоночника.",
+        "uz-Latn": "Ikkala qo‘lda teng og‘irlikdagi belgilangan yuklarni ushlang. Gavdani tik, yelkalarni barqaror tutib yuring. Belgilangan masofa va yuklamaga amal qiling. Umurtqaning o‘tkir beqarorligida mashqni bajarmang.",
+        "uz-Cyrl": "Иккала қўлда тенг оғирликдаги белгиланган юкларни ушланг. Гавдани тик, елкаларни барқарор тутиб юринг. Белгиланган масофа ва юкламага амал қилинг. Умуртқанинг ўткир беқарорлигида машқни бажарманг."
+      }
+    },
+    {
+      "exercise_id": "SPINE_SCAP_ENDURE_001",
+      "canonical_name": "Scapular Retraction Endurance Holds",
+      "source_line": 12850,
+      "instructions": {
+        "en": "Stand or lie face down as prescribed. Draw your shoulder blades backwards and downwards, then maintain that position for your prescribed hold time. Follow the prescribed number of repetitions.",
+        "ru": "Встаньте или лягте на живот, как назначено. Отведите лопатки назад и вниз, затем удерживайте это положение в течение назначенного времени. Выполняйте назначенное число повторений.",
+        "uz-Latn": "Belgilanganidek tik turing yoki qorin bilan yoting. Kuraklarni orqaga va pastga torting, so‘ng shu holatni belgilangan vaqt davomida saqlang. Belgilangan takrorlar soniga amal qiling.",
+        "uz-Cyrl": "Белгиланганидек тик туринг ёки қорин билан ётинг. Куракларни орқага ва пастга тортинг, сўнг шу ҳолатни белгиланган вақт давомида сақланг. Белгиланган такрорлар сонига амал қилинг."
+      }
+    },
+    {
+      "exercise_id": "SPINE_ADDUCTOR_ROCK_001",
+      "canonical_name": "Adductor Stretch Rock-Backs",
+      "source_line": 12887,
+      "name_corrections": {
+        "en": "Rocking the Hips Back to Stretch the Inner Thigh",
+        "ru": "Отведение таза назад для растяжки внутренней поверхности бедра",
+        "uz-Latn": "Sonning ichki mushaklarini cho‘zish uchun tosni orqaga siljitish",
+        "uz-Cyrl": "Соннинг ички мушакларини чўзиш учун тосни орқага силжитиш"
+      },
+      "instructions": {
+        "en": "Start on your hands and knees, with one leg extended to the side. Move your hips backwards while maintaining a neutral spine, producing a gentle stretch along the inner thigh. Follow your prescribed hold time and repetitions. Do not perform this exercise with an acute groin strain.",
+        "ru": "Встаньте на четвереньки, вытянув одну ногу в сторону. Отводите таз назад, сохраняя нейтральное положение позвоночника, до мягкого растяжения внутренней поверхности бедра. Соблюдайте назначенные время удержания и число повторений. Не выполняйте упражнение при остром растяжении мышц паховой области.",
+        "uz-Latn": "Qo‘llar va tizzalarga tayanib, bir oyoqni yon tomonga uzating. Umurtqani neytral holatda saqlab, sonning ichki tomonida yengil cho‘zilish hosil bo‘lguncha tosni orqaga siljiting. Belgilangan ushlab turish vaqti va takrorlar soniga amal qiling. Chov mushaklarining yangi cho‘zilishida mashqni bajarmang.",
+        "uz-Cyrl": "Қўллар ва тиззаларга таяниб, бир оёқни ён томонга узатинг. Умуртқани нейтрал ҳолатда сақлаб, соннинг ички томонида енгил чўзилиш ҳосил бўлгунча тосни орқага силжитинг. Белгиланган ушлаб туриш вақти ва такрорлар сонига амал қилинг. Чов мушакларининг янги чўзилишида машқни бажарманг."
+      }
+    }
+  ]
+}

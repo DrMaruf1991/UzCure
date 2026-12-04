@@ -1,0 +1,59 @@
+meta {
+  name: Refresh access token
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{baseUrl}}/api/auth/refresh
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "refresh_token": "{{refreshToken}}"
+  }
+}
+
+script:post-response {
+  const first = (v) => Array.isArray(v) ? v[0] : undefined;
+  const pick = (o, ...keys) => { for (const k of keys) { if (o && o[k] !== undefined && o[k] !== null) return o[k]; } };
+  const save = (name, value) => { if (value !== undefined && value !== null) bru.setEnvVar(name, String(value)); };
+
+  const body = res.getBody() || {};
+  if (body.access_token) {
+    bru.setEnvVar("accessToken", body.access_token);
+    bru.setEnvVar("refreshToken", body.refresh_token);
+    const role = body.role || "patient";
+    bru.setEnvVar(role + "AccessToken", body.access_token);
+    bru.setEnvVar(role + "RefreshToken", body.refresh_token);
+  }
+}
+
+docs {
+  # Refresh access token
+
+  `POST /api/auth/refresh`
+
+  Exchange a valid refresh token for a new access token and rotated refresh token. An immediate browser retry can recover the same rotation with matching CSRF proof. Other reuse revokes the session.
+
+  | | |
+  |---|---|
+  | App | `shared` |
+  | Role required | `public` |
+  | Auth | public - no token |
+  | Route group | `shared_auth` |
+  | Rollout | `shadow` - reviewed and mounted; the client may build against it. |
+
+  **Retry (one_time_credential).** The response carries a credential that is valid once -- an OTP, a join token, a rotated refresh token. Retrying invalidates the one you already have. Store the first response before doing anything else.
+
+  ## Responses
+  - `200` Successful Response
+  - `400` Missing refresh token
+  - `401` Invalid, expired, or reused refresh token
+  - `403` Account deactivated
+  - `422` Validation Error
+  - `429` Rate limit exceeded
+
+}

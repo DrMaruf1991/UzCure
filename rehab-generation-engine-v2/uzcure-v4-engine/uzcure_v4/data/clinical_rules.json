@@ -1,0 +1,184 @@
+{
+ "_about": "Clinical content the engine reads as DATA (owner decision, Tohir 2026-11-21: clinical content lives in a reviewable data file with a source per entry, never in prompt text or code). The engine uses risk_types only to (1) let ASSESS mark a documented fact with the risk type it shows and (2) let CHECK require one patient-specific precaution per marked fact. It adds no risk the case does not document. STATUS: proposed by Claude from the sources named; NOT yet reviewed by a clinician. Sources are pointers for the reviewing clinician to verify, not quotations. detect_en: English word patterns (case-insensitive regular expressions) that make ONE present fact or current medicine count as this risk type when the assessment marked no fact and no medicine of the case with this type - a code backstop so a documented risk cannot be lost to one model judgement (Tohir 2026-11-22, final PMC measurement: VTE prophylaxis and post-exercise blood pressure lost their alerts). A wrong match only adds a precaution. Blood pressure / hypertension are NOT in counts_when (that text reaches the assessment prompt and made ordinary high blood pressure an acute red flag - preview tests 2026-11-22); they stay in detect_en, so the code backstop still keeps one precaution for a documented blood-pressure risk.",
+ "version": "2026-11-22.3",
+ "review": {
+  "status": "proposed_not_clinician_reviewed",
+  "proposed_by": "Claude (UzCure v5)",
+  "reviewer": null,
+  "reviewed_on": null
+ },
+ "risk_types": [
+  {
+   "code": "orthostatic_hypotension",
+   "label_en": "blood-pressure drop on sitting or standing, or dizziness on rising",
+   "counts_when": "the case documents a fall in blood pressure with a change of position, or symptoms of it on rising",
+   "source": "Freeman R. et al. Consensus statement on the definition of orthostatic hypotension. Clin Auton Res 2011;21:69-72",
+   "detect_en": [
+    "orthostatic",
+    "postural hypotension",
+    "dizz\\w* (on|when|after) (standing|rising|getting up|sitting up)"
+   ]
+  },
+  {
+   "code": "seizure",
+   "label_en": "seizures or epilepsy",
+   "counts_when": "the case documents epilepsy, a seizure, or antiseizure treatment for seizures",
+   "source": "Capovilla G. et al. Epilepsy, seizures, physical exercise, and sports: a report from the ILAE Task Force. Epilepsia 2016;57:6-12",
+   "detect_en": [
+    "seizure",
+    "epilep",
+    "convuls"
+   ]
+  },
+  {
+   "code": "dizziness_vertigo",
+   "label_en": "dizziness or vertigo",
+   "counts_when": "the case documents dizziness, vertigo or imbalance provoked by head or body movement",
+   "source": "Hall C.D. et al. Vestibular rehabilitation for peripheral vestibular hypofunction: clinical practice guideline update. J Neurol Phys Ther 2022;46:118-177",
+   "detect_en": [
+    "dizz",
+    "vertig",
+    "\\bBPPV\\b",
+    "light-?headed"
+   ]
+  },
+  {
+   "code": "fall_risk",
+   "label_en": "falls or high fall risk",
+   "counts_when": "the case documents falls, a fall-risk score, or a stated fall risk",
+   "source": "Montero-Odasso M. et al. World guidelines for falls prevention and management for older adults. Age Ageing 2022;51:afac205",
+   "detect_en": [
+    "\\bfell\\b(?! (from|by|to|below)\\b)",
+    "\\bfalls?\\b(?! (in|from|by|to|below)\\b)",
+    "fall risk",
+    "\\bMorse\\b"
+   ]
+  },
+  {
+   "code": "dysphagia_aspiration",
+   "label_en": "swallowing difficulty or aspiration risk",
+   "counts_when": "the case documents dysphagia, penetration or aspiration, or a texture or supervision order for eating",
+   "source": "Powers W.J. et al. 2019 Update to the 2018 Guidelines for the Early Management of Acute Ischemic Stroke (dysphagia screening). Stroke 2019;50:e344-e418",
+   "detect_en": [
+    "dysphag",
+    "aspirat",
+    "(difficult|impaired|delayed|unsafe|slow)\\w* (oral phase of )?swallow",
+    "swallow\\w* (difficult|impair|delay|problem)",
+    "thickened (fluid|liquid)",
+    "nil by mouth",
+    "\\bNPO\\b",
+    "\\bPEG\\b",
+    "nasogastric",
+    "gastrostomy",
+    "feeding tube"
+   ],
+   "exclude_en": [
+    "\\b(?:nine|9)[\\s‐‑–—-]*hole[\\s‐‑–—-]*peg(?:[\\s‐‑–—-]*test)?\\b",
+    "\\bpeg[\\s-]*board\\b"
+   ]
+  },
+  {
+   "code": "vte_or_bleeding",
+   "label_en": "venous thrombosis, anticoagulation or bleeding risk",
+   "counts_when": "the case documents a deep-vein thrombosis or pulmonary embolism, thromboprophylaxis, an anticoagulant or antiplatelet medicine, or a bleeding risk",
+   "source": "Hillegass E. et al. Role of physical therapists in the management of individuals at risk for or diagnosed with venous thromboembolism: evidence-based clinical practice guideline 2022. Phys Ther 2022;102:pzac057",
+   "detect_en": [
+    "thrombo",
+    "\\bDVT\\b",
+    "embol",
+    "anticoag",
+    "antiplatelet",
+    "heparin",
+    "enoxaparin",
+    "warfarin",
+    "apixaban",
+    "rivaroxaban",
+    "dabigatran",
+    "edoxaban",
+    "clopidogrel",
+    "ticagrelor",
+    "bleeding"
+   ]
+  },
+  {
+   "code": "hypoglycaemia",
+   "label_en": "low blood glucose with glucose-lowering medicines",
+   "counts_when": "the case documents insulin or a sulfonylurea, or a documented low glucose reading or episode",
+   "source": "American Diabetes Association. Standards of Care in Diabetes, section 5 (physical activity and hypoglycaemia), current edition",
+   "detect_en": [
+    "insulin",
+    "sulfonylurea",
+    "glic?lazide",
+    "glibenclamide",
+    "glyburide",
+    "glimepiride",
+    "glipizide",
+    "hypoglyc"
+   ]
+  },
+  {
+   "code": "exertional_cardiorespiratory",
+   "label_en": "cardiac or respiratory symptoms or limits on exertion",
+   "counts_when": "the case documents breathlessness, chest pain, desaturation, arrhythmia or a heart-rate or saturation limit with exertion, or a cardiac condition with an exercise limit",
+   "source": "American College of Sports Medicine. ACSM's Guidelines for Exercise Testing and Prescription, 11th ed., 2021",
+   "detect_en": [
+    "dyspn",
+    "breathless",
+    "short(ness)? of breath",
+    "chest pain",
+    "angina",
+    "desaturat",
+    "\\bSpO2\\b",
+    "arrhythm",
+    "atrial fibrillation",
+    "heart failure",
+    "hypertens",
+    "blood pressure",
+    "\\b\\d{2,3}/\\d{2,3} ?mm ?Hg",
+    "tachycard",
+    "bradycard",
+    "myocardial infarction",
+    "pacemaker",
+    "defibrillator"
+   ]
+  },
+  {
+   "code": "pressure_injury",
+   "label_en": "pressure injury or its risk",
+   "counts_when": "the case documents a pressure injury, skin redness over a bony area, or a pressure-risk score",
+   "source": "EPUAP/NPIAP/PPPIA. Prevention and Treatment of Pressure Ulcers/Injuries: Clinical Practice Guideline, 2019",
+   "detect_en": [
+    "pressure (ulcer|injur|sore|area)",
+    "bed ?sore",
+    "decubit",
+    "\\bBraden\\b"
+   ]
+  },
+  {
+   "code": "autonomic_dysreflexia",
+   "label_en": "autonomic dysreflexia",
+   "counts_when": "the case documents autonomic dysreflexia or a spinal cord injury at T6 or above",
+   "source": "Paralyzed Veterans of America. Evaluation and Management of Autonomic Dysreflexia and Other Autonomic Dysfunctions: clinical practice guideline, 2020",
+   "detect_en": [
+    "autonomic dysreflexia"
+   ]
+  },
+  {
+   "code": "joint_or_fixation_precaution",
+   "label_en": "joint replacement or surgically fixed fracture with a movement or loading limit",
+   "counts_when": "the case documents a joint replacement or a fracture fixation, or a surgeon's movement, position or loading limit",
+   "source": "The surgeon's documented precautions in the case (no general rule is added)",
+   "detect_en": [
+    "arthroplast",
+    "joint replacement",
+    "\\bORIF\\b",
+    "internal fixation",
+    "fixation",
+    "osteotomy",
+    "(hip|spinal|sternal) precaution",
+    "(non|partial|touch[- ]down|toe[- ]touch|protected)[- ]weight[- ]bearing",
+    "weight[- ]bearing (as tolerated|restriction|limit|status)"
+   ]
+  }
+ ]
+}

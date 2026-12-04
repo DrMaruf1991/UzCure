@@ -1,0 +1,61 @@
+meta {
+  name: Create Lab Result
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/api/patient-labs/{{patientId}}
+  body: json
+  auth: bearer
+}
+
+params:path {
+  patient_id: {{patientId}}
+}
+
+auth:bearer {
+  token: {{patientAccessToken}}
+}
+
+body:json {
+  {
+    "test_name": "<Test Name>",
+    "test_category": "<string>",
+    "loinc_code": "<string>",
+    "value": 1.0,
+    "unit": "<Unit>",
+    "reference_min": 1.0,
+    "reference_max": 1.0,
+    "collected_at": "2026-09-05T09:00:00Z",
+    "reported_by": "<string>",
+    "notes": "<string>"
+  }
+}
+
+docs {
+  # Create Lab Result
+
+  `POST /api/patient-labs/{patient_id}`
+
+  Create a new lab result for a patient.
+  Automatically classifies abnormal values and notifies doctor for critical results.
+
+  | | |
+  |---|---|
+  | App | `patient` |
+  | Role required | `patient` |
+  | Auth | Bearer `{{patientAccessToken}}` |
+  | Route group | `patient_write` |
+  | Rollout | `disabled` - reviewed and mounted, but NOT cleared for client rollout. It answers if you call it -- confirm with the backend team before shipping a screen on it. |
+
+  **Retry (requires_idempotency_key).** Repeating the call can create a DUPLICATE row. The server does not de-duplicate these today, so never retry automatically -- surface the failure and let the person decide.
+
+  ## Responses
+  - `201` Successful Response
+  - `422` Validation Error
+
+  ## Variables
+  - `{{patientId}}` - filled in by `GET /api/patient/home`
+
+}

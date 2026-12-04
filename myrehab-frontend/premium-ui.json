@@ -1,0 +1,12 @@
+{
+  "profile": "product-admin",
+  "sourceRoots": ["apps/web/src"],
+  "canonicalMap": "UX-CONTRACT.md",
+  "requiredCapabilities": ["Form", "Date", "Select/Listbox", "Scrollbar"],
+  "ownership": {
+    "Form": "apps/web/src/components/doctor-plans-gate.tsx",
+    "Date": "native",
+    "Select/Listbox": "native",
+    "Scrollbar": "apps/web/src/app/uzcure-theme.css"
+  }
+}

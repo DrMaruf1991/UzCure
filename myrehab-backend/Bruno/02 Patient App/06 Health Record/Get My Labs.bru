@@ -1,0 +1,44 @@
+meta {
+  name: Get My Labs
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/api/patient-labs/my
+  body: none
+  auth: bearer
+}
+
+params:query {
+  ~current_only: True
+  ~test_name: <string>
+  ~limit: 50
+}
+
+auth:bearer {
+  token: {{patientAccessToken}}
+}
+
+docs {
+  # Get My Labs
+
+  `GET /api/patient-labs/my`
+
+  Patient views their own lab results.
+
+  | | |
+  |---|---|
+  | App | `patient` |
+  | Role required | `patient` |
+  | Auth | Bearer `{{patientAccessToken}}` |
+  | Route group | `patient_read` |
+  | Rollout | `shadow` - reviewed and mounted; the client may build against it. |
+
+  **Retry (safe_client_retry).** Safe to retry on timeout or 5xx with exponential backoff. Nothing changes server-side.
+
+  ## Responses
+  - `200` Successful Response
+  - `422` Validation Error
+
+}

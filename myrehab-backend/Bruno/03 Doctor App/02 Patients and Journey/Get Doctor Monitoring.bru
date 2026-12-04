@@ -1,0 +1,48 @@
+meta {
+  name: Get Doctor Monitoring
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/doctor/monitoring
+  body: none
+  auth: bearer
+}
+
+params:query {
+  ~metric: adherence
+  ~page: 1
+  ~page_size: 50
+}
+
+auth:bearer {
+  token: {{doctorAccessToken}}
+}
+
+docs {
+  # Get Doctor Monitoring
+
+  `GET /api/doctor/monitoring`
+
+  Every assigned patient, most urgent first, with one measure each.
+
+  `value` for adherence and pain is the workload queue's own 7-day figure
+  (`descriptive_measures`); for vitals it is the latest reading of the
+  first measure in `_VITALS` that reading carries.
+
+  | | |
+  |---|---|
+  | App | `doctor` |
+  | Role required | `doctor` |
+  | Auth | Bearer `{{doctorAccessToken}}` |
+  | Route group | `doctor_read` |
+  | Rollout | `shadow` - reviewed and mounted; the client may build against it. |
+
+  **Retry (safe_client_retry).** Safe to retry on timeout or 5xx with exponential backoff. Nothing changes server-side.
+
+  ## Responses
+  - `200` Successful Response
+  - `422` Validation Error
+
+}

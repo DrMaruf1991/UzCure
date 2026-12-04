@@ -1,0 +1,723 @@
+diff --git a/app/api/endpoints/checkin.py b/app/api/endpoints/checkin.py
+index 3dfd762..6593c39 100644
+--- a/app/api/endpoints/checkin.py
++++ b/app/api/endpoints/checkin.py
+@@ -23,7 +23,6 @@ from app.models.doctor_patient import (
+     active_assignment_filter,
+ )
+ from app.models.daily_log import DailyLog
+-from app.models.rehab_plan import RehabPlan
+ from app.models.message import Message, MessageType
+ from app.schemas.checkin import (
+     DailyCheckIn,
+@@ -43,15 +42,17 @@ logger = logging.getLogger(__name__)
+ 
+ def get_patient_baseline_pain(db: Session, patient_id: int, clinic_id: int) -> Optional[int]:
+     """Return only a clinician-approved baseline from the active plan."""
+-    plan = (
+-        db.query(RehabPlan)
+-        .filter(
+-            RehabPlan.patient_id == patient_id,
+-            RehabPlan.clinic_id == clinic_id,
+-            RehabPlan.status == PlanStatus.ACTIVE.value,
+-        )
+-        .first()
+-    )
++    # R2: the CURRENT active plan (current version; approval as before: not applied). Status alone read
++    # the baseline of a plan a delivered revision had replaced.
++    from app.services.current_plan import current_plans
++
++    plan = current_plans(
++        db,
++        patient_id=patient_id,
++        clinic_id=clinic_id,
++        statuses=(PlanStatus.ACTIVE.value,),
++        require_approval=False,
++    ).first()
+     return plan.baseline_pain_score if plan else None
+ 
+ 
+diff --git a/app/api/endpoints/exercises.py b/app/api/endpoints/exercises.py
+index c69e017..82ad98c 100644
+--- a/app/api/endpoints/exercises.py
++++ b/app/api/endpoints/exercises.py
+@@ -154,7 +154,6 @@ def get_my_exercises(
+ ):
+     """Get exercises assigned to current patient."""
+     from app.models.patient import Patient
+-    from app.models.rehab_plan import RehabPlan
+     from app.models.plan_exercise import PlanExercise
+ 
+     user_id = current_user.id
+@@ -170,16 +169,12 @@ def get_my_exercises(
+     if not patient:
+         return {"exercises": [], "message": "Patient profile not found"}
+ 
+-    active_plan = (
+-        db.query(RehabPlan)
+-        .filter(
+-            RehabPlan.patient_id == patient.id,
+-            RehabPlan.clinic_id == clinic_id,
+-            RehabPlan.status == "active",
+-            RehabPlan.is_approved == True,
+-        )
+-        .first()
+-    )
++    # R2: the CURRENT active plan; status alone listed a replaced version's exercises.
++    from app.services.current_plan import current_plans
++
++    active_plan = current_plans(
++        db, patient_id=patient.id, clinic_id=clinic_id, statuses=("active",)
++    ).first()
+ 
+     if not active_plan:
+         return {"exercises": [], "message": "No active plan"}
+diff --git a/app/api/endpoints/patient_education.py b/app/api/endpoints/patient_education.py
+index 17d4df0..e10e913 100644
+--- a/app/api/endpoints/patient_education.py
++++ b/app/api/endpoints/patient_education.py
+@@ -211,13 +211,15 @@ def get_patient_context_plan(db: Session, patient_id: int, clinic_id: int) -> Op
+     # Cutover (Design 1): only PATIENT_VISIBLE_STATUSES — legacy
+     # 'awaiting_start'/'delayed'/'approved' dropped (approved is now invisible).
+     visible = [s.value for s in PATIENT_VISIBLE_STATUSES]
++    # R2: the one current-plan authority's predicate (current version).
++    from app.services.current_plan import current_plan_clause
++
+     plans = (
+         db.query(RehabPlan)
+         .filter(
+             RehabPlan.patient_id == patient_id,
+             RehabPlan.clinic_id == clinic_id,
+-            RehabPlan.is_current_version == True,
+-            RehabPlan.status.in_(visible),
++            current_plan_clause(visible, require_approval=False),
+         )
+         .order_by(RehabPlan.updated_at.desc())
+         .all()
+diff --git a/app/api/endpoints/patient_exercises.py b/app/api/endpoints/patient_exercises.py
+index b3039a9..e6defb7 100644
+--- a/app/api/endpoints/patient_exercises.py
++++ b/app/api/endpoints/patient_exercises.py
+@@ -16,7 +16,6 @@ from app.db.database import get_db
+ from app.schemas.responses import GenericEndpointResponse
+ from app.api.deps import require_patient, get_user_id_as_int, get_current_clinic_id
+ from app.models.patient import Patient
+-from app.models.rehab_plan import RehabPlan
+ from app.models.daily_task import DailyTask
+ from app.models.plan_exercise import PlanExercise
+ from app.models.exercise_library import ExerciseLibrary
+@@ -245,17 +244,16 @@ def get_patient_exercises(
+         raise HTTPException(status_code=404, detail=get_message(MessageKey.PATIENT_NOT_FOUND))
+ 
+     # Get active plan
+-    plan = (
+-        db.query(RehabPlan)
+-        .filter(
+-            RehabPlan.patient_id == patient.id,
+-            RehabPlan.clinic_id == clinic_id,
+-            RehabPlan.is_current_version == True,
+-            RehabPlan.status.in_([s.value for s in PATIENT_VISIBLE_STATUSES]),
+-        )
+-        .order_by(RehabPlan.created_at.desc(), RehabPlan.id.desc())
+-        .first()
+-    )
++    # R2: the one current-plan authority (current version; approval as before: not applied).
++    from app.services.current_plan import current_plans
++
++    plan = current_plans(
++        db,
++        patient_id=patient.id,
++        clinic_id=clinic_id,
++        statuses=PATIENT_VISIBLE_STATUSES,
++        require_approval=False,
++    ).first()
+ 
+     today = clinic_today()
+     today_tasks: list[DailyTask] = []
+diff --git a/app/api/endpoints/patient_home.py b/app/api/endpoints/patient_home.py
+index 8dac403..911045e 100644
+--- a/app/api/endpoints/patient_home.py
++++ b/app/api/endpoints/patient_home.py
+@@ -245,17 +245,16 @@ def get_patient_home(
+     if not patient:
+         raise HTTPException(status_code=404, detail=get_message(MessageKey.PATIENT_NOT_FOUND))
+ 
+-    plan = (
+-        db.query(RehabPlan)
+-        .filter(
+-            RehabPlan.patient_id == patient.id,
+-            RehabPlan.clinic_id == clinic_id,
+-            RehabPlan.is_current_version.is_(True),
+-            RehabPlan.status.in_(_ACTIVE_PLAN_STATUSES),
+-        )
+-        .order_by(RehabPlan.created_at.desc(), RehabPlan.id.desc())
+-        .first()
+-    )
++    # R2: the one current-plan authority (current version; approval as before: not applied).
++    from app.services.current_plan import current_plans
++
++    plan = current_plans(
++        db,
++        patient_id=patient.id,
++        clinic_id=clinic_id,
++        statuses=_ACTIVE_PLAN_STATUSES,
++        require_approval=False,
++    ).first()
+ 
+     plan_status = PlanStatusCard(
+         status=plan.status if plan else "none",
+diff --git a/app/api/endpoints/patient_plan_detail.py b/app/api/endpoints/patient_plan_detail.py
+index 7dac3fe..59fe387 100644
+--- a/app/api/endpoints/patient_plan_detail.py
++++ b/app/api/endpoints/patient_plan_detail.py
+@@ -179,16 +179,16 @@ def get_patient_plan_detail(
+         raise HTTPException(status_code=404, detail=get_message(MessageKey.PATIENT_NOT_FOUND))
+ 
+     # Get active plan
+-    plan = (
+-        db.query(RehabPlan)
+-        .filter(
+-            RehabPlan.patient_id == patient.id,
+-            RehabPlan.clinic_id == clinic_id,
+-            RehabPlan.is_current_version == True,
+-            RehabPlan.status.in_([s.value for s in PATIENT_VISIBLE_STATUSES]),
+-        )
+-        .first()
+-    )
++    # R2: the one current-plan authority (current version; approval as before: not applied).
++    from app.services.current_plan import current_plans
++
++    plan = current_plans(
++        db,
++        patient_id=patient.id,
++        clinic_id=clinic_id,
++        statuses=PATIENT_VISIBLE_STATUSES,
++        require_approval=False,
++    ).first()
+ 
+     if not plan:
+         return PatientPlanDetailResponse(
+diff --git a/app/api/endpoints/patient_progress.py b/app/api/endpoints/patient_progress.py
+index 46efc91..8a5e94b 100644
+--- a/app/api/endpoints/patient_progress.py
++++ b/app/api/endpoints/patient_progress.py
+@@ -66,16 +66,12 @@ def get_my_progress(
+     )
+ 
+     if not progress:
+-        active_plan = (
+-            db.query(RehabPlan)
+-            .filter(
+-                RehabPlan.patient_id == patient.id,
+-                RehabPlan.clinic_id == clinic_id,
+-                RehabPlan.status == "active",
+-                RehabPlan.is_approved == True,
+-            )
+-            .first()
+-        )
++        # R2: the CURRENT active plan; status alone answered with a replaced version.
++        from app.services.current_plan import current_plans
++
++        active_plan = current_plans(
++            db, patient_id=patient.id, clinic_id=clinic_id, statuses=("active",)
++        ).first()
+ 
+         if not active_plan:
+             return {
+diff --git a/app/api/endpoints/patient_progress_tracking.py b/app/api/endpoints/patient_progress_tracking.py
+index 13535b3..8d5ef92 100644
+--- a/app/api/endpoints/patient_progress_tracking.py
++++ b/app/api/endpoints/patient_progress_tracking.py
+@@ -17,7 +17,6 @@ from pydantic import BaseModel
+ from app.db.database import get_db
+ from app.api.deps import require_patient, get_user_id_as_int, get_current_clinic_id
+ from app.models.patient import Patient
+-from app.models.rehab_plan import RehabPlan
+ from app.models.daily_task import DailyTask
+ from app.domain.plan.lifecycle import PATIENT_VISIBLE_STATUSES
+ from app.core.messages import get_message, MessageKey
+@@ -160,16 +159,16 @@ def get_patient_progress(
+         raise HTTPException(status_code=404, detail=get_message(MessageKey.PATIENT_NOT_FOUND))
+ 
+     # Get active plan
+-    plan = (
+-        db.query(RehabPlan)
+-        .filter(
+-            RehabPlan.patient_id == patient.id,
+-            RehabPlan.clinic_id == clinic_id,
+-            RehabPlan.is_current_version == True,
+-            RehabPlan.status.in_([s.value for s in PATIENT_VISIBLE_STATUSES]),
+-        )
+-        .first()
+-    )
++    # R2: the one current-plan authority (current version; approval as before: not applied).
++    from app.services.current_plan import current_plans
++
++    plan = current_plans(
++        db,
++        patient_id=patient.id,
++        clinic_id=clinic_id,
++        statuses=PATIENT_VISIBLE_STATUSES,
++        require_approval=False,
++    ).first()
+ 
+     cf = _clinic_filter(clinic_id)
+ 
+diff --git a/app/api/endpoints/patient_upcoming.py b/app/api/endpoints/patient_upcoming.py
+index 040baf3..a7051d3 100644
+--- a/app/api/endpoints/patient_upcoming.py
++++ b/app/api/endpoints/patient_upcoming.py
+@@ -22,12 +22,11 @@ from app.db.database import get_db
+ from app.api.deps import require_role, get_current_clinic_id
+ from app.models.user import User
+ from app.models.patient import Patient
+-from app.models.rehab_plan import RehabPlan
+ from app.models.daily_task import DailyTask
+ from app.models.teleconsultation import TeleconsultSession
+ from app.core.messages import get_message, MessageKey
+ from app.core.clinic_time import clinic_today
+-from app.services.patient_plan_access import current_version_plan_id
++from app.services.current_plan import current_plans
+ 
+ router = APIRouter(prefix="/patient", tags=["Patient Upcoming"])
+ 
+@@ -121,26 +120,20 @@ def get_exercises_for_period(
+     # calendar could be composed from the superseded version — a week of
+     # exercises the patient had already been taken off.
+     #
+-    # `current_version_plan_id` resolves over the shared patient-readable
+-    # projection, so this read cannot pick a plan the rest of the API refuses.
+-    # The `active` requirement is unchanged: a current plan that is delivered
+-    # but not yet started still contributes no scheduled exercises.
++    # R2: the selection is `current_plans`, the one authority every patient-facing
++    # selector reads through (current version, approved), so this read cannot pick
++    # a plan task generation and the start/complete guard refuse. The `active`
++    # requirement is unchanged: a current plan that is delivered but not yet
++    # started still contributes no scheduled exercises.
+     #
+     # Tenancy note: the old query also omitted `RehabPlan.clinic_id`, but
+     # `patient` is resolved by `get_patient_from_user`, which filters
+     # `Patient.clinic_id`, and the query is bounded to that patient — so no
+     # other tenant's rows were ever reachable here. The clinic is passed below
+-    # because the shared projection takes it, not because a leak was fixed.
+-    current_plan_id = current_version_plan_id(
+-        db, patient_id=patient.id, clinic_id=patient.clinic_id
+-    )
+-    if current_plan_id is None:
+-        return items
+-    plan = (
+-        db.query(RehabPlan)
+-        .filter(RehabPlan.id == current_plan_id, RehabPlan.status == "active")
+-        .first()
+-    )
++    # because the authority takes it, not because a leak was fixed.
++    plan = current_plans(
++        db, patient_id=patient.id, clinic_id=patient.clinic_id, statuses=("active",)
++    ).first()
+ 
+     if not plan:
+         return items
+diff --git a/app/api/endpoints/rehab_sessions.py b/app/api/endpoints/rehab_sessions.py
+index d588f76..206e8f3 100644
+--- a/app/api/endpoints/rehab_sessions.py
++++ b/app/api/endpoints/rehab_sessions.py
+@@ -114,16 +114,17 @@ def _open_session(db: Session, patient: Patient) -> Optional[RehabSession]:
+ 
+ 
+ def _startable_plan(db: Session, patient: Patient, plan_id: int) -> RehabPlan:
++    # R2: through the one authority (current version, approved), narrowed to ACTIVE.
++    from app.services.current_plan import current_plans
++
+     plan = (
+-        db.query(RehabPlan)
+-        .filter(
+-            RehabPlan.id == plan_id,
+-            RehabPlan.patient_id == patient.id,
+-            RehabPlan.clinic_id == patient.clinic_id,
+-            RehabPlan.is_current_version.is_(True),
+-            RehabPlan.is_approved.is_(True),
+-            RehabPlan.status == PlanStatus.ACTIVE.value,
++        current_plans(
++            db,
++            patient_id=patient.id,
++            clinic_id=patient.clinic_id,
++            statuses=(PlanStatus.ACTIVE.value,),
+         )
++        .filter(RehabPlan.id == plan_id)
+         .first()
+     )
+     if not plan:
+diff --git a/app/services/analytics_service.py b/app/services/analytics_service.py
+index 9268018..9dc30c7 100644
+--- a/app/services/analytics_service.py
++++ b/app/services/analytics_service.py
+@@ -138,15 +138,16 @@ def get_patient_progress_summary(db: Session, patient_id: int) -> Dict[str, Any]
+     """Get real progress summary for a patient."""
+     progress = db.query(RehabProgress).filter(RehabProgress.patient_id == patient_id).first()
+ 
+-    plan = (
+-        db.query(RehabPlan)
+-        .filter(
+-            RehabPlan.patient_id == patient_id,
+-            RehabPlan.status.in_(["active", "approved", "delivered"]),
+-        )
+-        .order_by(RehabPlan.created_at.desc())
+-        .first()
+-    )
++    # R2: the CURRENT plan (current version; approval as before: not applied); status alone could answer
++    # with a version a delivered revision had replaced.
++    from app.services.current_plan import current_plans
++
++    plan = current_plans(
++        db,
++        patient_id=patient_id,
++        statuses=("active", "approved", "delivered"),
++        require_approval=False,
++    ).first()
+ 
+     # Compliance from tasks (last 30 days) using SQL aggregate
+     month_ago = datetime.now(timezone.utc) - timedelta(days=30)
+diff --git a/app/services/missing_vitals_detector.py b/app/services/missing_vitals_detector.py
+index baa97de..bde7799 100644
+--- a/app/services/missing_vitals_detector.py
++++ b/app/services/missing_vitals_detector.py
+@@ -36,6 +36,7 @@ async def missing_vitals_detector_job() -> None:
+     from app.models.doctor_patient import DoctorPatient, active_assignment_filter
+     from app.models.patient import Patient
+     from app.models.rehab_plan import RehabPlan
++    from app.services.current_plan import current_plan_clause
+     from app.models.patient_vital_sign import PatientVitalSign
+     from app.models.notification import Notification
+     from app.services.notification_router import notify_async
+@@ -55,11 +56,13 @@ async def missing_vitals_detector_job() -> None:
+         today. Runs in the threadpool: the scheduler runs this job on the
+         event loop."""
+         # Patient must have an active plan to be "expected to log".
++        # R2: the CURRENT plan (current version); status alone counted a
++        # version a delivered revision had replaced.
+         has_active_plan = (
+             db.query(RehabPlan.id)
+             .filter(
+                 RehabPlan.patient_id == rel.patient_id,
+-                RehabPlan.status.in_(_ACTIVE_PLAN_STATUSES),
++                current_plan_clause(_ACTIVE_PLAN_STATUSES, require_approval=False),
+             )
+             .first()
+             is not None
+diff --git a/app/services/notification_jobs.py b/app/services/notification_jobs.py
+index 1e9705d..92b528b 100644
+--- a/app/services/notification_jobs.py
++++ b/app/services/notification_jobs.py
+@@ -285,6 +285,7 @@ async def adherence_nudge_job():
+         from app.models.daily_task import DailyTask
+         from app.models.patient import Patient
+         from app.models.rehab_plan import RehabPlan
++        from app.services.current_plan import current_plan_clause
+         from sqlalchemy import func
+ 
+         yesterday = clinic_today() - timedelta(days=1)
+@@ -327,7 +328,9 @@ async def adherence_nudge_job():
+                     for (pid,) in db.query(RehabPlan.patient_id)
+                     .filter(
+                         RehabPlan.patient_id.in_(candidate_ids),
+-                        RehabPlan.status.in_(["active", "approved"]),
++                        # R2: the CURRENT plan only (current version);
++                        # status alone counted a version a revision had replaced.
++                        current_plan_clause(("active", "approved"), require_approval=False),
+                     )
+                     .all()
+                 }
+@@ -624,6 +627,7 @@ async def documentation_check_job():
+     sent = 0
+     try:
+         from app.models.rehab_plan import RehabPlan
++        from app.services.current_plan import current_plan_clause
+         from app.models.notification import Notification
+ 
+         # Find approved plans without doctor notes / rationale. Reads run in the
+@@ -632,10 +636,8 @@ async def documentation_check_job():
+             db,
+             lambda: (
+                 db.query(RehabPlan)
+-                .filter(
+-                    RehabPlan.status.in_(["active", "approved"]),
+-                    RehabPlan.is_current_version == True,
+-                )
++                # R2: the one current-plan authority (current version; approval as before: not applied).
++                .filter(current_plan_clause(("active", "approved"), require_approval=False))
+                 .all()
+             ),
+         )
+@@ -1253,13 +1255,12 @@ async def patient_education_midday_delivery_job():
+ 
+ def _active_current_plans(db):
+     from app.models.rehab_plan import RehabPlan
++    from app.services.current_plan import current_plan_clause
+ 
+     return (
+         db.query(RehabPlan)
+-        .filter(
+-            RehabPlan.status.in_(["active", "approved"]),
+-            RehabPlan.is_current_version == True,
+-        )
++        # R2: the one current-plan authority (current version; approval as before: not applied).
++        .filter(current_plan_clause(("active", "approved"), require_approval=False))
+         .all()
+     )
+ 
+diff --git a/app/services/patient_plan_access.py b/app/services/patient_plan_access.py
+index 738619a..0da707f 100644
+--- a/app/services/patient_plan_access.py
++++ b/app/services/patient_plan_access.py
+@@ -1,9 +1,18 @@
+ """One answer to "which plans may this patient touch, and which one is live".
+ 
+-FLOW-012. A replaced plan keeps `status="delivered"` — correctly, it was
+-delivered, and the deliver path (frozen) must not rewrite history. So neither
+-status nor ownership can tell a patient's live plan from a version their
+-clinician has already replaced, and nothing but `is_current_version` settles it.
++FLOW-012. Ownership cannot tell a patient's live plan from a version their
++clinician has already replaced; `is_current_version` settles it. Status alone did
++not either: until R2 (2026-10-06) a replaced plan kept `status="active"` or
++`"delivered"`. Delivery now also sets the replaced plan to `expired` in the same
++transaction (plan_writer), but rows replaced before that still carry their old
++status, so the current-version predicate stays the deciding one.
++
++R2. "The plan this patient performs" is `app.services.current_plan.current_plans`
++(v2): the current version, approved, in the statuses the caller asks for
++(executable by default). Task generation, Today, start/complete/skip, check-in,
++upcoming, sessions, reminders and every other patient-facing selector read
++through it. This module stays the READ projection, which also serves replaced
++versions as history.
+ 
+ This module exists because that decision was being made in four places at once.
+ Round 2 gave the patient READS a single projection, but it lived as a private
+@@ -24,11 +33,12 @@ from __future__ import annotations
+ from datetime import datetime, timezone
+ from typing import Iterable, Optional
+ 
++from sqlalchemy import and_, or_
+ from sqlalchemy.orm import Session
+ 
+ from app.core.exception_handler import AppException
+ from app.core.messages import MessageKey
+-from app.domain.plan.lifecycle import PATIENT_VISIBLE_STATUSES
++from app.domain.plan.lifecycle import PATIENT_VISIBLE_STATUSES, PlanStatus
+ from app.models.rehab_plan import RehabPlan
+ 
+ # The statuses a patient may see at all. `is_approved` is applied alongside it
+@@ -37,6 +47,20 @@ from app.models.rehab_plan import RehabPlan
+ PATIENT_READABLE_STATUSES = tuple(s.value for s in PATIENT_VISIBLE_STATUSES)
+ 
+ 
++def _readable_status_clause():
++    """Patient-visible statuses, plus a plan that WAS delivered and has since expired.
++
++    A replaced plan is set to `expired` at the revision's delivery (R2). The patient
++    was given it, so it stays readable as history (documents list, "open" by id, the
++    delivery confirmation), exactly as it was while it kept `delivered`. A plan that
++    expired without ever being delivered (`delivered_at` NULL) stays invisible.
++    """
++    return or_(
++        RehabPlan.status.in_(PATIENT_READABLE_STATUSES),
++        and_(RehabPlan.status == PlanStatus.EXPIRED.value, RehabPlan.delivered_at.isnot(None)),
++    )
++
++
+ def patient_readable_plans(db: Session, *, patient_id: int, clinic_id: int):
+     """This patient's readable plans: their clinic, patient-visible, approved.
+ 
+@@ -46,7 +70,7 @@ def patient_readable_plans(db: Session, *, patient_id: int, clinic_id: int):
+     return db.query(RehabPlan).filter(
+         RehabPlan.patient_id == patient_id,
+         RehabPlan.clinic_id == clinic_id,
+-        RehabPlan.status.in_(PATIENT_READABLE_STATUSES),
++        _readable_status_clause(),
+         RehabPlan.is_approved.is_(True),
+     )
+ 
+diff --git a/app/services/plan_slicer.py b/app/services/plan_slicer.py
+index 9472ef5..f7f195c 100644
+--- a/app/services/plan_slicer.py
++++ b/app/services/plan_slicer.py
+@@ -17,7 +17,6 @@ from typing import Dict, Any
+ from sqlalchemy import and_, or_
+ from sqlalchemy.orm import Session
+ 
+-from app.models.rehab_plan import RehabPlan
+ from app.models.daily_task import DailyTask
+ from app.models.plan_visibility import PlanVisibilityRule
+ 
+@@ -687,16 +686,16 @@ class PlanSlicer:
+ 
+     def _get_active_plan_and_rules(self, patient_id: int):
+         """Get active plan and its visibility rules."""
+-        plan = (
+-            self.db.query(RehabPlan)
+-            .filter(
+-                RehabPlan.patient_id == patient_id,
+-                RehabPlan.is_current_version == True,
+-                RehabPlan.status.in_(["active", "paused", "delivered"]),
+-            )
+-            .order_by(RehabPlan.created_at.desc())
+-            .first()
+-        )
++        # R2: the one current-plan authority (current version; approval as before: not applied); Today
++        # renders a paused plan too (its banner), so `paused` is asked for here.
++        from app.services.current_plan import current_plans
++
++        plan = current_plans(
++            self.db,
++            patient_id=patient_id,
++            statuses=("active", "paused", "delivered"),
++            require_approval=False,
++        ).first()
+ 
+         visibility = None
+         if plan:
+diff --git a/app/services/safety_monitor.py b/app/services/safety_monitor.py
+index aacaced..cecde55 100644
+--- a/app/services/safety_monitor.py
++++ b/app/services/safety_monitor.py
+@@ -44,6 +44,8 @@ def patient_plan_pain_threshold(db: Session, patient_id: int) -> Optional[int]:
+     from app.models.plan_exercise import PlanExercise
+     from app.models.rehab_plan import RehabPlan
+ 
++    from app.services.current_plan import current_plan_clause
++
+     row = (
+         db.query(func.min(PlanExercise.stop_if_pain_exceeds))
+         .join(RehabPlan, PlanExercise.plan_id == RehabPlan.id)
+@@ -65,8 +67,10 @@ def patient_plan_pain_threshold(db: Session, patient_id: int) -> Optional[int]:
+             # ARMED it. Proven by probe:
+             #   status=delivered  is_executable=True   threshold=None
+             #   status=active     is_executable=True   threshold=4
+-            RehabPlan.status.in_(_EXECUTABLE_STATUS_VALUES),
+-            RehabPlan.is_current_version.is_(True),
++            #
++            # R2: through the one current-plan authority (current version,
++            # approved, executable statuses).
++            current_plan_clause(_EXECUTABLE_STATUS_VALUES),
+             PlanExercise.stop_if_pain_exceeds.isnot(None),
+         )
+         .scalar()
+diff --git a/app/services/task_scheduler.py b/app/services/task_scheduler.py
+index 7f52b58..3241231 100644
+--- a/app/services/task_scheduler.py
++++ b/app/services/task_scheduler.py
+@@ -319,13 +319,14 @@ class TaskSchedulerService:
+             "errors": [],
+         }
+ 
++        # R2: the one current-plan authority (current version, approved, executable).
++        from app.services.current_plan import current_plan_clause, current_plans
++
+         query = self.db.query(Patient).join(
+             RehabPlan,
+             and_(
+                 RehabPlan.patient_id == Patient.id,
+-                RehabPlan.is_approved == True,
+-                RehabPlan.is_current_version == True,
+-                RehabPlan.status.in_(_EXECUTABLE_STATUS_VALUES),
++                current_plan_clause(_EXECUTABLE_STATUS_VALUES),
+             ),
+         )
+         if patient_id:
+@@ -333,16 +334,9 @@ class TaskSchedulerService:
+ 
+         for patient in query.all():
+             try:
+-                plan = (
+-                    self.db.query(RehabPlan)
+-                    .filter(
+-                        RehabPlan.patient_id == patient.id,
+-                        RehabPlan.is_approved == True,
+-                        RehabPlan.is_current_version == True,
+-                        RehabPlan.status.in_(_EXECUTABLE_STATUS_VALUES),
+-                    )
+-                    .first()
+-                )
++                plan = current_plans(
++                    self.db, patient_id=patient.id, statuses=_EXECUTABLE_STATUS_VALUES
++                ).first()
+                 if not plan:
+                     continue
+                 created, _ = self._generate_for_plan(plan, target_date)
+diff --git a/app/services/task_service.py b/app/services/task_service.py
+index 0656811..c590a1f 100644
+--- a/app/services/task_service.py
++++ b/app/services/task_service.py
+@@ -80,9 +80,21 @@ def _require_task_execution_allowed(
+     # `active|paused|delivered`. Visible but not executable is the worst
+     # possible state: the patient believes the app is broken and the doctor sees
+     # perfect non-adherence.
++    #
++    # R2: and only the CURRENT version. The status check alone executed tasks of
++    # a plan a delivered revision had replaced (it kept status 'active'). The
++    # predicate is the authority's (`is_executable(plan.status)` plus current
++    # version), applied to the row already loaded. Approval stays as it was here
++    # (not applied): the tasks exist only for a plan delivery materialised.
+     from app.domain.plan.lifecycle import is_executable
+-
+-    if not plan or not is_executable(plan.status) or bool(plan.is_paused):
++    from app.services.current_plan import is_current_executable
++
++    if (
++        not plan
++        or not is_executable(plan.status)
++        or not is_current_executable(plan, require_approval=False)
++        or bool(plan.is_paused)
++    ):
+         raise TaskExecutionBlocked("The rehabilitation plan is not active for execution.")
+ 
+     from app.services.plan_slicer import PlanSlicer
+@@ -159,17 +171,13 @@ def generate_tasks_for_patient_date(
+     5. Return all tasks for that date
+     """
+ 
+-    # Get patient's active plan
+-    plan = (
+-        db.query(RehabPlan)
+-        .filter(
+-            RehabPlan.patient_id == patient_id,
+-            RehabPlan.is_approved == True,
+-            RehabPlan.status == "active",
+-        )
+-        .order_by(RehabPlan.created_at.desc())
+-        .first()
+-    )
++    # The patient's current executable plan (R2). "Approved and 'active'" with no
++    # current-version predicate chose the version a delivered revision had
++    # replaced, re-created the tasks delivery had deleted and hid the revision's;
++    # it also never chose a 'delivered' plan, which is executable.
++    from app.services.current_plan import current_executable_plan
++
++    plan = current_executable_plan(db, patient_id=patient_id)
+ 
+     if not plan:
+         return []
+diff --git a/app/services/treatment_burden.py b/app/services/treatment_burden.py
+index db11072..dcc31cd 100644
+--- a/app/services/treatment_burden.py
++++ b/app/services/treatment_burden.py
+@@ -106,16 +106,10 @@ class TreatmentBurden:
+ 
+ 
+ def _active_plan(db: Session, patient_id: int) -> RehabPlan | None:
+-    return (
+-        db.query(RehabPlan)
+-        .filter(
+-            RehabPlan.patient_id == patient_id,
+-            RehabPlan.is_approved.is_(True),
+-            RehabPlan.is_current_version.is_(True),
+-            RehabPlan.status.in_(["approved", "active"]),
+-        )
+-        .first()
+-    )
++    # R2: the one current-plan authority (current version, approved).
++    from app.services.current_plan import current_plans
++
++    return current_plans(db, patient_id=patient_id, statuses=("approved", "active")).first()
+ 
+ 
+ def compute_patient_burden(

@@ -1,0 +1,47 @@
+meta {
+  name: Get Notification Effectiveness
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/api/doctor/notifications/effectiveness
+  body: none
+  auth: bearer
+}
+
+params:query {
+  ~window_days: 30
+}
+
+auth:bearer {
+  token: {{doctorAccessToken}}
+}
+
+docs {
+  # Get Notification Effectiveness
+
+  `GET /api/doctor/notifications/effectiveness`
+
+  §18.12 metrics for the calling doctor's own notification stream.
+
+  Scoped to the caller. A cross-doctor view would be a management report on
+  individual clinicians' response times, which is a different product with
+  different consent requirements — not something to expose as a side effect
+  of adding telemetry.
+
+  | | |
+  |---|---|
+  | App | `doctor` |
+  | Role required | `doctor` |
+  | Auth | Bearer `{{doctorAccessToken}}` |
+  | Route group | `doctor_read` |
+  | Rollout | `shadow` - reviewed and mounted; the client may build against it. |
+
+  **Retry (safe_client_retry).** Safe to retry on timeout or 5xx with exponential backoff. Nothing changes server-side.
+
+  ## Responses
+  - `200` Successful Response
+  - `422` Validation Error
+
+}

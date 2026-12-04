@@ -1,0 +1,44 @@
+{
+  "description": "Identifier-free source-quotation regression extracted from frozen assessment: noncontiguous cardiovascular sentences and an inserted medication conjunction.",
+  "facts": [
+    {
+      "category": "cardiovascular_comorbidity",
+      "value": "Persistent non-valvular atrial fibrillation, rate controlled; resting ventricular rate typically 68–82 beats/min; essential hypertension, historically grade 2 and currently pharmacologically controlled, with home blood pressure generally 125–145/70–85 mmHg; no current decompensated heart failure or unstable angina",
+      "source_id": "case_history",
+      "source_quote": "Persistent non-valvular atrial fibrillation remains present and is rate controlled. Resting ventricular rate is typically 68–82 beats/min. Essential hypertension is a long-standing condition, historically consistent with grade 2 hypertension and currently pharmacologically controlled, with home blood pressure measurements generally 125–145/70–85 mmHg. There is no current decompensated heart failure or unstable angina.",
+      "dose": "",
+      "date": "Current",
+      "presence": "present",
+      "temporality": "current",
+      "certainty": "confirmed",
+      "reporter": "unknown",
+      "laterality": "unknown"
+    },
+    {
+      "category": "medication",
+      "value": "Metformin 1000 mg orally twice daily with meals and empagliflozin 10 mg orally once daily for type 2 diabetes mellitus",
+      "source_id": "case_history",
+      "source_quote": "metformin 1000 mg orally twice daily with meals for type 2 diabetes mellitus; and empagliflozin 10 mg orally once daily for type 2 diabetes mellitus",
+      "dose": "Metformin 1000 mg orally twice daily with meals; empagliflozin 10 mg orally once daily",
+      "date": "Current",
+      "presence": "present",
+      "temporality": "current",
+      "certainty": "confirmed",
+      "reporter": "unknown",
+      "laterality": "unknown"
+    }
+  ],
+  "source_texts": {
+    "case_history": "Persistent non-valvular atrial fibrillation remains present and is rate controlled. Resting ventricular rate is typically 68–82 beats/min. Essential hypertension is a long-standing condition, historically consistent with grade 2 hypertension and currently pharmacologically controlled, with home blood pressure measurements generally 125–145/70–85 mmHg. Type 2 diabetes mellitus has been present for approximately 14 years. Current HbA1c is 7.4%. There is no documented diabetic foot ulcer, advanced diabetic nephropathy, or severe proliferative retinopathy. Estimated glomerular filtration rate is 72 mL/min/1.73 m². Dyslipidemia is established in the context of very-high cardiovascular risk after ischemic stroke. There is no current decompensated heart failure or unstable angina.\nCurrent prescribed medications are apixaban 5 mg orally twice daily for thromboembolic prevention associated with persistent non-valvular atrial fibrillation; bisoprolol 5 mg orally once daily for ventricular rate control and hypertension; perindopril 5 mg orally once daily for hypertension; amlodipine 5 mg orally once daily for additional blood-pressure control; atorvastatin 80 mg orally once nightly for secondary cardiovascular prevention and dyslipidemia; metformin 1000 mg orally twice daily with meals for type 2 diabetes mellitus; empagliflozin 10 mg orally once daily for type 2 diabetes mellitus; baclofen 5 mg orally three times daily for chronic post-stroke spasticity; and paracetamol 500 mg orally as needed for musculoskeletal pain, with a prescribed maximum of 3 g in 24 hours. He is not routinely taking aspirin or clopidogrel concurrently with apixaban. He is not taking opioids, benzodiazepines, antiepileptic drugs, or dopaminergic medication."
+  },
+  "patches": [
+    {
+      "fact_index": 0,
+      "source_quote": "Persistent non-valvular atrial fibrillation remains present and is rate controlled. Resting ventricular rate is typically 68–82 beats/min. Essential hypertension is a long-standing condition, historically consistent with grade 2 hypertension and currently pharmacologically controlled, with home blood pressure measurements generally 125–145/70–85 mmHg. Type 2 diabetes mellitus has been present for approximately 14 years. Current HbA1c is 7.4%. There is no documented diabetic foot ulcer, advanced diabetic nephropathy, or severe proliferative retinopathy. Estimated glomerular filtration rate is 72 mL/min/1.73 m². Dyslipidemia is established in the context of very-high cardiovascular risk after ischemic stroke. There is no current decompensated heart failure or unstable angina."
+    },
+    {
+      "fact_index": 1,
+      "source_quote": "metformin 1000 mg orally twice daily with meals for type 2 diabetes mellitus; empagliflozin 10 mg orally once daily for type 2 diabetes mellitus"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+meta {
+  name: Create Medication
+  type: http
+  seq: 14
+}
+
+post {
+  url: {{baseUrl}}/api/patient-medications/{{patientId}}
+  body: json
+  auth: bearer
+}
+
+params:path {
+  patient_id: {{patientId}}
+}
+
+auth:bearer {
+  token: {{patientAccessToken}}
+}
+
+body:json {
+  {
+    "drug_name": "<Drug Name>",
+    "drug_generic_name": "<string>",
+    "drug_class": "<string>",
+    "dose": "<string>",
+    "frequency": "<string>",
+    "route": "<string>",
+    "intended_indication": "<string>",
+    "dose_times": [
+      "<string>"
+    ],
+    "notes": "<string>"
+  }
+}
+
+docs {
+  # Create Medication
+
+  `POST /api/patient-medications/{patient_id}`
+
+  Record a patient medication.
+
+  | | |
+  |---|---|
+  | App | `patient` |
+  | Role required | `patient` |
+  | Auth | Bearer `{{patientAccessToken}}` |
+  | Route group | `patient_write` |
+  | Rollout | `disabled` - reviewed and mounted, but NOT cleared for client rollout. It answers if you call it -- confirm with the backend team before shipping a screen on it. |
+
+  **Retry (requires_idempotency_key).** Repeating the call can create a DUPLICATE row. The server does not de-duplicate these today, so never retry automatically -- surface the failure and let the person decide.
+
+  ## Responses
+  - `201` Successful Response
+  - `422` Validation Error
+
+  ## Variables
+  - `{{patientId}}` - filled in by `GET /api/patient/home`
+
+}

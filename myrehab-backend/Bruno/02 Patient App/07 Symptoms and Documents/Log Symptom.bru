@@ -1,0 +1,49 @@
+meta {
+  name: Log Symptom
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/api/patient/symptoms
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{patientAccessToken}}
+}
+
+body:json {
+  {
+    "symptom_type": "<Symptom Type>",
+    "severity": "mild",
+    "location": "<string>",
+    "description": "<string>",
+    "pain_score": 1
+  }
+}
+
+docs {
+  # Log Symptom
+
+  `POST /api/patient/symptoms`
+
+  Log a new symptom. Creates or updates today's daily log.
+  For severe symptoms, automatically creates an adverse event.
+
+  | | |
+  |---|---|
+  | App | `patient` |
+  | Role required | `patient` |
+  | Auth | Bearer `{{patientAccessToken}}` |
+  | Route group | `patient_write` |
+  | Rollout | `disabled` - reviewed and mounted, but NOT cleared for client rollout. It answers if you call it -- confirm with the backend team before shipping a screen on it. |
+
+  **Retry (requires_idempotency_key).** Repeating the call can create a DUPLICATE row. The server does not de-duplicate these today, so never retry automatically -- surface the failure and let the person decide.
+
+  ## Responses
+  - `201` Successful Response
+  - `422` Validation Error
+
+}

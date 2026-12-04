@@ -1,0 +1,521 @@
+{
+ "area": "registry, media, data, persistence leftovers",
+ "branch": "fix/ledger-registry-media",
+ "base": "8aab025 (main); forks fix/ledger-registry-media-a/-b1/-b2 merged at f29f5f9, b61d809, bac331c; migrations re-chained 4e82d6e, e371723 (single head v1173); main merged at 7114713 (05e3c81) and the 9a370ab merge",
+ "resolutions": [
+  {
+   "ids": [
+    "UA-7",
+    "OM-67"
+   ],
+   "status": "ELIMINATED",
+   "root": "exercise_repo.py:187,462,525 (SqlExerciseRepo._index, pool_for row fetch, get) and services/db_exercise_registry.py:56,76 filtered is_active only, while api/routes.py:1878 (doctor edit lookup) requires approval_status='approved'; models/exercise_library.py:191 default 'approved' and v832 server_default 'approved' stored an insert that named no status as reviewed",
+   "fix_commit": "abbd003",
+   "test": "tests/unit/test_unreviewed_registry_row_never_reaches_the_pool.py; tests/migrations/test_v1157_registry_rows_unapproved_by_default.py",
+   "fail_before": "8aab025: 9 failed / 0 passed (pending_review, draft, rejected and NULL rows offered by pool and get; their conditions targetable; v1157 absent)",
+   "pass_after": "python -m pytest -o addopts=\"\" -p no:xdist -q -p no:cacheprovider <files> -> 9 passed",
+   "note": "ExerciseLibrary.offerable() = is_active AND approval_status='approved' is the one predicate for every engine registry read and the legacy registry cache. Model default and v1157 server default are 'pending_review' (batch alter_column; up/down proven on SQLite; downgrade restores 'approved'). NULL status is not approved (fail closed); production NULL count not verified (no DB access). Test fixtures that relied on the implicit approval now state it."
+  },
+  {
+   "ids": [
+    "UA-8"
+   ],
+   "status": "ELIMINATED",
+   "root": "ports.py:202 and exercise_repo.py:222 defaulted pool_for limit to 50; candidate_pipeline.py:332 defaults registry_pool_limit to 40 (decision HX L-13)",
+   "fix_commit": "ad097cd",
+   "test": "tests/unit/test_registry_pool_size_has_one_source.py",
+   "fail_before": "abbd003: 2 failed / 0 passed (pool_for without limit returned a 50-row pool; ports.REGISTRY_POOL_LIMIT absent)",
+   "pass_after": "python -m pytest -o addopts=\"\" -p no:xdist -q -p no:cacheprovider <file> -> 2 passed",
+   "note": "ports.REGISTRY_POOL_LIMIT = 40; pool_for has no default in the port or the repository. Needed in the prompts agent's file (not edited): candidate_pipeline.py:332 `registry_pool_limit: int = REGISTRY_POOL_LIMIT` instead of the literal 40; the test pins the two equal."
+  },
+  {
+   "ids": [
+    "OM-69"
+   ],
+   "status": "ELIMINATED",
+   "root": "application/registry_targeting.py:13 registry_name_key casefolded raw text with no Unicode normalisation: U+02BB (a letter) vs ASCII/typographic apostrophes (punctuation) split Uzbek words on one side only, and NFD Cyrillic never equalled NFC; exercise_repo._words and _expand_condition_keywords used .lower() likewise",
+   "fix_commit": "269fc8b",
+   "test": "tests/unit/test_registry_name_matching_is_unicode_normalised.py",
+   "fail_before": "ad097cd: 5 failed / 1 passed (ASCII ', U+2018, U+2019, backtick and NFD Cyrillic forms unmatched; the stored U+02BB form matched)",
+   "pass_after": "python -m pytest -o addopts=\"\" -p no:xdist -q -p no:cacheprovider <file> -> 6 passed",
+   "note": "registry_targeting.registry_text_form (NFKC, apostrophe forms read as U+02BB, casefold) is the one comparison form for owned-name keys, task-phrase words, condition words and keyword admission. Orthography only; no vocabulary."
+  },
+  {
+   "ids": [
+    "HX RL 7d61e743"
+   ],
+   "status": "ELIMINATED",
+   "root": "the old engine's exact-name lookup read canonical_name only (fixed there by 7d61e743; its regression test was not carried into v2). v2 exercise_repo.pool_for resolves by_identity, by_name and by_label (aliases + four authored labels), inherited from the baseline and rewritten by W4 921286f",
+   "fix_commit": "9bf87c6 (test only; the behaviour was already correct in v2)",
+   "test": "tests/unit/test_registry_exact_lookup_reads_every_owned_name.py",
+   "fail_before": "no pre-fix code exists in v2 history or the old export (both carry the label lookup); mutation on 269fc8b with the lookup reduced to canonical_name only: 5 failed / 2 passed (alias and en, ru, uz-Latn, uz-Cyrl labels unmatched)",
+   "pass_after": "python -m pytest -o addopts=\"\" -p no:xdist -q -p no:cacheprovider <file> -> 7 passed",
+   "note": "The automatic parent measurement cannot fail for this entry: the defect was fixed before v2 existed. The mutation run is the fail-before evidence."
+  },
+  {
+   "ids": [
+    "HX A#14-15",
+    "A§4.3b",
+    "F4a",
+    "CC (keyword maps)"
+   ],
+   "status": "ELIMINATED",
+   "root": "evidence_retriever.py:144-150 `_DOMAIN_INTERVENTION` mapped the domain label to PubMed terms the question never contained (rehabilitation, drug interaction, dietary supplement, diet therapy, clinical practice guideline) on the legacy unstructured path (_intervention_for:268-282, _pubmed_query_forms:348, _source0_identity:414), and _search_pubmed:1277 welded PubMedService's '(rehabilitation OR physical therapy)' clause and date widening onto a domain-only exercise question. exercise_repo `_KEYWORD_EXPANSIONS`, `_REGION_TERMS`, the stopword lists and the 3-character substring floor were already gone in v2 (whole-token matching, 4-character floor; pinned)",
+   "fix_commit": "c3f0163",
+   "test": "tests/unit/test_evidence_search_adds_no_server_vocabulary.py",
+   "fail_before": "9bf87c6: 6 failed / 6 passed (domain-only questions searched with server words in all 5 domains; map present; structured questions and the hip/hippocampal pin passed)",
+   "pass_after": "python -m pytest -o addopts=\"\" -p no:xdist -q -p no:cacheprovider <file> -> 12 passed",
+   "note": "The table and the legacy branch are deleted with no replacement list; every EvidenceQuery is searched as written (condition, intervention, qualifiers, drugs; the drug-dropped fallback form unchanged), never with the rehabilitation clause or widening. Production Call 1 questions always carry query_id (llm_functions.py:535) and already took this path; replay 22 -> 22 plans, findings delta {}. Five tests that pinned the removed behaviour now pin its absence. Residual outside the engine path: app/services/cached_evidence_store.py:230 `_UNSCOPED_INTERVENTIONS` (host seeding/retire helper imported by migration v1101) mirrors the deleted terms and matches no key the engine reads any more."
+  },
+  {
+   "ids": [
+    "OM-71"
+   ],
+   "status": "ELIMINATED",
+   "root": "application/patient_projection.py:108-113 said contraindications are 'server-filled from the registry in resolve (_surface_registry_safety)'; no such function exists; the value is the author's prose, verified as one Call 3 leaf and withheld on a draft (registry_binding.EXERCISE_DRAFT_WITHHELD_FIELDS)",
+   "fix_commit": "c08bbcf",
+   "test": "tests/unit/test_patient_row_contraindications_are_the_authored_field.py",
+   "fail_before": "c3f0163: 1 failed / 1 passed (the provenance comment names a nonexistent function)",
+   "pass_after": "python -m pytest -o addopts=\"\" -p no:xdist -q -p no:cacheprovider <file> -> 2 passed",
+   "note": "Comment-only defect: behaviour pinned, provenance corrected. The registry's contraindications are English-only and stay author context; surfacing them to ru/uz patients would break the four-language rule."
+  },
+  {
+   "ids": [
+    "OB-3",
+    "ER-M2",
+    "OM-104",
+    "OM-105"
+   ],
+   "status": "ELIMINATED",
+   "root": "exercise_repo.py pool_for (old 872-892): the instruction/video lookup ran inside the row read with no timer; nothing counted offered rows with a stored instruction per plan language or a reviewed/candidate video; run metrics lived only in purgeable job rows",
+   "fix_commit": "60844f9",
+   "test": "tests/unit/test_registry_pool_read_is_measured.py",
+   "fail_before": "c08bbcf: 1 failed / 0 passed (no registry_read audit, no registry_pool_read log line)",
+   "pass_after": "python -m pytest -o addopts=\"\" -p no:xdist -q -p no:cacheprovider <file> -> 1 passed",
+   "note": "pool_for attaches registry_read (index_read_ms, rows_read_ms, index_snapshot_reused, index_rows, offered, offered_with_stored_instruction per en/ru/uz/uz-cyrl, offered_with_reviewed_video, offered_with_candidate_video; no case text, no names) to functional_target_observations (job record) and logs the same object as `registry_pool_read` (outlives the job row). Per-target hit/miss already existed (functional_target_observations); per-exercise translation reuse is the binder's `rebound` record."
+  },
+  {
+   "ids": [
+    "RG-10"
+   ],
+   "status": "ELIMINATED",
+   "root": "the registry lists one exercise under several specialties (48 name groups / 101 rows in exercise_registry_v5_2461.csv); exercise_repo.pool_for had no name de-duplication, so each variant took its own slot",
+   "fix_commit": "52e6717",
+   "test": "tests/unit/test_one_pool_slot_per_exercise_name.py",
+   "fail_before": "60844f9: 2 failed / 1 passed (three same-named variants took three slots; an exact identity did not hold its slot alone)",
+   "pass_after": "python -m pytest -o addopts=\"\" -p no:xdist -q -p no:cacheprovider <file> -> 3 passed",
+   "note": "One slot per registry name key: the variant the case named exactly, otherwise the one the case ranking (population, task, region) puts higher; freed slots serve other exercises. The shared fixture row() gave every row one default name; rows now carry their own. Replay serves recorded pools, so it does not measure this."
+  },
+  {
+   "ids": [
+    "RG-8",
+    "OM-64"
+   ],
+   "status": "ELIMINATED",
+   "root": "app/services/registries/msk_registry.py and neuro_registry.py (the seed data) carried 21 canonical names differing from the hash-pinned reviewed source data/registry-import/exercise_registry_v5_2461.csv: 14 with '→' for a qualifier, 7 earlier lower-case forms; the host seeder (start.sh, not in v2) is insert-only so stored names never healed (5 of the 21 visible in the 2026-10-04 staging registry snapshot)",
+   "fix_commit": "64774bf",
+   "test": "tests/unit/test_registry_names_follow_the_reviewed_source.py; tests/migrations/test_v1158_registry_canonical_names_follow_the_reviewed_source.py",
+   "fail_before": "52e6717: 6 failed / 0 passed (21 seed names drift; v1158 and its data file absent)",
+   "pass_after": "python -m pytest -o addopts=\"\" -p no:xdist -q -p no:cacheprovider <files> -> 6 passed",
+   "note": "Seed data corrected to the reviewed names; v1158 replaces a stored name only while it still holds the seeded value (alembic/data/registry_canonical_names_v1158_rg8.json, eol=lf, sha256 6c5f78efcedd8940866d35679a98061e0e81dd4fdc1a9e03a29937291074354e), idempotent, symmetric downgrade, proven on SQLite. Four-language display names already carried the reviewed text. The host seeder's insert-only behaviour stays a host-integration item."
+  },
+  {
+   "ids": [
+    "C5-10"
+   ],
+   "status": "ELIMINATED",
+   "root": "infrastructure/media_ingestion.py:73-83 public_addresses sorted resolver answers as text and import_video:136 dialled only addresses[0], so an IPv6 address sorting first ('2a00:' < '34.') was the only one tried",
+   "fix_commit": "39e24a4",
+   "test": "tests/unit/test_media_import_reaches_a_host_over_ipv4.py",
+   "fail_before": "64774bf: 3 failed / 0 passed",
+   "pass_after": "python -m pytest -o addopts=\"\" -p no:xdist -q -p no:cacheprovider <file> -> 3 passed",
+   "note": "IPv4 first in resolver order, then IPv6; the pinned connection tries every checked address; TLS still verifies the hostname; no unchecked address is dialled."
+  },
+  {
+   "ids": [
+    "C5-11",
+    "UA-9"
+   ],
+   "status": "OPEN-NEEDS-FIX",
+   "root": "models/plan_generation_media.py:36 stores the whole doctor video as one EncryptedText base64 blob; api/media_routes.py:267 decrypts and decodes all of it (up to 20 MiB) for every Range request",
+   "fix_commit": "",
+   "test": "",
+   "fail_before": "not reproduced as a committed test in this wave",
+   "pass_after": "",
+   "note": "One root for both rows. Designed, not landed under the resource cap: a plan_generation_media_chunks table (asset_id FK cascade, chunk_index, size, sha256, EncryptedText chunk <= 1 MiB) written by persist_preview and read per range by read_content, with RLS (app/db/rls.py), GDPR erasure (app/api/endpoints/gdpr.py), PHI key rotation (scripts/rotate_phi_encryption.py; tests/unit/test_phi_rotation_covers_every_encrypted_column.py) and schema-drift coverage; legacy rows keep the whole-blob read until they expire."
+  },
+  {
+   "ids": [
+    "UA-10"
+   ],
+   "status": "NOT APPLICABLE",
+   "root": "v2 binds whole files only: media_ingestion.validate_remote_url and media_binding.managed_media_path refuse a URL fragment (#t=...), so no clip offset exists that would need a start/end contract",
+   "fix_commit": "",
+   "test": "tests/unit/test_confirmed_plan_media.py::test_unsafe_url_shapes",
+   "fail_before": "n/a (no clip path exists)",
+   "pass_after": "python -m pytest -o addopts=\"\" -p no:xdist -q -p no:cacheprovider <file> -> passes on HEAD",
+   "note": "Decision recorded (safest and truthful): the patient sees exactly the file the doctor previewed and confirmed; a clip contract would let a patient see a time range no confirmation names. Clips are a product feature, not a defect fix."
+  },
+  {
+   "ids": [
+    "D-3"
+   ],
+   "status": "ELIMINATED",
+   "root": "decision 'video binding stays after verify': sources._candidate_row (Call 2 payload) carries no media field; candidate_pipeline binds media in bind_media after verification (progress step bind_demonstrations follows verify/repair/recheck)",
+   "fix_commit": "4ca0b1f (test only; the decided behaviour was already the code)",
+   "test": "tests/unit/test_video_binds_after_verification.py",
+   "fail_before": "mutation on 39e24a4 with video_url added to the offered row: 1 failed / 1 passed",
+   "pass_after": "python -m pytest -o addopts=\"\" -p no:xdist -q -p no:cacheprovider <file> -> 2 passed",
+   "note": ""
+  },
+  {
+   "ids": [
+    "HX CB§9 (edit_history)"
+   ],
+   "status": "ELIMINATED",
+   "root": "media_capacity.cleanup_expired_media (the host's periodic sweep) collected only expired unconfirmed previews; a confirmed asset the plan no longer used was collected only by the next import on the same job (media_service.persist_preview -> cleanup_unused_media), so it stayed forever. The confirmation itself was already an edit_history entry (confirm_preview -> record_edit)",
+   "fix_commit": "f4040c0",
+   "test": "tests/unit/test_media_confirmation_is_in_the_edit_history.py",
+   "fail_before": "4ca0b1f: 1 failed / 1 passed (orphan confirmed asset survived the sweep; the edit_history entry existed)",
+   "pass_after": "python -m pytest -o addopts=\"\" -p no:xdist -q -p no:cacheprovider <file> -> 2 passed",
+   "note": "The sweep applies cleanup_unused_media's rule to every job holding a confirmed asset and reports unused_confirmed."
+  },
+  {
+   "ids": [
+    "RG-5",
+    "OM-72",
+    "F18",
+    "RL manifest 55×404",
+    "HX L-30"
+   ],
+   "status": "OPEN-NEEDS-FIX",
+   "root": "approval_use_case.py:670-677 raises JobNotApprovable for every unanswered DOCTOR_MAY_ADD media question and candidate_delivery.py:215-240 (_unconfirmed_media) refuses delivery likewise (approval agent's files); every exercise whose registry video awaits content review (0/959 reviewed) is such a question",
+   "fix_commit": "56a8470 (strict-xfail reproduction)",
+   "test": "tests/unit/test_a_media_question_never_blocks_approval.py",
+   "fail_before": "reproduced on HEAD as 2 strict xfails: the approval gate returns the unanswered question and delivery lists it",
+   "pass_after": "1 passed, 2 xfailed",
+   "note": "Decision: media questions never block approval per item. Needed in the approval agent's files: _answer_media_questions closes an unanswered question at approval as approved without a video (media_state unavailable, accepted_without_video False, reason recorded); _unconfirmed_media / unresolved_media_questions stop refusing delivery for it; then the xfail markers go. Already true: no unreviewed registry video binds (registry_media_authority.registry_media_review requires a recorded review of the current file, address and text); the 55 'unavailable' dead-blob rows are never offered for preview (AVAILABLE_VIDEO_STATUSES); the Add Video flow exists (media_routes preview/confirm); binding stays after verify (D-3). Reviewing 959 videos is a human data task."
+  },
+  {
+   "ids": [
+    "RG-6",
+    "OM-73",
+    "D-20"
+   ],
+   "status": "OPEN-NEEDS-FIX",
+   "root": "pipeline/registry_binding.py:207-219 (prompts agent) writes delivered media_state 'unavailable' both for a registry video awaiting content review and for no video, and its reason prints the registry's internal video_status ('placeholder') to the doctor; domain/entities.py:487 media_state Literal has no awaiting-review state; media_binding.project_media_authority:117 repeats 'unavailable' for reopened historical media",
+   "fix_commit": "",
+   "test": "",
+   "fail_before": "not reproduced as a committed test in this wave",
+   "pass_after": "",
+   "note": "One vocabulary across three files and the frontend: add delivered state 'awaiting_review' to entities.Exercise.media_state; registry_binding maps a DOCTOR_MAY_ADD binding with preview_candidate_url to it and keeps reason_code without the raw video_status; project_media_authority uses the same state; the review screen labels it in en/ru/uz/uz-Cyrl. registry_binding.py belongs to the prompts agent, so the change is named, not made."
+  },
+  {
+   "ids": [
+    "HX CC",
+    "D-21"
+   ],
+   "status": "OPEN-NEEDS-FIX",
+   "root": "candidate_delivery.py:235 (_is_media_answer) accepts any http(s) URL string as the doctor's media answer (approval agent's file); the answer names no confirmed asset",
+   "fix_commit": "",
+   "test": "",
+   "fail_before": "not reproduced in this branch (file owned by the approval agent)",
+   "pass_after": "",
+   "note": "Needed: a media answer is a confirmed asset of this job (media_binding.confirmed_media for the path: __meta.confirmed_media[path] with the same url and exercise fingerprint) or the acceptance token; a bare URL is refused."
+  },
+  {
+   "ids": [
+    "DD-3",
+    "OM-65",
+    "G-D7"
+   ],
+   "status": "OPEN-NEEDS-FIX",
+   "root": "the pinned registry source exercise_registry_v5_2461.csv has 16 identity/name/classification columns and no clinical metadata (conditions, contraindications, dosage, phases); 988 of its 2461 rows have no metadata in any v2 source (the .py seed data covers 1473), so their metadata exists only in the deployed database and a rebuilt database (host start.sh:72 provisioning) loses it",
+   "fix_commit": "",
+   "test": "",
+   "fail_before": "measured offline: 988 / 2461 CSV rows without a metadata source in v2",
+   "pass_after": "",
+   "note": "The fix is a reviewed export of the database-only metadata into a pinned, hashed alembic/data file plus an idempotent migration; it needs a read of the staging registry, which this wave's zero-network rule forbids. No metadata is invented."
+  },
+  {
+   "ids": [
+    "UA-1",
+    "AGENT-E E-10 (frontend)"
+   ],
+   "status": "OPEN-NEEDS-FIX",
+   "root": "myrehab-frontend lib/api.ts gives up at 12 s while admission commits later (outside v2)",
+   "fix_commit": "",
+   "test": "",
+   "fail_before": "outside v2",
+   "pass_after": "",
+   "note": "Frontend row; not in this repository."
+  },
+  {
+   "ids": [
+    "OM-15",
+    "DA-7"
+   ],
+   "status": "ELIMINATED",
+   "root": "app/core/db_retry.py:116-141 is_db_outage did not count a pool checkout timeout or a dead pooled connection as an outage (worker.py:351-357 did): the paid answer's ledger write was tried once, the row stayed pending, and the doctor saw CANDIDATE_TECHNICAL_FAILURE instead of DATABASE_UNAVAILABLE",
+   "fix_commit": "551b1df",
+   "test": "tests/features/plan_generation/jobs/test_a_pool_checkout_timeout_is_an_outage.py",
+   "fail_before": "8aab025: 4 failed / 0 passed",
+   "pass_after": "python -m pytest -o addopts=\"\" -p no:xdist -q -p no:cacheprovider <file> -> 4 passed",
+   "note": "fork A. is_db_outage covers both; the worker delegates to it."
+  },
+  {
+   "ids": [
+    "C4-3",
+    "C4-4",
+    "C4-5",
+    "A10",
+    "B-17"
+   ],
+   "status": "ELIMINATED",
+   "root": "C4-3: a request refused before the wire took one of five slots (dispatch_budget.py:49,67; call_recorder.py:471-484; worker.py:1798-1815). C4-5/A10: call_ledger.py:210-211 recorded every ToolCallMissingError as truncated. C4-4: unresolved_dispatch.py:405-466 priced abandonment from the row's model (unknown, or Standard for a Fast request). B-17: call_recorder.py:312 gave the reserved estimate to timeouts only",
+   "fix_commit": "e176d81, 05c84c9, 6f6ffef",
+   "test": "tests/unit/test_a_never_sent_request_takes_no_call_slot.py; tests/unit/test_only_a_truncation_is_recorded_truncated.py; tests/features/plan_generation/jobs/test_possibly_billed_spend_is_its_wire_reservation.py",
+   "fail_before": "551b1df: 17 failed / 5 passed (controls)",
+   "pass_after": "python -m pytest -o addopts=\"\" -p no:xdist -q -p no:cacheprovider <files> -> 22 passed",
+   "note": "fork A. One NEVER_SENT_OUTCOMES definition; outcome invalid_output replays as TOOL_CALL_MISSING; abandonment priced from the wire reservation with cost_basis; a provider-opened broken stream gets the labelled reserved estimate. Three test doubles now carry the adapter's LLM_TRUNCATED code."
+  },
+  {
+   "ids": [
+    "OM-16",
+    "C4-2"
+   ],
+   "status": "ELIMINATED",
+   "root": "wire_spend_budget.py:79-85 refused every later request when any row had unknown usage and no wire reservation (such a row never reached the wire, openai_provider.py:520-534); wire_spend_budget.py:98 had no outage retry",
+   "fix_commit": "03df3ee",
+   "test": "tests/unit/test_an_unsent_reservation_is_not_spend.py",
+   "fail_before": "bdf6ab2: 4 failed / 2 passed (controls)",
+   "pass_after": "python -m pytest -o addopts=\"\" -p no:xdist -q -p no:cacheprovider <file> -> 6 passed",
+   "note": "fork A. Such a row counts zero (pre-budget rows still fail closed); the reservation is retried through an outage with a per-call nonce. Outside the row: unresolved_dispatch.dispatch_disposition still treats a pending row without a wire reservation as possibly billed; generation_condition.py:250 spells the never-sent outcomes as an SQL literal."
+  },
+  {
+   "ids": [
+    "UA-11",
+    "AGENT-E E-10"
+   ],
+   "status": "ELIMINATED",
+   "root": "provider_observation.py:202-217 replaced a request id learned at stream open with None (a status error without an id header; a malformed returned id)",
+   "fix_commit": "bdf6ab2",
+   "test": "tests/features/plan_generation/infrastructure/test_a_known_request_id_is_never_replaced_by_none.py",
+   "fail_before": "05c84c9: 2 failed / 2 passed (controls)",
+   "pass_after": "python -m pytest -o addopts=\"\" -p no:xdist -q -p no:cacheprovider <file> -> 4 passed",
+   "note": "fork A. One merge rule: a later event replaces a known id only with a real id."
+  },
+  {
+   "ids": [
+    "LM-21",
+    "OM-44",
+    "OM-46",
+    "C-C5"
+   ],
+   "status": "ELIMINATED",
+   "root": "models/plan_generation_call.py and call_recorder.py:433: the tier decision only in encrypted JSON, no logical-call id, a retry's reason only prose, no result-consumed fact; failed rows had a NULL model",
+   "fix_commit": "60d728f",
+   "test": "tests/features/plan_generation/jobs/test_the_call_ledger_states_its_accounting_facts.py; tests/migrations/test_v1160_plan_generation_call_ledger_facts.py",
+   "fail_before": "6f6ffef: 6 failed / 0 passed",
+   "pass_after": "python -m pytest -o addopts=\"\" -p no:xdist -q -p no:cacheprovider <files> -> 6 passed",
+   "note": "fork A. v1160 adds nullable logical_call, fallback_reason, requested_service_tier, served_service_tier, result_consumed (up/down/up proven on SQLite; PG gate pending); re-chained after v1158 in 4e82d6e. A failed row's model comes from its wire reservation."
+  },
+  {
+   "ids": [
+    "PL-8"
+   ],
+   "status": "OPEN-NEEDS-FIX",
+   "root": "plan_writer._write_sync copied the missing plan_metadata.start_date into planned_start_date; approval_use_case.py:146-147 refuses a blank start date (approval agent's file)",
+   "fix_commit": "6bd8b10",
+   "test": "tests/unit/test_an_undated_plan_starts_on_its_approval_date.py",
+   "fail_before": "8aab025: 2 failed / 1 passed",
+   "pass_after": "python -m pytest -o addopts=\"\" -p no:xdist -q -p no:cacheprovider <file> -> 3 passed",
+   "note": "fork B1. Decision PL-8: the writer stores the clinic date of the approval when no doctor date is set; a doctor-set date wins. Still needed (approval agent): approval_use_case.py:146-147 must stop refusing a blank start date, and the review screen shows the approval date as the editable default."
+  },
+  {
+   "ids": [
+    "OM-86",
+    "E5-6",
+    "E5-13"
+   ],
+   "status": "ELIMINATED",
+   "root": "patient_repo.py:443-457 and the snapshot repeated a 13-column vitals list that dropped bmi, map_mmhg and measurement_quality; plan_writer.py:602-609 raw INSERT left six plan_visibility_rules switches NULL (rest days hidden)",
+   "fix_commit": "1105b95, 9855a8c",
+   "test": "tests/unit/test_every_recorded_vital_reaches_patient360.py; tests/unit/test_engine_visibility_rule_states_every_switch.py; tests/migrations/test_v1165_visibility_switch_defaults.py",
+   "fail_before": "6bd8b10: 8 failed / 2 passed",
+   "pass_after": "python -m pytest -o addopts=\"\" -p no:xdist -q -p no:cacheprovider <files> -> 10 passed",
+   "note": "fork B1. The vitals projection follows the table minus identity/audit columns; the writer states every switch; v1165 backfills stored NULLs (up/down on SQLite; PG SET/DROP DEFAULT pending); re-chained after v1160 in 4e82d6e."
+  },
+  {
+   "ids": [
+    "OM-87"
+   ],
+   "status": "ELIMINATED",
+   "root": "plan_writer.py:594,1382 and the patient_medication model said PatientSnapshot.known_medications feeds safety; the list was loaded every job and read by nothing",
+   "fix_commit": "c254378, b199a45",
+   "test": "tests/unit/test_no_medication_list_without_a_reader.py",
+   "fail_before": "3d9cd24: 3 failed / 0 passed",
+   "pass_after": "python -m pytest -o addopts=\"\" -p no:xdist -q -p no:cacheprovider <file> -> 3 passed",
+   "note": "fork B1. Field, loader and helper removed; comments name the real gate (Patient360 provenance filter). b199a45 drops test_patient_extras_normalization's tests of the deleted helper (a collection error found by the lead's full-suite run); 9ccb009 moves the two clinic-predicate source pins from 11 to 10 reads."
+  },
+  {
+   "ids": [
+    "C7-9",
+    "CB§9 (not_required)"
+   ],
+   "status": "ELIMINATED",
+   "root": "plan_writer.py:148-149 media_confirmations_from_plan read the exercise display state media_state='not_required' as the doctor accepting no video",
+   "fix_commit": "3d9cd24",
+   "test": "tests/unit/test_a_display_state_never_answers_a_media_question.py",
+   "fail_before": "9855a8c: 1 failed / 2 passed",
+   "pass_after": "python -m pytest -o addopts=\"\" -p no:xdist -q -p no:cacheprovider <file> -> 3 passed",
+   "note": "fork B1."
+  },
+  {
+   "ids": [
+    "C7-12"
+   ],
+   "status": "OPEN-NEEDS-FIX",
+   "root": "approval_use_case.py:1131 (approval agent's file): a repeated /deliver answers 409 once the plan is active",
+   "fix_commit": "",
+   "test": "",
+   "fail_before": "",
+   "pass_after": "",
+   "note": "Needed: replay a repeated /deliver whenever delivered_at is set and status is delivered/active/paused/completed/expired."
+  },
+  {
+   "ids": [
+    "DC-6",
+    "DC-7",
+    "E1-7"
+   ],
+   "status": "ELIMINATED",
+   "root": "notification_router.py / generation_notifications.py: a failed generation notified nobody; tier-2/3/4 inbox rows stayed a 'queued' push forever; approving/rejecting/cancelling left notices open, so the 120-minute sweeper paged an admin (live notice 759 -> 767)",
+   "fix_commit": "ea1fc8c, c7c9b14, 046a869",
+   "test": "tests/unit/test_generation_notices_follow_the_job.py",
+   "fail_before": "0491716: 5 failed / 1 passed",
+   "pass_after": "python -m pytest -o addopts=\"\" -p no:xdist -q -p no:cacheprovider <file> -> 6 passed",
+   "note": "fork B1. New event plan_generation_failed (tier 2, en/ru/uz/uz-Cyrl); close_job_notices on approve/reject/cancel; tier-2/3/4 rows pending + delivery_state skipped. Test harnesses that build a job without the notifications table now carry it (9ccb009 jobs conftest and approval-guard fixture; e8ee657 review_route_harness). PG RLS behaviour of queue_failure_notice/close_job_notices pending."
+  },
+  {
+   "ids": [
+    "E2-5",
+    "E2-6",
+    "E2-7"
+   ],
+   "status": "OPEN-NEEDS-FIX",
+   "root": "E2-5: host files auth.py:1414-1416, doctor_notifications.py:419-421 (not in v2); E2-6: models/notification.py:31-33,116-118 user_id NOT NULL with ondelete SET NULL (v070 created CASCADE); E2-7: nothing pushes the tier-1 notice right after mark_succeeded commits",
+   "fix_commit": "",
+   "test": "",
+   "fail_before": "",
+   "pass_after": "",
+   "note": "fork B1: not reached under the resource cap."
+  },
+  {
+   "ids": [
+    "DPB-11"
+   ],
+   "status": "ELIMINATED",
+   "root": "app/services/teach_back.py attached the medication check to the first active medication (engine plans' medicines are pending); the care-team signal had no routing rule and no template",
+   "fix_commit": "0491716",
+   "test": "tests/unit/test_teach_back_reaches_engine_plans_and_the_care_team.py",
+   "fail_before": "c254378: 7 failed / 1 passed",
+   "pass_after": "python -m pytest -o addopts=\"\" -p no:xdist -q -p no:cacheprovider <file> -> 8 passed",
+   "note": "fork B1. New template teach_back_misunderstood (en/ru/uz/uz-Cyrl) routed to the doctor. 9ccb009: the tests/api/test_teach_back.py doubles answer as the router does when it staged a doctor row."
+  },
+  {
+   "ids": [
+    "HX F-G09",
+    "F-G12",
+    "H2-2.4"
+   ],
+   "status": "OPEN-NEEDS-FIX",
+   "root": "worker.py:2598-2612 and 1845-1859 write the same usage rows twice; evidence_ledger_service.py:51 verify_plan has no caller; api/routes.py:1953-2004 sends the delivery notification after the commit and skips it on replay (approval agent's file)",
+   "fix_commit": "",
+   "test": "",
+   "fail_before": "",
+   "pass_after": "",
+   "note": "fork B1: not reached under the resource cap."
+  },
+  {
+   "ids": [
+    "DA-5",
+    "E2-1",
+    "OM-33",
+    "H2-3.2"
+   ],
+   "status": "ELIMINATED",
+   "root": "app/db/database.py:519-521 get_db (a sync generator run in a threadpool copy) lost the web-scope mark; rls_session.py:194-205 set the background bypass only when the runtime believed the policy strict; the tenant bridge never withdrew a begin-time bypass; strict_rls_enabled read a flag cache no runtime loads",
+   "fix_commit": "92ba3cf",
+   "test": "tests/unit/test_every_session_states_its_tenant_kind_whatever_the_policy.py",
+   "fail_before": "8aab025: 5 failed / 0 passed",
+   "pass_after": "python -m pytest -o addopts=\"\" -p no:xdist -q -p no:cacheprovider <file> -> 5 passed",
+   "note": "fork B2. PG gate pending: test_rls_strict_fail_closed, test_rls_flag_cache_runtime, test_rehab_workflow_rls_postgres. Not verified live: strict-mode login on staging."
+  },
+  {
+   "ids": [
+    "HX D (c2)/(d1)"
+   ],
+   "status": "ELIMINATED",
+   "root": "app/models/plan_generation_job.py:24,27 partial UNIQUE indexes covered queued/running only while admission treats approving as active",
+   "fix_commit": "26a063a, a1dd58e",
+   "test": "tests/unit/test_agentD_recovery_invariants.py; tests/migrations/test_v1170_active_job_indexes_cover_approving.py",
+   "fail_before": "92ba3cf: 5 failed / 14 passed",
+   "pass_after": "python -m pytest -o addopts=\"\" -p no:xdist -q -p no:cacheprovider <files> -> 19 passed",
+   "note": "fork B2. One ACTIVE_JOB_STATUSES; v1170 rebuilds both indexes and refuses if rows already break the guard; re-chained after v1165 in e371723."
+  },
+  {
+   "ids": [
+    "DD-8"
+   ],
+   "status": "ELIMINATED",
+   "root": "alembic/versions/v610_evidence_architecture.py:686-704: the deactivation trigger checked plan_item_evidence, which engine plans never write",
+   "fix_commit": "6cd5ff9",
+   "test": "tests/migrations/test_v1171_deactivation_guard_reads_plan_exercises.py",
+   "fail_before": "26a063a: 1 failed / 1 skipped",
+   "pass_after": "python -m pytest -o addopts=\"\" -p no:xdist -q -p no:cacheprovider <file> -> 1 passed / 1 skipped (PG)",
+   "note": "fork B2. v1171 checks plan_exercises joined to live rehab_plans; trigger behaviour is PG gate pending."
+  },
+  {
+   "ids": [
+    "E5-10"
+   ],
+   "status": "ELIMINATED",
+   "root": "13 dormant clinical rule tables (one with 107 seeded rows) kept live ORM models with no reader",
+   "fix_commit": "3448094",
+   "test": "tests/migrations/test_v1172_drop_dormant_clinical_rule_tables.py",
+   "fail_before": "6cd5ff9: 16 failed / 0 passed",
+   "pass_after": "python -m pytest -o addopts=\"\" -p no:xdist -q -p no:cacheprovider <file> -> 16 passed",
+   "note": "fork B2. v1172 drops them; downgrade recreates the empty schema only; 12 model modules deleted and listed in host-integration/assemble.sh; safety_rules kept (host admin_registry.py:16,218-247 still uses it)."
+  },
+  {
+   "ids": [
+    "DB-4",
+    "DB-5",
+    "DD-5",
+    "DD-12",
+    "E4-4",
+    "E4-5"
+   ],
+   "status": "ELIMINATED",
+   "root": "models + migrations: no CHECK on job status, undeclared FKs (a doctor delete crashed), redundant indexes, runtime roles could write alembic_version, orphan native enums",
+   "fix_commit": "d0330b8, adcb7fa",
+   "test": "tests/migrations/test_v1173_plan_job_schema_hygiene.py",
+   "fail_before": "a1dd58e: 8 failed / 0 passed",
+   "pass_after": "python -m pytest -o addopts=\"\" -p no:xdist -q -p no:cacheprovider <file> -> 8 passed",
+   "note": "fork B2. v1173 index part proven on SQLite; constraint/FK/enum/revoke DDL is PG gate pending. DD-12's host-table drift and DD-5's 8 further host columns (mdt_*, patient_analytics_daily, rehab_progress, task_schedules) are host items."
+  },
+  {
+   "ids": [
+    "HX C-C8(a)"
+   ],
+   "status": "NOT APPLICABLE",
+   "root": "v2 stores holds as needs_clinician_input; a clinical stop that ends failed gets failure_class clinical and one public projection (outcome_kind) with no retry",
+   "fix_commit": "bb9953c (pin)",
+   "test": "tests/unit/test_a_clinical_stop_is_never_a_technical_failure_to_the_doctor.py",
+   "fail_before": "8aab025: 9 passed (already correct)",
+   "pass_after": "python -m pytest -o addopts=\"\" -p no:xdist -q -p no:cacheprovider <file> -> 9 passed",
+   "note": "fork B2. No stored outcome column: it would be a second copy that could disagree."
+  }
+ ]
+}

@@ -1,0 +1,211 @@
+{
+  "job_id": "jrheld0001",
+  "status": "needs_clinician_input",
+  "progress_step": "assess_patient_context",
+  "patient_id": 42,
+  "phases": [
+    {
+      "id": "understanding",
+      "state": "done",
+      "started_at": "2026-09-12T10:00:02Z",
+      "completed_at": "2026-09-12T10:00:38Z"
+    },
+    {
+      "id": "constructing",
+      "state": "pending",
+      "started_at": null,
+      "completed_at": null
+    },
+    {
+      "id": "verifying",
+      "state": "pending",
+      "started_at": null,
+      "completed_at": null
+    }
+  ],
+  "stage_timeline": [
+    {
+      "stage": "assess_patient_context",
+      "state": "complete",
+      "started_at": "2026-09-12T10:00:02Z",
+      "ended_at": "2026-09-12T10:00:38Z",
+      "seconds": 36.0,
+      "calls": 1
+    }
+  ],
+  "server_time": "2026-09-12T10:00:40Z",
+  "liveness": "terminal",
+  "attempt_count": 1,
+  "output_language": "en",
+  "edit_count": 0,
+  "verdict": "insufficient_information",
+  "is_actionable": false,
+  "escalation_level": "escalated",
+  "escalation_reasons": [
+    {
+      "code": "acute_risk_unresolved",
+      "count": null,
+      "total": null,
+      "verdict": null
+    }
+  ],
+  "error_code": null,
+  "failure_class": null,
+  "outcome_kind": "clinical",
+  "retryable": null,
+  "created_at": "2026-09-12T10:00:00Z",
+  "started_at": "2026-09-12T10:00:01Z",
+  "completed_at": "2026-09-12T10:00:39Z",
+  "result": {
+    "artifact_type": "clinical_context_assessment",
+    "verdict": "insufficient_information",
+    "is_actionable": false,
+    "escalation_level": "escalated",
+    "escalation_reasons": [
+      {
+        "code": "acute_risk_unresolved"
+      }
+    ],
+    "block_reason": "clinical_context_requires_clinician_input",
+    "ready": false,
+    "required_clinician_inputs": [
+      "Confirm whether acute-chest-pain is present now, and its current status.",
+      "1 acute finding(s) unresolved: resolve with the clinician, do not spend — unresolved acute signals: acute-chest-pain"
+    ],
+    "clinical_data_conflicts": [],
+    "uncertainty": [
+      "FACT INTERNALLY INCONSISTENT SOURCE: laterality the case names the left knee in one place and the right knee in another — case_history disagrees with itself; disclosed for reconciliation, not held",
+      "acute-chest-pain: state UNCERTAIN; policy requires HOLD"
+    ],
+    "disclosed_absences": [],
+    "gates": [],
+    "context_trim": {},
+    "verification_issues": [],
+    "evidence_query_audit": [],
+    "clinical_hold_details": [
+      {
+        "rule_id": "acute-chest-pain",
+        "state": "UNCERTAIN",
+        "source_ids": [
+          "case_history"
+        ],
+        "patient_specific_concern": null,
+        "supporting_evidence": [],
+        "urgency": null,
+        "required_action": null,
+        "reassessment_criteria": [],
+        "missing_information": [],
+        "field_evidence": {},
+        "withheld_fields": [
+          {
+            "field": "patient_specific_concern",
+            "reason": "The assessment did not establish this information."
+          },
+          {
+            "field": "urgency",
+            "reason": "The assessment did not establish this information."
+          },
+          {
+            "field": "required_action",
+            "reason": "The assessment did not establish this information."
+          },
+          {
+            "field": "reassessment_criteria",
+            "reason": "The assessment did not establish this information."
+          },
+          {
+            "field": "supporting_evidence",
+            "reason": "The assessment supplied no validated supporting quotation."
+          }
+        ],
+        "interpretation_status": "assessment_with_source_attribution"
+      }
+    ],
+    "pipeline": "three-layer",
+    "logical_layers": [
+      "assess_patient_context"
+    ],
+    "physical_calls": 1,
+    "replayed_calls": 0,
+    "physical_call_accounting": null,
+    "aborted_attempts": [],
+    "physical_call_accounting_scope": "execution_attempt",
+    "whole_job_usage_source": "job.stage_usage",
+    "complexity_class": "moderate",
+    "budget_drivers": [
+      "data_conflict",
+      "acute_uncertainty"
+    ],
+    "evidence_pack_size": 0,
+    "evidence_retrievals": 0,
+    "registry_offered": 0,
+    "registry_targeting": {},
+    "registry_pool_ids": [],
+    "privacy_quarantined": [],
+    "withheld_reasons": {},
+    "model_authored_exercises": [],
+    "withheld_paths": [],
+    "repaired_paths": [],
+    "repair_used": false,
+    "finding_kinds": {
+      "ACUTE_SIGNAL_PRESENT": 1,
+      "FACT_INTERNALLY_INCONSISTENT_SOURCE": 1,
+      "acute_risk_unresolved": 1
+    },
+    "segment_seconds": {},
+    "wall_seconds": 1.849,
+    "routing": {},
+    "registry_names_rebound": [],
+    "media_bindings": [],
+    "artifact_signature": null,
+    "policy_version": "bench-policy/1",
+    "policy_hash": "5858e4c21d9c47ca7f9350d09b423378c5fff6d0d203d83bd6d2ebaf782a5059",
+    "progress_phases": [
+      {
+        "id": "assess_patient_context",
+        "index": 0,
+        "label_key": "generation.phase.assess_patient_context",
+        "label_default": "assess patient context",
+        "state": "stopped",
+        "physical_calls": 1,
+        "replayed_calls": 0
+      }
+    ],
+    "disposition": "HOLD",
+    "failure": "acute_risk_unresolved",
+    "findings": [
+      {
+        "rule_kind": "FACT_INTERNALLY_INCONSISTENT_SOURCE",
+        "subject": "laterality",
+        "detail": "the case names the left knee in one place and the right knee in another — case_history disagrees with itself; disclosed for reconciliation, not held",
+        "policy_rule_id": "internal_source_inconsistency"
+      },
+      {
+        "rule_kind": "ACUTE_SIGNAL_PRESENT",
+        "subject": "acute-chest-pain",
+        "detail": "state UNCERTAIN; policy requires HOLD",
+        "policy_rule_id": "acute-chest-pain"
+      },
+      {
+        "kind": "acute_risk_unresolved",
+        "outcome": "HOLD",
+        "detail": "1 acute finding(s) unresolved: resolve with the clinician, do not spend — unresolved acute signals: acute-chest-pain"
+      }
+    ],
+    "hold": {
+      "kind": "clinical",
+      "reasons": [
+        {
+          "code": "acute_signal_present",
+          "message_key": "prog.held.acuteSignalPresent",
+          "detail": "acute-chest-pain: state UNCERTAIN; policy requires HOLD"
+        },
+        {
+          "code": "acute_risk_unresolved",
+          "message_key": "prog.held.acuteRiskUnresolved",
+          "detail": "1 acute finding(s) unresolved: resolve with the clinician, do not spend — unresolved acute signals: acute-chest-pain"
+        }
+      ]
+    }
+  }
+}

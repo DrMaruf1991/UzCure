@@ -1,0 +1,137 @@
+{
+  "group": "state",
+  "branch": "fix/open47-state",
+  "base": "65b73a6",
+  "resolutions": [
+    {
+      "ids": ["OM-32", "R1-04"],
+      "status": "OPEN-NEEDS-FIX — PostgreSQL-only: reproduce 'Generation admission scope mismatch' with a non-superuser, non-BYPASSRLS session that carries app.bypass_rls but no app.clinic_id (a script/replay enqueue), then prove a scoped admission call (app.clinic_id set to the target for the call inside require_capacity's savepoint and restored) on PostgreSQL. Docker was not running, so no PostgreSQL run was possible.",
+      "root": "Traced by code, not run: app/db/generation_admission.py:28-31 (check_generation_admission raises 'Generation admission scope mismatch' when session_user is neither superuser nor BYPASSRLS and current_setting('app.clinic_id') differs from the target; it ignores app.bypass_rls). app/db/rls_session.py:223: a session with no clinic context (background/script, e.g. the live-E replay harness) gets only app.bypass_rls='on', no app.clinic_id. So every enqueue from such a session errors; infrastructure/admission.py:154 catches it as the operator alert guard_unavailable and the job is accepted (NEVER-FAIL), so it is alert noise plus an unenforced bound, not a refusal. The measured replay queue-time rise (0.08 -> 3.6 s) is the RC-8 mechanism (cross-process jobs wait for the dispatcher's 5 s idle poll, worker.py:315/423), not admission. R1-04's decided spend half is OM-3 (eliminated, a7f6cdc).",
+      "fix_commit": "",
+      "test": "",
+      "fail_before": "",
+      "pass_after": "",
+      "note": "No source change: the remaining behaviour is PostgreSQL role/GUC semantics that cannot be run offline."
+    },
+    {
+      "ids": ["OM-27", "C7-4"],
+      "status": "ELIMINATED",
+      "root": "OM-27: plan_writer._resolve_ledger_plan_id attached the patient's newest ledger row (fixed 2d517e0). C7-4: evidence_ledger.plan_hash was SHA-256 over GeneratedPlan.to_api_dict()+pack ids (infrastructure/ledger_writer.py:166-170 at 65b73a6) while doctor_signoffs.plan_hash_at_signoff was SHA-256 over the plan row's whole ai_raw_response (plan_writer._write_signoff_best_effort -> services/rehab/doctor_signoff_service.py:38): job envelope (__meta, verdict, escalation, ai_disclosure), name/diagnosis blanked, Uzbek-Latin apostrophes rewritten. Different objects, so they could never match.",
+      "fix_commit": "b494318 (C7-4); 2d517e0 (OM-27, earlier)",
+      "test": "tests/unit/test_signoff_hash_compares_with_the_ledger.py; tests/unit/test_signoff_attaches_the_plans_own_evidence.py",
+      "fail_before": "65b73a6 (ledger written as the worker wrote it, no review body): 5 failed, 1 passed (unedited approval hash != ledger hash in en/ru/uz/uz-cyrl; envelope change read as an edit); mutation after the fix (sign-off hashes ai_raw again): 5 failed, 1 passed",
+      "pass_after": "python -m pytest -o addopts=\"\" -p no:xdist -q -p no:cacheprovider tests/unit/test_signoff_hash_compares_with_the_ledger.py -> 6 passed; OM-27 file 3 passed",
+      "note": "application/plan_signature.py is the one signed object (plan public fields minus the copies kept only encrypted, plus pack ids). The worker builds the doctor's result once; the ledger signs its plan body; the sign-off hashes the approved body with the ledger row's own pack ids. Pins updated: test_ledger_row_carries_the_evidence_pack (signed_object), ledger stubs accept review=. doctor_signoff_service.py is in the v2 tree (the earlier 'host file' note was stale)."
+    },
+    {
+      "ids": ["HX F-06", "L-36", "F-07", "L-35", "F-08", "F-G04"],
+      "status": "ELIMINATED",
+      "root": "F-G04: job_repo.heartbeat (65b73a6 job_repo.py:946-957) moved updated_at (onupdate), the ETag's change marker (routes._job_etag), so a running job answered a full 200 per beat; a silent worker wrote nothing, so its ETag froze on 'live'. F-08: routes.get_plan_job called job_repo.get (decrypting result_json) and current_registry_media_reviews before any 304 for succeeded/approved jobs. L-36: job_repo.list_for_doctor selected result_json (EncryptedJSON) for every row to read escalation_level. F-07/L-35 (checkpoint decrypt per poll) were eliminated by deaf85a (DB-2).",
+      "fix_commit": "9b6a600",
+      "test": "tests/features/plan_generation/api/test_poll_and_queue_decrypt_nothing_they_do_not_show.py; tests/features/plan_generation/api/test_poll_is_cheap.py; tests/migrations/test_v1181_plan_job_plain_projections.py",
+      "fail_before": "app/ reverted to 65b73a6 with the new tests: 6 failed, 1 passed (heartbeat moved updated_at; silent worker answered 304 with 'live'; finished plan decrypted twice to answer 304; queue page of 5 decrypted 5 results; pre-v1181 column absent; heartbeat pin) — the passing one is the media-revocation guard, which 65b73a6 also honoured",
+      "pass_after": "6 passed + test_poll_is_cheap 5 passed + v1181 3 passed; plan_generation/migrations/models regression 1,628 passed before the last pin, then green",
+      "note": "v1181 adds plain escalation_level and media_registry_ids (registry keys only) stamped by every result writer (mark_succeeded, mark_needs_clinician_input, update_result); rows stored before v1181 are read through the result (bounded). The heartbeat keeps updated_at; the poll fingerprint carries liveness from plain worker_id/heartbeat_at. The engine route's 304 stays at <= 2 statements (test_poll_is_cheap); statements added by host dependencies (authentication, RLS context, clinic resolution) are host code and were not measured offline."
+    },
+    {
+      "ids": ["E4-1", "CB v1145"],
+      "status": "OPEN-NEEDS-FIX — PostgreSQL-only remainder: run `alembic upgrade head` from an empty database as a non-superuser, non-BYPASSRLS migration role and observe the chain pass v1146 (and the 'non-atomic' half) on PostgreSQL. Docker was not running.",
+      "root": "app/db/generation_admission.py:99-103 (65b73a6): install_generation_admission raised ValueError('Admission function must be owned by the privileged migration role') whenever current_user is neither superuser nor BYPASSRLS, so v1146 failed under the deploy's migration role and no later revision ran.",
+      "fix_commit": "fc31d58",
+      "test": "tests/migrations/test_v1146_runs_as_the_migration_role.py",
+      "fail_before": "65b73a6: 3 failed (ValueError: Admission function must be owned by the privileged migration role; install returned None)",
+      "pass_after": "3 passed",
+      "note": "NEVER-FAIL: the guard only watches; a missing function is the operator alert guard_unavailable (already pinned by test_generation_admission::test_a_missing_database_guard_accepts_and_alerts). An unprivileged role now skips the install with a logged warning; a privileged role installs it."
+    },
+    {
+      "ids": ["DD-9", "E5-3", "E5-4", "E5-5", "E5-8", "E5-9", "E5-14", "DB02-01"],
+      "status": "OPEN-NEEDS-FIX — fixed offline: v1100's DROP INDEX CONCURRENTLY inside a DO block, plus two class guards. Remaining, all PostgreSQL-only: (1) vendor the revision-time SQL of the 28 recorded revisions that import live app code (RLS/function installers; encryption imports are inherent) and prove each on PostgreSQL; (2) destructive/no-op downgrades and the v979-v982 alert resolution, proven by up/down runs on PostgreSQL; (3) v1086 drops a TEXT column whose bytea-cast '\\\\x..' values are recoverable: convert with decode() before the drop, proven on PostgreSQL; (4) run v1100's repair branch against a real INVALID index. Docker was not running.",
+      "root": "alembic/versions/v1100_assert_current_plan_index_valid.py:38-51 (65b73a6): EXECUTE 'DROP INDEX CONCURRENTLY' inside DO $$..$$, which PostgreSQL refuses from a function body. 28 revisions import app.* (listed in the guard). v1086_fix_pre_edit_plan_column_type.py:65-66 drops/recreates original_result_json.",
+      "fix_commit": "267d1b0",
+      "test": "tests/migrations/test_no_concurrent_index_ddl_inside_a_function.py; tests/migrations/test_no_new_migration_imports_live_app_code.py",
+      "fail_before": "v1100 at 65b73a6: 4 failed (scan finds CONCURRENTLY in v1100's DO body; repair issues no top-level DROP)",
+      "pass_after": "6 passed",
+      "note": "The source audits for E5-3..E5-14 and DB02-01 (fin-E5, dep-DD, Codex PG16 probes) are not on disk; the five hazards were taken from the ledger row text. DB02-02 and OM-30 of this ledger row were not assigned to this group."
+    },
+    {
+      "ids": ["RC-8"],
+      "status": "OPEN-NEEDS-FIX — PostgreSQL-only: a cross-process wake (LISTEN/NOTIFY on a dedicated connection per dispatcher, NOTIFY in the enqueue commit) must be proven with two processes on PostgreSQL; Docker was not running.",
+      "root": "app/features/plan_generation/jobs/worker.py:315 _IDLE_POLL_SECONDS = 5.0 and :423 asyncio.wait_for(_DISPATCH_WAKE.wait(), timeout=_IDLE_POLL_SECONDS): _DISPATCH_WAKE is an in-process asyncio.Event (set at :280, :1095, :1148, :2113, :2544), so a job enqueued by another process (another gunicorn worker, a script) waits up to 5 s.",
+      "fix_commit": "",
+      "test": "",
+      "fail_before": "",
+      "pass_after": "",
+      "note": "This is also the measured replay queue-time rise attributed to OM-32 (0.08 -> 3.6 s)."
+    },
+    {
+      "ids": ["HX R5-04", "L-33"],
+      "status": "ELIMINATED",
+      "root": "application/pipeline/outcome.py:333 (65b73a6): _NEVER_ABANDONED held DISPATCH_UNRESOLVED, so an optional repair/recheck whose resumed checkpoint was pending (candidate_recovery.py:291 PendingDispatchUnresolved) was re-raised by candidate_pipeline.py:2626/2810: the run stopped dispatch_unresolved with artifact None, forfeiting the verified plan (never-fail: an endless wait, every resume meets the same checkpoint). PendingDispatchUnresolved also lacked physical_call=False, so a phantom call would be counted.",
+      "fix_commit": "d7e19dc",
+      "test": "tests/unit/test_an_unresolved_optional_call_still_delivers_the_verified_plan.py",
+      "fail_before": "65b73a6: 2 failed, 1 passed (failure 'dispatch_unresolved', artifact None for repair and recheck); mutation physical_call=True after the fix: 1 failed",
+      "pass_after": "3 passed; recovery/repair/dispatch files 81 passed",
+      "note": "The rejected (or repaired, unverified) paths are withheld and the plan is delivered; the uncertain call is never re-sent; a lease boundary still resumes under a fresh worker."
+    },
+    {
+      "ids": ["HX R1-03", "R2-01", "B§1/C3", "C-C7(c)"],
+      "status": "ELIMINATED",
+      "root": "candidate_recovery: the one retry after LLM_TRUNCATED re-sent the request with a ceiling clamped at 32,768 visible tokens (the identical request once a stage's ceiling was that large); fixed by 1331122 (retry carries the model's stated limit; an identical re-request is refused; a second truncation ends typed with no authored content).",
+      "fix_commit": "1331122",
+      "test": "tests/unit/test_a_truncated_answer_is_rebought_only_with_a_changed_request.py",
+      "fail_before": "mutation on 65b73a6 (candidate_recovery.py:415 floor=None and :418 at-limit refusal disabled): 2 failed, 1 passed",
+      "pass_after": "65b73a6 and branch head: 3 passed",
+      "note": "Re-verified both directions this session; the fix predates this branch (ledger row still read OPEN because jobs-recovery.json carried an older OWNER-DECISION entry)."
+    },
+    {
+      "ids": ["DC-6", "DC-7", "E1-7"],
+      "status": "ELIMINATED",
+      "root": "notification_router.py / generation_notifications.py (fixed ea1fc8c, c7c9b14, 046a869).",
+      "fix_commit": "ea1fc8c, c7c9b14, 046a869",
+      "test": "tests/unit/test_generation_notices_follow_the_job.py",
+      "fail_before": "0491716: 5 failed / 1 passed (registry-media wave)",
+      "pass_after": "6 passed on this branch (regression run)",
+      "note": "Carried from registry-media.json; re-run green here."
+    },
+    {
+      "ids": ["E2-6"],
+      "status": "ELIMINATED",
+      "root": "app/models/notification.py:32,117 (65b73a6): notifications.user_id and notification_preferences.user_id NOT NULL with ondelete='SET NULL' while v070_complete_features.py:79,98 created both with CASCADE; deleting a user under the models' DDL failed (NOT NULL). Same contradiction on task_schedules.patient_id/plan_id and patient_analytics_daily.patient_id against v070:59-60,182.",
+      "fix_commit": "7ca67b9",
+      "test": "tests/models/test_a_required_foreign_key_never_sets_null.py",
+      "fail_before": "models reverted to 65b73a6: 7 failed (IntegrityError NOT NULL constraint failed: notification_preferences.user_id; 5 keys SET NULL; class scan)",
+      "pass_after": "7 passed",
+      "note": "Class scan over every model; recorded residue that may not grow: MDT keys whose migrated schema itself is SET NULL on NOT NULL (v953_restore_mdt_teleconsult.py:54,86,119,167) and rehab_progress.patient_id (migrated with no action) — host features."
+    },
+    {
+      "ids": ["E2-7"],
+      "status": "ELIMINATED",
+      "root": "services/generation_notifications.queue_completion_notices dropped the push identities the router prepared (`_push_notifications`) and job_repo.mark_succeeded only committed; the tier-1 plan_requires_review push waited for the host's 5-minute push_retry_sweeper_job (host notification_jobs.py:2089, background_scheduler.py:1133).",
+      "fix_commit": "e4b1e48",
+      "test": "tests/unit/test_a_critical_completion_notice_is_pushed_at_commit.py",
+      "fail_before": "65b73a6: 1 failed, 2 passed (nothing delivered after the commit)",
+      "pass_after": "3 passed",
+      "note": "Delivered after the fenced commit through notification_push_delivery.deliver_prepared_pushes (SKIP LOCKED claim; the sweeper never double-sends); a delivery error leaves the row queued; a fenced-out worker sends nothing."
+    },
+    {
+      "ids": ["E2-5"],
+      "status": "OPEN-NEEDS-FIX — host code and an owner/host decision: the default UI language for a user with no stored preference (host app/api/endpoints/auth.py:1414-1416 answers 'en', pinned by host tests/unit/test_access_session_contract.py:159; v2 app/services/notification_templates.py:29,1818-1829 resolve_user_lang answers 'uz' = app/core/language_utils.py DEFAULT_LANGUAGE) must be decided, then one host-integration patch aligns auth.py and makes host app/api/endpoints/doctor_notifications.py:419-421 accept an explicit 'uz-cyrl' (it accepts only en/ru/uz).",
+      "root": "Two language defaults: host session probe 'en' vs v2 notification resolver 'uz'; host doctor inbox drops an explicit uz-cyrl.",
+      "fix_commit": "",
+      "test": "",
+      "fail_before": "",
+      "pass_after": "",
+      "note": "Both disagreeing lines outside v2 are host files absent from the v2 tree; changing the host session default changes a pinned host contract, so it was not patched without a decision."
+    },
+    {
+      "ids": ["W6-3"],
+      "status": "OPEN-NEEDS-FIX — decided as a host-integration patch (ledger/decisions.md W6-3), not yet written: store notices structurally (no patient_name in template_params/title/body) at the v2-tree writers (app/services/notification_router.py _stage_event/_render_stored, app/services/notification_service.py:206-243 and :668-675, which itself passes patient_name) and resolve the name at read time from Notification.patient_id in the host readers (host app/api/endpoints/doctor_notifications.py:231,434; inbox.py:311; patient_notifications.py:294; app/services/patient_chart_service.py:354; medication_reminder_job.py:146), with the 80 {patient_name} uses in app/services/notification_templates.py kept and certified in four languages.",
+      "root": "app/services/notification_templates.py: 80 template strings interpolate {patient_name}; host emitters pass the decrypted name in template_params, which the v2-tree router/service store in plaintext in notifications.template_params/title/body and the coalesce/digest queues.",
+      "fix_commit": "",
+      "test": "",
+      "fail_before": "",
+      "pass_after": "",
+      "note": "Not NOT APPLICABLE: the storage writers and the templates are in the v2 tree. The read side is host code, so a v2-only change would show '{patient_name}' in every host reader until the host patch lands; both halves must ship together and be run on the assembled tree."
+    }
+  ]
+}

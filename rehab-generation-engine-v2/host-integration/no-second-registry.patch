@@ -1,0 +1,678 @@
+diff --git a/app/main.py b/app/main.py
+index 539f3f6..00172e4 100644
+--- a/app/main.py
++++ b/app/main.py
+@@ -1824,46 +1824,6 @@ def _admin_required():
+     return _check
+ 
+ 
+-@app.post("/admin/seed-exercises", tags=["admin"])
+-def seed_exercises_endpoint(
+-    current_user=Depends(_admin_required()),
+-):
+-    """Seed missing exercises into DB from all 14 registries. Idempotent, admin-only.
+-
+-    CRIT-03 FIX: Replaced hardcoded secret with JWT authentication + admin RBAC.
+-    Requires valid JWT token with admin role.
+-    """
+-    try:
+-        from app.db.database import SessionLocal
+-        from app.services.db_seeder import seed_exercises
+-
+-        db = SessionLocal()
+-        try:
+-            count = seed_exercises(db)
+-            db.commit()
+-            # RC7: refresh the in-memory exercise registry so newly seeded
+-            # exercises are visible to the running process without a restart.
+-            # (The symbol is refresh_cache, NOT load_exercises_from_db — the
+-            # latter never existed and the prior bare `except: pass` hid the
+-            # ImportError, so the cache silently never refreshed.)
+-            try:
+-                from app.services.db_exercise_registry import refresh_cache
+-
+-                refresh_cache(db)
+-            except Exception as cache_exc:
+-                logger.warning(
+-                    "[Admin] Exercise registry cache refresh failed after seed "
+-                    "(new exercises will appear after next restart): %s",
+-                    cache_exc,
+-                )
+-            logger.info(f"[Admin] Exercises seeded by admin user_id={current_user.id}: {count} new")
+-            return {
+-                "status": "success",
+-                "new_exercises_seeded": count,
+-                "admin_user_id": current_user.id,
+-            }
+-        finally:
+-            db.close()
+-    except Exception as e:
+-        logger.error(f"[Admin] Seed exercises failed: {e}")
+-        return {"status": "error", "detail": str(e)}
++# S9c (P2, 2026-10-11): POST /admin/seed-exercises seeded exercise_library from the Python
++# registries (deleted). The exercise registry is the database registry, provisioned from the
++# reviewed catalogue (app.scripts.provision_canonical_registry); the route is removed.
+diff --git a/app/seeds/run_all.py b/app/seeds/run_all.py
+index b74b8ef..d6a6a3e 100644
+--- a/app/seeds/run_all.py
++++ b/app/seeds/run_all.py
+@@ -9,24 +9,10 @@ import logging
+ logger = logging.getLogger(__name__)
+ 
+ 
+-def run_exercise_seeder():
+-    """Seed exercise_library from all 14 registries (~1475 exercises). Idempotent."""
+-    try:
+-        from app.db.database import SessionLocal
+-        from app.services.db_seeder import seed_exercises
+-
+-        db = SessionLocal()
+-        try:
+-            count = seed_exercises(db)
+-            if count > 0:
+-                logger.info(f"  [exercises] Seeded {count} NEW exercises into exercise_library")
+-            else:
+-                logger.info("  [exercises] Already up to date")
+-        finally:
+-            db.close()
+-    except Exception as e:
+-        logger.warning(f"  [exercises] Seed failed: {e}")
+-        raise  # P3-1 FIX: propagate so start.sh can detect failure
++# S9c (P2, 2026-10-11): the exercise seeder inserted every exercise of the Python registries
++# (app/services/registries, ~1,475 entries) missing from exercise_library at every boot. The
++# exercise registry is the database registry, provisioned from the reviewed catalogue by
++# app.scripts.provision_canonical_registry (the bootstrap's first stage); the Python copy is deleted.
+ 
+ 
+ def run_v61_seeds():
+@@ -186,13 +172,6 @@ def _run_all_seeds() -> bool:
+     """Returns True when a seed step failed."""
+     failed = False
+ 
+-    logger.info("=== Seeding exercise_library (~1475 exercises, 14 registries) ===")
+-    try:
+-        run_exercise_seeder()
+-    except Exception as e:
+-        logger.error(f"Exercise seeding failed: {e}")
+-        failed = True
+-
+     logger.info("=== Seeding v6.1 tables ===")
+     try:
+         run_v61_seeds()
+diff --git a/app/services/db_seeder.py b/app/services/db_seeder.py
+index 8576ae8..b479d6c 100644
+--- a/app/services/db_seeder.py
++++ b/app/services/db_seeder.py
+@@ -1,245 +1,21 @@
+ """
+-Database Seeder — Loads hardcoded registries into DB tables.
+-Run once after migration to populate exercise_library, safety_rules, etc.
+-Idempotent: skips existing records.
++Database Seeder — reference rows the service needs (evidence societies).
++
++S9c (P2, 2026-10-11): seed_exercises / reconcile_exercise_dose loaded the Python exercise
++registries (app/services/registries, deleted) into exercise_library. The exercise registry is
++the database registry, provisioned from the reviewed catalogue and its pinned metadata
++(app.scripts.provision_canonical_registry, app.services.registry_clinical_metadata).
+ """
+ 
+ import logging
+ from typing import Dict
+ from sqlalchemy.orm import Session
+-from sqlalchemy import func
+ 
+-from app.models.exercise_library import ExerciseLibrary
+ from app.models.evidence_society import EvidenceSociety
+ 
+ logger = logging.getLogger(__name__)
+ 
+ 
+-def _pos_int(value: object) -> int | None:
+-    """Best-effort positive int from a registry dose value; None if not usable."""
+-    try:
+-        n = int(value)  # type: ignore[arg-type]
+-    except (TypeError, ValueError):
+-        return None
+-    return n if n > 0 else None
+-
+-
+-def _add_consumable_envelope(dr: dict) -> None:
+-    """Translate the registry's NATIVE dose keys into the normalized envelope the
+-    dose-clamp/synthesis consumer actually reads (safety_check: `reps_min/max`,
+-    `sets_min/max`, `duration_min/max`, with the `reps_min==reps_max==1` sentinel
+-    marking a non-rep / duration-based exercise).
+-
+-    Root defect this closes: the seeder wrote the registry's RAW keys
+-    (`duration_seconds` / `duration_minutes`) into `dosage_ranges`. No consumer
+-    reads those keys, so a duration-based exercise was NOT recognized as such —
+-    when the LLM omitted its dose, the "synthesize a duration" safety net never
+-    fired and the exercise reached the patient with no sets, reps OR duration.
+-    (Proven: 58 duration-based cardiac exercises seeded with an inert envelope
+-    and empty flat sets/reps.)
+-
+-    Derivation is from the registry entry's OWN value only (no invented ranges):
+-    for a duration-based entry we mark it non-rep and set `duration_min` to the
+-    registry's recommended duration (in minutes) — the synthesis default and a
+-    doctor-reviewed floor. No `duration_max` is added, so a longer LLM duration
+-    (e.g. planned progression) still passes through. Any explicit normalized key
+-    already on the entry is respected and never overwritten.
+-    """
+-    is_rep_based = "reps" in dr or "sets" in dr
+-    if is_rep_based:
+-        # Rep-based entries already carry a usable dose in the flat
+-        # default_sets/default_reps columns; leave their clamp envelope to any
+-        # explicit normalized keys the registry provides.
+-        return
+-
+-    duration_minutes: int | None = None
+-    if "duration_minutes" in dr:
+-        duration_minutes = _pos_int(dr["duration_minutes"])
+-    elif "duration_seconds" in dr:
+-        secs = _pos_int(dr["duration_seconds"])
+-        if secs is not None:
+-            duration_minutes = max(1, round(secs / 60))
+-
+-    if duration_minutes is None:
+-        return  # not duration-based (e.g. instructional) — nothing to normalize
+-
+-    # Non-rep sentinel + synthesis floor, only where not already specified.
+-    dr.setdefault("reps_min", 1)
+-    dr.setdefault("reps_max", 1)
+-    if "duration_min" not in dr and "duration_max" not in dr:
+-        dr["duration_min"] = duration_minutes
+-
+-
+-def _dosage_ranges_from_entry(ex: dict) -> dict | None:
+-    """Build the exercise_library `dosage_ranges` JSON so non-rep / duration-based
+-    (esp. cardiac aerobic) exercises keep a prescription that is actually USABLE.
+-
+-    Two-part contract:
+-      1. Preserve the full raw dose envelope for display (any explicit
+-         `dosage_ranges` merged first and winning, then `default_dosage`, then the
+-         top-level `hr_response`).
+-      2. Add the NORMALIZED keys the dose-clamp/synthesis consumer reads, derived
+-         from the registry's own values (see `_add_consumable_envelope`), so a
+-         duration-based exercise is recognized and given a dose instead of
+-         reaching the patient dose-less.
+-    """
+-    merged: dict = {}
+-    ranges = ex.get("dosage_ranges")
+-    if isinstance(ranges, dict):
+-        merged.update(ranges)
+-    dose = ex.get("default_dosage")
+-    if isinstance(dose, dict):
+-        for key, value in dose.items():
+-            merged.setdefault(key, value)
+-    hr = ex.get("hr_response")
+-    if hr is not None:
+-        merged.setdefault("hr_response", hr)
+-    if not merged:
+-        return None
+-    _add_consumable_envelope(merged)
+-    return merged or None
+-
+-
+-def _dose_backfill_value(existing_ranges, ex: dict):
+-    """Return the dosage_ranges to WRITE for an already-seeded row, or None if no
+-    update is needed. Pure/idempotent: it only ADDS dose keys the row is missing
+-    (never overwrites curated values), so re-running is a no-op once complete.
+-
+-    This is the reconciliation counterpart to `_dosage_ranges_from_entry`: it
+-    backfills rows seeded BEFORE the cardiac dose-preservation fix (insert-only
+-    seeding never revisits existing rows).
+-    """
+-    source = _dosage_ranges_from_entry(ex)
+-    if not source:
+-        return None
+-    current = dict(existing_ranges) if isinstance(existing_ranges, dict) else {}
+-    merged = dict(current)
+-    for key, value in source.items():
+-        merged.setdefault(key, value)
+-    return merged if merged != current else None
+-
+-
+-def reconcile_exercise_dose(db: Session) -> Dict[str, int]:
+-    """Tidy-up job: backfill `dosage_ranges` on existing exercise_library rows so
+-    cardiac/aerobic dose (duration_seconds, tempo, hr_response) that predates the
+-    seed fix is no longer missing. Idempotent — only rows that gain data are
+-    written. Returns {"checked": N, "updated": M}. Requires the live DB.
+-    """
+-    from app.services.registry_index import REGISTRY_METADATA, get_registry  # heavy import
+-
+-    checked = 0
+-    updated = 0
+-    for specialty_key in REGISTRY_METADATA.keys():
+-        try:
+-            registry = get_registry(specialty_key)
+-        except Exception as e:  # noqa: BLE001 — one bad registry shouldn't halt the sweep
+-            logger.error("[Reconcile] failed to load %s: %s", specialty_key, e)
+-            continue
+-        for ex_id, ex in registry.items():
+-            row = db.query(ExerciseLibrary).filter(ExerciseLibrary.exercise_id == ex_id).first()
+-            if row is None:
+-                continue
+-            checked += 1
+-            new_ranges = _dose_backfill_value(row.dosage_ranges, ex)
+-            if new_ranges is not None:
+-                row.dosage_ranges = new_ranges
+-                updated += 1
+-    if updated:
+-        db.commit()
+-    logger.info("[Reconcile] exercise dose backfill checked=%d updated=%d", checked, updated)
+-    return {"checked": checked, "updated": updated}
+-
+-
+-# ONE SOURCE OF REGISTRY VIDEO IDENTITY (2026-10-09). A seeded or existing
+-# exercise_library row gets a video address only from the reviewed manifest
+-# (app/scripts/link_exercise_videos.py) or a recorded review / native managed
+-# object, never from the hardcoded Python video registries. Reproduced on a
+-# copy of live staging: the retired `reconcile_exercise_videos` rewrote 233
+-# offerable rows from "unavailable" to "placeholder" with addresses no file
+-# exists for (none in the reviewed manifest or the unrecovered list; the
+-# staging edge answers 404). tests/unit/test_seed_never_writes_video_identity.py
+-
+-
+-def seed_exercises(db: Session) -> int:
+-    """Seed exercise_library from hardcoded registries.
+-    WORLD-CLASS FIX: Check count FIRST — if DB already has exercises,
+-    skip entirely. DB is the source of truth. Python files are initial seed only.
+-    """
+-    existing_count = db.query(func.count(ExerciseLibrary.id)).scalar() or 0
+-    # FIX: Was "if > 100 skip" — now always upserts missing exercises
+-    logger.info(f"[Seeder] DB has {existing_count} exercises. Checking for missing...")
+-
+-    count = 0
+-
+-    # Import ALL 14 registries via unified index
+-    try:
+-        from app.services.registry_index import get_registry, REGISTRY_METADATA
+-    except ImportError:
+-        logger.error("[Seeder] Cannot import registry_index!")
+-        REGISTRY_METADATA = {}
+-    # Merge ALL 14 registries (Bug4-fix: was only 3)
+-    all_exercises = []
+-    for specialty_key in REGISTRY_METADATA.keys():
+-        try:
+-            registry = get_registry(specialty_key)
+-            for ex_id, ex in registry.items():
+-                all_exercises.append((ex_id, ex, specialty_key, specialty_key))
+-            logger.info(f"[Seeder] Loaded {len(registry)} exercises from {specialty_key}")
+-        except Exception as e:
+-            logger.error(f"[Seeder] Failed to load {specialty_key}: {e}")
+-    for ex_id, ex, specialty, source_reg in all_exercises:
+-        existing = db.query(ExerciseLibrary).filter(ExerciseLibrary.exercise_id == ex_id).first()
+-        if existing:
+-            continue
+-
+-        db.add(
+-            ExerciseLibrary(
+-                exercise_id=ex_id,
+-                canonical_name=ex.get("canonical_name", ex.get("name", ex_id)),
+-                display_name=ex.get("display_name"),
+-                instructions={("uz-Latn" if k == "uz" else k): v for k, v in (ex.get("instructions") or {}).items() if isinstance(v, str) and v.strip()},
+-                aliases=ex.get("aliases"),
+-                specialty=specialty,
+-                body_system=ex.get("body_system"),
+-                body_region=ex.get("body_region"),
+-                category=ex.get("category"),
+-                allowed_phases=ex.get("allowed_phases"),
+-                applicable_conditions=ex.get("applicable_conditions"),
+-                contraindications=ex.get("contraindications"),
+-                precautions=ex.get("precautions"),
+-                evidence_level=ex.get("evidence_level"),
+-                evidence_source=ex.get("evidence_source"),
+-                safety_level=ex.get("safety_level"),
+-                default_sets=str(ex.get("default_dosage", {}).get("sets", ""))
+-                or ex.get("default_sets"),
+-                default_reps=str(ex.get("default_dosage", {}).get("reps", ""))
+-                or ex.get("default_reps"),
+-                default_hold=str(ex.get("default_dosage", {}).get("hold_seconds", ""))
+-                or ex.get("default_hold"),
+-                default_frequency=str(ex.get("default_dosage", {}).get("frequency", ""))
+-                or ex.get("default_frequency"),
+-                progression_criteria=ex.get("progression_criteria"),
+-                # No video address: the reviewed manifest owns media identity.
+-                video_url=None,
+-                thumbnail_url=None,
+-                video_status="unavailable",
+-                equipment_needed=ex.get("equipment_needed", ex.get("equipment")),
+-                supervision_level=ex.get("supervision_level"),
+-                source_registry=source_reg,
+-                # Preserve the FULL dose envelope. The flat default_sets/reps
+-                # columns can't hold duration-based / aerobic dosing, so cardiac
+-                # fields (duration_seconds, tempo, hr_response) used to be dropped
+-                # on seed — ~118 cardiac exercises landed with no usable dose.
+-                dosage_ranges=_dosage_ranges_from_entry(ex),
+-            )
+-        )
+-        count += 1
+-
+-    db.commit()
+-    logger.info(f"[Seeder] Seeded {count} exercises into exercise_library")
+-    return count
+-
+-
+ def seed_evidence_societies(db: Session) -> int:
+     """Seed whitelisted medical societies."""
+     count = 0
+@@ -318,18 +94,8 @@ def seed_evidence_societies(db: Session) -> int:
+ def seed_all(db: Session) -> Dict[str, int]:
+     """Run all seeders. Idempotent — safe to call multiple times."""
+     results = {
+-        "exercises": seed_exercises(db),
+         "evidence_societies": seed_evidence_societies(db),
+     }
+-    # Same insert-only limitation for the dose envelope: rows seeded before the
+-    # normalized-envelope fix carry a dosage_ranges the dose-clamp/synthesis can't
+-    # read (duration-based exercises reach the patient dose-less). Backfill the
+-    # consumable envelope onto those existing rows. Idempotent.
+-    try:
+-        results["dose_backfill"] = reconcile_exercise_dose(db)["updated"]
+-    except Exception as e:  # noqa: BLE001 — non-blocking tidy-up
+-        logger.warning(f"[Seeder] dose backfill failed (non-blocking): {e}")
+-        results["dose_backfill"] = 0
+ 
+     # CRITICAL FIX: 35 seed files exist but only 4 were called.
+     # 7 safety tables had 0 rows — DDI alerts, drug-exercise interactions,
+diff --git a/app/services/rehab/retraction_watchdog.py b/app/services/rehab/retraction_watchdog.py
+index e951cd3..a571646 100644
+--- a/app/services/rehab/retraction_watchdog.py
++++ b/app/services/rehab/retraction_watchdog.py
+@@ -137,20 +137,16 @@ class RetractionWatchdog:
+         except Exception as e:
+             logger.warning(f"[RetractionWatchdog] Guideline chunk scan failed: {e}")
+ 
+-        # Source 2: Exercise registries (in-memory, scan evidence_source fields)
++        # Source 2: the exercise registry is the DATABASE registry (S9c: never the
++        # deleted Python registries): each row's evidence statement and PMIDs.
+         try:
+-            from app.services.registry_index import get_all_exercises
+-
+-            # A dict keyed by exercise id: iterating it gave the ids, so no
+-            # exercise's evidence was ever scanned.
+-            for ex in get_all_exercises().values():
+-                ev = ex.get("evidence_source", "")
+-                for pmid in self._extract_pmids(ev):
++            for exercise_id, evidence in self._exercise_evidence().items():
++                for pmid in self._extract_pmids(evidence):
+                     pmid_map.setdefault(pmid, []).append(
+                         {
+                             "type": "exercise",
+-                            "id": ex.get("exercise_id", "unknown"),
+-                            "context": f"evidence={ev[:60]}",
++                            "id": exercise_id,
++                            "context": f"evidence={evidence[:60]}",
+                         }
+                     )
+         except Exception as e:
+@@ -158,6 +154,21 @@ class RetractionWatchdog:
+ 
+         return pmid_map
+ 
++    def _exercise_evidence(self) -> Dict[str, str]:
++        """exercise_id -> the registry row's evidence text (statement and PMIDs), from exercise_library."""
++        from app.models.exercise_library import ExerciseLibrary
++
++        rows = self.db.query(
++            ExerciseLibrary.exercise_id, ExerciseLibrary.evidence_source, ExerciseLibrary.evidence_pmids
++        ).all()
++        out: Dict[str, str] = {}
++        for exercise_id, source, pmids in rows:
++            parts = [str(source or "")] + [f"PMID: {p}" for p in (pmids or []) if str(p).strip()]
++            text = " ".join(part for part in parts if part)
++            if text:
++                out[str(exercise_id)] = text
++        return out
++
+     def _extract_pmids(self, text: str) -> Set[str]:
+         """Extract PMID numbers from text using multiple patterns."""
+         pmids = set()
+diff --git a/tests/features/plan_generation/infrastructure/test_fixture_targets_the_real_seeded_registry.py b/tests/features/plan_generation/infrastructure/test_fixture_targets_the_real_seeded_registry.py
+index 139c209..71580a5 100644
+--- a/tests/features/plan_generation/infrastructure/test_fixture_targets_the_real_seeded_registry.py
++++ b/tests/features/plan_generation/infrastructure/test_fixture_targets_the_real_seeded_registry.py
+@@ -15,9 +15,11 @@ bench pool, which returns its pool unconditionally and never actually reads
+ ``condition_keywords``.
+ 
+ This test feeds the fixture's real layer-1 answer to the REAL
+-``SqlExerciseRepo.pool_for`` over ALL 1,473 rows of the real 14 exercise
+-registries (not a hand-picked subset), loaded from the same source
+-``app/services/db_seeder.seed_exercises`` reads in production.
++``SqlExerciseRepo.pool_for`` over ALL 2,461 rows of the reviewed exercise
++registry (not a hand-picked subset), provisioned exactly as production
++provisions the database registry (``app.scripts.provision_canonical_registry``).
++S9c (2026-10-11): it read the 1,473 entries of the Python registries the host
++seeder copied in; those are deleted.
+ """
+ 
+ from __future__ import annotations
+@@ -37,11 +39,11 @@ from app.features.plan_generation.application.ports import LLMRequest
+ from app.features.plan_generation.infrastructure.exercise_repo import SqlExerciseRepo
+ from app.features.plan_generation.infrastructure.fixture_provider import FixtureLLMProvider
+ from app.models.exercise_library import ExerciseLibrary
+-from app.services.db_seeder import seed_exercises
++from app.scripts.provision_canonical_registry import provision
+ from tests.fixture_schema import copy_tables, sqlite_portable
+ 
+ # `ExerciseLibrary.equipment_materials` / `.exercise_tags` are PostgreSQL ARRAY
+-# columns SQLite cannot render, and `seed_exercises` never populates either.
++# columns SQLite cannot render, and the provisioner never populates either.
+ # The SQLite schema is therefore DERIVED from the model (RC-019): the shared
+ # builder copies `exercise_library` with every table it references by foreign
+ # key and renders the ARRAY columns of those copies as JSON. A hand-written
+@@ -67,7 +69,7 @@ def test_the_sqlite_registry_schema_is_the_model_schema():
+ 
+ @pytest.fixture
+ def repo():
+-    """A SqlExerciseRepo over all 1,473 real seeded rows (14 registries), on an
++    """A SqlExerciseRepo over all 2,461 reviewed registry rows, on an
+     isolated in-memory SQLite database of its own — never the shared
+     test_myrehab.db, and no product code changed to get there."""
+     engine = sa.create_engine(
+@@ -80,12 +82,12 @@ def repo():
+     )
+     _sqlite_registry_schema().create_all(engine)
+     db = sessionmaker(bind=engine)()
+-    seeded = seed_exercises(db)
+-    assert seeded == 1473, f"expected the real 14-registry seed (1473 rows), got {seeded}"
++    provisioned = provision(db, bootstrap_empty=True)
++    assert provisioned["created"] == 2461, provisioned
+     # The engine offers only reviewed rows (is_active AND approval_status = 'approved',
+-    # ExerciseLibrary.offerable); the seeder writes no status. This test is about
+-    # TARGETING the reviewed registry, so the seeded rows are approved, as review would.
+-    db.execute(sa.text("UPDATE exercise_library SET approval_status = 'approved'"))
++    # ExerciseLibrary.offerable); the provisioner quarantines them pending review. This test
++    # is about TARGETING the reviewed registry, so the rows are approved, as review would.
++    db.execute(sa.text("UPDATE exercise_library SET approval_status = 'approved', is_active = 1"))
+     db.commit()
+     try:
+         yield SqlExerciseRepo(db)
+@@ -135,7 +137,7 @@ def test_fixture_layer1_targeting_finds_rows_in_the_real_seeded_registry(repo):
+     )
+     assert pool, (
+         f"fixture layer-1 targeting {targeting} matched nothing in the real "
+-        "1,473-row seeded registry — every offline job would stop at "
++        "2,461-row reviewed registry — every offline job would stop at "
+         "CANDIDATE_TECHNICAL_FAILURE:REGISTRY_POOL_EMPTY after one call "
+         "(P4-T4 Concern 1)"
+     )
+diff --git a/tests/migrations/test_registry_bootstrap_postgres.py b/tests/migrations/test_registry_bootstrap_postgres.py
+index c10ca37..4bd9397 100644
+--- a/tests/migrations/test_registry_bootstrap_postgres.py
++++ b/tests/migrations/test_registry_bootstrap_postgres.py
+@@ -9,7 +9,6 @@ from sqlalchemy.orm import Session
+ from app.models.exercise_library import ExerciseLibrary
+ from app.scripts import import_exercise_registry_csv as importer
+ from app.scripts.provision_canonical_registry import inspect_readiness, provision, source_rows
+-from app.services.db_seeder import seed_exercises
+ from tests.migrations.test_schema_drift_gate import _PG_TEST_URL, _throwaway_migrated_db
+ 
+ pytestmark = pytest.mark.skipif(not _PG_TEST_URL, reason="requires isolated test PostgreSQL")
+@@ -28,7 +27,6 @@ def test_provision_seed_and_reimport_never_fabricate_or_revoke_approval(monkeypa
+                 result = provision(db, bootstrap_empty=True)
+                 db.commit()
+                 assert result["active_approved"] == 0 and result["quarantined"] == 2461
+-                assert seed_exercises(db) == 0
+                 assert (
+                     db.scalar(
+                         select(func.count())
+diff --git a/tests/unit/test_awaited_database_work_stays_off_the_event_loop.py b/tests/unit/test_awaited_database_work_stays_off_the_event_loop.py
+index 72f0f55..e475740 100644
+--- a/tests/unit/test_awaited_database_work_stays_off_the_event_loop.py
++++ b/tests/unit/test_awaited_database_work_stays_off_the_event_loop.py
+@@ -72,20 +72,15 @@ class _RecordingSession:
+ 
+ @pytest.mark.asyncio
+ async def test_the_retraction_scan_does_its_database_work_off_the_event_loop(monkeypatch):
+-    from app.services import registry_index
+     from app.services.rehab import retraction_watchdog
+ 
+     # Unit-only admission seam: retain pipeline threading coverage while real
+     # background source authority remains unsupported and tested separately.
+     monkeypatch.setattr(retraction_watchdog, "require_background_source_authority", lambda: None)
+ 
+-    # get_all_exercises's real shape: a dict keyed by exercise id. A list here
+-    # hid that the scan iterated the keys and never read exercise evidence.
+-    monkeypatch.setattr(
+-        registry_index,
+-        "get_all_exercises",
+-        lambda: {"ex-1": {"exercise_id": "ex-1", "evidence_source": "PMID: 12345678"}},
+-    )
++    # The database registry's evidence for one exercise, keyed by exercise id (S9c: the
++    # Python registries are deleted; a list once hid that no exercise evidence was read).
++    monkeypatch.setattr(RetractionWatchdog, "_exercise_evidence", lambda self: {"ex-1": "PMID: 12345678"})
+ 
+     async def one_retraction(self, pmids):
+         return {pmid: {"title": "Retracted: a trial"} for pmid in pmids}
+diff --git a/tests/unit/test_feature_flags_are_seeded_and_an_unverified_chain_is_an_error.py b/tests/unit/test_feature_flags_are_seeded_and_an_unverified_chain_is_an_error.py
+index a85a73a..0f1f272 100644
+--- a/tests/unit/test_feature_flags_are_seeded_and_an_unverified_chain_is_an_error.py
++++ b/tests/unit/test_feature_flags_are_seeded_and_an_unverified_chain_is_an_error.py
+@@ -31,7 +31,6 @@ class _Session:
+ def test_the_boot_seed_orchestrator_seeds_the_default_flags(monkeypatch):
+     seeded: list = []
+     for name in (
+-        "run_exercise_seeder",
+         "run_v61_seeds",
+         "run_db_seeder_extras",
+         "run_test_user_seed",
+@@ -48,7 +47,6 @@ def test_the_boot_seed_orchestrator_seeds_the_default_flags(monkeypatch):
+ 
+ def test_a_flag_seed_failure_fails_the_boot_seed(monkeypatch):
+     for name in (
+-        "run_exercise_seeder",
+         "run_v61_seeds",
+         "run_db_seeder_extras",
+         "run_test_user_seed",
+diff --git a/tests/unit/test_repair_truncated_instructions.py b/tests/unit/test_repair_truncated_instructions.py
+index 52ae870..8b96eb3 100644
+--- a/tests/unit/test_repair_truncated_instructions.py
++++ b/tests/unit/test_repair_truncated_instructions.py
+@@ -121,24 +121,6 @@ def test_completeness_rule(instructions, expected):
+     assert set(incomplete_translations(instructions)) == expected
+ 
+ 
+-def test_source_registry_carries_the_latest_reviewed_wording():
+-    """v1143 supersedes these repairs; the registry must carry the reviewed text, not v1142's."""
+-    from app.core.exercise_text_catalogue import reviewed_exercise_text
+-    from app.services.registries import get_all_registries
+-
+-    registry = get_all_registries()
+-    reviewed = reviewed_exercise_text()
+-    for eid in REPAIRS:
+-        instructions = registry.get(eid, {}).get("instructions") or {}
+-        latest = reviewed[eid]["instructions"]
+-        if "en" in instructions:
+-            assert instructions["en"] == latest["en"], eid
+-        if "ru" in instructions:
+-            assert instructions["ru"] == latest["ru"], eid
+-        if "uz" in instructions:
+-            assert instructions["uz"] == latest["uz-Latn"], eid
+-
+-
+ def test_repair_file_is_pinned():
+     import hashlib
+ 
+diff --git a/tests/unit/test_reviewed_exercise_text.py b/tests/unit/test_reviewed_exercise_text.py
+index 579df85..e67a1b4 100644
+--- a/tests/unit/test_reviewed_exercise_text.py
++++ b/tests/unit/test_reviewed_exercise_text.py
+@@ -52,13 +52,6 @@ RUSSIAN = russian_word_stems(
+ )
+ 
+ 
+-EXTENDED_NOT_SEEDED = {
+-    "PF_KEGEL_BASIC_001", "PF_KEGEL_QUICK_001", "PF_BRIDGE_PF_001", "PF_DIAPHRAGM_001",
+-    "AMP_PRONE_HIP_EXT_001", "AMP_SIT_STAND_001", "AMP_BALANCE_SINGLE_001", "AMP_RESIDUAL_DESENSIT_001",
+-    "DRV_REACTION_TIME_001", "DRV_VISUAL_SCAN_001",
+-}
+-
+-
+ def migration():
+     spec = importlib.util.spec_from_file_location(
+         "reviewed_text_migration", ROOT / "alembic/versions/v1143_reviewed_exercise_text.py"
+@@ -146,38 +139,6 @@ def test_registry_csv_names_are_the_reviewed_names_and_the_csv_is_pinned():
+         ), row["ExerciseID"]
+ 
+ 
+-def test_python_registries_carry_the_reviewed_text():
+-    """The seeder and the cache fallback read these; they must not hold older wording."""
+-    from app.services.registries import get_all_registries
+-
+-    from app.services.registry_index import get_all_exercises
+-
+-    registry = get_all_registries()
+-    covered = [eid for eid in registry if eid in REVIEWED]
+-    # The ten extended-specialty entries (pelvic floor, amputee, driving) are not
+-    # canonical exercises: the seeder's source does not carry them, so they never
+-    # reach exercise_library or a patient. Pin that, so one that starts being
+-    # seeded must join the reviewed catalogue first.
+-    uncovered = sorted(set(registry) - set(REVIEWED))
+-    assert uncovered == sorted(EXTENDED_NOT_SEEDED)
+-    assert not set(uncovered) & set(get_all_exercises())
+-    assert set(get_all_exercises()) <= set(REVIEWED)
+-    for eid in covered:
+-        entry, reviewed = registry[eid], REVIEWED[eid]
+-        name = reviewed["name"]
+-        assert entry["display_name"] == {
+-            "en": name["en"], "ru": name["ru"], "uz": name["uz-Latn"], "uz-Cyrl": name["uz-Cyrl"]
+-        }, eid
+-        if "instructions" in entry:
+-            i = reviewed["instructions"]
+-            assert entry["instructions"] == {
+-                "en": i["en"], "ru": i["ru"], "uz": i["uz-Latn"], "uz-Cyrl": i["uz-Cyrl"]
+-            }, eid
+-
+-
+-# -- migration v1143 --------------------------------------------------------------
+-
+-
+ @pytest.fixture
+ def connection():
+     engine = sa.create_engine("sqlite:///:memory:")
+diff --git a/tests/unit/test_scheduled_jobs_stay_off_the_event_loop.py b/tests/unit/test_scheduled_jobs_stay_off_the_event_loop.py
+index 1f7caba..e91608a 100644
+--- a/tests/unit/test_scheduled_jobs_stay_off_the_event_loop.py
++++ b/tests/unit/test_scheduled_jobs_stay_off_the_event_loop.py
+@@ -294,7 +294,6 @@ async def test_the_retraction_scan_holds_no_connection_across_ncbi(monkeypatch,
+     from sqlalchemy.orm import sessionmaker
+ 
+     from app.services import background_scheduler as bs
+-    from app.services import registry_index
+     from app.services.rehab.retraction_watchdog import RetractionWatchdog
+     from app.services.rehab import retraction_watchdog
+ 
+@@ -309,11 +308,8 @@ async def test_the_retraction_scan_holds_no_connection_across_ncbi(monkeypatch,
+         seen.append((private.pool.checkedout(), self.db.in_transaction()))
+         return {}
+ 
+-    monkeypatch.setattr(
+-        registry_index,
+-        "get_all_exercises",
+-        lambda: {"ex-1": {"exercise_id": "ex-1", "evidence_source": "PMID: 12345678"}},
+-    )
++    # The database registry's evidence for one exercise (S9c: the Python registries are deleted).
++    monkeypatch.setattr(RetractionWatchdog, "_exercise_evidence", lambda self: {"ex-1": "PMID: 12345678"})
+     monkeypatch.setattr(RetractionWatchdog, "_check_pubmed_retractions", ncbi)
+     factory = sessionmaker(bind=private, autoflush=False, expire_on_commit=False)
+     monkeypatch.setattr(bs, "SessionLocal", factory)

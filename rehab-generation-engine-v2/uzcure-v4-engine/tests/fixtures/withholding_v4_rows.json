@@ -1,0 +1,1575 @@
+[
+  {
+    "exercise_id": "ACL_BALANCE_SINGLE_001",
+    "canonical_name": "Single Leg Balance",
+    "display_name": {
+      "en": "Single Leg Balance",
+      "ru": "Баланс на одной ноге",
+      "uz": "Bir oyoqda muvozanat",
+      "uz-Cyrl": "Бир оёқда мувозанат",
+      "uz-Latn": "Bir oyoqda muvozanat"
+    },
+    "default_sets": "3",
+    "default_reps": "30-60 seconds",
+    "default_hold": "30",
+    "default_frequency": "2x daily",
+    "dosage_ranges": {
+      "sets_min": 1,
+      "sets_max": 3,
+      "reps_min": null,
+      "reps_max": null,
+      "hold_min": 20,
+      "hold_max": 30,
+      "rest_seconds_min": 30,
+      "rest_seconds_max": 60,
+      "rpe_max": 14,
+      "frequency": "2x daily",
+      "rest_seconds": 60
+    },
+    "version": 10,
+    "instructions": {
+      "en": "Stand beside a stable support on the prescribed leg, lifting the other foot. Keep your pelvis level and knee controlled. Use your hands whenever needed to prevent a fall. Begin on a firm surface; progress only when you can remain steady and your therapist permits it.",
+      "ru": "Встаньте возле устойчивой опоры на назначенную ногу, подняв другую стопу. Держите таз ровно и контролируйте колено. Пользуйтесь руками всякий раз, когда это нужно для предотвращения падения. Начните на твёрдой поверхности; усложняйте только при устойчивом равновесии и с разрешения специалиста.",
+      "uz-Latn": "Mustahkam tayanch yonida belgilangan oyoqda turib, boshqa panjani koʻtaring. Tosni tekis tuting va tizzani nazorat qiling. Yiqilmaslik uchun kerak boʻlganda qoʻllar bilan tayanchni ushlang. Qattiq yuzada boshlang; faqat barqaror tura olganingizda va mutaxassis ruxsat berganda murakkablashtiring.",
+      "uz-Cyrl": "Мустаҳкам таянч ёнида белгиланган оёқда туриб, бошқа панжани кўтаринг. Тосни текис тутинг ва тиззани назорат қилинг. Йиқилмаслик учун керак бўлганда қўллар билан таянчни ушланг. Қаттиқ юзада бошланг; фақат барқарор тура олганингизда ва мутахассис рухсат берганда мураккаблаштиринг."
+    },
+    "amount_requirement": null,
+    "clinical_profile": {
+      "safety": {
+        "localized": {
+          "en": {
+            "pain_rule": "Keep musculoskeletal discomfort <= 3-4/10 resolving within 24 hours; stop immediately for sharp joint, chest, or neurological symptoms.",
+            "stop_criteria": [
+              "Sharp mechanical joint catching, locking, giving way, or pain > 5/10 worsening across sets",
+              "New numbness, tingling, radiating leg/arm weakness, or saddle paresthesia",
+              "Acute joint swelling, warmth, or wound dehiscence after surgery"
+            ],
+            "precautions_summary": "Stay within clinician-cleared range of motion, monitor symptoms and balance closely, and stop immediately for sharp pain, dizziness, or neurological symptoms.",
+            "contraindications_summary": "Do NOT perform with unstable fracture, acute uncontrolled inflammation/infection, hemodynamic instability, or unapproved postoperative movement."
+          },
+          "ru": {
+            "pain_rule": "Не допускайте усиления боли выше 3-4/10; при острой суставной, грудной или неврологической симптоматике немедленно прекратите упражнение.",
+            "stop_criteria": [
+              "Резкая механическая боль, заклинивание, подкашивание сустава или боль > 5/10, усиливающаяся в подходах",
+              "Новое онемение, покалывание, нарастающая слабость конечности или парестезии в промежности",
+              "Острый отек, жар в суставе или расхождение послеоперационной раны"
+            ],
+            "precautions_summary": "Соблюдайте разрешенную врачом амплитуду движений, контролируйте симптомы и равновесие; немедленно прекратите при резкой боли, головокружении или неврологических признаках.",
+            "contraindications_summary": "Противопоказано (НЕ выполнять) при нестабильном переломе, остром неконтролируемом воспалении/инфекции, нестабильной гемодинамике или запрещенных послеоперационных движениях."
+          },
+          "uz-Cyrl": {
+            "pain_rule": "Оғриқ 3-4/10 дан ошмаслиги керак; ўткир бўғим, кўкрак ёки неврологик белгилар пайдо бўлса, машқни дарҳол тўхтатинг.",
+            "stop_criteria": [
+              "Бўғимда кескин қисилиш, қулфланиш, бўшашиш ёки ёндашувларда кучаювчи > 5/10 оғриқ",
+              "Янги увишиш, санчиш, қўл-оёқ кучсизланиши ёки чаноқ соҳасида сезги йўқолиши",
+              "Бўғимда ўткир шиш, қизиш ёки операция чокининг очилиши"
+            ],
+            "precautions_summary": "Шифокор рухсат берган ҳаракат доирасида қолинг, симптомлар ва мувозанатни кузатинг; кескин оғриқ, бош айланиши ёки неврологик белгиларда дарҳол тўхтатинг.",
+            "contraindications_summary": "Қарши кўрсатма (бажариш МУМКИН ЭМАС): беқарор синиш, ўткир назоратсиз яллиғланиш ёки инфекция, гемодинамик беқарорлик ёки рухсат этилмаган операциядан кейинги ҳаракатлар."
+          },
+          "uz-Latn": {
+            "pain_rule": "Ogʻriq 3-4/10 dan oshmasligi kerak; oʻtkir boʻgʻim, koʻkrak yoki nevrologik belgilar paydo boʻlsa, mashqni darhol toʻxtating.",
+            "stop_criteria": [
+              "Boʻgʻimda keskin qisilish, qulflanish, boʻshashish yoki yondashuvlarda kuchayuvchi > 5/10 ogʻriq",
+              "Yangi uvishish, sanchish, qoʻl-oyoq kuchsizlanishi yoki chanoq sohasida sezgi yoʻqolishi",
+              "Boʻgʻimda oʻtkir shish, qizish yoki operatsiya chokining ochilishi"
+            ],
+            "precautions_summary": "Shifokor ruxsat bergan harakat doirasida qoling, simptomlar va muvozanatni kuzating; keskin ogʻriq, bosh aylanishi yoki nevrologik belgilarda darhol toʻxtating.",
+            "contraindications_summary": "Qarshi koʻrsatma (bajarish MUMKIN EMAS): beqaror sinish, oʻtkir nazoratsiz yalligʻlanish yoki infeksiya, gemodinamik beqarorlik yoki ruxsat etilmagan operatsiyadan keyingi harakatlar."
+          }
+        },
+        "red_flags": [
+          "Sharp mechanical joint catching, locking, giving way, or pain > 5/10 worsening across sets",
+          "New numbness, tingling, radiating leg/arm weakness, or saddle paresthesia",
+          "Acute joint swelling, warmth, or wound dehiscence after surgery"
+        ],
+        "stop_criteria": [
+          "Sharp mechanical joint catching, locking, giving way, or pain > 5/10 worsening across sets",
+          "New numbness, tingling, radiating leg/arm weakness, or saddle paresthesia",
+          "Acute joint swelling, warmth, or wound dehiscence after surgery"
+        ],
+        "vital_sign_monitoring": "Pain NRS 0-10 before, during, and 24 hours post-session; monitor joint swelling/effusion",
+        "absolute_contraindications": [
+          "unstable_or_unhealed_fracture_at_loaded_segment",
+          "acute_septic_arthritis_or_active_joint_infection",
+          "cauda_equina_syndrome_or_progressive_motor_radiculopathy"
+        ],
+        "relative_contraindications": [
+          "postoperative_weight_bearing_or_rom_restriction_violated",
+          "acute_inflammatory_joint_flare_with_severe_effusion",
+          "severe_osteoporosis_with_high_axial_flexion_load"
+        ],
+        "clinician_clearance_required": false
+      },
+      "fitt_vp": {
+        "time": "30 seconds",
+        "type": "Balance / postural control / sensorimotor training",
+        "tempo": "Controlled postural stabilization with safe support nearby",
+        "volume": "3 sets x 30-60 seconds",
+        "frequency": "2x daily",
+        "intensity": {
+          "rpe_max": 14,
+          "heart_rate_target": "Not primary target unless aerobic conditioning",
+          "perceived_exertion": "Borg RPE <= 14/20 (controlled therapeutic effort)"
+        },
+        "progression": "Begin on a firm surface; progress only when you can remain steady and your therapist permits it.",
+        "context_profiles": [
+          {
+            "note": "Start at lower volume bound, monitor vitals/symptoms closely, prioritize form and safety.",
+            "reps": 5,
+            "sets": 1,
+            "context": "acute_or_early_postop_or_deconditioned",
+            "rpe_cap": 12,
+            "supervision": "clinician_or_caregiver_supervised",
+            "duration_min": null
+          },
+          {
+            "note": "Standard evidence-based FITT-VP target range.",
+            "reps": "5-10",
+            "sets": "1-3",
+            "context": "subacute_or_standard_rehabilitation",
+            "rpe_cap": 14,
+            "supervision": "independent_after_instruction",
+            "duration_min": null
+          },
+          {
+            "note": "Progress only after meeting objective progression criteria with zero 24h flare.",
+            "reps": 10,
+            "sets": 3,
+            "context": "chronic_maintenance_or_community",
+            "rpe_cap": 14,
+            "supervision": "independent_if_cleared",
+            "duration_min": null
+          }
+        ],
+        "dosage_descriptions": {
+          "en": "Frequency: 2x daily; Volume: 3 sets x 30-60 seconds (hold 30 s); Intensity: Controlled target intensity (Borg RPE <= 14/20).",
+          "ru": "Частота: 2 раз/день; Объем: 3 подх. x 30-60 с (удержание 30 с); Интенсивность: Контролируемая целевая интенсивность (Borg RPE <= 14/20).",
+          "uz-Latn": "Chastota: kuniga 2 marta; Hajm: 3 yondashuv x 30-60 s (ushlab turish 30 s); Intensivlik: Nazorat qilinadigan maqsadli intensivlik (Borg RPE <= 14/20).",
+          "uz-Cyrl": "Частота: кунига 2 марта; Ҳажм: 3 ёндашув x 30-60 с (ушлаб туриш 30 с); Интенсивлик: Назорат қилинадиган мақсадли интенсивлик (Borg RPE <= 14/20)."
+        },
+        "rest_between_reps_s": 10,
+        "rest_between_sets_s": 60
+      },
+      "applicability": {
+        "age_groups": [
+          "adult",
+          "older_adult"
+        ],
+        "supervision": "independent_after_instruction",
+        "setting_suitability": [
+          "clinic",
+          "home_after_clearance",
+          "tele_rehab"
+        ],
+        "functional_impairments": [
+          "balance_vestibular",
+          "KNEE"
+        ]
+      },
+      "identification": {
+        "modality": "balance_vestibular",
+        "subspecialty": "Musculoskeletal & Orthopedic Rehabilitation",
+        "target_region": "KNEE",
+        "functional_purpose": {
+          "en": "Improve targeted rehabilitation function through Single Leg Balance.",
+          "ru": "Улучшение целевых функциональных показателей с помощью упражнения «Баланс на одной ноге».",
+          "uz-Cyrl": "«Бир оёқда мувозанат» орқали мақсадли функционал тикланишни яхшилаш.",
+          "uz-Latn": "«Bir oyoqda muvozanat» orqali maqsadli funksional tiklanishni yaxshilash."
+        },
+        "therapeutic_objectives": {
+          "en": "Improve targeted rehabilitation function through Single Leg Balance.",
+          "ru": "Улучшение целевых функциональных показателей с помощью упражнения «Баланс на одной ноге».",
+          "uz-Cyrl": "«Бир оёқда мувозанат» орқали мақсадли функционал тикланишни яхшилаш.",
+          "uz-Latn": "«Bir oyoqda muvozanat» orqali maqsadli funksional tiklanishni yaxshilash."
+        }
+      },
+      "schema_version": "uzcure-clinical-profile/2.0",
+      "progression_regression": {
+        "equipment_free_option": true,
+        "localized_progression": {
+          "en": "Begin on a firm surface; progress only when you can remain steady and your therapist permits it.",
+          "ru": "Усложняйте, сужая площадь опоры, уменьшая поддержку руками, добавляя повороты головы или двойную задачу после уверенного удержания 30 с.",
+          "uz-Cyrl": "30 сония барқарор ва хавфсиз ушлаб турилгач, таянч майдонини торайтириш, қўл таянчини камайтириш, бош буриш ёки қўш вазифа қўшиш орқали мураккаблаштиринг.",
+          "uz-Latn": "30 soniya barqaror va xavfsiz ushlab turilgach, tayanch maydonini toraytirish, qoʻl tayanchini kamaytirish, bosh burish yoki qoʻsh vazifa qoʻshish orqali murakkablashtiring."
+        },
+        "objective_progression_criteria": "Begin on a firm surface; progress only when you can remain steady and your therapist permits it."
+      },
+      "structured_instructions": {
+        "en": {
+          "equipment": [
+            "No specialized equipment required (bodyweight only)"
+          ],
+          "execution": "Stand beside a stable support on the prescribed leg, lifting the other foot. Keep your pelvis level and knee controlled. Use your hands whenever needed to prevent a fall. Begin on a firm surface; progress only when you can remain steady and your therapist permits it.",
+          "patient_education": "This exercise targets balance_vestibular recovery safely when performed within your prescribed limits.",
+          "breathing_and_tempo": "Breathe smoothly without breath-holding (no Valsalva). Tempo: Controlled postural stabilization with safe support nearby.",
+          "compensatory_avoidance": "Maintain neutral alignment, avoid momentum or trunk/shoulder substitution, and stay within prescribed ROM.",
+          "caregiver_and_therapist_guidance": "Suitable for independent home practice after clinician demonstration and confirmation of pain-free execution and stopping rules."
+        },
+        "ru": {
+          "equipment": [
+            "Специальное оборудование не требуется (собственный вес)"
+          ],
+          "execution": "Встаньте возле устойчивой опоры на назначенную ногу, подняв другую стопу. Держите таз ровно и контролируйте колено. Пользуйтесь руками всякий раз, когда это нужно для предотвращения падения. Начните на твёрдой поверхности; усложняйте только при устойчивом равновесии и с разрешения специалиста.",
+          "patient_education": "Упражнение «Баланс на одной ноге» способствует безопасному восстановлению при соблюдении назначенной дозировки.",
+          "breathing_and_tempo": "Дышите ровно, не задерживайте дыхание (без пробы Вальсальвы). Выполняйте плавно и контролируемо.",
+          "compensatory_avoidance": "Сохраняйте правильную осанку, избегайте рывков и компенсаторных движений туловища.",
+          "caregiver_and_therapist_guidance": "Подходит для самостоятельного выполнения дома после обучения врачом/физиотерапевтом и проверки безболезненной техники."
+        },
+        "uz-Cyrl": {
+          "equipment": [
+            "Махсус жиҳоз талаб қилинмайди (фақат тана вазни)"
+          ],
+          "execution": "Мустаҳкам таянч ёнида белгиланган оёқда туриб, бошқа панжани кўтаринг. Тосни текис тутинг ва тиззани назорат қилинг. Йиқилмаслик учун керак бўлганда қўллар билан таянчни ушланг. Қаттиқ юзада бошланг; фақат барқарор тура олганингизда ва мутахассис рухсат берганда мураккаблаштиринг.",
+          "patient_education": "«Бир оёқда мувозанат» машқи белгиланган меъёрда бажарилганда хавфсиз тикланишга ёрдам беради.",
+          "breathing_and_tempo": "Нафасни ушлаб турмасдан бир текис нафас олинг (Вальсальва қилманг). Ҳаракатни секин ва назорат билан бажаринг.",
+          "compensatory_avoidance": "Тўғри қоматни сақланг, кескин силтаниш ва гавда компенсациясидан сақланинг.",
+          "caregiver_and_therapist_guidance": "Шифокор ёки физиотерапевт кўрсатмасидан ва оғриқсиз техника тасдиқланганидан сўнг уйда мустақил бажариш учун мос."
+        },
+        "uz-Latn": {
+          "equipment": [
+            "Maxsus jihoz talab qilinmaydi (faqat tana vazni)"
+          ],
+          "execution": "Mustahkam tayanch yonida belgilangan oyoqda turib, boshqa panjani koʻtaring. Tosni tekis tuting va tizzani nazorat qiling. Yiqilmaslik uchun kerak boʻlganda qoʻllar bilan tayanchni ushlang. Qattiq yuzada boshlang; faqat barqaror tura olganingizda va mutaxassis ruxsat berganda murakkablashtiring.",
+          "patient_education": "«Bir oyoqda muvozanat» mashqi belgilangan meʼyorda bajarilganda xavfsiz tiklanishga yordam beradi.",
+          "breathing_and_tempo": "Nafasni ushlab turmasdan bir tekis nafas oling (Valsalva qilmang). Harakatni sekin va nazorat bilan bajaring.",
+          "compensatory_avoidance": "Toʻgʻri qomatni saqlang, keskin siltanish va gavda kompensatsiyasidan saqlaning.",
+          "caregiver_and_therapist_guidance": "Shifokor yoki fizioterapevt koʻrsatmasidan va ogʻriqsiz texnika tasdiqlanganidan soʻng uyda mustaqil bajarish uchun mos."
+        }
+      },
+      "withheld_numeric_authority": {
+        "reps_vs_duration_scope": {
+          "status": "withheld_unit_scope_mismatch_duration_not_reps",
+          "source_paths": [
+            "default_reps",
+            "dosage_ranges.reps_min",
+            "dosage_ranges.reps_max"
+          ],
+          "default_reps_duration": "30-60 seconds",
+          "original_reps_min": 5,
+          "original_reps_max": 10
+        }
+      }
+    }
+  },
+  {
+    "exercise_id": "ACL_BIKE_001",
+    "canonical_name": "Stationary Bike",
+    "display_name": {
+      "en": "Stationary Bike",
+      "ru": "Велотренажёр",
+      "uz": "Velosiped trenajyori",
+      "uz-Cyrl": "Велосипед тренажёри",
+      "uz-Latn": "Velosiped trenajyori"
+    },
+    "default_sets": "1",
+    "default_reps": "10-20 minutes",
+    "default_hold": "0",
+    "default_frequency": "daily",
+    "dosage_ranges": {
+      "sets_min": 1,
+      "sets_max": 3,
+      "duration_min": 10,
+      "duration_max": 30,
+      "rest_seconds_min": null,
+      "rest_seconds_max": null,
+      "reps_min": null,
+      "reps_max": null,
+      "hold_max": 0,
+      "rpe_max": 14,
+      "frequency": "daily",
+      "rest_seconds": null,
+      "hold_min": 0
+    },
+    "version": 10,
+    "instructions": {
+      "en": "Use the seat height and resistance set for you. Pedal gently; if knee bending is insufficient for a full turn, move the pedals back and forth through the available range. Progress to full revolutions only without forcing the knee; approximately 110 degrees of bending may be needed.",
+      "ru": "Используйте установленные для вас высоту седла и сопротивление. Мягко крутите педали; если сгибания колена недостаточно для полного оборота, двигайте педали вперёд-назад в доступном диапазоне. Переходите к полным оборотам только без форсирования колена; может потребоваться около 110 градусов сгибания.",
+      "uz-Latn": "Sizga sozlangan oʻrindiq balandligi va qarshilikdan foydalaning. Pedalni yengil aylantiring; tizza toʻliq aylanish uchun yetarli bukilmasa, pedallarni mavjud oraliqda oldinga-orqaga harakatlantiring. Toʻliq aylanishga faqat tizzani zoʻrlamasdan oʻting; taxminan 110 daraja bukilish kerak boʻlishi mumkin.",
+      "uz-Cyrl": "Сизга созланган ўриндиқ баландлиги ва қаршиликдан фойдаланинг. Педални енгил айлантиринг; тизза тўлиқ айланиш учун етарли букилмаса, педалларни мавжуд оралиқда олдинга-орқага ҳаракатлантиринг. Тўлиқ айланишга фақат тиззани зўрламасдан ўтинг; тахминан 110 даража букилиш керак бўлиши мумкин."
+    },
+    "amount_requirement": null,
+    "clinical_profile": {
+      "safety": {
+        "localized": {
+          "en": {
+            "pain_rule": "Keep musculoskeletal discomfort <= 3-4/10 resolving within 24 hours; stop immediately for sharp joint, chest, or neurological symptoms.",
+            "stop_criteria": [
+              "Sharp mechanical joint catching, locking, giving way, or pain > 5/10 worsening across sets",
+              "New numbness, tingling, radiating leg/arm weakness, or saddle paresthesia",
+              "Acute joint swelling, warmth, or wound dehiscence after surgery"
+            ],
+            "precautions_summary": "Stay within clinician-cleared range of motion, monitor symptoms and balance closely, and stop immediately for sharp pain, dizziness, or neurological symptoms.",
+            "contraindications_summary": "Do NOT perform with unstable fracture, acute uncontrolled inflammation/infection, hemodynamic instability, or unapproved postoperative movement."
+          },
+          "ru": {
+            "pain_rule": "Не допускайте усиления боли выше 3-4/10; при острой суставной, грудной или неврологической симптоматике немедленно прекратите упражнение.",
+            "stop_criteria": [
+              "Резкая механическая боль, заклинивание, подкашивание сустава или боль > 5/10, усиливающаяся в подходах",
+              "Новое онемение, покалывание, нарастающая слабость конечности или парестезии в промежности",
+              "Острый отек, жар в суставе или расхождение послеоперационной раны"
+            ],
+            "precautions_summary": "Соблюдайте разрешенную врачом амплитуду движений, контролируйте симптомы и равновесие; немедленно прекратите при резкой боли, головокружении или неврологических признаках.",
+            "contraindications_summary": "Противопоказано (НЕ выполнять) при нестабильном переломе, остром неконтролируемом воспалении/инфекции, нестабильной гемодинамике или запрещенных послеоперационных движениях."
+          },
+          "uz-Cyrl": {
+            "pain_rule": "Оғриқ 3-4/10 дан ошмаслиги керак; ўткир бўғим, кўкрак ёки неврологик белгилар пайдо бўлса, машқни дарҳол тўхтатинг.",
+            "stop_criteria": [
+              "Бўғимда кескин қисилиш, қулфланиш, бўшашиш ёки ёндашувларда кучаювчи > 5/10 оғриқ",
+              "Янги увишиш, санчиш, қўл-оёқ кучсизланиши ёки чаноқ соҳасида сезги йўқолиши",
+              "Бўғимда ўткир шиш, қизиш ёки операция чокининг очилиши"
+            ],
+            "precautions_summary": "Шифокор рухсат берган ҳаракат доирасида қолинг, симптомлар ва мувозанатни кузатинг; кескин оғриқ, бош айланиши ёки неврологик белгиларда дарҳол тўхтатинг.",
+            "contraindications_summary": "Қарши кўрсатма (бажариш МУМКИН ЭМАС): беқарор синиш, ўткир назоратсиз яллиғланиш ёки инфекция, гемодинамик беқарорлик ёки рухсат этилмаган операциядан кейинги ҳаракатлар."
+          },
+          "uz-Latn": {
+            "pain_rule": "Ogʻriq 3-4/10 dan oshmasligi kerak; oʻtkir boʻgʻim, koʻkrak yoki nevrologik belgilar paydo boʻlsa, mashqni darhol toʻxtating.",
+            "stop_criteria": [
+              "Boʻgʻimda keskin qisilish, qulflanish, boʻshashish yoki yondashuvlarda kuchayuvchi > 5/10 ogʻriq",
+              "Yangi uvishish, sanchish, qoʻl-oyoq kuchsizlanishi yoki chanoq sohasida sezgi yoʻqolishi",
+              "Boʻgʻimda oʻtkir shish, qizish yoki operatsiya chokining ochilishi"
+            ],
+            "precautions_summary": "Shifokor ruxsat bergan harakat doirasida qoling, simptomlar va muvozanatni kuzating; keskin ogʻriq, bosh aylanishi yoki nevrologik belgilarda darhol toʻxtating.",
+            "contraindications_summary": "Qarshi koʻrsatma (bajarish MUMKIN EMAS): beqaror sinish, oʻtkir nazoratsiz yalligʻlanish yoki infeksiya, gemodinamik beqarorlik yoki ruxsat etilmagan operatsiyadan keyingi harakatlar."
+          }
+        },
+        "red_flags": [
+          "Sharp mechanical joint catching, locking, giving way, or pain > 5/10 worsening across sets",
+          "New numbness, tingling, radiating leg/arm weakness, or saddle paresthesia",
+          "Acute joint swelling, warmth, or wound dehiscence after surgery"
+        ],
+        "stop_criteria": [
+          "Sharp mechanical joint catching, locking, giving way, or pain > 5/10 worsening across sets",
+          "New numbness, tingling, radiating leg/arm weakness, or saddle paresthesia",
+          "Acute joint swelling, warmth, or wound dehiscence after surgery"
+        ],
+        "vital_sign_monitoring": "Pain NRS 0-10 before, during, and 24 hours post-session; monitor joint swelling/effusion",
+        "absolute_contraindications": [
+          "unstable_or_unhealed_fracture_at_loaded_segment",
+          "acute_septic_arthritis_or_active_joint_infection",
+          "cauda_equina_syndrome_or_progressive_motor_radiculopathy"
+        ],
+        "relative_contraindications": [
+          "postoperative_weight_bearing_or_rom_restriction_violated",
+          "acute_inflammatory_joint_flare_with_severe_effusion",
+          "severe_osteoporosis_with_high_axial_flexion_load"
+        ],
+        "clinician_clearance_required": false
+      },
+      "fitt_vp": {
+        "time": "10-30 min",
+        "type": "Aerobic / cardiorespiratory endurance",
+        "tempo": "Rhythmic steady cadence",
+        "volume": "1 sets x 10-20 minutes",
+        "frequency": "daily",
+        "intensity": {
+          "rpe_max": 14,
+          "heart_rate_target": "Not primary target unless aerobic conditioning",
+          "perceived_exertion": "Borg RPE <= 14/20 (controlled therapeutic effort)"
+        },
+        "progression": "Progress to full revolutions only without forcing the knee; approximately 110 degrees of bending may be needed.",
+        "context_profiles": [
+          {
+            "note": "Start at lower volume bound, monitor vitals/symptoms closely, prioritize form and safety.",
+            "reps": 5,
+            "sets": 1,
+            "context": "acute_or_early_postop_or_deconditioned",
+            "rpe_cap": 12,
+            "supervision": "clinician_or_caregiver_supervised",
+            "duration_min": 6
+          },
+          {
+            "note": "Standard evidence-based FITT-VP target range.",
+            "reps": "5-15",
+            "sets": "1-3",
+            "context": "subacute_or_standard_rehabilitation",
+            "rpe_cap": 14,
+            "supervision": "independent_after_instruction",
+            "duration_min": "10-30"
+          },
+          {
+            "note": "Progress only after meeting objective progression criteria with zero 24h flare.",
+            "reps": 15,
+            "sets": 3,
+            "context": "chronic_maintenance_or_community",
+            "rpe_cap": 14,
+            "supervision": "independent_if_cleared",
+            "duration_min": 30
+          }
+        ],
+        "dosage_descriptions": {
+          "en": "Frequency: daily; Volume: 1 sets x 10-20 minutes; Intensity: Controlled target intensity (Borg RPE <= 14/20).",
+          "ru": "Частота: ежедневно; Объем: 1 подх. x 10-20 мин; Интенсивность: Контролируемая целевая интенсивность (Borg RPE <= 14/20).",
+          "uz-Latn": "Chastota: har kuni; Hajm: 1 yondashuv x 10-20 daq; Intensivlik: Nazorat qilinadigan maqsadli intensivlik (Borg RPE <= 14/20).",
+          "uz-Cyrl": "Частота: ҳар куни; Ҳажм: 1 ёндашув x 10-20 дақ; Интенсивлик: Назорат қилинадиган мақсадли интенсивлик (Borg RPE <= 14/20)."
+        },
+        "rest_between_reps_s": 0,
+        "rest_between_sets_s": null
+      },
+      "applicability": {
+        "age_groups": [
+          "adult",
+          "older_adult"
+        ],
+        "supervision": "independent_after_instruction",
+        "setting_suitability": [
+          "clinic",
+          "home_after_clearance",
+          "tele_rehab"
+        ],
+        "functional_impairments": [
+          "aerobic",
+          "KNEE"
+        ]
+      },
+      "identification": {
+        "modality": "aerobic",
+        "subspecialty": "Musculoskeletal & Orthopedic Rehabilitation",
+        "target_region": "KNEE",
+        "functional_purpose": {
+          "en": "Improve targeted rehabilitation function through Stationary Bike.",
+          "ru": "Улучшение целевых функциональных показателей с помощью упражнения «Велотренажёр».",
+          "uz-Cyrl": "«Велосипед тренажёри» орқали мақсадли функционал тикланишни яхшилаш.",
+          "uz-Latn": "«Velosiped trenajyori» orqali maqsadli funksional tiklanishni yaxshilash."
+        },
+        "therapeutic_objectives": {
+          "en": "Improve targeted rehabilitation function through Stationary Bike.",
+          "ru": "Улучшение целевых функциональных показателей с помощью упражнения «Велотренажёр».",
+          "uz-Cyrl": "«Велосипед тренажёри» орқали мақсадли функционал тикланишни яхшилаш.",
+          "uz-Latn": "«Velosiped trenajyori» orqali maqsadli funksional tiklanishni yaxshilash."
+        }
+      },
+      "schema_version": "uzcure-clinical-profile/2.0",
+      "progression_regression": {
+        "equipment_free_option": false,
+        "localized_progression": {
+          "en": "Progress to full revolutions only without forcing the knee; approximately 110 degrees of bending may be needed.",
+          "ru": "Увеличивайте длительность на 2-5 минут в неделю прежде чем повышать скорость или сопротивление, сохраняя целевую нагрузку и стабильные показатели.",
+          "uz-Cyrl": "Тезлик ёки қаршиликни оширишдан олдин мақсадли RPE ва барқарор кўрсаткичларни сақлаган ҳолда давомийликни ҳафтасига 2-5 дақиқага оширинг.",
+          "uz-Latn": "Tezlik yoki qarshilikni oshirishdan oldin maqsadli RPE va barqaror koʻrsatkichlarni saqlagan holda davomiylikni haftasiga 2-5 daqiqaga oshiring."
+        },
+        "objective_progression_criteria": "Progress to full revolutions only without forcing the knee; approximately 110 degrees of bending may be needed."
+      },
+      "structured_instructions": {
+        "en": {
+          "equipment": [
+            "Stationary upright or recumbent ergometer"
+          ],
+          "execution": "Use the seat height and resistance set for you. Pedal gently; if knee bending is insufficient for a full turn, move the pedals back and forth through the available range. Progress to full revolutions only without forcing the knee; approximately 110 degrees of bending may be needed.",
+          "patient_education": "This exercise targets aerobic recovery safely when performed within your prescribed limits.",
+          "breathing_and_tempo": "Breathe smoothly without breath-holding (no Valsalva). Tempo: Rhythmic steady cadence.",
+          "compensatory_avoidance": "Maintain neutral alignment, avoid momentum or trunk/shoulder substitution, and stay within prescribed ROM.",
+          "caregiver_and_therapist_guidance": "Suitable for independent home practice after clinician demonstration and confirmation of pain-free execution and stopping rules."
+        },
+        "ru": {
+          "equipment": [
+            "Велотренажер (вертикальный или горизонтальный)"
+          ],
+          "execution": "Используйте установленные для вас высоту седла и сопротивление. Мягко крутите педали; если сгибания колена недостаточно для полного оборота, двигайте педали вперёд-назад в доступном диапазоне. Переходите к полным оборотам только без форсирования колена; может потребоваться около 110 градусов сгибания.",
+          "patient_education": "Упражнение «Велотренажёр» способствует безопасному восстановлению при соблюдении назначенной дозировки.",
+          "breathing_and_tempo": "Дышите ровно, не задерживайте дыхание (без пробы Вальсальвы). Выполняйте плавно и контролируемо.",
+          "compensatory_avoidance": "Сохраняйте правильную осанку, избегайте рывков и компенсаторных движений туловища.",
+          "caregiver_and_therapist_guidance": "Подходит для самостоятельного выполнения дома после обучения врачом/физиотерапевтом и проверки безболезненной техники."
+        },
+        "uz-Cyrl": {
+          "equipment": [
+            "Стационар ёки ётиқ велотренажёр"
+          ],
+          "execution": "Сизга созланган ўриндиқ баландлиги ва қаршиликдан фойдаланинг. Педални енгил айлантиринг; тизза тўлиқ айланиш учун етарли букилмаса, педалларни мавжуд оралиқда олдинга-орқага ҳаракатлантиринг. Тўлиқ айланишга фақат тиззани зўрламасдан ўтинг; тахминан 110 даража букилиш керак бўлиши мумкин.",
+          "patient_education": "«Велосипед тренажёри» машқи белгиланган меъёрда бажарилганда хавфсиз тикланишга ёрдам беради.",
+          "breathing_and_tempo": "Нафасни ушлаб турмасдан бир текис нафас олинг (Вальсальва қилманг). Ҳаракатни секин ва назорат билан бажаринг.",
+          "compensatory_avoidance": "Тўғри қоматни сақланг, кескин силтаниш ва гавда компенсациясидан сақланинг.",
+          "caregiver_and_therapist_guidance": "Шифокор ёки физиотерапевт кўрсатмасидан ва оғриқсиз техника тасдиқланганидан сўнг уйда мустақил бажариш учун мос."
+        },
+        "uz-Latn": {
+          "equipment": [
+            "Statsionar yoki yotiq velotrenajyor"
+          ],
+          "execution": "Sizga sozlangan oʻrindiq balandligi va qarshilikdan foydalaning. Pedalni yengil aylantiring; tizza toʻliq aylanish uchun yetarli bukilmasa, pedallarni mavjud oraliqda oldinga-orqaga harakatlantiring. Toʻliq aylanishga faqat tizzani zoʻrlamasdan oʻting; taxminan 110 daraja bukilish kerak boʻlishi mumkin.",
+          "patient_education": "«Velosiped trenajyori» mashqi belgilangan meʼyorda bajarilganda xavfsiz tiklanishga yordam beradi.",
+          "breathing_and_tempo": "Nafasni ushlab turmasdan bir tekis nafas oling (Valsalva qilmang). Harakatni sekin va nazorat bilan bajaring.",
+          "compensatory_avoidance": "Toʻgʻri qomatni saqlang, keskin siltanish va gavda kompensatsiyasidan saqlaning.",
+          "caregiver_and_therapist_guidance": "Shifokor yoki fizioterapevt koʻrsatmasidan va ogʻriqsiz texnika tasdiqlanganidan soʻng uyda mustaqil bajarish uchun mos."
+        }
+      },
+      "withheld_numeric_authority": {
+        "rest": {
+          "status": "withheld_rest_authority_conflict",
+          "source_paths": [
+            "dosage_ranges.rest_sec",
+            "dosage_ranges.rest_seconds",
+            "dosage_ranges.rest_seconds_min",
+            "dosage_ranges.rest_seconds_max",
+            "clinical_profile.fitt_vp.rest_between_sets_s"
+          ],
+          "original_rest_sec": null,
+          "original_rest_seconds": 55,
+          "original_rest_seconds_min": 60,
+          "original_rest_seconds_max": 180,
+          "reason": "rest_seconds_outside_rest_seconds_min_max_range"
+        },
+        "reps_vs_duration_scope": {
+          "status": "withheld_unit_scope_mismatch_duration_not_reps",
+          "source_paths": [
+            "default_reps",
+            "dosage_ranges.reps_min",
+            "dosage_ranges.reps_max"
+          ],
+          "default_reps_duration": "10-20 minutes",
+          "original_reps_min": 5,
+          "original_reps_max": 15
+        }
+      }
+    }
+  },
+  {
+    "exercise_id": "ACL_PATELLAR_MOB_001",
+    "canonical_name": "Patellar Mobilization",
+    "display_name": {
+      "en": "Gentle Kneecap Movement (Patellar Mobilization)",
+      "ru": "Мягкое смещение надколенника (мобилизация надколенника)",
+      "uz": "Tizza qopqogʻini ohista siljitish (patella mobilizatsiyasi)",
+      "uz-Cyrl": "Тизза қопқоғини оҳиста силжитиш (пателла мобилизацияси)",
+      "uz-Latn": "Tizza qopqogʻini ohista siljitish (patella mobilizatsiyasi)"
+    },
+    "default_sets": "1",
+    "default_reps": "30-50 each direction",
+    "default_hold": "0",
+    "default_frequency": "multiple times daily",
+    "dosage_ranges": {
+      "sets_min": 1,
+      "sets_max": 4,
+      "reps_min": 8,
+      "reps_max": 15,
+      "hold_min": 0,
+      "hold_max": 30,
+      "rest_seconds_min": null,
+      "rest_seconds_max": null,
+      "rpe_max": 14,
+      "frequency": "multiple times daily",
+      "rest_seconds": null
+    },
+    "version": 9,
+    "instructions": {
+      "en": "With the leg straight and thigh relaxed, gently guide the kneecap from side to side using the technique your therapist showed you. Move the kneecap rather than only the skin; never force against swelling. Do not perform over a patellar fracture or after patellar tendon repair without explicit surgical clearance.",
+      "ru": "Выпрямите ногу и расслабьте бедро. Мягко сдвигайте надколенник из стороны в сторону по показанной специалистом технике. Двигайте сам надколенник, а не только кожу; не преодолевайте отёк силой. Не выполняйте при переломе надколенника или после сшивания его сухожилия без прямого разрешения хирурга.",
+      "uz-Latn": "Oyoqni toʻgʻri tutib, son mushagini boʻshashtiring. Mutaxassis koʻrsatgan usulda tizza qopqogʻini yon tomonlarga yengil siljiting. Faqat terini emas, qopqoqning oʻzini siljiting; shish tufayli qarshilikni kuch bilan yengmang. Tizza qopqogʻi singanda yoki uning payi tikilgach jarrohning aniq ruxsatisiz bajarmang.",
+      "uz-Cyrl": "Оёқни тўғри тутиб, сон мушагини бўшаштиринг. Мутахассис кўрсатган усулда тизза қопқоғини ён томонларга енгил силжитинг. Фақат терини эмас, қопқоқнинг ўзини силжитинг; шиш туфайли қаршиликни куч билан енгманг. Тизза қопқоғи синганда ёки унинг пайи тикилгач жарроҳнинг аниқ рухсатисиз бажарманг."
+    },
+    "amount_requirement": null,
+    "clinical_profile": {
+      "safety": {
+        "localized": {
+          "en": {
+            "pain_rule": "Keep musculoskeletal discomfort <= 3-4/10 resolving within 24 hours; stop immediately for sharp joint, chest, or neurological symptoms.",
+            "stop_criteria": [
+              "Sharp mechanical joint catching, locking, giving way, or pain > 5/10 worsening across sets",
+              "New numbness, tingling, radiating leg/arm weakness, or saddle paresthesia",
+              "Acute joint swelling, warmth, or wound dehiscence after surgery"
+            ],
+            "precautions_summary": "Stay within clinician-cleared range of motion, monitor symptoms and balance closely, and stop immediately for sharp pain, dizziness, or neurological symptoms.",
+            "contraindications_summary": "Do NOT perform with unstable fracture, acute uncontrolled inflammation/infection, hemodynamic instability, or unapproved postoperative movement."
+          },
+          "ru": {
+            "pain_rule": "Не допускайте усиления боли выше 3-4/10; при острой суставной, грудной или неврологической симптоматике немедленно прекратите упражнение.",
+            "stop_criteria": [
+              "Резкая механическая боль, заклинивание, подкашивание сустава или боль > 5/10, усиливающаяся в подходах",
+              "Новое онемение, покалывание, нарастающая слабость конечности или парестезии в промежности",
+              "Острый отек, жар в суставе или расхождение послеоперационной раны"
+            ],
+            "precautions_summary": "Соблюдайте разрешенную врачом амплитуду движений, контролируйте симптомы и равновесие; немедленно прекратите при резкой боли, головокружении или неврологических признаках.",
+            "contraindications_summary": "Противопоказано (НЕ выполнять) при нестабильном переломе, остром неконтролируемом воспалении/инфекции, нестабильной гемодинамике или запрещенных послеоперационных движениях."
+          },
+          "uz-Cyrl": {
+            "pain_rule": "Оғриқ 3-4/10 дан ошмаслиги керак; ўткир бўғим, кўкрак ёки неврологик белгилар пайдо бўлса, машқни дарҳол тўхтатинг.",
+            "stop_criteria": [
+              "Бўғимда кескин қисилиш, қулфланиш, бўшашиш ёки ёндашувларда кучаювчи > 5/10 оғриқ",
+              "Янги увишиш, санчиш, қўл-оёқ кучсизланиши ёки чаноқ соҳасида сезги йўқолиши",
+              "Бўғимда ўткир шиш, қизиш ёки операция чокининг очилиши"
+            ],
+            "precautions_summary": "Шифокор рухсат берган ҳаракат доирасида қолинг, симптомлар ва мувозанатни кузатинг; кескин оғриқ, бош айланиши ёки неврологик белгиларда дарҳол тўхтатинг.",
+            "contraindications_summary": "Қарши кўрсатма (бажариш МУМКИН ЭМАС): беқарор синиш, ўткир назоратсиз яллиғланиш ёки инфекция, гемодинамик беқарорлик ёки рухсат этилмаган операциядан кейинги ҳаракатлар."
+          },
+          "uz-Latn": {
+            "pain_rule": "Ogʻriq 3-4/10 dan oshmasligi kerak; oʻtkir boʻgʻim, koʻkrak yoki nevrologik belgilar paydo boʻlsa, mashqni darhol toʻxtating.",
+            "stop_criteria": [
+              "Boʻgʻimda keskin qisilish, qulflanish, boʻshashish yoki yondashuvlarda kuchayuvchi > 5/10 ogʻriq",
+              "Yangi uvishish, sanchish, qoʻl-oyoq kuchsizlanishi yoki chanoq sohasida sezgi yoʻqolishi",
+              "Boʻgʻimda oʻtkir shish, qizish yoki operatsiya chokining ochilishi"
+            ],
+            "precautions_summary": "Shifokor ruxsat bergan harakat doirasida qoling, simptomlar va muvozanatni kuzating; keskin ogʻriq, bosh aylanishi yoki nevrologik belgilarda darhol toʻxtating.",
+            "contraindications_summary": "Qarshi koʻrsatma (bajarish MUMKIN EMAS): beqaror sinish, oʻtkir nazoratsiz yalligʻlanish yoki infeksiya, gemodinamik beqarorlik yoki ruxsat etilmagan operatsiyadan keyingi harakatlar."
+          }
+        },
+        "red_flags": [
+          "Sharp mechanical joint catching, locking, giving way, or pain > 5/10 worsening across sets",
+          "New numbness, tingling, radiating leg/arm weakness, or saddle paresthesia",
+          "Acute joint swelling, warmth, or wound dehiscence after surgery"
+        ],
+        "stop_criteria": [
+          "Sharp mechanical joint catching, locking, giving way, or pain > 5/10 worsening across sets",
+          "New numbness, tingling, radiating leg/arm weakness, or saddle paresthesia",
+          "Acute joint swelling, warmth, or wound dehiscence after surgery"
+        ],
+        "vital_sign_monitoring": "Pain NRS 0-10 before, during, and 24 hours post-session; monitor joint swelling/effusion",
+        "absolute_contraindications": [
+          "unstable_or_unhealed_fracture_at_loaded_segment",
+          "acute_septic_arthritis_or_active_joint_infection",
+          "cauda_equina_syndrome_or_progressive_motor_radiculopathy"
+        ],
+        "relative_contraindications": [
+          "postoperative_weight_bearing_or_rom_restriction_violated",
+          "acute_inflammatory_joint_flare_with_severe_effusion",
+          "severe_osteoporosis_with_high_axial_flexion_load"
+        ],
+        "clinician_clearance_required": false
+      },
+      "fitt_vp": {
+        "time": "0 seconds",
+        "type": "Range-of-motion / flexibility / tissue mobilization",
+        "tempo": "Slow smooth glide to mild stretch tension, steady breathing",
+        "volume": "1 sets x 30-50 each direction",
+        "frequency": "multiple times daily",
+        "intensity": {
+          "rpe_max": 14,
+          "heart_rate_target": "Not primary target unless aerobic conditioning",
+          "perceived_exertion": "Borg RPE <= 14/20 (controlled therapeutic effort)"
+        },
+        "progression": "Advance range of motion gradually within pain-free tolerance as end-range stiffness decreases without next-day joint irritation.",
+        "context_profiles": [
+          {
+            "note": "Start at lower volume bound, monitor vitals/symptoms closely, prioritize form and safety.",
+            "reps": 8,
+            "sets": 2,
+            "context": "acute_or_early_postop_or_deconditioned",
+            "rpe_cap": 12,
+            "supervision": "clinician_or_caregiver_supervised",
+            "duration_min": null
+          },
+          {
+            "note": "Standard evidence-based FITT-VP target range.",
+            "reps": "8-15",
+            "sets": "2-4",
+            "context": "subacute_or_standard_rehabilitation",
+            "rpe_cap": 14,
+            "supervision": "independent_after_instruction",
+            "duration_min": null
+          },
+          {
+            "note": "Progress only after meeting objective progression criteria with zero 24h flare.",
+            "reps": 15,
+            "sets": 4,
+            "context": "chronic_maintenance_or_community",
+            "rpe_cap": 14,
+            "supervision": "independent_if_cleared",
+            "duration_min": null
+          }
+        ],
+        "dosage_descriptions": {
+          "en": "Frequency: multiple times daily; Volume: 1 sets x 30-50 each direction; Intensity: Controlled target intensity (Borg RPE <= 14/20).",
+          "ru": "Частота: по индивидуальной схеме клинициста; Объем: 1 подх. x 30-50; Интенсивность: Контролируемая целевая интенсивность (Borg RPE <= 14/20).",
+          "uz-Latn": "Chastota: klinitsist belgilagan tartibda; Hajm: 1 yondashuv x 30-50; Intensivlik: Nazorat qilinadigan maqsadli intensivlik (Borg RPE <= 14/20).",
+          "uz-Cyrl": "Частота: клиницист белгилаган тартибда; Ҳажм: 1 ёндашув x 30-50; Интенсивлик: Назорат қилинадиган мақсадли интенсивлик (Borg RPE <= 14/20)."
+        },
+        "rest_between_reps_s": 5,
+        "rest_between_sets_s": null
+      },
+      "applicability": {
+        "age_groups": [
+          "adult",
+          "older_adult"
+        ],
+        "supervision": "independent_after_instruction",
+        "setting_suitability": [
+          "clinic",
+          "home_after_clearance",
+          "tele_rehab"
+        ],
+        "functional_impairments": [
+          "mobility_stretch",
+          "KNEE"
+        ]
+      },
+      "identification": {
+        "modality": "mobility_stretch",
+        "subspecialty": "Musculoskeletal & Orthopedic Rehabilitation",
+        "target_region": "KNEE",
+        "functional_purpose": {
+          "en": "Improve targeted rehabilitation function through Gentle Kneecap Movement (Patellar Mobilization).",
+          "ru": "Улучшение целевых функциональных показателей с помощью упражнения «Мягкое смещение надколенника (мобилизация надколенника)».",
+          "uz-Cyrl": "«Тизза қопқоғини оҳиста силжитиш (пателла мобилизацияси)» орқали мақсадли функционал тикланишни яхшилаш.",
+          "uz-Latn": "«Tizza qopqogʻini ohista siljitish (patella mobilizatsiyasi)» orqali maqsadli funksional tiklanishni yaxshilash."
+        },
+        "therapeutic_objectives": {
+          "en": "Improve targeted rehabilitation function through Gentle Kneecap Movement (Patellar Mobilization).",
+          "ru": "Улучшение целевых функциональных показателей с помощью упражнения «Мягкое смещение надколенника (мобилизация надколенника)».",
+          "uz-Cyrl": "«Тизза қопқоғини оҳиста силжитиш (пателла мобилизацияси)» орқали мақсадли функционал тикланишни яхшилаш.",
+          "uz-Latn": "«Tizza qopqogʻini ohista siljitish (patella mobilizatsiyasi)» orqali maqsadli funksional tiklanishni yaxshilash."
+        }
+      },
+      "schema_version": "uzcure-clinical-profile/2.0",
+      "progression_regression": {
+        "equipment_free_option": true,
+        "localized_progression": {
+          "en": "Advance range of motion gradually within pain-free tolerance as end-range stiffness decreases without next-day joint irritation.",
+          "ru": "Постепенно увеличивайте амплитуду в безболезненных пределах по мере снижения скованности без раздражения сустава на следующий день.",
+          "uz-Cyrl": "Эртаси куни бўғим безовталанишисиз қотиш камайгани сари оғриқсиз чегарада ҳаракат ҳажмини босқичма-босқич оширинг.",
+          "uz-Latn": "Ertasi kuni boʻgʻim bezovtalanishisiz qotish kamaygani sari ogʻriqsiz chegarada harakat hajmini bosqichma-bosqich oshiring."
+        },
+        "objective_progression_criteria": "Advance range of motion gradually within pain-free tolerance as end-range stiffness decreases without next-day joint irritation."
+      },
+      "structured_instructions": {
+        "en": {
+          "equipment": [
+            "No specialized equipment required (bodyweight only)"
+          ],
+          "execution": "With the leg straight and thigh relaxed, gently guide the kneecap from side to side using the technique your therapist showed you. Move the kneecap rather than only the skin; never force against swelling. Do not perform over a patellar fracture or after patellar tendon repair without explicit surgical clearance.",
+          "patient_education": "This exercise targets mobility_stretch recovery safely when performed within your prescribed limits.",
+          "breathing_and_tempo": "Breathe smoothly without breath-holding (no Valsalva). Tempo: Slow smooth glide to mild stretch tension, steady breathing.",
+          "compensatory_avoidance": "Maintain neutral alignment, avoid momentum or trunk/shoulder substitution, and stay within prescribed ROM.",
+          "caregiver_and_therapist_guidance": "Suitable for independent home practice after clinician demonstration and confirmation of pain-free execution and stopping rules."
+        },
+        "ru": {
+          "equipment": [
+            "Специальное оборудование не требуется (собственный вес)"
+          ],
+          "execution": "Выпрямите ногу и расслабьте бедро. Мягко сдвигайте надколенник из стороны в сторону по показанной специалистом технике. Двигайте сам надколенник, а не только кожу; не преодолевайте отёк силой. Не выполняйте при переломе надколенника или после сшивания его сухожилия без прямого разрешения хирурга.",
+          "patient_education": "Упражнение «Мягкое смещение надколенника (мобилизация надколенника)» способствует безопасному восстановлению при соблюдении назначенной дозировки.",
+          "breathing_and_tempo": "Дышите ровно, не задерживайте дыхание (без пробы Вальсальвы). Выполняйте плавно и контролируемо.",
+          "compensatory_avoidance": "Сохраняйте правильную осанку, избегайте рывков и компенсаторных движений туловища.",
+          "caregiver_and_therapist_guidance": "Подходит для самостоятельного выполнения дома после обучения врачом/физиотерапевтом и проверки безболезненной техники."
+        },
+        "uz-Cyrl": {
+          "equipment": [
+            "Махсус жиҳоз талаб қилинмайди (фақат тана вазни)"
+          ],
+          "execution": "Оёқни тўғри тутиб, сон мушагини бўшаштиринг. Мутахассис кўрсатган усулда тизза қопқоғини ён томонларга енгил силжитинг. Фақат терини эмас, қопқоқнинг ўзини силжитинг; шиш туфайли қаршиликни куч билан енгманг. Тизза қопқоғи синганда ёки унинг пайи тикилгач жарроҳнинг аниқ рухсатисиз бажарманг.",
+          "patient_education": "«Тизза қопқоғини оҳиста силжитиш (пателла мобилизацияси)» машқи белгиланган меъёрда бажарилганда хавфсиз тикланишга ёрдам беради.",
+          "breathing_and_tempo": "Нафасни ушлаб турмасдан бир текис нафас олинг (Вальсальва қилманг). Ҳаракатни секин ва назорат билан бажаринг.",
+          "compensatory_avoidance": "Тўғри қоматни сақланг, кескин силтаниш ва гавда компенсациясидан сақланинг.",
+          "caregiver_and_therapist_guidance": "Шифокор ёки физиотерапевт кўрсатмасидан ва оғриқсиз техника тасдиқланганидан сўнг уйда мустақил бажариш учун мос."
+        },
+        "uz-Latn": {
+          "equipment": [
+            "Maxsus jihoz talab qilinmaydi (faqat tana vazni)"
+          ],
+          "execution": "Oyoqni toʻgʻri tutib, son mushagini boʻshashtiring. Mutaxassis koʻrsatgan usulda tizza qopqogʻini yon tomonlarga yengil siljiting. Faqat terini emas, qopqoqning oʻzini siljiting; shish tufayli qarshilikni kuch bilan yengmang. Tizza qopqogʻi singanda yoki uning payi tikilgach jarrohning aniq ruxsatisiz bajarmang.",
+          "patient_education": "«Tizza qopqogʻini ohista siljitish (patella mobilizatsiyasi)» mashqi belgilangan meʼyorda bajarilganda xavfsiz tiklanishga yordam beradi.",
+          "breathing_and_tempo": "Nafasni ushlab turmasdan bir tekis nafas oling (Valsalva qilmang). Harakatni sekin va nazorat bilan bajaring.",
+          "compensatory_avoidance": "Toʻgʻri qomatni saqlang, keskin siltanish va gavda kompensatsiyasidan saqlaning.",
+          "caregiver_and_therapist_guidance": "Shifokor yoki fizioterapevt koʻrsatmasidan va ogʻriqsiz texnika tasdiqlanganidan soʻng uyda mustaqil bajarish uchun mos."
+        }
+      },
+      "withheld_numeric_authority": {
+        "rest": {
+          "status": "withheld_rest_authority_conflict",
+          "source_paths": [
+            "dosage_ranges.rest_sec",
+            "dosage_ranges.rest_seconds",
+            "dosage_ranges.rest_seconds_min",
+            "dosage_ranges.rest_seconds_max",
+            "clinical_profile.fitt_vp.rest_between_sets_s"
+          ],
+          "original_rest_sec": null,
+          "original_rest_seconds": 60,
+          "original_rest_seconds_min": 15,
+          "original_rest_seconds_max": 30,
+          "reason": "rest_seconds_outside_rest_seconds_min_max_range"
+        },
+        "frequency_localization": {
+          "status": "withheld_unparsed_complex_frequency_prose",
+          "source_paths": [
+            "default_frequency",
+            "clinical_profile.fitt_vp.dosage_descriptions"
+          ],
+          "original_default_frequency": "multiple times daily"
+        }
+      }
+    }
+  },
+  {
+    "exercise_id": "NEONINFA_001",
+    "canonical_name": "Neonatal Positioning in Flexion",
+    "display_name": {
+      "en": "Positioning a Newborn with Arms and Legs Gently Bent",
+      "ru": "Укладка новорождённого с мягко согнутыми руками и ногами",
+      "uz": "Yangi tugʻilgan chaqaloqni qoʻl-oyoqlari muloyim bukilgan holatda joylashtirish",
+      "uz-Cyrl": "Янги туғилган чақалоқни қўл-оёқлари мулойим букилган ҳолатда жойлаштириш",
+      "uz-Latn": "Yangi tugʻilgan chaqaloqni qoʻl-oyoqlari muloyim bukilgan holatda joylashtirish"
+    },
+    "default_sets": "1-3",
+    "default_reps": "5-15",
+    "default_hold": "15-30 seconds",
+    "default_frequency": "1-2x/day, 5-7x/week",
+    "dosage_ranges": {
+      "sets_min": 1,
+      "sets_max": 3,
+      "reps_min": 5,
+      "reps_max": 15,
+      "hold_min": 15,
+      "hold_max": 30,
+      "rest_seconds_min": null,
+      "rest_seconds_max": null,
+      "rpe_max": null,
+      "frequency": "1-2x/day, 5-7x/week",
+      "rest_seconds": null
+    },
+    "version": 4,
+    "instructions": {
+      "en": "On the neonatal team's instruction, support the baby's head and trunk while gently bringing the arms and legs toward a comfortable tucked midline position. Leave room for spontaneous movement and keep the face and breathing unobstructed. Staff must check lines, skin and stability. Stop for color or breathing changes. For home sleep, use the back on a firm flat clear surface, without positioning aids.",
+      "ru": "По указанию неонатальной команды поддерживайте голову и туловище, мягко приближая руки и ноги к удобному согнутому положению по средней линии. Оставляйте место для спонтанных движений, не закрывайте лицо и дыхание. Персонал должен проверять линии, кожу и стабильность. При изменении цвета или дыхания остановитесь. Дома для сна — на спине, на твёрдой ровной свободной поверхности без позиционеров.",
+      "uz-Latn": "Neonatal jamoa koʻrsatmasida bosh va gavdani tutib, qoʻl-oyoqlarni qulay bukilgan oʻrta holatga muloyim yaqinlashtiring. Erkin harakatga joy qoldiring, yuz va nafasni toʻsmang. Xodimlar naychalar, teri va barqarorlikni tekshirsin. Rang yoki nafas oʻzgarsa toʻxtang. Uyda uyqu uchun bolani pozitsiyalovchi vositasiz, qattiq tekis boʻsh yuzaga chalqancha yotqizing.",
+      "uz-Cyrl": "Неонатал жамоа кўрсатмасида бош ва гавдани тутиб, қўл-оёқларни қулай букилган ўрта ҳолатга мулойим яқинлаштиринг. Эркин ҳаракатга жой қолдиринг, юз ва нафасни тўсманг. Ходимлар найчалар, тери ва барқарорликни текширсин. Ранг ёки нафас ўзгарса тўхтанг. Уйда уйқу учун болани позицияловчи воситасиз, қаттиқ текис бўш юзага чалқанча ётқизинг."
+    },
+    "amount_requirement": null,
+    "clinical_profile": {
+      "safety": {
+        "localized": {
+          "en": {
+            "pain_rule": "Keep musculoskeletal discomfort <= 3-4/10 resolving within 24 hours; stop immediately for sharp joint, chest, or neurological symptoms.",
+            "stop_criteria": [
+              "Acute joint/growth-plate pain, limping, or child distress/crying from pain",
+              "Cyanosis, severe tachypnea, wheezing, or seizure activity",
+              "Loss of head/trunk safety control or skin breakdown under orthoses"
+            ],
+            "precautions_summary": "Perform ONLY while infant is awake under continuous caregiver/clinician observation; monitor behavioral stress cues, skin color, and breathing.",
+            "contraindications_summary": "Do NOT perform during apnea/bradycardia episodes, acute respiratory distress, unhealed post-surgical instability, or unattended prone sleep."
+          },
+          "ru": {
+            "pain_rule": "Не допускайте усиления боли выше 3-4/10; при острой суставной, грудной или неврологической симптоматике немедленно прекратите упражнение.",
+            "stop_criteria": [
+              "Острая боль в суставе или зоне роста, хромота или болевой дистресс у ребенка",
+              "Цианоз, выраженное тахипноэ, свистящее дыхание или судороги",
+              "Потеря контроля головы/туловища или повреждение кожи под ортезом"
+            ],
+            "precautions_summary": "Выполняйте ТОЛЬКО во время бодрствования ребенка под непрерывным наблюдением родителя/специалиста; отслеживайте признаки дистресса, цвет кожи и дыхание.",
+            "contraindications_summary": "Противопоказано (НЕ выполнять) при эпизодах апноэ/брадикардии, остром респираторном дистрессе, послеоперационной нестабильности или сне на животе без присмотра."
+          },
+          "uz-Cyrl": {
+            "pain_rule": "Оғриқ 3-4/10 дан ошмаслиги керак; ўткир бўғим, кўкрак ёки неврологик белгилар пайдо бўлса, машқни дарҳол тўхтатинг.",
+            "stop_criteria": [
+              "Бўғим ёки ўсиш зонасида ўткир оғриқ, оқсоқланиш ёки болада оғриқдан безовталик",
+              "Цианоз, кучли нафас тезлашиши, хириллаш ёки тутқаноқ хуружи",
+              "Бош/гавда назорати йўқолиши ёки ортез остида тери шикастланиши"
+            ],
+            "precautions_summary": "Фақат чақалоқ уйғоқ пайтда ота-она ёки мутахассиснинг узлуксиз назорати остида бажаринг; стресс белгилари, тери ранги ва нафасини кузатинг.",
+            "contraindications_summary": "Қарши кўрсатма (бажариш МУМКИН ЭМАС): апноэ/брадикардия хуружлари, ўткир нафас бузилиши, операциядан кейинги беқарорлик ёки назоратсиз қоринда ухлаш."
+          },
+          "uz-Latn": {
+            "pain_rule": "Ogʻriq 3-4/10 dan oshmasligi kerak; oʻtkir boʻgʻim, koʻkrak yoki nevrologik belgilar paydo boʻlsa, mashqni darhol toʻxtating.",
+            "stop_criteria": [
+              "Boʻgʻim yoki oʻsish zonasida oʻtkir ogʻriq, oqsoqlanish yoki bolada ogʻriqdan bezovtalik",
+              "Sianoz, kuchli nafas tezlashishi, xirillash yoki tutqanoq xuruji",
+              "Bosh/gavda nazorati yoʻqolishi yoki ortez ostida teri shikastlanishi"
+            ],
+            "precautions_summary": "Faqat chaqaloq uygʻoq paytda ota-ona yoki mutaxassisning uzluksiz nazorati ostida bajaring; stress belgilari, teri rangi va nafasini kuzating.",
+            "contraindications_summary": "Qarshi koʻrsatma (bajarish MUMKIN EMAS): apnoe/bradikardiya xurujlari, oʻtkir nafas buzilishi, operatsiyadan keyingi beqarorlik yoki nazoratsiz qorinda uxlash."
+          }
+        },
+        "red_flags": [
+          "Acute joint/growth-plate pain, limping, or child distress/crying from pain",
+          "Cyanosis, severe tachypnea, wheezing, or seizure activity",
+          "Loss of head/trunk safety control or skin breakdown under orthoses"
+        ],
+        "stop_criteria": [
+          "Acute joint/growth-plate pain, limping, or child distress/crying from pain",
+          "Cyanosis, severe tachypnea, wheezing, or seizure activity",
+          "Loss of head/trunk safety control or skin breakdown under orthoses"
+        ],
+        "vital_sign_monitoring": "Age-appropriate HR, respiratory effort, fatigue, play engagement, growth-plate pain check",
+        "absolute_contraindications": [
+          "apnea_bradycardia_desaturation_episodes_or_unstable_nicu_physiology",
+          "unsupervised_prone_sleeping_tummy_time_only_while_awake_and_supervised"
+        ],
+        "relative_contraindications": [
+          "severe_gastroesophageal_reflux_wait_30_min_after_feeding_before_prone_play"
+        ],
+        "clinician_clearance_required": false
+      },
+      "fitt_vp": {
+        "time": "15-30 seconds",
+        "type": "Range-of-motion / flexibility / tissue mobilization",
+        "tempo": "Slow smooth glide to mild stretch tension, steady breathing",
+        "volume": "1-3 sets x 5-15",
+        "frequency": "1-2x/day, 5-7x/week",
+        "intensity": {
+          "perceived_exertion": "Caregiver/clinician behavioral and physiological observation (calm awake state, feeding/respiratory comfort; no self-reported adult exertion scale; individual vital-sign limits per pediatric clinician)",
+          "heart_rate_target": "Age-appropriate resting physiological stability per pediatric care team (no adult HRR target)",
+          "rpe_max": null
+        },
+        "progression": "Advance range of motion gradually within pain-free tolerance as end-range stiffness decreases without next-day joint irritation.",
+        "context_profiles": [
+          {
+            "note": "Start at lower volume bound, monitor vitals/symptoms closely, prioritize form and safety.",
+            "reps": 5,
+            "sets": 1,
+            "context": "acute_or_early_postop_or_deconditioned",
+            "rpe_cap": null,
+            "supervision": "parent_or_clinician_awake_supervision",
+            "duration_min": null
+          },
+          {
+            "note": "Standard evidence-based FITT-VP target range.",
+            "reps": "5-15",
+            "sets": "1-3",
+            "context": "subacute_or_standard_rehabilitation",
+            "rpe_cap": null,
+            "supervision": "parent_or_clinician_awake_supervision",
+            "duration_min": null
+          }
+        ],
+        "dosage_descriptions": {
+          "en": "Frequency: 1-2x/day, 5-7x/week; Volume: 1-3 sets x 5-15 (hold 15-30 s); Intensity: Caregiver/clinician behavioral & physiological tolerance (no self-reported adult exertion scale).",
+          "ru": "Частота: 1-2 раз/день, 5-7 раз/нед; Объем: 1-3 подх. x 5-15 (удержание 15-30 с); Интенсивность: По поведенческой и физиологической переносимости под контролем специалиста (без взрослой шкалы Борга).",
+          "uz-Latn": "Chastota: kuniga 1-2 marta, haftasiga 5-7 marta; Hajm: 1-3 yondashuv x 5-15 (ushlab turish 15-30 s); Intensivlik: Mutaxassis va parvarishlovchi kuzatuvi ostida xulq-atvor va fiziologik bardoshlilik boʻyicha (kattalar Borg shkalasisiz).",
+          "uz-Cyrl": "Частота: кунига 1-2 марта, ҳафтасига 5-7 марта; Ҳажм: 1-3 ёндашув x 5-15 (ушлаб туриш 15-30 с); Интенсивлик: Мутахассис ва парваришловчи кузатуви остида хулқ-атвор ва физиологик бардошлилик бўйича (катталар Борг шкаласисиз)."
+        },
+        "rest_between_reps_s": 5,
+        "rest_between_sets_s": null
+      },
+      "applicability": {
+        "age_groups": [
+          "neonatal",
+          "infant"
+        ],
+        "supervision": "direct_parent_and_pediatric_specialist_supervision",
+        "setting_suitability": [
+          "clinic",
+          "home_after_clearance",
+          "tele_rehab"
+        ],
+        "functional_impairments": [
+          "developmental",
+          "FULL_BODY"
+        ]
+      },
+      "identification": {
+        "modality": "mobility_stretch",
+        "subspecialty": "Neonatal & Infant Early Intervention (WHO / AAP)",
+        "target_region": "FULL_BODY",
+        "functional_purpose": {
+          "en": "Improve targeted rehabilitation function through Positioning a Newborn with Arms and Legs Gently Bent.",
+          "ru": "Улучшение целевых функциональных показателей с помощью упражнения «Укладка новорождённого с мягко согнутыми руками и ногами».",
+          "uz-Cyrl": "«Янги туғилган чақалоқни қўл-оёқлари мулойим букилган ҳолатда жойлаштириш» орқали мақсадли функционал тикланишни яхшилаш.",
+          "uz-Latn": "«Yangi tugʻilgan chaqaloqni qoʻl-oyoqlari muloyim bukilgan holatda joylashtirish» orqali maqsadli funksional tiklanishni yaxshilash."
+        },
+        "therapeutic_objectives": {
+          "en": "Improve targeted rehabilitation function through Positioning a Newborn with Arms and Legs Gently Bent.",
+          "ru": "Улучшение целевых функциональных показателей с помощью упражнения «Укладка новорождённого с мягко согнутыми руками и ногами».",
+          "uz-Cyrl": "«Янги туғилган чақалоқни қўл-оёқлари мулойим букилган ҳолатда жойлаштириш» орқали мақсадли функционал тикланишни яхшилаш.",
+          "uz-Latn": "«Yangi tugʻilgan chaqaloqni qoʻl-oyoqlari muloyim bukilgan holatda joylashtirish» orqali maqsadli funksional tiklanishni yaxshilash."
+        }
+      },
+      "schema_version": "uzcure-clinical-profile/2.0",
+      "progression_regression": {
+        "equipment_free_option": true,
+        "localized_progression": {
+          "en": "Advance range of motion gradually within pain-free tolerance as end-range stiffness decreases without next-day joint irritation.",
+          "ru": "Постепенно увеличивайте амплитуду в безболезненных пределах по мере снижения скованности без раздражения сустава на следующий день.",
+          "uz-Cyrl": "Эртаси куни бўғим безовталанишисиз қотиш камайгани сари оғриқсиз чегарада ҳаракат ҳажмини босқичма-босқич оширинг.",
+          "uz-Latn": "Ertasi kuni boʻgʻim bezovtalanishisiz qotish kamaygani sari ogʻriqsiz chegarada harakat hajmini bosqichma-bosqich oshiring."
+        },
+        "objective_progression_criteria": "Advance range of motion gradually within pain-free tolerance as end-range stiffness decreases without next-day joint irritation."
+      },
+      "structured_instructions": {
+        "en": {
+          "equipment": [
+            "No specialized equipment required (bodyweight only)"
+          ],
+          "execution": "On the neonatal team's instruction, support the baby's head and trunk while gently bringing the arms and legs toward a comfortable tucked midline position. Leave room for spontaneous movement and keep the face and breathing unobstructed. Staff must check lines, skin and stability. Stop for color or breathing changes. For home sleep, use the back on a firm flat clear surface, without positioning aids.",
+          "patient_education": "This exercise targets developmental recovery safely when performed within your prescribed limits.",
+          "breathing_and_tempo": "Breathe smoothly without breath-holding (no Valsalva). Tempo: Slow smooth glide to mild stretch tension, steady breathing.",
+          "compensatory_avoidance": "Maintain neutral alignment, avoid momentum or trunk/shoulder substitution, and stay within prescribed ROM.",
+          "caregiver_and_therapist_guidance": "Performed only under direct clinician supervision with continuous monitoring of vitals, lines/airway, and safety stop criteria."
+        },
+        "ru": {
+          "equipment": [
+            "Специальное оборудование не требуется (собственный вес)"
+          ],
+          "execution": "По указанию неонатальной команды поддерживайте голову и туловище, мягко приближая руки и ноги к удобному согнутому положению по средней линии. Оставляйте место для спонтанных движений, не закрывайте лицо и дыхание. Персонал должен проверять линии, кожу и стабильность. При изменении цвета или дыхания остановитесь. Дома для сна — на спине, на твёрдой ровной свободной поверхности без позиционеров.",
+          "patient_education": "Упражнение «Укладка новорождённого с мягко согнутыми руками и ногами» способствует безопасному восстановлению при соблюдении назначенной дозировки.",
+          "breathing_and_tempo": "Дышите ровно, не задерживайте дыхание (без пробы Вальсальвы). Выполняйте плавно и контролируемо.",
+          "compensatory_avoidance": "Сохраняйте правильную осанку, избегайте рывков и компенсаторных движений туловища.",
+          "caregiver_and_therapist_guidance": "Выполняется только под непосредственным наблюдением клинициста с постоянным контролем жизненных показателей и критериев остановки."
+        },
+        "uz-Cyrl": {
+          "equipment": [
+            "Махсус жиҳоз талаб қилинмайди (фақат тана вазни)"
+          ],
+          "execution": "Неонатал жамоа кўрсатмасида бош ва гавдани тутиб, қўл-оёқларни қулай букилган ўрта ҳолатга мулойим яқинлаштиринг. Эркин ҳаракатга жой қолдиринг, юз ва нафасни тўсманг. Ходимлар найчалар, тери ва барқарорликни текширсин. Ранг ёки нафас ўзгарса тўхтанг. Уйда уйқу учун болани позицияловчи воситасиз, қаттиқ текис бўш юзага чалқанча ётқизинг.",
+          "patient_education": "«Янги туғилган чақалоқни қўл-оёқлари мулойим букилган ҳолатда жойлаштириш» машқи белгиланган меъёрда бажарилганда хавфсиз тикланишга ёрдам беради.",
+          "breathing_and_tempo": "Нафасни ушлаб турмасдан бир текис нафас олинг (Вальсальва қилманг). Ҳаракатни секин ва назорат билан бажаринг.",
+          "compensatory_avoidance": "Тўғри қоматни сақланг, кескин силтаниш ва гавда компенсациясидан сақланинг.",
+          "caregiver_and_therapist_guidance": "Фақат клиницистнинг бевосита назорати остида, ҳаётий кўрсаткичлар ва тўхтатиш мезонларини доимий кузатиб бориш билан бажарилади."
+        },
+        "uz-Latn": {
+          "equipment": [
+            "Maxsus jihoz talab qilinmaydi (faqat tana vazni)"
+          ],
+          "execution": "Neonatal jamoa koʻrsatmasida bosh va gavdani tutib, qoʻl-oyoqlarni qulay bukilgan oʻrta holatga muloyim yaqinlashtiring. Erkin harakatga joy qoldiring, yuz va nafasni toʻsmang. Xodimlar naychalar, teri va barqarorlikni tekshirsin. Rang yoki nafas oʻzgarsa toʻxtang. Uyda uyqu uchun bolani pozitsiyalovchi vositasiz, qattiq tekis boʻsh yuzaga chalqancha yotqizing.",
+          "patient_education": "«Yangi tugʻilgan chaqaloqni qoʻl-oyoqlari muloyim bukilgan holatda joylashtirish» mashqi belgilangan meʼyorda bajarilganda xavfsiz tiklanishga yordam beradi.",
+          "breathing_and_tempo": "Nafasni ushlab turmasdan bir tekis nafas oling (Valsalva qilmang). Harakatni sekin va nazorat bilan bajaring.",
+          "compensatory_avoidance": "Toʻgʻri qomatni saqlang, keskin siltanish va gavda kompensatsiyasidan saqlaning.",
+          "caregiver_and_therapist_guidance": "Faqat klinitsistning bevosita nazorati ostida, hayotiy koʻrsatkichlar va toʻxtatish mezonlarini doimiy kuzatib borish bilan bajariladi."
+        }
+      },
+      "withheld_numeric_authority": {
+        "rest": {
+          "status": "withheld_rest_authority_conflict",
+          "source_paths": [
+            "dosage_ranges.rest_sec",
+            "dosage_ranges.rest_seconds",
+            "dosage_ranges.rest_seconds_min",
+            "dosage_ranges.rest_seconds_max",
+            "clinical_profile.fitt_vp.rest_between_sets_s"
+          ],
+          "original_rest_sec": null,
+          "original_rest_seconds": 120,
+          "original_rest_seconds_min": 15,
+          "original_rest_seconds_max": 30,
+          "reason": "rest_seconds_outside_rest_seconds_min_max_range"
+        },
+        "infant_rpe": {
+          "status": "withheld_inapplicable_infant_self_rating",
+          "source_paths": [
+            "dosage_ranges.rpe_max"
+          ],
+          "original_dosage_ranges_rpe": {
+            "rpe_max": 11
+          }
+        }
+      }
+    }
+  },
+  {
+    "exercise_id": "PAINV3_006",
+    "canonical_name": "Sleep Routine Optimization for Pain",
+    "display_name": {
+      "en": "Sleep Routine Optimization for Pain",
+      "ru": "Оптимизация режима сна при боли",
+      "uz": "Ogʻriqda uyqu tartibini optimallashtirish",
+      "uz-Cyrl": "Оғриқда уйқу тартибини оптималлаштириш",
+      "uz-Latn": "Ogʻriqda uyqu tartibini optimallashtirish"
+    },
+    "default_sets": null,
+    "default_reps": null,
+    "default_hold": null,
+    "default_frequency": "Daily or 5x/week",
+    "dosage_ranges": {
+      "duration_min": 10,
+      "duration_max": 20,
+      "rest_seconds_min": null,
+      "rest_seconds_max": null,
+      "rpe_max": null,
+      "frequency": "Daily or 5x/week",
+      "rest_seconds": null
+    },
+    "version": 4,
+    "instructions": {
+      "en": "Choose a regular bedtime and waking time and build a quiet, relaxing routine before bed. Keep a record of sleep and pain to identify patterns. Discuss persistent sleep problems with your clinician instead of repeatedly changing medicines yourself. Adapt the routine to your agreed fatigue-management plan if you also have ME/CFS.",
+      "ru": "Выберите постоянное время отхода ко сну и подъёма и спокойный расслабляющий ритуал перед сном. Записывайте сон и боль для выявления закономерностей. При стойких нарушениях сна обсудите их с врачом, а не меняйте лекарства самостоятельно раз за разом. При сопутствующем ME/CFS согласуйте режим с вашим планом управления утомляемостью.",
+      "uz-Latn": "Uyquga yotish va uygʻonish uchun muntazam vaqt tanlab, yotishdan oldin tinch, boʻshashtiruvchi tartib yarating. Qonuniyatlarni aniqlash uchun uyqu va ogʻriqni yozib boring. Dorilarni oʻzingiz qayta-qayta oʻzgartirish oʻrniga davomli uyqu muammosini shifokor bilan muhokama qiling. ME/CFS ham boʻlsa, tartibni kelishilgan charchoqni boshqarish rejangizga moslang.",
+      "uz-Cyrl": "Уйқуга ётиш ва уйғониш учун мунтазам вақт танлаб, ётишдан олдин тинч, бўшаштирувчи тартиб яратинг. Қонуниятларни аниқлаш учун уйқу ва оғриқни ёзиб боринг. Дориларни ўзингиз қайта-қайта ўзгартириш ўрнига давомли уйқу муаммосини шифокор билан муҳокама қилинг. ME/CFS ҳам бўлса, тартибни келишилган чарчоқни бошқариш режангизга мосланг."
+    },
+    "amount_requirement": null,
+    "clinical_profile": {
+      "safety": {
+        "localized": {
+          "en": {
+            "pain_rule": "Keep musculoskeletal discomfort <= 3-4/10 resolving within 24 hours; stop immediately for sharp joint, chest, or neurological symptoms.",
+            "stop_criteria": [
+              "New neurological deficit (numbness, foot drop, bowel/bladder changes)",
+              "Acute traumatic injury pain distinct from baseline chronic pain",
+              "Severe autonomic distress, dizziness, or post-exertional crash in ME/CFS"
+            ],
+            "precautions_summary": "Stay within clinician-cleared range of motion, monitor symptoms and balance closely, and stop immediately for sharp pain, dizziness, or neurological symptoms.",
+            "contraindications_summary": "Do NOT perform with unstable fracture, acute uncontrolled inflammation/infection, hemodynamic instability, or unapproved postoperative movement."
+          },
+          "ru": {
+            "pain_rule": "Не допускайте усиления боли выше 3-4/10; при острой суставной, грудной или неврологической симптоматике немедленно прекратите упражнение.",
+            "stop_criteria": [
+              "Новый неврологический дефицит (онемение, свисание стопы, нарушение тазовых функций)",
+              "Острая травматическая боль, отличающаяся от привычной хронической боли",
+              "Выраженная вегетативная реакция, головокружение или постнагрузочное истощение при СХУ"
+            ],
+            "precautions_summary": "Соблюдайте разрешенную врачом амплитуду движений, контролируйте симптомы и равновесие; немедленно прекратите при резкой боли, головокружении или неврологических признаках.",
+            "contraindications_summary": "Противопоказано (НЕ выполнять) при нестабильном переломе, остром неконтролируемом воспалении/инфекции, нестабильной гемодинамике или запрещенных послеоперационных движениях."
+          },
+          "uz-Cyrl": {
+            "pain_rule": "Оғриқ 3-4/10 дан ошмаслиги керак; ўткир бўғим, кўкрак ёки неврологик белгилар пайдо бўлса, машқни дарҳол тўхтатинг.",
+            "stop_criteria": [
+              "Янги неврологик дефицит (увишиш, товон осилиб қолиши, чаноқ аъзолари бузилиши)",
+              "Одатдаги сурункали оғриқдан фарқли ўткир травматик оғриқ",
+              "Кучли вегетатив реакция, бош айланиши ёки юкламадан кейинги кескин ҳолсизланиш"
+            ],
+            "precautions_summary": "Шифокор рухсат берган ҳаракат доирасида қолинг, симптомлар ва мувозанатни кузатинг; кескин оғриқ, бош айланиши ёки неврологик белгиларда дарҳол тўхтатинг.",
+            "contraindications_summary": "Қарши кўрсатма (бажариш МУМКИН ЭМАС): беқарор синиш, ўткир назоратсиз яллиғланиш ёки инфекция, гемодинамик беқарорлик ёки рухсат этилмаган операциядан кейинги ҳаракатлар."
+          },
+          "uz-Latn": {
+            "pain_rule": "Ogʻriq 3-4/10 dan oshmasligi kerak; oʻtkir boʻgʻim, koʻkrak yoki nevrologik belgilar paydo boʻlsa, mashqni darhol toʻxtating.",
+            "stop_criteria": [
+              "Yangi nevrologik defitsit (uvishish, tovon osilib qolishi, chanoq aʼzolari buzilishi)",
+              "Odatdagi surunkali ogʻriqdan farqli oʻtkir travmatik ogʻriq",
+              "Kuchli vegetativ reaksiya, bosh aylanishi yoki yuklamadan keyingi keskin holsizlanish"
+            ],
+            "precautions_summary": "Shifokor ruxsat bergan harakat doirasida qoling, simptomlar va muvozanatni kuzating; keskin ogʻriq, bosh aylanishi yoki nevrologik belgilarda darhol toʻxtating.",
+            "contraindications_summary": "Qarshi koʻrsatma (bajarish MUMKIN EMAS): beqaror sinish, oʻtkir nazoratsiz yalligʻlanish yoki infeksiya, gemodinamik beqarorlik yoki ruxsat etilmagan operatsiyadan keyingi harakatlar."
+          }
+        },
+        "red_flags": [
+          "New neurological deficit (numbness, foot drop, bowel/bladder changes)",
+          "Acute traumatic injury pain distinct from baseline chronic pain",
+          "Severe autonomic distress, dizziness, or post-exertional crash in ME/CFS"
+        ],
+        "stop_criteria": [
+          "New neurological deficit (numbness, foot drop, bowel/bladder changes)",
+          "Acute traumatic injury pain distinct from baseline chronic pain",
+          "Severe autonomic distress, dizziness, or post-exertional crash in ME/CFS"
+        ],
+        "vital_sign_monitoring": "Baseline vs 24h pain NRS, flare tracking, sleep quality, pacing quota compliance",
+        "absolute_contraindications": [
+          "uninvestigated_red_flag_pain_malignancy_infection_fracture_cauda_equina",
+          "acute_neurological_deficit_requiring_urgent_evaluation"
+        ],
+        "relative_contraindications": [
+          "boom_bust_overexertion_exceeding_established_pacing_baseline",
+          "severe_post_exertional_malaise_in_me_cfs_requiring_energy_envelope_pacing"
+        ],
+        "clinician_clearance_required": false
+      },
+      "fitt_vp": {
+        "time": "10-20 min",
+        "type": "Behavioral sleep hygiene & routine optimization (non-resistance)",
+        "tempo": "Self-paced daily routine (no resistance tempo)",
+        "volume": null,
+        "frequency": "Daily or 5x/week",
+        "intensity": {
+          "perceived_exertion": "Symptom-guided energy envelope (no resistance Borg RPE target)",
+          "heart_rate_target": "Not applicable to behavioral planning / sleep hygiene",
+          "rpe_max": null
+        },
+        "progression": "Symptom-contingent energy management (pacing) ONLY (NICE NG206 §§1.11.6–1.11.8, 1.11.13–1.11.14; CDC ME/CFS): stay within your individual energy envelope and do NOT use fixed incremental quotas or GET. Monitor for delayed post-exertional malaise (PEM; commonly emerging 12–48 h after exertion, though onset and recovery vary); any activity adjustment must be individually agreed with your ME/CFS clinician within stable symptom limits, and reduced immediately if delayed symptoms worsen.",
+        "context_profiles": [
+          {
+            "note": "Start at lower volume bound, monitor vitals/symptoms closely, prioritize form and safety.",
+            "reps": null,
+            "sets": null,
+            "context": "acute_or_early_postop_or_deconditioned",
+            "rpe_cap": null,
+            "supervision": "clinician_or_caregiver_supervised",
+            "duration_min": 6
+          },
+          {
+            "note": "Standard evidence-based FITT-VP target range.",
+            "reps": null,
+            "sets": null,
+            "context": "subacute_or_standard_rehabilitation",
+            "rpe_cap": null,
+            "supervision": "therapist_coached_time_contingent_home_program",
+            "duration_min": "10-20"
+          },
+          {
+            "note": "Progress only after meeting objective progression criteria with zero 24h flare.",
+            "reps": null,
+            "sets": null,
+            "context": "chronic_maintenance_or_community",
+            "rpe_cap": null,
+            "supervision": "independent_if_cleared",
+            "duration_min": 20
+          }
+        ],
+        "dosage_descriptions": {
+          "en": "Frequency: Daily or 5x/week; Volume: clinician-directed; Intensity: Symptom-guided behavioral self-management (no resistance exertion target).",
+          "ru": "Частота: ежедневно или 5 раз/нед; Объем: по назначению клинициста; Интенсивность: Симптом-ориентированный поведенческий режим (без силовой шкалы нагрузки).",
+          "uz-Latn": "Chastota: har kuni yoki haftasiga 5 marta; Hajm: klinitsist tavsiyasiga koʻra; Intensivlik: Simptomga yoʻnaltirilgan xulq-atvor rejimi (kuch yuklamasi shkalasisiz).",
+          "uz-Cyrl": "Частота: ҳар куни ёки ҳафтасига 5 марта; Ҳажм: клиницист тавсиясига кўра; Интенсивлик: Симптомга йўналтирилган хулқ-атвор режими (куч юкламаси шкаласисиз)."
+        },
+        "rest_between_reps_s": 0,
+        "rest_between_sets_s": null
+      },
+      "applicability": {
+        "age_groups": [
+          "adult",
+          "older_adult"
+        ],
+        "supervision": "therapist_coached_time_contingent_home_program",
+        "setting_suitability": [
+          "clinic",
+          "home_after_clearance",
+          "tele_rehab"
+        ],
+        "functional_impairments": [
+          "PAIN REHAB",
+          "MULTI"
+        ]
+      },
+      "identification": {
+        "modality": "cognitive_pacing",
+        "subspecialty": "Chronic Pain & Graded Activity Rehabilitation (NICE NG193 / Cochrane)",
+        "target_region": "MULTI",
+        "functional_purpose": {
+          "en": "Improve targeted rehabilitation function through Sleep Routine Optimization for Pain.",
+          "ru": "Улучшение целевых функциональных показателей с помощью упражнения «Оптимизация режима сна при боли».",
+          "uz-Cyrl": "«Оғриқда уйқу тартибини оптималлаштириш» орқали мақсадли функционал тикланишни яхшилаш.",
+          "uz-Latn": "«Ogʻriqda uyqu tartibini optimallashtirish» orqali maqsadli funksional tiklanishni yaxshilash."
+        },
+        "therapeutic_objectives": {
+          "en": "Improve targeted rehabilitation function through Sleep Routine Optimization for Pain.",
+          "ru": "Улучшение целевых функциональных показателей с помощью упражнения «Оптимизация режима сна при боли».",
+          "uz-Cyrl": "«Оғриқда уйқу тартибини оптималлаштириш» орқали мақсадли функционал тикланишни яхшилаш.",
+          "uz-Latn": "«Ogʻriqda uyqu tartibini optimallashtirish» orqali maqsadli funksional tiklanishni yaxshilash."
+        }
+      },
+      "schema_version": "uzcure-clinical-profile/2.0",
+      "progression_regression": {
+        "equipment_free_option": true,
+        "localized_progression": {
+          "en": "Symptom-contingent energy management (pacing) ONLY (NICE NG206 §§1.11.6–1.11.8, 1.11.13–1.11.14; CDC ME/CFS): stay within your individual energy envelope and do NOT use fixed incremental quotas or GET. Monitor for delayed post-exertional malaise (PEM; commonly emerging 12–48 h after exertion, though onset and recovery vary); any activity adjustment must be individually agreed with your ME/CFS clinician within stable symptom limits, and reduced immediately if delayed symptoms worsen.",
+          "ru": "ТОЛЬКО симптом-зависимое управление энергией (пейсинг) (NICE NG206 §§1.11.6–1.11.8, 1.11.13–1.11.14; CDC ME/CFS): оставайтесь в пределах индивидуального запаса энергии и НЕ применяйте фиксированные ступенчатые квоты (GET). Отслеживайте отсроченное постнагрузочное ухудшение (PEM; обычно проявляется через 12–48 ч, но сроки варьируются); любые корректировки согласуются индивидуально с врачом и немедленно снижаются при ухудшении симптомов.",
+          "uz-Latn": "FAQAT simptomga asoslangan energiya boshqaruvi (peysing) (NICE NG206 §§1.11.6–1.11.8, 1.11.13–1.11.14; CDC ME/CFS): individual energiya chegarasida qoling va qatʼiy bosqichma-bosqich kvotalardan (GET) foydalanmang. Kechikkan post-nagruzka zoʻrayishini (PEM; odatda 12–48 soatda namoyon boʻladi, ammo muddatlar farqlanadi) kuzating; har qanday oʻzgarish mutaxassis bilan individual kelishiladi va simptomlar kuchaysa darhol kamaytiriladi.",
+          "uz-Cyrl": "ФАҚАТ симптомга асосланган энергия бошқаруви (пейсинг) (NICE NG206 §§1.11.6–1.11.8, 1.11.13–1.11.14; CDC ME/CFS): индивидуал энергия чегарасида қолинг ва қатъий босқичма-босқич квоталардан (GET) фойдаланманг. Кечиккан пост-нагрузка зўрайишини (PEM; одатда 12–48 соатда намоён бўлади, аммо муддатлар фарқланади) кузатинг; ҳар қандай ўзгариш мутахассис билан индивидуал келишилади ва симптомлар кучайса дарҳол камайтирилади."
+        },
+        "objective_progression_criteria": "Symptom-contingent energy management (pacing) ONLY (NICE NG206 §§1.11.6–1.11.8, 1.11.13–1.11.14; CDC ME/CFS): stay within your individual energy envelope and do NOT use fixed incremental quotas or GET. Monitor for delayed post-exertional malaise (PEM; commonly emerging 12–48 h after exertion, though onset and recovery vary); any activity adjustment must be individually agreed with your ME/CFS clinician within stable symptom limits, and reduced immediately if delayed symptoms worsen."
+      },
+      "structured_instructions": {
+        "en": {
+          "equipment": [
+            "No specialized equipment required (bodyweight only)"
+          ],
+          "execution": "Choose a regular bedtime and waking time and build a quiet, relaxing routine before bed. Keep a record of sleep and pain to identify patterns. Discuss persistent sleep problems with your clinician instead of repeatedly changing medicines yourself. Adapt the routine to your agreed fatigue-management plan if you also have ME/CFS.",
+          "patient_education": "This exercise targets PAIN REHAB recovery safely when performed within your prescribed limits.",
+          "breathing_and_tempo": "Breathe smoothly without breath-holding (no Valsalva). Tempo: Unrushed, paced with scheduled rest breaks.",
+          "compensatory_avoidance": "Maintain neutral alignment, avoid momentum or trunk/shoulder substitution, and stay within prescribed ROM.",
+          "caregiver_and_therapist_guidance": "Initiate under physiotherapist or specialist supervision to verify technique and safety before transitioning to caregiver-assisted or home practice."
+        },
+        "ru": {
+          "equipment": [
+            "Специальное оборудование не требуется (собственный вес)"
+          ],
+          "execution": "Выберите постоянное время отхода ко сну и подъёма и спокойный расслабляющий ритуал перед сном. Записывайте сон и боль для выявления закономерностей. При стойких нарушениях сна обсудите их с врачом, а не меняйте лекарства самостоятельно раз за разом. При сопутствующем ME/CFS согласуйте режим с вашим планом управления утомляемостью.",
+          "patient_education": "Упражнение «Оптимизация режима сна при боли» способствует безопасному восстановлению при соблюдении назначенной дозировки.",
+          "breathing_and_tempo": "Дышите ровно, не задерживайте дыхание (без пробы Вальсальвы). Выполняйте плавно и контролируемо.",
+          "compensatory_avoidance": "Сохраняйте правильную осанку, избегайте рывков и компенсаторных движений туловища.",
+          "caregiver_and_therapist_guidance": "Начинайте под наблюдением физиотерапевта или специалиста для проверки техники и безопасности перед переходом к домашней практике."
+        },
+        "uz-Cyrl": {
+          "equipment": [
+            "Махсус жиҳоз талаб қилинмайди (фақат тана вазни)"
+          ],
+          "execution": "Уйқуга ётиш ва уйғониш учун мунтазам вақт танлаб, ётишдан олдин тинч, бўшаштирувчи тартиб яратинг. Қонуниятларни аниқлаш учун уйқу ва оғриқни ёзиб боринг. Дориларни ўзингиз қайта-қайта ўзгартириш ўрнига давомли уйқу муаммосини шифокор билан муҳокама қилинг. ME/CFS ҳам бўлса, тартибни келишилган чарчоқни бошқариш режангизга мосланг.",
+          "patient_education": "«Оғриқда уйқу тартибини оптималлаштириш» машқи белгиланган меъёрда бажарилганда хавфсиз тикланишга ёрдам беради.",
+          "breathing_and_tempo": "Нафасни ушлаб турмасдан бир текис нафас олинг (Вальсальва қилманг). Ҳаракатни секин ва назорат билан бажаринг.",
+          "compensatory_avoidance": "Тўғри қоматни сақланг, кескин силтаниш ва гавда компенсациясидан сақланинг.",
+          "caregiver_and_therapist_guidance": "Уй машғулотларига ўтишдан олдин техника ва хавфсизликни текшириш учун физиотерапевт ёки мутахассис назоратида бошланг."
+        },
+        "uz-Latn": {
+          "equipment": [
+            "Maxsus jihoz talab qilinmaydi (faqat tana vazni)"
+          ],
+          "execution": "Uyquga yotish va uygʻonish uchun muntazam vaqt tanlab, yotishdan oldin tinch, boʻshashtiruvchi tartib yarating. Qonuniyatlarni aniqlash uchun uyqu va ogʻriqni yozib boring. Dorilarni oʻzingiz qayta-qayta oʻzgartirish oʻrniga davomli uyqu muammosini shifokor bilan muhokama qiling. ME/CFS ham boʻlsa, tartibni kelishilgan charchoqni boshqarish rejangizga moslang.",
+          "patient_education": "«Ogʻriqda uyqu tartibini optimallashtirish» mashqi belgilangan meʼyorda bajarilganda xavfsiz tiklanishga yordam beradi.",
+          "breathing_and_tempo": "Nafasni ushlab turmasdan bir tekis nafas oling (Valsalva qilmang). Harakatni sekin va nazorat bilan bajaring.",
+          "compensatory_avoidance": "Toʻgʻri qomatni saqlang, keskin siltanish va gavda kompensatsiyasidan saqlaning.",
+          "caregiver_and_therapist_guidance": "Uy mashgʻulotlariga oʻtishdan oldin texnika va xavfsizlikni tekshirish uchun fizioterapevt yoki mutaxassis nazoratida boshlang."
+        }
+      },
+      "withheld_numeric_authority": {
+        "rest": {
+          "status": "withheld_rest_authority_conflict",
+          "source_paths": [
+            "dosage_ranges.rest_sec",
+            "dosage_ranges.rest_seconds",
+            "dosage_ranges.rest_seconds_min",
+            "dosage_ranges.rest_seconds_max",
+            "clinical_profile.fitt_vp.rest_between_sets_s"
+          ],
+          "original_rest_sec": null,
+          "original_rest_seconds": 100,
+          "original_rest_seconds_min": 120,
+          "original_rest_seconds_max": 300,
+          "reason": "rest_seconds_outside_rest_seconds_min_max_range"
+        },
+        "behavioral_non_resistance_dose": {
+          "status": "withheld_inapplicable_resistance_template_on_behavioral_intervention",
+          "source_paths": [
+            "default_sets",
+            "default_reps",
+            "dosage_ranges.rpe_max",
+            "clinical_profile.fitt_vp.volume",
+            "clinical_profile.fitt_vp.context_profiles"
+          ],
+          "original_default_sets": "1-3",
+          "original_default_reps": "5-15",
+          "original_fitt_volume": "1-3 sets x 5-15",
+          "original_rpe_max": 12
+        }
+      }
+    }
+  },
+  {
+    "exercise_id": "V1259_BURN_055",
+    "canonical_name": "Post-Burn Thermoregulated High-Intensity Interval Ergometer Conditioning (Chronic)",
+    "display_name": {
+      "en": "Post-Burn Thermoregulated High-Intensity Interval Ergometer Conditioning (Chronic)",
+      "ru": "Термоконтролируемая интервальная тренировка высокой интенсивности на велоэргометре в хронической стадии ожога",
+      "uz": "Surunkali kuyish bosqichida salqin nazoratli yuqori intensivlikdagi intervalli velotrenajyor mashqi",
+      "uz-Cyrl": "Сурункали куйиш босқичида салқин назоратли юқори интенсивликдаги интервалли велотренажёр машқи",
+      "uz-Latn": "Surunkali kuyish bosqichida salqin nazoratli yuqori intensivlikdagi intervalli velotrenajyor mashqi"
+    },
+    "default_sets": "6-8 intervals",
+    "default_reps": "1 min vigorous / 2 min easy",
+    "default_hold": null,
+    "default_frequency": "2-3x/week",
+    "dosage_ranges": {
+      "sets_min": 5,
+      "sets_max": 8,
+      "duration_min": 20,
+      "duration_max": 35,
+      "rpe_max": null,
+      "rest_seconds": 75,
+      "frequency": "2-3x/week"
+    },
+    "version": 2,
+    "instructions": {
+      "en": "For medically cleared chronic-stage burn survivors (>=6 months post-injury) training in a cool 20 C room with direct fan cooling and chilled water spray/drink: warm up 5 minutes easy, then alternate 1 minute of vigorous cycling (RPE 15-16/20, ~80-85% HRmax) with 2 minutes of easy spinning (RPE 10-11/20) for 6-8 intervals, finishing with a 5-minute cool-down. Rapidly accelerates VO2peak recovery while built-in 2-minute cooling intervals limit core temperature rise. Stop immediately for heat dizziness, nausea, or chest pain.",
+      "ru": "Для допущенных врачом пациентов в хронической стадии (>=6 мес) в прохладном зале 20 C с вентилятором и охлаждением: 5 мин разминки, затем 6-8 циклов — 1 мин интенсивного педалирования (RPE 15-16/20, ~80-85% ЧССмакс) и 2 мин легкого восстановления (RPE 10-11/20), завершить 5-минутной заминкой. Ускоряет рост VO2peak при контроле перегрева. Немедленно прекратите упражнение при резкой боли, головокружении, одышке или ухудшении симптомов.",
+      "uz-Latn": "Shifokor ruxsat bergan surunkali bosqichdagi bemorlar (>=6 oy) uchun 20 C salqin xonada ventilyator va sovuq suv bilan: 5 daqiqa qizish, soʻng 6-8 sikl — 1 daqiqa jadal aylantirish (RPE 15-16/20, ~80-85% HRmax) va 2 daqiqa yengil tiklanish (RPE 10-11/20), 5 daqiqa sovish bilan yakunlang. Qizib ketish, bosh aylanishi yoki koʻngil aynishida darhol toʻxtating.",
+      "uz-Cyrl": "Шифокор рухсат берган сурункали босқичдаги беморлар (>=6 ой) учун 20 C салқин хонада вентилятор ва совуқ сув билан: 5 дақиқа қизиш, сўнг 6-8 сикл — 1 дақиқа жадал айлантириш (RPE 15-16/20, ~80-85% HRmax) ва 2 дақиқа енгил тикланиш (RPE 10-11/20), 5 дақиқа совиш билан якунланг. Қизиб кетиш, бош айланиши ёки кўнгил айнишида дарҳол тўхтатинг."
+    },
+    "amount_requirement": null,
+    "clinical_profile": {
+      "safety": {
+        "localized": {
+          "en": {
+            "pain_rule": "Keep musculoskeletal discomfort <= 3-4/10 resolving within 24 hours; stop immediately for sharp joint, chest, or neurological symptoms.",
+            "stop_criteria": [
+              "Skin tearing, active bleeding, new blistering, or graft shearing",
+              "Signs of wound infection (spreading erythema, purulence, fever)",
+              "Heat exhaustion, dizziness, or severe uncontrolled pain"
+            ],
+            "precautions_summary": "Stay within clinician-cleared range of motion, monitor symptoms and balance closely, and stop immediately for sharp pain, dizziness, or neurological symptoms.",
+            "contraindications_summary": "Do NOT perform with unstable fracture, acute uncontrolled inflammation/infection, hemodynamic instability, or unapproved postoperative movement."
+          },
+          "ru": {
+            "pain_rule": "Не допускайте усиления боли выше 3-4/10; при острой суставной, грудной или неврологической симптоматике немедленно прекратите упражнение.",
+            "stop_criteria": [
+              "Надрыв кожи, кровотечение, появление пузырей или смещение кожного трансплантата",
+              "Признаки раневой инфекции (нарастающая эритема, гной, лихорадка)",
+              "Перегревание, головокружение или неконтролируемая боль"
+            ],
+            "precautions_summary": "Соблюдайте разрешенную врачом амплитуду движений, контролируйте симптомы и равновесие; немедленно прекратите при резкой боли, головокружении или неврологических признаках.",
+            "contraindications_summary": "Противопоказано (НЕ выполнять) при нестабильном переломе, остром неконтролируемом воспалении/инфекции, нестабильной гемодинамике или запрещенных послеоперационных движениях."
+          },
+          "uz-Cyrl": {
+            "pain_rule": "Оғриқ 3-4/10 дан ошмаслиги керак; ўткир бўғим, кўкрак ёки неврологик белгилар пайдо бўлса, машқни дарҳол тўхтатинг.",
+            "stop_criteria": [
+              "Терининг йиртилиши, қон кетиши, янги пуфакчалар ёки тери трансплантати силжиши",
+              "Яра инфекцияси белгилари (кенгаювчи қизариш, йиринг, иситма)",
+              "Қизиб кетиш, бош айланиши ёки назорат қилиб бўлмайдиган оғриқ"
+            ],
+            "precautions_summary": "Шифокор рухсат берган ҳаракат доирасида қолинг, симптомлар ва мувозанатни кузатинг; кескин оғриқ, бош айланиши ёки неврологик белгиларда дарҳол тўхтатинг.",
+            "contraindications_summary": "Қарши кўрсатма (бажариш МУМКИН ЭМАС): беқарор синиш, ўткир назоратсиз яллиғланиш ёки инфекция, гемодинамик беқарорлик ёки рухсат этилмаган операциядан кейинги ҳаракатлар."
+          },
+          "uz-Latn": {
+            "pain_rule": "Ogʻriq 3-4/10 dan oshmasligi kerak; oʻtkir boʻgʻim, koʻkrak yoki nevrologik belgilar paydo boʻlsa, mashqni darhol toʻxtating.",
+            "stop_criteria": [
+              "Terining yirtilishi, qon ketishi, yangi pufakchalar yoki teri transplantati siljishi",
+              "Yara infeksiyasi belgilari (kengayuvchi qizarish, yiring, isitma)",
+              "Qizib ketish, bosh aylanishi yoki nazorat qilib boʻlmaydigan ogʻriq"
+            ],
+            "precautions_summary": "Shifokor ruxsat bergan harakat doirasida qoling, simptomlar va muvozanatni kuzating; keskin ogʻriq, bosh aylanishi yoki nevrologik belgilarda darhol toʻxtating.",
+            "contraindications_summary": "Qarshi koʻrsatma (bajarish MUMKIN EMAS): beqaror sinish, oʻtkir nazoratsiz yalligʻlanish yoki infeksiya, gemodinamik beqarorlik yoki ruxsat etilmagan operatsiyadan keyingi harakatlar."
+          }
+        },
+        "red_flags": [
+          "Skin tearing, active bleeding, new blistering, or graft shearing",
+          "Signs of wound infection (spreading erythema, purulence, fever)",
+          "Heat exhaustion, dizziness, or severe uncontrolled pain"
+        ],
+        "stop_criteria": [
+          "Skin tearing, active bleeding, new blistering, or graft shearing",
+          "Signs of wound infection (spreading erythema, purulence, fever)",
+          "Heat exhaustion, dizziness, or severe uncontrolled pain"
+        ],
+        "vital_sign_monitoring": "Graft adherence/integrity, skin blanching/tearing, pain NRS, thermoregulation/hydration",
+        "absolute_contraindications": [
+          "fresh_skin_graft_within_immobilization_window_typically_5_to_7_days_without_surgeon_clearance",
+          "exposed_tendon_or_joint_capsule_during_unprotected_aggressive_stretch",
+          "uncontrolled_sepsis_or_hemodynamic_instability"
+        ],
+        "relative_contraindications": [
+          "fragile_newly_epithelialized_skin_prone_to_shear_blistering",
+          "heat_intolerance_from_impaired_sweating_over_large_tbsa_burns"
+        ],
+        "clinician_clearance_required": true
+      },
+      "fitt_vp": {
+        "time": "20-35 min",
+        "type": "Aerobic / cardiorespiratory endurance",
+        "tempo": "Rhythmic steady cadence",
+        "volume": "6-8 intervals sets x 1 min vigorous / 2 min easy",
+        "frequency": "2-3x/week",
+        "intensity": {
+          "rpe_max": null,
+          "heart_rate_target": "50-75% HRR during subacute/chronic aerobic conditioning in cool environment",
+          "perceived_exertion": "Clinician-guided exertion (conflicting numeric Borg cap withheld pending review)"
+        },
+        "progression": "Increase wattage gradually across 12 weeks until aerobic fitness reaches age-predicted norms.",
+        "context_profiles": [
+          {
+            "note": "Start at lower volume bound, monitor vitals/symptoms closely, prioritize form and safety.",
+            "reps": 5,
+            "sets": 5,
+            "context": "acute_or_early_postop_or_deconditioned",
+            "rpe_cap": null,
+            "supervision": "clinician_or_caregiver_supervised",
+            "duration_min": 12
+          },
+          {
+            "note": "Standard evidence-based FITT-VP target range.",
+            "reps": null,
+            "sets": "5-8",
+            "context": "subacute_or_standard_rehabilitation",
+            "rpe_cap": null,
+            "supervision": "therapist_supervised",
+            "duration_min": "20-35"
+          },
+          {
+            "note": "Progress only after meeting objective progression criteria with zero 24h flare.",
+            "reps": 12,
+            "sets": 8,
+            "context": "chronic_maintenance_or_community",
+            "rpe_cap": null,
+            "supervision": "independent_if_cleared",
+            "duration_min": 35
+          }
+        ],
+        "dosage_descriptions": {
+          "en": "Frequency: 2-3x/week; Volume: 6-8 intervals sets x 1 min vigorous / 2 min easy; Intensity: Clinician-guided intensity (conflicting numeric exertion target withheld pending review).",
+          "ru": "Частота: 2-3 раз/нед; Объем: 6-8 подх. x 1 мин; Интенсивность: Интенсивность под контролем клинициста (противоречивый числовой порог нагрузки приостановлен до проверки).",
+          "uz-Latn": "Chastota: haftasiga 2-3 marta; Hajm: 6-8 yondashuv x 1 daq; Intensivlik: Klinitsist nazoratidagi intensivlik (ziddiyatli raqamli yuklama chegarasi tekshiruvgacha cheklangan).",
+          "uz-Cyrl": "Частота: ҳафтасига 2-3 марта; Ҳажм: 6-8 ёндашув x 1 дақ; Интенсивлик: Клиницист назоратидаги интенсивлик (зиддиятли рақамли юклама чегараси текширувгача чекланган)."
+        },
+        "rest_between_reps_s": 0,
+        "rest_between_sets_s": 75
+      },
+      "applicability": {
+        "age_groups": [
+          "adult",
+          "older_adult"
+        ],
+        "supervision": "therapist_supervised",
+        "setting_suitability": [
+          "clinic",
+          "home_after_clearance",
+          "tele_rehab"
+        ],
+        "functional_impairments": [
+          "aerobic",
+          "lower_limb"
+        ]
+      },
+      "identification": {
+        "modality": "aerobic",
+        "subspecialty": "Burn Rehabilitation & Scar Contracture Prevention (ISBI / ABA)",
+        "target_region": "lower_limb",
+        "functional_purpose": {
+          "en": "Improve targeted rehabilitation function through Post-Burn Thermoregulated High-Intensity Interval Ergometer Conditioning (Chronic).",
+          "ru": "Улучшение целевых функциональных показателей с помощью упражнения «Термоконтролируемая интервальная тренировка высокой интенсивности на велоэргометре в хронической стадии ожога».",
+          "uz-Cyrl": "«Сурункали куйиш босқичида салқин назоратли юқори интенсивликдаги интервалли велотренажёр машқи» орқали мақсадли функционал тикланишни яхшилаш.",
+          "uz-Latn": "«Surunkali kuyish bosqichida salqin nazoratli yuqori intensivlikdagi intervalli velotrenajyor mashqi» orqali maqsadli funksional tiklanishni yaxshilash."
+        },
+        "therapeutic_objectives": {
+          "en": "Improve targeted rehabilitation function through Post-Burn Thermoregulated High-Intensity Interval Ergometer Conditioning (Chronic).",
+          "ru": "Улучшение целевых функциональных показателей с помощью упражнения «Термоконтролируемая интервальная тренировка высокой интенсивности на велоэргометре в хронической стадии ожога».",
+          "uz-Cyrl": "«Сурункали куйиш босқичида салқин назоратли юқори интенсивликдаги интервалли велотренажёр машқи» орқали мақсадли функционал тикланишни яхшилаш.",
+          "uz-Latn": "«Surunkali kuyish bosqichida salqin nazoratli yuqori intensivlikdagi intervalli velotrenajyor mashqi» orqali maqsadli funksional tiklanishni yaxshilash."
+        }
+      },
+      "schema_version": "uzcure-clinical-profile/2.0",
+      "progression_regression": {
+        "equipment_free_option": false,
+        "localized_progression": {
+          "en": "Increase wattage gradually across 12 weeks until aerobic fitness reaches age-predicted norms.",
+          "ru": "Увеличивайте длительность на 2-5 минут в неделю прежде чем повышать скорость или сопротивление, сохраняя целевую нагрузку и стабильные показатели.",
+          "uz-Cyrl": "Тезлик ёки қаршиликни оширишдан олдин мақсадли RPE ва барқарор кўрсаткичларни сақлаган ҳолда давомийликни ҳафтасига 2-5 дақиқага оширинг.",
+          "uz-Latn": "Tezlik yoki qarshilikni oshirishdan oldin maqsadli RPE va barqaror koʻrsatkichlarni saqlagan holda davomiylikni haftasiga 2-5 daqiqaga oshiring."
+        },
+        "objective_progression_criteria": "Increase wattage gradually across 12 weeks until aerobic fitness reaches age-predicted norms."
+      },
+      "structured_instructions": {
+        "en": {
+          "equipment": [
+            "Stationary upright or recumbent ergometer"
+          ],
+          "execution": "For medically cleared chronic-stage burn survivors (>=6 months post-injury) training in a cool 20 C room with direct fan cooling and chilled water spray/drink: warm up 5 minutes easy, then alternate 1 minute of vigorous cycling (RPE 15-16/20, ~80-85% HRmax) with 2 minutes of easy spinning (RPE 10-11/20) for 6-8 intervals, finishing with a 5-minute cool-down. Rapidly accelerates VO2peak recovery while built-in 2-minute cooling intervals limit core temperature rise. Stop immediately for heat dizziness, nausea, or chest pain.",
+          "patient_education": "This exercise targets aerobic recovery safely when performed within your prescribed limits.",
+          "breathing_and_tempo": "Breathe smoothly without breath-holding (no Valsalva). Tempo: Rhythmic steady cadence.",
+          "compensatory_avoidance": "Maintain neutral alignment, avoid momentum or trunk/shoulder substitution, and stay within prescribed ROM.",
+          "caregiver_and_therapist_guidance": "Initiate under physiotherapist or specialist supervision to verify technique and safety before transitioning to caregiver-assisted or home practice."
+        },
+        "ru": {
+          "equipment": [
+            "Велотренажер (вертикальный или горизонтальный)"
+          ],
+          "execution": "Для допущенных врачом пациентов в хронической стадии (>=6 мес) в прохладном зале 20 C с вентилятором и охлаждением: 5 мин разминки, затем 6-8 циклов — 1 мин интенсивного педалирования (RPE 15-16/20, ~80-85% ЧССмакс) и 2 мин легкого восстановления (RPE 10-11/20), завершить 5-минутной заминкой. Ускоряет рост VO2peak при контроле перегрева. Немедленно прекратите упражнение при резкой боли, головокружении, одышке или ухудшении симптомов.",
+          "patient_education": "Упражнение «Термоконтролируемая интервальная тренировка высокой интенсивности на велоэргометре в хронической стадии ожога» способствует безопасному восстановлению при соблюдении назначенной дозировки.",
+          "breathing_and_tempo": "Дышите ровно, не задерживайте дыхание (без пробы Вальсальвы). Выполняйте плавно и контролируемо.",
+          "compensatory_avoidance": "Сохраняйте правильную осанку, избегайте рывков и компенсаторных движений туловища.",
+          "caregiver_and_therapist_guidance": "Начинайте под наблюдением физиотерапевта или специалиста для проверки техники и безопасности перед переходом к домашней практике."
+        },
+        "uz-Cyrl": {
+          "equipment": [
+            "Стационар ёки ётиқ велотренажёр"
+          ],
+          "execution": "Шифокор рухсат берган сурункали босқичдаги беморлар (>=6 ой) учун 20 C салқин хонада вентилятор ва совуқ сув билан: 5 дақиқа қизиш, сўнг 6-8 сикл — 1 дақиқа жадал айлантириш (RPE 15-16/20, ~80-85% HRmax) ва 2 дақиқа енгил тикланиш (RPE 10-11/20), 5 дақиқа совиш билан якунланг. Қизиб кетиш, бош айланиши ёки кўнгил айнишида дарҳол тўхтатинг.",
+          "patient_education": "«Сурункали куйиш босқичида салқин назоратли юқори интенсивликдаги интервалли велотренажёр машқи» машқи белгиланган меъёрда бажарилганда хавфсиз тикланишга ёрдам беради.",
+          "breathing_and_tempo": "Нафасни ушлаб турмасдан бир текис нафас олинг (Вальсальва қилманг). Ҳаракатни секин ва назорат билан бажаринг.",
+          "compensatory_avoidance": "Тўғри қоматни сақланг, кескин силтаниш ва гавда компенсациясидан сақланинг.",
+          "caregiver_and_therapist_guidance": "Уй машғулотларига ўтишдан олдин техника ва хавфсизликни текшириш учун физиотерапевт ёки мутахассис назоратида бошланг."
+        },
+        "uz-Latn": {
+          "equipment": [
+            "Statsionar yoki yotiq velotrenajyor"
+          ],
+          "execution": "Shifokor ruxsat bergan surunkali bosqichdagi bemorlar (>=6 oy) uchun 20 C salqin xonada ventilyator va sovuq suv bilan: 5 daqiqa qizish, soʻng 6-8 sikl — 1 daqiqa jadal aylantirish (RPE 15-16/20, ~80-85% HRmax) va 2 daqiqa yengil tiklanish (RPE 10-11/20), 5 daqiqa sovish bilan yakunlang. Qizib ketish, bosh aylanishi yoki koʻngil aynishida darhol toʻxtating.",
+          "patient_education": "«Surunkali kuyish bosqichida salqin nazoratli yuqori intensivlikdagi intervalli velotrenajyor mashqi» mashqi belgilangan meʼyorda bajarilganda xavfsiz tiklanishga yordam beradi.",
+          "breathing_and_tempo": "Nafasni ushlab turmasdan bir tekis nafas oling (Valsalva qilmang). Harakatni sekin va nazorat bilan bajaring.",
+          "compensatory_avoidance": "Toʻgʻri qomatni saqlang, keskin siltanish va gavda kompensatsiyasidan saqlaning.",
+          "caregiver_and_therapist_guidance": "Uy mashgʻulotlariga oʻtishdan oldin texnika va xavfsizlikni tekshirish uchun fizioterapevt yoki mutaxassis nazoratida boshlang."
+        }
+      },
+      "remediation_audit": [
+        {
+          "rule": "governance_provenance_synced",
+          "from": "AUTO_APPROVED",
+          "to": "REVIEW_REQUIRED"
+        }
+      ],
+      "withheld_numeric_authority": {
+        "rpe_min": {
+          "status": "withheld_inverted_lower_bound",
+          "source_paths": [
+            "dosage_ranges.rpe_min",
+            "dosage_ranges.rpe_max"
+          ],
+          "action": "suppressed_conflicting_rpe_min_preserved_ceiling",
+          "scale": "borg_6_20",
+          "original_rpe_min": 14,
+          "preserved_rpe_max": 13
+        },
+        "rpe": {
+          "status": "withheld_narrative_borg_cap_conflict",
+          "source_paths": [
+            "instructions.en",
+            "dosage_ranges.rpe_max",
+            "clinical_profile.fitt_vp.intensity.rpe_max"
+          ],
+          "original_structured_rpe_max": 13,
+          "original_structured_rpe_min": null,
+          "reason": "narrative_instruction_rpe_exceeds_structured_cap_requires_clinical_reconciliation"
+        }
+      }
+    }
+  }
+]

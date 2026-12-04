@@ -1,0 +1,59 @@
+meta {
+  name: Update Family Access
+  type: http
+  seq: 5
+}
+
+patch {
+  url: {{baseUrl}}/api/patient/family-access/{{linkId}}
+  body: json
+  auth: bearer
+}
+
+params:path {
+  link_id: {{linkId}}
+}
+
+auth:bearer {
+  token: {{patientAccessToken}}
+}
+
+body:json {
+  {
+    "relation": "<string>",
+    "permissions": {}
+  }
+}
+
+docs {
+  # Update Family Access
+
+  `PATCH /api/patient/family-access/{link_id}`
+
+  One toggle, or several. Returns the whole screen as now stored.
+
+  Returning the full list rather than `{"status": "updated"}` follows
+  `patient_settings`: the client re-renders from server truth instead of
+  trusting its own optimistic guess about what it just changed.
+
+  No notice is written when nothing actually moved, so re-sending the same
+  body — a retry, a double tap — does not page the family member twice.
+
+  | | |
+  |---|---|
+  | App | `patient` |
+  | Role required | `patient` |
+  | Auth | Bearer `{{patientAccessToken}}` |
+  | Route group | `patient_write` |
+  | Rollout | `shadow` - reviewed and mounted; the client may build against it. |
+
+  **Retry (server_idempotent).** Repeating the call produces the same end state, so a retry is safe -- but it is a WRITE, so retry with backoff, not in a tight loop.
+
+  ## Responses
+  - `200` Successful Response
+  - `422` Validation Error
+
+  ## Variables
+  - `{{linkId}}` - filled in by `GET /api/patient/family-access`
+
+}

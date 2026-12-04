@@ -1,0 +1,478 @@
+{
+  "generation_completion": {
+    "contract_version": "generation-completion/1.0.0",
+    "state": "unavailable",
+    "draft_available": false,
+    "plan_available": false,
+    "master_revision": null,
+    "required_languages": [
+      "en",
+      "ru",
+      "uz",
+      "uz-cyrl"
+    ],
+    "ready_languages": [],
+    "locale_states": {},
+    "reasons": [
+      "four_language_contract_unavailable"
+    ],
+    "held_sentences": {},
+    "initial_generation_complete": null
+  },
+  "timing": {
+    "machine_generation_complete": null,
+    "four_language_completion_seconds": null,
+    "four_language_slo_met": null,
+    "contract_version": "generation-timing/1.0.0",
+    "clock_origin": "durable_server_admission",
+    "observed_at": "2026-10-17T11:38:21.139288+00:00",
+    "admitted_at": "2026-10-17T11:35:23.417315+00:00",
+    "first_dispatch_at": "2026-10-17T11:35:24.181589+00:00",
+    "current_attempt_started_at": "2026-10-17T11:35:24.181589+00:00",
+    "current_attempt_run_seconds": 176.957699,
+    "current_attempt_elapsed_seconds": 176.957699,
+    "queue_seconds": 0.764274,
+    "wait_seconds": 0,
+    "generation_seconds": 176.957699,
+    "run_seconds": 176.957699,
+    "end_to_end_seconds": 177.721973,
+    "episode_started_at": "2026-10-17T11:35:23.417315+00:00",
+    "episode_first_dispatch_at": "2026-10-17T11:35:24.181589+00:00",
+    "episode_queue_seconds": 0.764274,
+    "episode_wait_seconds": 0,
+    "episode_run_seconds": 176.957699,
+    "episode_elapsed_seconds": 177.721973,
+    "slo_objective_seconds": 240,
+    "slo_exceeded": false,
+    "episode_slo_exceeded": false,
+    "objective_met": null,
+    "outcome": null,
+    "intervals_known": true,
+    "timing_issues": []
+  },
+  "review": {
+    "contract_version": "plan-review/1.2.0",
+    "revision": 0,
+    "readiness": {
+      "approvable": false,
+      "ready_for_decision": false,
+      "revision": 0,
+      "blockers": [
+        {
+          "reason": "WRONG_STATE",
+          "details": {
+            "status": "failed"
+          },
+          "resolution": "job_state"
+        }
+      ]
+    },
+    "decision_queue": [],
+    "notes": [],
+    "counts": {
+      "total": 0,
+      "blocking": 0,
+      "decided": 0,
+      "by_severity": {
+        "critical": 0,
+        "attention": 0,
+        "none": 0
+      },
+      "by_kind": {
+        "acute_review": 0,
+        "critical_interaction": 0,
+        "safety_alert": 0,
+        "required_content": 0,
+        "finding_group": 0,
+        "timeline": 0,
+        "exercise_draft": 0,
+        "disclosure": 0,
+        "source_preparation": 0,
+        "start_date": 0
+      },
+      "by_gate": {
+        "safety_decision": 0,
+        "editable_field": 0,
+        "record": 0
+      },
+      "notes": 0,
+      "notes_by_gate": {
+        "editable_field": 0,
+        "record": 0
+      }
+    },
+    "exercises": [],
+    "plan_fields": []
+  },
+  "job_id": "270c0634e6e848a9a6b368d8625d1860",
+  "status": "failed",
+  "progress_step": "verify_complete_artifact",
+  "episode_status": "open",
+  "condition": {
+    "version": 1,
+    "scope": "retained_call_ledger",
+    "history_coverage": "retained_only",
+    "observed_at": "2026-10-17T11:38:21.722937+00:00",
+    "snapshot_state": "observed",
+    "reserved_calls": 3,
+    "physical_call_limit": 3,
+    "remaining_calls": 0,
+    "physical_budget": "within",
+    "stage_ownership": "recognized",
+    "logical_stage_count": 3,
+    "recorded_pending_calls": 0,
+    "dispatch_recovery": {
+      "scope": "retained_checkpoint_and_call_ledger",
+      "checkpoint_state": "observed",
+      "checkpoint_pending_calls": 0,
+      "state": "none_observed",
+      "owner_action": "none",
+      "in_flight_until": null,
+      "replay_authorized": false
+    },
+    "reasons": []
+  },
+  "escalation_level": null,
+  "escalation_reasons": [],
+  "verdict": null,
+  "is_actionable": null,
+  "liveness": "terminal",
+  "worker_id": "6e5baac8b7f0:21:1170d538",
+  "heartbeat_age_seconds": null,
+  "attempt_count": 1,
+  "stage_usage": {
+    "assess_patient_context": {
+      "calls": 1,
+      "pending_calls": 0,
+      "latency_ms": 22305,
+      "physical_calls": 1,
+      "unknown_usage_calls": 0,
+      "estimated_usage_calls": 0,
+      "cost_is_partial": false,
+      "usage_is_estimated": false,
+      "ledger_snapshot_complete": true,
+      "aborted_calls": 0
+    },
+    "author_grounded_rehabilitation_plan": {
+      "calls": 1,
+      "pending_calls": 0,
+      "latency_ms": 140443,
+      "physical_calls": 1,
+      "unknown_usage_calls": 0,
+      "estimated_usage_calls": 0,
+      "cost_is_partial": false,
+      "usage_is_estimated": false,
+      "ledger_snapshot_complete": true,
+      "aborted_calls": 0
+    },
+    "verify_complete_artifact": {
+      "calls": 0,
+      "pending_calls": 0,
+      "latency_ms": 3666,
+      "physical_calls": 1,
+      "unknown_usage_calls": 1,
+      "estimated_usage_calls": 0,
+      "cost_is_partial": true,
+      "aborted_calls": 1,
+      "usage_is_estimated": false,
+      "ledger_snapshot_complete": true
+    }
+  },
+  "stage_timeline": [
+    {
+      "stage": "assess_patient_context",
+      "state": "complete",
+      "started_at": "2026-10-17T11:35:25.547555+00:00",
+      "ended_at": "2026-10-17T11:35:47.888144+00:00",
+      "seconds": 22.3,
+      "wall_seconds": 22.34,
+      "calls": 1
+    },
+    {
+      "stage": "author_grounded_rehabilitation_plan",
+      "state": "complete",
+      "started_at": "2026-10-17T11:35:56.814495+00:00",
+      "ended_at": "2026-10-17T11:38:17.279317+00:00",
+      "seconds": 140.44,
+      "wall_seconds": 140.46,
+      "calls": 1
+    },
+    {
+      "stage": "verify_complete_artifact",
+      "state": "failed",
+      "started_at": "2026-10-17T11:38:17.417465+00:00",
+      "ended_at": "2026-10-17T11:38:21.107992+00:00",
+      "seconds": 3.67,
+      "wall_seconds": 3.69,
+      "calls": 1
+    }
+  ],
+  "clinical_stages": [
+    {
+      "id": "prepare_case",
+      "state": "done",
+      "started_at": "2026-10-17T11:35:24.887570Z",
+      "completed_at": "2026-10-17T11:35:24.902790Z",
+      "active_intervals": [
+        {
+          "started_at": "2026-10-17T11:35:24.887570Z",
+          "completed_at": "2026-10-17T11:35:24.902790Z",
+          "state": "done",
+          "start_event_id": 10923,
+          "end_event_id": 10925
+        }
+      ],
+      "timing_complete": true,
+      "active_seconds": 0.01522
+    },
+    {
+      "id": "assess_patient_context",
+      "state": "done",
+      "started_at": "2026-10-17T11:35:24.902792Z",
+      "completed_at": "2026-10-17T11:35:47.911469Z",
+      "active_intervals": [
+        {
+          "started_at": "2026-10-17T11:35:24.902792Z",
+          "completed_at": "2026-10-17T11:35:47.911469Z",
+          "state": "done",
+          "start_event_id": 10926,
+          "end_event_id": 10946
+        }
+      ],
+      "timing_complete": true,
+      "active_seconds": 23.008677
+    },
+    {
+      "id": "check_readiness",
+      "state": "done",
+      "started_at": "2026-10-17T11:35:47.911470Z",
+      "completed_at": "2026-10-17T11:35:47.924600Z",
+      "active_intervals": [
+        {
+          "started_at": "2026-10-17T11:35:47.911470Z",
+          "completed_at": "2026-10-17T11:35:47.924600Z",
+          "state": "done",
+          "start_event_id": 10947,
+          "end_event_id": 10948
+        }
+      ],
+      "timing_complete": true,
+      "active_seconds": 0.01313
+    },
+    {
+      "id": "match_exercises",
+      "state": "done",
+      "started_at": "2026-10-17T11:35:47.924602Z",
+      "completed_at": "2026-10-17T11:35:50.803574Z",
+      "active_intervals": [
+        {
+          "started_at": "2026-10-17T11:35:47.924602Z",
+          "completed_at": "2026-10-17T11:35:50.803574Z",
+          "state": "done",
+          "start_event_id": 10949,
+          "end_event_id": 10954
+        }
+      ],
+      "timing_complete": true,
+      "active_seconds": 2.878972
+    },
+    {
+      "id": "retrieve_evidence",
+      "state": "done",
+      "started_at": "2026-10-17T11:35:50.803578Z",
+      "completed_at": "2026-10-17T11:35:56.793082Z",
+      "active_intervals": [
+        {
+          "started_at": "2026-10-17T11:35:50.803578Z",
+          "completed_at": "2026-10-17T11:35:56.793082Z",
+          "state": "done",
+          "start_event_id": 10955,
+          "end_event_id": 10962
+        }
+      ],
+      "timing_complete": true,
+      "active_seconds": 5.989504
+    },
+    {
+      "id": "author_grounded_rehabilitation_plan",
+      "state": "done",
+      "started_at": "2026-10-17T11:35:56.793085Z",
+      "completed_at": "2026-10-17T11:38:17.350496Z",
+      "active_intervals": [
+        {
+          "started_at": "2026-10-17T11:35:56.793085Z",
+          "completed_at": "2026-10-17T11:38:17.350496Z",
+          "state": "done",
+          "start_event_id": 10963,
+          "end_event_id": 10989
+        }
+      ],
+      "timing_complete": true,
+      "active_seconds": 140.557411
+    },
+    {
+      "id": "validate_prescriptions",
+      "state": "done",
+      "started_at": "2026-10-17T11:38:17.350503Z",
+      "completed_at": "2026-10-17T11:38:17.370729Z",
+      "active_intervals": [
+        {
+          "started_at": "2026-10-17T11:38:17.350503Z",
+          "completed_at": "2026-10-17T11:38:17.370729Z",
+          "state": "done",
+          "start_event_id": 10990,
+          "end_event_id": 10991
+        }
+      ],
+      "timing_complete": true,
+      "active_seconds": 0.020226
+    },
+    {
+      "id": "verify_complete_artifact",
+      "state": "failed",
+      "started_at": "2026-10-17T11:38:17.370737Z",
+      "completed_at": "2026-10-17T11:38:21.160986Z",
+      "active_intervals": [
+        {
+          "started_at": "2026-10-17T11:38:17.370737Z",
+          "completed_at": "2026-10-17T11:38:21.160986Z",
+          "state": "failed",
+          "start_event_id": 10992,
+          "end_event_id": 10993
+        }
+      ],
+      "timing_complete": true,
+      "active_seconds": 3.790249
+    },
+    {
+      "id": "bind_demonstrations",
+      "state": "pending",
+      "started_at": null,
+      "completed_at": null,
+      "active_intervals": [],
+      "timing_complete": true,
+      "active_seconds": null
+    },
+    {
+      "id": "prepare_review",
+      "state": "pending",
+      "started_at": null,
+      "completed_at": null,
+      "active_intervals": [],
+      "timing_complete": true,
+      "active_seconds": null
+    }
+  ],
+  "cost_is_partial": true,
+  "unknown_usage_calls": 1,
+  "phases": [
+    {
+      "id": "understanding",
+      "state": "done",
+      "started_at": "2026-10-17T11:35:25.547555+00:00",
+      "completed_at": "2026-10-17T11:35:47.888144+00:00"
+    },
+    {
+      "id": "constructing",
+      "state": "done",
+      "started_at": "2026-10-17T11:35:56.814495+00:00",
+      "completed_at": "2026-10-17T11:38:17.279317+00:00"
+    },
+    {
+      "id": "verifying",
+      "state": "failed",
+      "started_at": "2026-10-17T11:38:17.417465+00:00",
+      "completed_at": null
+    }
+  ],
+  "patient_id": 42,
+  "plan_id": null,
+  "output_language": "ru",
+  "edit_count": 0,
+  "has_original_result": false,
+  "result": null,
+  "error_code": "PROVIDER_REQUEST_INVALID",
+  "failure_class": "validation",
+  "outcome_kind": "technical",
+  "retryable": false,
+  "server_time": "2026-10-17T11:38:21.722989+00:00",
+  "error_detail": "[{\"error_type\":\"CandidateTechnicalFailure\",\"status\":null,\"code\":\"PROVIDER_REQUEST_INVALID\"}]",
+  "error_message": "The configured provider could not process this request shape. Reasons: ACUTE_SIGNAL_PRESENT [finding 1] | acute_risk_unresolved [finding 2] | REVIEW_FINDING [finding 3] | REVIEW_FINDING [finding 4]",
+  "self_report": {
+    "contract_version": "partial-self-report/1.0.0",
+    "reached_stage": "verify_complete_artifact",
+    "stages_started": [
+      "prepare_case",
+      "assess_patient_context",
+      "check_readiness",
+      "match_exercises",
+      "retrieve_evidence",
+      "author_grounded_rehabilitation_plan",
+      "validate_prescriptions",
+      "verify_complete_artifact"
+    ],
+    "stages_completed": [],
+    "completion_evidence": "not_available_in_partial_report",
+    "stage_timings_ms": {
+      "prepare_case": 15,
+      "assess_patient_context": 23011,
+      "check_readiness": 13,
+      "match_exercises": 2877,
+      "retrieve_evidence": 5991,
+      "author_grounded_rehabilitation_plan": 140551,
+      "validate_prescriptions": 21,
+      "verify_complete_artifact": 3777
+    },
+    "failure_code": "PROVIDER_REQUEST_INVALID",
+    "failure_stage": "domain_error",
+    "attempt_count": 1
+  },
+  "self_check": {
+    "contract_version": "job-self-check/2",
+    "consistent": true,
+    "violations": []
+  },
+  "created_at": "2026-10-17T11:35:23.417315+00:00",
+  "configuration_hold": null,
+  "wait": null,
+  "outcome": null,
+  "generation_strategy": "three_stage",
+  "provider_selection": {
+    "configured": "anthropic",
+    "effective": "anthropic",
+    "reason": "primary_available",
+    "substituted": false,
+    "stage_problems": {
+      "assess_patient_context": [
+        "grammar_properties=108>=80"
+      ],
+      "author_grounded_rehabilitation_plan": [
+        "grammar_properties=129>=80"
+      ]
+    },
+    "decided_at": "2026-10-17T11:35:24.056254+00:00"
+  },
+  "watchdog": {
+    "contract_version": "watchdog/1.0.0",
+    "audited_at": "2026-10-17T11:38:21.266257+00:00",
+    "release": "CLEAR",
+    "blocking": 0,
+    "attention": 0,
+    "verdicts": [],
+    "issue_keys": [],
+    "gaps": [
+      "evidence_ids",
+      "master_plan",
+      "master_texts",
+      "presentations"
+    ],
+    "source": "worker",
+    "revision": 0,
+    "engine_commit": "8a6b5e847356287fbd28110335a3ab85005a749b",
+    "image_id": "sha256:3c3eea5b95ff5dc67294549b31d852586abda4b8d5868e7060b88c86dd693869",
+    "summary_written": false
+  },
+  "generation_deadline_at": "2026-10-17T11:41:23.452011+00:00",
+  "started_at": "2026-10-17T11:35:24.177931+00:00",
+  "completed_at": "2026-10-17T11:38:21.139288+00:00"
+}

@@ -1,0 +1,120 @@
+{
+  "group": "pg",
+  "branch": "fix/open47-pg",
+  "base": "976d3a2",
+  "postgres": "pgvector/pgvector:pg16 throwaway container; deploy role model of deploy/hetzner/bootstrap/db-roles.sh (owner NOSUPERUSER CREATEDB NOBYPASSRLS runs alembic; app/mobile NOINHERIT NOBYPASSRLS)",
+  "resolutions": [
+    {
+      "ids": [
+        "E4-1",
+        "CB v1145"
+      ],
+      "status": "ELIMINATED",
+      "root": "app/db/generation_admission.py:99-103 (65b73a6) raised for a migrating role that is neither superuser nor BYPASSRLS, because check_generation_admission counted plan_generation_jobs (FORCE ROW LEVEL SECURITY) inside its own SECURITY DEFINER body and saw every clinic only with a privileged owner. 976d3a2 skipped the install for that role, so every database migrated by the deploy's role had no guard (generation_operations.admission_config absent; every enqueue = operator alert guard_unavailable). Fix: v1182 adds generation_admission_counts (SECURITY DEFINER; clears app.clinic_id and sets app.bypass_rls for its own duration, restores the caller's values; a function SET clause is refused to a non-superuser on PG16: 'permission denied to set parameter app.clinic_id'); v1146 self-contained (frozen 65b73a6 SQL) and installs for any owner. Non-atomic half: a failed run leaves the version at the last autocommit point and a re-run converges (65b73a6: stopped at v1146 with version v1099); 14553b8142df's mid-run connection.commit() made later steps run uncommitted (see DD-9 row).",
+      "fix_commit": "11a80d4 (guard), 89e4315 (chain)",
+      "test": "tests/migrations/test_generation_admission_under_the_deploy_roles.py; tests/migrations/test_the_chain_round_trips_as_the_migration_role.py; tests/migrations/test_v1146_runs_as_the_migration_role.py",
+      "fail_before": "65b73a6: alembic upgrade head as the owner role stops at v1146 'ValueError: Admission function must be owned by the privileged migration role' (chain run on PG16). 976d3a2: upgrade passes but test_generation_admission_under_the_deploy_roles: 2 errors (relation generation_operations.admission_config does not exist)",
+      "pass_after": "PG16: test_generation_admission_under_the_deploy_roles 2 passed (API role sees all clinics: global_full/clinic_full/available); round trip 1 passed; v1146 offline 4 passed; assembled tree tests/features/plan_generation/api/test_generation_admission.py on PG 9 passed",
+      "note": "Owner/operator still provisions limits with configure_generation_admission as a privileged role (unchanged)."
+    },
+    {
+      "ids": [
+        "DD-9",
+        "E5-3",
+        "E5-4",
+        "E5-5",
+        "E5-8",
+        "E5-9",
+        "E5-14",
+        "DB02-01"
+      ],
+      "status": "ELIMINATED",
+      "root": "(1) 27 revisions imported app.* (RLS installers, rls_context_guard, settlement_authority, ledger_erasure, encryption, notification render): now load copies frozen 2026-10-05 in alembic/frozen/ by path, pinned by SHA-256. (2) Downgrade chain: alembic/versions/14553b8142df_v828_encrypt_user_phi_fields.py:189 connection.commit() mid-downgrade -> every later step ran in a transaction nobody committed: 'downgrade base' exited 0 and PG rolled back (146 tables + 2 version rows left); no-op/raising/placeholder downgrades (v921 raise; v948/v952 placeholder shells; v1010 ORM-shaped rebuild; v1019, v1020, v1027, v1029 no-op; v1032, v1081, v1172 unfaithful; v800 orphans never restored; v1014 REAL[] left so v1011 dropped v611's column) now restore exact frozen pg_dump DDL; downgrades dropping sibling-branch objects fixed (v973 dropped v954's column, f1c2d3e4a5b6, v700, v101, 548d987cc461 (+ VARCHAR->INTEGER USING), v092, v825, v060, v967, v050, v1173). (3) v979-v982: v982:30 predicate `template_params->>'legacy_dp_status' IS DISTINCT FROM 'active'` resolved every v979 row (v979 records no status: its rows ARE active); v982 downgrade un-resolved every resolver-less alert_legacy row (incl. legacy-resolved ones) and cleared read_at; v981 downgrade recreated an empty bare table so v979's downgrade deleted every legacy alert. Now v982 marks and undoes only its own resolutions; v981 restores alerts from their notifications. (4) v1086:64-65 dropped the TEXT column whose values were '\\x'+hex of the ciphertext: now ALTER ... TYPE BYTEA USING decode(substr(v,3),'hex'). (5) v1100 repair proven against a real INVALID index.",
+      "fix_commit": "89e4315, 4ecb5b3, 2b2f9e2 (v1100 PG proof); 267d1b0 (v1100 DO-block fix, earlier)",
+      "test": "tests/migrations/test_the_chain_round_trips_as_the_migration_role.py; tests/migrations/test_no_new_migration_imports_live_app_code.py; tests/migrations/test_no_revision_ends_the_alembic_transaction.py; tests/migrations/test_v1086_recovers_the_text_ciphertext.py; tests/migrations/test_v979_v982_legacy_alerts_survive_a_round_trip.py; tests/migrations/test_v1100_repairs_a_real_invalid_index.py; tests/migrations/test_v1172_drop_dormant_clinical_rule_tables.py",
+      "fail_before": "976d3a2 alembic tree with the new tests (worktree at 976d3a2): 4 failed, 1 passed -- downgrade base fails at v954 'index ix_mdt_teams_clinic_id does not exist'; v1086 'TypeError: cannot convert NoneType object to bytes' (ciphertext dropped); v979-v982 'assert {501: True..} == {501: False..}' (active recent alert auto-resolved); commit guard flags 14553b8142df. v1100 file from 65b73a6: 'DROP INDEX CONCURRENTLY cannot be executed from a function'. Import guard at 976d3a2: 28 recorded importers.",
+      "pass_after": "PG16 as the owner role: upgrade head -> downgrade base (only alembic_version left) -> upgrade head, identical catalog; v1086/v979-982/v1100/v1172 PG proofs pass; catalog of upgrade head identical before/after the DD-9 rewrite (5,146 rows, FEATURE_FLAG_RLS_STRICT off and on); tests/migrations on PG: 191 passed + the 1 fixed PG-only test (test_v1171) + 2 host-only (app.scripts, app.services.plan_job_retention absent in v2)",
+      "note": "Per-revision faithfulness audit (env.py ALEMBIC_SCHEMA_TRACE) is exact for every revision from v1000 on; 37 pre-v1000 revisions of the 2025 merged DAG are recorded in RECORDED_UNFAITHFUL_DOWNGRADES (may only shrink): they still let downgrade base pass and the round trip reproduce the schema exactly, their mismatch is intermediate-state only. DB02-02 and OM-30 were not assigned to this group."
+    },
+    {
+      "ids": [
+        "RC-8"
+      ],
+      "status": "ELIMINATED",
+      "root": "app/features/plan_generation/jobs/worker.py:308,423 (976d3a2): the dispatcher's wake _DISPATCH_WAKE is an in-process asyncio.Event; a job queued by another process waited for the 5 s idle poll. Fix: alembic v1183 trigger AFTER INSERT OR UPDATE OF status ... WHEN (NEW.status='queued') -> pg_notify('plan_generation_job_queued', id) (delivered at commit; every enqueue path); jobs/queue_wake.py: one LISTEN connection per process in a daemon thread, wakes the loop via call_soon_threadsafe, reconnects with back-off. The poll stays the fallback and is visible: plan_job_wake_listener_down/_up, plan_job_claimed_by_idle_poll, wake_listener/wakes in the minute poll line.",
+      "fix_commit": "254d19a",
+      "test": "tests/features/plan_generation/jobs/test_a_job_queued_elsewhere_is_claimed_at_once.py",
+      "fail_before": "mutation (v1183 trigger not created, listener up): 'CLAIMED ... by_poll=True' -- assert 'by_poll=True' == 'by_poll=False' (claimed by the idle poll)",
+      "pass_after": "two real processes on PG16: 3 consecutive cross-process jobs claimed with latency < 1.0 s, by_poll=False; listener down: claimed by the poll < 6 s and both log lines present; 2 passed",
+      "note": "Readiness/health does not yet show queue_wake.status() (host /health is host code)."
+    },
+    {
+      "ids": [
+        "OM-32",
+        "R1-04"
+      ],
+      "status": "ELIMINATED",
+      "root": "app/db/generation_admission.py check_generation_admission requires a restricted caller's app.clinic_id to equal the target and ignores app.bypass_rls; app/db/rls_session.py:223 gives a script/background session only app.bypass_rls='on'. So every such enqueue raised 'Generation admission scope mismatch' -> infrastructure/admission.py guard_unavailable (alert noise, unenforced bound). Fix at the caller (infrastructure/admission.py require_capacity): a session with no clinic names the job's clinic for the guard call inside the savepoint and restores it; a session bound to another clinic is still refused. Measured queue-time rise was RC-8 (closed above).",
+      "fix_commit": "11a80d4",
+      "test": "tests/migrations/test_generation_admission_under_the_deploy_roles.py::test_the_api_role_and_script_sessions_get_an_authoritative_answer",
+      "fail_before": "mutation (rescoping disabled): assert 'guard_unavailable' == 'global_full' for the bypass-only session",
+      "pass_after": "PG16, API role: bypass-only session -> 'global_full' in < 1.0 s, app.clinic_id restored to ''; API session bound to 12 -> 'global_full'; bound to 11 asking for 12 -> 'guard_unavailable'",
+      "note": "R1-04's spend half is OM-3 (eliminated earlier, a7f6cdc)."
+    },
+    {
+      "ids": [
+        "W6-3"
+      ],
+      "status": "ELIMINATED",
+      "root": "app/services/notification_templates.py: 80 template strings interpolate {patient_name}; host emitters pass the decrypted name, and the v2-tree writers stored it in plaintext (notification_service.py stage ~:201 params_dict; notification_router.py NotificationEvent.template_params -> rows, coalesce/digest metadata_json; send_alert_notification passed the name). Fix: app/services/notification_identity.py -- structural() at every writer (name dropped, patient kept by id), stored English text with the 4-language label template patient_name_fallback, PatientNames resolves the name from patient_id at render (push render, push retry); v1184 rewrites stored rows (frozen render); host-integration/w6-3-notice-readers.patch makes doctor_notifications (bell + bundles), inbox, patient_notifications and patient_chart_service resolve it; assemble.sh applies it.",
+      "fix_commit": "aee4f96, 53c3d53, 2b2f9e2",
+      "test": "tests/unit/test_notices_store_no_patient_name.py; tests/integration/test_w6_3_assembled_notice_readers.py; tests/migrations/test_v1184_notices_without_patient_name.py",
+      "fail_before": "v2 writers at 4ecb5b3: 3 failed, 1 passed (row stores {'patient_name': 'Kamola Rashidova'}); assembled tree with the host patch reverted: 3 failed ('Patient alert: {patient_name}' shown; TypeError on the patched reader signature)",
+      "pass_after": "v2: 4 passed (en/ru/uz/uz-cyrl render the name; unknown patient -> label, never a token); assembled tree (host 6a24076 + 53c3d53 + patches): test_w6_3 3 passed, notification/inbox/alert/chart/caregiver/reminder suite 506 passed; v1184 on PG16 1 passed",
+      "note": "The host doctor/patient endpoints accept lang only in en/ru/uz (E2-5, owner decision pending); uz-cyrl is proven at the render helpers the endpoints call."
+    },
+    {
+      "ids": [
+        "E4-2",
+        "OM-106(PG skip)",
+        "H2-1.6",
+        "H2-5.6"
+      ],
+      "status": "ELIMINATED",
+      "root": "tests/conftest.py:336-410 built the PostgreSQL test schema from the ORM, and the schema drift gate (tests/migrations/test_schema_drift_gate.py) compared tables, columns and nullability only, never constraints; the SQLite harness enforces no foreign keys. So (1) 5 FKs the migrated schema enforces were undeclared in the ORM (llm_usage_logs.clinic_id; plan_generation_calls.generation_job_id and plan_generation_events.job_id, DEFERRABLE INITIALLY DEFERRED; ai_suggested_exercises.promoted_to_exercise_id; cme_events.created_by_user_id) and 21 ON DELETE actions differed; (2) engine fixtures wrote jobs, calls and usage for clinics, doctors, patients and plans that did not exist; (3) PostgreSQL-only engine tests had never run and carried stale expectations (C6 join, NEVER-FAIL admission and policy hold, OM-27 ledger link, immutable ledger, c3f0163 evidence identity, the two-read registry pool). Running them on the migrated schema exposed three product defects, fixed at the root: app/features/plan_generation/infrastructure/checkpoint_entries.py load_document read entries from the database while the session (SessionLocal autoflush=False) held unflushed changes, so a Retry that reconciled a late receipt re-read 'pending' in its reset step and stored it over the reconciliation; app/models/plan_generation_job.py: the poll-only _checkpoint_view outlived expire/refresh; app/models/exercise_registry_embedding.py EmbeddingVector: every read of the pgvector column raised 'Unknown PG numeric type 75512'. plan_generation_jobs_clinic_id_fkey itself was already declared in the ORM (the earlier note that it was not was wrong).",
+      "fix_commit": "cd2f10c (FK gate + models), dcb1e92 (fixtures, three product roots, host patch), d5ddcfb (assemble.sh drops 3 host engine tests importing removed symbols)",
+      "test": "tests/migrations/test_schema_drift_gate.py::test_foreign_keys_agree_between_the_orm_and_the_migrations; tests/features/plan_generation (TEST_SCHEMA_SOURCE=migrated, PostgreSQL 16, assembled tree); tests/features/plan_generation/api/test_unresolved_dispatch_admission.py; tests/features/plan_generation/infrastructure/test_registry_semantic_retrieval.py::test_pg_vector_column_round_trips_through_the_store; tests/_reference_rows.py (fixture seeding)",
+      "fail_before": "FK gate before the model change: 'the migrated schema enforces foreign keys the ORM does not declare' (5). Engine suite on the migrated schema, v2 tree at 4294f52 + FK models: 48 failed, 1408 passed, 220 errors (122 plan_generation_jobs_clinic_id_fkey and sibling FK violations, 183 ImportError app.core.rate_limit, 4 app.services.db_seeder, stale expectations, 'Unknown PG numeric type'). Mutations after the fix: load_document flush removed -> test_unresolved_dispatch_admission 5 failed; _checkpoint_view lifetime binding removed -> 4 failed.",
+      "pass_after": "Assembled tree (host 6a24076 + dcb1e92 via assemble.sh, all five patches) on the migrated PostgreSQL 16 schema: tests/features/plan_generation 1,677 passed, 1 skipped, 0 failed, 0 errors. v2 tree on the same schema: 1,478 passed, 0 failed, 187 errors, every one an ImportError of a host-only module (app.core.rate_limit 183, app.services.db_seeder 4); those tests pass in the assembled run. FK gate passes. SQLite regression (independence, plan_generation, models, migrations): 1,623 passed, 0 failed. tests/migrations on PostgreSQL (v2 tree): 195 passed, 2 failed (194 + test_v1130 after its fix), both host-only imports (app.scripts.create_missing_tables, app.services.plan_job_retention); those two files in the assembled tree on PostgreSQL: 10 passed. test_v1130 needed SET CONSTRAINTS ALL IMMEDIATE before its scratch DROP once the model declared the deferred events FK.",
+      "note": "18 ORM-only FKs (the ORM declares them, no migration creates them) are recorded in the gate and may only shrink. Found, not changed (a schema decision): baseline_assessments, daily_logs and ai_audit_logs carry a migration-only clinic_id with DEFAULT 1 that no ORM insert sets, so every ORM-written row of those tables is filed under clinic 1 whatever the patient's clinic. Host test fix: host-integration/e4-2-host-engine-tests.patch."
+    },
+    {
+      "ids": [
+        "HX CG G8",
+        "H2-1.4",
+        "H2-1.3",
+        "D T-17",
+        "H2-2.3",
+        "CG G10",
+        "H2-5.5",
+        "C-C3(b)",
+        "CG G7",
+        "G§2",
+        "F§1 (uz-cy)",
+        "FB regression_criteria",
+        "H1-N9",
+        "A C-2",
+        "E-F11",
+        "RL uz-Cyrl warning",
+        "RL _operator_free"
+      ],
+      "status": "ELIMINATED",
+      "root": "Historical fixes present by content; each now has a named regression that fails on its defect. Guards: job_repo.mark_succeeded queues the notice inside the fenced UPDATE (CG G8); GET /jobs never reaps (H2-1.4); claim_for_approval guards status == succeeded (H2-1.3) and the revision (D T-17); alembic v1100 drops an INVALID concurrent build at top level (H2-2.3); job_repo.record_usage rebuilds usage from the durable call ledger instead of adding to stored totals (CG G10); app/core/db_thread.py db_in_thread runs the work in a copied context so llm_usage_logs.job_id is set (H2-5.5); openai_provider._OPENAI_PRICING has a row for every routable, trial and fallback model (C-C3(b), CG G7, G§2); plan_writer._resolve_output_language canonicalises instead of slicing [:5] (F§1); patient_projection.patient_phase_row writes regression_criteria (FB); rate_limit_retry_provider.is_quota_exhausted lets a transient leg win over an unfunded one (H1-N9); function_router.route always calls ASSESS (A C-2); the case reaches Call 1 untransliterated (E-F11); the ASSESS prompt defines uz-cyrl as Cyrillic (RL uz-Cyrl warning); routes.DOCTOR_REVIEW_RECORDS survive _operator_free (RL _operator_free).",
+      "fix_commit": "152a4f5 (new named regressions); 5b99320 (CG G8, H2-1.4, H2-1.3, D T-17); 2b2f9e2 (H2-2.3 PostgreSQL proof)",
+      "test": "tests/unit/test_hx_cg_g8_historical_fixes_stay_fixed.py (H2-5.5, C-C3(b)/CG G7/G§2, FB regression_criteria, E-F11, RL uz-Cyrl warning); tests/features/plan_generation/api/test_review_and_terminal_writes_are_fenced.py (CG G8, H2-1.4, H2-1.3, D T-17); tests/migrations/test_v1100_repairs_a_real_invalid_index.py (H2-2.3); tests/unit/test_durable_job_usage.py (CG G10); tests/features/plan_generation/infrastructure/test_plan_writer_language.py (F§1); tests/test_rate_limit_retry_provider.py (H1-N9); tests/unit/test_agentA_clinical_evidence_adjudication.py (A C-2); tests/unit/test_what_approval_waits_on_the_doctor_can_see.py (RL _operator_free)",
+      "fail_before": "Mutations on HEAD, each restored after: db_in_thread without ctx.run -> 1 failed ([None] == ['job-h2-5-5']); gpt-5.6-terra price row removed -> 1 failed; patient_phase_row regression_criteria=None -> 1 failed; Cyrillic->Latin transliteration of a uz-output case holding an Uzbek letter in prepare_source -> 1 failed ('Pasientka 65...'); uz-cyrl script sentence removed from the ASSESS prompt -> 1 failed; record_usage adds stored totals -> test_durable_job_usage 2 failed (0.84 == 0.42); plan_writer slice [:5] -> 3 failed ('uz-cy' == 'uz-cyrl'); is_quota_exhausted returns True -> 2 failed; route() omits ASSESS for a structured case -> 1 failed; DOCTOR_REVIEW_RECORDS emptied -> 6 failed. CG G8/H2-1.4/H2-1.3/D T-17 by mutation as recorded in ledger/resolutions/approval-policy.json; H2-2.3: 65b73a6's v1100 -> 'DROP INDEX CONCURRENTLY cannot be executed from a function'.",
+      "pass_after": "HEAD: new file 5 passed; durable usage 11; plan writer language 8; rate-limit provider 13; agentA 9; doctor-visible records 6; fenced writes as recorded; v1100 on PostgreSQL 1 passed.",
+      "note": "The overwrite half of CG G10 (earlier attempts' usage lost) is pinned at function level by test_durable_job_usage::test_killed_earlier_attempt_is_reconciled_without_repeating_current."
+    }
+  ]
+}

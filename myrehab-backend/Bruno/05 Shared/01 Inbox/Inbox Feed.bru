@@ -1,0 +1,52 @@
+meta {
+  name: Inbox Feed
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/inbox/
+  body: none
+  auth: inherit
+}
+
+params:query {
+  ~status_filter: all
+  ~category: safety
+  ~severity: critical
+  ~lang: {{lang}}
+  ~page: 1
+  ~limit: 50
+}
+
+script:post-response {
+  const first = (v) => Array.isArray(v) ? v[0] : undefined;
+  const pick = (o, ...keys) => { for (const k of keys) { if (o && o[k] !== undefined && o[k] !== null) return o[k]; } };
+  const save = (name, value) => { if (value !== undefined && value !== null) bru.setEnvVar(name, String(value)); };
+
+  const b = res.getBody() || {};
+  const i = first(b.items) || first(b.inbox) || first(b);
+  save("inboxItemType", pick(i || {}, "item_type", "type"));
+  save("inboxItemId", pick(i || {}, "item_id", "id"));
+}
+
+docs {
+  # Inbox Feed
+
+  `GET /api/inbox/`
+
+  | | |
+  |---|---|
+  | App | `shared` |
+  | Role required | `authenticated` |
+  | Auth | Bearer `{{accessToken}}` - whichever role signed in last |
+  | Route group | `shared_read` |
+  | Rollout | `shadow` - reviewed and mounted; the client may build against it. |
+
+  **Retry (safe_client_retry).** Safe to retry on timeout or 5xx with exponential backoff. Nothing changes server-side.
+
+  ## Responses
+  - `200` Successful Response
+  - `422` Validation Error
+
+}

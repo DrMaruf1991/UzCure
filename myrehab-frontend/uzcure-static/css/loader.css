@@ -1,0 +1,7 @@
+/* loader */
+@keyframes uzlTrace{ from{stroke-dashoffset:420} to{stroke-dashoffset:0} }
+  @keyframes uzlBar{ 0%{transform:translateX(-100%)} 100%{transform:translateX(250%)} }
+  @keyframes uzlDot{ 0%,80%,100%{opacity:.25} 40%{opacity:1} }
+  @keyframes uzlPulse{ 0%{transform:scale(.8);opacity:.5} 100%{transform:scale(1.6);opacity:0} }
+  @keyframes uzlIn{ from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:none} }
+

@@ -1,0 +1,1001 @@
+{
+ "app.api.deps": {
+  "ensure_verified_doctor": "app/api/endpoints/inbox.py:36",
+  "get_current_clinic_id": "app/api/endpoints/about_safety.py:54",
+  "get_current_user": "app/api/endpoints/adverse_events.py:16",
+  "get_db": "app/api/endpoints/cross_clinic.py:35",
+  "get_token_from_request": "app/api/endpoints/auth.py:17",
+  "get_user_id_as_int": "app/api/endpoints/about_safety.py:54",
+  "require_admin": "app/api/endpoints/admin.py:7",
+  "require_caregiver_only": "app/api/endpoints/caregiver_scope.py:42",
+  "require_clinic_admin": "app/api/endpoints/clinic_admin.py:25",
+  "require_doctor": "app/api/endpoints/care_transition_api.py:36",
+  "require_patient": "app/api/endpoints/about_safety.py:54",
+  "require_patient_access": "app/api/endpoints/caregivers.py:16",
+  "require_role": "app/api/endpoints/admin_cme.py:19",
+  "require_roles": "app/api/endpoints/audit.py:17",
+  "require_verified_doctor": "app/api/endpoints/actions.py:10",
+  "verify_caregiver_patient_access": "app/api/endpoints/caregiver_scope.py:42"
+ },
+ "app.api.deps.patient_access": {
+  "assert_not_system_admin": "app/api/endpoints/mdt.py:78",
+  "assert_patient_access": "app/api/endpoints/baseline.py:8",
+  "system_admin_clinical_denied": "app/api/endpoints/fhir.py:21"
+ },
+ "app.api.deps.tenant": {
+  "DoctorClinicMembership": "app/api/endpoints/nurse_visits.py:20",
+  "build_user_clinic_access_context": "app/api/endpoints/auth.py:18",
+  "get_active_caregiver_link": "app/api/endpoints/auth.py:18",
+  "get_active_doctor_membership": "app/api/endpoints/auth.py:18",
+  "get_active_patient_enrollment": "app/api/endpoints/auth.py:18",
+  "get_current_clinic_id": "app/api/endpoints/care_transition_api.py:38",
+  "get_optional_current_user": "app/api/endpoints/fhir.py:22",
+  "resolve_clinic": "app/api/endpoints/auth.py:18",
+  "resolve_clinic_from_headers": "app/api/endpoints/support.py:11"
+ },
+ "app.api.deps.territorial_access": {
+  "territorial_grant": "app/api/endpoints/territory.py:25"
+ },
+ "app.api.endpoints.gdpr": {
+  "router": "app/main.py:159"
+ },
+ "app.core.assignment_guard": {
+  "flush_and_read": "app/main.py:1229",
+  "snapshot": "app/main.py:1229"
+ },
+ "app.core.clinic_time": {
+  "CLINIC_TZ": "app/api/endpoints/doctor/approvals.py:3",
+  "clinic_date_of": "app/api/endpoints/doctor/revenue.py:8",
+  "clinic_now": "app/api/endpoints/patient_care_team.py:39",
+  "clinic_today": "app/api/endpoints/caregiver_scope.py:47"
+ },
+ "app.core.config": {
+  "get_settings": "app/api/endpoints/fhir.py:23",
+  "settings": "app/api/endpoints/about_safety.py:55"
+ },
+ "app.core.config_contract": {
+  "attestation": "app/main.py:1481",
+  "mute_exporter_loggers": "app/main.py:38"
+ },
+ "app.core.db_thread": {
+  "SCHEDULER_DB_EXECUTOR": "app/services/background_scheduler.py:24",
+  "db_in_fresh_session": "app/api/endpoints/mdt.py:76",
+  "db_in_thread": "app/api/endpoints/admin_llm.py:21",
+  "db_in_thread_released": "app/services/background_scheduler.py:24",
+  "hop_executor": "app/services/background_scheduler.py:24",
+  "off_the_loop": "app/services/background_scheduler.py:24"
+ },
+ "app.core.deployment_class": {
+  "deployment_class": "app/core/destructive_guard.py:35",
+  "real_deployment": "app/api/endpoints/auth.py:146"
+ },
+ "app.core.encryption": {
+  "blind_index_field": "app/services/analytics_service.py:308",
+  "get_encryptor": "app/bootstrap/mobile_lifespan.py:20",
+  "hash_field": "app/api/endpoints/admin.py:9",
+  "safe_text": "app/api/endpoints/about_safety.py:56"
+ },
+ "app.core.exception_handler": {
+  "AppException": "app/api/endpoints/admin.py:10",
+  "GlobalExceptionMiddleware": "app/bootstrap/mobile_app.py:15",
+  "register_exception_handlers": "app/bootstrap/mobile_app.py:15"
+ },
+ "app.core.exercise_locale": {
+  "stored_instruction": "app/api/endpoints/patient_exercises.py:26"
+ },
+ "app.core.exercise_text_catalogue": {
+  "reviewed_exercise_text": "app/scripts/import_exercise_registry_csv.py:203"
+ },
+ "app.core.language_utils": {
+  "STORABLE_LANGUAGE_CODES": "app/api/endpoints/auth.py:28",
+  "STORABLE_LANGUAGE_PATTERN": "app/api/endpoints/patient_settings.py:48",
+  "normalize_language": "app/api/endpoints/plans.py:46"
+ },
+ "app.core.messages": {
+  "MessageKey": "app/api/deps/plan_access.py:15",
+  "extract_lang_from_header": "app/middleware/request_id.py:11",
+  "get_message": "app/api/deps/plan_access.py:15"
+ },
+ "app.core.registry_identity": {
+  "RegistryIdentityConflictError": "app/api/endpoints/admin_registry.py:86"
+ },
+ "app.core.registry_media_authority": {
+  "AVAILABLE_VIDEO_STATUSES": "app/scripts/record_owner_video_approval.py:50",
+  "REVIEW_DECISIONS": "app/services/registry_video_review.py:45",
+  "current_content_decision": "app/scripts/record_owner_video_approval.py:50",
+  "exercise_content_fingerprint": "app/scripts/record_owner_video_approval.py:50",
+  "matching_content_review": "app/scripts/record_owner_video_approval.py:50",
+  "registry_media_review": "app/scripts/link_exercise_videos.py:87"
+ },
+ "app.core.request_context": {
+  "get_generation_context": "app/core/request_logging.py:6",
+  "get_request_id": "app/core/request_logging.py:6",
+  "reset_request_id": "app/middleware/request_id.py:12",
+  "reset_request_lang": "app/middleware/request_id.py:12",
+  "set_request_id": "app/middleware/request_id.py:12",
+  "set_request_lang": "app/middleware/request_id.py:12",
+  "valid_request_id": "app/core/request_logging.py:6"
+ },
+ "app.core.runtime_identity": {
+  "engine_version_label": "app/services/llm_usage_ledger.py:79"
+ },
+ "app.core.security": {
+  "create_access_token": "app/api/endpoints/auth.py:32",
+  "create_refresh_token": "app/api/endpoints/auth.py:32",
+  "decode_refresh_token": "app/api/endpoints/auth.py:32",
+  "decode_token": "app/api/endpoints/auth.py:32",
+  "encode_refresh_claims": "app/core/refresh_retry.py:15",
+  "get_password_hash": "app/api/endpoints/auth.py:32",
+  "parse_positive_int_claim": "app/api/endpoints/auth.py:32",
+  "settings": "app/core/client_ip.py:181",
+  "sha256_hex": "app/api/endpoints/auth.py:32",
+  "verify_password": "app/api/endpoints/auth.py:32"
+ },
+ "app.core.session_guard": {
+  "session_auth_failure": "app/core/websocket_auth.py:7"
+ },
+ "app.core.telemetry": {
+  "init_telemetry": "app/bootstrap/mobile_app.py:18",
+  "instrument_application": "app/bootstrap/mobile_app.py:84"
+ },
+ "app.db.bootstrap_lock": {
+  "bootstrap_lock": "app/scripts/bootstrap.py:12"
+ },
+ "app.db.database": {
+  "Base": "app/core/phi_at_rest.py:127",
+  "SessionLocal": "app/api/endpoints/health.py:433",
+  "app_engine": "app/api/endpoints/health.py:307",
+  "build_connect_args": "app/db/schema_head.py:52",
+  "compute_pool_budget": "app/bootstrap/mobile_health.py:15",
+  "dispose_scheduler_engine": "app/services/background_scheduler.py:42",
+  "engine": "app/api/endpoints/health.py:74",
+  "evaluate_pool_budget_against_server": "app/bootstrap/mobile_health.py:15",
+  "get_db": "app/api/endpoints/about_safety.py:58",
+  "get_pool_status": "app/api/endpoints/health.py:74",
+  "read_server_connection_capacity": "app/bootstrap/mobile_health.py:15",
+  "scheduler_engine": "app/services/background_scheduler.py:42"
+ },
+ "app.db.generation_admission": {
+  "configure_generation_admission": "app/scripts/configure_generation_admission.py:12"
+ },
+ "app.db.rls": {
+  "RLS_DOCUMENTED_EXCEPTIONS": "app/main.py:44",
+  "TENANT_COLUMNS": "app/main.py:44",
+  "apply_patient_scoped_rls_policies": "app/scripts/create_missing_tables.py:41",
+  "apply_recipient_scoped_rls_policies": "app/scripts/create_missing_tables.py:41",
+  "apply_rls_policies": "app/scripts/create_missing_tables.py:41"
+ },
+ "app.db.rls_context_guard": {
+  "api_context_guard_enabled": "app/scripts/create_missing_tables.py:53",
+  "apply_api_context_guards": "app/scripts/create_missing_tables.py:53"
+ },
+ "app.db.rls_session": {
+  "reset_current_clinic": "app/services/llm_usage_ledger.py:64",
+  "reset_web_scope": "app/services/llm_usage_ledger.py:64",
+  "set_current_clinic": "app/services/llm_usage_ledger.py:64",
+  "set_web_scope": "app/services/llm_usage_ledger.py:64"
+ },
+ "app.domain.plan.lifecycle": {
+  "ACTIVE_STATUSES": "app/api/endpoints/doctor/common.py:4",
+  "EXECUTABLE_STATUSES": "app/services/safety_monitor.py:25",
+  "HIGH_RISK_LEVELS": "app/api/endpoints/doctor/common.py:4",
+  "PATIENT_VISIBLE_STATUSES": "app/api/endpoints/patient_education.py:34",
+  "PENDING_STATUSES": "app/api/endpoints/doctor/common.py:4",
+  "PlanStatus": "app/api/endpoints/admin.py:39",
+  "RiskLevel": "app/api/endpoints/doctor/common.py:4",
+  "SafetyVerdict": "app/api/endpoints/doctor/common.py:4",
+  "TERMINAL_STATUSES": "app/api/endpoints/plan_approval.py:35",
+  "is_executable": "app/services/task_service.py:83"
+ },
+ "app.features.plan_generation.api.exception_handlers": {
+  "register": "app/main.py:106"
+ },
+ "app.features.plan_generation.api.media_routes": {
+  "byte_range": "app/api/endpoints/registry_video_review.py:160",
+  "native_authority_session": "app/api/endpoints/registry_video_review.py:160",
+  "native_store": "app/api/endpoints/registry_video_review.py:160",
+  "public_api_origin": "app/api/endpoints/registry_video_review.py:53"
+ },
+ "app.features.plan_generation.api.routes": {
+  "operator_free_result": "app/api/endpoints/plan_save.py:110",
+  "router": "app/main.py:105"
+ },
+ "app.features.plan_generation.application.call_ledger": {
+  "EVALUATION_LEDGER_PREFIX": "app/services/cost_alert_job.py:33"
+ },
+ "app.features.plan_generation.application.media_binding": {
+  "confirmed_media": "app/services/delivered_media_authority.py:37"
+ },
+ "app.features.plan_generation.application.registry_naming": {
+  "validated_registry_name": "app/scripts/preview_registry_translations.py:18"
+ },
+ "app.features.plan_generation.domain.entities": {
+  "PlanLanguage": "app/scripts/preview_registry_translations.py:19"
+ },
+ "app.features.plan_generation.domain.plan_goals": {
+  "projected_goals": "app/api/endpoints/plan_save.py:133"
+ },
+ "app.features.plan_generation.domain.retired_plan_fields": {
+  "without_retired_plan_fields": "app/api/endpoints/plans.py:49"
+ },
+ "app.features.plan_generation.infrastructure": {
+  "llm_factory": "app/api/endpoints/admin_llm.py:24"
+ },
+ "app.features.plan_generation.infrastructure.admission": {
+  "authoritative_capacity_configuration": "app/api/endpoints/health.py:306"
+ },
+ "app.features.plan_generation.infrastructure.catalogue_media": {
+  "ALREADY_REGISTERED": "app/api/endpoints/registry_video_review.py:238",
+  "CatalogueMediaUnavailable": "app/api/endpoints/registry_video_review.py:165",
+  "STORAGE_UNAVAILABLE": "app/services/registry_video_review.py:147",
+  "admit_catalogue_registration": "app/api/endpoints/registry_video_review.py:238",
+  "register_catalogue_object": "app/api/endpoints/registry_video_review.py:238",
+  "review_playback_descriptor": "app/api/endpoints/registry_video_review.py:165",
+  "review_playback_path": "app/services/registry_video_review.py:147",
+  "stage_catalogue_object": "app/api/endpoints/registry_video_review.py:238"
+ },
+ "app.features.plan_generation.infrastructure.configured_policy": {
+  "generation_policy_condition": "app/main.py:1402"
+ },
+ "app.features.plan_generation.infrastructure.generation_readiness": {
+  "_provider_configured": "app/main.py:1621",
+  "generation_configuration_readiness": "app/api/endpoints/health.py:447"
+ },
+ "app.features.plan_generation.infrastructure.historical_settlement": {
+  "SettlementRefused": "app/scripts/settle_historical_generation.py:17",
+  "inspect_or_settle": "app/scripts/settle_historical_generation.py:35"
+ },
+ "app.features.plan_generation.infrastructure.llm_factory": {
+  "get_plan_chain_status": "app/api/endpoints/admin.py:802",
+  "preflight_enabled_rows": "app/main.py:383",
+  "run_llm_preflight": "app/main.py:349"
+ },
+ "app.features.plan_generation.infrastructure.media_capacity": {
+  "cleanup_expired_media": "app/services/background_scheduler.py:747"
+ },
+ "app.features.plan_generation.infrastructure.native_media_delivery": {
+  "verified_delivery": "app/api/endpoints/registry_video_review.py:169"
+ },
+ "app.features.plan_generation.infrastructure.plan_writer": {
+  "next_plan_version": "app/api/endpoints/doctor/plan_workspace.py:15"
+ },
+ "app.features.plan_generation.infrastructure.real_api_gate": {
+  "main": "start.sh:48 (python -m)"
+ },
+ "app.features.plan_generation.infrastructure.retrieval_permissions": {
+  "require_background_source_authority": "app/api/endpoints/admin_evidence_cache.py:29"
+ },
+ "app.features.plan_generation.infrastructure.source_permission_repo": {
+  "PermissionAuthorityError": "app/api/endpoints/admin_evidence_cache.py:30"
+ },
+ "app.features.plan_generation.jobs": {
+  "worker": "app/api/endpoints/health.py:425"
+ },
+ "app.features.plan_generation.jobs.identity": {
+  "HEARTBEAT_STALE_SECONDS": "app/main.py:1589",
+  "get_worker_id": "app/main.py:500"
+ },
+ "app.features.plan_generation.jobs.recovery": {
+  "count_stuck_jobs": "app/main.py:1592",
+  "release_jobs_for_shutdown": "app/main.py:501"
+ },
+ "app.features.plan_generation.jobs.worker": {
+  "_INFLIGHT_TASKS": "app/main.py:504",
+  "inflight_job_count": "app/main.py:504",
+  "start_job_dispatcher": "app/main.py:317",
+  "stop_job_dispatcher": "app/main.py:457"
+ },
+ "app.features.plan_generation.settings": {
+  "get_plan_v2_settings": "app/main.py:350"
+ },
+ "app.models.adverse_event": {
+  "AdverseEvent": "app/api/endpoints/about_safety.py:59"
+ },
+ "app.models.ai_audit_log": {
+  "AIAuditLog": "app/api/endpoints/admin.py:26"
+ },
+ "app.models.audit_log": {
+  "AuditLog": "app/api/endpoints/cross_clinic.py:119"
+ },
+ "app.models.baseline_assessment": {
+  "BaselineAssessment": "app/api/endpoints/baseline.py:10"
+ },
+ "app.models.billing_rule": {
+  "BillingRule": "app/services/billing_rules.py:45",
+  "CALCULATION_BASES": "app/services/billing_rules.py:45",
+  "RULE_DOCTOR_SUBSCRIPTION_REWARD": "app/api/endpoints/billing_rules_api.py:39",
+  "RULE_TYPES": "app/api/endpoints/billing_rules_api.py:39"
+ },
+ "app.models.care_transition": {
+  "CareTransitionPacket": "app/api/endpoints/care_transition_api.py:40",
+  "SAFETY_CRITICAL_SECTIONS": "app/services/care_transition.py:39",
+  "SECTION_KEYS": "app/services/care_transition.py:39",
+  "SECTION_PRESENT": "app/services/care_transition.py:39",
+  "SECTION_STATES": "app/services/care_transition.py:39",
+  "SECTION_UNKNOWN": "app/services/care_transition.py:39",
+  "STATUS_ACKNOWLEDGED": "app/services/care_transition.py:39",
+  "STATUS_CANCELLED": "app/services/care_transition.py:39",
+  "STATUS_DRAFT": "app/services/care_transition.py:39",
+  "STATUS_SENT": "app/services/care_transition.py:39",
+  "STATUS_SUPERSEDED": "app/services/care_transition.py:39",
+  "TRANSITION_TYPES": "app/services/care_transition.py:39"
+ },
+ "app.models.caregiver": {
+  "CAREGIVER_PERMISSIONS": "app/api/endpoints/about_safety.py:60",
+  "CaregiverAlert": "app/api/endpoints/caregiver_notifications.py:24",
+  "CaregiverLink": "app/api/endpoints/about_safety.py:60",
+  "PERMISSION_COLUMNS": "app/api/endpoints/patient_family.py:54",
+  "active_caregiver_link_filter": "app/api/endpoints/patient_care_team.py:41",
+  "caregiver_alert_filter": "app/api/endpoints/caregiver_notifications.py:24",
+  "granted_caregiver_link_filter": "app/api/endpoints/caregiver_scope.py:50",
+  "permission_map": "app/api/endpoints/caregiver_scope.py:50"
+ },
+ "app.models.caregiver_observation": {
+  "CaregiverObservation": "app/api/endpoints/caregivers.py:31"
+ },
+ "app.models.certification": {
+  "COMMON_CERTIFICATIONS": "app/api/endpoints/certifications.py:17",
+  "Certification": "app/api/endpoints/certifications.py:17"
+ },
+ "app.models.clinic": {
+  "Clinic": "app/api/endpoints/admin.py:27"
+ },
+ "app.models.clinic_domain": {
+  "ClinicDomain": "app/api/endpoints/clinics.py:19"
+ },
+ "app.models.clinical_document": {
+  "ClinicalDocument": "app/api/endpoints/document_upload.py:31"
+ },
+ "app.models.cme_event": {
+  "CMEEvent": "app/api/endpoints/admin_cme.py:21"
+ },
+ "app.models.country_formulary": {
+  "CountryFormulary": "app/services/formulary_engine.py:49",
+  "DeviceAvailability": "app/services/formulary_engine.py:123",
+  "WHOEssentialMedicine": "app/services/formulary_engine.py:75"
+ },
+ "app.models.cross_clinic_access": {
+  "CrossClinicAccess": "app/api/endpoints/cross_clinic.py:44"
+ },
+ "app.models.daily_log": {
+  "DailyLog": "app/api/endpoints/checkin.py:25",
+  "DailyLogReview": "app/services/checkin_review.py:61",
+  "FlareType": "app/api/endpoints/patient_symptoms.py:27"
+ },
+ "app.models.daily_task": {
+  "DailyTask": "app/api/endpoints/admin.py:28"
+ },
+ "app.models.doctor": {
+  "Doctor": "app/api/endpoints/admin.py:29",
+  "DoctorSpecialtyAudit": "app/api/endpoints/admin.py:29"
+ },
+ "app.models.doctor_action": {
+  "ActionType": "app/api/endpoints/actions.py:14",
+  "DoctorAction": "app/api/endpoints/actions.py:14"
+ },
+ "app.models.doctor_board_question": {
+  "DoctorBoardQuestion": "app/services/board_prep_generation_service.py:10"
+ },
+ "app.models.doctor_clinic_membership": {
+  "DoctorClinicMembership": "app/api/endpoints/admin.py:30"
+ },
+ "app.models.doctor_clinical_case": {
+  "DoctorClinicalCase": "app/api/endpoints/doctor_education_extra.py:145",
+  "DoctorClinicalCaseCompletion": "app/api/endpoints/doctor_education_extra.py:145"
+ },
+ "app.models.doctor_journal_feed": {
+  "DoctorJournalFeed": "app/scripts/cleanup_incomplete_journal_feed.py:20"
+ },
+ "app.models.doctor_patient": {
+  "DoctorPatient": "app/api/deps/plan_access.py:16",
+  "active_assignment_filter": "app/api/deps/plan_access.py:16"
+ },
+ "app.models.doctor_patient_assignment_event": {
+  "DoctorPatientAssignmentEvent": "app/services/doctor_audit_service.py:31"
+ },
+ "app.models.doctor_review": {
+  "DoctorReview": "app/api/endpoints/doctor_profiles.py:15"
+ },
+ "app.models.doctor_reward_ledger": {
+  "DoctorRewardLedger": "app/api/endpoints/admin_rewards.py:14"
+ },
+ "app.models.doctor_study_stat": {
+  "DoctorStudyStat": "app/services/education_news_service.py:11"
+ },
+ "app.models.eb_notification": {
+  "DoctorEBPreferences": "app/api/endpoints/admin.py:460",
+  "EBContent": "app/api/endpoints/eb_feed.py:30",
+  "EBDoctorUpdate": "app/api/endpoints/eb_feed.py:30",
+  "EBEvidenceStore": "app/api/endpoints/eb_feed.py:30"
+ },
+ "app.models.education_entry": {
+  "EducationEntry": "app/api/endpoints/patient_education.py:27"
+ },
+ "app.models.evidence_cache": {
+  "EvidenceCache": "app/api/endpoints/admin_evidence_cache.py:107"
+ },
+ "app.models.evidence_ledger": {
+  "EvidenceLedger": "app/api/endpoints/evidence_ledger_api.py:24"
+ },
+ "app.models.evidence_retraction_log": {
+  "EvidenceRetractionLog": "app/api/endpoints/retraction_api.py:11"
+ },
+ "app.models.evidence_society": {
+  "EvidenceSociety": "app/api/endpoints/admin_registry.py:17"
+ },
+ "app.models.exchange_governance": {
+  "BASIS_BREAK_GLASS": "app/services/exchange_governance.py:49",
+  "BASIS_CONSENT": "app/services/exchange_governance.py:49",
+  "DISCLOSURE_EXPIRED": "app/services/exchange_governance.py:49",
+  "DISCLOSURE_GRANTED": "app/services/exchange_governance.py:49",
+  "DISCLOSURE_PENDING": "app/services/exchange_governance.py:49",
+  "DISCLOSURE_REVOKED": "app/services/exchange_governance.py:49",
+  "DisclosureAccessLog": "app/services/exchange_governance.py:49",
+  "DisclosureGrant": "app/api/endpoints/exchange_api.py:47",
+  "EXCHANGE_SCOPES": "app/api/endpoints/exchange_api.py:47",
+  "LEGAL_BASES": "app/services/exchange_governance.py:49",
+  "OrganizationTrust": "app/api/endpoints/exchange_api.py:47",
+  "SCOPE_ALLERGIES": "app/services/disclosure_read.py:44",
+  "SCOPE_DIAGNOSES": "app/api/endpoints/cross_clinic.py:46",
+  "SCOPE_LABS": "app/services/disclosure_read.py:44",
+  "SCOPE_MEDICATIONS": "app/services/disclosure_read.py:44",
+  "SCOPE_OUTCOMES": "app/services/disclosure_read.py:44",
+  "SCOPE_REHAB_PLAN": "app/services/disclosure_read.py:44",
+  "TRUST_ACTIVE": "app/services/exchange_governance.py:49"
+ },
+ "app.models.exercise_cache": {
+  "ExerciseCache": "app/api/endpoints/admin_registry.py:18"
+ },
+ "app.models.exercise_library": {
+  "ExerciseLibrary": "app/api/endpoints/admin_registry.py:14",
+  "_playable_video_url": "app/services/delivered_media_authority.py:9"
+ },
+ "app.models.feature_flag": {
+  "FeatureFlag": "app/api/endpoints/feature_flags.py:12"
+ },
+ "app.models.gamification": {
+  "Badge": "app/api/endpoints/gamification.py:111",
+  "LEVELS": "app/services/gamification_service.py:8",
+  "POINT_VALUES": "app/services/gamification_service.py:8",
+  "PatientBadge": "app/api/endpoints/gamification.py:111",
+  "PatientPoints": "app/api/endpoints/caregiver_scope.py:57",
+  "PointTransaction": "app/services/gamification_service.py:8"
+ },
+ "app.models.guideline_chunk": {
+  "GuidelineChunk": "app/services/rehab/retraction_watchdog.py:124"
+ },
+ "app.models.invite_token": {
+  "InviteStatus": "app/api/endpoints/invites.py:22",
+  "InviteToken": "app/api/endpoints/invites.py:22"
+ },
+ "app.models.llm_provider_config": {
+  "LlmProviderConfig": "app/api/endpoints/admin_llm.py:25"
+ },
+ "app.models.llm_usage_log": {
+  "LLMUsageLog": "app/api/endpoints/admin.py:32"
+ },
+ "app.models.mdt": {
+  "MDT_ROLES": "app/api/endpoints/mdt.py:83",
+  "MdtChatMessage": "app/api/endpoints/mdt.py:83",
+  "MdtChatMessageRead": "app/api/endpoints/mdt.py:83",
+  "MdtMeeting": "app/api/endpoints/mdt.py:83",
+  "MdtMember": "app/api/endpoints/mdt.py:83",
+  "MdtNote": "app/api/endpoints/mdt.py:83",
+  "MdtTeam": "app/api/endpoints/mdt.py:83"
+ },
+ "app.models.mdt_coordination": {
+  "MdtActionItem": "app/api/endpoints/mdt_coordination.py:29",
+  "MdtCaseAccessRequest": "app/api/endpoints/mdt_coordination.py:29",
+  "MdtCaseAuditEvent": "app/api/endpoints/mdt_coordination.py:29",
+  "MdtCaseConference": "app/api/endpoints/mdt_coordination.py:29",
+  "MdtCaseDecision": "app/api/endpoints/mdt_coordination.py:29",
+  "MdtCaseInvitation": "app/api/endpoints/mdt_coordination.py:29",
+  "MdtCaseMessage": "app/api/endpoints/mdt_coordination.py:29",
+  "MdtCaseParticipant": "app/api/endpoints/mdt_coordination.py:29",
+  "MdtCaseRecommendation": "app/api/endpoints/mdt_coordination.py:29",
+  "MdtDecisionParticipant": "app/api/endpoints/mdt_coordination.py:29",
+  "MdtPlanChangeProposal": "app/api/endpoints/mdt_coordination.py:29"
+ },
+ "app.models.medication_intake_log": {
+  "MedicationIntakeLog": "app/api/endpoints/patient_medications.py:25"
+ },
+ "app.models.message": {
+  "Message": "app/api/endpoints/actions.py:15",
+  "MessageType": "app/api/endpoints/actions.py:15"
+ },
+ "app.models.notification": {
+  "Notification": "app/api/endpoints/alerts.py:32",
+  "NotificationCoalesceQueue": "app/services/notification_jobs.py:1194",
+  "NotificationDedupKey": "app/services/notification_effectiveness.py:39",
+  "NotificationDigestQueue": "app/services/notification_jobs.py:1322",
+  "NotificationPreference": "app/api/endpoints/notifications.py:33"
+ },
+ "app.models.nurse_visit": {
+  "NurseVisit": "app/api/endpoints/auth.py:55"
+ },
+ "app.models.otp_code": {
+  "OTPCode": "app/core/otp_service.py:93"
+ },
+ "app.models.outcome_tracking": {
+  "ComplianceLog": "app/api/endpoints/outcomes.py:18",
+  "OutcomeAssessment": "app/api/endpoints/outcomes.py:18",
+  "ProgressSnapshot": "app/api/endpoints/outcomes.py:18"
+ },
+ "app.models.password_reset_token": {
+  "PasswordResetToken": "app/api/endpoints/auth.py:58"
+ },
+ "app.models.password_setup_token": {
+  "PasswordSetupToken": "app/api/endpoints/admin.py:38"
+ },
+ "app.models.patient": {
+  "Patient": "app/api/endpoints/about_safety.py:62"
+ },
+ "app.models.patient_allergy": {
+  "PatientAllergy": "app/api/endpoints/patient_allergies.py:29"
+ },
+ "app.models.patient_device": {
+  "CONNECTIVITY_CONNECTED": "app/services/device_lifecycle.py:43",
+  "CONNECTIVITY_DISCONNECTED": "app/services/device_lifecycle.py:43",
+  "CONNECTIVITY_UNKNOWN": "app/services/device_lifecycle.py:43",
+  "DEVICE_ACTIVE": "app/services/device_lifecycle.py:43",
+  "DEVICE_ASSOCIATED": "app/services/device_lifecycle.py:43",
+  "DEVICE_BATTERY_LOW": "app/services/device_lifecycle.py:43",
+  "DEVICE_CALIBRATION_INVALID": "app/services/device_lifecycle.py:43",
+  "DEVICE_CONNECTIVITY_DEGRADED": "app/services/device_lifecycle.py:43",
+  "DEVICE_EVENT_ASSOCIATED": "app/services/device_lifecycle.py:43",
+  "DEVICE_EVENT_DISASSOCIATED": "app/services/device_lifecycle.py:43",
+  "DEVICE_EVENT_RETIRED": "app/services/device_lifecycle.py:43",
+  "DEVICE_EVENT_STATUS_CHANGED": "app/services/device_lifecycle.py:43",
+  "DEVICE_LOST": "app/services/device_lifecycle.py:43",
+  "DEVICE_REGISTERED": "app/api/endpoints/device_api.py:35",
+  "DEVICE_REPLACED": "app/services/device_lifecycle.py:43",
+  "DEVICE_RETIRED": "app/services/device_lifecycle.py:43",
+  "DEVICE_STATUSES": "app/services/device_lifecycle.py:43",
+  "DeviceLifecycleEvent": "app/services/device_lifecycle.py:43",
+  "IMPAIRED_STATUSES": "app/services/device_lifecycle.py:43",
+  "PatientDevice": "app/api/endpoints/device_api.py:35"
+ },
+ "app.models.patient_education_card": {
+  "PatientEducationCard": "app/api/endpoints/patient_education_news.py:174"
+ },
+ "app.models.patient_education_progress": {
+  "PatientEducationProgress": "app/api/endpoints/patient_education.py:28"
+ },
+ "app.models.patient_education_review": {
+  "PatientEducationReview": "app/api/endpoints/patient_education_review.py:14"
+ },
+ "app.models.patient_goal": {
+  "PatientGoal": "app/api/endpoints/patient_goals.py:15"
+ },
+ "app.models.patient_identity": {
+  "CANDIDATE_AUTO_LINKED": "app/services/patient_matching.py:49",
+  "CANDIDATE_MERGED": "app/services/patient_matching.py:49",
+  "CANDIDATE_PENDING": "app/services/patient_matching.py:49",
+  "CANDIDATE_REJECTED": "app/services/patient_matching.py:49",
+  "METHOD_DETERMINISTIC": "app/services/patient_matching.py:49",
+  "METHOD_PROBABILISTIC": "app/services/patient_matching.py:49",
+  "PatientIdentifier": "app/services/patient_matching.py:49",
+  "PatientMatchCandidate": "app/services/patient_matching.py:49",
+  "PatientMergeLog": "app/services/patient_matching.py:49"
+ },
+ "app.models.patient_lab_result": {
+  "PatientLabResult": "app/api/endpoints/caregiver_scope.py:59"
+ },
+ "app.models.patient_learning_stat": {
+  "PatientLearningStat": "app/api/endpoints/patient_education_news.py:9"
+ },
+ "app.models.patient_medication": {
+  "PatientMedication": "app/api/endpoints/patient_documents.py:26"
+ },
+ "app.models.patient_referral": {
+  "PatientReferral": "app/api/endpoints/doctor_patient.py:25"
+ },
+ "app.models.patient_teach_back": {
+  "PatientTeachBack": "app/api/endpoints/teach_back_api.py:21"
+ },
+ "app.models.patient_vital_sign": {
+  "PatientVitalSign": "app/api/endpoints/doctor/monitoring.py:37"
+ },
+ "app.models.pending_registration": {
+  "PendingRegistration": "app/api/endpoints/admin.py:35"
+ },
+ "app.models.plan_delivery_confirmation": {
+  "PlanDeliveryConfirmation": "app/api/endpoints/plan_delivery.py:19"
+ },
+ "app.models.plan_exercise": {
+  "PlanExercise": "app/api/endpoints/admin_registry.py:15"
+ },
+ "app.models.plan_expiration": {
+  "PlanExpiration": "app/services/notification_jobs.py:249"
+ },
+ "app.models.plan_generation_call": {
+  "PlanGenerationCall": "app/services/cost_alert_job.py:35"
+ },
+ "app.models.plan_generation_job": {
+  "PlanGenerationJob": "app/api/endpoints/admin.py:1107"
+ },
+ "app.models.plan_generation_media": {
+  "PlanGenerationMedia": "app/services/plan_job_retention.py:36"
+ },
+ "app.models.plan_item_evidence": {
+  "PlanItemEvidence": "app/api/endpoints/evidence_ledger_api.py:25"
+ },
+ "app.models.plan_lineage": {
+  "PlanLineage": "app/api/endpoints/evidence_ledger_api.py:26"
+ },
+ "app.models.plan_visibility": {
+  "PlanVisibilityRule": "app/api/endpoints/doctor_notifications.py:710"
+ },
+ "app.models.provider_credit_topup": {
+  "ProviderCreditTopup": "app/api/endpoints/admin.py:33"
+ },
+ "app.models.quarantined_upload": {
+  "QuarantinedUpload": "app/api/endpoints/document_upload.py:30"
+ },
+ "app.models.rehab_phase": {
+  "RehabPhase": "app/api/endpoints/phase_progression.py:18"
+ },
+ "app.models.rehab_plan": {
+  "PATIENT_PAUSE_REASONS": "app/api/endpoints/plans.py:27",
+  "RehabPlan": "app/api/deps/plan_access.py:17"
+ },
+ "app.models.rehab_progress": {
+  "RehabProgress": "app/api/endpoints/cross_clinic.py:51"
+ },
+ "app.models.rehab_session": {
+  "ALLOWED_TRANSITIONS": "app/api/endpoints/rehab_sessions.py:35",
+  "RehabSession": "app/api/endpoints/rehab_sessions.py:35",
+  "SESSION_ACTIVE": "app/api/endpoints/rehab_sessions.py:35",
+  "SESSION_COMPLETED": "app/api/endpoints/rehab_sessions.py:35",
+  "SESSION_PAUSED": "app/api/endpoints/rehab_sessions.py:35",
+  "SESSION_STOPPED": "app/api/endpoints/rehab_sessions.py:35"
+ },
+ "app.models.retraction_watch": {
+  "RetractionWatch": "app/services/retraction_prefilter.py:46"
+ },
+ "app.models.safety_rule": {
+  "SafetyRule": "app/api/endpoints/admin_registry.py:16"
+ },
+ "app.models.scheduler_job_run": {
+  "SchedulerJobRun": "app/api/endpoints/scheduler.py:338"
+ },
+ "app.models.sms_job": {
+  "SMSJob": "app/services/sms_async.py:29"
+ },
+ "app.models.specialty_evidence_source": {
+  "ContentEvidenceLink": "app/services/evidence_registry.py:53",
+  "SpecialtyEvidenceSource": "app/api/endpoints/evidence_registry_api.py:40"
+ },
+ "app.models.support": {
+  "SupportConversation": "app/api/endpoints/about_safety.py:63",
+  "SupportMessage": "app/api/endpoints/about_safety.py:63"
+ },
+ "app.models.sync_version": {
+  "SyncVersion": "app/api/endpoints/sync.py:24"
+ },
+ "app.models.system_health_log": {
+  "SystemHealthLog": "app/services/rehab/pipeline_health_service.py:272"
+ },
+ "app.models.teleconsultation": {
+  "TeleconsultAvailability": "app/api/endpoints/teleconsult.py:19",
+  "TeleconsultSession": "app/api/endpoints/patient_care_team.py:53"
+ },
+ "app.models.terminology": {
+  "CONCEPT_ACTIVE": "app/services/terminology.py:37",
+  "CONCEPT_DEPRECATED": "app/services/terminology.py:37",
+  "CONCEPT_RETIRED": "app/services/terminology.py:37",
+  "EQUIV_UNMATCHED": "app/services/terminology.py:37",
+  "TerminologyConcept": "app/services/terminology.py:37",
+  "TerminologyConceptMap": "app/services/terminology.py:37",
+  "TerminologyDesignation": "app/services/terminology.py:37",
+  "TerminologySystem": "app/api/endpoints/terminology_api.py:29",
+  "TerminologyValueSet": "app/services/terminology.py:37",
+  "TerminologyValueSetMember": "app/services/terminology.py:37"
+ },
+ "app.models.territory": {
+  "CareOrganization": "app/api/endpoints/territory.py:33",
+  "CareOrganizationMember": "app/seeds/seed_test_users.py:369",
+  "TerritorialAssignment": "app/api/endpoints/territory.py:33",
+  "Territory": "app/api/endpoints/territory.py:33",
+  "TerritoryLevel": "app/seeds/seed_test_users.py:369"
+ },
+ "app.models.user": {
+  "User": "app/api/endpoints/about_safety.py:64"
+ },
+ "app.models.user_session": {
+  "UserSession": "app/api/endpoints/auth.py:60"
+ },
+ "app.schemas.common": {
+  "LogoutResponse": "app/api/endpoints/auth.py:74"
+ },
+ "app.schemas.responses": {
+  "AdminExerciseListResponse": "app/api/endpoints/admin_registry.py:21",
+  "AdminExerciseResponse": "app/api/endpoints/admin_registry.py:21",
+  "AdminExerciseStatsResponse": "app/api/endpoints/admin_registry.py:21",
+  "AdminMutationResponse": "app/api/endpoints/admin_registry.py:21",
+  "AgeAdjustmentsResponse": "app/api/endpoints/service_hub.py:24",
+  "AuditReviewResponse": "app/api/endpoints/audit.py:21",
+  "AuthMeResponse": "app/api/endpoints/auth.py:81",
+  "AuthMeUpdateRequest": "app/api/endpoints/auth.py:81",
+  "AuthSessionContextResponse": "app/api/endpoints/auth.py:81",
+  "AuthSessionsResponse": "app/api/endpoints/auth.py:81",
+  "AwardPointsResponse": "app/api/endpoints/gamification.py:18",
+  "BadgeListResponse": "app/api/endpoints/gamification.py:18",
+  "BaselineCheckResponse": "app/api/endpoints/baseline.py:14",
+  "BaselineChecklistResponse": "app/api/endpoints/baseline.py:14",
+  "CacheClearResponse": "app/api/endpoints/admin_evidence_cache.py:23",
+  "CacheIngestResponse": "app/api/endpoints/admin_evidence_cache.py:23",
+  "CacheStatsResponse": "app/api/endpoints/admin_evidence_cache.py:23",
+  "CachedExerciseListResponse": "app/api/endpoints/admin_registry.py:21",
+  "CaregiverActionResponse": "app/api/endpoints/caregivers.py:43",
+  "CaregiverAlertListResponse": "app/api/endpoints/caregivers.py:43",
+  "CaregiverDashboardResponse": "app/api/endpoints/caregivers.py:43",
+  "CaregiverInviteResponse": "app/api/endpoints/caregivers.py:43",
+  "CaregiverObservationRequest": "app/api/endpoints/caregivers.py:43",
+  "CaregiverPatientProgressResponse": "app/api/endpoints/caregivers.py:43",
+  "CaregiverTaskLogRequest": "app/api/endpoints/caregivers.py:43",
+  "CaregiverTodayTaskItem": "app/api/endpoints/caregivers.py:43",
+  "CertActionResponse": "app/api/endpoints/certifications.py:20",
+  "CertCommonResponse": "app/api/endpoints/certifications.py:20",
+  "ChartDataResponse": "app/api/endpoints/outcomes.py:24",
+  "ClinicActionResponse": "app/api/endpoints/clinics.py:25",
+  "ClinicDetailResponse": "app/api/endpoints/clinics.py:25",
+  "ClinicListResponse": "app/api/endpoints/clinics.py:25",
+  "ClinicStatsResponse": "app/api/endpoints/clinics.py:25",
+  "ClinicalSummaryResponse": "app/api/endpoints/plan_save.py:28",
+  "ComplianceResponse": "app/api/endpoints/outcomes.py:24",
+  "DayCompleteResponse": "app/api/endpoints/patient_progress.py:27",
+  "DoctorAnalyticsResponse": "app/api/endpoints/service_hub.py:24",
+  "DoctorApprovalsResponse": "app/api/endpoints/doctor/approvals.py:13",
+  "DoctorAvailabilityResponse": "app/api/endpoints/teleconsult.py:26",
+  "DoctorDashboardSummaryResponse": "app/api/endpoints/doctor/dashboard.py:20",
+  "DoctorPatientJourneyResponse": "app/api/endpoints/doctor/patient_journey.py:17",
+  "DoctorPatientsRegistryPaginationResponse": "app/api/endpoints/doctor/monitoring.py:39",
+  "DoctorPatientsRegistryResponse": "app/api/endpoints/doctor/patients.py:27",
+  "DoctorPlanWorkspaceCreateDraftResponse": "app/api/endpoints/doctor/plan_workspace.py:16",
+  "DoctorPlanWorkspaceResponse": "app/api/endpoints/doctor/plan_workspace.py:16",
+  "DoctorRevenueOverviewResponse": "app/api/endpoints/doctor/revenue.py:14",
+  "DoctorSafetyResultsResponse": "app/api/endpoints/doctor/safety.py:15",
+  "DocumentUploadResponse": "app/api/endpoints/document_upload.py:33",
+  "EnvironmentExercisesResponse": "app/api/endpoints/service_hub.py:24",
+  "EvidenceAuditResponse": "app/api/endpoints/evidence_audit.py:24",
+  "EvidenceCompareResponse": "app/api/endpoints/evidence_audit.py:24",
+  "EvidenceLevelResponse": "app/api/endpoints/service_hub.py:24",
+  "FeatureFlagCheckResponse": "app/api/endpoints/feature_flags.py:15",
+  "FeatureFlagListResponse": "app/api/endpoints/feature_flags.py:15",
+  "FeedbackHistoryResponse": "app/api/endpoints/feedback_processing.py:25",
+  "FeedbackTrendsResponse": "app/api/endpoints/feedback_processing.py:25",
+  "FhirBundleResponse": "app/api/endpoints/fhir.py:32",
+  "FhirResourceResponse": "app/api/endpoints/fhir.py:32",
+  "FullPlanResponse": "app/api/endpoints/plan_save.py:28",
+  "GamificationStatsResponse": "app/api/endpoints/gamification.py:18",
+  "GenericEndpointResponse": "app/api/endpoints/adaptive_api.py:18",
+  "HealthCheckResponse": "app/api/endpoints/monitoring.py:15",
+  "InviteAcceptResponse": "app/api/endpoints/invites.py:28",
+  "InviteActionResponse": "app/api/endpoints/invites.py:28",
+  "InviteValidationResponse": "app/api/endpoints/invites.py:28",
+  "MarkReadResponse": "app/api/endpoints/notifications.py:36",
+  "MyExercisesResponse": "app/api/endpoints/exercises.py:20",
+  "NurseVisitActionResponse": "app/api/endpoints/nurse_visits.py:27",
+  "OtpSentResponse": "app/api/endpoints/auth.py:75",
+  "OutcomeSummaryResponse": "app/api/endpoints/outcomes.py:24",
+  "OwnershipCheckResponse": "app/api/endpoints/doctor_patient.py:35",
+  "PainTrendResponse": "app/api/endpoints/service_hub.py:24",
+  "PasswordResetVerifiedResponse": "app/api/endpoints/auth.py:75",
+  "PatientChart": "app/api/endpoints/doctor/patients.py:27",
+  "PatientGoalActionResponse": "app/api/endpoints/patient_goals.py:19",
+  "PatientGoalListResponse": "app/api/endpoints/patient_goals.py:19",
+  "PatientLedgerResponse": "app/api/endpoints/evidence_ledger_api.py:30",
+  "PatientProgressAnalyticsResponse": "app/api/endpoints/service_hub.py:24",
+  "PatientProgressSummaryResponse": "app/api/endpoints/patient_progress.py:27",
+  "PendingReviewsResponse": "app/api/endpoints/evidence_ledger_api.py:30",
+  "PhaseActionResponse": "app/api/endpoints/phase_progression.py:24",
+  "PlanDeliveryActionResponse": "app/api/endpoints/plan_delivery.py:25",
+  "PlanDeliveryResponse": "app/api/endpoints/plan_delivery.py:25",
+  "PlanEvidenceResponse": "app/api/endpoints/evidence_ledger_api.py:30",
+  "PlanLineageResponse": "app/api/endpoints/evidence_ledger_api.py:30",
+  "PlanPendingResponse": "app/api/endpoints/plan_approval.py:39",
+  "PlanValidationResponse": "app/api/endpoints/service_hub.py:24",
+  "PopulationStatsResponse": "app/api/endpoints/service_hub.py:24",
+  "ProgressSnapshotCreatedResponse": "app/api/endpoints/outcomes.py:24",
+  "ProgressStatsResponse": "app/api/endpoints/patient_progress.py:27",
+  "PromptActionResponse": "app/api/endpoints/prompt_admin.py:11",
+  "PromptCompareResponse": "app/api/endpoints/prompt_admin.py:11",
+  "PromptListResponse": "app/api/endpoints/prompt_admin.py:11",
+  "PromptVersionListResponse": "app/api/endpoints/prompt_admin.py:11",
+  "PubmedSearchResponse": "app/api/endpoints/service_hub.py:24",
+  "RedFlagsResponse": "app/api/endpoints/service_hub.py:24",
+  "RegisterInitResponse": "app/api/endpoints/auth.py:75",
+  "RetractionListResponse": "app/api/endpoints/retraction_api.py:15",
+  "RetractionReviewResponse": "app/api/endpoints/retraction_api.py:15",
+  "RetractionScanResponse": "app/api/endpoints/retraction_api.py:15",
+  "RetractionStatsResponse": "app/api/endpoints/retraction_api.py:15",
+  "RiskPatientsResponse": "app/api/endpoints/service_hub.py:24",
+  "SafetyRuleListResponse": "app/api/endpoints/admin_registry.py:21",
+  "SamdAuditTrailResponse": "app/api/endpoints/samd_audit.py:12",
+  "SamdMetricsResponse": "app/api/endpoints/samd_audit.py:12",
+  "SamdPendingReviewsResponse": "app/api/endpoints/samd_audit.py:12",
+  "SamdReviewResponse": "app/api/endpoints/samd_audit.py:12",
+  "SeederResponse": "app/api/endpoints/admin_registry.py:21",
+  "SessionTodayResponse": "app/api/endpoints/sessions.py:19",
+  "SignoffResponse": "app/api/endpoints/evidence_ledger_api.py:30",
+  "SocietyListResponse": "app/api/endpoints/admin_registry.py:21",
+  "StatusResponse": "app/api/endpoints/auth.py:75",
+  "StatusWithIdResponse": "app/api/endpoints/messages.py:50",
+  "SuspendedExercisesResponse": "app/api/endpoints/retraction_api.py:15",
+  "SyncPullResponse": "app/api/endpoints/sync.py:38",
+  "SyncPushResponse": "app/api/endpoints/sync.py:38",
+  "SyncStatusResponse": "app/api/endpoints/sync.py:38",
+  "TaskGenerationResponse": "app/api/endpoints/scheduler.py:20",
+  "TeleconsultActionResponse": "app/api/endpoints/teleconsult.py:26",
+  "TodayFeedbackResponse": "app/api/endpoints/today_tasks.py:98",
+  "TodayTaskStatusResponse": "app/api/endpoints/today_tasks.py:98",
+  "UnassignResponse": "app/api/endpoints/doctor_patient.py:35",
+  "UnreadCountResponse": "app/api/endpoints/notifications.py:36",
+  "UnreadMessageCountResponse": "app/api/endpoints/messages.py:50",
+  "VectorEmbedResponse": "app/api/endpoints/admin_vector_search.py:19",
+  "VectorSearchResponse": "app/api/endpoints/admin_vector_search.py:19",
+  "VectorStatsResponse": "app/api/endpoints/admin_vector_search.py:19"
+ },
+ "app.scripts.check_canonical_registry_integrity": {
+  "main": "deploy/hetzner/deploy/myrehab-deploy:106 (python -m)"
+ },
+ "app.scripts.provision_canonical_registry": {
+  "main": "app/scripts/bootstrap.py:17 (bootstrap stage)"
+ },
+ "app.services": {
+  "alert_compat": "app/api/endpoints/alerts.py:35",
+  "db_exercise_registry": "app/bootstrap/mobile_lifespan.py:38",
+  "patient_education_authority": "app/api/endpoints/patient_education_review.py:15",
+  "teach_back": "app/api/endpoints/teach_back_api.py:22"
+ },
+ "app.services.audit_service": {
+  "audit_service": "app/api/endpoints/audit.py:19"
+ },
+ "app.services.cached_evidence_store": {
+  "bulk_ingest_common_conditions": "app/api/endpoints/admin_evidence_cache.py:83",
+  "get_evidence_cache_stats": "app/api/endpoints/admin_evidence_cache.py:96",
+  "ingest_from_pubmed": "app/api/endpoints/admin_evidence_cache.py:65"
+ },
+ "app.services.circuit_breaker": {
+  "RedisCircuitBreaker": "app/services/llm_router.py:1311",
+  "get_all_provider_statuses": "app/api/endpoints/health.py:177",
+  "get_redis_client_for_cb": "app/api/endpoints/health.py:105"
+ },
+ "app.services.current_plan": {
+  "current_plans": "app/api/endpoints/today_tasks.py:71"
+ },
+ "app.services.db_exercise_registry": {
+  "get_stats": "app/api/endpoints/health.py:152",
+  "refresh_cache": "app/api/endpoints/admin_registry.py:19"
+ },
+ "app.services.doctor_specialty": {
+  "NoPendingSpecialtyChange": "app/api/endpoints/admin.py:14",
+  "assign_specialty": "app/api/endpoints/admin.py:14",
+  "canonicalize_specialty": "app/api/endpoints/clinic_admin.py:32",
+  "confirm_declared_specialty": "app/api/endpoints/admin.py:14",
+  "doctors_with_pending_specialty_change": "app/api/endpoints/clinic_admin.py:32",
+  "lock_doctor_row": "app/api/endpoints/eb_feed.py:22",
+  "pending_change_payload": "app/api/endpoints/admin.py:14",
+  "pending_specialty_change": "app/api/endpoints/admin.py:14",
+  "pending_specialty_changes": "app/api/endpoints/admin.py:14",
+  "propose_specialty": "app/api/endpoints/clinic_admin.py:32",
+  "public_specialty": "app/api/endpoints/admin.py:14",
+  "request_specialty_change": "app/api/endpoints/eb_feed.py:22",
+  "resolve_specialty_change": "app/api/endpoints/admin.py:14",
+  "specialty_confirmation_ready": "app/api/endpoints/eb_feed.py:22",
+  "validate_subspecialties": "app/api/endpoints/eb_feed.py:22"
+ },
+ "app.services.eb_ingestion_service": {
+  "EBIngestionService": "app/services/notification_jobs.py:478",
+  "SPECIALTY_ALIASES": "app/workers/education_news_worker.py:359"
+ },
+ "app.services.escalation_policy": {
+  "ESCALATION_EVENT": "app/api/endpoints/doctor_notifications.py:889",
+  "MAX_ESCALATION_AGE_HOURS": "app/services/notification_jobs.py:1931",
+  "next_recipient": "app/api/endpoints/doctor_notifications.py:889"
+ },
+ "app.services.exercise_schedule": {
+  "clamp_days_per_week": "app/api/endpoints/plan_exercises.py:22",
+  "parse_days_per_week": "app/api/endpoints/plan_exercises.py:22",
+  "weekdays_for_days_per_week": "app/services/task_scheduler.py:506"
+ },
+ "app.services.feature_flags": {
+  "is_enabled": "app/api/endpoints/feature_flags.py:13",
+  "refresh_flag_cache": "app/api/endpoints/feature_flags.py:13",
+  "seed_default_flags": "app/seeds/run_all.py:98"
+ },
+ "app.services.llm_error_classifier": {
+  "ErrorClass": "app/services/llm_router.py:30",
+  "classify_error": "app/services/llm_router.py:30",
+  "should_count_for_breaker": "app/services/llm_router.py:30",
+  "should_retry": "app/services/llm_router.py:30"
+ },
+ "app.services.medication_constraints": {
+  "analyze_patient_constraints": "app/api/endpoints/constraints.py:13",
+  "get_comorbidity_constraints": "app/api/endpoints/constraints.py:13",
+  "get_exercise_contraindications": "app/api/endpoints/constraints.py:13",
+  "get_medication_constraints": "app/api/endpoints/constraints.py:13"
+ },
+ "app.services.medication_schedule": {
+  "CLINIC_TZ": "app/api/endpoints/patient_medications.py:29",
+  "DOSE_GRACE_MIN": "app/services/medication_reminder_job.py:40",
+  "MedicationSlotStatus": "app/api/endpoints/patient_medications.py:29",
+  "PRE_WINDOW_MIN": "app/api/endpoints/patient_medications.py:29",
+  "REMINDER_LEAD_MIN": "app/services/medication_reminder_job.py:40",
+  "activate_medication_course": "app/api/endpoints/patient_medications.py:29",
+  "configure_medication_schedule": "app/api/endpoints/patient_medications.py:29",
+  "medication_active_on": "app/api/endpoints/patient_medications.py:29",
+  "medication_is_as_needed": "app/api/endpoints/patient_medications.py:29",
+  "medication_schedule_requires_configuration": "app/api/endpoints/patient_medications.py:29",
+  "medication_slots_on": "app/api/endpoints/patient_medications.py:29",
+  "resolve_dose_times": "app/api/endpoints/patient_medications.py:29",
+  "slot_local_date": "app/api/endpoints/patient_medications.py:29",
+  "slot_status": "app/api/endpoints/patient_medications.py:29",
+  "slot_to_datetime": "app/api/endpoints/patient_medications.py:29"
+ },
+ "app.services.monitoring": {
+  "get_cost_summary": "app/api/endpoints/monitoring.py:11"
+ },
+ "app.services.notification_delivery_scope": {
+  "recipient_delivery_scope": "app/api/endpoints/mdt_coordination.py:55"
+ },
+ "app.services.notification_identity": {
+  "PatientNames": "app/services/notification_reading.py:43"
+ },
+ "app.services.notification_push_delivery": {
+  "deliver_prepared_pushes": "app/services/notification_jobs.py:1878",
+  "due_push_filter": "app/services/notification_jobs.py:1878"
+ },
+ "app.services.notification_router": {
+  "notify": "app/api/endpoints/actions.py:99",
+  "notify_async": "app/api/endpoints/adverse_events.py:145"
+ },
+ "app.services.notification_service": {
+  "NotificationService": "app/services/notification_jobs.py:1195"
+ },
+ "app.services.notification_surfaces": {
+  "ACTION_REQUIRED": "app/services/doctor_today.py:56",
+  "DOCTOR_SURFACES": "app/api/endpoints/doctor_notifications.py:35",
+  "actionability_for_event": "app/api/endpoints/doctor_notifications.py:35",
+  "build_deep_link": "app/services/doctor_today.py:56",
+  "event_types_for_surface": "app/api/endpoints/doctor_notifications.py:35",
+  "surface_for_event": "app/api/endpoints/doctor_notifications.py:35"
+ },
+ "app.services.notification_templates": {
+  "render": "app/api/endpoints/caregiver_scope.py:61",
+  "resolve_user_lang": "app/api/endpoints/caregiver_scope.py:61"
+ },
+ "app.services.patient_chart_service": {
+  "build_patient_chart": "app/api/endpoints/doctor/patients.py:29"
+ },
+ "app.services.patient_education_authority": {
+  "card_is_authorized": "app/api/endpoints/patient_education_news.py:188",
+  "reviewed_notification_text": "app/api/endpoints/notifications.py:146"
+ },
+ "app.services.rehab.doctor_signoff_service": {
+  "create_signoff": "app/api/endpoints/evidence_ledger_api.py:28",
+  "get_pending_reviews": "app/api/endpoints/evidence_ledger_api.py:28"
+ },
+ "app.services.rehab.ncbi_rate_limiter": {
+  "get_ncbi_rate_limiter": "app/services/rehab/retraction_watchdog.py:199"
+ },
+ "app.services.rehab.pubmed_service": {
+  "PUBMED_API": "app/services/rehab/retraction_watchdog.py:44",
+  "PubMedService": "app/api/endpoints/service_hub.py:112"
+ },
+ "app.services.specialty_domains": {
+  "RETIRED_SPECIALTY_KEYS": "app/api/endpoints/eb_feed.py:168",
+  "SPECIALTY_DOMAINS": "app/api/endpoints/admin.py:24",
+  "SPECIALTY_LABELS": "app/api/endpoints/eb_feed.py:168",
+  "_clean_key": "app/services/myhub_scope.py:36",
+  "combined_domain_query": "app/workers/education_news_worker.py:392",
+  "combined_domain_terms": "app/workers/education_news_worker.py:392",
+  "combined_society_terms": "app/workers/education_news_worker.py:392",
+  "domain_terms": "app/workers/education_news_worker.py:361",
+  "parent_specialty": "app/services/clinical_case_generation_service.py:406"
+ },
+ "app.services.time_policy": {
+  "user_zone": "app/services/notification_jobs.py:2086"
+ }
+}

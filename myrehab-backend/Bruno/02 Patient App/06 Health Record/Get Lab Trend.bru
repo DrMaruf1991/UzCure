@@ -1,0 +1,51 @@
+meta {
+  name: Get Lab Trend
+  type: http
+  seq: 9
+}
+
+get {
+  url: {{baseUrl}}/api/patient-labs/{{patientId}}/trend/{{labTestName}}
+  body: none
+  auth: bearer
+}
+
+params:query {
+  ~days: 90
+}
+
+params:path {
+  patient_id: {{patientId}}
+  test_name: {{labTestName}}
+}
+
+auth:bearer {
+  token: {{patientAccessToken}}
+}
+
+docs {
+  # Get Lab Trend
+
+  `GET /api/patient-labs/{patient_id}/trend/{test_name}`
+
+  Get trend for a specific lab test over time.
+
+  | | |
+  |---|---|
+  | App | `patient` |
+  | Role required | `patient` |
+  | Auth | Bearer `{{patientAccessToken}}` |
+  | Route group | `patient_read` |
+  | Rollout | `shadow` - reviewed and mounted; the client may build against it. |
+
+  **Retry (safe_client_retry).** Safe to retry on timeout or 5xx with exponential backoff. Nothing changes server-side.
+
+  ## Responses
+  - `200` Successful Response
+  - `422` Validation Error
+
+  ## Variables
+  - `{{labTestName}}` - set it in the environment
+  - `{{patientId}}` - filled in by `GET /api/patient/home`
+
+}

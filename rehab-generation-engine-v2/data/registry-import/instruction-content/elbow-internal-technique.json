@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "source_file": "app/services/registries/msk_registry.py",
+  "source_fields": ["precautions", "contraindications", "canonical_name"],
+  "dose_policy": "Load, range, repetitions and tempo are taken from the patient prescription.",
+  "records": [
+    {
+      "exercise_id": "ELBOW_WRIST_EXT_001",
+      "canonical_name": "Wrist Extensor Curls (Rehab)",
+      "source_line": 9749,
+      "instructions": {
+        "en": "Rest your forearm palm-down at the edge of a table, holding a light prescribed dumbbell. Raise and lower your hand at the wrist through the prescribed range, controlling the lowering phase. Increase the weight slowly only as prescribed. Do not perform this exercise during the acute recovery period after extensor-tendon repair.",
+        "ru": "Положите предплечье ладонью вниз у края стола, держа лёгкую назначенную гантель. Поднимайте и опускайте кисть в лучезапястном суставе в назначенном диапазоне, контролируя опускание. Увеличивайте вес медленно, только по назначению. Не выполняйте упражнение в остром восстановительном периоде после сшивания сухожилия разгибателя.",
+        "uz-Latn": "Yengil, belgilangan gantelni ushlab, bilakni kaft pastga qaragan holda stol chetiga qo‘ying. Panjani bilak bo‘g‘imidan belgilangan oraliqda ko‘tarib tushiring, tushirishni nazorat qiling. Og‘irlikni faqat belgilangan tartibda asta oshiring. Yozuvchi mushak payi tikilgandan keyingi o‘tkir tiklanish davrida mashqni bajarmang.",
+        "uz-Cyrl": "Енгил, белгиланган гантелни ушлаб, билакни кафт пастга қараган ҳолда стол четига қўйинг. Панжани билак бўғимидан белгиланган оралиқда кўтариб туширинг, туширишни назорат қилинг. Оғирликни фақат белгиланган тартибда аста оширинг. Ёзувчи мушак пайи тикилгандан кейинги ўткир тикланиш даврида машқни бажарманг."
+      }
+    },
+    {
+      "exercise_id": "ELBOW_REV_CURL_001",
+      "canonical_name": "Reverse Curls (Forearm Rehab)",
+      "source_line": 9782,
+      "name_corrections": {
+        "en": "Elbow Curls with an Overhand Grip",
+        "ru": "Сгибание локтей с хватом сверху",
+        "uz-Latn": "Kaftni pastga qaratib tirsakni bukish",
+        "uz-Cyrl": "Кафтни пастга қаратиб тирсакни букиш"
+      },
+      "instructions": {
+        "en": "Hold the prescribed light weight with an overhand grip, palms facing down. Keep your elbows beside your body while slowly bending and straightening them. Use the prescribed load and repetitions. Do not perform this exercise with an acute fracture.",
+        "ru": "Держите назначенный лёгкий вес хватом сверху, ладонями вниз. Сохраняйте локти у туловища, медленно сгибая и разгибая их. Соблюдайте назначенные нагрузку и число повторений. Не выполняйте упражнение при свежем переломе.",
+        "uz-Latn": "Belgilangan yengil yukni ustidan, kaftlar pastga qaragan holda ushlang. Tirsaklarni gavda yonida tutib, sekin buking va yozing. Belgilangan yuklama va takrorlar soniga amal qiling. Yangi sinish bo‘lsa, mashqni bajarmang.",
+        "uz-Cyrl": "Белгиланган енгил юкни устидан, кафтлар пастга қараган ҳолда ушланг. Тирсакларни гавда ёнида тутиб, секин букинг ва ёзинг. Белгиланган юклама ва такрорлар сонига амал қилинг. Янги синиш бўлса, машқни бажарманг."
+      }
+    },
+    {
+      "exercise_id": "ELBOW_HAMMER_ROT_001",
+      "canonical_name": "Hammer Rotations (Forearm)",
+      "source_line": 9810,
+      "name_corrections": {
+        "en": "Turning the Forearm with a Hammer or Weighted Bar",
+        "ru": "Повороты предплечья с молотком или утяжелённым стержнем",
+        "uz-Latn": "Bolg‘a yoki og‘irlashtirilgan tayoqcha bilan bilakni burish",
+        "uz-Cyrl": "Болға ёки оғирлаштирилган таёқча билан билакни буриш"
+      },
+      "instructions": {
+        "en": "Hold a hammer or weighted bar at the prescribed grip position. Slowly turn your forearm so the palm rotates downwards and upwards, controlling the weight against gravity. Moving your grip farther from the centre increases the leverage; do this only as prescribed. Do not perform this exercise with an acute forearm fracture.",
+        "ru": "Возьмите молоток или утяжелённый стержень в назначенном месте хвата. Медленно поворачивайте предплечье ладонью вниз и вверх, контролируя вес против силы тяжести. Хват дальше от центра увеличивает рычаг; изменяйте его только по назначению. Не выполняйте упражнение при свежем переломе предплечья.",
+        "uz-Latn": "Bolg‘a yoki og‘irlashtirilgan tayoqchani belgilangan joyidan ushlang. Og‘irlikni tortish kuchiga qarshi nazorat qilib, bilakni kaft pastga va yuqoriga qaraydigan qilib sekin buring. Markazdan uzoqroq ushlash richagni uzaytiradi; buni faqat belgilanganida bajaring. Bilak suyaklarining yangi sinishida mashqni bajarmang.",
+        "uz-Cyrl": "Болға ёки оғирлаштирилган таёқчани белгиланган жойидан ушланг. Оғирликни тортиш кучига қарши назорат қилиб, билакни кафт пастга ва юқорига қарайдиган қилиб секин буринг. Марказдан узоқроқ ушлаш ричагни узайтиради; буни фақат белгиланганида бажаринг. Билак суякларининг янги синишида машқни бажарманг."
+      }
+    }
+  ]
+}

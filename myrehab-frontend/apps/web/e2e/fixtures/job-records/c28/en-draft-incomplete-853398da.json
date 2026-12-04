@@ -1,0 +1,3292 @@
+{
+  "generation_completion": {
+    "contract_version": "generation-completion/1.0.0",
+    "state": "complete",
+    "draft_available": true,
+    "plan_available": true,
+    "master_revision": "48e09ab3f783effa24f3d4943619013a3dcdf9ea53f1846c282fa0bf071260ed",
+    "required_languages": [
+      "en",
+      "ru",
+      "uz",
+      "uz-cyrl"
+    ],
+    "ready_languages": [
+      "en",
+      "ru",
+      "uz",
+      "uz-cyrl"
+    ],
+    "locale_states": {
+      "en": "READY",
+      "ru": "READY",
+      "uz": "READY",
+      "uz-cyrl": "READY"
+    },
+    "reasons": [],
+    "held_sentences": {},
+    "initial_generation_complete": true
+  },
+  "timing": {
+    "machine_generation_complete": true,
+    "four_language_completion_seconds": 117.187974,
+    "four_language_slo_met": true,
+    "contract_version": "generation-timing/1.0.0",
+    "clock_origin": "durable_server_admission",
+    "observed_at": "2026-10-17T15:13:31.383789+00:00",
+    "admitted_at": "2026-10-17T15:11:34.195815+00:00",
+    "first_dispatch_at": "2026-10-17T15:11:35.065785+00:00",
+    "current_attempt_started_at": "2026-10-17T15:11:35.065785+00:00",
+    "current_attempt_run_seconds": 116.318004,
+    "current_attempt_elapsed_seconds": 116.318004,
+    "queue_seconds": 0.86997,
+    "wait_seconds": 0,
+    "generation_seconds": 116.318004,
+    "run_seconds": 116.318004,
+    "end_to_end_seconds": 117.187974,
+    "episode_started_at": "2026-10-17T15:11:34.195815+00:00",
+    "episode_first_dispatch_at": "2026-10-17T15:11:35.065785+00:00",
+    "episode_queue_seconds": 0.86997,
+    "episode_wait_seconds": 0,
+    "episode_run_seconds": 116.318004,
+    "episode_elapsed_seconds": 117.187974,
+    "slo_objective_seconds": 240,
+    "slo_exceeded": false,
+    "episode_slo_exceeded": false,
+    "objective_met": false,
+    "outcome": "draft_incomplete",
+    "intervals_known": true,
+    "timing_issues": []
+  },
+  "review": {
+    "contract_version": "plan-review/1.2.0",
+    "revision": 0,
+    "readiness": {
+      "approvable": false,
+      "ready_for_decision": false,
+      "revision": 0,
+      "blockers": [
+        {
+          "reason": "REQUIRED_SECTION_BLANK",
+          "details": {
+            "paths": [
+              "phases.0.exercises.0",
+              "phases.0.exercises.0.days_per_week"
+            ]
+          },
+          "resolution": "edit"
+        },
+        {
+          "reason": "WATCHDOG_BLOCK",
+          "details": {
+            "codes": [
+              "W-06",
+              "W-11"
+            ]
+          },
+          "resolution": "job_state"
+        }
+      ]
+    },
+    "decision_queue": [
+      {
+        "id": "required_content:REQUIRED_SECTION_BLANK",
+        "kind": "required_content",
+        "gate": "editable_field",
+        "code": "REQUIRED_SECTION_BLANK",
+        "severity": "none",
+        "outcome": null,
+        "blocks_approval": true,
+        "blocking_reason": "REQUIRED_SECTION_BLANK",
+        "targets": [
+          "phases.0.exercises.0",
+          "phases.0.exercises.0.days_per_week"
+        ],
+        "finding_ids": [],
+        "allowed_actions": [
+          "edit"
+        ],
+        "current_decision": null,
+        "revision": 0,
+        "details": {
+          "paths": [
+            "phases.0.exercises.0",
+            "phases.0.exercises.0.days_per_week"
+          ]
+        }
+      }
+    ],
+    "notes": [
+      {
+        "id": "finding_group:SAFETY_DOMAINS_NOT_ASSESSED",
+        "kind": "finding_group",
+        "gate": "record",
+        "code": "SAFETY_DOMAINS_NOT_ASSESSED",
+        "severity": "attention",
+        "outcome": "DOCTOR_ATTENTION",
+        "blocks_approval": false,
+        "blocking_reason": null,
+        "targets": [
+          "interactions",
+          "medication_precautions",
+          "diet",
+          "supplements",
+          "contraindications",
+          "adverse_events",
+          "red_flags_escalation",
+          "stop_criteria",
+          "monitoring",
+          "progression_limits",
+          "return_to_activity"
+        ],
+        "finding_ids": [
+          "a634d618ceef",
+          "fe47bc2ea8eb",
+          "166ce1205d44",
+          "c74aff67410e",
+          "e0400ae7bc13",
+          "288def958211",
+          "99c3856fa6b5",
+          "f514fd3d2917",
+          "2c19c39ccc78",
+          "2b35fe167b16",
+          "ab8c309740a2"
+        ],
+        "allowed_actions": [],
+        "current_decision": null,
+        "revision": 0,
+        "details": {
+          "concern": "code:SAFETY_DOMAINS_NOT_ASSESSED",
+          "codes": [
+            "SAFETY_DOMAINS_NOT_ASSESSED"
+          ],
+          "finding_paths": [
+            "findings.6",
+            "findings.7",
+            "findings.8",
+            "findings.9",
+            "findings.10",
+            "findings.11",
+            "findings.12",
+            "findings.13",
+            "findings.14",
+            "findings.15",
+            "findings.16"
+          ],
+          "invalidated": [],
+          "related_items": []
+        }
+      },
+      {
+        "id": "finding_group:MEDICATION_LABEL_NOT_REQUESTED",
+        "kind": "finding_group",
+        "gate": "record",
+        "code": "MEDICATION_LABEL_NOT_REQUESTED",
+        "severity": "attention",
+        "outcome": "DOCTOR_ATTENTION",
+        "blocks_approval": false,
+        "blocking_reason": null,
+        "targets": [
+          "fact-03",
+          "fact-04",
+          "fact-05",
+          "fact-06",
+          "fact-07"
+        ],
+        "finding_ids": [
+          "035a37b3cb8b",
+          "d2ed3004ac23",
+          "a1e9aa0f165f",
+          "7bc477032429",
+          "072e252fbc30"
+        ],
+        "allowed_actions": [],
+        "current_decision": null,
+        "revision": 0,
+        "details": {
+          "concern": "code:MEDICATION_LABEL_NOT_REQUESTED",
+          "codes": [
+            "MEDICATION_LABEL_NOT_REQUESTED"
+          ],
+          "finding_paths": [
+            "findings.17",
+            "findings.18",
+            "findings.19",
+            "findings.20",
+            "findings.21"
+          ],
+          "invalidated": [],
+          "related_items": []
+        }
+      },
+      {
+        "id": "finding_group:AUTHORED_EXERCISE_UNCITED_WITHHELD",
+        "kind": "finding_group",
+        "gate": "editable_field",
+        "code": "AUTHORED_EXERCISE_UNCITED_WITHHELD",
+        "severity": "attention",
+        "outcome": "DOCTOR_ATTENTION",
+        "blocks_approval": false,
+        "blocking_reason": null,
+        "targets": [
+          "phases.0.exercises.0"
+        ],
+        "finding_ids": [
+          "452aad9a0c16"
+        ],
+        "allowed_actions": [
+          "edit"
+        ],
+        "current_decision": null,
+        "revision": 0,
+        "details": {
+          "concern": "code:AUTHORED_EXERCISE_UNCITED_WITHHELD",
+          "codes": [
+            "AUTHORED_EXERCISE_UNCITED_WITHHELD"
+          ],
+          "finding_paths": [
+            "findings.22"
+          ],
+          "invalidated": [],
+          "related_items": [
+            "required_content:REQUIRED_SECTION_BLANK"
+          ]
+        }
+      },
+      {
+        "id": "finding_group:AI_EXERCISE_REGISTRY_REVIEW",
+        "kind": "finding_group",
+        "gate": "editable_field",
+        "code": "AI_EXERCISE_REGISTRY_REVIEW",
+        "severity": "attention",
+        "outcome": "DOCTOR_ATTENTION",
+        "blocks_approval": false,
+        "blocking_reason": null,
+        "targets": [
+          "phases.0.exercises.0"
+        ],
+        "finding_ids": [
+          "0ed814b55754"
+        ],
+        "allowed_actions": [
+          "edit"
+        ],
+        "current_decision": null,
+        "revision": 0,
+        "details": {
+          "concern": "code:AI_EXERCISE_REGISTRY_REVIEW",
+          "codes": [
+            "AI_EXERCISE_REGISTRY_REVIEW"
+          ],
+          "finding_paths": [
+            "findings.30"
+          ],
+          "invalidated": [],
+          "related_items": [
+            "required_content:REQUIRED_SECTION_BLANK"
+          ]
+        }
+      },
+      {
+        "id": "finding_group:CLINICAL_PROPOSAL_AWAITING_DOCTOR",
+        "kind": "finding_group",
+        "gate": "editable_field",
+        "code": "CLINICAL_PROPOSAL_AWAITING_DOCTOR",
+        "severity": "none",
+        "outcome": "PROCEED",
+        "blocks_approval": false,
+        "blocking_reason": null,
+        "targets": [
+          "plan_metadata.total_duration_weeks",
+          "phases.0.exercises.0"
+        ],
+        "finding_ids": [
+          "f07390cf57ee",
+          "231cf2bc5147"
+        ],
+        "allowed_actions": [
+          "edit"
+        ],
+        "current_decision": null,
+        "revision": 0,
+        "details": {
+          "concern": "code:CLINICAL_PROPOSAL_AWAITING_DOCTOR",
+          "codes": [
+            "CLINICAL_PROPOSAL_AWAITING_DOCTOR"
+          ],
+          "finding_paths": [
+            "findings.0",
+            "findings.1"
+          ],
+          "invalidated": [],
+          "related_items": [
+            "required_content:REQUIRED_SECTION_BLANK",
+            "timeline:programme_length"
+          ]
+        }
+      },
+      {
+        "id": "finding_group:ASSESSMENT_FIELDS_ABSENT",
+        "kind": "finding_group",
+        "gate": "record",
+        "code": "ASSESSMENT_FIELDS_ABSENT",
+        "severity": "none",
+        "outcome": "PROCEED",
+        "blocks_approval": false,
+        "blocking_reason": null,
+        "targets": [
+          "retrieval_needs",
+          "registry_targeting",
+          "safety_domain_relevance"
+        ],
+        "finding_ids": [
+          "6ea4a45b2057",
+          "85d2ad364b35",
+          "c25d7017265e"
+        ],
+        "allowed_actions": [],
+        "current_decision": null,
+        "revision": 0,
+        "details": {
+          "concern": "code:ASSESSMENT_FIELDS_ABSENT",
+          "codes": [
+            "ASSESSMENT_FIELDS_ABSENT"
+          ],
+          "finding_paths": [
+            "findings.2",
+            "findings.3",
+            "findings.4"
+          ],
+          "invalidated": [],
+          "related_items": []
+        }
+      },
+      {
+        "id": "finding_group:SOURCE_DOSE_SENTENCES_UNCOVERED",
+        "kind": "finding_group",
+        "gate": "record",
+        "code": "SOURCE_DOSE_SENTENCES_UNCOVERED",
+        "severity": "none",
+        "outcome": "PROCEED",
+        "blocks_approval": false,
+        "blocking_reason": null,
+        "targets": [
+          "case_facts"
+        ],
+        "finding_ids": [
+          "3a6e7da5901a"
+        ],
+        "allowed_actions": [],
+        "current_decision": null,
+        "revision": 0,
+        "details": {
+          "concern": "code:SOURCE_DOSE_SENTENCES_UNCOVERED",
+          "codes": [
+            "SOURCE_DOSE_SENTENCES_UNCOVERED"
+          ],
+          "finding_paths": [
+            "findings.5"
+          ],
+          "invalidated": [],
+          "related_items": []
+        }
+      },
+      {
+        "id": "finding_group:DOMAIN_POSSIBLY_MISSING",
+        "kind": "finding_group",
+        "gate": "record",
+        "code": "DOMAIN_POSSIBLY_MISSING",
+        "severity": "none",
+        "outcome": "PROCEED",
+        "blocks_approval": false,
+        "blocking_reason": null,
+        "targets": [
+          "findings.23",
+          "findings.24",
+          "findings.25"
+        ],
+        "finding_ids": [
+          "42cc488f55bf",
+          "b993a09a6458",
+          "f0b23bff28ba"
+        ],
+        "allowed_actions": [],
+        "current_decision": null,
+        "revision": 0,
+        "details": {
+          "concern": "code:DOMAIN_POSSIBLY_MISSING",
+          "codes": [
+            "DOMAIN_POSSIBLY_MISSING"
+          ],
+          "finding_paths": [
+            "findings.23",
+            "findings.24",
+            "findings.25"
+          ],
+          "invalidated": [],
+          "related_items": []
+        }
+      },
+      {
+        "id": "finding_group:EXERCISE_DOSE_AWAITING_DOCTOR",
+        "kind": "finding_group",
+        "gate": "editable_field",
+        "code": "EXERCISE_DOSE_AWAITING_DOCTOR",
+        "severity": "none",
+        "outcome": "PROCEED",
+        "blocks_approval": false,
+        "blocking_reason": null,
+        "targets": [
+          "phases.0.exercises.0"
+        ],
+        "finding_ids": [
+          "fdedb1be2885"
+        ],
+        "allowed_actions": [
+          "edit"
+        ],
+        "current_decision": null,
+        "revision": 0,
+        "details": {
+          "concern": "code:EXERCISE_DOSE_AWAITING_DOCTOR",
+          "codes": [
+            "EXERCISE_DOSE_AWAITING_DOCTOR"
+          ],
+          "finding_paths": [
+            "findings.29"
+          ],
+          "invalidated": [],
+          "related_items": [
+            "required_content:REQUIRED_SECTION_BLANK"
+          ]
+        }
+      },
+      {
+        "id": "finding_group:DOCUMENTED_PROBLEM_NOT_ADDRESSED",
+        "kind": "finding_group",
+        "gate": "record",
+        "code": "DOCUMENTED_PROBLEM_NOT_ADDRESSED",
+        "severity": "none",
+        "outcome": "PROCEED",
+        "blocks_approval": false,
+        "blocking_reason": null,
+        "targets": [
+          "fact-01",
+          "fact-02",
+          "fact-08",
+          "fact-09",
+          "fact-11",
+          "fact-12",
+          "fact-14",
+          "fact-16",
+          "fact-17",
+          "fact-18",
+          "fact-19"
+        ],
+        "finding_ids": [
+          "c4be633c8fa5",
+          "83ee1ce1f90e",
+          "06b86c0e04b1",
+          "5698a2cf7743",
+          "f8ca9a27ec2f",
+          "3ccbbcbeb8ca",
+          "c548781e36b5",
+          "4464b0631d37",
+          "05aca80e18f4",
+          "7e9b4632e90e",
+          "e225042aa206"
+        ],
+        "allowed_actions": [],
+        "current_decision": null,
+        "revision": 0,
+        "details": {
+          "concern": "code:DOCUMENTED_PROBLEM_NOT_ADDRESSED",
+          "codes": [
+            "DOCUMENTED_PROBLEM_NOT_ADDRESSED"
+          ],
+          "finding_paths": [
+            "findings.31",
+            "findings.32",
+            "findings.33",
+            "findings.34",
+            "findings.35",
+            "findings.36",
+            "findings.37",
+            "findings.38",
+            "findings.39",
+            "findings.40",
+            "findings.41"
+          ],
+          "invalidated": [],
+          "related_items": []
+        }
+      },
+      {
+        "id": "timeline:programme_length",
+        "kind": "timeline",
+        "gate": "editable_field",
+        "code": "AWAITING_DOCTOR",
+        "severity": "none",
+        "outcome": null,
+        "blocks_approval": false,
+        "blocking_reason": null,
+        "targets": [
+          "plan_metadata.total_duration_weeks",
+          "plan_metadata.total_duration_days",
+          "phases.0.duration",
+          "phases.0.duration_days"
+        ],
+        "finding_ids": [
+          "5f487d4a7fd3",
+          "cd28024085d9",
+          "853cc1e1dce5"
+        ],
+        "allowed_actions": [
+          "edit"
+        ],
+        "current_decision": null,
+        "revision": 0,
+        "details": {
+          "invalidated": []
+        }
+      },
+      {
+        "id": "start_date:plan_metadata.start_date",
+        "kind": "start_date",
+        "gate": "editable_field",
+        "code": "START_DATE_DEFAULT",
+        "severity": "none",
+        "outcome": null,
+        "blocks_approval": false,
+        "blocking_reason": null,
+        "targets": [
+          "plan_metadata.start_date"
+        ],
+        "finding_ids": [],
+        "allowed_actions": [
+          "accept_default",
+          "set_date"
+        ],
+        "current_decision": null,
+        "revision": 0,
+        "details": {
+          "rule": "approval_date",
+          "date": "2026-10-17"
+        }
+      }
+    ],
+    "counts": {
+      "total": 1,
+      "blocking": 1,
+      "decided": 0,
+      "by_severity": {
+        "critical": 0,
+        "attention": 0,
+        "none": 1
+      },
+      "by_kind": {
+        "acute_review": 0,
+        "critical_interaction": 0,
+        "safety_alert": 0,
+        "required_content": 1,
+        "finding_group": 0,
+        "timeline": 0,
+        "exercise_draft": 0,
+        "disclosure": 0,
+        "source_preparation": 0,
+        "start_date": 0
+      },
+      "by_gate": {
+        "safety_decision": 0,
+        "editable_field": 1,
+        "record": 0
+      },
+      "notes": 12,
+      "notes_by_gate": {
+        "editable_field": 6,
+        "record": 6
+      }
+    },
+    "exercises": [
+      {
+        "path": "phases.0.exercises.0",
+        "registry_id": null,
+        "media": {
+          "status": "none",
+          "quarantine_reason": null,
+          "state": "unavailable",
+          "delivery_reason": null,
+          "label": "unavailable",
+          "candidate_url": null,
+          "accepted_without_video": false
+        },
+        "dose": {
+          "sets": {
+            "value": null,
+            "state": "not_stated_ok",
+            "unit": "count",
+            "reason": "schema_optional"
+          },
+          "reps": {
+            "value": null,
+            "state": "missing",
+            "unit": "count",
+            "reason": null
+          },
+          "hold_seconds": {
+            "value": null,
+            "state": "not_applicable",
+            "unit": "second",
+            "reason": "no_dose_stated"
+          },
+          "duration_minutes": {
+            "value": null,
+            "state": "missing",
+            "unit": "minute",
+            "reason": null
+          },
+          "rest_seconds": {
+            "value": null,
+            "state": "not_applicable",
+            "unit": "second",
+            "reason": "single_set"
+          },
+          "days_per_week": {
+            "value": null,
+            "state": "missing",
+            "unit": "days_per_week",
+            "reason": null
+          },
+          "intensity": {
+            "value": null,
+            "state": "not_stated_ok",
+            "unit": "text",
+            "reason": "schema_optional"
+          },
+          "progression": {
+            "value": null,
+            "state": "not_stated_ok",
+            "unit": "text",
+            "reason": "schema_optional"
+          },
+          "regression": {
+            "value": null,
+            "state": "not_stated_ok",
+            "unit": "text",
+            "reason": "schema_optional"
+          }
+        }
+      }
+    ],
+    "plan_fields": [
+      {
+        "path": "plan_metadata.start_date",
+        "unit": "iso_date",
+        "state": "default_on_approval"
+      },
+      {
+        "path": "plan_metadata.post_discharge_cap_weeks",
+        "unit": "week",
+        "state": "not_applicable"
+      },
+      {
+        "path": "plan_metadata.reward_day",
+        "unit": "weekday",
+        "state": "not_applicable"
+      }
+    ]
+  },
+  "job_id": "853398da6e97419aa61da7cc40962d63",
+  "status": "succeeded",
+  "progress_step": "done",
+  "episode_status": "open",
+  "condition": {
+    "version": 1,
+    "scope": "retained_call_ledger",
+    "history_coverage": "retained_only",
+    "observed_at": "2026-10-17T15:13:33.655720+00:00",
+    "snapshot_state": "observed",
+    "reserved_calls": 3,
+    "physical_call_limit": 3,
+    "remaining_calls": 0,
+    "physical_budget": "within",
+    "stage_ownership": "recognized",
+    "logical_stage_count": 3,
+    "recorded_pending_calls": 0,
+    "dispatch_recovery": {
+      "scope": "retained_checkpoint_and_call_ledger",
+      "checkpoint_state": "observed",
+      "checkpoint_pending_calls": 0,
+      "state": "none_observed",
+      "owner_action": "none",
+      "in_flight_until": null,
+      "replay_authorized": false
+    },
+    "reasons": []
+  },
+  "escalation_level": "routine",
+  "escalation_reasons": [],
+  "verdict": "caution",
+  "is_actionable": true,
+  "liveness": "terminal",
+  "worker_id": "8544308c5143:20:0ac27e27",
+  "heartbeat_age_seconds": null,
+  "attempt_count": 1,
+  "stage_usage": {
+    "assess_patient_context": {
+      "calls": 1,
+      "pending_calls": 0,
+      "latency_ms": 18852,
+      "physical_calls": 1,
+      "unknown_usage_calls": 0,
+      "estimated_usage_calls": 0,
+      "cost_is_partial": false,
+      "usage_is_estimated": false,
+      "ledger_snapshot_complete": true,
+      "aborted_calls": 0
+    },
+    "author_grounded_rehabilitation_plan": {
+      "calls": 1,
+      "pending_calls": 0,
+      "latency_ms": 77527,
+      "physical_calls": 1,
+      "unknown_usage_calls": 0,
+      "estimated_usage_calls": 0,
+      "cost_is_partial": false,
+      "usage_is_estimated": false,
+      "ledger_snapshot_complete": true,
+      "aborted_calls": 0
+    },
+    "verify_complete_artifact": {
+      "calls": 1,
+      "pending_calls": 0,
+      "latency_ms": 17336,
+      "physical_calls": 1,
+      "unknown_usage_calls": 0,
+      "estimated_usage_calls": 0,
+      "cost_is_partial": false,
+      "usage_is_estimated": false,
+      "ledger_snapshot_complete": true,
+      "aborted_calls": 0
+    }
+  },
+  "stage_timeline": [
+    {
+      "stage": "assess_patient_context",
+      "state": "complete",
+      "started_at": "2026-10-17T15:11:36.449625+00:00",
+      "ended_at": "2026-10-17T15:11:55.623086+00:00",
+      "seconds": 18.85,
+      "wall_seconds": 19.17,
+      "calls": 1
+    },
+    {
+      "stage": "author_grounded_rehabilitation_plan",
+      "state": "complete",
+      "started_at": "2026-10-17T15:11:56.061506+00:00",
+      "ended_at": "2026-10-17T15:13:13.609375+00:00",
+      "seconds": 77.53,
+      "wall_seconds": 77.55,
+      "calls": 1
+    },
+    {
+      "stage": "verify_complete_artifact",
+      "state": "complete",
+      "started_at": "2026-10-17T15:13:13.776055+00:00",
+      "ended_at": "2026-10-17T15:13:31.133937+00:00",
+      "seconds": 17.34,
+      "wall_seconds": 17.36,
+      "calls": 1
+    }
+  ],
+  "clinical_stages": [
+    {
+      "id": "prepare_case",
+      "state": "done",
+      "started_at": "2026-10-17T15:11:35.784178Z",
+      "completed_at": "2026-10-17T15:11:35.801897Z",
+      "active_intervals": [
+        {
+          "started_at": "2026-10-17T15:11:35.784178Z",
+          "completed_at": "2026-10-17T15:11:35.801897Z",
+          "state": "done",
+          "start_event_id": 11006,
+          "end_event_id": 11008
+        }
+      ],
+      "timing_complete": true,
+      "active_seconds": 0.017719
+    },
+    {
+      "id": "assess_patient_context",
+      "state": "done",
+      "started_at": "2026-10-17T15:11:35.801900Z",
+      "completed_at": "2026-10-17T15:11:55.655177Z",
+      "active_intervals": [
+        {
+          "started_at": "2026-10-17T15:11:35.801900Z",
+          "completed_at": "2026-10-17T15:11:55.655177Z",
+          "state": "done",
+          "start_event_id": 11009,
+          "end_event_id": 11046
+        }
+      ],
+      "timing_complete": true,
+      "active_seconds": 19.853277
+    },
+    {
+      "id": "check_readiness",
+      "state": "done",
+      "started_at": "2026-10-17T15:11:55.655181Z",
+      "completed_at": "2026-10-17T15:11:55.670161Z",
+      "active_intervals": [
+        {
+          "started_at": "2026-10-17T15:11:55.655181Z",
+          "completed_at": "2026-10-17T15:11:55.670161Z",
+          "state": "done",
+          "start_event_id": 11047,
+          "end_event_id": 11048
+        }
+      ],
+      "timing_complete": true,
+      "active_seconds": 0.01498
+    },
+    {
+      "id": "match_exercises",
+      "state": "done",
+      "started_at": "2026-10-17T15:11:55.670165Z",
+      "completed_at": "2026-10-17T15:11:56.039254Z",
+      "active_intervals": [
+        {
+          "started_at": "2026-10-17T15:11:55.670165Z",
+          "completed_at": "2026-10-17T15:11:56.039254Z",
+          "state": "done",
+          "start_event_id": 11049,
+          "end_event_id": 11050
+        }
+      ],
+      "timing_complete": true,
+      "active_seconds": 0.369089
+    },
+    {
+      "id": "retrieve_evidence",
+      "state": "done",
+      "started_at": "2026-10-17T15:11:56.039255Z",
+      "completed_at": "2026-10-17T15:11:56.043086Z",
+      "active_intervals": [
+        {
+          "started_at": "2026-10-17T15:11:56.039255Z",
+          "completed_at": "2026-10-17T15:11:56.043086Z",
+          "state": "done",
+          "start_event_id": 11051,
+          "end_event_id": 11052
+        }
+      ],
+      "timing_complete": true,
+      "active_seconds": 0.003831
+    },
+    {
+      "id": "author_grounded_rehabilitation_plan",
+      "state": "done",
+      "started_at": "2026-10-17T15:11:56.043088Z",
+      "completed_at": "2026-10-17T15:13:13.697022Z",
+      "active_intervals": [
+        {
+          "started_at": "2026-10-17T15:11:56.043088Z",
+          "completed_at": "2026-10-17T15:13:13.697022Z",
+          "state": "done",
+          "start_event_id": 11053,
+          "end_event_id": 11074
+        }
+      ],
+      "timing_complete": true,
+      "active_seconds": 77.653934
+    },
+    {
+      "id": "validate_prescriptions",
+      "state": "done",
+      "started_at": "2026-10-17T15:13:13.697030Z",
+      "completed_at": "2026-10-17T15:13:13.719968Z",
+      "active_intervals": [
+        {
+          "started_at": "2026-10-17T15:13:13.697030Z",
+          "completed_at": "2026-10-17T15:13:13.719968Z",
+          "state": "done",
+          "start_event_id": 11075,
+          "end_event_id": 11076
+        }
+      ],
+      "timing_complete": true,
+      "active_seconds": 0.022938
+    },
+    {
+      "id": "verify_complete_artifact",
+      "state": "done",
+      "started_at": "2026-10-17T15:13:13.719975Z",
+      "completed_at": "2026-10-17T15:13:31.162926Z",
+      "active_intervals": [
+        {
+          "started_at": "2026-10-17T15:13:13.719975Z",
+          "completed_at": "2026-10-17T15:13:31.162926Z",
+          "state": "done",
+          "start_event_id": 11077,
+          "end_event_id": 11078
+        }
+      ],
+      "timing_complete": true,
+      "active_seconds": 17.442951
+    },
+    {
+      "id": "bind_demonstrations",
+      "state": "done",
+      "started_at": "2026-10-17T15:13:31.162928Z",
+      "completed_at": "2026-10-17T15:13:31.270657Z",
+      "active_intervals": [
+        {
+          "started_at": "2026-10-17T15:13:31.162928Z",
+          "completed_at": "2026-10-17T15:13:31.270657Z",
+          "state": "done",
+          "start_event_id": 11079,
+          "end_event_id": 11080
+        }
+      ],
+      "timing_complete": true,
+      "active_seconds": 0.107729
+    },
+    {
+      "id": "prepare_review",
+      "state": "done",
+      "started_at": "2026-10-17T15:13:31.270660Z",
+      "completed_at": "2026-10-17T15:13:31.396204Z",
+      "active_intervals": [
+        {
+          "started_at": "2026-10-17T15:13:31.270660Z",
+          "completed_at": "2026-10-17T15:13:31.396204Z",
+          "state": "done",
+          "start_event_id": 11081,
+          "end_event_id": 11082
+        }
+      ],
+      "timing_complete": true,
+      "active_seconds": 0.125544
+    }
+  ],
+  "cost_is_partial": false,
+  "unknown_usage_calls": 0,
+  "phases": [
+    {
+      "id": "understanding",
+      "state": "done",
+      "started_at": "2026-10-17T15:11:36.449625+00:00",
+      "completed_at": "2026-10-17T15:11:55.623086+00:00"
+    },
+    {
+      "id": "constructing",
+      "state": "done",
+      "started_at": "2026-10-17T15:11:56.061506+00:00",
+      "completed_at": "2026-10-17T15:13:13.609375+00:00"
+    },
+    {
+      "id": "verifying",
+      "state": "done",
+      "started_at": "2026-10-17T15:13:13.776055+00:00",
+      "completed_at": "2026-10-17T15:13:31.133937+00:00"
+    }
+  ],
+  "patient_id": 42,
+  "plan_id": null,
+  "output_language": "en",
+  "edit_count": 0,
+  "has_original_result": false,
+  "result": {
+    "plan_metadata": {
+      "patient_name": "",
+      "patient_id": "",
+      "diagnosis_short": "Left middle cerebral artery ischaemic stroke, day 43, with right-sided weakness and a recent fall",
+      "post_discharge_cap_weeks": 0,
+      "post_discharge_note": "",
+      "start_date": null,
+      "total_duration_weeks": 6,
+      "total_duration_days": 42
+    },
+    "verdict": "caution",
+    "decision": "caution",
+    "phases": [
+      {
+        "phase_number": 1,
+        "phase_name": "Early outpatient phase",
+        "duration": "Weeks 1-6",
+        "duration_days": 42,
+        "goal": "Safe supervised activity at her current level of function while the Doctor sets the exercise prescription.",
+        "exercises": [
+          {
+            "exercise_id": null,
+            "need_id": null,
+            "instructions_basis": null,
+            "name": "Indoor walking with stick and orthosis, with her husband beside her",
+            "instructions": "Walk indoors with your stick in your left hand and your right brace on, with your husband beside you.",
+            "sets": null,
+            "reps": null,
+            "duration_minutes": null,
+            "hold_seconds": null,
+            "days_per_week": null,
+            "frequency": "",
+            "assistance_level": "supervised",
+            "laterality": "",
+            "evidence_pmids": [],
+            "stop_if_pain_exceeds": null,
+            "precautions": "Stop and sit down if you feel dizzy, unwell or unsteady.",
+            "notes": "No supporting evidence or reviewed exercise was available, so the amount and weekly cadence are left for the Doctor to set.",
+            "change_from_previous_phase": "",
+            "occurrence_id": "ex-c5b9b5bef5",
+            "evidence_source": "",
+            "evidence_level": "",
+            "origin": "ai_suggested",
+            "ai_suggested": true,
+            "video_url": null,
+            "media_state": "unavailable",
+            "has_video": false,
+            "dose_applicability": {
+              "sets": {
+                "state": "not_stated_ok",
+                "reason": "schema_optional"
+              },
+              "reps": {
+                "state": "missing"
+              },
+              "hold_seconds": {
+                "state": "not_applicable",
+                "reason": "no_dose_stated"
+              },
+              "duration_minutes": {
+                "state": "missing"
+              },
+              "rest_seconds": {
+                "state": "not_applicable",
+                "reason": "single_set"
+              },
+              "days_per_week": {
+                "state": "missing"
+              },
+              "intensity": {
+                "state": "not_stated_ok",
+                "reason": "schema_optional"
+              },
+              "progression": {
+                "state": "not_stated_ok",
+                "reason": "schema_optional"
+              },
+              "regression": {
+                "state": "not_stated_ok",
+                "reason": "schema_optional"
+              }
+            }
+          }
+        ],
+        "occurrence_id": "row-20b675b608"
+      }
+    ],
+    "abstention_reason": "",
+    "output_language": "en",
+    "medication_schedule": [],
+    "drug_interactions": [],
+    "diet_plan": {
+      "tailored_for": [],
+      "recommended_foods": [],
+      "foods_to_avoid": [],
+      "supplements": [],
+      "additional_recommendations": []
+    },
+    "safety_alerts": [
+      {
+        "alert": "Fall risk while taking apixaban",
+        "detail": "She takes apixaban 5 mg twice daily and fell 8 days ago while turning. Report any fall, head knock or new bruising to the Doctor.",
+        "binds_every_exercise": false,
+        "occurrence_id": "row-d5fe2019ae",
+        "finding_id": "4017e3736f95",
+        "alert_severity": "none"
+      },
+      {
+        "alert": "Diabetes medicines during increased activity",
+        "detail": "She takes metformin and empagliflozin; the record does not state exercise precautions for low blood sugar. The Doctor should set them.",
+        "binds_every_exercise": false,
+        "occurrence_id": "row-1e01ac3c67",
+        "finding_id": "67e37024d82b",
+        "alert_severity": "none"
+      },
+      {
+        "alert": "Right shoulder pain",
+        "detail": "Pain is 4 out of 10 on passive abduction beyond 90 degrees; avoid moving the right arm beyond this range until the Doctor reviews it.",
+        "binds_every_exercise": false,
+        "occurrence_id": "row-561dd971d2",
+        "finding_id": "d58c3001bd8f",
+        "alert_severity": "none"
+      }
+    ],
+    "actions": {
+      "approve_button": "",
+      "edit_button": "",
+      "reject_button": ""
+    },
+    "claim_provenance": [
+      {
+        "claim_path": "goals",
+        "claim_text": "[{\"kind\": \"functional\", \"measure\": \"10-metre walk time\", \"occurrence_id\": \"row-0180fee639\", \"phase_number\": 1, \"text\": \"Walk more safely and with more confidence indoors, starting from her current 10 metres in 21 seconds with a stick in the left hand and a right ankle-foot orthosis.\"}]",
+        "grounding_source": "patient_context",
+        "evidence_pmids": [],
+        "patient_fact_ids": [
+          "fact-13"
+        ],
+        "applicability": "applicable",
+        "conflict_status": "unchecked",
+        "freshness_status": "unknown"
+      },
+      {
+        "claim_path": "safety_alerts.0",
+        "claim_text": "{\"alert\": \"Fall risk while taking apixaban\", \"binds_every_exercise\": false, \"detail\": \"She takes apixaban 5 mg twice daily and fell 8 days ago while turning. Report any fall, head knock or new bruising to the Doctor.\", \"occurrence_id\": \"row-d5fe2019ae\"}",
+        "grounding_source": "patient_context",
+        "evidence_pmids": [],
+        "patient_fact_ids": [
+          "fact-10"
+        ],
+        "applicability": "applicable",
+        "conflict_status": "unchecked",
+        "freshness_status": "unknown"
+      },
+      {
+        "claim_path": "safety_alerts.1",
+        "claim_text": "{\"alert\": \"Diabetes medicines during increased activity\", \"binds_every_exercise\": false, \"detail\": \"She takes metformin and empagliflozin; the record does not state exercise precautions for low blood sugar. The Doctor should set them.\", \"occurrence_id\": \"row-1e01ac3c67\"}",
+        "grounding_source": "patient_context",
+        "evidence_pmids": [],
+        "patient_fact_ids": [
+          "fact-05"
+        ],
+        "applicability": "applicable",
+        "conflict_status": "unchecked",
+        "freshness_status": "unknown"
+      },
+      {
+        "claim_path": "safety_alerts.2",
+        "claim_text": "{\"alert\": \"Right shoulder pain\", \"binds_every_exercise\": false, \"detail\": \"Pain is 4 out of 10 on passive abduction beyond 90 degrees; avoid moving the right arm beyond this range until the Doctor reviews it.\", \"occurrence_id\": \"row-561dd971d2\"}",
+        "grounding_source": "patient_context",
+        "evidence_pmids": [],
+        "patient_fact_ids": [
+          "fact-15"
+        ],
+        "applicability": "applicable",
+        "conflict_status": "unchecked",
+        "freshness_status": "unknown"
+      }
+    ],
+    "findings": [
+      {
+        "finding_id": "f07390cf57ee",
+        "code": "CLINICAL_PROPOSAL_AWAITING_DOCTOR",
+        "claim_path": "plan_metadata.total_duration_weeks",
+        "message_key": "finding.CLINICAL_PROPOSAL_AWAITING_DOCTOR",
+        "detail": "This proposal has unresolved verification or authored requirements. Explicit Doctor review is required before Patient delivery. Evidence for programme length",
+        "subject": "6",
+        "subject_source": "plan",
+        "outcome": "PROCEED",
+        "gate": "editable_field",
+        "concern": "code:CLINICAL_PROPOSAL_AWAITING_DOCTOR",
+        "exercise_occurrence": "",
+        "subject_language": "en",
+        "detail_language": "en",
+        "alert_severity": "none"
+      },
+      {
+        "finding_id": "231cf2bc5147",
+        "code": "CLINICAL_PROPOSAL_AWAITING_DOCTOR",
+        "claim_path": "phases.0.exercises.0",
+        "message_key": "finding.CLINICAL_PROPOSAL_AWAITING_DOCTOR",
+        "detail": "This proposal has unresolved verification or authored requirements. Explicit Doctor review is required before Patient delivery. Evidence or reviewed exercise with dose",
+        "subject": "Indoor walking with stick and orthosis, with her husband beside her",
+        "subject_source": "plan",
+        "outcome": "PROCEED",
+        "gate": "editable_field",
+        "concern": "code:CLINICAL_PROPOSAL_AWAITING_DOCTOR",
+        "exercise_occurrence": "ex-c5b9b5bef5",
+        "row_occurrence": "ex-c5b9b5bef5",
+        "subject_language": "en",
+        "row": {
+          "occurrence_id": "ex-c5b9b5bef5",
+          "path": "phases.0.exercises.0",
+          "delivered": true
+        },
+        "exercise": {
+          "occurrence_id": "ex-c5b9b5bef5",
+          "path": "phases.0.exercises.0",
+          "delivered": true
+        },
+        "detail_language": "en",
+        "alert_severity": "none"
+      },
+      {
+        "finding_id": "6ea4a45b2057",
+        "code": "ASSESSMENT_FIELDS_ABSENT",
+        "claim_path": "retrieval_needs",
+        "message_key": "finding.ASSESSMENT_FIELDS_ABSENT",
+        "detail": "The assessment omitted the exercise needs, functional targets or safety-domain relevance it should have stated; those parts of the case were not assessed. Review the case before relying on this draft.",
+        "subject": "retrieval_needs",
+        "subject_source": "registry",
+        "outcome": "PROCEED",
+        "gate": "record",
+        "concern": "code:ASSESSMENT_FIELDS_ABSENT",
+        "exercise_occurrence": "",
+        "detail_language": "en",
+        "alert_severity": "none"
+      },
+      {
+        "finding_id": "85d2ad364b35",
+        "code": "ASSESSMENT_FIELDS_ABSENT",
+        "claim_path": "registry_targeting",
+        "message_key": "finding.ASSESSMENT_FIELDS_ABSENT",
+        "detail": "The assessment omitted the exercise needs, functional targets or safety-domain relevance it should have stated; those parts of the case were not assessed. Review the case before relying on this draft.",
+        "subject": "registry_targeting",
+        "subject_source": "registry",
+        "outcome": "PROCEED",
+        "gate": "record",
+        "concern": "code:ASSESSMENT_FIELDS_ABSENT",
+        "exercise_occurrence": "",
+        "detail_language": "en",
+        "alert_severity": "none"
+      },
+      {
+        "finding_id": "c25d7017265e",
+        "code": "ASSESSMENT_FIELDS_ABSENT",
+        "claim_path": "safety_domain_relevance",
+        "message_key": "finding.ASSESSMENT_FIELDS_ABSENT",
+        "detail": "The assessment omitted the exercise needs, functional targets or safety-domain relevance it should have stated; those parts of the case were not assessed. Review the case before relying on this draft.",
+        "subject": "safety_domain_relevance",
+        "subject_source": "registry",
+        "outcome": "PROCEED",
+        "gate": "record",
+        "concern": "code:ASSESSMENT_FIELDS_ABSENT",
+        "exercise_occurrence": "",
+        "detail_language": "en",
+        "alert_severity": "none"
+      },
+      {
+        "finding_id": "3a6e7da5901a",
+        "code": "SOURCE_DOSE_SENTENCES_UNCOVERED",
+        "claim_path": "case_facts",
+        "message_key": "finding.SOURCE_DOSE_SENTENCES_UNCOVERED",
+        "detail": "Some sentences of the case history that carry a number are quoted by no extracted fact; the draft was built without them. Compare the case with the facts before approval.",
+        "subject": "",
+        "subject_source": "",
+        "outcome": "PROCEED",
+        "gate": "record",
+        "concern": "code:SOURCE_DOSE_SENTENCES_UNCOVERED",
+        "exercise_occurrence": "",
+        "detail_language": "en",
+        "alert_severity": "none"
+      },
+      {
+        "finding_id": "a634d618ceef",
+        "code": "SAFETY_DOMAINS_NOT_ASSESSED",
+        "claim_path": "interactions",
+        "message_key": "finding.SAFETY_DOMAINS_NOT_ASSESSED",
+        "detail": "The assessment did not state which safety domains (interactions, medication precautions, diet, supplements, contraindications, adverse events, red flags, stopping signs, monitoring, progression limits, return to activity) are relevant to this case, so no evidence was retrieved for them. Review these areas before approval.",
+        "subject": "",
+        "subject_source": "",
+        "outcome": "DOCTOR_ATTENTION",
+        "gate": "record",
+        "concern": "code:SAFETY_DOMAINS_NOT_ASSESSED",
+        "exercise_occurrence": "",
+        "detail_language": "en",
+        "alert_severity": "attention"
+      },
+      {
+        "finding_id": "fe47bc2ea8eb",
+        "code": "SAFETY_DOMAINS_NOT_ASSESSED",
+        "claim_path": "medication_precautions",
+        "message_key": "finding.SAFETY_DOMAINS_NOT_ASSESSED",
+        "detail": "The assessment did not state which safety domains (interactions, medication precautions, diet, supplements, contraindications, adverse events, red flags, stopping signs, monitoring, progression limits, return to activity) are relevant to this case, so no evidence was retrieved for them. Review these areas before approval.",
+        "subject": "",
+        "subject_source": "",
+        "outcome": "DOCTOR_ATTENTION",
+        "gate": "record",
+        "concern": "code:SAFETY_DOMAINS_NOT_ASSESSED",
+        "exercise_occurrence": "",
+        "detail_language": "en",
+        "alert_severity": "attention"
+      },
+      {
+        "finding_id": "166ce1205d44",
+        "code": "SAFETY_DOMAINS_NOT_ASSESSED",
+        "claim_path": "diet",
+        "message_key": "finding.SAFETY_DOMAINS_NOT_ASSESSED",
+        "detail": "The assessment did not state which safety domains (interactions, medication precautions, diet, supplements, contraindications, adverse events, red flags, stopping signs, monitoring, progression limits, return to activity) are relevant to this case, so no evidence was retrieved for them. Review these areas before approval.",
+        "subject": "",
+        "subject_source": "",
+        "outcome": "DOCTOR_ATTENTION",
+        "gate": "record",
+        "concern": "code:SAFETY_DOMAINS_NOT_ASSESSED",
+        "exercise_occurrence": "",
+        "detail_language": "en",
+        "alert_severity": "attention"
+      },
+      {
+        "finding_id": "c74aff67410e",
+        "code": "SAFETY_DOMAINS_NOT_ASSESSED",
+        "claim_path": "supplements",
+        "message_key": "finding.SAFETY_DOMAINS_NOT_ASSESSED",
+        "detail": "The assessment did not state which safety domains (interactions, medication precautions, diet, supplements, contraindications, adverse events, red flags, stopping signs, monitoring, progression limits, return to activity) are relevant to this case, so no evidence was retrieved for them. Review these areas before approval.",
+        "subject": "",
+        "subject_source": "",
+        "outcome": "DOCTOR_ATTENTION",
+        "gate": "record",
+        "concern": "code:SAFETY_DOMAINS_NOT_ASSESSED",
+        "exercise_occurrence": "",
+        "detail_language": "en",
+        "alert_severity": "attention"
+      },
+      {
+        "finding_id": "e0400ae7bc13",
+        "code": "SAFETY_DOMAINS_NOT_ASSESSED",
+        "claim_path": "contraindications",
+        "message_key": "finding.SAFETY_DOMAINS_NOT_ASSESSED",
+        "detail": "The assessment did not state which safety domains (interactions, medication precautions, diet, supplements, contraindications, adverse events, red flags, stopping signs, monitoring, progression limits, return to activity) are relevant to this case, so no evidence was retrieved for them. Review these areas before approval.",
+        "subject": "",
+        "subject_source": "",
+        "outcome": "DOCTOR_ATTENTION",
+        "gate": "record",
+        "concern": "code:SAFETY_DOMAINS_NOT_ASSESSED",
+        "exercise_occurrence": "",
+        "detail_language": "en",
+        "alert_severity": "attention"
+      },
+      {
+        "finding_id": "288def958211",
+        "code": "SAFETY_DOMAINS_NOT_ASSESSED",
+        "claim_path": "adverse_events",
+        "message_key": "finding.SAFETY_DOMAINS_NOT_ASSESSED",
+        "detail": "The assessment did not state which safety domains (interactions, medication precautions, diet, supplements, contraindications, adverse events, red flags, stopping signs, monitoring, progression limits, return to activity) are relevant to this case, so no evidence was retrieved for them. Review these areas before approval.",
+        "subject": "",
+        "subject_source": "",
+        "outcome": "DOCTOR_ATTENTION",
+        "gate": "record",
+        "concern": "code:SAFETY_DOMAINS_NOT_ASSESSED",
+        "exercise_occurrence": "",
+        "detail_language": "en",
+        "alert_severity": "attention"
+      },
+      {
+        "finding_id": "99c3856fa6b5",
+        "code": "SAFETY_DOMAINS_NOT_ASSESSED",
+        "claim_path": "red_flags_escalation",
+        "message_key": "finding.SAFETY_DOMAINS_NOT_ASSESSED",
+        "detail": "The assessment did not state which safety domains (interactions, medication precautions, diet, supplements, contraindications, adverse events, red flags, stopping signs, monitoring, progression limits, return to activity) are relevant to this case, so no evidence was retrieved for them. Review these areas before approval.",
+        "subject": "",
+        "subject_source": "",
+        "outcome": "DOCTOR_ATTENTION",
+        "gate": "record",
+        "concern": "code:SAFETY_DOMAINS_NOT_ASSESSED",
+        "exercise_occurrence": "",
+        "detail_language": "en",
+        "alert_severity": "attention"
+      },
+      {
+        "finding_id": "f514fd3d2917",
+        "code": "SAFETY_DOMAINS_NOT_ASSESSED",
+        "claim_path": "stop_criteria",
+        "message_key": "finding.SAFETY_DOMAINS_NOT_ASSESSED",
+        "detail": "The assessment did not state which safety domains (interactions, medication precautions, diet, supplements, contraindications, adverse events, red flags, stopping signs, monitoring, progression limits, return to activity) are relevant to this case, so no evidence was retrieved for them. Review these areas before approval.",
+        "subject": "",
+        "subject_source": "",
+        "outcome": "DOCTOR_ATTENTION",
+        "gate": "record",
+        "concern": "code:SAFETY_DOMAINS_NOT_ASSESSED",
+        "exercise_occurrence": "",
+        "detail_language": "en",
+        "alert_severity": "attention"
+      },
+      {
+        "finding_id": "2c19c39ccc78",
+        "code": "SAFETY_DOMAINS_NOT_ASSESSED",
+        "claim_path": "monitoring",
+        "message_key": "finding.SAFETY_DOMAINS_NOT_ASSESSED",
+        "detail": "The assessment did not state which safety domains (interactions, medication precautions, diet, supplements, contraindications, adverse events, red flags, stopping signs, monitoring, progression limits, return to activity) are relevant to this case, so no evidence was retrieved for them. Review these areas before approval.",
+        "subject": "",
+        "subject_source": "",
+        "outcome": "DOCTOR_ATTENTION",
+        "gate": "record",
+        "concern": "code:SAFETY_DOMAINS_NOT_ASSESSED",
+        "exercise_occurrence": "",
+        "detail_language": "en",
+        "alert_severity": "attention"
+      },
+      {
+        "finding_id": "2b35fe167b16",
+        "code": "SAFETY_DOMAINS_NOT_ASSESSED",
+        "claim_path": "progression_limits",
+        "message_key": "finding.SAFETY_DOMAINS_NOT_ASSESSED",
+        "detail": "The assessment did not state which safety domains (interactions, medication precautions, diet, supplements, contraindications, adverse events, red flags, stopping signs, monitoring, progression limits, return to activity) are relevant to this case, so no evidence was retrieved for them. Review these areas before approval.",
+        "subject": "",
+        "subject_source": "",
+        "outcome": "DOCTOR_ATTENTION",
+        "gate": "record",
+        "concern": "code:SAFETY_DOMAINS_NOT_ASSESSED",
+        "exercise_occurrence": "",
+        "detail_language": "en",
+        "alert_severity": "attention"
+      },
+      {
+        "finding_id": "ab8c309740a2",
+        "code": "SAFETY_DOMAINS_NOT_ASSESSED",
+        "claim_path": "return_to_activity",
+        "message_key": "finding.SAFETY_DOMAINS_NOT_ASSESSED",
+        "detail": "The assessment did not state which safety domains (interactions, medication precautions, diet, supplements, contraindications, adverse events, red flags, stopping signs, monitoring, progression limits, return to activity) are relevant to this case, so no evidence was retrieved for them. Review these areas before approval.",
+        "subject": "",
+        "subject_source": "",
+        "outcome": "DOCTOR_ATTENTION",
+        "gate": "record",
+        "concern": "code:SAFETY_DOMAINS_NOT_ASSESSED",
+        "exercise_occurrence": "",
+        "detail_language": "en",
+        "alert_severity": "attention"
+      },
+      {
+        "finding_id": "035a37b3cb8b",
+        "code": "MEDICATION_LABEL_NOT_REQUESTED",
+        "claim_path": "fact-03",
+        "message_key": "finding.MEDICATION_LABEL_NOT_REQUESTED",
+        "detail": "Not every required medicine question has a recorded regulatory-label request. Review the recorded lookup coverage and complete the missing interaction or precaution checks before approval.",
+        "subject": "apixaban 5 mg twice daily",
+        "subject_source": "case",
+        "outcome": "DOCTOR_ATTENTION",
+        "gate": "record",
+        "concern": "code:MEDICATION_LABEL_NOT_REQUESTED",
+        "exercise_occurrence": "",
+        "detail_language": "en",
+        "alert_severity": "attention"
+      },
+      {
+        "finding_id": "d2ed3004ac23",
+        "code": "MEDICATION_LABEL_NOT_REQUESTED",
+        "claim_path": "fact-04",
+        "message_key": "finding.MEDICATION_LABEL_NOT_REQUESTED",
+        "detail": "Not every required medicine question has a recorded regulatory-label request. Review the recorded lookup coverage and complete the missing interaction or precaution checks before approval.",
+        "subject": "empagliflozin 10 mg once daily, started during the admission",
+        "subject_source": "case",
+        "outcome": "DOCTOR_ATTENTION",
+        "gate": "record",
+        "concern": "code:MEDICATION_LABEL_NOT_REQUESTED",
+        "exercise_occurrence": "",
+        "detail_language": "en",
+        "alert_severity": "attention"
+      },
+      {
+        "finding_id": "a1e9aa0f165f",
+        "code": "MEDICATION_LABEL_NOT_REQUESTED",
+        "claim_path": "fact-05",
+        "message_key": "finding.MEDICATION_LABEL_NOT_REQUESTED",
+        "detail": "Not every required medicine question has a recorded regulatory-label request. Review the recorded lookup coverage and complete the missing interaction or precaution checks before approval.",
+        "subject": "metformin 1000 mg twice daily with meals",
+        "subject_source": "case",
+        "outcome": "DOCTOR_ATTENTION",
+        "gate": "record",
+        "concern": "code:MEDICATION_LABEL_NOT_REQUESTED",
+        "exercise_occurrence": "",
+        "detail_language": "en",
+        "alert_severity": "attention"
+      },
+      {
+        "finding_id": "7bc477032429",
+        "code": "MEDICATION_LABEL_NOT_REQUESTED",
+        "claim_path": "fact-06",
+        "message_key": "finding.MEDICATION_LABEL_NOT_REQUESTED",
+        "detail": "Not every required medicine question has a recorded regulatory-label request. Review the recorded lookup coverage and complete the missing interaction or precaution checks before approval.",
+        "subject": "sertraline 50 mg once daily, started in the rehabilitation unit for low mood and tearfulness",
+        "subject_source": "case",
+        "outcome": "DOCTOR_ATTENTION",
+        "gate": "record",
+        "concern": "code:MEDICATION_LABEL_NOT_REQUESTED",
+        "exercise_occurrence": "",
+        "detail_language": "en",
+        "alert_severity": "attention"
+      },
+      {
+        "finding_id": "072e252fbc30",
+        "code": "MEDICATION_LABEL_NOT_REQUESTED",
+        "claim_path": "fact-07",
+        "message_key": "finding.MEDICATION_LABEL_NOT_REQUESTED",
+        "detail": "Not every required medicine question has a recorded regulatory-label request. Review the recorded lookup coverage and complete the missing interaction or precaution checks before approval.",
+        "subject": "amlodipine 10 mg once daily; perindopril 4 mg once daily",
+        "subject_source": "case",
+        "outcome": "DOCTOR_ATTENTION",
+        "gate": "record",
+        "concern": "code:MEDICATION_LABEL_NOT_REQUESTED",
+        "exercise_occurrence": "",
+        "detail_language": "en",
+        "alert_severity": "attention"
+      },
+      {
+        "finding_id": "452aad9a0c16",
+        "code": "AUTHORED_EXERCISE_UNCITED_WITHHELD",
+        "claim_path": "phases.0.exercises.0",
+        "message_key": "finding.AUTHORED_EXERCISE_UNCITED_WITHHELD",
+        "detail": "This exercise is not in the internal exercise library and cited no published source found for this patient, so it was withheld from the plan. Add a library exercise or an exercise you choose before approval if one is needed.",
+        "subject": "Indoor walking with stick and orthosis, with her husband beside her",
+        "subject_source": "plan",
+        "outcome": "DOCTOR_ATTENTION",
+        "gate": "editable_field",
+        "concern": "code:AUTHORED_EXERCISE_UNCITED_WITHHELD",
+        "exercise_occurrence": "ex-c5b9b5bef5",
+        "row_occurrence": "ex-c5b9b5bef5",
+        "subject_language": "en",
+        "row": {
+          "occurrence_id": "ex-c5b9b5bef5",
+          "path": "phases.0.exercises.0",
+          "delivered": true
+        },
+        "exercise": {
+          "occurrence_id": "ex-c5b9b5bef5",
+          "path": "phases.0.exercises.0",
+          "delivered": true
+        },
+        "detail_language": "en",
+        "alert_severity": "attention"
+      },
+      {
+        "finding_id": "42cc488f55bf",
+        "code": "DOMAIN_POSSIBLY_MISSING",
+        "claim_path": null,
+        "message_key": "finding.DOMAIN_POSSIBLY_MISSING",
+        "detail": "The independent check found a rehabilitation need in the case that this plan does not address. Nothing was added; decide whether the plan should cover it.",
+        "subject": "Arm and hand rehabilitation",
+        "subject_source": "plan",
+        "outcome": "PROCEED",
+        "gate": "record",
+        "concern": "code:DOMAIN_POSSIBLY_MISSING",
+        "exercise_occurrence": "",
+        "subject_language": "en",
+        "detail_language": "en",
+        "alert_severity": "none"
+      },
+      {
+        "finding_id": "b993a09a6458",
+        "code": "DOMAIN_POSSIBLY_MISSING",
+        "claim_path": null,
+        "message_key": "finding.DOMAIN_POSSIBLY_MISSING",
+        "detail": "The independent check found a rehabilitation need in the case that this plan does not address. Nothing was added; decide whether the plan should cover it.",
+        "subject": "Communication / speech therapy",
+        "subject_source": "plan",
+        "outcome": "PROCEED",
+        "gate": "record",
+        "concern": "code:DOMAIN_POSSIBLY_MISSING",
+        "exercise_occurrence": "",
+        "subject_language": "en",
+        "detail_language": "en",
+        "alert_severity": "none"
+      },
+      {
+        "finding_id": "f0b23bff28ba",
+        "code": "DOMAIN_POSSIBLY_MISSING",
+        "claim_path": null,
+        "message_key": "finding.DOMAIN_POSSIBLY_MISSING",
+        "detail": "The independent check found a rehabilitation need in the case that this plan does not address. Nothing was added; decide whether the plan should cover it.",
+        "subject": "Mood and fear of falling",
+        "subject_source": "plan",
+        "outcome": "PROCEED",
+        "gate": "record",
+        "concern": "code:DOMAIN_POSSIBLY_MISSING",
+        "exercise_occurrence": "",
+        "subject_language": "en",
+        "detail_language": "en",
+        "alert_severity": "none"
+      },
+      {
+        "finding_id": "5f487d4a7fd3",
+        "code": "TIMELINE_AWAITING_DOCTOR",
+        "claim_path": "plan_metadata.total_duration_days",
+        "message_key": "finding.TIMELINE_AWAITING_DOCTOR",
+        "detail": "The programme duration was not independently verified. Review and confirm or edit it before approval.",
+        "subject": "",
+        "subject_source": "",
+        "outcome": "PROCEED",
+        "gate": "editable_field",
+        "concern": "timeline",
+        "exercise_occurrence": "",
+        "detail_language": "en",
+        "alert_severity": "none"
+      },
+      {
+        "finding_id": "cd28024085d9",
+        "code": "TIMELINE_AWAITING_DOCTOR",
+        "claim_path": "phases.0.duration",
+        "message_key": "finding.TIMELINE_AWAITING_DOCTOR",
+        "detail": "The programme duration was not independently verified. Review and confirm or edit it before approval.",
+        "subject": "",
+        "subject_source": "",
+        "outcome": "PROCEED",
+        "gate": "editable_field",
+        "concern": "timeline",
+        "exercise_occurrence": "",
+        "row": {
+          "occurrence_id": null,
+          "path": null,
+          "delivered": null
+        },
+        "detail_language": "en",
+        "alert_severity": "none"
+      },
+      {
+        "finding_id": "853cc1e1dce5",
+        "code": "TIMELINE_AWAITING_DOCTOR",
+        "claim_path": "phases.0.duration_days",
+        "message_key": "finding.TIMELINE_AWAITING_DOCTOR",
+        "detail": "The programme duration was not independently verified. Review and confirm or edit it before approval.",
+        "subject": "",
+        "subject_source": "",
+        "outcome": "PROCEED",
+        "gate": "editable_field",
+        "concern": "timeline",
+        "exercise_occurrence": "",
+        "row": {
+          "occurrence_id": null,
+          "path": null,
+          "delivered": null
+        },
+        "detail_language": "en",
+        "alert_severity": "none"
+      },
+      {
+        "finding_id": "fdedb1be2885",
+        "code": "EXERCISE_DOSE_AWAITING_DOCTOR",
+        "claim_path": "phases.0.exercises.0",
+        "message_key": "finding.EXERCISE_DOSE_AWAITING_DOCTOR",
+        "detail": "The plan states neither an amount for this exercise (sets, repetitions, hold time or duration) nor on how many days a week it is done. Enter the dose and the number of days a week, or remove the exercise before approval.",
+        "subject": "Indoor walking with stick and orthosis, with her husband beside her",
+        "subject_source": "plan",
+        "outcome": "PROCEED",
+        "gate": "editable_field",
+        "concern": "code:EXERCISE_DOSE_AWAITING_DOCTOR",
+        "exercise_occurrence": "ex-c5b9b5bef5",
+        "row_occurrence": "ex-c5b9b5bef5",
+        "reason": "no_amount_no_cadence",
+        "subject_language": "en",
+        "row": {
+          "occurrence_id": "ex-c5b9b5bef5",
+          "path": "phases.0.exercises.0",
+          "delivered": true
+        },
+        "exercise": {
+          "occurrence_id": "ex-c5b9b5bef5",
+          "path": "phases.0.exercises.0",
+          "delivered": true
+        },
+        "detail_language": "en",
+        "alert_severity": "none"
+      },
+      {
+        "finding_id": "0ed814b55754",
+        "code": "AI_EXERCISE_REGISTRY_REVIEW",
+        "claim_path": "phases.0.exercises.0",
+        "message_key": "finding.AI_EXERCISE_REGISTRY_REVIEW",
+        "detail": "This exercise was written by the AI, not taken from the internal exercise registry. Decide whether to keep, edit or replace it before approval.",
+        "subject": "Indoor walking with stick and orthosis, with her husband beside her",
+        "subject_source": "plan",
+        "outcome": "DOCTOR_ATTENTION",
+        "gate": "editable_field",
+        "concern": "code:AI_EXERCISE_REGISTRY_REVIEW",
+        "exercise_occurrence": "ex-c5b9b5bef5",
+        "row_occurrence": "ex-c5b9b5bef5",
+        "subject_language": "en",
+        "row": {
+          "occurrence_id": "ex-c5b9b5bef5",
+          "path": "phases.0.exercises.0",
+          "delivered": true
+        },
+        "exercise": {
+          "occurrence_id": "ex-c5b9b5bef5",
+          "path": "phases.0.exercises.0",
+          "delivered": true
+        },
+        "detail_language": "en",
+        "alert_severity": "attention"
+      },
+      {
+        "finding_id": "c4be633c8fa5",
+        "code": "DOCUMENTED_PROBLEM_NOT_ADDRESSED",
+        "claim_path": "fact-01",
+        "message_key": "finding.DOCUMENTED_PROBLEM_NOT_ADDRESSED",
+        "detail": "The record documents these current problems, but no rehabilitation need was named for them or the delivered plan does not address them. Decide whether the plan should address each one.",
+        "subject": "forty-three days after a left middle cerebral artery ischaemic stroke",
+        "subject_source": "case",
+        "outcome": "PROCEED",
+        "gate": "record",
+        "concern": "code:DOCUMENTED_PROBLEM_NOT_ADDRESSED",
+        "exercise_occurrence": "",
+        "detail_language": "en",
+        "alert_severity": "none"
+      },
+      {
+        "finding_id": "83ee1ce1f90e",
+        "code": "DOCUMENTED_PROBLEM_NOT_ADDRESSED",
+        "claim_path": "fact-02",
+        "message_key": "finding.DOCUMENTED_PROBLEM_NOT_ADDRESSED",
+        "detail": "The record documents these current problems, but no rehabilitation need was named for them or the delivered plan does not address them. Decide whether the plan should address each one.",
+        "subject": "Atrial fibrillation was found on telemetry on the third day and had not been diagnosed before.",
+        "subject_source": "case",
+        "outcome": "PROCEED",
+        "gate": "record",
+        "concern": "code:DOCUMENTED_PROBLEM_NOT_ADDRESSED",
+        "exercise_occurrence": "",
+        "detail_language": "en",
+        "alert_severity": "none"
+      },
+      {
+        "finding_id": "06b86c0e04b1",
+        "code": "DOCUMENTED_PROBLEM_NOT_ADDRESSED",
+        "claim_path": "fact-08",
+        "message_key": "finding.DOCUMENTED_PROBLEM_NOT_ADDRESSED",
+        "detail": "The record documents these current problems, but no rehabilitation need was named for them or the delivered plan does not address them. Decide whether the plan should address each one.",
+        "subject": "type 2 diabetes for eight years with HbA1c 7.9% last month",
+        "subject_source": "case",
+        "outcome": "PROCEED",
+        "gate": "record",
+        "concern": "code:DOCUMENTED_PROBLEM_NOT_ADDRESSED",
+        "exercise_occurrence": "",
+        "detail_language": "en",
+        "alert_severity": "none"
+      },
+      {
+        "finding_id": "5698a2cf7743",
+        "code": "DOCUMENTED_PROBLEM_NOT_ADDRESSED",
+        "claim_path": "fact-09",
+        "message_key": "finding.DOCUMENTED_PROBLEM_NOT_ADDRESSED",
+        "detail": "The record documents these current problems, but no rehabilitation need was named for them or the delivered plan does not address them. Decide whether the plan should address each one.",
+        "subject": "She has moderate right knee osteoarthritis with morning stiffness of about twenty minutes.",
+        "subject_source": "case",
+        "outcome": "PROCEED",
+        "gate": "record",
+        "concern": "code:DOCUMENTED_PROBLEM_NOT_ADDRESSED",
+        "exercise_occurrence": "",
+        "detail_language": "en",
+        "alert_severity": "none"
+      },
+      {
+        "finding_id": "f8ca9a27ec2f",
+        "code": "DOCUMENTED_PROBLEM_NOT_ADDRESSED",
+        "claim_path": "fact-11",
+        "message_key": "finding.DOCUMENTED_PROBLEM_NOT_ADDRESSED",
+        "detail": "The record documents these current problems, but no rehabilitation need was named for them or the delivered plan does not address them. Decide whether the plan should address each one.",
+        "subject": "Right upper limb strength is grade 3 at the shoulder and elbow and grade 2 for wrist extension and finger extension",
+        "subject_source": "case",
+        "outcome": "PROCEED",
+        "gate": "record",
+        "concern": "code:DOCUMENTED_PROBLEM_NOT_ADDRESSED",
+        "exercise_occurrence": "",
+        "detail_language": "en",
+        "alert_severity": "none"
+      },
+      {
+        "finding_id": "3ccbbcbeb8ca",
+        "code": "DOCUMENTED_PROBLEM_NOT_ADDRESSED",
+        "claim_path": "fact-12",
+        "message_key": "finding.DOCUMENTED_PROBLEM_NOT_ADDRESSED",
+        "detail": "The record documents these current problems, but no rehabilitation need was named for them or the delivered plan does not address them. Decide whether the plan should address each one.",
+        "subject": "Right lower limb strength is grade 4 at the hip, grade 4- at the knee and grade 3 for ankle dorsiflexion, with foot drop in swing phase.",
+        "subject_source": "case",
+        "outcome": "PROCEED",
+        "gate": "record",
+        "concern": "code:DOCUMENTED_PROBLEM_NOT_ADDRESSED",
+        "exercise_occurrence": "",
+        "detail_language": "en",
+        "alert_severity": "none"
+      },
+      {
+        "finding_id": "c548781e36b5",
+        "code": "DOCUMENTED_PROBLEM_NOT_ADDRESSED",
+        "claim_path": "fact-14",
+        "message_key": "finding.DOCUMENTED_PROBLEM_NOT_ADDRESSED",
+        "detail": "The record documents these current problems, but no rehabilitation need was named for them or the delivered plan does not address them. Decide whether the plan should address each one.",
+        "subject": "Speech is non-fluent with word-finding pauses and some phonemic paraphasias",
+        "subject_source": "case",
+        "outcome": "PROCEED",
+        "gate": "record",
+        "concern": "code:DOCUMENTED_PROBLEM_NOT_ADDRESSED",
+        "exercise_occurrence": "",
+        "detail_language": "en",
+        "alert_severity": "none"
+      },
+      {
+        "finding_id": "4464b0631d37",
+        "code": "DOCUMENTED_PROBLEM_NOT_ADDRESSED",
+        "claim_path": "fact-16",
+        "message_key": "finding.DOCUMENTED_PROBLEM_NOT_ADDRESSED",
+        "detail": "The record documents these current problems, but no rehabilitation need was named for them or the delivered plan does not address them. Decide whether the plan should address each one.",
+        "subject": "She needs help to wash her back, fasten buttons and cut food.",
+        "subject_source": "case",
+        "outcome": "PROCEED",
+        "gate": "record",
+        "concern": "code:DOCUMENTED_PROBLEM_NOT_ADDRESSED",
+        "exercise_occurrence": "",
+        "detail_language": "en",
+        "alert_severity": "none"
+      },
+      {
+        "finding_id": "05aca80e18f4",
+        "code": "DOCUMENTED_PROBLEM_NOT_ADDRESSED",
+        "claim_path": "fact-17",
+        "message_key": "finding.DOCUMENTED_PROBLEM_NOT_ADDRESSED",
+        "detail": "The record documents these current problems, but no rehabilitation need was named for them or the delivered plan does not address them. Decide whether the plan should address each one.",
+        "subject": "The Hospital Anxiety and Depression Scale shows anxiety 11 and depression 9.",
+        "subject_source": "case",
+        "outcome": "PROCEED",
+        "gate": "record",
+        "concern": "code:DOCUMENTED_PROBLEM_NOT_ADDRESSED",
+        "exercise_occurrence": "",
+        "detail_language": "en",
+        "alert_severity": "none"
+      },
+      {
+        "finding_id": "7e9b4632e90e",
+        "code": "DOCUMENTED_PROBLEM_NOT_ADDRESSED",
+        "claim_path": "fact-18",
+        "message_key": "finding.DOCUMENTED_PROBLEM_NOT_ADDRESSED",
+        "detail": "The record documents these current problems, but no rehabilitation need was named for them or the delivered plan does not address them. Decide whether the plan should address each one.",
+        "subject": "The Montreal Cognitive Assessment is 22 out of 30, with points lost on language and delayed recall.",
+        "subject_source": "case",
+        "outcome": "PROCEED",
+        "gate": "record",
+        "concern": "code:DOCUMENTED_PROBLEM_NOT_ADDRESSED",
+        "exercise_occurrence": "",
+        "detail_language": "en",
+        "alert_severity": "none"
+      },
+      {
+        "finding_id": "e225042aa206",
+        "code": "DOCUMENTED_PROBLEM_NOT_ADDRESSED",
+        "claim_path": "fact-19",
+        "message_key": "finding.DOCUMENTED_PROBLEM_NOT_ADDRESSED",
+        "detail": "The record documents these current problems, but no rehabilitation need was named for them or the delivered plan does not address them. Decide whether the plan should address each one.",
+        "subject": "is now afraid to walk without her husband beside her",
+        "subject_source": "case",
+        "outcome": "PROCEED",
+        "gate": "record",
+        "concern": "code:DOCUMENTED_PROBLEM_NOT_ADDRESSED",
+        "exercise_occurrence": "",
+        "detail_language": "en",
+        "alert_severity": "none"
+      }
+    ],
+    "evidence_gaps": [],
+    "reassessment": [
+      "Repeat the 10-metre walk, Berg Balance Scale, Timed Up and Go and Hospital Anxiety and Depression Scale at the end of the period."
+    ],
+    "untranslated_terms": [
+      "Berg Balance Scale",
+      "Timed Up and Go",
+      "Hospital Anxiety and Depression Scale"
+    ],
+    "uncertainty": [
+      "No reviewed exercises or published evidence were available, so arm and hand, balance, speech and fatigue exercises are not prescribed; the Doctor must set them.",
+      "The 6-week length is a proposed review period that the Doctor must confirm."
+    ],
+    "omitted_sections": [
+      {
+        "section": "Medication schedule and interactions",
+        "reason": "Her medicines are managed by her treating doctors; this plan does not change them and no source on interactions was available.",
+        "section_keys": [
+          "medication_schedule",
+          "drug_interactions"
+        ],
+        "fact_ids": [
+          "fact-03",
+          "fact-04",
+          "fact-05",
+          "fact-06",
+          "fact-07"
+        ],
+        "occurrence_id": "row-785dcc32c6"
+      },
+      {
+        "section": "Diet",
+        "reason": "She now eats a normal diet; no specific diet change is indicated in this plan.",
+        "section_keys": [
+          "diet_plan"
+        ],
+        "fact_ids": [],
+        "occurrence_id": "row-e7f24423b0"
+      }
+    ],
+    "goals": [
+      {
+        "kind": "functional",
+        "phase_number": 1,
+        "text": "Walk more safely and with more confidence indoors, starting from her current 10 metres in 21 seconds with a stick in the left hand and a right ankle-foot orthosis.",
+        "measure": "10-metre walk time",
+        "occurrence_id": "row-0180fee639"
+      }
+    ],
+    "case_facts": [
+      {
+        "fact_id": "fact-01",
+        "category": "source_excerpt",
+        "source_quote": "forty-three days after a left middle cerebral artery ischaemic stroke",
+        "presence": "",
+        "temporality": "",
+        "certainty": "",
+        "laterality": "",
+        "annotation_authority": "unverified",
+        "assessment_annotations": {
+          "category": "index_condition",
+          "presence": "present",
+          "temporality": "current",
+          "certainty": "confirmed",
+          "laterality": "left"
+        }
+      },
+      {
+        "fact_id": "fact-02",
+        "category": "source_excerpt",
+        "source_quote": "Atrial fibrillation was found on telemetry on the third day and had not been diagnosed before.",
+        "presence": "",
+        "temporality": "",
+        "certainty": "",
+        "laterality": "",
+        "annotation_authority": "unverified",
+        "assessment_annotations": {
+          "category": "comorbidity",
+          "presence": "present",
+          "temporality": "current",
+          "certainty": "confirmed",
+          "laterality": "unknown"
+        }
+      },
+      {
+        "fact_id": "fact-03",
+        "category": "source_excerpt",
+        "source_quote": "apixaban 5 mg twice daily",
+        "presence": "",
+        "temporality": "",
+        "certainty": "",
+        "laterality": "",
+        "annotation_authority": "unverified",
+        "assessment_annotations": {
+          "category": "medication",
+          "presence": "present",
+          "temporality": "current",
+          "certainty": "confirmed",
+          "laterality": "unknown"
+        }
+      },
+      {
+        "fact_id": "fact-04",
+        "category": "source_excerpt",
+        "source_quote": "empagliflozin 10 mg once daily, started during the admission",
+        "presence": "",
+        "temporality": "",
+        "certainty": "",
+        "laterality": "",
+        "annotation_authority": "unverified",
+        "assessment_annotations": {
+          "category": "medication",
+          "presence": "present",
+          "temporality": "current",
+          "certainty": "confirmed",
+          "laterality": "unknown"
+        }
+      },
+      {
+        "fact_id": "fact-05",
+        "category": "source_excerpt",
+        "source_quote": "metformin 1000 mg twice daily with meals",
+        "presence": "",
+        "temporality": "",
+        "certainty": "",
+        "laterality": "",
+        "annotation_authority": "unverified",
+        "assessment_annotations": {
+          "category": "medication",
+          "presence": "present",
+          "temporality": "current",
+          "certainty": "confirmed",
+          "laterality": "unknown"
+        }
+      },
+      {
+        "fact_id": "fact-06",
+        "category": "source_excerpt",
+        "source_quote": "sertraline 50 mg once daily, started in the rehabilitation unit for low mood and tearfulness",
+        "presence": "",
+        "temporality": "",
+        "certainty": "",
+        "laterality": "",
+        "annotation_authority": "unverified",
+        "assessment_annotations": {
+          "category": "medication",
+          "presence": "present",
+          "temporality": "current",
+          "certainty": "confirmed",
+          "laterality": "unknown"
+        }
+      },
+      {
+        "fact_id": "fact-07",
+        "category": "source_excerpt",
+        "source_quote": "amlodipine 10 mg once daily; perindopril 4 mg once daily",
+        "presence": "",
+        "temporality": "",
+        "certainty": "",
+        "laterality": "",
+        "annotation_authority": "unverified",
+        "assessment_annotations": {
+          "category": "medication",
+          "presence": "present",
+          "temporality": "current",
+          "certainty": "confirmed",
+          "laterality": "unknown"
+        }
+      },
+      {
+        "fact_id": "fact-08",
+        "category": "source_excerpt",
+        "source_quote": "type 2 diabetes for eight years with HbA1c 7.9% last month",
+        "presence": "",
+        "temporality": "",
+        "certainty": "",
+        "laterality": "",
+        "annotation_authority": "unverified",
+        "assessment_annotations": {
+          "category": "comorbidity",
+          "presence": "present",
+          "temporality": "current",
+          "certainty": "confirmed",
+          "laterality": "unknown"
+        }
+      },
+      {
+        "fact_id": "fact-09",
+        "category": "source_excerpt",
+        "source_quote": "She has moderate right knee osteoarthritis with morning stiffness of about twenty minutes.",
+        "presence": "",
+        "temporality": "",
+        "certainty": "",
+        "laterality": "",
+        "annotation_authority": "unverified",
+        "assessment_annotations": {
+          "category": "comorbidity",
+          "presence": "present",
+          "temporality": "current",
+          "certainty": "confirmed",
+          "laterality": "right"
+        }
+      },
+      {
+        "fact_id": "fact-10",
+        "category": "source_excerpt",
+        "source_quote": "Eight days ago she fell at home while turning in the kitchen, landing on her right side.",
+        "presence": "",
+        "temporality": "",
+        "certainty": "",
+        "laterality": "",
+        "annotation_authority": "unverified",
+        "assessment_annotations": {
+          "category": "alert",
+          "presence": "present",
+          "temporality": "current",
+          "certainty": "confirmed",
+          "laterality": "right"
+        }
+      },
+      {
+        "fact_id": "fact-11",
+        "category": "source_excerpt",
+        "source_quote": "Right upper limb strength is grade 3 at the shoulder and elbow and grade 2 for wrist extension and finger extension",
+        "presence": "",
+        "temporality": "",
+        "certainty": "",
+        "laterality": "",
+        "annotation_authority": "unverified",
+        "assessment_annotations": {
+          "category": "functional_status",
+          "presence": "present",
+          "temporality": "current",
+          "certainty": "confirmed",
+          "laterality": "right"
+        }
+      },
+      {
+        "fact_id": "fact-12",
+        "category": "source_excerpt",
+        "source_quote": "Right lower limb strength is grade 4 at the hip, grade 4- at the knee and grade 3 for ankle dorsiflexion, with foot drop in swing phase.",
+        "presence": "",
+        "temporality": "",
+        "certainty": "",
+        "laterality": "",
+        "annotation_authority": "unverified",
+        "assessment_annotations": {
+          "category": "functional_status",
+          "presence": "present",
+          "temporality": "current",
+          "certainty": "confirmed",
+          "laterality": "right"
+        }
+      },
+      {
+        "fact_id": "fact-13",
+        "category": "source_excerpt",
+        "source_quote": "She walks 10 metres in 21 seconds with a single-point stick in the left hand and an ankle-foot orthosis on the right",
+        "presence": "",
+        "temporality": "",
+        "certainty": "",
+        "laterality": "",
+        "annotation_authority": "unverified",
+        "assessment_annotations": {
+          "category": "functional_status",
+          "presence": "present",
+          "temporality": "current",
+          "certainty": "confirmed",
+          "laterality": "unknown"
+        }
+      },
+      {
+        "fact_id": "fact-14",
+        "category": "source_excerpt",
+        "source_quote": "Speech is non-fluent with word-finding pauses and some phonemic paraphasias",
+        "presence": "",
+        "temporality": "",
+        "certainty": "",
+        "laterality": "",
+        "annotation_authority": "unverified",
+        "assessment_annotations": {
+          "category": "comorbidity",
+          "presence": "present",
+          "temporality": "current",
+          "certainty": "confirmed",
+          "laterality": "unknown"
+        }
+      },
+      {
+        "fact_id": "fact-15",
+        "category": "source_excerpt",
+        "source_quote": "Pain is 4 out of 10 in the right shoulder on passive abduction beyond 90 degrees",
+        "presence": "",
+        "temporality": "",
+        "certainty": "",
+        "laterality": "",
+        "annotation_authority": "unverified",
+        "assessment_annotations": {
+          "category": "alert",
+          "presence": "present",
+          "temporality": "current",
+          "certainty": "confirmed",
+          "laterality": "right"
+        }
+      },
+      {
+        "fact_id": "fact-16",
+        "category": "source_excerpt",
+        "source_quote": "She needs help to wash her back, fasten buttons and cut food.",
+        "presence": "",
+        "temporality": "",
+        "certainty": "",
+        "laterality": "",
+        "annotation_authority": "unverified",
+        "assessment_annotations": {
+          "category": "functional_status",
+          "presence": "present",
+          "temporality": "current",
+          "certainty": "confirmed",
+          "laterality": "unknown"
+        }
+      },
+      {
+        "fact_id": "fact-17",
+        "category": "source_excerpt",
+        "source_quote": "The Hospital Anxiety and Depression Scale shows anxiety 11 and depression 9.",
+        "presence": "",
+        "temporality": "",
+        "certainty": "",
+        "laterality": "",
+        "annotation_authority": "unverified",
+        "assessment_annotations": {
+          "category": "comorbidity",
+          "presence": "present",
+          "temporality": "current",
+          "certainty": "confirmed",
+          "laterality": "unknown"
+        }
+      },
+      {
+        "fact_id": "fact-18",
+        "category": "source_excerpt",
+        "source_quote": "The Montreal Cognitive Assessment is 22 out of 30, with points lost on language and delayed recall.",
+        "presence": "",
+        "temporality": "",
+        "certainty": "",
+        "laterality": "",
+        "annotation_authority": "unverified",
+        "assessment_annotations": {
+          "category": "comorbidity",
+          "presence": "present",
+          "temporality": "current",
+          "certainty": "confirmed",
+          "laterality": "unknown"
+        }
+      },
+      {
+        "fact_id": "fact-19",
+        "category": "source_excerpt",
+        "source_quote": "is now afraid to walk without her husband beside her",
+        "presence": "",
+        "temporality": "",
+        "certainty": "",
+        "laterality": "",
+        "annotation_authority": "unverified",
+        "assessment_annotations": {
+          "category": "social_history",
+          "presence": "present",
+          "temporality": "current",
+          "certainty": "confirmed",
+          "laterality": "unknown"
+        }
+      },
+      {
+        "fact_id": "fact-20",
+        "category": "source_excerpt",
+        "source_quote": "Resting blood pressure is 138/84 mmHg, heart rate 72 and irregularly irregular, oxygen saturation 97% on room air.",
+        "presence": "",
+        "temporality": "",
+        "certainty": "",
+        "laterality": "",
+        "annotation_authority": "unverified",
+        "assessment_annotations": {
+          "category": "vital_sign",
+          "presence": "present",
+          "temporality": "current",
+          "certainty": "confirmed",
+          "laterality": "unknown"
+        }
+      }
+    ],
+    "requires_doctor_review": true,
+    "is_actionable": true,
+    "escalation_level": "routine",
+    "escalation_reasons": [],
+    "ai_disclosure": {
+      "ai_generated": true,
+      "requires_clinician_review": true,
+      "editable": true,
+      "code": "ai_generated_review_required"
+    },
+    "__meta": {
+      "ai_suggested_exercise_count": 1,
+      "drug_interactions": 0,
+      "verdict": "caution",
+      "is_actionable": true,
+      "escalation_level": "routine",
+      "escalation_reasons": [],
+      "safety": {
+        "pipeline": "three-layer",
+        "localization_timeline": [],
+        "database_metrics": {
+          "query_count": 228,
+          "query_error_count": 0,
+          "query_seconds": 0.275036,
+          "acquisition_count": 62,
+          "acquisition_error_count": 0,
+          "acquisition_seconds": 0.04032,
+          "acquisition_max_seconds": 0.004436,
+          "acquisition_bucket_upper_seconds": [
+            0.001,
+            0.01,
+            0.1,
+            1,
+            5,
+            30,
+            null
+          ],
+          "acquisition_histogram": [
+            53,
+            9,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "logical_layers": [
+          "assess_patient_context",
+          "author_grounded_rehabilitation_plan",
+          "verify_complete_artifact"
+        ],
+        "physical_calls": 3,
+        "replayed_calls": 0,
+        "physical_call_accounting": {
+          "physical_calls": 3,
+          "per_stage": {
+            "assess_patient_context": 1,
+            "author_grounded_rehabilitation_plan": 1,
+            "verify_complete_artifact": 1
+          },
+          "unknown_usage_calls": 0,
+          "cost_is_partial": false,
+          "latency_ms": 113715
+        },
+        "aborted_attempts": [],
+        "physical_call_accounting_scope": "execution_attempt",
+        "whole_job_usage_source": "job.stage_usage",
+        "evidence_retrievals": 0,
+        "evidence_ncbi_http_requests": 0,
+        "evidence_ncbi_http_retries": 0,
+        "evidence_ncbi_http_429s": 0,
+        "evidence_ncbi_http_accounting_complete": true,
+        "evidence_ncbi_http_accounting_scope": "recorded_retrieval_audit_including_checkpoints",
+        "registry_offered": 0,
+        "privacy_quarantined": [],
+        "model_authored_exercises": [
+          "Indoor walking with stick and orthosis, with her husband beside her"
+        ],
+        "withheld_paths": [],
+        "withheld_statement_paths": [],
+        "repaired_paths": [],
+        "repair_used": false,
+        "gates": [
+          {
+            "gate": "repair",
+            "decision": "skipped",
+            "reason": "2 claim(s) cannot be repaired (['phases.0.exercises.0', 'plan_metadata.total_duration_weeks']); withheld",
+            "repairable": [],
+            "unrepairable": [
+              "phases.0.exercises.0",
+              "plan_metadata.total_duration_weeks"
+            ],
+            "folded_sentences": []
+          },
+          {
+            "gate": "content_authority",
+            "decision": "applied",
+            "withheld_content_paths": [],
+            "withheld_statement_paths": []
+          }
+        ],
+        "finding_kinds": {
+          "ai_exercise_registry_review": 1,
+          "assessment_fields_absent": 1,
+          "authored_exercise_uncited_withheld": 1,
+          "clinical_proposal_awaiting_doctor": 3,
+          "documented_problem_not_addressed": 1,
+          "domain_possibly_missing": 3,
+          "exercise_dose_awaiting_doctor": 1,
+          "medication_label_not_requested": 1,
+          "medication_pairs_not_assessed": 1,
+          "registry_asset_review_required": 1,
+          "safety_domains_not_assessed": 1,
+          "source_dose_sentences_uncovered": 1,
+          "timeline_awaiting_doctor": 1,
+          "unlinked_evidence_gap": 1
+        },
+        "segment_seconds": {
+          "registry_retrieval": 0.362,
+          "evidence_retrieval": 0,
+          "llm:verify_complete_artifact": 17.406,
+          "deterministic_kernel": 0.01,
+          "presentations": 0.092,
+          "llm:assess_patient_context": 18.852,
+          "llm:author_grounded_rehabilitation_plan": 77.527,
+          "unattributed": 1.237
+        },
+        "wall_seconds": 115.486,
+        "context_trim": {
+          "evidence_sent": 0,
+          "evidence_sent_uncited_safety": 0,
+          "evidence_withheld_uncited": 0,
+          "registry_sent": 0,
+          "registry_withheld_unused": 0
+        },
+        "registry_names_rebound": [],
+        "disclosed_absences": [
+          "Not stated in the case: Allergy history not stated (unknown).",
+          "Not stated in the case: Current exercise-related cardiac or hypoglycaemia precautions not stated.",
+          "Not stated in the case: Fatigue severity not quantified.",
+          "Not stated in the case: Date of birth/sex-independent details such as exact driving status beyond ban review not needed."
+        ],
+        "disclosure_provenance": [
+          {
+            "disclosure_id": "absence_5944b515f1e4e99cfc955180483573a7_0",
+            "source_kind": "assessment_missing_fact",
+            "source_text": "Not stated in the case: Allergy history not stated (unknown).",
+            "text": "Not stated in the case: Allergy history not stated (unknown).",
+            "verification": "verified"
+          },
+          {
+            "disclosure_id": "absence_5944b515f1e4e99cfc955180483573a7_1",
+            "source_kind": "assessment_missing_fact",
+            "source_text": "Not stated in the case: Current exercise-related cardiac or hypoglycaemia precautions not stated.",
+            "text": "Not stated in the case: Current exercise-related cardiac or hypoglycaemia precautions not stated.",
+            "verification": "verified"
+          },
+          {
+            "disclosure_id": "absence_5944b515f1e4e99cfc955180483573a7_2",
+            "source_kind": "assessment_missing_fact",
+            "source_text": "Not stated in the case: Fatigue severity not quantified.",
+            "text": "Not stated in the case: Fatigue severity not quantified.",
+            "verification": "verified"
+          },
+          {
+            "disclosure_id": "absence_5944b515f1e4e99cfc955180483573a7_3",
+            "source_kind": "assessment_missing_fact",
+            "source_text": "Not stated in the case: Date of birth/sex-independent details such as exact driving status beyond ban review not needed.",
+            "text": "Not stated in the case: Date of birth/sex-independent details such as exact driving status beyond ban review not needed.",
+            "verification": "verified"
+          },
+          {
+            "disclosure_id": "absence_5944b515f1e4e99cfc955180483573a7_4",
+            "source_kind": "assessment_safety_review",
+            "source_path": "reason",
+            "source_text": "No unresolved acute instability: the fall 8 days ago had no head injury and a negative hip radiograph (case_history). Allergy status and exercise precautions are unknown and are disclosed; anticoagulation, falls and diabetes are planned around.",
+            "text": "No unresolved acute instability: the fall 8 days ago had no head injury and a negative hip radiograph (case_history). Allergy status and exercise precautions are unknown and are disclosed; anticoagulation, falls and diabetes are planned around.",
+            "verification": "verified"
+          }
+        ],
+        "availability_notices": [],
+        "source_preparation_notices": [],
+        "source_preparation_attested_lines": 0,
+        "media_bindings": [
+          {
+            "claim_path": "phases.0.exercises.0",
+            "registry_id": null,
+            "registry_version": null,
+            "registry_content_sha256": null,
+            "media_state": "DOCTOR_MAY_ADD",
+            "video": null,
+            "reason": "no canonical registry entry is bound to this authored task",
+            "media_gap": {
+              "request_id": "f0353e111ce870c54a0af654",
+              "state": "NOT_SEARCHED_QUERY_UNBOUND",
+              "internal_state": "NOT_SEARCHED",
+              "external_state": "NOT_SEARCHED",
+              "internal_candidates": 0
+            }
+          }
+        ],
+        "artifact_signature": "hs256v1:3b67e7299f4bff33f3fd4a2ce502aa921603238d295bfc277749893298fe0b40",
+        "policy_version": "uzcure-rehab-policy/2026-10-15.staging.provider-selection.1",
+        "policy_hash": "103bb5891f4af208f6da01c0587b268acbe3f59ee74c39caf1c0bdf7bc306eed",
+        "progress_phases": [
+          {
+            "id": "assess_patient_context",
+            "index": 0,
+            "label_key": "generation.phase.assess_patient_context",
+            "label_default": "assess patient context",
+            "state": "done",
+            "physical_calls": 1,
+            "replayed_calls": 0
+          },
+          {
+            "id": "author_grounded_rehabilitation_plan",
+            "index": 1,
+            "label_key": "generation.phase.author_grounded_rehabilitation_plan",
+            "label_default": "author grounded rehabilitation plan",
+            "state": "done",
+            "physical_calls": 1,
+            "replayed_calls": 0
+          },
+          {
+            "id": "verify_complete_artifact",
+            "index": 2,
+            "label_key": "generation.phase.verify_complete_artifact",
+            "label_default": "verify complete artifact",
+            "state": "done",
+            "physical_calls": 1,
+            "replayed_calls": 0
+          }
+        ],
+        "need_closure": {
+          "contract": "need-closure/1",
+          "sections": [
+            "index_condition",
+            "comorbidity",
+            "functional_status",
+            "diagnostic_result",
+            "social_history"
+          ],
+          "facts": [
+            {
+              "fact_id": "fact-01",
+              "category": "index_condition",
+              "need_ids": [],
+              "grounded": false,
+              "state": "not_addressed"
+            },
+            {
+              "fact_id": "fact-02",
+              "category": "comorbidity",
+              "need_ids": [],
+              "grounded": false,
+              "state": "not_addressed"
+            },
+            {
+              "fact_id": "fact-08",
+              "category": "comorbidity",
+              "need_ids": [],
+              "grounded": false,
+              "state": "not_addressed"
+            },
+            {
+              "fact_id": "fact-09",
+              "category": "comorbidity",
+              "need_ids": [],
+              "grounded": false,
+              "state": "not_addressed"
+            },
+            {
+              "fact_id": "fact-11",
+              "category": "functional_status",
+              "need_ids": [],
+              "grounded": false,
+              "state": "not_addressed"
+            },
+            {
+              "fact_id": "fact-12",
+              "category": "functional_status",
+              "need_ids": [],
+              "grounded": false,
+              "state": "not_addressed"
+            },
+            {
+              "fact_id": "fact-13",
+              "category": "functional_status",
+              "need_ids": [],
+              "grounded": true,
+              "state": "served"
+            },
+            {
+              "fact_id": "fact-14",
+              "category": "comorbidity",
+              "need_ids": [],
+              "grounded": false,
+              "state": "not_addressed"
+            },
+            {
+              "fact_id": "fact-16",
+              "category": "functional_status",
+              "need_ids": [],
+              "grounded": false,
+              "state": "not_addressed"
+            },
+            {
+              "fact_id": "fact-17",
+              "category": "comorbidity",
+              "need_ids": [],
+              "grounded": false,
+              "state": "not_addressed"
+            },
+            {
+              "fact_id": "fact-18",
+              "category": "comorbidity",
+              "need_ids": [],
+              "grounded": false,
+              "state": "not_addressed"
+            },
+            {
+              "fact_id": "fact-19",
+              "category": "social_history",
+              "need_ids": [],
+              "grounded": false,
+              "state": "not_addressed"
+            }
+          ],
+          "unknown_fact_refs": []
+        },
+        "current_function_schedule": [],
+        "case_restrictions": [],
+        "clinical_gap_disclosures": []
+      },
+      "evidence_ledger_id": "0a314837-0a32-4142-9939-fe47c67e5b0e",
+      "exercise_provenance": [
+        {
+          "phase_number": 1,
+          "index": 0,
+          "name": "Indoor walking with stick and orthosis, with her husband beside her",
+          "exercise_id": null,
+          "origin": "ai_suggested",
+          "ai_suggested": true,
+          "registry_gap_reason": null,
+          "need_id": null,
+          "evidence_pmids": [],
+          "evidence_source": null,
+          "evidence_level": null,
+          "registry_provenance": null
+        }
+      ],
+      "language": {
+        "requested": "en",
+        "source": "request",
+        "resolved": "en",
+        "stamped": "en",
+        "body_language": "en",
+        "expected_script": "latin",
+        "observed_script": "latin",
+        "foreign_prose_words": [],
+        "mixed_script_words": [],
+        "field_script_mismatches": [],
+        "field_language_mismatches": [],
+        "presentations": {
+          "ru": "READY",
+          "uz": "READY",
+          "uz-cyrl": "READY"
+        },
+        "consistent": true,
+        "mismatches": []
+      },
+      "self_check": {
+        "ok": true,
+        "checked": [
+          "language"
+        ],
+        "violations": [],
+        "awaiting_doctor": []
+      },
+      "generation_completion": {
+        "contract_version": "generation-completion/1.0.0",
+        "draft_available": true,
+        "plan_available": true,
+        "required_languages": [
+          "en",
+          "ru",
+          "uz",
+          "uz-cyrl"
+        ],
+        "state": "complete",
+        "master_revision": "48e09ab3f783effa24f3d4943619013a3dcdf9ea53f1846c282fa0bf071260ed",
+        "ready_languages": [
+          "en",
+          "ru",
+          "uz",
+          "uz-cyrl"
+        ],
+        "locale_states": {
+          "en": "READY",
+          "ru": "READY",
+          "uz": "READY",
+          "uz-cyrl": "READY"
+        },
+        "reasons": [],
+        "held_sentences": {},
+        "initial_generation_complete": true
+      },
+      "watchdog": {
+        "contract_version": "watchdog/1.0.0",
+        "audited_at": "2026-10-17T15:13:31.527656+00:00",
+        "release": "BLOCK",
+        "blocking": 4,
+        "attention": 5,
+        "checks": [
+          "W-06",
+          "W-11"
+        ],
+        "issue_keys": [
+          "W-04:medication_not_reflected",
+          "W-06:number_drift_ru",
+          "W-06:number_drift_uz",
+          "W-06:number_drift_uz-cyrl",
+          "W-11:four_lang_flag"
+        ]
+      },
+      "artifact": {
+        "timeline": {
+          "claim_path": "plan_metadata.total_duration_weeks",
+          "paths": [
+            "plan_metadata.total_duration_weeks",
+            "plan_metadata.total_duration_days",
+            "phases.0.duration",
+            "phases.0.duration_days"
+          ],
+          "derived": {
+            "phases.0.duration_days": "server:single-phase-days-from-total",
+            "plan_metadata.total_duration_days": "server:total-days-from-weeks"
+          },
+          "problems": [],
+          "reasons": {
+            "plan_metadata.total_duration_weeks": "admission:AUTHOR_WITHHELD"
+          },
+          "state": "AWAITING_DOCTOR"
+        },
+        "exercise_drafts": {},
+        "safety_awaiting_doctor": {},
+        "disclosure_provenance": [
+          {
+            "disclosure_id": "absence_5944b515f1e4e99cfc955180483573a7_0",
+            "source_kind": "assessment_missing_fact",
+            "source_text": "Not stated in the case: Allergy history not stated (unknown).",
+            "text": "Not stated in the case: Allergy history not stated (unknown).",
+            "verification": "verified"
+          },
+          {
+            "disclosure_id": "absence_5944b515f1e4e99cfc955180483573a7_1",
+            "source_kind": "assessment_missing_fact",
+            "source_text": "Not stated in the case: Current exercise-related cardiac or hypoglycaemia precautions not stated.",
+            "text": "Not stated in the case: Current exercise-related cardiac or hypoglycaemia precautions not stated.",
+            "verification": "verified"
+          },
+          {
+            "disclosure_id": "absence_5944b515f1e4e99cfc955180483573a7_2",
+            "source_kind": "assessment_missing_fact",
+            "source_text": "Not stated in the case: Fatigue severity not quantified.",
+            "text": "Not stated in the case: Fatigue severity not quantified.",
+            "verification": "verified"
+          },
+          {
+            "disclosure_id": "absence_5944b515f1e4e99cfc955180483573a7_3",
+            "source_kind": "assessment_missing_fact",
+            "source_text": "Not stated in the case: Date of birth/sex-independent details such as exact driving status beyond ban review not needed.",
+            "text": "Not stated in the case: Date of birth/sex-independent details such as exact driving status beyond ban review not needed.",
+            "verification": "verified"
+          },
+          {
+            "disclosure_id": "absence_5944b515f1e4e99cfc955180483573a7_4",
+            "source_kind": "assessment_safety_review",
+            "source_path": "reason",
+            "source_text": "No unresolved acute instability: the fall 8 days ago had no head injury and a negative hip radiograph (case_history). Allergy status and exercise precautions are unknown and are disclosed; anticoagulation, falls and diabetes are planned around.",
+            "text": "No unresolved acute instability: the fall 8 days ago had no head injury and a negative hip radiograph (case_history). Allergy status and exercise precautions are unknown and are disclosed; anticoagulation, falls and diabetes are planned around.",
+            "verification": "verified"
+          }
+        ],
+        "safety_review": {
+          "state": "NORMAL",
+          "activation_review_required": false,
+          "current_acute_status": "NONE",
+          "integrity_codes": [],
+          "gate_disposition": "PROCEED",
+          "proposed_disposition": "PROCEED",
+          "reason": "No unresolved acute instability: the fall 8 days ago had no head injury and a negative hip radiograph (case_history). Allergy status and exercise precautions are unknown and are disclosed; anticoagulation, falls and diabetes are planned around.",
+          "concerns": [],
+          "blocking_missing_facts": [],
+          "contradictions": [],
+          "script_converted": false,
+          "localization": {
+            "target_language": "en",
+            "verification": "verified",
+            "unverified_paths": []
+          },
+          "alert_severity": "none"
+        },
+        "doctor_review_proposals": {
+          "phases.0.exercises.0": {
+            "verified": false,
+            "verdict": "UNSUPPORTED",
+            "verdicts": [
+              "UNSUPPORTED"
+            ],
+            "reason_codes": [
+              "AUTHOR_CONSTRAINTS_UNRESOLVED",
+              "NO_EVIDENCE_OR_REGISTRY"
+            ],
+            "admission_reason": null,
+            "authored_constraints": [
+              {
+                "claim_path": "phases.0.exercises.0",
+                "support_state": "UNSUPPORTED",
+                "missing_support": [
+                  "Evidence or reviewed exercise with dose"
+                ],
+                "clarification_request": ""
+              }
+            ],
+            "original_path": "phases.0.exercises.0"
+          },
+          "plan_metadata.total_duration_weeks": {
+            "verdict": "UNSUPPORTED",
+            "verdicts": [
+              "UNSUPPORTED"
+            ],
+            "admission_reason": null,
+            "verified": false,
+            "authored_constraints": [
+              {
+                "claim_path": "plan_metadata.total_duration_weeks",
+                "support_state": "UNSUPPORTED",
+                "missing_support": [
+                  "Evidence for programme length"
+                ],
+                "clarification_request": ""
+              }
+            ],
+            "reason_codes": [
+              "AUTHOR_CONSTRAINTS_UNRESOLVED",
+              "NO_EVIDENCE_FOR_DURATION"
+            ],
+            "original_path": "plan_metadata.total_duration_weeks"
+          }
+        },
+        "requires_verification_findings_review": true,
+        "medication_review": {
+          "contract": "medication-review/1",
+          "medicines": [
+            {
+              "fact_id": "fact-03",
+              "schedule_paths": [],
+              "omitted_section_indexes": [
+                0
+              ],
+              "state": "declared_omitted",
+              "medicine_names": [
+                "apixaban"
+              ],
+              "label_questions": {
+                "interactions": null,
+                "medication_precautions": null
+              },
+              "label": {
+                "interactions": {
+                  "outcomes": [
+                    "not_requested"
+                  ],
+                  "evidence_ids": []
+                },
+                "medication_precautions": {
+                  "outcomes": [
+                    "not_requested"
+                  ],
+                  "evidence_ids": []
+                }
+              }
+            },
+            {
+              "fact_id": "fact-04",
+              "schedule_paths": [],
+              "omitted_section_indexes": [
+                0
+              ],
+              "state": "declared_omitted",
+              "medicine_names": [
+                "empagliflozin"
+              ],
+              "label_questions": {
+                "interactions": null,
+                "medication_precautions": null
+              },
+              "label": {
+                "interactions": {
+                  "outcomes": [
+                    "not_requested"
+                  ],
+                  "evidence_ids": []
+                },
+                "medication_precautions": {
+                  "outcomes": [
+                    "not_requested"
+                  ],
+                  "evidence_ids": []
+                }
+              }
+            },
+            {
+              "fact_id": "fact-05",
+              "schedule_paths": [],
+              "omitted_section_indexes": [
+                0
+              ],
+              "state": "declared_omitted",
+              "medicine_names": [
+                "metformin"
+              ],
+              "label_questions": {
+                "interactions": null,
+                "medication_precautions": null
+              },
+              "label": {
+                "interactions": {
+                  "outcomes": [
+                    "not_requested"
+                  ],
+                  "evidence_ids": []
+                },
+                "medication_precautions": {
+                  "outcomes": [
+                    "not_requested"
+                  ],
+                  "evidence_ids": []
+                }
+              }
+            },
+            {
+              "fact_id": "fact-06",
+              "schedule_paths": [],
+              "omitted_section_indexes": [
+                0
+              ],
+              "state": "declared_omitted",
+              "medicine_names": [
+                "sertraline"
+              ],
+              "label_questions": {
+                "interactions": null,
+                "medication_precautions": null
+              },
+              "label": {
+                "interactions": {
+                  "outcomes": [
+                    "not_requested"
+                  ],
+                  "evidence_ids": []
+                },
+                "medication_precautions": {
+                  "outcomes": [
+                    "not_requested"
+                  ],
+                  "evidence_ids": []
+                }
+              }
+            },
+            {
+              "fact_id": "fact-07",
+              "schedule_paths": [],
+              "omitted_section_indexes": [
+                0
+              ],
+              "state": "declared_omitted",
+              "medicine_names": [
+                "amlodipine",
+                "perindopril"
+              ],
+              "label_questions": {
+                "interactions": null,
+                "medication_precautions": null
+              },
+              "label": {
+                "interactions": {
+                  "outcomes": [
+                    "not_requested"
+                  ],
+                  "evidence_ids": []
+                },
+                "medication_precautions": {
+                  "outcomes": [
+                    "not_requested"
+                  ],
+                  "evidence_ids": []
+                }
+              }
+            }
+          ],
+          "pairs": [
+            {
+              "fact_ids": [
+                "fact-03",
+                "fact-04"
+              ],
+              "state": "not_assessed",
+              "claim_paths": [],
+              "verified": null,
+              "evidence_ids": []
+            },
+            {
+              "fact_ids": [
+                "fact-03",
+                "fact-05"
+              ],
+              "state": "not_assessed",
+              "claim_paths": [],
+              "verified": null,
+              "evidence_ids": []
+            },
+            {
+              "fact_ids": [
+                "fact-03",
+                "fact-06"
+              ],
+              "state": "not_assessed",
+              "claim_paths": [],
+              "verified": null,
+              "evidence_ids": []
+            },
+            {
+              "fact_ids": [
+                "fact-03",
+                "fact-07"
+              ],
+              "state": "not_assessed",
+              "claim_paths": [],
+              "verified": null,
+              "evidence_ids": []
+            },
+            {
+              "fact_ids": [
+                "fact-04",
+                "fact-05"
+              ],
+              "state": "not_assessed",
+              "claim_paths": [],
+              "verified": null,
+              "evidence_ids": []
+            },
+            {
+              "fact_ids": [
+                "fact-04",
+                "fact-06"
+              ],
+              "state": "not_assessed",
+              "claim_paths": [],
+              "verified": null,
+              "evidence_ids": []
+            },
+            {
+              "fact_ids": [
+                "fact-04",
+                "fact-07"
+              ],
+              "state": "not_assessed",
+              "claim_paths": [],
+              "verified": null,
+              "evidence_ids": []
+            },
+            {
+              "fact_ids": [
+                "fact-05",
+                "fact-06"
+              ],
+              "state": "not_assessed",
+              "claim_paths": [],
+              "verified": null,
+              "evidence_ids": []
+            },
+            {
+              "fact_ids": [
+                "fact-05",
+                "fact-07"
+              ],
+              "state": "not_assessed",
+              "claim_paths": [],
+              "verified": null,
+              "evidence_ids": []
+            },
+            {
+              "fact_ids": [
+                "fact-06",
+                "fact-07"
+              ],
+              "state": "not_assessed",
+              "claim_paths": [],
+              "verified": null,
+              "evidence_ids": []
+            }
+          ]
+        },
+        "patient_sex_by_source": {
+          "case_history": {
+            "sex": "female",
+            "quote": "A 64-year-old right-handed woman"
+          }
+        }
+      },
+      "presentation": {
+        "contract_version": "clinical_master/1",
+        "scope": "plan_body",
+        "master_revision": "48e09ab3f783effa24f3d4943619013a3dcdf9ea53f1846c282fa0bf071260ed",
+        "requested_language": "en",
+        "displayed_language": "en",
+        "requested_view_language": "en",
+        "view_state": "READY",
+        "requested_state": "READY",
+        "authority": "generated",
+        "available_languages": [
+          "en",
+          "ru",
+          "uz",
+          "uz-cyrl"
+        ],
+        "fallback": null,
+        "not_ready": null,
+        "held_sentences": [],
+        "attestation_pending": false,
+        "last_attestation": null,
+        "locale_states": {
+          "en": "READY",
+          "ru": "READY",
+          "uz": "READY",
+          "uz-cyrl": "READY"
+        },
+        "plan_available": true,
+        "presentation_revision": "16a8b1c561646f896818f6ecf1a6f6a3dff1c2b6abd1903d8303f7b2ce53034a",
+        "editable": true,
+        "refresh": {
+          "eligible": false,
+          "reason": "PRESENTATIONS_CURRENT"
+        }
+      }
+    },
+    "start_date_default": {
+      "rule": "approval_date",
+      "date": "2026-10-17",
+      "editable": true
+    }
+  },
+  "error_code": null,
+  "failure_class": null,
+  "outcome_kind": null,
+  "retryable": null,
+  "server_time": "2026-10-17T15:13:33.655750+00:00",
+  "error_detail": null,
+  "error_message": null,
+  "self_report": null,
+  "self_check": {
+    "contract_version": "job-self-check/2",
+    "consistent": true,
+    "violations": []
+  },
+  "created_at": "2026-10-17T15:11:34.195815+00:00",
+  "configuration_hold": null,
+  "wait": null,
+  "outcome": "draft_incomplete",
+  "generation_strategy": "three_stage",
+  "provider_selection": {
+    "configured": "anthropic",
+    "effective": "anthropic",
+    "reason": "primary_available",
+    "substituted": false,
+    "stage_problems": {
+      "assess_patient_context": [
+        "grammar_properties=108>=53"
+      ],
+      "author_grounded_rehabilitation_plan": [
+        "grammar_properties=129>=53"
+      ],
+      "verify_complete_artifact:numeric": [
+        "grammar_properties=53>=53"
+      ]
+    },
+    "decided_at": "2026-10-17T15:11:34.881765+00:00"
+  },
+  "watchdog": {
+    "contract_version": "watchdog/1.0.0",
+    "audited_at": "2026-10-17T15:13:31.527656+00:00",
+    "release": "BLOCK",
+    "blocking": 4,
+    "attention": 5,
+    "verdicts": [
+      {
+        "check": "W-04",
+        "severity": "ATTENTION",
+        "detail": "a current medication fact is neither scheduled nor named by a finding",
+        "evidence": [
+          "case_facts[fact-03]"
+        ],
+        "first_bad_state": "medication fact absent from the delivered plan",
+        "owner": "app/features/plan_generation/application/llm_functions.py",
+        "hypothesis": "the fact was dropped (quote rule) or the author omitted it without a disclosure",
+        "issue_key": "W-04:medication_not_reflected"
+      },
+      {
+        "check": "W-04",
+        "severity": "ATTENTION",
+        "detail": "a current medication fact is neither scheduled nor named by a finding",
+        "evidence": [
+          "case_facts[fact-04]"
+        ],
+        "first_bad_state": "medication fact absent from the delivered plan",
+        "owner": "app/features/plan_generation/application/llm_functions.py",
+        "hypothesis": "the fact was dropped (quote rule) or the author omitted it without a disclosure",
+        "issue_key": "W-04:medication_not_reflected"
+      },
+      {
+        "check": "W-04",
+        "severity": "ATTENTION",
+        "detail": "a current medication fact is neither scheduled nor named by a finding",
+        "evidence": [
+          "case_facts[fact-05]"
+        ],
+        "first_bad_state": "medication fact absent from the delivered plan",
+        "owner": "app/features/plan_generation/application/llm_functions.py",
+        "hypothesis": "the fact was dropped (quote rule) or the author omitted it without a disclosure",
+        "issue_key": "W-04:medication_not_reflected"
+      },
+      {
+        "check": "W-04",
+        "severity": "ATTENTION",
+        "detail": "a current medication fact is neither scheduled nor named by a finding",
+        "evidence": [
+          "case_facts[fact-06]"
+        ],
+        "first_bad_state": "medication fact absent from the delivered plan",
+        "owner": "app/features/plan_generation/application/llm_functions.py",
+        "hypothesis": "the fact was dropped (quote rule) or the author omitted it without a disclosure",
+        "issue_key": "W-04:medication_not_reflected"
+      },
+      {
+        "check": "W-04",
+        "severity": "ATTENTION",
+        "detail": "a current medication fact is neither scheduled nor named by a finding",
+        "evidence": [
+          "case_facts[fact-07]"
+        ],
+        "first_bad_state": "medication fact absent from the delivered plan",
+        "owner": "app/features/plan_generation/application/llm_functions.py",
+        "hypothesis": "the fact was dropped (quote rule) or the author omitted it without a disclosure",
+        "issue_key": "W-04:medication_not_reflected"
+      },
+      {
+        "check": "W-06",
+        "severity": "BLOCK",
+        "detail": "1 text(s) whose numbers differ from the English master",
+        "evidence": [
+          "ru:safety_alerts.0.detail"
+        ],
+        "first_bad_state": "presentation ru numeric drift",
+        "owner": "app/features/plan_generation/application/numeric_equivalence.py",
+        "hypothesis": "a translation changed a dose, count or degree",
+        "issue_key": "W-06:number_drift_ru"
+      },
+      {
+        "check": "W-06",
+        "severity": "BLOCK",
+        "detail": "1 text(s) whose numbers differ from the English master",
+        "evidence": [
+          "uz:safety_alerts.0.detail"
+        ],
+        "first_bad_state": "presentation uz numeric drift",
+        "owner": "app/features/plan_generation/application/numeric_equivalence.py",
+        "hypothesis": "a translation changed a dose, count or degree",
+        "issue_key": "W-06:number_drift_uz"
+      },
+      {
+        "check": "W-06",
+        "severity": "BLOCK",
+        "detail": "1 text(s) whose numbers differ from the English master",
+        "evidence": [
+          "uz-cyrl:safety_alerts.0.detail"
+        ],
+        "first_bad_state": "presentation uz-cyrl numeric drift",
+        "owner": "app/features/plan_generation/application/numeric_equivalence.py",
+        "hypothesis": "a translation changed a dose, count or degree",
+        "issue_key": "W-06:number_drift_uz-cyrl"
+      },
+      {
+        "check": "W-11",
+        "severity": "BLOCK",
+        "detail": "four_language_slo_met disagrees with outcome and time",
+        "evidence": [
+          "outcome=draft_incomplete",
+          "timing.four_language_slo_met"
+        ],
+        "first_bad_state": "timing contract contradiction",
+        "owner": "app/features/plan_generation/application/generation_timing.py",
+        "hypothesis": "outcome and timing computed from different records",
+        "issue_key": "W-11:four_lang_flag"
+      }
+    ],
+    "issue_keys": [
+      "W-04:medication_not_reflected",
+      "W-06:number_drift_ru",
+      "W-06:number_drift_uz",
+      "W-06:number_drift_uz-cyrl",
+      "W-11:four_lang_flag"
+    ],
+    "gaps": [],
+    "source": "worker",
+    "revision": 0,
+    "engine_commit": "bdd979363b69245a38883e6dcccbf5b9ad1df872",
+    "image_id": "sha256:3c3eea5b95ff5dc67294549b31d852586abda4b8d5868e7060b88c86dd693869",
+    "summary_written": true
+  },
+  "generation_deadline_at": "2026-10-17T15:17:34.211678+00:00",
+  "started_at": "2026-10-17T15:11:35.059822+00:00",
+  "completed_at": "2026-10-17T15:13:31.383789+00:00"
+}

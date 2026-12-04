@@ -1,0 +1,1023 @@
+{
+  "schema_version": 1,
+  "evidence_catalog": {
+    "pelvic_tilt": "https://www.southtees.nhs.uk/resources/pelvic-tilt/",
+    "ankle_circles": "https://www.dbth.nhs.uk/cardiac-rehabilitation/",
+    "step_touch": "https://www.pubs.ext.vt.edu/HNFE/HNFE-354/HNFE-354.html",
+    "balance": "https://www.cuh.nhs.uk/patient-information/balance-exercises-for-cardiac-rehabilitation/",
+    "grapevine": "https://www.nhs.uk/live-well/exercise/balance-exercises/",
+    "bridge": "https://www.plymouthhospitals.nhs.uk/display-pil/pil-back-rehabilitation-programme-3972",
+    "hip_flexor": "https://yourhealth.leicestershospitals.nhs.uk/library/csi/therapies/women-s-health/406-hip-stretches/file",
+    "sternal": "https://www.guysandstthomas.nhs.uk/health-information/physiotherapy-heart-surgery",
+    "leg_movement": "https://www.northerncarealliance.nhs.uk/patient-information/patient-leaflets/cardiology-home-exercises-cardiac-rehabilitation-programme"
+  },
+  "records": [
+    {
+      "exercise_id": "CR_RESIST_PELVIC_TILT_001",
+      "canonical_name": "Pelvic Tilts",
+      "source_file": "app/services/registries/cardiac_registry.py",
+      "source_line": 3286,
+      "clinical_representation": {
+        "procedure": "Lie comfortably with knees bent and gently tilt the pelvis to flatten the lower back toward the bed, then release to a small comfortable arch. Keep the chest relaxed and breathe throughout. Use small movements within your surgical limits.",
+        "source_precautions": [
+          "Gentle movement",
+          "Good for post-sternotomy"
+        ],
+        "source_contraindications": [],
+        "dose_policy": "Patient-specific prescription governs dose and clearance.",
+        "source_policy": "Exact-ID source identity and internal procedural facts; targeted primary procedural source for sparse records. No generated patient histories.",
+        "primary_sources": [
+          "https://www.southtees.nhs.uk/resources/pelvic-tilt/"
+        ]
+      },
+      "instructions": {
+        "en": "Lie comfortably with knees bent and gently tilt the pelvis to flatten the lower back toward the bed, then release to a small comfortable arch. Keep the chest relaxed and breathe throughout. Use small movements within your surgical limits.",
+        "ru": "Лягте удобно с согнутыми коленями, мягко наклоните таз, приближая поясницу к постели, затем отпустите до небольшого комфортного прогиба. Расслабьте грудную клетку и продолжайте дышать. Двигайтесь немного в пределах хирургических ограничений.",
+        "uz-Latn": "Tizzalarni bukib qulay yoting, tosni yengil egib belni yotoqqa yaqin tekislang, keyin kichik qulay egilishga bo‘shating. Ko‘krakni bo‘sh tutib doim nafas oling. Jarrohlik chegaralarida kichik harakatlarni qo‘llang.",
+        "uz-Cyrl": "Тиззаларни букиб қулай ётинг, тосни енгил эгиб белни ётоққа яқин текисланг, кейин кичик қулай эгилишга бўшатинг. Кўкракни бўш тутиб доим нафас олинг. Жарроҳлик чегараларида кичик ҳаракатларни қўлланг."
+      }
+    },
+    {
+      "exercise_id": "CR_RESIST_STEP_UP_001",
+      "canonical_name": "Step-Ups Low Step",
+      "source_file": "app/services/registries/cardiac_registry.py",
+      "source_line": 2325,
+      "clinical_representation": {
+        "procedure": "Hold the handrail and step onto the low step selected by your therapist, bringing the other foot up as taught. Step back down with control and change the leading leg as prescribed. Use the assigned height without rushing or pulling hard through your arms.",
+        "source_precautions": [
+          "Use handrail",
+          "Low step 10-15 cm initially"
+        ],
+        "source_contraindications": [],
+        "dose_policy": "Patient-specific prescription governs dose and clearance.",
+        "source_policy": "Exact-ID source identity and internal procedural facts; targeted primary procedural source for sparse records. No generated patient histories.",
+        "primary_sources": [
+          "https://www.cuh.nhs.uk/patient-information/balance-exercises-for-cardiac-rehabilitation/"
+        ]
+      },
+      "instructions": {
+        "en": "Hold the handrail and step onto the low step selected by your therapist, bringing the other foot up as taught. Step back down with control and change the leading leg as prescribed. Use the assigned height without rushing or pulling hard through your arms.",
+        "ru": "Держитесь за перила и поднимитесь на низкую ступень, выбранную терапевтом, подставив вторую стопу по инструкции. Контролируемо спуститесь и смените ведущую ногу по назначению. Используйте заданную высоту без спешки и сильной тяги руками.",
+        "uz-Latn": "Tutqichdan ushlab, terapevt tanlagan past pog‘onaga chiqing, boshqa oyoqni o‘rgatilganidek qo‘shing. Nazorat bilan tushib, belgilanganidek yetakchi oyoqni almashtiring. Shoshilmay yoki qo‘llar bilan kuchli tortmay belgilangan balandlikni qo‘llang.",
+        "uz-Cyrl": "Тутқичдан ушлаб, терапевт танлаган паст поғонага чиқинг, бошқа оёқни ўргатилганидек қўшинг. Назорат билан тушиб, белгиланганидек етакчи оёқни алмаштиринг. Шошилмай ёки қўллар билан кучли тортмай белгиланган баландликни қўлланг."
+      }
+    },
+    {
+      "exercise_id": "CR_AEROBIC_SHADOW_BOX_001",
+      "canonical_name": "Light Shadow Boxing",
+      "source_file": "app/services/registries/cardiac_registry.py",
+      "source_line": 1416,
+      "clinical_representation": {
+        "procedure": "Perform the light, rhythmic non-contact arm movements taught for your session, with continuous breathing and no forceful punches. Keep within the cleared shoulder and cardiac limits. Do not start during restricted recovery after bypass or sternotomy, or with reduced-ejection-fraction heart failure without reassessment.",
+        "source_precautions": [
+          "No contact",
+          "Rhythmic only",
+          "Avoid Valsalva"
+        ],
+        "source_contraindications": [
+          "post_cabg_weeks_0_12",
+          "heart_failure_hfref",
+          "post_sternotomy_weeks_0_12"
+        ],
+        "dose_policy": "Patient-specific prescription governs dose and clearance.",
+        "source_policy": "Exact-ID source identity and internal procedural facts; targeted primary procedural source for sparse records. No generated patient histories.",
+        "source_safety_resolution": {
+          "resolution": "Individual postoperative clearance remains required; elapsed calendar time is not automatic permission.",
+          "source": "https://www.guysandstthomas.nhs.uk/health-information/physiotherapy-heart-surgery",
+          "metadata_action": "Do not surface calendar-only original precautions as clearance."
+        }
+      },
+      "instructions": {
+        "en": "Perform the light, rhythmic non-contact arm movements taught for your session, with continuous breathing and no forceful punches. Keep within the cleared shoulder and cardiac limits. Do not start during restricted recovery after bypass or sternotomy, or with reduced-ejection-fraction heart failure without reassessment.",
+        "ru": "Выполняйте разученные лёгкие ритмичные бесконтактные движения рук с непрерывным дыханием, без сильных ударов. Соблюдайте плечевые и сердечные ограничения. Не начинайте при ограничениях после шунтирования или стернотомии либо сердечной недостаточности со сниженной фракцией выброса без повторной оценки.",
+        "uz-Latn": "Mashg‘ulot uchun o‘rgatilgan yengil, ritmik, tegishsiz qo‘l harakatlarini uzluksiz nafas bilan, kuchli zarbalarsiz bajaring. Ruxsat etilgan yelka va yurak chegaralarida qoling. Shuntlash yoki sternotomiya cheklovida yoxud chiqarish fraksiyasi pasaygan yurak yetishmovchiligida qayta baholashsiz boshlamang.",
+        "uz-Cyrl": "Машғулот учун ўргатилган енгил, ритмик, тегишсиз қўл ҳаракатларини узлуксиз нафас билан, кучли зарбаларсиз бажаринг. Рухсат этилган елка ва юрак чегараларида қолинг. Шунтлаш ёки стернотомия чекловида ёхуд чиқариш фракцияси пасайган юрак етишмовчилигида қайта баҳолашсиз бошламанг."
+      }
+    },
+    {
+      "exercise_id": "CR_BAL_FEET_TOGETHER_001",
+      "canonical_name": "Feet Together Stance",
+      "source_file": "app/services/registries/cardiac_registry.py",
+      "source_line": 3370,
+      "clinical_representation": {
+        "procedure": "Stand beside stable support and bring your feet together only as far as your balance allows. Hold the prescribed position using the hand support taught, then relax. Progress from a wider stance only when safe; do not remove support just to make it harder.",
+        "source_precautions": [
+          "Support nearby",
+          "Progress from feet apart"
+        ],
+        "source_contraindications": [],
+        "dose_policy": "Patient-specific prescription governs dose and clearance.",
+        "source_policy": "Exact-ID source identity and internal procedural facts; targeted primary procedural source for sparse records. No generated patient histories."
+      },
+      "instructions": {
+        "en": "Stand beside stable support and bring your feet together only as far as your balance allows. Hold the prescribed position using the hand support taught, then relax. Progress from a wider stance only when safe; do not remove support just to make it harder.",
+        "ru": "Встаньте рядом с опорой и сблизьте стопы только насколько позволяет равновесие. Удерживайте положение с разученной поддержкой руки, затем расслабьтесь. Переходите от широкой стойки только безопасно; не убирайте опору ради сложности.",
+        "uz-Latn": "Mustahkam tayanch yonida turib, panjalarni faqat muvozanat imkon berganicha birlashtiring. O‘rgatilgan qo‘l tayanchi bilan belgilangan holatni ushlab, keyin bo‘shashing. Kengroq turishdan faqat xavfsiz bo‘lganda o‘ting; qiyinlashtirish uchun tayanchni olmang.",
+        "uz-Cyrl": "Мустаҳкам таянч ёнида туриб, панжаларни фақат мувозанат имкон берганича бирлаштиринг. Ўргатилган қўл таянчи билан белгиланган ҳолатни ушлаб, кейин бўшашинг. Кенгроқ туришдан фақат хавфсиз бўлганда ўтинг; қийинлаштириш учун таянчни олманг."
+      }
+    },
+    {
+      "exercise_id": "CR_BAL_LATERAL_STEP_001",
+      "canonical_name": "Lateral Stepping Drills",
+      "source_file": "app/services/registries/cardiac_registry.py",
+      "source_line": 3690,
+      "clinical_representation": {
+        "procedure": "Take a controlled step to the side and bring the other foot toward it, using a wall or stable support if required. Keep your feet from crossing and return in the other direction as taught. Use only the distance and pace prescribed for your balance.",
+        "source_precautions": [
+          "Controlled steps",
+          "Wall support if needed"
+        ],
+        "source_contraindications": [],
+        "dose_policy": "Patient-specific prescription governs dose and clearance.",
+        "source_policy": "Exact-ID source identity and internal procedural facts; targeted primary procedural source for sparse records. No generated patient histories."
+      },
+      "instructions": {
+        "en": "Take a controlled step to the side and bring the other foot toward it, using a wall or stable support if required. Keep your feet from crossing and return in the other direction as taught. Use only the distance and pace prescribed for your balance.",
+        "ru": "Сделайте контролируемый шаг в сторону и приблизьте вторую стопу, используя стену или опору при необходимости. Не перекрещивайте ноги и вернитесь в другую сторону по инструкции. Соблюдайте назначенные для равновесия расстояние и темп.",
+        "uz-Latn": "Nazorat bilan yonga qadam tashlab, boshqa oyoqni yaqinlashtiring; zarur bo‘lsa devor yoki mustahkam tayanchdan foydalaning. Oyoqlarni chalishtirmay, o‘rgatilganidek boshqa yo‘nalishga qayting. Muvozanatingiz uchun belgilangan masofa va tezliknigina qo‘llang.",
+        "uz-Cyrl": "Назорат билан ёнга қадам ташлаб, бошқа оёқни яқинлаштиринг; зарур бўлса девор ёки мустаҳкам таянчдан фойдаланинг. Оёқларни чалиштирмай, ўргатилганидек бошқа йўналишга қайтинг. Мувозанатингиз учун белгиланган масофа ва тезликнигина қўлланг."
+      }
+    },
+    {
+      "exercise_id": "CR_BREATH_PACED_SLOW_001",
+      "canonical_name": "Paced Slow Breathing",
+      "source_file": "app/services/registries/cardiac_registry.py",
+      "source_line": 3949,
+      "clinical_representation": {
+        "procedure": "Sit comfortably and gradually slow your breathing to the rhythm selected by your therapist. Keep breaths gentle and unforced, without straining to reach a numerical rate. If dizzy or uncomfortable, stop the pacing and return to normal breathing.",
+        "source_precautions": [
+          "Target 6 breaths/minute",
+          "Can improve HRV"
+        ],
+        "source_contraindications": [],
+        "dose_policy": "Patient-specific prescription governs dose and clearance.",
+        "source_policy": "Exact-ID source identity and internal procedural facts; targeted primary procedural source for sparse records. No generated patient histories."
+      },
+      "instructions": {
+        "en": "Sit comfortably and gradually slow your breathing to the rhythm selected by your therapist. Keep breaths gentle and unforced, without straining to reach a numerical rate. If dizzy or uncomfortable, stop the pacing and return to normal breathing.",
+        "ru": "Сядьте удобно и постепенно замедлите дыхание до ритма, выбранного терапевтом. Дышите мягко без форсирования, не напрягаясь ради численной частоты. При головокружении или дискомфорте прекратите заданный ритм и вернитесь к обычному дыханию.",
+        "uz-Latn": "Qulay o‘tirib, nafasni terapevt tanlagan ritmgacha asta sekinlashtiring. Raqamli tezlikka erishish uchun kuchanmay, muloyim va zo‘rlamasdan nafas oling. Bosh aylansa yoki noqulay bo‘lsa ritmni to‘xtatib odatiy nafasga qayting.",
+        "uz-Cyrl": "Қулай ўтириб, нафасни терапевт танлаган ритмгача аста секинлаштиринг. Рақамли тезликка эришиш учун кучанмай, мулойим ва зўрламасдан нафас олинг. Бош айланса ёки ноқулай бўлса ритмни тўхтатиб одатий нафасга қайтинг."
+      }
+    },
+    {
+      "exercise_id": "CR_CYCLE_CADENCE_001",
+      "canonical_name": "Cadence Drills",
+      "source_file": "app/services/registries/cardiac_registry.py",
+      "source_line": 1815,
+      "clinical_representation": {
+        "procedure": "Use low resistance and practise the pedalling rhythms specified by your therapist, keeping each turn smooth rather than pushing hard. Change cadence only within the assigned range. Monitor perceived effort and avoid increasing resistance to compensate for rhythm changes.",
+        "source_precautions": [
+          "Focus on smooth pedaling",
+          "Low resistance"
+        ],
+        "source_contraindications": [],
+        "dose_policy": "Patient-specific prescription governs dose and clearance.",
+        "source_policy": "Exact-ID source identity and internal procedural facts; targeted primary procedural source for sparse records. No generated patient histories."
+      },
+      "instructions": {
+        "en": "Use low resistance and practise the pedalling rhythms specified by your therapist, keeping each turn smooth rather than pushing hard. Change cadence only within the assigned range. Monitor perceived effort and avoid increasing resistance to compensate for rhythm changes.",
+        "ru": "Используйте малое сопротивление и отрабатывайте заданные ритмы педалирования, сохраняя плавный оборот без сильного давления. Меняйте частоту только в назначенном диапазоне. Следите за усилием и не повышайте сопротивление для компенсации смены ритма.",
+        "uz-Latn": "Past qarshilikda terapevt belgilagan pedal ritmlarini mashq qiling, kuchli bosmay har aylanishni ravon saqlang. Tezlikni faqat belgilangan oraliqda o‘zgartiring. Seziladigan zo‘riqishni kuzatib, ritm o‘zgarishini qoplash uchun qarshilikni oshirmang.",
+        "uz-Cyrl": "Паст қаршиликда терапевт белгилаган педал ритмларини машқ қилинг, кучли босмай ҳар айланишни равон сақланг. Тезликни фақат белгиланган оралиқда ўзгартиринг. Сезиладиган зўриқишни кузатиб, ритм ўзгаришини қоплаш учун қаршиликни оширманг."
+      }
+    },
+    {
+      "exercise_id": "CR_CYCLE_DUAL_ACTION_001",
+      "canonical_name": "Dual Action Cycle",
+      "source_file": "app/services/registries/cardiac_registry.py",
+      "source_line": 2078,
+      "clinical_representation": {
+        "procedure": "Use the fitted dual-action cycle to coordinate the arm handles and leg pedals as taught, at the prescribed low workload. Monitor effort carefully because combined arm and leg work raises demand. Do not use during early restricted surgical recovery or with reduced-ejection-fraction heart failure without reassessment.",
+        "source_precautions": [
+          "Higher HR response",
+          "Not for early rehab"
+        ],
+        "source_contraindications": [
+          "post_cabg_weeks_0_8",
+          "heart_failure_hfref",
+          "post_sternotomy_weeks_0_8"
+        ],
+        "dose_policy": "Patient-specific prescription governs dose and clearance.",
+        "source_policy": "Exact-ID source identity and internal procedural facts; targeted primary procedural source for sparse records. No generated patient histories.",
+        "source_safety_resolution": {
+          "resolution": "Individual postoperative clearance remains required; elapsed calendar time is not automatic permission.",
+          "source": "https://www.guysandstthomas.nhs.uk/health-information/physiotherapy-heart-surgery",
+          "metadata_action": "Do not surface calendar-only original precautions as clearance."
+        }
+      },
+      "instructions": {
+        "en": "Use the fitted dual-action cycle to coordinate the arm handles and leg pedals as taught, at the prescribed low workload. Monitor effort carefully because combined arm and leg work raises demand. Do not use during early restricted surgical recovery or with reduced-ejection-fraction heart failure without reassessment.",
+        "ru": "На настроенном двухдействующем велотренажёре согласуйте рукоятки рук и педали ног по обучению при назначенной малой нагрузке. Внимательно следите за усилием: совместная работа рук и ног повышает требование. Не используйте при ранних хирургических ограничениях или сердечной недостаточности со сниженной фракцией выброса без повторной оценки.",
+        "uz-Latn": "Moslangan ikki harakatli velotrenajyorda qo‘l tutqichlari va oyoq pedallarini o‘rgatilganidek, belgilangan past yuklamada muvofiqlashtiring. Qo‘l va oyoqning birga ishlashi talabni oshirgani uchun zo‘riqishni diqqat bilan kuzating. Dastlabki jarrohlik cheklovi yoki chiqarish fraksiyasi pasaygan yurak yetishmovchiligida qayta baholashsiz ishlatmang.",
+        "uz-Cyrl": "Мосланган икки ҳаракатли велотренажёрда қўл тутқичлари ва оёқ педалларини ўргатилганидек, белгиланган паст юкламада мувофиқлаштиринг. Қўл ва оёқнинг бирга ишлаши талабни оширгани учун зўриқишни диққат билан кузатинг. Дастлабки жарроҳлик чеклови ёки чиқариш фракцияси пасайган юрак етишмовчилигида қайта баҳолашсиз ишлатманг."
+      }
+    },
+    {
+      "exercise_id": "CR_RESIST_FARMER_CARRY_001",
+      "canonical_name": "Light Farmer Carry",
+      "source_file": "app/services/registries/cardiac_registry.py",
+      "source_line": 3160,
+      "clinical_representation": {
+        "procedure": "Hold only the prescribed very light weights beside your body and walk the assigned short distance with controlled posture. Put them down using the handling method taught rather than holding to exhaustion. Do not begin during early restricted bypass recovery or with reduced-ejection-fraction heart failure without reassessment.",
+        "source_precautions": [
+          "Very light weights only",
+          "Short distance"
+        ],
+        "source_contraindications": [
+          "post_cabg_weeks_0_8",
+          "heart_failure_hfref"
+        ],
+        "dose_policy": "Patient-specific prescription governs dose and clearance.",
+        "source_policy": "Exact-ID source identity and internal procedural facts; targeted primary procedural source for sparse records. No generated patient histories.",
+        "source_safety_resolution": {
+          "resolution": "Individual postoperative clearance remains required; elapsed calendar time is not automatic permission.",
+          "source": "https://www.guysandstthomas.nhs.uk/health-information/physiotherapy-heart-surgery",
+          "metadata_action": "Do not surface calendar-only original precautions as clearance."
+        }
+      },
+      "instructions": {
+        "en": "Hold only the prescribed very light weights beside your body and walk the assigned short distance with controlled posture. Put them down using the handling method taught rather than holding to exhaustion. Do not begin during early restricted bypass recovery or with reduced-ejection-fraction heart failure without reassessment.",
+        "ru": "Держите назначенные очень лёгкие веса возле тела и пройдите короткое расстояние с контролируемой осанкой. Поставьте их разученным способом, не удерживая до истощения. Не начинайте при ранних ограничениях после шунтирования или сердечной недостаточности со сниженной фракцией выброса без повторной оценки.",
+        "uz-Latn": "Faqat belgilangan juda yengil yuklarni gavda yonida ushlab, nazoratli holatda qisqa masofani yuring. Holdan toyguncha ushlamay, ularni o‘rgatilgan usulda qo‘ying. Shuntlashdan keyingi dastlabki cheklov yoki chiqarish fraksiyasi pasaygan yurak yetishmovchiligida qayta baholashsiz boshlamang.",
+        "uz-Cyrl": "Фақат белгиланган жуда енгил юкларни гавда ёнида ушлаб, назоратли ҳолатда қисқа масофани юринг. Ҳолдан тойгунча ушламай, уларни ўргатилган усулда қўйинг. Шунтлашдан кейинги дастлабки чеклов ёки чиқариш фракцияси пасайган юрак етишмовчилигида қайта баҳолашсиз бошламанг."
+      }
+    },
+    {
+      "exercise_id": "CR_WARMUP_ARM_SWINGS_001",
+      "canonical_name": "Gentle Arm Swings",
+      "source_file": "app/services/registries/cardiac_registry.py",
+      "source_line": 463,
+      "clinical_representation": {
+        "procedure": "Let your arms swing gently through the small relaxed range shown by your therapist, without forceful chest rotation. Keep breathing and stop if the movement causes discomfort. Begin after bypass or sternotomy only when the surgical team clears it.",
+        "source_precautions": [
+          "Small range of motion",
+          "Relaxed movement"
+        ],
+        "source_contraindications": [
+          "post_cabg_weeks_0_6",
+          "post_sternotomy_weeks_0_6"
+        ],
+        "dose_policy": "Patient-specific prescription governs dose and clearance.",
+        "source_policy": "Exact-ID source identity and internal procedural facts; targeted primary procedural source for sparse records. No generated patient histories.",
+        "source_safety_resolution": {
+          "resolution": "Individual postoperative clearance remains required; elapsed calendar time is not automatic permission.",
+          "source": "https://www.guysandstthomas.nhs.uk/health-information/physiotherapy-heart-surgery",
+          "metadata_action": "Do not surface calendar-only original precautions as clearance."
+        }
+      },
+      "instructions": {
+        "en": "Let your arms swing gently through the small relaxed range shown by your therapist, without forceful chest rotation. Keep breathing and stop if the movement causes discomfort. Begin after bypass or sternotomy only when the surgical team clears it.",
+        "ru": "Мягко покачивайте руками в небольшом расслабленном диапазоне, показанном терапевтом, без сильного вращения груди. Дышите и прекратите при дискомфорте. После шунтирования или стернотомии начинайте только после разрешения хирургической команды.",
+        "uz-Latn": "Qo‘llarni terapevt ko‘rsatgan kichik erkin oraliqda, ko‘krakni kuchli buramay yengil tebrating. Nafas oling, harakat noqulaylik bersa to‘xtang. Shuntlash yoki sternotomiyadan keyin faqat jarrohlik jamoasi ruxsatida boshlang.",
+        "uz-Cyrl": "Қўлларни терапевт кўрсатган кичик эркин оралиқда, кўкракни кучли бурамай енгил тебратинг. Нафас олинг, ҳаракат ноқулайлик берса тўхтанг. Шунтлаш ёки стернотомиядан кейин фақат жарроҳлик жамоаси рухсатида бошланг."
+      }
+    },
+    {
+      "exercise_id": "CR_CHD_BREATHING_001",
+      "canonical_name": "Breathing Techniques - ACHD",
+      "source_file": "app/services/registries/cardiac_registry.py",
+      "source_line": 6644,
+      "clinical_representation": {
+        "procedure": "Use the supported position and gentle breathing pattern selected for your congenital heart condition. Keep the breath comfortable rather than forcing deep breaths or long pauses. Stop if symptoms worsen and follow your action plan; this is not a substitute for cardiac assessment.",
+        "source_precautions": [
+          "Beneficial for all functional classes"
+        ],
+        "source_contraindications": [],
+        "dose_policy": "Patient-specific prescription governs dose and clearance.",
+        "source_policy": "Exact-ID source identity and internal procedural facts; targeted primary procedural source for sparse records. No generated patient histories.",
+        "source_safety_resolution": {
+          "resolution": "No universal all-patient safety claim; individual clinical and wound restrictions still apply.",
+          "metadata_action": "Replace original universal safety/benefit phrasing before showing precaution fields."
+        }
+      },
+      "instructions": {
+        "en": "Use the supported position and gentle breathing pattern selected for your congenital heart condition. Keep the breath comfortable rather than forcing deep breaths or long pauses. Stop if symptoms worsen and follow your action plan; this is not a substitute for cardiac assessment.",
+        "ru": "Используйте положение с опорой и мягкий ритм дыхания, выбранные для врождённого порока. Дышите комфортно без форсированных глубоких вдохов или длинных пауз. При ухудшении симптомов остановитесь и следуйте плану; это не замена кардиологической оценке.",
+        "uz-Latn": "Tug‘ma yurak holatingiz uchun tanlangan tayanchli holat va muloyim nafas tartibini qo‘llang. Chuqur nafas yoki uzun tanaffusni zo‘rlamay qulay nafas oling. Alomatlar kuchaysa to‘xtab harakat rejasiga amal qiling; bu yurak baholashini almashtirmaydi.",
+        "uz-Cyrl": "Туғма юрак ҳолатингиз учун танланган таянчли ҳолат ва мулойим нафас тартибини қўлланг. Чуқур нафас ёки узун танаффусни зўрламай қулай нафас олинг. Аломатлар кучайса тўхтаб ҳаракат режасига амал қилинг; бу юрак баҳолашини алмаштирмайди."
+      }
+    },
+    {
+      "exercise_id": "CR_RESIST_SEATED_ROW_001",
+      "canonical_name": "Seated Row",
+      "source_file": "app/services/registries/cardiac_registry.py",
+      "source_line": 2517,
+      "clinical_representation": {
+        "procedure": "Sit in the supported position taught and draw the light resistance toward your body with elbows close to your sides, then release slowly. Keep the trunk steady and breathe continuously. Do not begin before loading clearance after bypass or sternotomy.",
+        "source_precautions": [
+          "Elbows close to body",
+          "Light resistance"
+        ],
+        "source_contraindications": [
+          "post_cabg_weeks_0_6",
+          "post_sternotomy_weeks_0_6"
+        ],
+        "dose_policy": "Patient-specific prescription governs dose and clearance.",
+        "source_policy": "Exact-ID source identity and internal procedural facts; targeted primary procedural source for sparse records. No generated patient histories.",
+        "source_safety_resolution": {
+          "resolution": "Individual postoperative clearance remains required; elapsed calendar time is not automatic permission.",
+          "source": "https://www.guysandstthomas.nhs.uk/health-information/physiotherapy-heart-surgery",
+          "metadata_action": "Do not surface calendar-only original precautions as clearance."
+        }
+      },
+      "instructions": {
+        "en": "Sit in the supported position taught and draw the light resistance toward your body with elbows close to your sides, then release slowly. Keep the trunk steady and breathe continuously. Do not begin before loading clearance after bypass or sternotomy.",
+        "ru": "Сядьте в разученное положение с опорой и тяните лёгкое сопротивление к телу с локтями по бокам, затем медленно отпустите. Сохраняйте туловище устойчивым и дышите непрерывно. Не начинайте до разрешения нагрузки после шунтирования или стернотомии.",
+        "uz-Latn": "O‘rgatilgan tayanchli holatda o‘tirib, tirsaklarni yonlarga yaqin tutib yengil qarshilikni gavdaga torting, keyin sekin bo‘shating. Gavdani barqaror tuting va uzluksiz nafas oling. Shuntlash yoki sternotomiyadan keyingi yuklamaga ruxsatdan oldin boshlamang.",
+        "uz-Cyrl": "Ўргатилган таянчли ҳолатда ўтириб, тирсакларни ёнларга яқин тутиб енгил қаршиликни гавдага тортинг, кейин секин бўшатинг. Гавдани барқарор тутинг ва узлуксиз нафас олинг. Шунтлаш ёки стернотомиядан кейинги юкламага рухсатдан олдин бошламанг."
+      }
+    },
+    {
+      "exercise_id": "CR_WALK_HILL_001",
+      "canonical_name": "Hill Walking Mild Grade",
+      "source_file": "app/services/registries/cardiac_registry.py",
+      "source_line": 973,
+      "clinical_representation": {
+        "procedure": "Choose the mild slope and route approved by your team, with known rest points. Walk at the prescribed effort and pause before symptoms exceed your limits. Do not begin with unstable angina or severe reduced-ejection-fraction heart failure without reassessment.",
+        "source_precautions": [
+          "Mild grade only",
+          "Rest points available"
+        ],
+        "source_contraindications": [
+          "heart_failure_hfref_severe",
+          "unstable_angina"
+        ],
+        "dose_policy": "Patient-specific prescription governs dose and clearance.",
+        "source_policy": "Exact-ID source identity and internal procedural facts; targeted primary procedural source for sparse records. No generated patient histories."
+      },
+      "instructions": {
+        "en": "Choose the mild slope and route approved by your team, with known rest points. Walk at the prescribed effort and pause before symptoms exceed your limits. Do not begin with unstable angina or severe reduced-ejection-fraction heart failure without reassessment.",
+        "ru": "Выберите одобренные командой пологий склон и маршрут с известными местами отдыха. Идите с назначенным усилием, делая паузу до превышения пределов симптомов. Не начинайте при нестабильной стенокардии или тяжёлой сердечной недостаточности со сниженной фракцией выброса без повторной оценки.",
+        "uz-Latn": "Jamoa ruxsat bergan yengil qiyalik va dam joylari ma’lum yo‘nalishni tanlang. Belgilangan zo‘riqishda yuring, alomatlar chegaradan oshishidan oldin tanaffus qiling. Beqaror stenokardiya yoki chiqarish fraksiyasi pasaygan og‘ir yurak yetishmovchiligida qayta baholashsiz boshlamang.",
+        "uz-Cyrl": "Жамоа рухсат берган енгил қиялик ва дам жойлари маълум йўналишни танланг. Белгиланган зўриқишда юринг, аломатлар чегарадан ошишидан олдин танаффус қилинг. Беқарор стенокардия ёки чиқариш фракцияси пасайган оғир юрак етишмовчилигида қайта баҳолашсиз бошламанг."
+      }
+    },
+    {
+      "exercise_id": "CR_WARMUP_ANKLE_PUMPS_001",
+      "canonical_name": "Ankle Pumps",
+      "source_file": "app/services/registries/cardiac_registry.py",
+      "source_line": 139,
+      "clinical_representation": {
+        "procedure": "With the leg supported, move the foot up toward you and down away from you at the ankle in a comfortable pumping motion. Repeat as prescribed, then change feet if instructed. This movement supports circulation but does not replace prescribed clot-prevention treatment.",
+        "source_precautions": [
+          "Also aids DVT prevention post-surgery"
+        ],
+        "source_contraindications": [],
+        "dose_policy": "Patient-specific prescription governs dose and clearance.",
+        "source_policy": "Exact-ID source identity and internal procedural facts; targeted primary procedural source for sparse records. No generated patient histories."
+      },
+      "instructions": {
+        "en": "With the leg supported, move the foot up toward you and down away from you at the ankle in a comfortable pumping motion. Repeat as prescribed, then change feet if instructed. This movement supports circulation but does not replace prescribed clot-prevention treatment.",
+        "ru": "С поддержанной ногой двигайте стопой к себе и от себя в голеностопе комфортным насосным движением. Повторяйте по назначению и меняйте ногу по указанию. Движение поддерживает кровообращение, но не заменяет назначенную профилактику тромбов.",
+        "uz-Latn": "Oyoqni tayab, panjani to‘piqdan o‘zingizga yuqoriga va o‘zingizdan pastga qulay nasossimon harakatlantiring. Belgilanganidek takrorlab, ko‘rsatma bo‘lsa panjani almashtiring. Bu harakat qon aylanishini qo‘llaydi, ammo buyurilgan tromb oldini olish davosini almashtirmaydi.",
+        "uz-Cyrl": "Оёқни таяб, панжани тўпиқдан ўзингизга юқорига ва ўзингиздан пастга қулай насоссимон ҳаракатлантиринг. Белгиланганидек такрорлаб, кўрсатма бўлса панжани алмаштиринг. Бу ҳаракат қон айланишини қўллайди, аммо буюрилган тромб олдини олиш давосини алмаштирмайди."
+      }
+    },
+    {
+      "exercise_id": "CR_AEROBIC_AQUA_001",
+      "canonical_name": "Aqua Aerobics",
+      "source_file": "app/services/registries/cardiac_registry.py",
+      "source_line": 1634,
+      "clinical_representation": {
+        "procedure": "Attend the pool session with the trained instructor, using the water temperature, depth and movements cleared by your cardiac team. Keep to the prescribed effort and planned rests. Do not enter with an unhealed surgical wound or decompensated heart failure.",
+        "source_precautions": [
+          "Trained instructor",
+          "Water temp 31-33C"
+        ],
+        "source_contraindications": [
+          "post_cabg_wound_not_healed",
+          "decompensated_hf"
+        ],
+        "dose_policy": "Patient-specific prescription governs dose and clearance.",
+        "source_policy": "Exact-ID source identity and internal procedural facts; targeted primary procedural source for sparse records. No generated patient histories.",
+        "source_safety_resolution": {
+          "resolution": "Individual postoperative clearance remains required; elapsed calendar time is not automatic permission.",
+          "source": "https://www.guysandstthomas.nhs.uk/health-information/physiotherapy-heart-surgery",
+          "metadata_action": "Do not surface calendar-only original precautions as clearance."
+        }
+      },
+      "instructions": {
+        "en": "Attend the pool session with the trained instructor, using the water temperature, depth and movements cleared by your cardiac team. Keep to the prescribed effort and planned rests. Do not enter with an unhealed surgical wound or decompensated heart failure.",
+        "ru": "Занимайтесь в бассейне с обученным инструктором при температуре, глубине и движениях, разрешённых кардиологической командой. Соблюдайте усилие и отдых. Не входите при незажившей хирургической ране или декомпенсированной сердечной недостаточности.",
+        "uz-Latn": "O‘qitilgan instruktor bilan basseyn mashg‘ulotida yurak jamoasi ruxsat bergan harorat, chuqurlik va harakatlarni qo‘llang. Belgilangan zo‘riqish va rejalangan damda qoling. Bitmagan jarrohlik yarasi yoki dekompensatsiyalangan yurak yetishmovchiligida suvga kirmang.",
+        "uz-Cyrl": "Ўқитилган инструктор билан бассейн машғулотида юрак жамоаси рухсат берган ҳарорат, чуқурлик ва ҳаракатларни қўлланг. Белгиланган зўриқиш ва режаланган дамда қолинг. Битмаган жарроҳлик яраси ёки декомпенсацияланган юрак етишмовчилигида сувга кирманг."
+      }
+    },
+    {
+      "exercise_id": "CR_BAL_GRAPEVINE_001",
+      "canonical_name": "Grapevine Steps",
+      "source_file": "app/services/registries/cardiac_registry.py",
+      "source_line": 3768,
+      "clinical_representation": {
+        "procedure": "Under the support or supervision prescribed, practise the slow side-step and crossing-step sequence demonstrated by your therapist. Place each foot securely before continuing and change direction as taught. Do not attempt this advanced balance task with severe balance impairment or severe reduced-ejection-fraction heart failure without reassessment.",
+        "source_precautions": [
+          "Advanced balance exercise",
+          "Slow tempo"
+        ],
+        "source_contraindications": [
+          "heart_failure_hfref_severe",
+          "severe_balance_impairment"
+        ],
+        "dose_policy": "Patient-specific prescription governs dose and clearance.",
+        "source_policy": "Exact-ID source identity and internal procedural facts; targeted primary procedural source for sparse records. No generated patient histories.",
+        "primary_sources": [
+          "https://www.nhs.uk/live-well/exercise/balance-exercises/"
+        ]
+      },
+      "instructions": {
+        "en": "Under the support or supervision prescribed, practise the slow side-step and crossing-step sequence demonstrated by your therapist. Place each foot securely before continuing and change direction as taught. Do not attempt this advanced balance task with severe balance impairment or severe reduced-ejection-fraction heart failure without reassessment.",
+        "ru": "С назначенной опорой или наблюдением отрабатывайте медленную последовательность боковых и перекрёстных шагов, показанную терапевтом. Устойчиво ставьте стопу перед продолжением, меняя направление по инструкции. При тяжёлом нарушении равновесия или тяжёлой сердечной недостаточности со сниженной фракцией выброса не выполняйте без повторной оценки.",
+        "uz-Latn": "Belgilangan tayanch yoki nazorat bilan terapevt ko‘rsatgan sekin yon va chalishtirma qadam ketma-ketligini mashq qiling. Davom etishdan oldin har panjani mustahkam qo‘yib, o‘rgatilganidek yo‘nalishni almashtiring. Og‘ir muvozanat buzilishi yoki chiqarish fraksiyasi pasaygan og‘ir yurak yetishmovchiligida bu murakkab vazifani qayta baholashsiz bajarmang.",
+        "uz-Cyrl": "Белгиланган таянч ёки назорат билан терапевт кўрсатган секин ён ва чалиштирма қадам кетма-кетлигини машқ қилинг. Давом этишдан олдин ҳар панжани мустаҳкам қўйиб, ўргатилганидек йўналишни алмаштиринг. Оғир мувозанат бузилиши ёки чиқариш фракцияси пасайган оғир юрак етишмовчилигида бу мураккаб вазифани қайта баҳолашсиз бажарманг."
+      }
+    },
+    {
+      "exercise_id": "CR_EXT_ISO_GLUTE_001",
+      "canonical_name": "Isometric Gluteal Contraction",
+      "source_file": "app/services/registries/cardiac_registry.py",
+      "source_line": 7308,
+      "clinical_representation": {
+        "procedure": "In the prescribed lying or seated position, gently squeeze your buttock muscles without lifting or changing position. Keep breathing during the assigned hold, then relax fully. Do not strain or hold your breath to increase the contraction.",
+        "source_precautions": [
+          "Breathe during hold",
+          "Supine or seated"
+        ],
+        "source_contraindications": [
+          "None"
+        ],
+        "dose_policy": "Patient-specific prescription governs dose and clearance.",
+        "source_policy": "Exact-ID source identity and internal procedural facts; targeted primary procedural source for sparse records. No generated patient histories."
+      },
+      "instructions": {
+        "en": "In the prescribed lying or seated position, gently squeeze your buttock muscles without lifting or changing position. Keep breathing during the assigned hold, then relax fully. Do not strain or hold your breath to increase the contraction.",
+        "ru": "В назначенном лежачем или сидячем положении мягко сожмите ягодичные мышцы без подъёма или смены позы. Продолжайте дышать назначенное удержание, затем полностью расслабьтесь. Не натуживайтесь и не задерживайте дыхание для усиления сокращения.",
+        "uz-Latn": "Belgilangan yotgan yoki o‘tirgan holatda ko‘tarilmay va holatni o‘zgartirmay dumba mushaklarini yengil siqing. Belgilangan ushlashda nafas oling, keyin to‘liq bo‘shashing. Qisqarishni oshirish uchun kuchanmang yoki nafasni ushlamang.",
+        "uz-Cyrl": "Белгиланган ётган ёки ўтирган ҳолатда кўтарилмай ва ҳолатни ўзгартирмай думба мушакларини енгил сиқинг. Белгиланган ушлашда нафас олинг, кейин тўлиқ бўшашинг. Қисқаришни ошириш учун кучанманг ёки нафасни ушламанг."
+      }
+    },
+    {
+      "exercise_id": "CR_EXT_LL_STRETCH_001",
+      "canonical_name": "Lower Limb Stretching (Cardiac)",
+      "source_file": "app/services/registries/cardiac_registry.py",
+      "source_line": 8072,
+      "clinical_representation": {
+        "procedure": "Use the lower-limb stretches demonstrated for your programme, moving into a pain-free stretch and holding only the prescribed time. Release slowly without bouncing. Do not stretch with an acute deep-vein thrombosis; obtain medical assessment.",
+        "source_precautions": [
+          "Hold 15-30 sec",
+          "No bouncing",
+          "Pain-free"
+        ],
+        "source_contraindications": [
+          "DVT acute"
+        ],
+        "dose_policy": "Patient-specific prescription governs dose and clearance.",
+        "source_policy": "Exact-ID source identity and internal procedural facts; targeted primary procedural source for sparse records. No generated patient histories."
+      },
+      "instructions": {
+        "en": "Use the lower-limb stretches demonstrated for your programme, moving into a pain-free stretch and holding only the prescribed time. Release slowly without bouncing. Do not stretch with an acute deep-vein thrombosis; obtain medical assessment.",
+        "ru": "Выполняйте показанные для программы растяжки ног, входя в безболезненное натяжение и удерживая назначенное время. Медленно отпускайте без пружинящих движений. Не растягивайтесь при остром тромбозе глубоких вен; получите медицинскую оценку.",
+        "uz-Latn": "Dasturingiz uchun ko‘rsatilgan oyoq cho‘zishlarini og‘riqsiz cho‘zilishga o‘tib, faqat belgilangan vaqt ushlab bajaring. Sakratmay sekin bo‘shating. O‘tkir chuqur vena trombozida cho‘zmang; tibbiy baholashdan o‘ting.",
+        "uz-Cyrl": "Дастурингиз учун кўрсатилган оёқ чўзишларини оғриқсиз чўзилишга ўтиб, фақат белгиланган вақт ушлаб бажаринг. Сакратмай секин бўшатинг. Ўткир чуқур вена тромбозида чўзманг; тиббий баҳолашдан ўтинг."
+      }
+    },
+    {
+      "exercise_id": "CR_PACER_BREATHING_001",
+      "canonical_name": "Relaxation Breathing - Pacemaker",
+      "source_file": "app/services/registries/cardiac_registry.py",
+      "source_line": 6147,
+      "clinical_representation": {
+        "procedure": "Settle comfortably and practise the gentle relaxation breathing taught for anxiety about your pacemaker. Let the shoulders relax and keep breaths unforced. If you develop new cardiac symptoms, use your action plan rather than assuming they are anxiety.",
+        "source_precautions": [
+          "Helps with device adjustment anxiety"
+        ],
+        "source_contraindications": [],
+        "dose_policy": "Patient-specific prescription governs dose and clearance.",
+        "source_policy": "Exact-ID source identity and internal procedural facts; targeted primary procedural source for sparse records. No generated patient histories."
+      },
+      "instructions": {
+        "en": "Settle comfortably and practise the gentle relaxation breathing taught for anxiety about your pacemaker. Let the shoulders relax and keep breaths unforced. If you develop new cardiac symptoms, use your action plan rather than assuming they are anxiety.",
+        "ru": "Устройтесь удобно и практикуйте мягкое расслабляющее дыхание, разученное для тревоги о кардиостимуляторе. Расслабьте плечи и не форсируйте вдохи. При новых сердечных симптомах следуйте плану, не считая их автоматически тревогой.",
+        "uz-Latn": "Qulay joylashib, kardiostimulyator haqidagi xavotir uchun o‘rgatilgan yengil tinchlantiruvchi nafasni mashq qiling. Yelkalarni bo‘shatib, nafasni zo‘rlamang. Yangi yurak alomatlari bo‘lsa ularni xavotir deb taxmin qilmay, harakat rejangizni qo‘llang.",
+        "uz-Cyrl": "Қулай жойлашиб, кардиостимулятор ҳақидаги хавотир учун ўргатилган енгил тинчлантирувчи нафасни машқ қилинг. Елкаларни бўшатиб, нафасни зўрламанг. Янги юрак аломатлари бўлса уларни хавотир деб тахмин қилмай, ҳаракат режангизни қўлланг."
+      }
+    },
+    {
+      "exercise_id": "CR_RESIST_SPLIT_SQUAT_001",
+      "canonical_name": "Supported Split Squat",
+      "source_file": "app/services/registries/cardiac_registry.py",
+      "source_line": 2942,
+      "clinical_representation": {
+        "procedure": "Hold a stable support and place one foot ahead of the other as taught. Bend both knees slightly to lower within the prescribed shallow range, then rise with control and change sides as directed. Do not begin with severe reduced-ejection-fraction heart failure without reassessment.",
+        "source_precautions": [
+          "Hold support",
+          "Shallow depth initially"
+        ],
+        "source_contraindications": [
+          "heart_failure_hfref_severe"
+        ],
+        "dose_policy": "Patient-specific prescription governs dose and clearance.",
+        "source_policy": "Exact-ID source identity and internal procedural facts; targeted primary procedural source for sparse records. No generated patient histories."
+      },
+      "instructions": {
+        "en": "Hold a stable support and place one foot ahead of the other as taught. Bend both knees slightly to lower within the prescribed shallow range, then rise with control and change sides as directed. Do not begin with severe reduced-ejection-fraction heart failure without reassessment.",
+        "ru": "Держитесь за опору, поставив одну ногу перед другой по инструкции. Немного согните оба колена до назначенной небольшой глубины, затем контролируемо поднимитесь и смените сторону. При тяжёлой сердечной недостаточности со сниженной фракцией выброса не начинайте без повторной оценки.",
+        "uz-Latn": "Mustahkam tayanchdan ushlab, bir oyoqni boshqasining oldiga o‘rgatilganidek qo‘ying. Ikkala tizzani biroz bukib belgilangan sayoz oraliqda tushing, keyin nazorat bilan ko‘tarilib ko‘rsatmada tomonni almashtiring. Chiqarish fraksiyasi pasaygan og‘ir yurak yetishmovchiligida qayta baholashsiz boshlamang.",
+        "uz-Cyrl": "Мустаҳкам таянчдан ушлаб, бир оёқни бошқасининг олдига ўргатилганидек қўйинг. Иккала тиззани бироз букиб белгиланган саёз оралиқда тушинг, кейин назорат билан кўтарилиб кўрсатмада томонни алмаштиринг. Чиқариш фракцияси пасайган оғир юрак етишмовчилигида қайта баҳолашсиз бошламанг."
+      }
+    },
+    {
+      "exercise_id": "CR_HCM_FLEXIBILITY_001",
+      "canonical_name": "Flexibility Training - HCM",
+      "source_file": "app/services/registries/cardiac_registry.py",
+      "source_line": 6449,
+      "clinical_representation": {
+        "procedure": "Perform the gentle flexibility movements chosen for your hypertrophic cardiomyopathy assessment, using the supported positions taught. Enter and leave each stretch slowly while breathing normally. Stay within individual restrictions rather than assuming every stretch is suitable for every patient.",
+        "source_precautions": [
+          "Safe component for all HCM patients"
+        ],
+        "source_contraindications": [],
+        "dose_policy": "Patient-specific prescription governs dose and clearance.",
+        "source_policy": "Exact-ID source identity and internal procedural facts; targeted primary procedural source for sparse records. No generated patient histories.",
+        "source_safety_resolution": {
+          "resolution": "No universal all-patient safety claim; individual clinical and wound restrictions still apply.",
+          "metadata_action": "Replace original universal safety/benefit phrasing before showing precaution fields."
+        }
+      },
+      "instructions": {
+        "en": "Perform the gentle flexibility movements chosen for your hypertrophic cardiomyopathy assessment, using the supported positions taught. Enter and leave each stretch slowly while breathing normally. Stay within individual restrictions rather than assuming every stretch is suitable for every patient.",
+        "ru": "Выполняйте мягкие движения гибкости, выбранные по оценке гипертрофической кардиомиопатии, в разученных положениях с опорой. Медленно входите и выходите из растяжки с обычным дыханием. Соблюдайте индивидуальные ограничения, не считая любую растяжку подходящей всем.",
+        "uz-Latn": "Gipertrofik kardiomiopatiya baholashingizda tanlangan yengil egiluvchanlik harakatlarini o‘rgatilgan tayanchli holatlarda bajaring. Odatdagidek nafas olib, har cho‘zishga sekin kirib chiqing. Har cho‘zish hammaga mos deb hisoblamay, shaxsiy cheklovlarda qoling.",
+        "uz-Cyrl": "Гипертрофик кардиомиопатия баҳолашингизда танланган енгил эгилувчанлик ҳаракатларини ўргатилган таянчли ҳолатларда бажаринг. Одатдагидек нафас олиб, ҳар чўзишга секин кириб чиқинг. Ҳар чўзиш ҳаммага мос деб ҳисобламай, шахсий чекловларда қолинг."
+      }
+    },
+    {
+      "exercise_id": "CR_RESIST_GLUTE_BRIDGE_001",
+      "canonical_name": "Glute Bridge",
+      "source_file": "app/services/registries/cardiac_registry.py",
+      "source_line": 2907,
+      "clinical_representation": {
+        "procedure": "Lie with knees bent and feet supported as taught. Breathe out as you gently lift your hips, then lower with control without holding your breath or over-arching. Do not begin during restricted early recovery after bypass without clearance.",
+        "source_precautions": [
+          "Exhale on lift",
+          "Avoid breath holding"
+        ],
+        "source_contraindications": [
+          "post_cabg_weeks_0_4"
+        ],
+        "dose_policy": "Patient-specific prescription governs dose and clearance.",
+        "source_policy": "Exact-ID source identity and internal procedural facts; targeted primary procedural source for sparse records. No generated patient histories.",
+        "primary_sources": [
+          "https://www.plymouthhospitals.nhs.uk/display-pil/pil-back-rehabilitation-programme-3972"
+        ],
+        "source_safety_resolution": {
+          "resolution": "Individual postoperative clearance remains required; elapsed calendar time is not automatic permission.",
+          "source": "https://www.guysandstthomas.nhs.uk/health-information/physiotherapy-heart-surgery",
+          "metadata_action": "Do not surface calendar-only original precautions as clearance."
+        }
+      },
+      "instructions": {
+        "en": "Lie with knees bent and feet supported as taught. Breathe out as you gently lift your hips, then lower with control without holding your breath or over-arching. Do not begin during restricted early recovery after bypass without clearance.",
+        "ru": "Лягте с согнутыми коленями и стопами на опоре по инструкции. Выдыхайте при мягком подъёме таза, затем контролируемо опустите без задержки дыхания и чрезмерного прогиба. Не начинайте в ранний период ограничений после шунтирования без разрешения.",
+        "uz-Latn": "Tizzalarni bukib, panjalarni o‘rgatilganidek tayab yoting. Tosni yengil ko‘targanda nafas chiqaring, keyin nafasni ushlamay yoki ortiqcha egilmay nazorat bilan tushiring. Shuntlashdan keyingi dastlabki cheklovda ruxsatsiz boshlamang.",
+        "uz-Cyrl": "Тиззаларни букиб, панжаларни ўргатилганидек таяб ётинг. Тосни енгил кўтарганда нафас чиқаринг, кейин нафасни ушламай ёки ортиқча эгилмай назорат билан туширинг. Шунтлашдан кейинги дастлабки чекловда рухсатсиз бошламанг."
+      }
+    },
+    {
+      "exercise_id": "CR_EXT_LEG_EXT_001",
+      "canonical_name": "Leg Extension (Cardiac)",
+      "source_file": "app/services/registries/cardiac_registry.py",
+      "source_line": 7423,
+      "clinical_representation": {
+        "procedure": "Use the leg-extension setup fitted by your therapist and straighten the knee against the prescribed resistance through the cleared range, then lower slowly. Breathe throughout without straining. Do not begin with unstable angina.",
+        "source_precautions": [
+          "40-60% 1RM",
+          "Avoid Valsalva",
+          "Full ROM"
+        ],
+        "source_contraindications": [
+          "Unstable angina"
+        ],
+        "dose_policy": "Patient-specific prescription governs dose and clearance.",
+        "source_policy": "Exact-ID source identity and internal procedural facts; targeted primary procedural source for sparse records. No generated patient histories."
+      },
+      "instructions": {
+        "en": "Use the leg-extension setup fitted by your therapist and straighten the knee against the prescribed resistance through the cleared range, then lower slowly. Breathe throughout without straining. Do not begin with unstable angina.",
+        "ru": "Используйте тренажёр разгибания ног, настроенный терапевтом, и выпрямите колено против назначенного сопротивления в разрешённом диапазоне, затем медленно опустите. Дышите без натуживания. Не начинайте при нестабильной стенокардии.",
+        "uz-Latn": "Terapevt moslagan oyoq yozish sozlamasida tizzani belgilangan qarshilikka qarshi ruxsat etilgan oraliqda yozing, keyin sekin tushiring. Kuchanmay doim nafas oling. Beqaror stenokardiyada boshlamang.",
+        "uz-Cyrl": "Терапевт мослаган оёқ ёзиш созламасида тиззани белгиланган қаршиликка қарши рухсат этилган оралиқда ёзинг, кейин секин туширинг. Кучанмай доим нафас олинг. Беқарор стенокардияда бошламанг."
+      }
+    },
+    {
+      "exercise_id": "CR_RESIST_HIP_EXT_001",
+      "canonical_name": "Standing Hip Extension",
+      "source_file": "app/services/registries/cardiac_registry.py",
+      "source_line": 2868,
+      "clinical_representation": {
+        "procedure": "Hold a stable support and move the selected leg a small distance backward from the hip, keeping your trunk upright rather than arching your back. Return the foot slowly and change sides as prescribed. Use only the taught range and assistance.",
+        "source_precautions": [
+          "Hold support",
+          "Small range of motion"
+        ],
+        "source_contraindications": [],
+        "dose_policy": "Patient-specific prescription governs dose and clearance.",
+        "source_policy": "Exact-ID source identity and internal procedural facts; targeted primary procedural source for sparse records. No generated patient histories.",
+        "primary_sources": [
+          "https://www.northerncarealliance.nhs.uk/patient-information/patient-leaflets/cardiology-home-exercises-cardiac-rehabilitation-programme"
+        ]
+      },
+      "instructions": {
+        "en": "Hold a stable support and move the selected leg a small distance backward from the hip, keeping your trunk upright rather than arching your back. Return the foot slowly and change sides as prescribed. Use only the taught range and assistance.",
+        "ru": "Держитесь за опору и отведите выбранную ногу немного назад от тазобедренного сустава, сохраняя туловище прямо без прогиба спины. Медленно верните стопу и смените сторону по назначению. Используйте разученные диапазон и помощь.",
+        "uz-Latn": "Mustahkam tayanchdan ushlab, tanlangan oyoqni tos-sondan biroz orqaga suring, belni egmay gavdani tik tuting. Panjani sekin qaytarib, belgilanganidek tomonni almashtiring. Faqat o‘rgatilgan oraliq va yordamni qo‘llang.",
+        "uz-Cyrl": "Мустаҳкам таянчдан ушлаб, танланган оёқни тос-сондан бироз орқага суринг, белни эгмай гавдани тик тутинг. Панжани секин қайтариб, белгиланганидек томонни алмаштиринг. Фақат ўргатилган оралиқ ва ёрдамни қўлланг."
+      }
+    },
+    {
+      "exercise_id": "CR_FLEX_SIDE_BEND_001",
+      "canonical_name": "Side Bending Stretch",
+      "source_file": "app/services/registries/cardiac_registry.py",
+      "source_line": 5569,
+      "clinical_representation": {
+        "procedure": "Keep your hips steady and gently bend the trunk to the side within the range taught, then return to the centre before changing sides. Do not twist or force the stretch. Do not begin during restricted early bypass recovery without clearance.",
+        "source_precautions": [
+          "Gentle side bend",
+          "Keep hips stable"
+        ],
+        "source_contraindications": [
+          "post_cabg_weeks_0_6"
+        ],
+        "dose_policy": "Patient-specific prescription governs dose and clearance.",
+        "source_policy": "Exact-ID source identity and internal procedural facts; targeted primary procedural source for sparse records. No generated patient histories.",
+        "source_safety_resolution": {
+          "resolution": "Individual postoperative clearance remains required; elapsed calendar time is not automatic permission.",
+          "source": "https://www.guysandstthomas.nhs.uk/health-information/physiotherapy-heart-surgery",
+          "metadata_action": "Do not surface calendar-only original precautions as clearance."
+        }
+      },
+      "instructions": {
+        "en": "Keep your hips steady and gently bend the trunk to the side within the range taught, then return to the centre before changing sides. Do not twist or force the stretch. Do not begin during restricted early bypass recovery without clearance.",
+        "ru": "Сохраняйте таз устойчивым и мягко наклоните туловище в сторону в разученном диапазоне, вернитесь в центр и смените сторону. Не скручивайтесь и не форсируйте растяжку. Не начинайте в ранний период ограничений после шунтирования без разрешения.",
+        "uz-Latn": "Tosni barqaror tutib, gavdani o‘rgatilgan oraliqda yonga muloyim eging, tomonni almashtirishdan oldin markazga qayting. Buralmang yoki cho‘zishni zo‘rlamang. Shuntlashdan keyingi dastlabki cheklovda ruxsatsiz boshlamang.",
+        "uz-Cyrl": "Тосни барқарор тутиб, гавдани ўргатилган оралиқда ёнга мулойим эгинг, томонни алмаштиришдан олдин марказга қайтинг. Буралманг ёки чўзишни зўрламанг. Шунтлашдан кейинги дастлабки чекловда рухсатсиз бошламанг."
+      }
+    },
+    {
+      "exercise_id": "CR_ICD_BREATHING_001",
+      "canonical_name": "Diaphragmatic Breathing - ICD",
+      "source_file": "app/services/registries/cardiac_registry.py",
+      "source_line": 5923,
+      "clinical_representation": {
+        "procedure": "In a comfortable supported position, place a hand on the abdomen and breathe gently so it rises with the in-breath and relaxes with the out-breath. Keep the shoulders relaxed and avoid forced breaths. Follow your device action plan for new symptoms rather than treating them as anxiety.",
+        "source_precautions": [
+          "Helps reduce anxiety about device"
+        ],
+        "source_contraindications": [],
+        "dose_policy": "Patient-specific prescription governs dose and clearance.",
+        "source_policy": "Exact-ID source identity and internal procedural facts; targeted primary procedural source for sparse records. No generated patient histories."
+      },
+      "instructions": {
+        "en": "In a comfortable supported position, place a hand on the abdomen and breathe gently so it rises with the in-breath and relaxes with the out-breath. Keep the shoulders relaxed and avoid forced breaths. Follow your device action plan for new symptoms rather than treating them as anxiety.",
+        "ru": "В удобном положении с опорой положите руку на живот и мягко дышите, позволяя ему подниматься на вдохе и расслабляться на выдохе. Расслабьте плечи без форсированных вдохов. При новых симптомах следуйте плану устройства, не считая их тревогой.",
+        "uz-Latn": "Qulay tayanchli holatda qo‘lni qoringa qo‘yib, nafas olganda ko‘tarilib chiqarganda bo‘shashadigan qilib muloyim nafas oling. Yelkalarni bo‘sh tuting va nafasni zo‘rlamang. Yangi alomatlarni xavotir deb qabul qilmay, qurilma harakat rejangizga amal qiling.",
+        "uz-Cyrl": "Қулай таянчли ҳолатда қўлни қоринга қўйиб, нафас олганда кўтарилиб чиқарганда бўшашадиган қилиб мулойим нафас олинг. Елкаларни бўш тутинг ва нафасни зўрламанг. Янги аломатларни хавотир деб қабул қилмай, қурилма ҳаракат режангизга амал қилинг."
+      }
+    },
+    {
+      "exercise_id": "CR_BAL_STEP_OVER_001",
+      "canonical_name": "Step Over Low Obstacle",
+      "source_file": "app/services/registries/cardiac_registry.py",
+      "source_line": 3572,
+      "clinical_representation": {
+        "procedure": "Beside stable support, step over the very low obstacle selected by your therapist, placing the leading foot securely before bringing the other foot across. Move slowly with the prescribed assistance. Do not increase obstacle height on your own.",
+        "source_precautions": [
+          "Very low obstacle",
+          "Support nearby"
+        ],
+        "source_contraindications": [],
+        "dose_policy": "Patient-specific prescription governs dose and clearance.",
+        "source_policy": "Exact-ID source identity and internal procedural facts; targeted primary procedural source for sparse records. No generated patient histories.",
+        "primary_sources": [
+          "https://www.cuh.nhs.uk/patient-information/balance-exercises-for-cardiac-rehabilitation/"
+        ]
+      },
+      "instructions": {
+        "en": "Beside stable support, step over the very low obstacle selected by your therapist, placing the leading foot securely before bringing the other foot across. Move slowly with the prescribed assistance. Do not increase obstacle height on your own.",
+        "ru": "Рядом с опорой переступите очень низкое препятствие, выбранное терапевтом, устойчиво поставив ведущую стопу перед переносом второй. Двигайтесь медленно с назначенной помощью. Самостоятельно не увеличивайте высоту.",
+        "uz-Latn": "Mustahkam tayanch yonida terapevt tanlagan juda past to‘siqdan oshing, boshqa oyoqni o‘tkazishdan oldin yetakchi panjani mustahkam qo‘ying. Belgilangan yordam bilan sekin harakatlaning. To‘siq balandligini o‘zingiz oshirmang.",
+        "uz-Cyrl": "Мустаҳкам таянч ёнида терапевт танлаган жуда паст тўсиқдан ошинг, бошқа оёқни ўтказишдан олдин етакчи панжани мустаҳкам қўйинг. Белгиланган ёрдам билан секин ҳаракатланинг. Тўсиқ баландлигини ўзингиз оширманг."
+      }
+    },
+    {
+      "exercise_id": "CR_RESIST_ROW_MACHINE_001",
+      "canonical_name": "Seated Row Machine",
+      "source_file": "app/services/registries/cardiac_registry.py",
+      "source_line": 3023,
+      "clinical_representation": {
+        "procedure": "Sit in the row machine as fitted and pull the handles toward you with the prescribed light load, keeping the movement smooth, then return slowly. Follow your sternal limits and breathe throughout. Do not begin during restricted surgical recovery or with reduced-ejection-fraction heart failure without reassessment.",
+        "source_precautions": [
+          "Light weight",
+          "Controlled movement"
+        ],
+        "source_contraindications": [
+          "post_cabg_weeks_0_8",
+          "post_sternotomy_weeks_0_8",
+          "heart_failure_hfref"
+        ],
+        "dose_policy": "Patient-specific prescription governs dose and clearance.",
+        "source_policy": "Exact-ID source identity and internal procedural facts; targeted primary procedural source for sparse records. No generated patient histories.",
+        "source_safety_resolution": {
+          "resolution": "Individual postoperative clearance remains required; elapsed calendar time is not automatic permission.",
+          "source": "https://www.guysandstthomas.nhs.uk/health-information/physiotherapy-heart-surgery",
+          "metadata_action": "Do not surface calendar-only original precautions as clearance."
+        }
+      },
+      "instructions": {
+        "en": "Sit in the row machine as fitted and pull the handles toward you with the prescribed light load, keeping the movement smooth, then return slowly. Follow your sternal limits and breathe throughout. Do not begin during restricted surgical recovery or with reduced-ejection-fraction heart failure without reassessment.",
+        "ru": "Сядьте в настроенный гребной тренажёр и плавно тяните рукоятки к себе с назначенным лёгким весом, затем медленно верните. Соблюдайте ограничения грудины и дышите постоянно. Не начинайте при хирургических ограничениях или сердечной недостаточности со сниженной фракцией выброса без повторной оценки.",
+        "uz-Latn": "Moslangan tortish trenajyorida o‘tirib, belgilangan yengil yukda tutqichlarni o‘zingizga ravon torting, keyin sekin qaytaring. To‘sh suyagi chegaralariga amal qilib doim nafas oling. Jarrohlik cheklovi yoki chiqarish fraksiyasi pasaygan yurak yetishmovchiligida qayta baholashsiz boshlamang.",
+        "uz-Cyrl": "Мосланган тортиш тренажёрида ўтириб, белгиланган енгил юкда тутқичларни ўзингизга равон тортинг, кейин секин қайтаринг. Тўш суяги чегараларига амал қилиб доим нафас олинг. Жарроҳлик чеклови ёки чиқариш фракцияси пасайган юрак етишмовчилигида қайта баҳолашсиз бошламанг."
+      }
+    },
+    {
+      "exercise_id": "CR_WARMUP_WRIST_CIRCLES_001",
+      "canonical_name": "Wrist Circles",
+      "source_file": "app/services/registries/cardiac_registry.py",
+      "source_line": 577,
+      "clinical_representation": {
+        "procedure": "Support your forearms comfortably and slowly circle the hands at the wrists in each direction through the range taught. Keep the movement small and relaxed. Respect any painful joint, wound or access-site restriction rather than forcing a full circle.",
+        "source_precautions": [
+          "Safe with all cardiac conditions"
+        ],
+        "source_contraindications": [],
+        "dose_policy": "Patient-specific prescription governs dose and clearance.",
+        "source_policy": "Exact-ID source identity and internal procedural facts; targeted primary procedural source for sparse records. No generated patient histories.",
+        "source_safety_resolution": {
+          "resolution": "No universal all-patient safety claim; individual clinical and wound restrictions still apply.",
+          "metadata_action": "Replace original universal safety/benefit phrasing before showing precaution fields."
+        }
+      },
+      "instructions": {
+        "en": "Support your forearms comfortably and slowly circle the hands at the wrists in each direction through the range taught. Keep the movement small and relaxed. Respect any painful joint, wound or access-site restriction rather than forcing a full circle.",
+        "ru": "Удобно поддержите предплечья и медленно вращайте кистями в лучезапястных суставах в обе стороны в разученном диапазоне. Двигайтесь немного и расслабленно. Соблюдайте ограничения болезненного сустава, раны или места доступа, не форсируя полный круг.",
+        "uz-Latn": "Bilaklarni qulay tayab, panjalarni bilak bo‘g‘imidan har ikki yo‘nalishda o‘rgatilgan oraliqda sekin aylantiring. Harakatni kichik va erkin saqlang. To‘liq aylanani zo‘rlamay, og‘riqli bo‘g‘im, yara yoki kirish joyi cheklovlariga amal qiling.",
+        "uz-Cyrl": "Билакларни қулай таяб, панжаларни билак бўғимидан ҳар икки йўналишда ўргатилган оралиқда секин айлантиринг. Ҳаракатни кичик ва эркин сақланг. Тўлиқ айланани зўрламай, оғриқли бўғим, яра ёки кириш жойи чекловларига амал қилинг."
+      }
+    },
+    {
+      "exercise_id": "CR_FLEX_HIP_FLEXOR_001",
+      "canonical_name": "Hip Flexor Stretch - Standing",
+      "source_file": "app/services/registries/cardiac_registry.py",
+      "source_line": 5320,
+      "clinical_representation": {
+        "procedure": "Hold support and use the split stance taught, with the leg to stretch behind you. Keep the trunk upright and gently shift the pelvis forward until a mild stretch is felt at the front of the back-leg hip. Do not arch the lower back or force the range.",
+        "source_precautions": [
+          "Hold support",
+          "Keep torso upright"
+        ],
+        "source_contraindications": [],
+        "dose_policy": "Patient-specific prescription governs dose and clearance.",
+        "source_policy": "Exact-ID source identity and internal procedural facts; targeted primary procedural source for sparse records. No generated patient histories.",
+        "primary_sources": [
+          "https://yourhealth.leicestershospitals.nhs.uk/library/csi/therapies/women-s-health/406-hip-stretches/file"
+        ]
+      },
+      "instructions": {
+        "en": "Hold support and use the split stance taught, with the leg to stretch behind you. Keep the trunk upright and gently shift the pelvis forward until a mild stretch is felt at the front of the back-leg hip. Do not arch the lower back or force the range.",
+        "ru": "Держитесь за опору в разученной разножке с растягиваемой ногой сзади. Сохраняя туловище прямо, мягко сместите таз вперёд до лёгкого натяжения спереди тазобедренной области задней ноги. Не прогибайте поясницу и не форсируйте диапазон.",
+        "uz-Latn": "Tayanchdan ushlab, cho‘ziladigan oyoq orqada bo‘lgan o‘rgatilgan ajratilgan turish holatini oling. Gavdani tik tutib, orqa oyoq tos-son oldida yengil cho‘zilishgacha tosni muloyim oldinga suring. Belni ortiqcha egmang yoki oraliqni zo‘rlamang.",
+        "uz-Cyrl": "Таянчдан ушлаб, чўзиладиган оёқ орқада бўлган ўргатилган ажратилган туриш ҳолатини олинг. Гавдани тик тутиб, орқа оёқ тос-сон олдида енгил чўзилишгача тосни мулойим олдинга суринг. Белни ортиқча эгманг ёки оралиқни зўрламанг."
+      }
+    },
+    {
+      "exercise_id": "CR_RESIST_HAMSTRING_CURL_001",
+      "canonical_name": "Standing Hamstring Curl",
+      "source_file": "app/services/registries/cardiac_registry.py",
+      "source_line": 2790,
+      "clinical_representation": {
+        "procedure": "Hold stable support and bend one knee to bring the heel toward the buttock without swinging the thigh, then lower slowly. Use a light band only if prescribed and fitted as taught. Keep the trunk steady and change legs as instructed.",
+        "source_precautions": [
+          "Hold support",
+          "Light band if used"
+        ],
+        "source_contraindications": [],
+        "dose_policy": "Patient-specific prescription governs dose and clearance.",
+        "source_policy": "Exact-ID source identity and internal procedural facts; targeted primary procedural source for sparse records. No generated patient histories."
+      },
+      "instructions": {
+        "en": "Hold stable support and bend one knee to bring the heel toward the buttock without swinging the thigh, then lower slowly. Use a light band only if prescribed and fitted as taught. Keep the trunk steady and change legs as instructed.",
+        "ru": "Держитесь за опору и согните одно колено, приближая пятку к ягодице без маха бедром, затем медленно опустите. Лёгкую ленту используйте только по назначению и разученной установке. Сохраняйте туловище устойчивым, меняя ноги по инструкции.",
+        "uz-Latn": "Mustahkam tayanchdan ushlab, sonni tebratmay bir tizzani bukib tovonni dumbaga yaqinlashtiring, keyin sekin tushiring. Yengil tasmani faqat buyurilsa va o‘rgatilganidek joylashtirilsa ishlating. Gavdani barqaror tutib, oyoqlarni ko‘rsatmada almashtiring.",
+        "uz-Cyrl": "Мустаҳкам таянчдан ушлаб, сонни тебратмай бир тиззани букиб товонни думбага яқинлаштиринг, кейин секин туширинг. Енгил тасмани фақат буюрилса ва ўргатилганидек жойлаштирилса ишлатинг. Гавдани барқарор тутиб, оёқларни кўрсатмада алмаштиринг."
+      }
+    },
+    {
+      "exercise_id": "CR_WARMUP_HEEL_TOE_ROCK_001",
+      "canonical_name": "Heel-Toe Rocking",
+      "source_file": "app/services/registries/cardiac_registry.py",
+      "source_line": 349,
+      "clinical_representation": {
+        "procedure": "Hold support if needed and gently shift from lifting your heels to lifting your toes, keeping the movement small and controlled. Return through a balanced flat-foot position rather than rocking quickly. Stop if you cannot maintain balance.",
+        "source_precautions": [
+          "Hold support if balance issues"
+        ],
+        "source_contraindications": [],
+        "dose_policy": "Patient-specific prescription governs dose and clearance.",
+        "source_policy": "Exact-ID source identity and internal procedural facts; targeted primary procedural source for sparse records. No generated patient histories."
+      },
+      "instructions": {
+        "en": "Hold support if needed and gently shift from lifting your heels to lifting your toes, keeping the movement small and controlled. Return through a balanced flat-foot position rather than rocking quickly. Stop if you cannot maintain balance.",
+        "ru": "При необходимости держитесь за опору и мягко переходите от подъёма пяток к подъёму носков небольшим контролируемым движением. Возвращайтесь через устойчивое положение на всей стопе, не раскачиваясь быстро. Остановитесь, если равновесие не удерживается.",
+        "uz-Latn": "Kerak bo‘lsa tayanchdan ushlab, kichik nazoratli harakatda tovon ko‘tarishdan oyoq uchlarini ko‘tarishga yengil o‘ting. Tez tebranmay, muvozanatli butun panja holati orqali qayting. Muvozanat saqlay olmasangiz to‘xtang.",
+        "uz-Cyrl": "Керак бўлса таянчдан ушлаб, кичик назоратли ҳаракатда товон кўтаришдан оёқ учларини кўтаришга енгил ўтинг. Тез тебранмай, мувозанатли бутун панжа ҳолати орқали қайтинг. Мувозанат сақлай олмасангиз тўхтанг."
+      }
+    },
+    {
+      "exercise_id": "CR_CHD_FLEXIBILITY_001",
+      "canonical_name": "Stretching Program - ACHD",
+      "source_file": "app/services/registries/cardiac_registry.py",
+      "source_line": 6613,
+      "clinical_representation": {
+        "procedure": "Use the stretching positions selected for your congenital heart condition, entering and releasing each slowly while breathing normally. Keep within your individual joint, surgical and cardiac limits. Do not assume that a stretch is suitable simply because it is gentle.",
+        "source_precautions": [
+          "Safe for most ACHD patients"
+        ],
+        "source_contraindications": [],
+        "dose_policy": "Patient-specific prescription governs dose and clearance.",
+        "source_policy": "Exact-ID source identity and internal procedural facts; targeted primary procedural source for sparse records. No generated patient histories.",
+        "source_safety_resolution": {
+          "resolution": "No universal all-patient safety claim; individual clinical and wound restrictions still apply.",
+          "metadata_action": "Replace original universal safety/benefit phrasing before showing precaution fields."
+        }
+      },
+      "instructions": {
+        "en": "Use the stretching positions selected for your congenital heart condition, entering and releasing each slowly while breathing normally. Keep within your individual joint, surgical and cardiac limits. Do not assume that a stretch is suitable simply because it is gentle.",
+        "ru": "Используйте растяжки, выбранные для врождённого порока, медленно входя и выходя с обычным дыханием. Соблюдайте индивидуальные суставные, хирургические и сердечные пределы. Не считайте растяжку подходящей лишь потому, что она мягкая.",
+        "uz-Latn": "Tug‘ma yurak holatingiz uchun tanlangan cho‘zishlarga odatdagidek nafas bilan sekin kirib chiqing. Shaxsiy bo‘g‘im, jarrohlik va yurak chegaralarida qoling. Cho‘zish yengil bo‘lgani uchungina mos deb hisoblamang.",
+        "uz-Cyrl": "Туғма юрак ҳолатингиз учун танланган чўзишларга одатдагидек нафас билан секин кириб чиқинг. Шахсий бўғим, жарроҳлик ва юрак чегараларида қолинг. Чўзиш енгил бўлгани учунгина мос деб ҳисобламанг."
+      }
+    },
+    {
+      "exercise_id": "CR_FLEX_UPPER_TRAP_001",
+      "canonical_name": "Upper Trapezius Stretch",
+      "source_file": "app/services/registries/cardiac_registry.py",
+      "source_line": 5772,
+      "clinical_representation": {
+        "procedure": "Sit upright with shoulders relaxed and gently tilt the head toward one shoulder, using the position taught to stretch the opposite side of the neck. Hold comfortably and return to centre before changing sides. Do not pull or force the head.",
+        "source_precautions": [
+          "Gentle stretch",
+          "Do not force"
+        ],
+        "source_contraindications": [],
+        "dose_policy": "Patient-specific prescription governs dose and clearance.",
+        "source_policy": "Exact-ID source identity and internal procedural facts; targeted primary procedural source for sparse records. No generated patient histories."
+      },
+      "instructions": {
+        "en": "Sit upright with shoulders relaxed and gently tilt the head toward one shoulder, using the position taught to stretch the opposite side of the neck. Hold comfortably and return to centre before changing sides. Do not pull or force the head.",
+        "ru": "Сядьте прямо, расслабьте плечи и мягко наклоните голову к одному плечу разученным способом для растяжения противоположной стороны шеи. Комфортно удержите, вернитесь в центр и смените сторону. Не тяните голову с силой.",
+        "uz-Latn": "Tik o‘tirib yelkalarni bo‘shating, bo‘yinning qarama-qarshi tomonini cho‘zish uchun o‘rgatilgan holatda boshni bir yelkaga muloyim eging. Qulay ushlab, tomonni almashtirishdan oldin markazga qayting. Boshni tortmang yoki zo‘rlamang.",
+        "uz-Cyrl": "Тик ўтириб елкаларни бўшатинг, бўйиннинг қарама-қарши томонини чўзиш учун ўргатилган ҳолатда бошни бир елкага мулойим эгинг. Қулай ушлаб, томонни алмаштиришдан олдин марказга қайтинг. Бошни тортманг ёки зўрламанг."
+      }
+    },
+    {
+      "exercise_id": "CR_RESIST_HIP_ABD_001",
+      "canonical_name": "Standing Hip Abduction",
+      "source_file": "app/services/registries/cardiac_registry.py",
+      "source_line": 2829,
+      "clinical_representation": {
+        "procedure": "Hold a stable support and slowly move one leg out to the side without leaning the trunk, then return the foot with control. Add a band only if prescribed. Use the taught range and change sides as directed.",
+        "source_precautions": [
+          "Hold support",
+          "Band optional"
+        ],
+        "source_contraindications": [],
+        "dose_policy": "Patient-specific prescription governs dose and clearance.",
+        "source_policy": "Exact-ID source identity and internal procedural facts; targeted primary procedural source for sparse records. No generated patient histories.",
+        "primary_sources": [
+          "https://www.northerncarealliance.nhs.uk/patient-information/patient-leaflets/cardiology-home-exercises-cardiac-rehabilitation-programme"
+        ]
+      },
+      "instructions": {
+        "en": "Hold a stable support and slowly move one leg out to the side without leaning the trunk, then return the foot with control. Add a band only if prescribed. Use the taught range and change sides as directed.",
+        "ru": "Держитесь за опору и медленно отведите ногу в сторону без наклона туловища, затем контролируемо верните стопу. Добавляйте ленту только по назначению. Соблюдайте разученный диапазон и смену сторон.",
+        "uz-Latn": "Mustahkam tayanchdan ushlab, gavdani egmay bir oyoqni sekin yonga oching, keyin panjani nazorat bilan qaytaring. Tasmani faqat buyurilsa qo‘shing. O‘rgatilgan oraliqda ko‘rsatmaga ko‘ra tomonlarni almashtiring.",
+        "uz-Cyrl": "Мустаҳкам таянчдан ушлаб, гавдани эгмай бир оёқни секин ёнга очинг, кейин панжани назорат билан қайтаринг. Тасмани фақат буюрилса қўшинг. Ўргатилган оралиқда кўрсатмага кўра томонларни алмаштиринг."
+      }
+    },
+    {
+      "exercise_id": "CR_WARMUP_HIP_CIRCLES_001",
+      "canonical_name": "Hip Circles Supported",
+      "source_file": "app/services/registries/cardiac_registry.py",
+      "source_line": 617,
+      "clinical_representation": {
+        "procedure": "Hold stable support and make the small, controlled hip circles demonstrated by your therapist, keeping the trunk movement gentle. Change direction as instructed without forcing the circle. Do not begin during restricted early recovery after bypass without clearance.",
+        "source_precautions": [
+          "Small circles",
+          "Hold support"
+        ],
+        "source_contraindications": [
+          "post_cabg_weeks_0_4"
+        ],
+        "dose_policy": "Patient-specific prescription governs dose and clearance.",
+        "source_policy": "Exact-ID source identity and internal procedural facts; targeted primary procedural source for sparse records. No generated patient histories.",
+        "source_safety_resolution": {
+          "resolution": "Individual postoperative clearance remains required; elapsed calendar time is not automatic permission.",
+          "source": "https://www.guysandstthomas.nhs.uk/health-information/physiotherapy-heart-surgery",
+          "metadata_action": "Do not surface calendar-only original precautions as clearance."
+        }
+      },
+      "instructions": {
+        "en": "Hold stable support and make the small, controlled hip circles demonstrated by your therapist, keeping the trunk movement gentle. Change direction as instructed without forcing the circle. Do not begin during restricted early recovery after bypass without clearance.",
+        "ru": "Держитесь за опору и выполняйте небольшие контролируемые круги тазом, показанные терапевтом, мягко двигая туловищем. Меняйте направление по указанию, не форсируя круг. Не начинайте в ранний период ограничений после шунтирования без разрешения.",
+        "uz-Latn": "Mustahkam tayanchdan ushlab, terapevt ko‘rsatgan kichik, nazoratli tos aylanalarini gavdani yengil harakatlantirib bajaring. Aylanani zo‘rlamay, ko‘rsatmada yo‘nalishni almashtiring. Shuntlashdan keyingi dastlabki cheklovda ruxsatsiz boshlamang.",
+        "uz-Cyrl": "Мустаҳкам таянчдан ушлаб, терапевт кўрсатган кичик, назоратли тос айланаларини гавдани енгил ҳаракатлантириб бажаринг. Айланани зўрламай, кўрсатмада йўналишни алмаштиринг. Шунтлашдан кейинги дастлабки чекловда рухсатсиз бошламанг."
+      }
+    },
+    {
+      "exercise_id": "CR_RESIST_CALF_RAISE_001",
+      "canonical_name": "Calf Raises Supported",
+      "source_file": "app/services/registries/cardiac_registry.py",
+      "source_line": 2364,
+      "clinical_representation": {
+        "procedure": "Hold stable support, lift both heels to rise onto the forefeet and lower slowly with control. Keep the body balanced rather than leaning heavily on the arms. Use the prescribed repetitions and stop if the movement causes pain or instability.",
+        "source_precautions": [
+          "Hold support for balance"
+        ],
+        "source_contraindications": [],
+        "dose_policy": "Patient-specific prescription governs dose and clearance.",
+        "source_policy": "Exact-ID source identity and internal procedural facts; targeted primary procedural source for sparse records. No generated patient histories."
+      },
+      "instructions": {
+        "en": "Hold stable support, lift both heels to rise onto the forefeet and lower slowly with control. Keep the body balanced rather than leaning heavily on the arms. Use the prescribed repetitions and stop if the movement causes pain or instability.",
+        "ru": "Держитесь за опору, поднимите обе пятки на переднюю часть стоп и медленно контролируемо опустите. Сохраняйте равновесие тела, не опираясь тяжело на руки. Соблюдайте повторения, прекращая при боли или неустойчивости.",
+        "uz-Latn": "Mustahkam tayanchdan ushlab, ikkala tovonni ko‘tarib panja oldiga turing va nazorat bilan sekin tushiring. Qo‘llarga qattiq tayanmay, tana muvozanatini saqlang. Belgilangan takrorlarni bajaring, og‘riq yoki beqarorlik bo‘lsa to‘xtang.",
+        "uz-Cyrl": "Мустаҳкам таянчдан ушлаб, иккала товонни кўтариб панжа олдига туринг ва назорат билан секин туширинг. Қўлларга қаттиқ таянмай, тана мувозанатини сақланг. Белгиланган такрорларни бажаринг, оғриқ ёки беқарорлик бўлса тўхтанг."
+      }
+    },
+    {
+      "exercise_id": "CR_HCM_BREATHING_001",
+      "canonical_name": "Breathing Exercises - HCM",
+      "source_file": "app/services/registries/cardiac_registry.py",
+      "source_line": 6480,
+      "clinical_representation": {
+        "procedure": "Use the comfortable supported position and gentle breathing technique selected by your HCM team. Keep breathing unforced without long holds or straining. New chest pain, faintness or worsening breathlessness requires your cardiac action plan rather than continued breathing practice alone.",
+        "source_precautions": [
+          "Helps manage symptoms"
+        ],
+        "source_contraindications": [],
+        "dose_policy": "Patient-specific prescription governs dose and clearance.",
+        "source_policy": "Exact-ID source identity and internal procedural facts; targeted primary procedural source for sparse records. No generated patient histories."
+      },
+      "instructions": {
+        "en": "Use the comfortable supported position and gentle breathing technique selected by your HCM team. Keep breathing unforced without long holds or straining. New chest pain, faintness or worsening breathlessness requires your cardiac action plan rather than continued breathing practice alone.",
+        "ru": "Используйте комфортное положение с опорой и мягкую технику дыхания, выбранные командой по гипертрофической кардиомиопатии. Не форсируйте дыхание, без долгих задержек и натуживания. Новая боль в груди, предобморочное состояние или усиление одышки требуют сердечного плана действий, а не одного дыхательного упражнения.",
+        "uz-Latn": "Gipertrofik kardiomiopatiya jamoasi tanlagan qulay tayanchli holat va muloyim nafas usulini qo‘llang. Uzoq ushlash yoki kuchanishsiz nafasni zo‘rlamang. Yangi ko‘krak og‘rig‘i, hushdan ketgudek sezgi yoki kuchayuvchi hansirashda faqat nafas mashqini davom ettirmay, yurak harakat rejangizni qo‘llang.",
+        "uz-Cyrl": "Гипертрофик кардиомиопатия жамоаси танлаган қулай таянчли ҳолат ва мулойим нафас усулини қўлланг. Узоқ ушлаш ёки кучанишсиз нафасни зўрламанг. Янги кўкрак оғриғи, ҳушдан кетгудек сезги ёки кучаювчи ҳансирашда фақат нафас машқини давом эттирмай, юрак ҳаракат режангизни қўлланг."
+      }
+    },
+    {
+      "exercise_id": "CR_WARMUP_ANKLE_CIRCLES_001",
+      "canonical_name": "Ankle Circles",
+      "source_file": "app/services/registries/cardiac_registry.py",
+      "source_line": 179,
+      "clinical_representation": {
+        "procedure": "Sit securely and lift one foot just clear of the floor with the leg supported as needed. Slowly circle the ankle in each direction through a comfortable range, then lower the foot and repeat on the other side as prescribed. Do not force a painful joint.",
+        "source_precautions": [],
+        "source_contraindications": [],
+        "dose_policy": "Patient-specific prescription governs dose and clearance.",
+        "source_policy": "Exact-ID source identity and internal procedural facts; targeted primary procedural source for sparse records. No generated patient histories.",
+        "primary_sources": [
+          "https://www.dbth.nhs.uk/cardiac-rehabilitation/"
+        ]
+      },
+      "instructions": {
+        "en": "Sit securely and lift one foot just clear of the floor with the leg supported as needed. Slowly circle the ankle in each direction through a comfortable range, then lower the foot and repeat on the other side as prescribed. Do not force a painful joint.",
+        "ru": "Сядьте устойчиво, немного поднимите стопу над полом с поддержкой ноги при необходимости. Медленно вращайте голеностопом в обе стороны комфортно, затем опустите и повторите другой стороной по назначению. Не форсируйте болезненный сустав.",
+        "uz-Latn": "Mustahkam o‘tirib, zarur bo‘lsa oyoqni tayagan holda bir panjani yerdan biroz ko‘taring. To‘piqni har ikki yo‘nalishda qulay oraliqda sekin aylantiring, keyin tushirib belgilanganidek boshqa tomonda takrorlang. Og‘riqli bo‘g‘imni zo‘rlamang.",
+        "uz-Cyrl": "Мустаҳкам ўтириб, зарур бўлса оёқни таяган ҳолда бир панжани ердан бироз кўтаринг. Тўпиқни ҳар икки йўналишда қулай оралиқда секин айлантиринг, кейин тушириб белгиланганидек бошқа томонда такрорланг. Оғриқли бўғимни зўрламанг."
+      }
+    },
+    {
+      "exercise_id": "CR_WARMUP_STEP_TOUCH_001",
+      "canonical_name": "Step Touch",
+      "source_file": "app/services/registries/cardiac_registry.py",
+      "source_line": 428,
+      "clinical_representation": {
+        "procedure": "Take a small step to one side, bring the other foot beside it for a light tap, then step back the other way and tap again. Keep the rhythm gentle and use support if prescribed. Avoid jumping or adding arm movements beyond your surgical limits.",
+        "source_precautions": [],
+        "source_contraindications": [],
+        "dose_policy": "Patient-specific prescription governs dose and clearance.",
+        "source_policy": "Exact-ID source identity and internal procedural facts; targeted primary procedural source for sparse records. No generated patient histories.",
+        "primary_sources": [
+          "https://www.pubs.ext.vt.edu/HNFE/HNFE-354/HNFE-354.html"
+        ]
+      },
+      "instructions": {
+        "en": "Take a small step to one side, bring the other foot beside it for a light tap, then step back the other way and tap again. Keep the rhythm gentle and use support if prescribed. Avoid jumping or adding arm movements beyond your surgical limits.",
+        "ru": "Сделайте небольшой шаг в сторону, подведите вторую стопу для лёгкого касания рядом, затем шагните обратно и снова коснитесь. Сохраняйте мягкий ритм и назначенную опору. Не прыгайте и не добавляйте движения рук сверх хирургических ограничений.",
+        "uz-Latn": "Bir tomonga kichik qadam tashlab, boshqa panjani yoniga yengil tekkizing, keyin boshqa tomonga qadam tashlab yana tekkizing. Ritmni yengil saqlang, belgilansa tayanchdan foydalaning. Sakramang yoki jarrohlik chegarasidan ortiq qo‘l harakatlarini qo‘shmang.",
+        "uz-Cyrl": "Бир томонга кичик қадам ташлаб, бошқа панжани ёнига енгил теккизинг, кейин бошқа томонга қадам ташлаб яна теккизинг. Ритмни енгил сақланг, белгиланса таянчдан фойдаланинг. Сакраманг ёки жарроҳлик чегарасидан ортиқ қўл ҳаракатларини қўшманг."
+      }
+    }
+  ]
+}

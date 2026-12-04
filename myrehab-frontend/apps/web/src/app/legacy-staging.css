@@ -1,0 +1,880 @@
+/* Rules the workbench redesign deleted as dead, still used by the screens that
+   stay on the staging implementation until they are ported (see the merge
+   commit). Only selectors with no other rule anywhere are here. */
+
+/* ---- from src/app/uzcure-theme.css (staging) ---- */
+
+.uz-app .uz-nav-pending-slot {
+  display: inline-flex;
+  width: 0.5rem;
+  height: 0.5rem;
+  flex: none;
+  margin-left: auto;
+}
+
+@media (max-width: 767px) {
+  .uz-table--queue tbody tr {
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 0.35rem 0.75rem;
+      padding: 0.8rem 0;
+    }
+  .uz-table--queue td {
+      display: block;
+      grid-column: auto;
+    }
+  .uz-table--queue td::before {
+      content: none !important;
+    }
+  .uz-table--queue td[data-lead] {
+      grid-area: 1 / 1;
+    }
+  .uz-table--queue td[data-label='Risk'] {
+      grid-area: 1 / 2;
+      justify-self: end;
+    }
+  .uz-table--queue td[data-label='Reason'] {
+      grid-area: 2 / 1 / auto / -1;
+    }
+  .uz-table--queue td[data-label='Adherence'] {
+      grid-area: 3 / 1;
+    }
+  .uz-table--queue td[data-label='Open'] {
+      grid-area: 3 / 2;
+      justify-self: end;
+    }
+}
+
+.uz-app .uz-row {
+  transition: background-color 120ms ease-out;
+}
+
+.uz-app .uz-row:hover {
+  background: hsl(var(--uz-surface-2));
+}
+
+.uz-app
+  :is(
+    .patient360-card p,
+    .patient360-card > span,
+    .patient360-chip-row span,
+    .patient360-tabs a,
+    .patient360-execution dt,
+    .patient360-execution-heading time,
+    .preview-label,
+    .workflow-card-head span,
+    .composer-form-grid label,
+    .composer-upload-grid button,
+    .doctor-priority-table td span,
+    .doctor-command-strip span,
+    .doctor-command-strip small,
+    .doctor-signal-card > span,
+    .doctor-signal-card p,
+    .doctor-period-tab,
+    .doctor-generation-steps p,
+    .doctor-evidence-boundary
+  ) {
+  font-size: 0.75rem;
+}
+
+.uz-app .dashboard-state > :is(.dashboard-primary, .dashboard-secondary, a, button) {
+  justify-self: start;
+  width: auto;
+}
+
+.uz-app :is(.muted-copy, .dashboard-footnote, .composer-muted) {
+  margin: 0;
+  color: hsl(var(--uz-muted-foreground));
+  font-size: 0.8125rem;
+  line-height: 1.6;
+}
+
+.uz-app :is(.dashboard-session-summary, .generation-live-metrics) {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(var(--metric-label-min), fit-content(18rem))
+    minmax(var(--metric-value-min), fit-content(12rem))
+  );
+  justify-content: start;
+  align-items: baseline;
+  column-gap: var(--metric-column-gap);
+  row-gap: 0.25rem;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  /* Never a scroll container: this class also paints ordinary summary cards,
+     so a scroll region per card makes dozens of them on a queue-heavy page.
+     Auto-fit is what keeps the document from going sideways instead. */
+  overflow-x: visible;
+}
+
+.uz-app :is(.dashboard-session-summary, .generation-live-metrics) > div {
+  display: contents;
+}
+
+.uz-app
+  :is(.dashboard-session-summary, .generation-live-metrics)
+  :is(span, strong, dt, dd) {
+  min-width: 0;
+  margin: 0;
+  /* MANDATE §5: a label never breaks mid-word. It may wrap BETWEEN words —
+     ru and uz-Cyrl run 25-40% longer than English — and the tracks above
+     guarantee the inline size the longest word of any locale needs. */
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+}
+
+.uz-app :is(.dashboard-session-summary, .generation-live-metrics) :is(span, dt) {
+  color: hsl(var(--uz-muted-foreground));
+  font-size: var(--type-label-size);
+  font-weight: var(--type-label-weight);
+  line-height: var(--type-label-line);
+}
+
+.uz-app :is(.dashboard-session-summary, .generation-live-metrics) :is(strong, dd) {
+  color: hsl(var(--uz-foreground));
+  font-size: var(--type-status-size);
+  font-weight: var(--type-status-weight);
+  line-height: var(--type-status-line);
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+.uz-app
+  :is(.dashboard-session-summary, .generation-live-metrics)
+  :is(strong, dd) :is(span, code) {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+.uz-app :is(.dashboard-session-summary, .generation-live-metrics) > :is(a, button) {
+  grid-column: 1 / -1;
+  justify-self: start;
+}
+
+.uz-app .task-safety-review {
+  display: grid;
+  gap: 0.5rem;
+  min-width: 0;
+  margin-top: 0.5rem;
+  padding: 0.75rem;
+  border: 1px solid hsl(var(--uz-danger) / 0.28);
+  border-radius: var(--radius-md);
+  background: hsl(var(--uz-danger) / 0.05);
+}
+
+.uz-app .task-safety-review :is(p, small, span) {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.uz-app .task-safety-review :is(p, small) {
+  color: hsl(var(--uz-muted-foreground));
+}
+
+.uz-app .task-safety-review .dashboard-primary {
+  width: fit-content;
+  max-width: 100%;
+}
+
+.uz-app .dashboard-tabs {
+  display: flex;
+  gap: 0.375rem;
+  min-width: 0;
+  max-width: 100%;
+  padding: 0.375rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  border: 1px solid hsl(var(--uz-border-subtle));
+  border-radius: var(--radius-md);
+  background: hsl(var(--uz-surface-2));
+  scrollbar-width: thin;
+}
+
+.uz-app .dashboard-tabs [role='tab'] {
+  flex: 0 0 auto;
+  min-height: 2.5rem;
+  padding: 0.5rem 0.75rem;
+  color: hsl(var(--uz-muted-foreground));
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.25;
+  overflow-wrap: normal;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.uz-app .dashboard-tabs [role='tab'][aria-selected='true'] {
+  color: hsl(var(--uz-primary-soft-foreground));
+  background: hsl(var(--uz-surface-1));
+  box-shadow: var(--shadow-xs);
+}
+
+.uz-app .myhub-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  align-items: start;
+}
+
+.uz-app .myhub-grid .workflow-card > p:not(.eyebrow) {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+}
+
+.uz-app .myhub-grid .myhub-item.is-open { grid-column: 1 / -1; }
+
+.uz-app .myhub-grid .myhub-item.is-open h3,
+.uz-app .myhub-grid .myhub-item.is-open > p:not(.eyebrow) { display: block; -webkit-line-clamp: unset; overflow: visible; }
+
+.uz-app .myhub-grid .workflow-card h3 {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+}
+
+@media (max-width: 639px) {
+  .uz-app .dashboard-tabs {
+      margin-inline: -0.25rem;
+    }
+  .uz-app .myhub-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+.uz-app :is(.status, .status-pill, .patient360-chip-row span, .composer-parity span) {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.1875rem 0.5rem;
+  border: 1px solid hsl(var(--uz-border-c));
+  border-radius: 999px;
+  background: hsl(var(--uz-surface-2));
+  color: hsl(var(--uz-muted-foreground));
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.uz-app .plan-ex-freq { font-size: 0.8125rem; color: hsl(var(--uz-muted-foreground)); }
+
+.uz-app .plan-ex-more {
+  font-size: var(--plan-micro);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: hsl(var(--uz-muted-foreground));
+}
+
+.uz-app .plan-ex-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem 0.625rem;
+  width: 100%;
+  min-height: 1.75rem;
+  padding: 0.25rem 0.375rem;
+  border: 1px solid hsl(var(--uz-border-subtle));
+  border-radius: var(--radius-md);
+  background: hsl(var(--uz-surface-2));
+  cursor: pointer;
+  text-align: start;
+}
+
+.uz-app .plan-ex-bar[data-risk="danger"] { border-color: hsl(var(--uz-danger) / 0.55); }
+
+.uz-app .plan-ex-bar[data-risk="warning"] { border-color: hsl(var(--uz-warning) / 0.55); }
+
+.uz-app .plan-tally {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3125rem;
+  font-size: var(--plan-micro);
+  font-weight: 700;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+  /* The count and its noun are one translated string now — the noun has to
+     agree with the number, which cannot be done by concatenating a separate
+     numeral span — so the figures are aligned here instead of by a wrapper. */
+  font-variant-numeric: tabular-nums;
+  color: hsl(var(--uz-muted-foreground));
+}
+
+.uz-app .plan-tally::before {
+  content: "";
+  width: 0.4375rem;
+  height: 0.4375rem;
+  border-radius: var(--radius-xs);
+  background: currentColor;
+}
+
+.uz-app .plan-tally.is-danger { color: hsl(var(--uz-danger-soft-foreground)); }
+
+.uz-app .plan-tally.is-danger::before { border-radius: 999px; }
+
+.uz-app .plan-tally.is-warning { color: hsl(var(--uz-warning-soft-foreground)); }
+
+.uz-app .plan-tally.is-warning::before { border-radius: 0; transform: rotate(45deg); }
+
+.uz-app .plan-tally.is-watch { color: hsl(var(--uz-primary-soft-foreground)); }
+
+.uz-app .plan-attr {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: 0.5rem;
+  padding: 0.25rem 0.5rem;
+  border-inline-start: 3px solid hsl(var(--uz-border-c));
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  background: hsl(var(--uz-surface-2));
+  min-width: 0;
+}
+
+.uz-app .plan-attr dt {
+  font-size: var(--plan-micro);
+  font-weight: 700;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: hsl(var(--uz-muted-foreground));
+}
+
+.uz-app .plan-attr dd { margin: 0; font-size: 0.8125rem; line-height: 1.4; overflow-wrap: anywhere; }
+
+.uz-app .plan-attr.is-danger {
+  border-inline-start-color: hsl(var(--uz-danger));
+  background: hsl(var(--uz-danger-soft));
+}
+
+.uz-app .plan-attr.is-danger dt,
+.uz-app .plan-attr.is-danger dd { color: hsl(var(--uz-danger-soft-foreground)); }
+
+.uz-app .plan-attr.is-warning {
+  border-inline-start-color: hsl(var(--uz-warning));
+  background: hsl(var(--uz-warning-soft));
+}
+
+.uz-app .plan-attr.is-warning dt,
+.uz-app .plan-attr.is-warning dd { color: hsl(var(--uz-warning-soft-foreground)); }
+
+.uz-app .plan-attr.is-watch { border-inline-start-color: hsl(var(--uz-primary)); }
+
+.uz-app .plan-refs { display: grid; gap: 0.375rem; margin: 0; padding: 0; list-style: none; }
+
+.uz-app .plan-refs li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.5rem 0.625rem;
+  border: 1px solid hsl(var(--uz-border-subtle));
+  border-radius: var(--radius-md);
+  font-size: 0.8125rem;
+  overflow-wrap: anywhere;
+}
+
+@media print {
+  .uz-app .plan-caret,
+    .uz-app .plan-ex-bar,
+    .uz-app .plan-summary button,
+    .uz-app .plan-ex-side button,
+    .uz-app .plan-action-bar { display: none !important; }
+}
+
+.uz-app .patient360-workspace:has(.composer-stable-form) {
+  gap: 0.875rem;
+}
+
+.uz-app .patient360-workspace:has(.composer-stable-form) .patient360-hero {
+  align-items: flex-start;
+  padding: 0;
+}
+
+.uz-app .patient360-workspace:has(.composer-stable-form) .patient360-hero h2 {
+  font-size: 1.25rem;
+}
+
+.uz-app .patient360-workspace:has(.composer-stable-form) .patient360-hero p {
+  margin: 0.25rem 0 0;
+}
+
+.uz-app .composer-command-card .dashboard-primary {
+  width: 100%;
+}
+
+@media (min-width: 960px) {
+  .uz-app .patient360-workspace:has(.composer-stable-form) {
+      grid-template-rows: auto minmax(0, 1fr);
+      min-height: 0;
+      overflow: hidden;
+    }
+}
+
+@media (min-width: 960px) and (max-height: 700px) {
+  .uz-app .patient360-workspace:has(.composer-stable-form) .patient360-hero p,
+    .uz-app .composer-clinical-chips span,
+    .uz-app .composer-safety-note p,
+    .uz-app .composer-safety-note small,
+    .uz-app .composer-readiness-list li[data-ready="optional"] {
+      display: none;
+    }
+}
+
+.uz-app .composer-upload-name {
+  flex: 1 1 12rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-weight: 600;
+}
+
+.uz-app .composer-upload-meta { color: hsl(var(--uz-muted-foreground)); font-variant-numeric: tabular-nums; }
+
+.uz-app .composer-upload-error { flex: 1 1 100%; overflow-wrap: anywhere; }
+
+.uz-app .plan-gen-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.375rem 0.75rem;
+  border: 1px solid hsl(var(--uz-primary));
+  border-radius: 999px;
+  background: hsl(var(--uz-primary-soft));
+  color: hsl(var(--uz-primary-soft-foreground));
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.uz-app .status-pill.is-success {
+  border-color: hsl(var(--uz-success));
+  background: hsl(var(--uz-success-soft));
+  color: hsl(var(--uz-success-soft-foreground));
+}
+
+.uz-app .doctor-table-wrap {
+  background: hsl(var(--uz-surface-1));
+  border-color: hsl(var(--uz-border-c));
+  border-radius: var(--radius-lg);
+}
+
+.admin-user-notice { min-height: 1.5rem; }
+
+.admin-user-pagination { align-items: center; display: flex; gap: 1rem; justify-content: center; }
+
+.admin-user-pagination button {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+}
+
+.uz-app .doctor-priority-table th {
+  background: hsl(var(--uz-surface-2));
+  color: hsl(var(--uz-muted-foreground));
+}
+
+.uz-app .doctor-priority-table :is(th, td) {
+  border-bottom-color: hsl(var(--uz-border-c));
+}
+
+.uz-app .doctor-priority-table td {
+  color: hsl(var(--uz-foreground));
+}
+
+.uz-app .doctor-priority-table td span {
+  color: hsl(var(--uz-muted-foreground));
+}
+
+.uz-app .settings-session-row {
+  display: grid;
+  gap: 0.125rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid hsl(var(--uz-border-c));
+  font-size: 0.8125rem;
+  overflow-wrap: anywhere;
+}
+
+.uz-app .settings-session-row:last-child {
+  border-bottom: 0;
+}
+
+.uz-app :is(.dashboard-primary, .dashboard-secondary) {
+  min-height: 2.5rem;
+  margin: 0;
+  padding: 0 0.875rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: var(--radius-md);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-decoration: none;
+  box-shadow: none;
+  cursor: pointer;
+}
+
+.uz-app .dashboard-primary {
+  border: 1px solid transparent;
+  background: hsl(var(--uz-brand-solid));
+  color: hsl(var(--uz-on-brand));
+}
+
+.uz-app .dashboard-primary:hover {
+  background: hsl(var(--uz-primary-hover));
+}
+
+.uz-app .dashboard-primary[disabled] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.uz-app .plan-ex-vnone {
+  display: inline-block;
+  font-size: var(--plan-micro);
+  line-height: 1.35;
+  color: hsl(var(--uz-muted-foreground));
+}
+
+.uz-app .plan-ex-videoadd {
+  display: grid;
+  gap: 0.4rem;
+  justify-items: start;
+}
+
+.uz-app .plan-ex-videoact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+.uz-app .plan-ex-video-dead {
+  max-inline-size: 320px;
+  font-size: 0.8rem;
+  line-height: 1.35;
+  color: hsl(var(--uz-warning-soft-foreground));
+}
+
+.uz-app .actbar .dashboard-primary {
+  font-size: 0.95rem;
+  min-block-size: 46px;
+  padding: 10px 26px;
+}
+
+.uz-app .plan-ex-vcap {
+  font-size: var(--plan-micro);
+  font-weight: 650;
+  line-height: 1.2;
+  text-align: center;
+  color: hsl(var(--uz-foreground));
+  padding-inline: 0.5rem;
+}
+
+.uz-app .plan-ex-confirm-q {
+  font-size: 0.75rem;
+  font-weight: 650;
+  color: hsl(var(--uz-danger-soft-foreground));
+}
+
+.uz-app .plan-ex-adjusted {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.5rem;
+  margin: 0.25rem 0 0;
+  font-size: 0.75rem;
+  color: hsl(var(--uz-warning-soft-foreground));
+}
+
+.uz-app .plan-ex-adjusted-label {
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  font-size: var(--plan-micro);
+}
+
+.uz-app .plan-acc-text {
+  min-width: 0;
+  margin-inline-end: auto;
+  display: grid;
+  gap: 1px;
+}
+
+.uz-app .plan-phase-crit.is-entry {
+  box-shadow: inset 3px 0 0 hsl(var(--uz-primary));
+}
+
+.uz-app .plan-phase-crit.is-entry b {
+  color: hsl(var(--uz-primary-soft-foreground));
+}
+
+.uz-app .plan-etbl .plan-ex-dose,
+.uz-app .plan-etbl .plan-ex-freq {
+  font-variant-numeric: tabular-nums;
+}
+
+.uz-app .plan-food-head {
+  margin: 0 0 10px;
+  padding-block-end: 8px;
+  border-block-end: 2px solid currentColor;
+  font-size: var(--plan-micro);
+  font-weight: 600;
+  letter-spacing: 0.085em;
+  text-transform: uppercase;
+}
+
+.uz-app .plan-food-head.is-ok {
+  color: hsl(var(--uz-success-soft-foreground));
+}
+
+.uz-app .plan-food-head.is-avoid {
+  color: hsl(var(--uz-danger-soft-foreground));
+}
+
+.uz-app .plan-ck,
+.uz-app .plan-xk {
+  inline-size: 19px;
+  block-size: 19px;
+  flex: none;
+  display: grid;
+  place-content: center;
+  border-radius: 50%;
+  font-size: var(--plan-micro);
+  font-weight: 800;
+  line-height: 1;
+  translate: 0 2px;
+  color: hsl(var(--uz-primary-foreground));
+}
+
+.uz-app .plan-ck {
+  background: hsl(var(--uz-success));
+}
+
+.uz-app .plan-med-missing {
+  margin: 0 0 0.75rem;
+  padding: 0.75rem 0.875rem;
+  border: 1px solid hsl(var(--uz-border-strong));
+  border-radius: var(--radius-md);
+  background: hsl(var(--uz-warning-soft));
+  color: hsl(var(--uz-warning-soft-foreground));
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+.uz-app .plan-med-missing strong {
+  font-weight: 650;
+}
+
+.uz-app .plan-decision-form.is-approve {
+  border-inline-start: 3px solid hsl(var(--uz-primary));
+}
+
+.uz-app .plan-decision-form.is-reject {
+  border-inline-start: 3px solid hsl(var(--uz-border-strong));
+}
+
+.uz-app .plan-ex-days {
+  display: block;
+  margin-block-start: 2px;
+  font-size: var(--plan-micro);
+  font-variant-numeric: tabular-nums;
+  color: hsl(var(--uz-muted-foreground));
+}
+
+.uz-app .plan-med-rail {
+  position: relative;
+  height: 8px;
+  border-radius: 999px;
+  background: hsl(var(--uz-surface-2));
+  border: 1px solid hsl(var(--uz-border-c));
+  overflow: hidden;
+}
+
+.uz-app .plan-med-night {
+  position: absolute;
+  inset-block: 0;
+  background: hsl(var(--uz-muted-foreground) / 0.13);
+}
+
+.uz-app .plan-med-tick {
+  position: absolute;
+  inset-block: 0;
+  width: 1px;
+  background: hsl(var(--uz-border-c));
+}
+
+.uz-app .plan-med-dot {
+  position: absolute;
+  inset-block-start: 50%;
+  width: 9px;
+  height: 9px;
+  margin-inline-start: -4.5px;
+  transform: translateY(-50%);
+  border-radius: 50%;
+  background: hsl(var(--uz-primary));
+  box-shadow: 0 0 0 2px hsl(var(--uz-surface-1));
+}
+
+.uz-app .plan-med-doses {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 9px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.uz-app .plan-med-dose {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 9px 4px 6px;
+  border-radius: 999px;
+  background: hsl(var(--uz-surface-1));
+  border: 1px solid hsl(var(--uz-border-c));
+  font-size: 0.8rem;
+  cursor: default;
+}
+
+.uz-app .plan-med-dose:focus-visible {
+  outline: 2px solid hsl(var(--uz-primary));
+  outline-offset: 2px;
+}
+
+.uz-app .plan-med-dose b {
+  font-weight: 600;
+  color: hsl(var(--uz-secondary-foreground));
+}
+
+.uz-app .plan-med-gap {
+  font-style: normal;
+  font-size: var(--plan-micro);
+  color: hsl(var(--uz-muted-foreground));
+}
+
+.uz-app .plan-clock {
+  width: 17px;
+  height: 17px;
+  flex: none;
+}
+
+.uz-app .plan-clock-face {
+  fill: hsl(var(--uz-surface-2));
+  /* Darker than a panel border: at 17px the ring is the only thing that says
+     "clock" before the hands are resolved, and at border weight it disappeared. */
+  stroke: hsl(var(--uz-muted-foreground) / 0.55);
+  stroke-width: 1.5;
+}
+
+.uz-app .plan-clock-tick {
+  stroke: hsl(var(--uz-muted-foreground) / 0.55);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  opacity: 0;
+}
+
+@media print, (min-resolution: 2dppx) {
+  .uz-app .plan-clock-tick {
+      opacity: 1;
+    }
+}
+
+.uz-app .plan-clock-hand {
+  stroke: hsl(var(--uz-secondary-foreground));
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.uz-app .plan-clock-hand.is-minute {
+  stroke-width: 1.5;
+  stroke: hsl(var(--uz-primary));
+}
+
+.uz-app .plan-clock-pin {
+  fill: hsl(var(--uz-secondary-foreground));
+}
+
+/* ---- from src/app/globals.css (staging) ---- */
+
+.section-heading { margin-bottom:30px; display:flex; align-items:end; justify-content:space-between; gap:24px; }
+
+.section-heading .eyebrow { margin-bottom:9px; }
+
+.auth-card:has(.auth-form[data-mode="register"]) .auth-card-heading,.auth-card:has(.auth-form[data-mode="otp"]) .auth-card-heading { display:none; }
+
+.workspace-access { display:grid; }
+
+.workflow-list { list-style:none; margin:0; padding:0; }
+
+@media (max-width:780px) {
+  .section-heading {align-items:flex-start;flex-direction:column}
+}
+
+.settings-head>.badge { margin-top:12px; white-space:nowrap; }
+
+@media (max-width:780px) {
+  .settings-head>.badge { margin-top:0; }
+}
+
+.dashboard-primary { min-height:48px; margin-top:24px; padding:0 18px; display:inline-flex; align-items:center; justify-content:center; color:white; background:linear-gradient(135deg,var(--clinical-navy),var(--care-blue)); border:0; border-radius:10px; font:inherit; font-size:.78rem; font-weight:850; text-decoration:none; cursor:pointer; box-shadow:0 12px 28px rgb(var(--uz-legacy-action-shadow-rgb) / .18); }
+
+.patient-roster.compact { min-width:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+
+@media (max-width:980px) {
+  .dashboard-worklist-grid,.patient-roster.compact { grid-template-columns:minmax(0,1fr); }
+}
+
+.doctor-period-tab.active,.doctor-period-tab:hover,.doctor-period-tab:focus { color:var(--ink); background:var(--sage-soft); outline:none; }
+
+.doctor-table-wrap { margin-top:18px; overflow-x:auto; border:1px solid var(--line); border-radius:16px; background:white; }
+
+.doctor-priority-table { width:100%; min-width:760px; border-collapse:collapse; }
+
+.doctor-priority-table th,.doctor-priority-table td { padding:14px 16px; text-align:left; border-bottom:1px solid var(--line); vertical-align:middle; font-size:.76rem; }
+
+.doctor-priority-table th { color:var(--soft); background:var(--sage-soft); font-weight:900; text-transform:uppercase; letter-spacing:.06em; }
+
+.doctor-priority-table td strong,.doctor-priority-table td span { display:block; }
+
+.doctor-priority-table td span { margin-top:4px; color:var(--soft); font-size:.68rem; }
+
+.doctor-priority-table tr:last-child td { border-bottom:0; }
+
+.doctor-priority-table .dashboard-secondary { margin-top:0; white-space:nowrap; }
+
+@media (max-width:780px) {
+  .doctor-command-actions,.doctor-command-actions .dashboard-primary,.doctor-command-actions .dashboard-secondary,.doctor-priority-head .dashboard-secondary { width:100%; }
+  .doctor-table-wrap { margin-inline:-4px; }
+}
+
+.dashboard-state-wide { max-width:1040px; }
+
+@media (max-width:780px) {
+  .composer-actions .dashboard-primary,.composer-actions .dashboard-secondary { width:100%; }
+}
+
+.patient360-workspace { display:grid; gap:18px; }
+
+@media (max-width:780px) {
+  .patient360-actions,.patient360-actions .dashboard-primary,.patient360-actions .dashboard-secondary { width:100%; }
+}
+
+.safety-note.compact { margin-top:14px; padding:18px; box-shadow:none; }
+
+@media (max-width:420px) {
+  .safety-note.compact { align-items:flex-start; flex-direction:column; }
+}
+
+.comparison-section .section-heading>p,.tools-section .section-heading>p,.integration-section .section-heading>p { max-width:430px; margin:0; color:var(--soft); font-size:.78rem; line-height:1.65; }
+
+.showcase-heading>p,.pricing-section .section-heading>p { max-width:420px; margin:0; font-size:.78rem; }
+
+.rehab-generation-section .section-heading>p { max-width:470px; margin:0; color:var(--soft); font-size:.78rem; line-height:1.65; }

@@ -1,0 +1,1464 @@
+/* ===========================================================================
+   Rehabilitation generation — design system for the three Doctor screens
+   (Rehab Case Input → Live Progression → Generated Rehabilitation Plan).
+
+   Built ON the UzCure tokens in uzcure-theme.css: no new hue, no gradient but
+   the single soft-blue wash of the progression stage, one border colour, three
+   radii, two elevation levels. Spec: docs/design/2026-09-05-rehab-generation-
+   design-system.md. Everything here is scoped under `.uz-app .rg-*`.
+   =========================================================================== */
+
+.uz-app {
+  --rg-gutter: 24px;
+  --rg-gap: 24px;
+  --rg-s1: 4px;  --rg-s2: 8px;  --rg-s3: 12px; --rg-s4: 16px; --rg-s5: 20px;
+  --rg-s6: 24px; --rg-s7: 32px; --rg-s8: 40px; --rg-s9: 48px;
+  /* Aliases onto the one scale in uzcure-theme.css. They existed as a second,
+     independently-written copy of the same three numbers, which is how the
+     screens ended up with twenty distinct radii. */
+  --rg-r-control: var(--radius-md);
+  --rg-r-panel: var(--radius-lg);
+  --rg-r-stage: var(--radius-xl);
+  --rg-line: hsl(var(--uz-border-c));
+  --rg-line-strong: hsl(var(--uz-border-strong));
+  --rg-line-input: hsl(var(--uz-rehab-input-line));
+  --rg-ink: hsl(var(--uz-foreground));
+  --rg-muted: hsl(var(--uz-muted-foreground));
+  --rg-surface: hsl(var(--uz-surface-1));
+  --rg-surface-2: hsl(var(--uz-primary-soft));
+  --rg-ground: hsl(var(--uz-background));
+  --rg-brand: hsl(var(--uz-primary));
+  --rg-brand-strong: hsl(var(--uz-primary-active));
+  --rg-on-brand: hsl(var(--uz-on-brand));
+  --rg-elev-1: var(--shadow-xs);
+  --rg-elev-2: var(--shadow-md);
+  --rg-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --rg-t-control: 160ms;
+  --rg-t-state: 240ms;
+  --rg-t-phase: 400ms;
+  --rg-focus: 0 0 0 2px var(--rg-surface), 0 0 0 5px hsl(var(--uz-ring));
+}
+
+@media (max-width: 1023px) { .uz-app { --rg-gutter: 16px; --rg-gap: 16px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .uz-app { --rg-t-control: 0ms; --rg-t-state: 0ms; --rg-t-phase: 0ms; }
+}
+
+/* ---------- THE SCROLL CONTRACT (the shared root) ----------
+   One primary vertical scroll owner per screen: the document. The Input and
+   Progress screens are sized FROM THE VIEWPORT, so at desktop heights the
+   document does not exceed it and nothing a doctor does on them (typing, a
+   phase change, a record arriving) can grow the page; only the case editor
+   scrolls inside itself. The Plan is a long document and scrolls as one. The
+   scrollbar gutter is reserved, so a screen that scrolls and one that does
+   not have the same content width. Measured before this existed (production
+   7f7cfca, 2026-09-06): Input 1,384-1,450 px tall at 657-969 px viewports,
+   Progress 1,029-1,170 px; typing grew the editor by up to 382 px and moved
+   the page by up to 598 px. */
+html:has(.uz-app) { scrollbar-gutter: stable; }
+.uz-app { --rg-shell-top: 0px; --rg-shell-extra: 0px; --rg-inst-size: clamp(160px, 26dvh, 232px); }
+@media (max-width: 1023px) { .uz-app { --rg-shell-top: var(--uz-topbar-height); --rg-shell-extra: 3rem; } }
+.uz-app .rg-main { padding-top: 0; padding-bottom: var(--rg-s4); }
+.uz-app .rg-page { display: grid; gap: var(--rg-s4); min-width: 0; align-content: start; min-height: 0; }
+/* THE SHELL OWNS THE HEIGHT, THE SCREEN FILLS IT. Deriving the screen's height
+   from 100dvh inside a main that has its own padding overflowed the viewport by
+   exactly that padding (756 px in 657 px, measured by the barrier). The main
+   itself is the viewport box for the two screens that must not scroll; its
+   padding is inside that box, and the screen is one grid row of it. The Plan
+   is a long document and keeps the ordinary flow. */
+/* THE CONTRACT IS KEYED ON THE CONSTRAINT THAT MATTERS, WHICH IS HEIGHT.
+   This read `@media (min-width: 1024px)` alone. Chrome's zoom is a per-site
+   setting that survives restarts, and it does not scale the window -- it
+   shrinks the CSS viewport. A 1366x768 Chromebook at 150% therefore presents
+   the page 911x512 CSS pixels, falls under the 1024px breakpoint, and silently
+   loses the whole "this screen does not scroll" contract. Measured on the
+   deployed system: the progression screen needed 946px of a 512px viewport.
+   A short viewport is exactly when the contract is needed most, so the second
+   condition adds it back; 768px is the width below which the stage is genuinely
+   too narrow for this composition. */
+@media (min-width: 1024px), (min-width: 768px) and (max-height: 640px) {
+  /* The data-screen marker is on the screen's own root, which is the page grid
+     on Input and the stage itself on Progress; the gate wraps both in one
+     container. Every box from the main down to the screen is a single grid row
+     of the one above it, so the height flows from the viewport to the editor
+     without any element being able to grow the page.
+
+     THE COLUMN OWNS THE VIEWPORT AND MAIN TAKES WHAT IS LEFT.
+     Subtracting a variable was arithmetic against a number that does not exist:
+     --uz-topbar-height is 4rem, but the chrome above main is a 65px topbar AND
+     a 49px nav strip, and the strip is in no variable at all. Measured at
+     911x512 on the deployed build: 65 + 49 + calc(512 - 64) = 562, over by
+     exactly 114 - 64 = 50px. Any constant here is a second thing to keep in
+     sync with the shell, so there is no constant: the column is the viewport,
+     everything above main takes its own height, and main takes the remainder
+     whatever that turns out to be.
+
+     NOT `div:has(> main:has(...))`: :has() may not be nested inside :has(), so
+     that selector is invalid and the browser drops the whole rule. Driven
+     against the live DOM before it was written here -- the nested form left
+     `height: auto` standing on its own and took 911x512 from 562px to 1049px.
+     The two :has() sit at different compounds instead, which is legal. */
+  .uz-app:has([data-screen="input"]) div:has(> main.rg-main),
+  .uz-app:has([data-screen="progress"]) div:has(> main.rg-main) {
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+    min-height: 0;
+  }
+  /* `flex: 1 1 auto` gives this item an AUTO flex-basis, so its hypothetical
+     size is main's own natural content height before any grow/shrink runs.
+     THE CORRECTED ROOT (this comment previously blamed "sub-pixel rounding",
+     which a controlled single-property re-test disproved -- ROOT-TRUTH review
+     of 3447327): with `auto`, main's content can ask the flex column for more
+     than the column's own 100dvh has to give (a keystroke that crosses the
+     case-history readiness threshold swaps the character counter for a word
+     count, changing what the grid/rail measure as their content height by a
+     few px). Flexbox resolves an over-full column by SHRINKING its flexible
+     siblings, and the topbar two ancestors up is one of them — so typing in
+     the editor squashed the topbar by roughly 13px (measured on base 2b91d02:
+     topbar 44-56px across the composer and progress screens at 1024-1600px
+     wide, against its natural 57px), which is also the whole of the
+     progress-mount CLS this file's screen-mount-shift fix (below) was
+     initially and wrongly attributed to (isolated by reverting only this one
+     property: CLS 0.0271 -> 0.2572, topbar 57 -> 44, with the stage-scroll
+     change below reverted at the same time and making no difference on its
+     own). `flex: 1 1 0%` removes main from that content-dependent sizing pass
+     entirely: its hypothetical size is zero, so it always receives exactly
+     "column height minus the topbar and nav strip's own height" regardless of
+     what its grid rows measure inside, and neither the topbar nor main can
+     ever move, or squash, because of what the doctor types (verified:
+     composer-stable-editor.spec.ts, laptop 1366x768, editor height no longer
+     shifts after typing; topbar height constant across the composer and
+     progress screens at every width this unit tested). */
+  .uz-app:has([data-screen="input"]) main.rg-main,
+  .uz-app:has([data-screen="progress"]) main.rg-main {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr);
+    flex: 1 1 0%;
+    min-height: 0;
+    height: auto;
+    overflow: hidden;
+    padding-top: 0.35rem;
+    padding-bottom: 0.5rem;
+  }
+  .uz-app main:has([data-screen="input"]) > div,
+  .uz-app main:has([data-screen="progress"]) > div {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr);
+    min-height: 0;
+  }
+  .uz-app main:has([data-screen="input"]) > .uz-route-head,
+  .uz-app main:has([data-screen="progress"]) > .uz-route-head,
+  /* THE PLAN SCREEN CARRIES THE SAME REDUNDANT HEADER, AND HIDING IT ONLY FOR
+     THE OTHER TWO SCREENS IS WHAT CAUSED THE MOUNT-TIME JUMP.
+     The loading placeholder that precedes all three screens now carries
+     data-screen="progress" so this shell is already settled before the real
+     screen mounts (see doctor-plan-review-gate.tsx). A job that resolves to a
+     ready plan swaps that placeholder for PlanWorkspace (data-screen="plan"),
+     which was NOT in this selector, so the route head used to reappear at
+     exactly that swap — the one transition this fix could have introduced
+     that did not exist before. The plan document supplies its own header (the
+     patient band plus the topline, see ONE TOP HEADER below), so the generic
+     route head is redundant there exactly as it is on input and progress, and
+     including it here keeps loading -> progress and loading -> plan on the
+     same, unchanging header state throughout. */
+  .uz-app main:has([data-screen="plan"]) > .uz-route-head { display: none; }
+  .uz-app [data-screen="input"], .uz-app [data-screen="progress"] { min-height: 0; }
+  /* THE STAGE ITSELF IS THE ONE SCROLLER, NOT A SECOND ONE NESTED INSIDE IT.
+     `overflow: hidden` here clipped the outcome's own "Back to the case"
+     action outright rather than making it reachable: measured live, that
+     control sat at identical, unreachable coordinates on base and HEAD at
+     every desktop size down to 1366x768, for both a held and a failed run —
+     not only at zoom (root SR-RG-CSS, DD-9.2-a). The stage's own three
+     phases plus a stopped/failed outcome's head, reason and detail is
+     sometimes taller than the frame the shell gives it, and a screen that
+     cannot scroll at all when that happens is worse than one that scrolls
+     once, in one place. `.rg-outcome-detail`'s own `overflow: auto` (below)
+     is removed in the same change: it existed to protect the frame from a
+     long held-job detail while the frame itself could not move, which is no
+     longer true now that the frame is the scroller — two nested vertical
+     scrollers for the same content was the nested-scroller defect this unit
+     also owes the rail (DD-22-r03), and screen 2 does not get a second one
+     either. */
+  .uz-app .rg-stage[data-screen="progress"] { overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; }
+}
+/* Input: the band, then a row that fills the rest. */
+.uz-app .rg-page[data-screen="input"] { grid-template-rows: auto minmax(0, 1fr); }
+/* Progress: the stage fills the height it is given. */
+.uz-app .rg-page[data-screen="progress"] { grid-template-rows: minmax(0, 1fr); }
+.uz-app .rg-page[data-screen="progress"] > .rg-stage { min-height: 0; }
+/* The held-job clinical detail used to carry its own inner scroller while the
+   stage around it could not move at all, which is what clipped "Back to the
+   case" off the screen (see the stage's `overflow-y: auto` above). Now that
+   the stage itself is the one scroll owner for this screen, the detail just
+   flows as part of it -- one scroller, not two nested ones. */
+.uz-app .rg-outcome { min-height: 0; }
+
+/* ---------- type scale ---------- */
+.uz-app .rg-display { font-size: 1.75rem; line-height: 2.125rem; font-weight: 600; letter-spacing: -0.02em; margin: 0; }
+.uz-app .rg-title { font-size: 1.25rem; line-height: 1.75rem; font-weight: 600; letter-spacing: -0.01em; margin: 0; }
+.uz-app .rg-subtitle { font-size: 1rem; line-height: 1.5rem; font-weight: 600; margin: 0; }
+.uz-app .rg-body { font-size: 0.9375rem; line-height: 1.5rem; margin: 0; }
+.uz-app .rg-body-s { font-size: 0.875rem; line-height: 1.375rem; margin: 0; }
+.uz-app .rg-label { font-size: 0.8125rem; line-height: 1.125rem; font-weight: 500; color: var(--rg-muted); margin: 0; }
+.uz-app .rg-eyebrow { font-size: 0.75rem; line-height: 1rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--rg-muted); margin: 0; }
+.uz-app .rg-numeral { font-size: 1.5rem; line-height: 1.75rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.uz-app .rg-wrap { overflow-wrap: anywhere; }
+
+/* ---------- surfaces ---------- */
+.uz-app .rg-panel { background: var(--rg-surface); border: 1px solid var(--rg-line); border-radius: var(--radius-lg); box-shadow: var(--shadow-xs); }
+.uz-app .rg-panel-pad { padding: var(--rg-s4) var(--rg-s5); }
+.uz-app .rg-divider { height: 1px; background: var(--rg-line); border: 0; margin: 0; }
+.uz-app .rg-section { display: grid; gap: var(--rg-s4); min-width: 0; }
+.uz-app .rg-section + .rg-section { padding-top: var(--rg-s4); border-top: 1px solid var(--rg-line); }
+
+/* ---------- controls ---------- */
+.uz-app .rg-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--rg-s2);
+  min-height: 40px; padding: 0 var(--rg-s4); border-radius: var(--radius-md);
+  font: inherit; font-size: 0.875rem; font-weight: 600; line-height: 1.25; text-decoration: none;
+  border: 1px solid transparent; cursor: pointer;
+  transition: background-color var(--rg-t-control) var(--rg-ease), border-color var(--rg-t-control) var(--rg-ease), transform var(--rg-t-control) var(--rg-ease), box-shadow var(--rg-t-control) var(--rg-ease);
+}
+.uz-app .rg-btn:focus-visible { outline: none; box-shadow: var(--rg-focus); }
+.uz-app .rg-btn:active { transform: translateY(1px); }
+.uz-app .rg-btn-primary { background: var(--rg-brand); color: var(--rg-on-brand); }
+.uz-app .rg-btn-primary:hover { background: hsl(var(--uz-primary-hover)); }
+.uz-app .rg-btn-primary:disabled { background: transparent; color: var(--rg-muted); border-color: var(--rg-line-strong); cursor: not-allowed; }
+.uz-app .rg-btn-secondary { background: var(--rg-surface); color: var(--rg-ink); border-color: var(--rg-line-strong); }
+.uz-app .rg-btn-secondary:hover { background: hsl(var(--uz-surface-2)); }
+.uz-app .rg-btn-ghost { background: transparent; color: hsl(var(--uz-primary-soft-foreground)); }
+.uz-app .rg-btn-ghost:hover { background: var(--rg-surface-2); }
+.uz-app .rg-btn-lg { min-height: 44px; padding: 0 var(--rg-s5); font-size: 0.9375rem; width: 100%; }
+.uz-app .rg-btn-sm { min-height: 32px; padding: 0 var(--rg-s3); font-size: 0.8125rem; }
+/* A consequential clinical action: brand fill, a heavier face, an inner keyline. */
+.uz-app .rg-btn-consequential { min-height: 44px; font-size: 0.9375rem; font-weight: 700; letter-spacing: 0.005em; box-shadow: inset 0 0 0 1px hsl(var(--uz-on-brand) / 0.18), var(--rg-elev-1); }
+.uz-app .rg-btn-consequential:disabled { box-shadow: none; }
+.uz-app .rg-btn-danger { background: var(--rg-surface); color: hsl(var(--uz-danger-soft-foreground)); border-color: hsl(var(--uz-danger) / 0.45); }
+.uz-app .rg-btn-danger:hover { background: hsl(var(--uz-danger-soft)); }
+
+.uz-app .rg-field { display: grid; gap: var(--rg-s1); min-width: 0; }
+.uz-app .rg-field > label, .uz-app .rg-field > .rg-label { font-size: 0.8125rem; font-weight: 500; color: var(--rg-muted); }
+.uz-app input.rg-input.rg-input, .uz-app select.rg-select.rg-select, .uz-app textarea.rg-textarea.rg-textarea {
+  width: 100%; min-height: 40px; padding: 0 var(--rg-s3);
+  border: 1px solid var(--rg-line-input); border-radius: var(--radius-md); background: var(--rg-surface); color: var(--rg-ink);
+  font: inherit; font-size: 0.9375rem; transition: border-color var(--rg-t-control) var(--rg-ease), box-shadow var(--rg-t-control) var(--rg-ease);
+}
+.uz-app input.rg-input.rg-input:focus-visible, .uz-app select.rg-select.rg-select:focus-visible, .uz-app textarea.rg-textarea.rg-textarea:focus-visible { outline: none; border-color: var(--rg-brand); box-shadow: 0 0 0 4px hsl(var(--uz-ring) / 0.18); }
+/* THE EDITOR IS SIZED BY THE VIEWPORT, NOT BY ITS CONTENT. It fills the row
+   the page gives it (grid, above) and scrolls inside itself; a 5,000-word
+   case and a 100-word case occupy the same screen. `field-sizing: content`
+   with no cap made it grow with every line (323 px -> 1,978 px after forty
+   lines at 1280x673, measured live 2026-09-06), the document grew with it and
+   Chrome scrolled the page to follow the caret: the vertical jumping a doctor
+   felt while writing. Below the desktop breakpoint the page stacks and the
+   editor takes a viewport share instead. */
+/* The editor FILLS the row the page gives it. `height: auto` let the `rows`
+   attribute decide (615 px for rows=14), which made the editor panel 786 px
+   inside a 420 px row: the content then overflowed the shell and Chrome
+   scrolled it silently to follow the caret (overflow:hidden hides the
+   scrollbar, it does not stop scrolling). 100 % of a `minmax(0,1fr)` row is
+   the whole contract: the case scrolls inside the box, the box never moves. */
+.uz-app textarea.rg-textarea.rg-textarea { padding: var(--rg-s3) var(--rg-s4); line-height: 1.6; resize: none; field-sizing: fixed; height: 100%; min-height: 0; max-height: none; overflow: auto; overscroll-behavior: contain; }
+/* THE STACKED-COLUMN BREAKPOINT MUST MATCH THE NO-SCROLL SHELL'S OWN
+   CONDITION, NOT JUST ITS WIDTH HALF. The no-scroll shell (:80) applies
+   whenever (min-width:1024px) OR (min-width:768px AND max-height:640px), so a
+   1366x768 Chromebook at 150% zoom (911x512 CSS px) is IN the no-scroll
+   contract. This rule and the three below it used to read `(max-width:
+   1023px)` alone, which is true at 911px width regardless of height, so they
+   switched the editor and rail back to auto-height mobile stacking while the
+   shell above them still froze main to 100dvh with overflow:hidden. Measured
+   live at 911x512 on the deployed build: the stacked content was taller than
+   the hidden-overflow main, the textarea and Generate sat below the visible
+   area, and neither the page nor main scrolled to reach them (root
+   css:rg-no-scroll-contract). Writing out the same enumeration used by the
+   shell — narrow width, or the 768-1023 band ONLY when it is tall enough not
+   to need the no-scroll contract — keeps the two in lockstep without a CSS
+   custom-media feature this build does not have. */
+@media (max-width: 767px), (min-width: 768px) and (max-width: 1023px) and (min-height: 641px) {
+  .uz-app textarea.rg-textarea.rg-textarea { height: clamp(14rem, 45dvh, 30rem); min-height: 14rem; }
+}
+/* The readiness state line keeps one height across its states (needs input /
+   ready / acute), so the rail does not change height when typing begins. */
+.uz-app .rg-readiness .rg-stateline { min-height: 4.5rem; }
+/* At the shortest zoom-derived heights (853x480, a 1280x720 laptop at 150%)
+   the stateline's own reserved 72px was, on its own, most of what a
+   history-bearing readiness panel had left after the band and the act row.
+   52px still holds two lines of the longest state text without the rail
+   changing height between states; the checklist gets the rest. */
+@media (max-height: 640px) { .uz-app .rg-readiness .rg-stateline { min-height: 3.25rem; } }
+/* AT THE TWO SHORTEST ZOOM-DERIVED HEIGHTS EVEN 3.25rem WAS MOST OF THE
+   WHOLE READINESS PANEL ON ITS OWN. Measured live at 853x480: the panel's
+   own fixed act-row overhead (Generate + reserved blocked line + gaps +
+   padding) already left as little as 44-100px total for state + checklist
+   combined -- a 52px stateline alone consumed all of it, which is why the
+   state line itself measured clipped mid-line at this size (ROOT-TRUTH
+   review of 6d1fabf, blocking item 1). One line still holds the ready/acute/
+   needs-input headline text in every locale this screen ships; the fuller
+   two-line copy still renders, it now simply scrolls inside the stateline's
+   own box (below) rather than reserving room it does not have. */
+@media (max-height: 520px) { .uz-app .rg-readiness .rg-stateline { min-height: 2rem; max-height: 2.75rem; overflow: auto; } }
+
+/* ---------- tones ---------- */
+.uz-app .rg-tone-neutral { --tone-bg: hsl(var(--uz-surface-2)); --tone-fg: var(--rg-ink); --tone-bar: var(--rg-line-strong); }
+.uz-app .rg-tone-ready { --tone-bg: hsl(var(--uz-success-soft)); --tone-fg: hsl(var(--uz-success-soft-foreground)); --tone-bar: hsl(var(--uz-success)); }
+.uz-app .rg-tone-attention { --tone-bg: hsl(var(--uz-warning-soft)); --tone-fg: hsl(var(--uz-warning-soft-foreground)); --tone-bar: hsl(var(--uz-warning)); }
+.uz-app .rg-tone-hold { --tone-bg: hsl(var(--uz-caution-soft)); --tone-fg: hsl(var(--uz-caution-soft-foreground)); --tone-bar: hsl(var(--uz-caution)); }
+.uz-app .rg-tone-danger { --tone-bg: hsl(var(--uz-danger-soft)); --tone-fg: hsl(var(--uz-danger-soft-foreground)); --tone-bar: hsl(var(--uz-danger)); }
+.uz-app .rg-tone-brand { --tone-bg: var(--rg-surface-2); --tone-fg: hsl(var(--uz-primary-soft-foreground)); --tone-bar: var(--rg-brand); }
+.uz-app .rg-stateline {
+  display: flex; align-items: flex-start; gap: var(--rg-s3); padding: var(--rg-s3) var(--rg-s4);
+  border-radius: var(--radius-md); background: var(--tone-bg); color: var(--tone-fg);
+  border-inline-start: 3px solid var(--tone-bar); font-size: 0.875rem; line-height: 1.375rem;
+}
+.uz-app .rg-stateline strong { display: block; font-weight: 600; }
+/* Reserve the longest readiness message without painting a second, stale state. */
+.uz-app .rg-reserve { visibility: hidden; pointer-events: none; }
+.uz-app .rg-readiness .rg-stateline { display: grid; grid-template-columns: minmax(0, 1fr); }
+.uz-app .rg-readiness .rg-stateline > div { grid-area: 1 / 1; }
+.uz-app .rg-pill { display: inline-flex; align-items: center; gap: 6px; min-height: 24px; padding: 0 10px; border-radius: 999px; background: var(--tone-bg); color: var(--tone-fg); font-size: 0.75rem; font-weight: 600; white-space: nowrap; }
+.uz-app .rg-pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--tone-bar); }
+/* Safety content: the red rail is reserved for stop / contraindication / red flag. */
+.uz-app .rg-safety { padding: var(--rg-s3) var(--rg-s4); border-radius: var(--radius-md); background: hsl(var(--uz-danger-soft)); color: hsl(var(--uz-danger-soft-foreground)); border-inline-start: 3px solid hsl(var(--uz-danger)); font-size: 0.875rem; line-height: 1.375rem; }
+.uz-app .rg-safety b { font-weight: 700; }
+
+/* ---------- patient band (Screen 1 and 3, once) ---------- */
+.uz-app .rg-band {
+  /* One column: identity, then the fields, then the record chips. A second
+     column of fields sat under the floating top bar at office width.
+     THE FIELDS COLUMN SHARES THE BAND'S WIDTH, IT DOES NOT SIT AT ITS OWN
+     CONTENT SIZE. `auto` here sized this column to whatever its 3 fields
+     asked for below (:266's fixed 12rem cap), so the identity side absorbed
+     leftover space instead of the truncated side gaining any of it. 2fr
+     against the identity's 1fr matches the composition the design review
+     asked for (identity narrower, the request facts wider) at every desktop
+     width from 1366 to 1920, root css:band-field-cap. */
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--rg-s3) var(--rg-s5); align-items: center;
+  padding: var(--rg-s4) var(--rg-s5); border-radius: var(--radius-xl);
+  background: var(--rg-surface-2); border: 1px solid hsl(var(--uz-primary) / 0.16);
+}
+.uz-app .rg-band-id { display: flex; align-items: center; gap: var(--rg-s4); min-width: 0; }
+.uz-app .rg-avatar { flex: none; width: 40px; height: 40px; border-radius: var(--radius-lg); display: grid; place-items: center; background: var(--rg-brand); color: var(--rg-on-brand); font-weight: 700; font-size: 1rem; letter-spacing: 0.02em; }
+.uz-app .rg-band-text { display: grid; gap: 2px; min-width: 0; }
+.uz-app .rg-band-name { font-size: 1.125rem; line-height: 1.5rem; font-weight: 600; letter-spacing: -0.01em; }
+.uz-app .rg-band-meta { display: flex; flex-wrap: wrap; gap: var(--rg-s2) var(--rg-s4); color: var(--rg-muted); font-size: 0.875rem; }
+.uz-app .rg-band-meta b { color: var(--rg-ink); font-weight: 600; }
+/* THE 12rem CAP TRUNCATED THE IDENTIFIER THE COLUMN EXISTS TO SHOW.
+   `minmax(8.5rem, 12rem)` capped every field at 192px regardless of how much
+   room the (now wider, see :253) fields column actually has, so "Alex Morgan
+   · ID 190" read as "Alex Morgan · ID 19" at both 1366 and 1920 — the cap
+   binds long before the viewport does. `1fr` lets each of the 3 fields fill
+   its equal share of the column the band now gives it; the 8.5rem floor is
+   kept so a field never gets narrower than its own label at the 768-1023
+   width band below. Root css:band-field-cap, fe/app/rehab-generation.css:249. */
+.uz-app .rg-band-fields { display: grid; grid-template-columns: repeat(3, minmax(8.5rem, 1fr)); gap: var(--rg-s3); min-width: 0; }
+.uz-app .rg-band-fields .rg-field { min-width: 0; }
+/* THE BAND IS THE REAL BUDGET THIEF AT SHORT HEIGHTS, NOT THE RAIL ITSELF.
+   `.rg-input-grid` (editor + rail) gets whatever the page has left after the
+   band, so every px the band saves here is a px the readiness panel and the
+   editor's textarea floor both get back -- measured live, the band alone was
+   150-207px of a 512px viewport (ROOT-TRUTH review of 6e69676's own fix
+   direction). The eyebrow ("Rehabilitation case for") and the three field
+   labels are both already said by the section's own heading and by each
+   input's own placeholder/native semantics (the label stays in the
+   accessibility tree via the visually-hidden pattern below, not removed),
+   so hiding them costs no information a doctor or a screen reader needs at
+   this height, and returns two whole text lines to the row that constrains
+   the whole screen below it. */
+@media (max-height: 640px) {
+  .uz-app .rg-band .rg-eyebrow { display: none; }
+  /* KEEP THE LABEL VISIBLE. The removed clip-rect rule hid these labels from
+     sighted users entirely (visually-hidden, not just compact), on the
+     mistaken premise that a native select's placeholder already says the
+     same thing -- a <select> has no placeholder, so at this height the sex
+     field showed only its current value ("Unknown" / "Не указан") with
+     nothing on screen naming the field, failing WCAG 3.3.2 for a clinical
+     generation input (ROOT-TRUTH review of 6d1fabf). A one-line, small-caps
+     label above the control keeps the identification sighted users need
+     while still costing far less height than the full label used above
+     640px -- the band is a budget thief at this height either way, this
+     just spends the budget on an accessible field instead of a hidden one. */
+  .uz-app .rg-band-fields label {
+    font-size: 0.625rem; line-height: 0.875rem; color: var(--rg-muted);
+    text-transform: uppercase; letter-spacing: 0.02em;
+  }
+  .uz-app .rg-band-fields .rg-field { gap: 1px; }
+  .uz-app .rg-band-fields input.rg-input.rg-input,
+  .uz-app .rg-band-fields select.rg-select.rg-select { min-height: 32px; }
+}
+/* Reserved height: the record strip renders after the chart is read, and it
+   used to push the editor down by 24 px when it landed. */
+/* Two lines reserved: at the narrowest desktop width the label and the chips
+   wrap onto a second line, and the strip renders after the chart is read - it
+   moved the editor down 66 px when it landed (measured 2026-09-06). */
+.uz-app .rg-band-chips { display: flex; flex-wrap: wrap; align-items: center; gap: var(--rg-s2); grid-column: 1 / -1; min-height: 3.5rem; align-content: center; }
+/* At the shortest zoom-derived heights the band's own reserved rows were most
+   of what little the input row had, leaving the readiness panel beneath it
+   too little to show anything at all (measured: 853x480, a 1280x720 laptop
+   at 150%, readiness panel 61px total against 80px of fixed action-row
+   overhead alone). One line of chips is still one line; the reserved slot
+   just tracks it more tightly at a height where every row costs the panel
+   below it. */
+@media (max-height: 640px) { .uz-app .rg-band-chips { min-height: 1.75rem; } .uz-app .rg-band { padding: var(--rg-s3) var(--rg-s4); } }
+@media (max-height: 520px) { .uz-app .rg-band { padding: var(--rg-s2) var(--rg-s4); } }
+.uz-app .rg-band.is-unbound { grid-template-columns: minmax(0, 1fr); }
+.uz-app .rg-band.is-unbound .rg-band-name { font-size: 1.125rem; }
+
+/* Same enumeration as the textarea above: stack below 768px, or in the
+   768-1023 band only when it is tall enough that the no-scroll shell (:80)
+   does not claim it. */
+@media (max-width: 767px), (min-width: 768px) and (max-width: 1023px) and (min-height: 641px) {
+  .uz-app .rg-band { grid-template-columns: minmax(0, 1fr); }
+  .uz-app .rg-band-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 639px) { .uz-app .rg-band-fields { grid-template-columns: minmax(0, 1fr); } }
+/* The stage takes focus when it opens so a screen reader announces it; that
+   programmatic focus must not paint the browser's black ring around the
+   whole card. Keyboard focus keeps a brand ring. */
+.uz-app .rg-stage:focus { outline: none; }
+.uz-app .rg-stage:focus-visible { outline: none; box-shadow: var(--shadow-md), 0 0 0 3px hsl(var(--uz-primary) / 0.35); }
+
+/* ---------- Screen 1 grid ---------- */
+/* The desktop composition: the clinical composer takes ~70 % and the context
+   rail ~30 % at every desktop width (it took 40 % at 1093 px before), and
+   both stretch to the row the page gives them, so the editor's height is a
+   function of the viewport. */
+/* 69 / 31 at every desktop width, so the shares hold at 1366 and at 1920
+   alike (a clamped rail gave 61 % at one width and 77 % at another). */
+/* The row is bounded, not auto: an auto row is sized by its tallest child,
+   so the editor grew the grid past the height the page gave it and the
+   content overflowed the shell (786 px of editor in a 420 px row,
+   measured 2026-09-06). */
+.uz-app .rg-input-grid { display: grid; grid-template-columns: minmax(0, 69fr) minmax(0, 31fr); grid-template-rows: minmax(0, 1fr); gap: var(--rg-s4); align-items: stretch; min-height: 0; }
+
+/* Same enumeration as the band and the textarea: this must stay in lockstep
+   with the no-scroll shell's own condition (:80), not just its width half,
+   or a short 768-1023px viewport (a 1366x768 Chromebook at 150% zoom is
+   911x512) gets the shell's fixed, hidden-overflow main AND this rule's
+   auto-height stack at once — content taller than a box that cannot scroll.
+   Root css:rg-no-scroll-contract. */
+@media (max-width: 767px), (min-width: 768px) and (max-width: 1023px) and (min-height: 641px) {
+  .uz-app .rg-input-grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; }
+}
+.uz-app .rg-editor { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: var(--rg-s3); padding: var(--rg-s4) var(--rg-s5); min-height: 0; overflow: hidden; }
+/* THE DESKTOP COMPOSITION CARRIES NO FLOOR AT ALL -- the rule above lets the
+   editor's row hand the textarea whatever is left once its own head and, for
+   a bound patient, the attachments control have taken their share, which
+   measured a 26px, one-line box at 911x512 and 853x480 with a real
+   attached-documents control in the same card (root SR-RG-CSS). A floor here
+   cannot grow the page: `.rg-editor` keeps `overflow: hidden` above, so if
+   the floor does not fit, the editor's OWN box absorbs the overflow locally
+   instead of the shell growing -- the no-scroll contract this unit exists to
+   protect stays a page-level guarantee, not a per-line one.
+
+   THE FLOOR BELONGS ON THE GRID ROW, NOT ON THE ITEM SITTING IN IT.
+   A `min-height` on the textarea ITSELF (a shape this rule used to take)
+   only changes the item's own used height; it does not touch the row track
+   the base rule above computes for it, which still resolves to whatever
+   space is left after the head and the attachments control at this height --
+   as little as ~2px at 911x512 with a real ComposerAttachments control
+   mounted. The textarea then painted 4.5rem tall from a ~2px-tall track,
+   overlapping the very next row: measured live, textarea 369-441px vs
+   `.composer-attachments` starting at 434px (a 38px overlap, the chips
+   painted over the typed text), and at 853x480 the attachments row's own box
+   fully covered the textarea's track, so `.composer-attachments` intercepted
+   every pointer event meant for the editor beneath it -- Playwright could
+   not click the textarea at all (163 retries, timeout; ROOT-TRUTH review of
+   3447327). Giving the FLOOR to the row instead means grid lays out the
+   head, then this row at its guaranteed minimum, then the attachments row
+   strictly after it -- the two can never occupy the same pixels, so
+   `.rg-editor`'s `overflow:hidden` clips the attachments row's tail instead
+   of letting it paint on top of the editor.
+
+   THIS RULE MUST COME AFTER THE BASE RULE ABOVE IN SOURCE ORDER, OR IT LOSES.
+   Both selectors are `.uz-app .rg-editor` (identical specificity); CSS
+   resolves a tie by source order, not by which media query is narrower or
+   more specific in intent. The previous round placed this override BEFORE
+   the base rule (rehab-generation.css, base commit 6e69676), so the later,
+   unconditional base rule always won regardless of viewport height --
+   verified by reading the COMPUTED style live on that commit: `grid-
+   template-rows` was `54px 0px 65px` at 853x480 and `54px 12.4062px 65px` at
+   911x512 in ru, never the claimed 4.5rem, and the case-history textarea (the
+   composer's main working surface) rendered as a single clipped line (26px)
+   at every locale at these two sizes (ROOT-TRUTH review of 6e69676, "FALSE
+   VERIFIED CLAIM: the row floor fix does nothing"). Placing the override
+   AFTER the base rule, as it is here, is the whole fix -- the CSS property
+   value was already correct, only its position in the cascade was not. The
+   floor is smaller at the two shortest zoom sizes (911x512, 853x480) than at
+   the rest of the max-height:640px tier: the editor's own outer box at those
+   two sizes is only 99-179px total (measured live, real ComposerAttachments
+   mounted), too little to also fit a 54px head and an attachments row inside
+   a 4.5rem floor without the attachments row being pushed out of the
+   viewport entirely (see the `.rg-editor .composer-attachments` overrides
+   below) -- 3rem still shows two lines of placeholder text. */
+@media (max-height: 640px) {
+  .uz-app .rg-editor { grid-template-rows: auto minmax(4.5rem, 1fr) auto; }
+}
+/* AT 911x512 AND 853x480, EVEN THE REDUCED 3rem FLOOR DOES NOT LEAVE ROOM
+   FOR THE ATTACHMENTS ROW UNDER THIS ROW'S OWN FIXED OVERHEAD. Measured
+   live: the editor's outer box at these two sizes is 149-210px depending on
+   locale (after the band-shrink fixes above); the head (54px), the two
+   inter-row gaps (24px) and the editor's own padding (32px) alone are 110px
+   of that before the textarea floor or the attachments row get anything --
+   at 853x480 (149px total) that leaves 39px for BOTH, less than the 3rem
+   floor by itself. `#composer-help` (a static hint whose own text never
+   changes, already covered by `aria-describedby` regardless of visibility)
+   is the cheapest thing left to give up; removing it and tightening the
+   editor's own padding and inter-row gap returns roughly 40px straight back
+   to the row that has none to spare. */
+@media (max-height: 520px) {
+  .uz-app .rg-editor { grid-template-rows: auto minmax(3rem, 1fr) auto; padding: var(--rg-s2) var(--rg-s4); gap: var(--rg-s2); }
+  .uz-app .rg-editor-head > .rg-section p { display: none; }
+}
+.uz-app .rg-editor-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--rg-s3); flex-wrap: wrap; }
+.uz-app .rg-editor-head p { color: var(--rg-muted); }
+.uz-app .rg-count { font-variant-numeric: tabular-nums; color: var(--rg-muted); font-size: 0.8125rem; white-space: nowrap; }
+/* THE HEAD MUST NEVER GAIN A SECOND FLEX LINE, AT ANY HEIGHT -- NOT ONLY
+   BELOW 640px. `.rg-count`'s text changes shape once the case crosses the
+   readiness threshold -- a fixed-width digit counter ("0/20 characters")
+   becomes a longer word-and-character count ("N words · N characters"), and
+   in ru/uz-Cyrl that string is longer still -- and that alone could push the
+   head's two flex children (the title block and the count) past a one-line
+   fit, wrapping the count onto its own row and growing `.rg-editor-head` by
+   the second line's height. Measured live at 911x512: 54px -> 86px, which
+   moved the textarea beneath it (top 369px -> 400px) purely from typing
+   (ROOT-TRUTH review of 3447327). GATING THIS ON `max-height:640px` LEFT THE
+   SAME JUMP AT TALLER VIEWPORTS WHERE THE NO-SCROLL SHELL STILL APPLIES BY
+   WIDTH ALONE (rehab-generation.css:80 matches `min-width:1024px` with no
+   height condition): measured live at 1229x691 the textarea still moved
+   369px -> 400px in ru, and Generate moved 4px at 1229x691 in all four
+   locales and at 1366x768 in ru/uz-Cyrl (ROOT-TRUTH review of 6e69676) --
+   the previous height gate simply had no effect at those sizes, so the
+   jump this rule exists to remove was still there. The head's own natural
+   height does not depend on the viewport's height, only on whether its text
+   is allowed to wrap, so the fix does not need a height condition at all: it
+   is unconditional below. Forcing one line and letting the title block
+   itself truncate keeps the head's height constant regardless of which
+   counter format is showing -- the title text is short in every locale this
+   screen ships (copy.history), so truncation is not expected to ever
+   visibly fire; it exists as the failure mode that costs nothing instead of
+   a second line that costs a jump. */
+.uz-app .rg-editor-head { flex-wrap: nowrap; }
+.uz-app .rg-editor-head > .rg-section { overflow: hidden; }
+.uz-app .rg-editor-head > .rg-section .rg-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* Forcing the ROW not to wrap was not enough on its own -- measured live,
+   the head still grew 54px -> 76px after typing (identical numbers to the
+   jump this rule exists to remove). The row itself never gained a second
+   flex line; `.rg-count`'s help sibling (`#composer-help`, a static hint
+   whose OWN text never changes) did, because `.rg-section`'s available
+   width shrank once `.rg-count` had more text to show, and that paragraph
+   was still free to wrap onto an extra line. Forcing it single-line too,
+   and capping `.rg-count` itself so its growth cannot squeeze the section
+   below a guaranteed share, removes the last route to a height that
+   depends on what the doctor has typed. */
+.uz-app .rg-editor-head > .rg-section p { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.uz-app .rg-count { max-width: 45%; overflow: hidden; text-overflow: ellipsis; }
+.uz-app .rg-hints { display: flex; flex-wrap: wrap; align-items: center; gap: var(--rg-s2); color: var(--rg-muted); font-size: 0.8125rem; }
+.uz-app .rg-hints em { font-style: normal; padding: 2px 8px; border-radius: 999px; background: hsl(var(--uz-surface-2)); color: var(--rg-ink); }
+/* Case coverage: the domains a physiatrist records, ticked off from the text.
+   Present = quiet check; missing = dash; missing and safety-critical = the
+   warning tone, never red (the text is being written, nothing is wrong yet). */
+/* 40px floor: every visible control (WCAG 2.5.5, the route-sweep gate). */
+
+/* The rail is two parts: the readiness panel, always whole and always
+   reachable (the state, the checklist and the action a doctor came for), and
+   the previous plans, which scroll inside their own box. As one column of
+   natural height it overflowed the workspace at laptop heights and the
+   Generate button was clipped off the screen. */
+/* BOTH ROWS MUST BE FLEXIBLE, OR ONE OF THEM WINS EVERY TIME.
+   `minmax(2.75rem, auto)` sized the history row to ITS OWN CONTENT first —
+   the browser resolves every non-flexible track to its max-content size
+   before handing whatever is left to the `1fr` track — so on any patient
+   with previous plans, history claimed its full natural height and readiness
+   received the remainder, which was 0 at a 768px-tall viewport (measured:
+   .rg-readiness-body clientHeight 0, scrollHeight 203, at 1366x768, and again
+   at 125% and 150% zoom). The unbound state, which renders no history panel,
+   showed the checklist fine — proof the history row was what took the
+   height. Both rows flexible with the same floor (0) lets them share
+   whatever the rail has 3:1, so readiness — the state line, the checklist and
+   Generate, "always whole and always reachable" per the panel's own design
+   intent below — keeps the larger, guaranteed share, and history shrinks and
+   scrolls inside its own box (.rg-rail-more, already overflow-y:auto) rather
+   than pushing readiness out of view.
+   Root css:composer-rail-collapse, fe/app/rehab-generation.css:301.
+
+   THE 3:1 SPLIT ONLY APPLIES WHEN THERE IS A SECOND ROW TO SPLIT WITH.
+   Reading unconditionally, this rule gave the (always-present) readiness row
+   3fr of the rail even for an unbound composer or a patient with no previous
+   plans, where `.rg-rail-more[data-rail-history]` never mounts at all — a
+   ROOT-TRUTH regression measured live: 1366x768 readiness 384px -> 321px,
+   with an empty ~100px band left under it for nothing. `:has()` reads the
+   rail's own children, so the split only exists when a history panel is
+   actually there to share the rail with; otherwise readiness is simply the
+   whole rail, exactly as the unbound state always measured fine. */
+.uz-app .rg-rail { display: grid; grid-template-rows: minmax(0, 1fr); gap: var(--rg-s3); align-self: stretch; min-width: 0; min-height: 0; }
+.uz-app .rg-rail:has([data-rail-history]) { grid-template-rows: minmax(0, 3fr) minmax(0, 1fr); }
+/* Same enumeration as the band, the textarea and the input grid: a short
+   768-1023px viewport (150% zoom of a 1366x768 laptop) stays in the
+   no-scroll shell's desktop composition rather than falling back to the
+   auto-height mobile stack the shell cannot then contain. */
+@media (max-width: 767px), (min-width: 768px) and (max-width: 1023px) and (min-height: 641px) {
+  .uz-app .rg-rail, .uz-app .rg-rail:has([data-rail-history]) { grid-template-rows: auto auto; }
+}
+
+@media (max-width: 767px), (min-width: 768px) and (max-width: 1023px) and (min-height: 641px) {
+  .uz-app .rg-rail { position: static; }
+}
+/* A 1366x768 laptop at 125-150% zoom (1093x614, 911x512) keeps the no-scroll
+   desktop composition (see :80) but hands the whole input row well under
+   300px once the band and the topbar chrome are subtracted. At that height
+   even a 3:1 split still starved the readiness panel with a history panel
+   present -- measured at 911x512 with 3 previous plans, .rg-readiness-body
+   clientHeight 0 although its content (stateline + 3 checklist items)
+   measures 203px. History is a compact, already-scrolling recap of runs the
+   doctor can also reach from Previous plans elsewhere; readiness is the one
+   thing this screen cannot work without, so it claims most of the rail at
+   this height and history keeps only enough room for its own heading. */
+@media (max-height: 640px) {
+  /* A FIXED second row, not a content-sized one. `minmax(x, auto)` is the
+     exact shape that caused the original collapse (auto resolves to full
+     max-content before the flexible track gets anything, root
+     css:composer-rail-collapse) -- a fixed 3.5rem instead cannot grow past
+     its own heading no matter how many previous plans there are, so readiness
+     keeps everything else regardless of history's content. */
+  .uz-app .rg-rail:has([data-rail-history]) { grid-template-rows: minmax(0, 1fr) 3.5rem; }
+  .uz-app .rg-readiness-act > .rg-for { display: none; }
+  /* At this height even the button (44px) plus the reserved readiness-
+     blocked slot (20px, the unconditional one-line rule below) plus their
+     gap is most of a 122px readiness panel on its own -- measured live,
+     that alone left 0px of it for the body, so EVERY checklist item
+     measured outside `.rg-readiness-body`'s clip rect regardless of the
+     rail split above (composer-rail-collapse, DD-9.1-f/g). Collapsing the
+     slot to `display:none` when empty (an earlier shape of this rule) traded
+     that for a WORSE, undeclared defect: Generate itself moved 48px down
+     the instant typing crossed the readiness threshold and the slot gained
+     text (measured live: 1093x614 y 433->481, 1024x576 395->443, 911x512
+     331->379 -- base 2b91d02 did not move Generate at 1093x614 or 1024x576
+     at all, ROOT-TRUTH review of 3447327). The "no vertical jumping"
+     contract this unit exists to hold does not get to trade one jump for
+     another; the single-line, fixed-height reserved slot below (unconditional,
+     not only at this tier) already stays constant whether the slot is empty
+     or not, so nothing further is needed here. */
+}
+/* AT THE TWO SHORTEST ZOOM-DERIVED HEIGHTS (911x512, 853x480 -- a 1366x768
+   or 1280x720 laptop at 150%), EVEN A FIXED 3.5rem HISTORY ROW STARVES THE
+   MANDATORY CONTENT. Measured live with this file's own history fixture
+   (3 previous plans): the rail's own outer height at these two sizes is
+   only 99-179px total depending on locale (how much the band above it
+   wraps to). Reserving 3.5rem (56px) plus a row gap for history out of that
+   leaves as little as 31-111px for the ENTIRE readiness panel, and the
+   panel's own fixed act-row overhead (Generate, the reserved blocked line,
+   two gaps and the panel's own padding) is already ~90-110px on its own --
+   there is nothing left to also guarantee the readiness body a floor.
+   History is a compact, already-scrolling recap the doctor can also reach
+   from Previous plans elsewhere in the app (see the rail-more comment
+   below); readiness -- the state, the checklist and Generate -- is the one
+   thing this screen cannot work without and DD-9.1-f/g name as mandatory at
+   every viewport. At this height it gets the whole rail and history is
+   hidden rather than rendered too small to read; the "Previous plans"
+   heading assertion in this unit's own barrier is scoped to the eight
+   viewports where the panel still has room for both (see
+   newplan-viewport-zoom-contract.spec.ts). */
+@media (max-height: 520px) {
+  .uz-app .rg-rail:has([data-rail-history]) { grid-template-rows: minmax(0, 1fr); }
+}
+/* THE ATTACHMENT ROW IS STYLED BY THE OLDER, SHARED `.composer-attachments`
+   FAMILY IN uzcure-theme.css (frozen for this unit -- see AGENTS/PROCESS),
+   whose own `@media (min-width:960px) and (max-height:700px)` tier sizes
+   the upload buttons at 2.375rem (38px) with margin/gap on top -- sized for
+   the OLDER composer-stable-form layout, not this screen's much tighter
+   editor column. Measured live at 853x480: the attachments row bottom sat
+   at 516-523px, past both the editor's own bottom edge (472px, clipped by
+   `.rg-editor`'s `overflow:hidden`) and the 480px viewport itself in every
+   locale (ROOT-TRUTH review of 6e69676, "CLIPPED CONTROLS AT 853x480").
+   `.uz-app .rg-editor .composer-attachments` is three classes against the
+   frozen file's two, so it wins on specificity regardless of import order,
+   letting this unit compact the row where it actually needs to be
+   compact without touching the frozen file. */
+@media (max-height: 640px) {
+  .uz-app .rg-editor .composer-attachments { margin-top: 0.25rem; padding-top: 0.25rem; gap: 0.25rem; }
+  .uz-app .rg-editor .composer-upload-row .dashboard-secondary {
+    min-height: 32px; padding-inline: 0.5rem; font-size: 0.75rem;
+  }
+}
+/* The action is pinned; what the case still needs scrolls above it when the
+   screen is short. The panel measured 446 px inside a 420 px rail at
+   1366x768 and 409 px at 1280x646@1.5, and the overflow reached the shell. */
+.uz-app .rg-readiness { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: var(--rg-s3); padding: var(--rg-s4); min-height: 0; overflow: hidden; }
+/* This has to come after the base rule above, or the cascade's later,
+   unconditional declaration (equal specificity, later source order) wins
+   over the media-scoped one regardless of the query matching -- the same
+   ordering trap the padding override fell into once already. */
+@media (max-height: 640px) { .uz-app .rg-readiness { padding: var(--rg-s3); } }
+/* THE BODY'S OWN FLOOR WAS 0, THE SAME BUG THE EDITOR'S TEXTAREA ROW HAD.
+   `minmax(0,1fr)` (the base rule above) gives the body row a floor of
+   ZERO, so whenever the readiness panel's total height (set externally by
+   the rail's own grid, not by this panel's content) is less than the
+   `auto` act row's natural height (the Generate button, the reserved
+   generate-blocked line and the gaps between them -- a fixed ~72-100px that
+   grid resolves BEFORE handing anything to the flexible track), grid gives
+   the act row everything and the body row the zero its floor allows, in
+   EVERY locale, not only the three the previous review happened to name --
+   measured live on 6e69676 at 911x512, `.rg-readiness-body` was 0px in en,
+   ru, uz and uz-Cyrl alike (the previous round's "en gets 24px" was this
+   panel's height on a DIFFERENT, less crowded content mix; with a
+   history-bearing patient and this file's own fixture it collapses in all
+   four). A real floor here, exactly like the editor's textarea row two
+   sections above, guarantees the state line plus at least part of the
+   checklist stays on screen instead of disappearing outright; the body's
+   own `overflow:auto` (below) makes any remaining checklist items
+   reachable by scrolling this box specifically, never the page. */
+@media (max-height: 640px) {
+  .uz-app .rg-readiness { grid-template-rows: minmax(2.75rem, 1fr) auto; }
+}
+.uz-app .rg-readiness-body { display: grid; gap: var(--rg-s3); align-content: start; min-height: 0; overflow: auto; overscroll-behavior: contain; }
+.uz-app .rg-readiness-act { display: grid; gap: var(--rg-s2); align-content: end; }
+/* The reason Generate is unavailable appears and disappears as the case
+   becomes ready; its slot is reserved so the rail keeps one height even as
+   the doctor types past the readiness threshold.
+
+   THE OTHER MESSAGE SLOTS ARE NOT COUPLED TO TYPING, AND RESERVING THEIR
+   HEIGHT ANYWAY WAS PURE WASTE. `#composer-message` (submission status /
+   the unconfirmed-record notice) and the draft-restored notice change on a
+   discrete action, not per keystroke, so nothing about the "no jump while
+   typing" contract needs their box held open while they carry no text. Two
+   of them stacked and always reserved cost the readiness panel roughly
+   72-100px it never used at the exact viewports where the checklist was
+   measured collapsing (composer-rail-collapse, DD-9.1-f/g) — this is that
+   space, freed for the content the panel exists to show. `:empty` re-opens
+   automatically, in the same paint as the content it is keyed on, the
+   moment either message has something to say. */
+.uz-app .rg-readiness-act > .rg-message:empty { display: none; }
+/* A FLOOR IS NOT A CAP: `min-height:2.25rem` STILL LET THE REAL TEXT GROW
+   TALLER THAN THE RESERVED SLOT, WHICH IS ITS OWN JUMP. Measured live at
+   1366x768 in ru: with `min-height` alone, the non-empty blocked message
+   ("Добавьте не менее 20 символов истории болезни.") rendered 40px tall at
+   the rail's ~380-420px width, 4px past the 36px floor; once the case
+   crossed the readiness threshold the message emptied and the box shrank
+   back to the 36px floor. `.rg-readiness-act` gives its two rows (the
+   readiness body above and this act block) EXACTLY the panel's fixed total
+   height (the panel's own height comes from the rail's grid, not from this
+   block's content), so a 4px change in the ACT block's own natural height
+   is a 4px change in how much of that fixed total the body above gets --
+   which moved Generate's own y by that same 4px (ROOT-TRUTH review of
+   6e69676: "Generate moved 4px at 1229x691 in all four locales and at
+   1366x768 in ru/uz-Cyrl"), even outside the max-height:640px tier where
+   the OTHER jump fixes in this file apply. Capping this message to one
+   line with ellipsis, the same technique already used for it at short
+   heights, makes its box a fixed height in every state and at every
+   viewport, not only the short ones -- the underlying text is unabridged
+   in the accessibility tree via `aria-describedby` regardless. */
+.uz-app .rg-readiness-act > #composer-generate-blocked {
+  display: block; min-height: 1.25rem; max-height: 1.25rem;
+  overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+}
+/* Previous plans: a compact section of the same panel, folded by default,
+   the last three when open (an unbounded list made the rail taller than the
+   viewport for any patient with a history). */
+/* The history scrolls DOWN, never sideways: at 1093 px in Uzbek Cyrillic a
+   long plan title made the list scroll horizontally (production regression,
+   2026-09-07). Titles wrap instead. */
+.uz-app .rg-rail-more { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: var(--rg-s2); min-width: 0; min-height: 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; }
+/* MUST COME AFTER THE BASE RULE ABOVE, OR IT LOSES -- the exact ordering
+   trap this file has already fallen into twice (the editor's textarea row
+   floor and the readiness padding override, both noted elsewhere in this
+   file). `display:none` at max-height:520px (see the comment near this
+   tier's other rules, above `.rg-editor .composer-attachments`) was placed
+   BEFORE this unconditional rule in an earlier draft of this same fix, so
+   the later, unconditional `display:grid` always won regardless of height
+   -- verified live: the "Previous plans" heading stayed visible at 853x480
+   and 911x512 even though the CSS intent was to hide it, which is what let
+   this unit's own barrier catch it (`toBeHidden()` failing with "unexpected
+   value visible"). */
+@media (max-height: 520px) {
+  .uz-app .rg-rail-more { display: none; }
+}
+.uz-app .rg-rail-more .rg-history, .uz-app .rg-rail-more .rg-history li { min-width: 0; overflow-wrap: anywhere; }
+.uz-app .rg-rail-more-h { display: flex; align-items: center; justify-content: space-between; gap: var(--rg-s2); }
+.uz-app .rg-checklist { display: grid; gap: var(--rg-s1); margin: 0; padding: 0; list-style: none; }
+.uz-app .rg-checklist li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: var(--rg-s3); align-items: start; font-size: 0.875rem; line-height: 1.375rem; }
+.uz-app .rg-checklist li span:first-child { display: grid; place-items: center; width: 20px; height: 20px; margin-top: 1px; border-radius: 50%; font-size: 0.75rem; font-weight: 700; }
+.uz-app .rg-checklist li[data-ready="true"] span:first-child { background: hsl(var(--uz-success-soft)); color: hsl(var(--uz-success-soft-foreground)); }
+.uz-app .rg-checklist li[data-ready="false"] span:first-child { background: hsl(var(--uz-surface-3)); color: var(--rg-ink); }
+.uz-app .rg-checklist li[data-ready="optional"] span:first-child { background: hsl(var(--uz-surface-3)); color: var(--rg-muted); }
+.uz-app .rg-checklist small { display: block; color: var(--rg-muted); font-size: 0.8125rem; }
+/* THE VERTICAL LIST WAS THE OTHER HALF OF THE READINESS-BODY COLLAPSE.
+   Even with a non-zero body floor (see the .rg-readiness media rule above),
+   three vertical list rows at 0.875rem/1.375rem line-height plus their own
+   descriptive `small` line each cost roughly 150-200px -- far more than the
+   40-180px the body actually has at 1229x691 and below (ROOT-TRUTH review
+   of 6d1fabf: 0/3 items inside the clip rect at 1229x691, 1024x576, 911x512
+   and 853x480; 1/3 at 1093x614; 2/3 even at 1366x768). Folding the same
+   three items into a wrapping row of compact pills -- icon + short label,
+   the descriptive sentence dropped from the visual list but still read by
+   assistive tech via each item's own accessible name/aria-describedby --
+   turns "three ~50-65px rows" into "one or two ~24px rows", which is what
+   actually lets the state line, all three items and Generate coexist inside
+   the body's own clip rect at every mandated viewport, not only above
+   1440x900. */
+@media (max-height: 640px) {
+  .uz-app .rg-checklist { display: flex; flex-wrap: wrap; gap: var(--rg-s1); }
+  .uz-app .rg-checklist li {
+    display: flex; align-items: center; gap: 4px; width: auto;
+    padding: 3px 8px 3px 4px; border-radius: 999px; font-size: 0.75rem; line-height: 1rem;
+    background: hsl(var(--uz-surface-2));
+  }
+  .uz-app .rg-checklist li span:first-child { width: 14px; height: 14px; font-size: 0.5625rem; margin-top: 0; }
+  .uz-app .rg-checklist small { display: none; }
+}
+.uz-app .rg-for { color: var(--rg-muted); font-size: 0.8125rem; text-align: center; }
+.uz-app .rg-for b { color: var(--rg-ink); }
+.uz-app .rg-steps { display: grid; gap: var(--rg-s2); margin: 0; padding: 0; list-style: none; counter-reset: rg; }
+.uz-app .rg-steps li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: var(--rg-s3); align-items: baseline; font-size: 0.8125rem; line-height: 1.25rem; color: var(--rg-muted); }
+.uz-app .rg-steps li b { color: var(--rg-ink); font-weight: 600; }
+.uz-app .rg-steps li::before { counter-increment: rg; content: "0" counter(rg); font-variant-numeric: tabular-nums; font-weight: 700; color: hsl(var(--uz-primary-soft-foreground)); }
+.uz-app .rg-history { display: grid; gap: var(--rg-s2); margin: 0; padding: 0; list-style: none; }
+.uz-app .rg-history li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--rg-s1) var(--rg-s3); align-items: center; padding: var(--rg-s2) 0; border-top: 1px solid var(--rg-line); font-size: 0.8125rem; }
+.uz-app .rg-history li:first-child { border-top: 0; padding-top: 0; }
+.uz-app .rg-history time { color: var(--rg-muted); font-size: 0.8125rem; font-variant-numeric: tabular-nums; }
+.uz-app .rg-history p { grid-column: 1 / -1; margin: 0; color: var(--rg-muted); font-size: 0.8125rem; line-height: 1.25rem; }
+.uz-app .rg-message { min-height: 1.25rem; margin: 0; font-size: 0.8125rem; line-height: 1.25rem; color: var(--rg-muted); }
+.uz-app .rg-message[role="alert"] { color: hsl(var(--uz-danger-soft-foreground)); }
+
+/* ---------- Screen 2: the generation stage ---------- */
+.uz-app .rg-stage { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--rg-s4); padding: var(--rg-s5) var(--rg-s6); border-radius: var(--radius-xl); background: linear-gradient(180deg, hsl(var(--uz-primary-soft)) 0%, var(--rg-surface) 62%); border: 1px solid hsl(var(--uz-primary) / 0.16); box-shadow: var(--shadow-md); }
+
+@media (max-width: 1023px) { .uz-app .rg-stage { grid-template-columns: minmax(0, 1fr); padding: var(--rg-s4); gap: var(--rg-s4); } }
+.uz-app .rg-stage-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--rg-s4); flex-wrap: wrap; grid-column: 1 / -1; }
+/* The headline slot holds two lines whatever the phase says, so a longer
+   phase name never moves the rail beneath it. */
+.uz-app .rg-stage-title { display: grid; gap: 2px; align-content: start; min-height: 5.25rem; }
+.uz-app .rg-stage-actions { display: flex; gap: var(--rg-s2); flex-wrap: wrap; }
+/* The three-stage semantic rail: three equal columns, one height in every
+   state. The active phase is said with the glyph and colour, never with a
+   larger type size (a larger name re-wrapped the row and moved the page). */
+.uz-app .rg-timeline { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--rg-s4); margin: 0; padding: 0; list-style: none; position: relative; max-width: none; }
+.uz-app .rg-phase { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 0 var(--rg-s3); position: relative; padding: var(--rg-s3); border-radius: var(--radius-lg); border: 1px solid transparent; transition: border-color var(--rg-t-phase) var(--rg-ease), background-color var(--rg-t-phase) var(--rg-ease); }
+.uz-app .rg-phase[data-state="active"] { border-color: hsl(var(--uz-primary) / 0.3); background: hsl(var(--uz-primary) / 0.05); }
+.uz-app .rg-phase[data-state="done"] { border-color: hsl(var(--uz-success) / 0.3); }
+.uz-app .rg-phase[data-state="stopped"] { border-color: hsl(var(--uz-caution) / 0.4); }
+.uz-app .rg-phase[data-state="failed"] { border-color: hsl(var(--uz-danger) / 0.4); }
+.uz-app .rg-glyph { position: relative; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--rg-surface); border: 2px solid var(--rg-line-strong); color: var(--rg-muted); font-weight: 700; font-size: 0.8125rem; font-variant-numeric: tabular-nums; transition: border-color var(--rg-t-phase) var(--rg-ease), background-color var(--rg-t-phase) var(--rg-ease), color var(--rg-t-phase) var(--rg-ease); }
+.uz-app .rg-phase[data-state="active"] .rg-glyph { border-color: var(--rg-brand); color: var(--rg-brand); background: var(--rg-surface); }
+.uz-app .rg-phase[data-state="active"] .rg-glyph::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; border: 2px solid hsl(var(--uz-primary) / 0.35); animation: rg-breathe 2.4s var(--rg-ease) infinite; }
+.uz-app .rg-phase[data-state="done"] .rg-glyph { border-color: hsl(var(--uz-success)); background: hsl(var(--uz-success)); color: hsl(var(--uz-on-solid)); }
+.uz-app .rg-phase[data-state="stopped"] .rg-glyph { border-color: hsl(var(--uz-caution)); color: hsl(var(--uz-caution-soft-foreground)); background: hsl(var(--uz-caution-soft)); }
+.uz-app .rg-phase[data-state="failed"] .rg-glyph { border-color: hsl(var(--uz-danger)); color: hsl(var(--uz-danger-soft-foreground)); background: hsl(var(--uz-danger-soft)); }
+
+@keyframes rg-breathe { 0% { transform: scale(0.92); opacity: 0.9; } 50% { transform: scale(1.06); opacity: 0.35; } 100% { transform: scale(0.92); opacity: 0.9; } }
+
+@media (prefers-reduced-motion: reduce) { .uz-app .rg-phase[data-state="active"] .rg-glyph::after { animation: none; opacity: 0.6; } }
+.uz-app .rg-phase-body { display: grid; gap: var(--rg-s1); padding-top: 6px; min-width: 0; align-content: start; }
+.uz-app .rg-phase-name { font-size: 0.9375rem; line-height: 1.375rem; font-weight: 600; color: var(--rg-ink); }
+.uz-app .rg-phase[data-state="pending"] .rg-phase-name { color: var(--rg-muted); font-weight: 500; }
+.uz-app .rg-phase-meaning { color: var(--rg-muted); font-size: 0.8125rem; line-height: 1.25rem; }
+/* The substate slot: where the server is inside the running phase (the step
+   rail and "Step n of m"), or the one line the record earns instead
+   (stalled, unreadable, refused, cancelling, preparing). One slot, one
+   message at a time, a fixed height whatever it says. */
+.uz-app .rg-substate { display: grid; gap: var(--rg-s2); min-height: 3.5rem; align-content: start; justify-items: center; text-align: center; }
+.uz-app .rg-substate p { margin: 0; font-size: 0.875rem; line-height: 1.375rem; color: hsl(var(--uz-primary-soft-foreground)); font-weight: 500; }
+.uz-app .rg-substate .rg-steprail { width: min(100%, 20rem); }
+.uz-app .rg-substate .rg-stateline { text-align: left; }
+.uz-app .rg-phase-now { display: grid; gap: var(--rg-s2); }
+.uz-app .rg-phase-now p { margin: 0; font-size: 0.8125rem; color: hsl(var(--uz-primary-soft-foreground)); font-weight: 500; }
+.uz-app .rg-steprail { display: flex; gap: 4px; height: 6px; }
+.uz-app .rg-steprail span { flex: 1; border-radius: var(--radius-xs); background: hsl(var(--uz-primary) / 0.16); transition: background-color var(--rg-t-state) var(--rg-ease); }
+.uz-app .rg-steprail span[data-on="true"] { background: var(--rg-brand); }
+.uz-app .rg-stage-side { display: flex; gap: var(--rg-s2) var(--rg-s6); align-content: start; flex-wrap: wrap; align-items: center; min-height: 2.75rem; padding: var(--rg-s2) 0; border-top: 1px solid var(--rg-line); border-bottom: 1px solid var(--rg-line); }
+.uz-app .rg-clock { display: flex; gap: var(--rg-s2); align-items: baseline; }
+.uz-app .rg-clock .rg-numeral { font-size: 1.25rem; line-height: 1.5rem; }
+/* THE TIME EACH PHASE HAS COST, on one line beside the clock.
+   Laid out inline rather than as a stacked list on purpose: this sits in a
+   band that must not grow, because the whole progression screen is required to
+   fit the viewport with no vertical scrolling at 1366x768 and under 150% zoom,
+   where the usable height is 512 CSS pixels. Three stacked rows would spend
+   about 84 of them. */
+.uz-app .rg-times { display: flex; gap: var(--rg-s2) var(--rg-s5); margin: 0; padding: 0; list-style: none; flex-wrap: wrap; }
+.uz-app .rg-time { display: flex; gap: var(--rg-s2); align-items: baseline; font-size: 0.875rem; min-width: 0; }
+.uz-app .rg-time-name { color: var(--rg-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 22ch; }
+.uz-app .rg-time-value { font-weight: 600; font-variant-numeric: tabular-nums; color: var(--rg-muted); }
+.uz-app .rg-time[data-state="complete"] .rg-time-value { color: var(--rg-ink); }
+/* The one running phase is the only thing here that changes, so it is the only
+   thing that carries emphasis. */
+.uz-app .rg-time[data-state="running"] .rg-time-name,
+.uz-app .rg-time[data-state="running"] .rg-time-value { color: var(--rg-brand-ink, var(--rg-ink)); font-weight: 600; }
+.uz-app .rg-time[data-state="failed"] .rg-time-value { color: var(--rg-attention-ink, var(--rg-ink)); }
+.uz-app .rg-time[data-state="pending"] { opacity: 0.55; }
+
+.uz-app .rg-facts { display: flex; gap: var(--rg-s3) var(--rg-s6); margin: 0; flex-wrap: wrap; }
+.uz-app .rg-facts div { display: flex; grid-template-columns: minmax(0, 1fr) auto; gap: var(--rg-s2); font-size: 0.875rem; align-items: baseline; }
+.uz-app .rg-facts dt { color: var(--rg-muted); }
+.uz-app .rg-facts dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+.uz-app .rg-outcome { grid-column: 1; display: grid; gap: var(--rg-s3); padding: var(--rg-s4) var(--rg-s5); border-radius: var(--radius-lg); background: var(--tone-bg); color: var(--tone-fg); border-inline-start: 4px solid var(--tone-bar); animation: rg-rise var(--rg-t-phase) var(--rg-ease) both; }
+.uz-app .rg-outcome-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--rg-s4); flex-wrap: wrap; }
+.uz-app .rg-outcome-title { font-size: 1.125rem; line-height: 1.5rem; font-weight: 700; }
+.uz-app .rg-outcome-body { font-size: 0.9375rem; line-height: 1.5rem; }
+.uz-app .rg-outcome-detail { display: grid; gap: var(--rg-s3); color: var(--rg-ink); }
+.uz-app .rg-outcome-detail h4, .uz-app .rg-outcome-detail .rg-outcome-detail-h { margin: 0; font-size: 0.8125rem; font-weight: 600; color: var(--rg-muted); }
+.uz-app .rg-outcome-detail ul { margin: 0; padding-left: 1.1rem; font-size: 0.875rem; line-height: 1.375rem; }
+
+@keyframes rg-rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.uz-app .rg-badge-run { position: fixed; right: var(--rg-s6); bottom: var(--rg-s6); z-index: var(--uz-z-floating); display: inline-flex; align-items: center; gap: var(--rg-s3); padding: var(--rg-s3) var(--rg-s4); border-radius: 999px; background: var(--rg-surface); border: 1px solid var(--rg-line); box-shadow: var(--shadow-md); font: inherit; font-size: 0.875rem; cursor: pointer; }
+
+/* ---------- Screen 3 ---------- */
+/* One column and one sticky in-screen navigation at every width: Overview -
+   Phases - Exercises - Monitoring - Safety - Evidence. A 260 px side outline
+   at office width and a horizontally scrolling strip below it were two
+   compositions of the same document. The strip wraps instead of scrolling,
+   and at desktop width it leaves the floating top bar its corner. */
+.uz-app .rg-plan-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--rg-s4); align-items: start; }
+.uz-app .rg-outline { position: sticky; top: var(--uz-topbar-height); z-index: var(--uz-z-sticky-content); display: flex; align-items: center; flex-wrap: wrap; gap: var(--rg-s2) var(--rg-s4); padding: var(--rg-s2) 0; background: var(--rg-ground); overflow-anchor: none; }
+@media (min-width: 1024px) { .uz-app .rg-outline { padding-right: 17.5rem; } }
+.uz-app .rg-outline nav { display: flex; flex-wrap: nowrap; gap: var(--rg-s1); min-width: 0; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; }
+.uz-app .rg-outline > p { margin: 0; }
+/* A section opened from the navigation starts BELOW it. The navigation is
+   sticky at the top of the content area; 60 px of margin left 22 px of the
+   section under it (measured 2026-09-06), so the margin covers the strip
+   and a line of air. */
+.uz-app .plan-doc .plan-acc, .uz-app .plan-doc [id], .uz-app .plan-doc .plan-twrap { scroll-margin-top: 5.5rem; }
+.uz-app .rg-outline-link { display: flex; align-items: center; justify-content: space-between; flex: 0 0 auto; gap: var(--rg-s2); min-height: 36px; padding: 0 var(--rg-s3); border-radius: var(--radius-md); border: 0; background: transparent; color: var(--rg-ink); font: inherit; font-size: 0.875rem; text-align: left; cursor: pointer; }
+.uz-app .rg-outline-link:hover { background: hsl(var(--uz-surface-2)); }
+/* Current is said with surface and colour, never weight: a heavier label is a
+   wider label, and a wider label re-wraps the strip under the reader. */
+.uz-app .rg-outline-link[aria-current="true"] { background: hsl(var(--uz-primary-soft)); color: hsl(var(--uz-primary-soft-foreground)); box-shadow: inset 0 0 0 1px hsl(var(--uz-primary) / 0.35); }
+.uz-app .rg-outline-link .rg-count { font-size: 0.75rem; }
+.uz-app .rg-outline-link.is-danger { color: hsl(var(--uz-danger-soft-foreground)); }
+/* A COLUMN MUST BE WIDE ENOUGH TO READ A SENTENCE IN.
+   `minmax(200px, 1fr)` looks like "at least 200px" and behaves like "as many
+   200px columns as fit": at a 1293px reading column that is SIX of them, so
+   each overview card got 206px — a 34-character measure — and the reassessment
+   card's 539 characters became a 594px ribbon. Every other card in the row then
+   stretched to match it, because a grid's default `align-items` is `stretch`,
+   so three cards were mostly white space.
+   320px is about 45 characters at this size, which gives three columns here and
+   still collapses to one on a narrow screen. Measured on the deployed plan:
+   the overview strip goes 1312px to 982px and no card loses a word. */
+.uz-app .rg-overview { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); align-items: start; gap: var(--rg-s3); }
+.uz-app .rg-ov { display: grid; align-content: start; gap: var(--rg-s2); padding: var(--rg-s3) var(--rg-s4); border-radius: var(--radius-lg); background: var(--rg-surface); border: 1px solid var(--rg-line); min-width: 0; }
+.uz-app .rg-ov .rg-eyebrow { color: var(--rg-muted); }
+.uz-app .rg-ov p, .uz-app .rg-ov ul { margin: 0; font-size: 0.875rem; line-height: 1.375rem; }
+.uz-app .rg-ov ul { padding-left: 1rem; }
+.uz-app .rg-ov.is-attention { background: hsl(var(--uz-warning-soft)); border-color: hsl(var(--uz-warning) / 0.4); }
+.uz-app .rg-ov.is-danger { background: hsl(var(--uz-danger-soft)); border-color: hsl(var(--uz-danger) / 0.4); }
+.uz-app .rg-decision { position: sticky; bottom: 0; z-index: var(--uz-z-document-controls); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--rg-s3); align-items: center; min-height: 4rem; padding: var(--rg-s3) var(--rg-s5); margin-top: var(--rg-s4); border-radius: var(--radius-xl) var(--radius-xl) 0 0; background: var(--rg-surface); border: 1px solid var(--rg-line); border-bottom: 0; box-shadow: var(--shadow-md); }
+.uz-app .rg-decision p { margin: 0; font-size: 0.875rem; color: var(--rg-muted); }
+.uz-app .rg-decision-actions { display: flex; gap: var(--rg-s2); flex-wrap: wrap; justify-content: flex-end; }
+
+@media (max-width: 767px) { .uz-app .rg-decision { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- Screen 3: prescription rows ---------- */
+.uz-app .plan-doc .plan-etbl { min-width: 0; width: 100%; table-layout: auto; }
+.uz-app .plan-doc .plan-etbl th, .uz-app .plan-doc .plan-etbl td { white-space: normal; overflow-wrap: anywhere; vertical-align: top; }
+.uz-app .plan-doc .plan-phase-dur { white-space: normal; }
+.uz-app .plan-ex-howto { margin: var(--rg-s1) 0 0; font-size: 0.875rem; line-height: 1.375rem; color: var(--rg-ink); font-weight: 400; max-width: 46ch; }
+/* Dose fields the server says are missing or inherited, under the dose. */
+.uz-app .plan-ex-fitt, .uz-app .plan-ex-na { display: grid; gap: 2px; margin: var(--rg-s2) 0 0; padding: 0; list-style: none; font-size: 0.8125rem; line-height: 1.25rem; }
+.uz-app .plan-ex-fitt li, .uz-app .plan-ex-na li { display: flex; flex-wrap: wrap; align-items: center; gap: var(--rg-s2); color: var(--rg-muted); }
+.uz-app .plan-ex-fitt-label { font-weight: 600; }
+.uz-app .plan-ex-fitt-label::after { content: ":"; }
+.uz-app .plan-ex-fitt li[data-state="missing"] { color: hsl(var(--uz-warning-soft-foreground)); }
+.uz-app .plan-ex-fitt-add { min-height: 1.75rem; padding: 0 var(--rg-s2); border: 1px solid currentColor; border-radius: var(--radius-md); background: transparent; color: inherit; font: inherit; font-size: 0.75rem; font-weight: 600; cursor: pointer; }
+.uz-app .plan-ex-fitt-add:hover { background: hsl(var(--uz-warning-soft)); }
+.uz-app .plan-ex-doseform input::placeholder { color: var(--rg-muted); font-size: 0.75rem; }
+
+/* A safety finding with its decision beneath it. */
+.uz-app .plan-finding { display: grid; gap: var(--rg-s2); min-width: 0; }
+.uz-app .plan-finding-subject { overflow-wrap: anywhere; color: var(--rg-ink); }
+.uz-app .plan-finding-decide { display: flex; flex-wrap: wrap; align-items: center; gap: var(--rg-s2) var(--rg-s3); margin: 0; padding: var(--rg-s2) 0 0; border: 0; }
+.uz-app .plan-finding-decide label { display: inline-flex; align-items: center; gap: 6px; min-height: 2.25rem; padding: 0 var(--rg-s3); border: 1px solid var(--rg-line); border-radius: var(--radius-md); font-size: 0.8125rem; cursor: pointer; }
+.uz-app .plan-finding-decide label:has(input:checked) { border-color: hsl(var(--uz-primary)); background: hsl(var(--uz-primary-soft)); }
+.uz-app .plan-finding-decide label:has(input[value="stopped"]:checked) { border-color: hsl(var(--uz-danger)); background: hsl(var(--uz-danger-soft)); }
+.uz-app .plan-finding-note { flex: 1 1 14rem; min-height: 2.25rem; padding: 0 var(--rg-s2); border: 1px solid var(--rg-line-input); border-radius: var(--radius-md); font: inherit; font-size: 0.8125rem; background: var(--rg-surface); }
+.uz-app .plan-finding-stop { flex-basis: 100%; margin: 0; font-size: 0.8125rem; color: hsl(var(--uz-danger-soft-foreground)); }
+.uz-app .plan-clist li[data-disposition="pending"] .plan-xk { background: hsl(var(--uz-warning-soft)); color: hsl(var(--uz-warning-soft-foreground)); }
+
+.uz-app .plan-verif { grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
+
+.uz-app .plan-ex-setup { display: grid; gap: 2px; margin: var(--rg-s2) 0 0; font-size: 0.8125rem; line-height: 1.25rem; }
+.uz-app .plan-ex-setup div { display: flex; gap: var(--rg-s2); flex-wrap: wrap; }
+.uz-app .plan-ex-setup dt { color: var(--rg-muted); }
+.uz-app .plan-ex-setup dt::after { content: ":"; }
+.uz-app .plan-ex-setup dd { margin: 0; font-weight: 600; }
+.uz-app .plan-ex-setup .is-stop dd { color: hsl(var(--uz-danger-soft-foreground)); }
+/* The plan header is one compact block: identity, state, actions. It measured
+   368 px at 1366x657 - more than half the viewport before a word of the plan. */
+.uz-app .plan-doc .rg-band { margin-bottom: 0; padding: var(--rg-s3) var(--rg-s4); gap: var(--rg-s2) var(--rg-s4); }
+.uz-app .plan-doc .rg-band-meta { gap: var(--rg-s1) var(--rg-s3); font-size: 0.8125rem; }
+.uz-app .plan-doc .rg-band-text { gap: 0; }
+/* 12px IS THE FLOOR, and it is the design system's own: the UzCure type scale is
+   display 28 / title 20 / subtitle 16 / body 15 / body-s 14 / label 13 /
+   eyebrow 12. 0.6875rem is 11px and sat below it on 20 elements per screen. */
+.uz-app .plan-doc .rg-band .rg-eyebrow { font-size: 0.75rem; }
+.uz-app .plan-doc .rg-stage-actions { flex-wrap: wrap; justify-content: flex-end; }
+.uz-app .plan-doc .plan-body { min-width: 0; }
+
+/* ONE TOP HEADER. This row and the plan's own band are the plan's header;
+   the lifecycle used to be forced onto its own line (flex-basis 100 %),
+   which made the strip 168 px tall above the patient's name - the giant
+   top whitespace measured by the layout contract. It is one compact row:
+   what this document is, where it stands, and the way back. */
+/* It wraps only when it must: `nowrap` pushed the row past the viewport in
+   Russian and both Uzbek scripts, whose labels are longer (set-2 contract,
+   2026-09-06). What must not return is the lifecycle forced onto its own
+   line by `flex-basis: 100%`, which is what made this strip 168 px tall. */
+.uz-app .rg-plan-topline { display: flex; align-items: center; justify-content: space-between; gap: var(--rg-s2) var(--rg-s4); flex-wrap: wrap; min-height: 2.5rem; margin-bottom: var(--rg-s2); }
+.uz-app .rg-plan-topline .plan-lifecycle { margin: 0; flex: 1 1 auto; max-width: 100%; min-width: 0; display: flex; flex-wrap: nowrap; gap: var(--rg-s2); overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
+.uz-app .rg-plan-topline .plan-lifecycle::-webkit-scrollbar { display: none; }
+.uz-app .rg-plan-topline .plan-lifecycle-step { flex: 0 0 auto; white-space: nowrap; font-size: 0.8125rem; }
+.uz-app .rg-plan-topline > .rg-eyebrow { flex: 0 1 auto; min-width: 0; }
+.uz-app .rg-plan-topline > a { flex: 0 0 auto; }
+.uz-app .rg-outline-link.is-decision { margin-top: 0; border: 1px solid var(--rg-line); text-decoration: none; font-weight: 600; color: hsl(var(--uz-primary-soft-foreground)); }
+.uz-app .plan-action-bar.rg-decision { width: 100%; grid-column: 1 / -1; }
+
+.uz-app .rg-ov-detail { display: block; color: var(--rg-muted); font-size: 0.8125rem; line-height: 1.125rem; }
+.uz-app .rg-ov-reasons { color: var(--tone-fg, inherit); }
+.uz-app .rg-overview .is-attention { grid-column: span 2; }
+
+@media (max-width: 767px) { .uz-app .rg-overview .is-attention { grid-column: auto; } }
+
+.uz-app .plan-ex-howto-k { color: var(--rg-muted); font-weight: 500; }
+.uz-app .plan-ex-howto-k::after { content: ':'; }
+
+/* ---------- round 2 (board review 2026-09-05) ---------- */
+/* headings inside a gate were pinned to 17px by the shell; the scale wins here */
+.uz-app h2.rg-display.rg-display { font-size: 1.75rem; line-height: 2.125rem; font-weight: 600; letter-spacing: -0.02em; max-width: none; margin: 0; }
+.uz-app h2.rg-title.rg-title { font-size: 1.25rem; line-height: 1.75rem; font-weight: 600; letter-spacing: -0.01em; max-width: none; margin: 0; }
+.uz-app h2.rg-band-name.rg-band-name { font-size: 1.125rem; line-height: 1.5rem; font-weight: 600; max-width: none; margin: 0; }
+.uz-app h2.rg-subtitle.rg-subtitle { font-size: 1rem; line-height: 1.5rem; font-weight: 600; max-width: none; margin: 0; }
+/* Screen 2: one column — outcome, facts, then the timeline with the live row dominant */
+
+.uz-app .rg-stage-side > p { flex-basis: 100%; }
+
+.uz-app .rg-steprail span[data-on="now"] { background: repeating-linear-gradient(90deg, var(--rg-brand) 0 6px, hsl(var(--uz-primary) / 0.22) 6px 12px); }
+
+.uz-app .rg-outcome .rg-outcome-title { margin: 0 0 var(--rg-s1); }
+.uz-app .rg-outcome-reason { margin: var(--rg-s2) 0 0; font-size: 0.9375rem; line-height: 1.5rem; font-weight: 600; }
+.uz-app .rg-tone-neutral.rg-outcome { border-inline-start-color: var(--rg-ink); background: hsl(var(--uz-surface-2)); color: var(--rg-ink); }
+/* Screen 3: prescription rows reflow on every width below the two-column plan */
+.uz-app .plan-ex-guide { margin: 0 0 var(--rg-s2); font-size: 0.8125rem; line-height: 1.25rem; }
+/* THE LABEL SITS ON THE LINE IT LABELS.
+   `display: block` gave every one of PRECAUTIONS / MONITOR / EASE OFF WHEN /
+   DO NOT DO IF a line of its own above two lines of text, in a column only
+   374px wide. Ten exercises carry four of these each, so the labels alone were
+   spending roughly 380px of the document on nothing but their own line boxes.
+   Inline, the caps-and-letterspacing still separate the label from the value —
+   measured on the deployed plan, the safety band goes 159px to about 110px and
+   NOTHING is hidden: every field still reads in full. */
+.uz-app .plan-ex-guide b { display: inline; margin-right: 0.45em; font-weight: 600; color: var(--rg-muted); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; }
+.uz-app .plan-ex-guide.is-warning b { color: hsl(var(--uz-warning-soft-foreground)); }
+
+/* Laptop (1366) and Chromebook (1280) keep the ALIGNED prescription table: an
+   expert compares doses down a column, not card by card (board round 3, item
+   11). Below the single-column plan the outline is already a strip, so the
+   table has the full content width; the rows stack only under 1024px. */
+@media (max-width: 1023px) {
+  .uz-app .plan-doc .plan-etbl thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .uz-app .plan-doc .plan-etbl tbody, .uz-app .plan-doc .plan-etbl { display: block; }
+  .uz-app .plan-doc .plan-etbl tr { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--rg-s3) var(--rg-s4); padding: var(--rg-s4) 0; border-top: 1px solid var(--rg-line); }
+  .uz-app .plan-doc .plan-etbl td { display: block; border: 0; padding: 0; min-width: 0; }
+  .uz-app .plan-doc .plan-etbl td.plan-ex-name { grid-column: 1 / -1; }
+  .uz-app .plan-doc .plan-etbl td[data-label]::before { content: attr(data-label); display: block; margin-bottom: 2px; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--rg-muted); }
+}
+
+@media (max-width: 1023px) { .uz-app .plan-doc .plan-etbl tr { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* Between 1024 and 1439 the table keeps its columns but tightens: the media
+   cell narrows, guidance wraps, nothing scrolls sideways at 1280. */
+@media (min-width: 1024px) and (max-width: 1439px) {
+  .uz-app .plan-doc .plan-etbl th, .uz-app .plan-doc .plan-etbl td { padding-inline: var(--rg-s2); }
+  /* `white-space: nowrap` STOOD HERE and it defeated the wrap set on the
+     heading everywhere else — this selector carries `.plan-doc`, so it won on
+     specificity from inside this media block, which is why the overflow
+     survived two fixes aimed at the base rule.
+
+     Measured on production build fae8d90 at 1280, jobs 05d87aca (Uzbek
+     Cyrillic) and ac2f01a7 (Russian): "INTENSITY & PROGRESSION" scrollWidth 200
+     in a 171px column. The comment above wants nothing to scroll sideways at
+     1280, and wrapping is what achieves that — nowrap is what breaks it. A
+     heading on two lines costs a few pixels once in the header row; an
+     overflowing heading is wrong above every row beneath it. English is the
+     shortest of the four languages this ships in, so a heading that only just
+     fits in English cannot fit in the other three. */
+  .uz-app .plan-doc .plan-etbl td.plan-ex-name { min-width: 13rem; }
+  .uz-app .plan-doc .plan-etbl :is(th, td):nth-child(2) { width: 6.5rem; }
+  .uz-app .plan-doc .plan-etbl :is(th, td):nth-child(3) { min-width: 8.5rem; }
+  .uz-app .plan-doc .plan-etbl :is(th, td):nth-child(4) { min-width: 7rem; }
+}
+
+@media (max-width: 639px) { .uz-app .plan-doc .plan-etbl tr { grid-template-columns: minmax(0, 1fr); } }
+/* the decision: system radii and readable boundaries on the legacy form */
+.uz-app .plan-decision-panel.plan-decision-panel { border-radius: var(--radius-lg); }
+.uz-app .plan-decision-panel .plan-decision-form textarea { border: 1px solid var(--rg-line-input); border-radius: var(--radius-md); padding: var(--rg-s3); min-block-size: 7rem; font-size: 0.9375rem; }
+.uz-app .plan-decision-panel .plan-decision-form textarea:focus-visible { outline: none; border-color: var(--rg-brand); box-shadow: 0 0 0 4px hsl(var(--uz-ring) / 0.18); }
+.uz-app .plan-decision-panel .plan-decision-form textarea[aria-invalid="true"] { border-color: hsl(var(--uz-danger)); }
+.uz-app .plan-decision-head .rg-label { font-size: 1rem; line-height: 1.5rem; color: var(--rg-ink); font-weight: 600; }
+/* a decision locator on screen at every width the outline is not pinned */
+.uz-app .rg-decision-jump { display: none; }
+
+@media (max-width: 1439px) { .uz-app .rg-decision-jump { display: grid; } }
+/* the phase count is a fact in a row of facts, not a dial */
+.uz-app .rg-facts dd.plan-dial-count { font-size: 0.9375rem; line-height: 1.5rem; }
+
+/* narrow screens: the lifecycle strip scrolls inside its own box and the two
+   decision halves never demand more than the width they have */
+
+.uz-app .plan-decision-panel .plan-decision-forms { grid-template-columns: repeat(auto-fit, minmax(min(19rem, 100%), 1fr)); }
+
+/* a technical stop is neutral everywhere, glyph included */
+.uz-app .rg-tone-neutral .rg-phase[data-state="stopped"] .rg-glyph { border-color: var(--rg-ink); color: var(--rg-ink); background: hsl(var(--uz-surface-2)); }
+
+/* ---------- round 3 ---------- */
+/* Same rule for the overview strip: the plan's own summary is clinical text. */
+.uz-app .rg-ov-clamp { display: block; overflow: visible; }
+.uz-app .rg-overview .rg-ov.is-attention { grid-column: 1 / -1; order: -1; }
+
+/* THE READING MEASURE.
+   Prose set to the full width of a 1,300px reading column runs 144-169
+   characters per line; the readable range is roughly 45-80. This was the single
+   largest category in the deployed defect ledger -- 710 of 1,105 occurrences,
+   in every language at every viewport -- and it is one root: no container ever
+   bounded a line of prose. `ch` is the right unit because it follows the font,
+   so Cyrillic and Latin both land in range without shrinking the type. Headings,
+   tables and dense rows are deliberately untouched: this bounds prose only. */
+.uz-app .plan-doc .rg-ov p,
+.uz-app .plan-doc .rg-ov li,
+.uz-app .plan-doc .plan-acc p,
+.uz-app .plan-doc .plan-phase-goal,
+.uz-app .plan-doc .plan-phase-crit { max-inline-size: 78ch; }
+.uz-app .plan-ex-doseform { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--rg-s2) var(--rg-s3); margin-top: var(--rg-s3); padding: var(--rg-s3); border: 1px solid var(--rg-line); border-radius: var(--radius-md); background: var(--rg-surface); }
+.uz-app .plan-ex-doseform label { display: grid; gap: 2px; font-size: 0.75rem; color: var(--rg-muted); }
+.uz-app .plan-ex-doseform label.is-wide { grid-column: 1 / -1; }
+.uz-app .plan-ex-move { display: inline-flex; gap: 2px; }
+.uz-app .plan-ex-doseform select, .uz-app .plan-ex-doseform textarea { padding: var(--rg-s1) var(--rg-s2); border: 1px solid var(--rg-line-input); border-radius: var(--radius-md); font: inherit; font-size: 0.875rem; color: var(--rg-ink); background: var(--rg-surface); }
+.uz-app .plan-ex-doseform select { min-height: 34px; }
+.uz-app .plan-ex-doseform textarea { resize: vertical; min-height: 3.25rem; line-height: 1.4; }
+.uz-app .plan-ex-doseform input { min-height: 34px; padding: 0 var(--rg-s2); border: 1px solid var(--rg-line-input); border-radius: var(--radius-md); font: inherit; font-size: 0.875rem; color: var(--rg-ink); background: var(--rg-surface); }
+.uz-app .plan-ex-doseform input:focus-visible { outline: none; border-color: var(--rg-brand); box-shadow: 0 0 0 3px hsl(var(--uz-ring) / 0.18); }
+.uz-app .plan-ex-doseactions { grid-column: 1 / -1; display: flex; gap: var(--rg-s2); }
+.uz-app .plan-ex-doseerr { grid-column: 1 / -1; margin: 0; font-size: 0.8125rem; color: hsl(var(--uz-danger-soft-foreground)); }
+.uz-app .plan-config-needed { display: grid; gap: var(--rg-s2); }
+.uz-app .plan-config-needed p { margin: 0; }
+.uz-app .plan-confirm-thresholds { justify-self: start; }
+
+.uz-app .plan-threshold-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--rg-s2) var(--rg-s3); align-items: end; max-width: 420px; }
+.uz-app .plan-threshold-form label { display: grid; gap: 2px; font-size: 0.75rem; color: var(--rg-muted); }
+.uz-app .plan-threshold-form input { min-height: 34px; padding: 0 var(--rg-s2); border: 1px solid var(--rg-line-input); border-radius: var(--radius-md); font: inherit; font-size: 0.875rem; color: var(--rg-ink); background: var(--rg-surface); }
+.uz-app .plan-threshold-form .plan-confirm-thresholds { grid-column: 1 / -1; }
+
+
+/* -- PRINT: the approved plan on A4 is the home programme -------------------
+   The screen chrome (shell, outline, decision, editors, buttons) does not
+   print; the patient band, the overview, every phase with its full
+   prescription and every safety rule do, each exercise kept on one page. */
+.uz-app .print-only { display: none; }
+
+@media print {
+  .uz-app .print-only { display: block !important; }
+  .uz-app .plan-print-status { flex-basis: 100%; margin: var(--rg-s2) 0 0; font-size: 0.875rem; font-weight: 600; color: var(--rg-ink); }
+}
+
+@media print {
+  .uz-app aside,
+  .uz-app nav,
+  .uz-app header.uz-workspace-topbar,
+  .uz-app main > p[role="note"],
+  .uz-app .rg-outline,
+  .uz-app .rg-rail,
+  .uz-app .rg-btn,
+  .uz-app button:not(.plan-acc-btn),
+  .uz-app .plan-acc-btn .plan-caret,
+  .uz-app .plan-decision-panel,
+  .uz-app #plan-attention,
+  .uz-app .rg-plan-topline,
+  .uz-app .plan-lifecycle,
+  .uz-app .rg-band .rg-pill,
+  .uz-app .rg-decision-jump,
+  .uz-app .plan-confirm-thresholds,
+  .uz-app .plan-revise-thresholds,
+  .uz-app .plan-threshold-form,
+  .uz-app .plan-ex-doseform,
+  .uz-app .plan-finding-decide,
+  .uz-app .plan-ex-move,
+  .uz-app .plan-ex-side input,
+  .uz-app .plan-ex-side video,
+  .uz-app input,
+  .uz-app textarea,
+  /* Every form control, not two of the three: a <select> printed as a live
+     field while input and textarea did not (found by the home-programme
+     print gate once the plan's exercise order became a select). */
+  .uz-app select,
+  .uz-app details > summary::marker { display: none !important; }
+
+  /* The accordion heading lives inside its button; the button stays, inert. */
+  .uz-app .plan-acc-btn { display: flex !important; pointer-events: none; }
+
+  .uz-app main { max-width: none !important; padding: 0 !important; }
+  .uz-app .rg-page { display: block !important; max-width: none !important; }
+  .uz-app .rg-panel, .uz-app .plan-ex, .uz-app .rg-band { break-inside: avoid; box-shadow: none !important; }
+  .uz-app details { display: block; }
+  .uz-app details > * { display: block !important; }
+  .uz-app .plan-acc-body, .uz-app .plan-attrs { display: grid !important; }
+}
+
+/* The collapsed bodies carry the `hidden` attribute, and the reset's
+   `[hidden] { display: none !important }` lives in the base cascade layer.
+   Between two !important declarations the LAYERED one wins over the
+   unlayered one, so the print rule above lost to it and six sections
+   printed as nothing (proven under print media on a real plan, cycle 18).
+   The override sits in the same layer, later and more specific. */
+@layer base {
+  @media print {
+    .uz-app .plan-acc-body[hidden], .uz-app .plan-attrs[hidden] { display: grid !important; }
+  }
+  .uz-app a[href]::after { content: none !important; }
+
+  @page { size: A4; margin: 14mm; }
+}
+
+/* An urgent attention item (safety verdict, interaction, unconfirmed required
+   threshold) is marked on its edge as well as by its words; it is what stands
+   between the plan and the decision. */
+.uz-app #plan-attention li[data-urgent="true"] { border-inline-start: 3px solid hsl(var(--uz-warning)); padding-inline-start: var(--rg-s3); }
+
+
+/* ── The generation instrument: UNDERSTAND ◇ BUILD ◇ VERIFY ─────────────────
+   Three parts assemble into one form. Every visual state is a projection of
+   data-state on each part, set from the server record; the only motion that
+   runs on its own is the ambient sweep of the active part, and it stops under
+   reduced motion. Transforms and opacity only: no layout work, no repaint of
+   the page around it. */
+.uz-app .rg-inst-wrap { grid-column: 1 / -1; display: grid; justify-items: center; gap: var(--rg-s2); padding: 0; }
+.uz-app .rg-inst { display: block; overflow: visible; }
+.uz-app .rg-inst-ground { fill: none; stroke: var(--rg-line); stroke-width: 1; stroke-dasharray: 2 6; opacity: 0.9; }
+.uz-app .rg-inst-el { transform: translate(var(--rg-inst-x), var(--rg-inst-y)); transform-origin: 120px 120px; transition: transform 900ms cubic-bezier(0.2, 0.7, 0.2, 1), opacity 600ms ease; will-change: transform; }
+.uz-app .rg-inst-ring { fill: var(--rg-surface); fill-opacity: 0.85; stroke: var(--rg-line-strong); stroke-width: 2.25; transition: stroke 500ms ease, fill 500ms ease, stroke-width 500ms ease; }
+/* The sweep is an HTML ring over the active element, positioned in percent
+   of the SVG box and rotated on the compositor: an SVG dash-offset sweep
+   cost 60 style recalculations a second and an SVG transform 60 layouts a
+   second (Chrome, 4x CPU throttle, 2026-09-06); this costs neither. */
+/* A fixed-size visual stage: the size is a function of the viewport height,
+   never of the phase, the language or the text beside it. */
+.uz-app .rg-inst-box { position: relative; display: inline-block; width: var(--rg-inst-size); height: var(--rg-inst-size); aspect-ratio: 1 / 1; }
+.uz-app .rg-inst-box .rg-inst { width: 100%; height: 100%; }
+.uz-app .rg-inst-sweep { position: absolute; transform: translate(-50%, -50%) rotate(0deg); border-radius: 50%; pointer-events: none; will-change: transform; background: conic-gradient(from 0deg, transparent 0deg 318deg, var(--rg-brand) 318deg 360deg); -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 4px), hsl(var(--uz-ink-black)) calc(100% - 3px), hsl(var(--uz-ink-black)) 100%); mask: radial-gradient(farthest-side, transparent calc(100% - 4px), hsl(var(--uz-ink-black)) calc(100% - 3px), hsl(var(--uz-ink-black)) 100%); animation: rg-inst-sweep 3.2s linear infinite; }
+.uz-app .rg-inst-facet { fill: var(--rg-line-strong); opacity: 0.35; transform-origin: 120px 120px; transform: scale(0.8); transition: transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1), fill 500ms ease, opacity 500ms ease; }
+.uz-app .rg-inst-core { fill: none; stroke: none; opacity: 0; transform-origin: 120px 120px; transform: scale(0.6); transition: opacity 600ms ease 300ms, transform 800ms cubic-bezier(0.2, 0.7, 0.2, 1) 300ms; }
+
+.uz-app .rg-inst-el[data-state="pending"] { opacity: 0.7; }
+.uz-app .rg-inst-el[data-state="pending"] .rg-inst-ring { stroke-dasharray: 4 5; }
+.uz-app .rg-inst-el[data-state="active"] .rg-inst-ring { stroke: var(--rg-brand); stroke-width: 3; fill: hsl(var(--uz-primary) / 0.08); fill-opacity: 1; }
+.uz-app .rg-inst-el[data-state="active"] .rg-inst-facet { fill: var(--rg-brand); opacity: 0.9; transform: scale(1); }
+
+.uz-app .rg-inst-el[data-state="done"] .rg-inst-ring { stroke: hsl(var(--uz-success)); fill: hsl(var(--uz-success) / 0.1); fill-opacity: 1; }
+.uz-app .rg-inst-el[data-state="done"] .rg-inst-facet { fill: hsl(var(--uz-success)); opacity: 1; transform: scale(1.1); }
+.uz-app .rg-inst-el[data-state="stopped"] .rg-inst-ring { stroke: hsl(var(--uz-caution)); fill: hsl(var(--uz-caution) / 0.1); fill-opacity: 1; }
+.uz-app .rg-inst-el[data-state="stopped"] .rg-inst-facet { fill: hsl(var(--uz-caution)); opacity: 0.9; transform: scale(1); }
+.uz-app .rg-inst-el[data-state="failed"] .rg-inst-ring { stroke: hsl(var(--uz-danger)); fill: hsl(var(--uz-danger) / 0.1); fill-opacity: 1; }
+.uz-app .rg-inst-el[data-state="failed"] .rg-inst-facet { fill: hsl(var(--uz-danger)); opacity: 0.9; transform: scale(1); }
+.uz-app .rg-inst[data-tone="neutral"] .rg-inst-el[data-state="stopped"] .rg-inst-ring { stroke: var(--rg-ink); fill: hsl(var(--uz-surface-2)); }
+.uz-app .rg-inst[data-tone="neutral"] .rg-inst-el[data-state="stopped"] .rg-inst-facet { fill: var(--rg-ink); }
+.uz-app .rg-inst[data-complete="true"] .rg-inst-core { opacity: 1; transform: scale(1); fill: hsl(var(--uz-success)); }
+.uz-app .rg-inst[data-complete="true"] .rg-inst-ground { stroke: hsl(var(--uz-success) / 0.5); stroke-dasharray: none; }
+@keyframes rg-inst-sweep { from { transform: translate(-50%, -50%) rotate(0deg); } to { transform: translate(-50%, -50%) rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .uz-app .rg-inst-el, .uz-app .rg-inst-facet, .uz-app .rg-inst-core { transition: none; }
+  .uz-app .rg-inst-sweep { animation: none; opacity: 0.35; }
+}
+
+/* the legend under the form: three short labels, language-neutral numerals */
+.uz-app .rg-inst-legend { display: flex; gap: var(--rg-s5); margin: 0; padding: 0; list-style: none; flex-wrap: wrap; justify-content: center; }
+.uz-app .rg-inst-legend li { display: flex; align-items: baseline; gap: var(--rg-s2); font-size: 0.8125rem; line-height: 1.25rem; color: var(--rg-muted); font-weight: 500; letter-spacing: 0.01em; }
+.uz-app .rg-inst-legend li[data-state="active"] { color: var(--rg-brand); font-weight: 600; }
+.uz-app .rg-inst-legend li[data-state="done"] { color: hsl(var(--uz-success-soft-foreground, var(--uz-success))); }
+.uz-app .rg-inst-legend li[data-state="stopped"] { color: hsl(var(--uz-caution-soft-foreground)); }
+.uz-app .rg-inst-legend li[data-state="failed"] { color: hsl(var(--uz-danger-soft-foreground)); }
+.uz-app .rg-inst-legend-n { font-variant-numeric: tabular-nums; font-size: 0.75rem; opacity: 0.8; }
+
+/* with the instrument above it, the live title reads centred; a settled run
+   keeps its outcome panel left-aligned for reading */
+.uz-app .rg-stage[data-progression-state="live"] .rg-stage-head { justify-content: center; text-align: center; }
+.uz-app .rg-stage[data-progression-state="live"] .rg-stage-title { justify-items: center; }
+.uz-app .rg-stage[data-progression-state="live"] .rg-stage-actions { justify-content: center; flex-basis: 100%; }
+.uz-app .rg-stage[data-progression-state="live"] .rg-timeline { margin-inline: auto; }
+.uz-app .rg-stage[data-progression-state="live"] .rg-stage-side { justify-content: center; }
+@media print { .uz-app .rg-inst-wrap { display: none; } }
+
+
+/* ── Screen 3: the guidance band under each prescription row ──────────────
+   Full width, in columns: the contraindication first and alone on its line,
+   then precautions / monitor / intensity / ease-off side by side, then the
+   folded notes. The prescription row above keeps four aligned columns. */
+.uz-app .plan-doc .plan-etbl tr.plan-ex > td { border-bottom: 0; padding-bottom: var(--rg-s2); }
+.uz-app .plan-doc .plan-etbl tr.plan-ex-band > td.plan-ex-guidance { padding-top: 0; padding-bottom: var(--rg-s4); border-bottom: 1px solid var(--rg-line); }
+.uz-app .plan-doc .plan-etbl tr.plan-ex-band td[data-label]::before { content: attr(data-label); display: block; margin: 0 0 var(--rg-s1); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--rg-muted); }
+.uz-app .plan-ex-band .plan-ex-critical { margin: 0 0 var(--rg-s2); }
+.uz-app .plan-ex-band .plan-ex-guides { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: var(--rg-s1) var(--rg-s5); margin: 0 0 var(--rg-s2); }
+.uz-app .plan-ex-band .plan-ex-guide { margin: 0; }
+.uz-app .plan-ex-band .plan-attrs { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: var(--rg-s1) var(--rg-s5); }
+.uz-app .plan-ex-band .plan-attrs[hidden] { display: none; }
+@media (max-width: 1023px) {
+  .uz-app .plan-doc .plan-etbl tr.plan-ex { border-bottom: 0; padding-bottom: var(--rg-s2); }
+  .uz-app .plan-doc .plan-etbl tr.plan-ex-band { display: block; border-top: 0; padding-top: 0; }
+  .uz-app .plan-doc .plan-etbl tr.plan-ex-band td[data-label]::before { margin-bottom: 2px; }
+}
+@media print {
+  .uz-app .plan-ex-band .plan-attrs[hidden] { display: grid !important; }
+}
+
+
+/* ── Screen 1: the chart's own statements, disclosed on the record strip ── */
+.uz-app .intake-context { flex-basis: 100%; }
+.uz-app .intake-context > summary { cursor: pointer; list-style: none; display: inline-flex; }
+.uz-app .intake-context > summary::-webkit-details-marker { display: none; }
+.uz-app .intake-context[open] > summary { margin-bottom: var(--rg-s2); }
+.uz-app .intake-context dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: var(--rg-s1) var(--rg-s5); margin: 0; font-size: 0.8125rem; line-height: 1.25rem; }
+.uz-app .intake-context dt { color: var(--rg-muted); font-weight: 600; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; }
+.uz-app .intake-context dd { margin: 0; color: var(--rg-ink); overflow-wrap: anywhere; }
+
+@media (max-width: 767px) {
+  .uz-app .rg-timeline { grid-template-columns: minmax(0, 1fr); gap: var(--rg-s2); }
+  .uz-app .rg-phase { padding: var(--rg-s2) var(--rg-s3); }
+}
+/* the live stage centres its head; a settled one reads left */
+.uz-app .rg-stage[data-progression-state="live"] .rg-phase-meaning { color: var(--rg-muted); }
+.uz-app .rg-phase[data-state="active"] .rg-phase-meaning { color: var(--rg-ink); }
+
+/* ---------- density: the prescription rows and the accordions ---------- */
+.uz-app .plan-doc .plan-etbl { font-size: 0.8125rem; }
+.uz-app .plan-doc .plan-etbl th { padding: 6px 10px; }
+.uz-app .plan-doc .plan-etbl td { padding: var(--rg-s2) 10px; }
+.uz-app .plan-doc .plan-etbl .plan-ex-name { font-size: 0.875rem; }
+.uz-app .plan-doc .plan-acc-btn { padding: var(--rg-s3) var(--rg-s4); }
+.uz-app .plan-doc .plan-acc-body { padding: var(--rg-s3) var(--rg-s4) var(--rg-s4); gap: var(--rg-s3); }
+
+@media (min-width: 1024px) { .uz-app .plan-doc .plan-twrap { overflow-x: visible; } .uz-app .plan-doc .plan-etbl { min-inline-size: 0; } }
+/* the compact unit: name and purpose | dose | frequency | intensity and progression | media,
+   and beneath it one safety line; everything else opens on demand */
+.uz-app .plan-ex-purpose { margin: 2px 0 0; font-size: 0.8125rem; line-height: 1.25rem; color: var(--rg-muted); font-weight: 400; }
+.uz-app .plan-ex-prog { display: grid; gap: 2px; font-size: 0.8125rem; line-height: 1.25rem; }
+.uz-app .plan-ex-prog b { display: block; font-weight: 600; color: var(--rg-muted); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; }
+.uz-app .plan-ex-band .plan-ex-guides { grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: var(--rg-s1) var(--rg-s4); }
+.uz-app .plan-doc .plan-etbl tr.plan-ex-band > td.plan-ex-guidance { padding-top: 0; padding-bottom: var(--rg-s2); }
+.uz-app .plan-doc .plan-etbl tr.plan-ex-band td[data-label]::before { display: none; }
+@media (max-width: 1023px) { .uz-app .plan-doc .plan-etbl tr.plan-ex-band td[data-label]::before { display: block; } }
+.uz-app .plan-ex-band .plan-ex-critical { margin: 0 0 var(--rg-s1); }
+.uz-app .plan-ex-band .plan-attrs { margin-top: var(--rg-s2); }
+.uz-app .plan-ex-howto { margin: var(--rg-s1) 0 0; font-size: 0.8125rem; line-height: 1.25rem; max-width: none; }
+
+/* Short viewports (a 1366x768 Chromebook at 125 % gives 526 px): the stage
+   keeps its composition and takes less height per slot; nothing is dropped. */
+@media (max-height: 640px) {
+  .uz-app { --rg-inst-size: clamp(112px, 21dvh, 160px); }
+  .uz-app .rg-stage { gap: var(--rg-s3); padding: var(--rg-s4) var(--rg-s5); }
+  .uz-app .rg-stage-title { min-height: 4.25rem; }
+  .uz-app .rg-substate { min-height: 3rem; }
+  .uz-app .rg-phase { padding: var(--rg-s2) var(--rg-s3); }
+  .uz-app .rg-phase-meaning { font-size: 0.75rem; line-height: 1.125rem; }
+  .uz-app .rg-stage-side { min-height: 2.5rem; }
+}
+
+/* Very short viewports: a 1366x768 Chromebook at 150% is 911x512, and 64px of
+   that is the topbar, so the stage has 448px to work in. The tier above still
+   asked for about 726px of it. Measured composition at that size before this
+   block (job b3e6a485, deployed build, 2026-09-08):
+
+       instrument 220 · head 156 · timeline 166 · substate 48 · side 42
+       = 631px of children inside a 946px page
+
+   What goes is the per-phase EXPLANATION sentence, and nothing else. The phase
+   names stay, the instrument stays, the elapsed times stay, the substate line
+   stays, and every clinical outcome the screen can show is untouched -- the
+   meaning lines are this screen's own gloss on its three phases, and losing the
+   second sentence to keep the whole mechanism visible without scrolling is the
+   right trade at 448px. Above 560px of height nothing here applies. */
+@media (max-height: 560px) {
+  .uz-app { --rg-inst-size: clamp(84px, 16dvh, 116px); }
+  .uz-app .rg-stage { gap: var(--rg-s2); padding: var(--rg-s3) var(--rg-s4); }
+  .uz-app .rg-stage-title { min-height: 0; }
+  .uz-app .rg-display { font-size: 1.25rem; line-height: 1.625rem; }
+  .uz-app .rg-phase-meaning { display: none; }
+  .uz-app .rg-phase { padding: var(--rg-s1) var(--rg-s2); }
+  .uz-app .rg-phase-body { padding-top: 2px; }
+  .uz-app .rg-substate { min-height: 0; }
+  .uz-app .rg-stage-side { min-height: 0; padding: var(--rg-s1) 0; }
+  .uz-app .rg-outcome-detail { max-height: 30dvh; }
+}
+
+/* ── The prescription unit, made compact (cycle 27) ─────────────────────────
+   Measured at 1366x768 on the capture fixture: one unit was 368 px because the
+   setup facts (side, weight bearing, pain ceiling) were a stacked list inside a
+   12 % column, so every label wrapped onto its own line, and the media cell was
+   pushed past the table's right edge. The facts now read as one wrapped line
+   under the dose, the columns are shared for reading rather than for wrapping,
+   and the media cell fits its column. */
+.uz-app .plan-doc .plan-ex-setup { display: flex; flex-wrap: wrap; gap: 0 var(--rg-s3); margin-top: var(--rg-s1); }
+.uz-app .plan-doc .plan-ex-setup > div { display: inline-flex; align-items: baseline; gap: 4px; }
+.uz-app .plan-doc .plan-ex-fitt, .uz-app .plan-doc .plan-ex-na { display: flex; flex-wrap: wrap; gap: 0 var(--rg-s3); }
+.uz-app .plan-doc .plan-ex-fitt li, .uz-app .plan-doc .plan-ex-na li { display: inline-flex; align-items: baseline; gap: 4px; }
+/* CLINICAL TEXT IS NEVER CLAMPED AWAY.
+   This clamped "How to perform" to three lines with overflow:hidden. Measured on
+   the deployed plan, nine instructions per plan were cut in every language at
+   every viewport -- 60px shown of 80px, mid-sentence. A doctor could not read how
+   the exercise is performed, and `innerText` still returned the hidden text, so
+   the content gate reported 496/496 strings "on screen" while they were not
+   readable. Density has to come from layout, never from hiding a clinical
+   instruction. */
+.uz-app .plan-doc .plan-ex-howto { display: block; overflow: visible; }
+.uz-app .plan-doc .plan-ex-side { gap: var(--rg-s2); margin-top: var(--rg-s1); }
+.uz-app .plan-doc .plan-ex-vcell { width: 100%; }
+.uz-app .plan-doc .plan-etbl td.plan-ex-dose { min-width: 0; }
+@media (min-width: 1024px) {
+  .uz-app .plan-doc .plan-twrap { overflow-x: visible; }
+  .uz-app .plan-doc .plan-etbl { min-inline-size: 0; table-layout: fixed; }
+}
+
+
+/* ── The instrument in space (cycle 28) ────────────────────────────────────
+   The mandate asks for geometry in three dimensions that transitions in place.
+   The box keeps the size the viewport gives it; everything below is transform
+   and opacity on the compositor, and under reduced motion each plane resolves
+   to its settled angle with no animation. */
+.uz-app .rg-inst-box { perspective: 900px; perspective-origin: 50% 45%; }
+.uz-app .rg-inst-space {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: rotateX(16deg);
+  pointer-events: none;
+}
+.uz-app .rg-inst-plane {
+  position: absolute;
+  transform-style: preserve-3d;
+  border-radius: 50%;
+  border: 1px solid hsl(var(--uz-primary) / 0.22);
+  background: linear-gradient(140deg, hsl(var(--uz-primary) / 0.1), transparent 62%);
+  opacity: 0.55;
+  transform: translate(-50%, -50%) rotateY(calc(var(--rg-inst-spin) * 0.28)) translateZ(0px) scale(0.98);
+  transition:
+    transform 900ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    opacity 600ms ease,
+    border-color 500ms ease,
+    background 500ms ease;
+  will-change: transform;
+}
+.uz-app .rg-inst-plane[data-state="pending"] { opacity: 0.28; }
+.uz-app .rg-inst-plane[data-state="active"] {
+  opacity: 0.9;
+  border-color: hsl(var(--uz-primary) / 0.7);
+  transform: translate(-50%, -50%) rotateY(calc(var(--rg-inst-spin) * 0.28 + 18deg)) translateZ(26px) scale(1.02);
+}
+.uz-app .rg-inst-plane[data-state="done"] {
+  opacity: 0.75;
+  border-color: hsl(var(--uz-success) / 0.6);
+  background: linear-gradient(140deg, hsl(var(--uz-success) / 0.12), transparent 62%);
+  transform: translate(-50%, -50%) rotateY(calc(var(--rg-inst-spin) * 0.28)) translateZ(14px) scale(1);
+}
+.uz-app .rg-inst-plane[data-state="stopped"] { border-color: hsl(var(--uz-caution) / 0.6); opacity: 0.7; }
+.uz-app .rg-inst-plane[data-state="failed"] { border-color: hsl(var(--uz-danger) / 0.6); opacity: 0.7; }
+.uz-app .rg-inst[data-complete="true"] ~ .rg-inst-space { transform: rotateX(10deg); }
+@media (prefers-reduced-motion: reduce) {
+  .uz-app .rg-inst-space { transform: none; }
+  .uz-app .rg-inst-plane { transition: none; }
+}

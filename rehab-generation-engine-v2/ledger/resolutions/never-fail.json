@@ -1,0 +1,313 @@
+{
+ "area": "never-fail internal + admission/configuration (owner NEVER-FAIL, DOCTOR-CONFIRMS, 2026-10-04)",
+ "branch": "fix/never-fail-internal-admission",
+ "base": "main 3c0ed50 (rebased; fail-before runs were made on main 9a370ab in a detached worktree; pass-after is the full suite on this branch)",
+ "resolutions": [
+  {
+   "ids": [
+    "NEVER-FAIL-funnel"
+   ],
+   "status": "ELIMINATED",
+   "root": "application/pipeline/sources.py SourcesMixin._stop / the bare returns in CandidatePipeline._run left the outcome with no artifact; application/candidate_runner.to_generation_outcome raised CandidateTechnicalFailure/CandidateHeld/ClinicalContextNeedsInput; jobs/worker.py wrote failed or needs_clinician_input with no plan",
+   "fix_commit": "b9d509f",
+   "test": "tests/unit/test_never_fail_internal_stops.py (25 tests) + tests/never_fail_support.assert_delivered_as_draft",
+   "fail_before": "main 9a370ab (detached worktree scratchpad/wt-nf-base, rewritten tests copied in): 8 failed + 3 modules uncollectable (79 tests; application/doctor_draft.py does not exist on main)",
+   "pass_after": "fix/never-fail-internal-admission (rebased on main 3c0ed50): full suite 7313 passed, 499 skipped, 2 failed (both tests/unit/test_health_only_worker_boot.py, which also fails on main); replay 24 passed, plans 22 -> 24, stage sequences unchanged, findings delta none",
+   "note": "Design: one funnel, application/doctor_draft.deliver_stop_as_draft, called once from CandidatePipeline.run; failure_policy.resolution_for maps every FailureKind to AWAIT_SERVICE (transient: unchanged, raised) or DOCTOR_DRAFT (signed draft, delivered as succeeded). mutation: runner raises CandidateTechnicalFailure for a draft (= mark_failed for an internal stop) -> 32 failed; funnel returns the stop untouched -> 33 failed; restored -> green. Owner spec 2026-10-04/05 honoured: a draft holds NO authored content (no unverified, model-memory, template or unsupported item; statements, verdicts, evidence pack, media bindings and every plan section empty); only the typed 4-language Doctor Attention cause, the run's own clinical/disclosure findings and the layer-1 membership-checked case facts (labelled unverified; none after a privacy stop). The funnel never withholds or flags a registry item; registry-vs-evidence withholding rules are untouched by this branch."
+  },
+  {
+   "ids": [
+    "NEVER-FAIL-d1"
+   ],
+   "status": "ELIMINATED",
+   "root": "candidate_pipeline.py _call: no structured output after the one retry -> INVALID_JSON stop",
+   "fix_commit": "b9d509f",
+   "test": "tests/unit/test_never_fail_internal_stops.py::test_no_structured_output_at_any_layer_is_a_doctor_draft[3 layers]; tests/unit/test_candidate_clinical_attacks.py (pin, now no_authored_content)",
+   "fail_before": "main 9a370ab (detached worktree scratchpad/wt-nf-base, rewritten tests copied in): 8 failed + 3 modules uncollectable (79 tests; application/doctor_draft.py does not exist on main)",
+   "pass_after": "fix/never-fail-internal-admission (rebased on main 3c0ed50): full suite 7313 passed, 499 skipped, 2 failed (both tests/unit/test_health_only_worker_boot.py, which also fails on main); replay 24 passed, plans 22 -> 24, stage sequences unchanged, findings delta none",
+   "note": "inventory d1; draft cause GENERATION_DRAFT_MODEL_OUTPUT_UNUSABLE, stage named"
+  },
+  {
+   "ids": [
+    "NEVER-FAIL-d2"
+   ],
+   "status": "ELIMINATED",
+   "root": "openai_provider second truncation -> LLM_TRUNCATED / OUTPUT_TRUNCATED stop",
+   "fix_commit": "b9d509f",
+   "test": "tests/unit/test_never_fail_internal_stops.py::test_a_second_truncation_is_an_output_limit_draft; tests/unit/test_candidate_failure_classification.py[LLM_TRUNCATED]; tests/unit/test_a_truncated_answer_is_rebought_only_with_a_changed_request.py::test_a_second_truncation_ends_typed_with_no_further_call",
+   "fail_before": "main: test_candidate_failure_classification[LLM_TRUNCATED] failed",
+   "pass_after": "fix/never-fail-internal-admission (rebased on main 3c0ed50): full suite 7313 passed, 499 skipped, 2 failed (both tests/unit/test_health_only_worker_boot.py, which also fails on main); replay 24 passed, plans 22 -> 24, stage sequences unchanged, findings delta none",
+   "note": "inventory d2; decision OM-4's typed TRUNCATED end is now a draft (cause GENERATION_DRAFT_OUTPUT_LIMIT); no further call is bought"
+  },
+  {
+   "ids": [
+    "NEVER-FAIL-d3"
+   ],
+   "status": "ELIMINATED",
+   "root": "unmapped call error -> UNCLASSIFIED_TECHNICAL_FAILURE -> bare CANDIDATE_TECHNICAL_FAILURE failed job",
+   "fix_commit": "b9d509f",
+   "test": "tests/unit/test_never_fail_internal_stops.py::test_an_unclassified_error_is_a_draft_and_an_operator_alert",
+   "fail_before": "main 9a370ab (detached worktree scratchpad/wt-nf-base, rewritten tests copied in): 8 failed + 3 modules uncollectable (79 tests; application/doctor_draft.py does not exist on main)",
+   "pass_after": "fix/never-fail-internal-admission (rebased on main 3c0ed50): full suite 7313 passed, 499 skipped, 2 failed (both tests/unit/test_health_only_worker_boot.py, which also fails on main); replay 24 passed, plans 22 -> 24, stage sequences unchanged, findings delta none",
+   "note": "inventory d3; draft GENERATION_DRAFT_SERVICE_FAULT + operator alert GENERATION_SERVICE_FAULT. No AutoResume first: the transient class (fix/d1-generation-deadline ai_service_wait.is_transient) does not list the bare code, so a wait would never end. Replay effect: aa715cc2 and df81cf0a still stop at RecordExhausted for the author and now carry this draft (plans 22 -> 24)"
+  },
+  {
+   "ids": [
+    "NEVER-FAIL-d4",
+    "NEVER-FAIL-d5",
+    "NEVER-FAIL-d8",
+    "NEVER-FAIL-d9",
+    "NEVER-FAIL-d13",
+    "NEVER-FAIL-d19",
+    "NEVER-FAIL-d21"
+   ],
+   "status": "ELIMINATED",
+   "root": "MISSING_REQUIRED_FIELDS / UNKNOWN_ID_REFERENCED stops at layer 1 schema/ids (d4), quote issue without path (d5), evidence routing (d8), author schema (d9), disclosure/body/domain contract (d13), delivered body contract (d19), coverage identity (d21)",
+   "fix_commit": "b9d509f",
+   "test": "tests/unit/test_never_fail_internal_stops.py::test_every_failure_kind_waits_or_is_delivered; tests/unit/test_candidate_clinical_attacks.py::test_a_fabricated_patient_fact_id_is_refused_at_layer_one, ::test_source_ids_the_server_did_not_supply_are_never_accepted; tests/unit/test_candidate_final_plan_contract.py; tests/unit/test_recommendation_coverage.py::test_invalid_independent_coverage_cannot_release_plan_or_buy_fourth_call",
+   "fail_before": "main 9a370ab (detached worktree scratchpad/wt-nf-base, rewritten tests copied in): 8 failed + 3 modules uncollectable (79 tests; application/doctor_draft.py does not exist on main)",
+   "pass_after": "fix/never-fail-internal-admission (rebased on main 3c0ed50): full suite 7313 passed, 499 skipped, 2 failed (both tests/unit/test_health_only_worker_boot.py, which also fails on main); replay 24 passed, plans 22 -> 24, stage sequences unchanged, findings delta none",
+   "note": "inventory d4 d5 d8 d9 d13 d19 d21: all reach the funnel as these two kinds -> GENERATION_DRAFT_MODEL_OUTPUT_UNUSABLE. d5, d8, d9, d13, d19 have no dedicated per-site test (not verified per site; covered by the kind-level resolution and the funnel tests). Design deviation from the inventory: d4 'drop the bad facts and continue' and d8 'proceed with no evidence pack' are NOT done; the run is delivered as a draft instead (no per-site continuation)."
+  },
+  {
+   "ids": [
+    "NEVER-FAIL-d6",
+    "NEVER-FAIL-d7",
+    "NEVER-FAIL-d22",
+    "NEVER-FAIL-d23"
+   ],
+   "status": "ELIMINATED",
+   "root": "privacy stops: residual identifier / unclassified field after layer 1 (d6), gate PRIVACY BLOCK (d7), source not separable (d22), unresolved label line (d23)",
+   "fix_commit": "b9d509f",
+   "test": "tests/unit/test_identifier_subfields_are_quarantined_not_fatal.py (2 tests); tests/unit/test_a_hold_is_only_a_clinical_question.py::test_a_gate_privacy_block_without_an_acute_signal_is_a_privacy_draft, ::test_a_model_proposed_block_beside_a_privacy_stop_is_not_projected, ::test_an_unclassified_field_after_layer_one_without_an_acute_signal_stays_technical; tests/unit/test_source_preparation_review_gate.py::test_a_source_that_cannot_be_separated_stops_before_any_provider_request; tests/unit/test_never_fail_internal_stops.py::test_an_unresolved_label_line_is_a_privacy_draft_and_nothing_is_sent; tests/unit/test_generate_broadly_warn_precisely.py::test_a_privacy_stop_still_stops_before_any_plan_even_with_an_acute_signal",
+   "fail_before": "main: identifier_subfields 2 failed, source_preparation 1 failed, hold module uncollectable",
+   "pass_after": "fix/never-fail-internal-admission (rebased on main 3c0ed50): full suite 7313 passed, 499 skipped, 2 failed (both tests/unit/test_health_only_worker_boot.py, which also fails on main); replay 24 passed, plans 22 -> 24, stage sequences unchanged, findings delta none",
+   "note": "inventory d6 d7 d22 d23. Protection unchanged: the stop still happens where it did, nothing further is sent, no unredacted identifier reaches a provider. Only the outcome changed: a draft GENERATION_DRAFT_PRIVACY_WITHHELD projecting no assessment content (no facts, no subjects, no case-text keys in safety meta); tests assert the identifier/echo strings are absent. Deviation: the run does not continue past a residual identifier (no per-site redact-and-continue); it is withheld as a draft."
+  },
+  {
+   "ids": [
+    "NEVER-FAIL-d33"
+   ],
+   "status": "ELIMINATED",
+   "root": "acute signal beside a privacy stop -> CANDIDATE_HELD:ACUTE_SIGNAL_UNDER_PRIVACY_STOP failed",
+   "fix_commit": "b9d509f",
+   "test": "tests/unit/test_a_hold_is_only_a_clinical_question.py::test_a_gate_privacy_block_beside_a_present_acute_signal_is_an_acute_review_draft, ::test_an_unclassified_field_after_layer_one_never_hides_a_present_acute_signal; tests/unit/test_identifier_subfields_are_quarantined_not_fatal.py::test_a_residual_identifier_stop_still_names_a_present_acute_signal",
+   "fail_before": "main 9a370ab (detached worktree scratchpad/wt-nf-base, rewritten tests copied in): 8 failed + 3 modules uncollectable (79 tests; application/doctor_draft.py does not exist on main)",
+   "pass_after": "fix/never-fail-internal-admission (rebased on main 3c0ed50): full suite 7313 passed, 499 skipped, 2 failed (both tests/unit/test_health_only_worker_boot.py, which also fails on main); replay 24 passed, plans 22 -> 24, stage sequences unchanged, findings delta none",
+   "note": "inventory d33; draft GENERATION_DRAFT_ACUTE_UNDER_PRIVACY with safety_review ACUTE_ACTIVATION_REVIEW and escalation acute_activation_review; no assessment content"
+  },
+  {
+   "ids": [
+    "NEVER-FAIL-d10",
+    "NEVER-FAIL-d11",
+    "NEVER-FAIL-d12"
+   ],
+   "status": "ELIMINATED",
+   "root": "author abstention: evidence_unavailable (d10), contraindicated/insufficient -> needs_clinician_input with no plan (d11), abstaining verdict at the runner's last door (d12)",
+   "fix_commit": "b9d509f",
+   "test": "tests/unit/test_a_hold_is_only_a_clinical_question.py::test_an_author_that_found_no_usable_evidence_is_delivered_as_a_doctor_draft, ::test_an_author_that_judged_rehabilitation_contraindicated_is_a_draft_carrying_the_question, ::test_a_plan_that_abstains_at_the_last_door_is_delivered_with_doctor_attention; tests/unit/test_candidate_evidence_failure_kind.py (2); tests/unit/test_codex_candidate_findings_wave2_2026_09_05.py::test_an_authored_contraindication_holds_the_run; tests/unit/test_the_job_record_carries_the_c4_hold.py",
+   "fail_before": "main: evidence_failure_kind 2 failed, codex wave2 1 failed, hold module uncollectable",
+   "pass_after": "fix/never-fail-internal-admission (rebased on main 3c0ed50): full suite 7313 passed, 499 skipped, 2 failed (both tests/unit/test_health_only_worker_boot.py, which also fails on main); replay 24 passed, plans 22 -> 24, stage sequences unchanged, findings delta none",
+   "note": "inventory d10 d11 d12; clinical holds (root 2) are drafts carrying the clinical question as Doctor Attention: the gate's/author's clinical findings and artifact.clinical_question (the reconciliation assessment). The worker's needs_clinician_input handler is no longer reached by a new candidate job."
+  },
+  {
+   "ids": [
+    "NEVER-FAIL-d14",
+    "NEVER-FAIL-d15",
+    "NEVER-FAIL-d17",
+    "NEVER-FAIL-d18",
+    "NEVER-FAIL-d20"
+   ],
+   "status": "ELIMINATED",
+   "root": "invented evidence ids in the body (d14), every claim withheld (d15), verifier envelope malformed (d17), plan incomplete after refusal (d18), disclosure contract ValueError (d20)",
+   "fix_commit": "b9d509f",
+   "test": "tests/unit/test_a_hold_is_only_a_clinical_question.py::test_a_schema_violating_verification_envelope_stops_the_run, ::test_a_malformed_verification_gets_one_answer_whichever_check_catches_it; tests/unit/test_an_unoffered_exercise_id_is_withheld_not_fatal.py::test_an_invented_evidence_id_still_stops_the_run; tests/unit/test_candidate_three_stage_pipeline.py::test_an_artifact_whose_every_claim_was_withheld_holds; tests/unit/test_refuteD_candidate_controls.py; tests/unit/test_required_disclosure_localization.py",
+   "fail_before": "main 9a370ab (detached worktree scratchpad/wt-nf-base, rewritten tests copied in): 8 failed + 3 modules uncollectable (79 tests; application/doctor_draft.py does not exist on main)",
+   "pass_after": "fix/never-fail-internal-admission (rebased on main 3c0ed50): full suite 7313 passed, 499 skipped, 2 failed (both tests/unit/test_health_only_worker_boot.py, which also fails on main); replay 24 passed, plans 22 -> 24, stage sequences unchanged, findings delta none",
+   "note": "inventory d14 d15 d17 d18 d20: drafts with GENERATION_DRAFT_VERIFICATION_INCOMPLETE or ..._MODEL_OUTPUT_UNUSABLE; nothing unverified in the draft (owner spec). Deviation: d18's verified remainder is not delivered (the draft body is empty), not the 'sections empty' partial plan."
+  },
+  {
+   "ids": [
+    "NEVER-FAIL-d16"
+   ],
+   "status": "ELIMINATED",
+   "root": "registry translation missing / canonical text rebound / no exercise bound -> REGISTRY_BINDING_MISSING",
+   "fix_commit": "b9d509f",
+   "test": "tests/unit/test_never_fail_internal_stops.py::test_a_registry_binding_gap_is_a_draft; tests/unit/test_candidate_media_and_binding.py::test_an_author_that_supplies_its_own_video_is_refused",
+   "fail_before": "main 9a370ab (detached worktree scratchpad/wt-nf-base, rewritten tests copied in): 8 failed + 3 modules uncollectable (79 tests; application/doctor_draft.py does not exist on main)",
+   "pass_after": "fix/never-fail-internal-admission (rebased on main 3c0ed50): full suite 7313 passed, 499 skipped, 2 failed (both tests/unit/test_health_only_worker_boot.py, which also fails on main); replay 24 passed, plans 22 -> 24, stage sequences unchanged, findings delta none",
+   "note": "inventory d16; GENERATION_DRAFT_REGISTRY_BINDING. Also closes the job-failing clause of HX F§4.1 ('one missing translation fails the job'): no failed job; the content is withheld."
+  },
+  {
+   "ids": [
+    "NEVER-FAIL-d24",
+    "NEVER-FAIL-d25",
+    "NEVER-FAIL-d26"
+   ],
+   "status": "ELIMINATED",
+   "root": "LLM_POSTPROCESSING_ERROR / LLM_RUNTIME_DEPENDENCY_MISSING / UNLEDGERED_DISPATCH / LOGICAL_CALL_CONTRACT_REFUSED (d24), PHYSICAL_CALL_CAP_REACHED (d25), GENERATION_SPEND_CAP_REACHED (d26) raised inside a layer",
+   "fix_commit": "b9d509f",
+   "test": "tests/unit/test_never_fail_internal_stops.py::test_a_job_bound_or_service_fault_is_delivered_with_what_is_verified[5 codes]",
+   "fail_before": "main 9a370ab (detached worktree scratchpad/wt-nf-base, rewritten tests copied in): 8 failed + 3 modules uncollectable (79 tests; application/doctor_draft.py does not exist on main)",
+   "pass_after": "fix/never-fail-internal-admission (rebased on main 3c0ed50): full suite 7313 passed, 499 skipped, 2 failed (both tests/unit/test_health_only_worker_boot.py, which also fails on main); replay 24 passed, plans 22 -> 24, stage sequences unchanged, findings delta none",
+   "note": "inventory d24 d25 d26: d24 -> GENERATION_DRAFT_SERVICE_FAULT + operator alert; d25/d26 -> GENERATION_DRAFT_JOB_LIMIT (failure_policy._DRAFT_CODES). CONFLICT to resolve at integration: fix/d1-generation-deadline (uncommitted, ai_service_wait.TRANSIENT_CODES) lists PHYSICAL_CALL_CAP_REACHED as transient (per-attempt cap). On main the cap is per job lifetime, so waiting cannot buy a call and the draft is correct; if the per-attempt cap merges, flip the one entry in failure_policy._DRAFT_CODES. A cap raised OUTSIDE a layer (worker-level) is not reached by this funnel."
+  },
+  {
+   "ids": [
+    "NEVER-FAIL-d27",
+    "OM-81, C5-6 (outcome half)"
+   ],
+   "status": "ELIMINATED",
+   "root": "openai_provider ContextOverflowError -> CONTEXT_OVERFLOW failed job",
+   "fix_commit": "b9d509f",
+   "test": "tests/unit/test_never_fail_internal_stops.py::test_a_context_overflow_tells_the_doctor_which_part_did_not_fit[assess,author,verify]; tests/unit/test_candidate_failure_classification.py[CONTEXT_OVERFLOW]",
+   "fail_before": "main: test_candidate_failure_classification[CONTEXT_OVERFLOW] failed; never_fail module uncollectable",
+   "pass_after": "fix/never-fail-internal-admission (rebased on main 3c0ed50): full suite 7313 passed, 499 skipped, 2 failed (both tests/unit/test_health_only_worker_boot.py, which also fails on main); replay 24 passed, plans 22 -> 24, stage sequences unchanged, findings delta none",
+   "note": "inventory d27; decision OM-81's 'job fails with CONTEXT_CAPACITY' is superseded by NEVER-FAIL: draft GENERATION_DRAFT_CONTEXT_CAPACITY_{ASSESS|AUTHOR|VERIFY} names which part did not fit and the measured tokens vs limit; nothing silently dropped. The unbounded-snapshot half of OM-81/C5-6 is untouched (no cap, by decision)."
+  },
+  {
+   "ids": [
+    "HX RL-2026-09-30 layer-1 gate"
+   ],
+   "status": "ELIMINATED",
+   "root": "a layer-1 gate HOLD/BLOCK that still stops ended with no plan",
+   "fix_commit": "b9d509f",
+   "test": "tests/unit/test_a_hold_is_only_a_clinical_question.py (gate privacy/acute tests); tests/unit/test_the_job_record_carries_the_c4_hold.py",
+   "fail_before": "main 9a370ab (detached worktree scratchpad/wt-nf-base, rewritten tests copied in): 8 failed + 3 modules uncollectable (79 tests; application/doctor_draft.py does not exist on main)",
+   "pass_after": "fix/never-fail-internal-admission (rebased on main 3c0ed50): full suite 7313 passed, 499 skipped, 2 failed (both tests/unit/test_health_only_worker_boot.py, which also fails on main); replay 24 passed, plans 22 -> 24, stage sequences unchanged, findings delta none",
+   "note": "every remaining gate stop (privacy BLOCK, a hold the bundle grades) is now a delivered draft"
+  },
+  {
+   "ids": [
+    "NEVER-FAIL-e1",
+    "NEVER-FAIL-e2"
+   ],
+   "status": "ELIMINATED",
+   "root": "infrastructure/admission.require_capacity raised GenerationAdmissionError / GenerationCapacityNotConfigured -> 503 on /jobs and /retry, nothing recorded",
+   "fix_commit": "5756e0f",
+   "test": "tests/unit/test_generation_admission_bounds.py (3, SQLite); tests/features/plan_generation/api/test_generation_admission.py (rewritten, PostgreSQL)",
+   "fail_before": "main: test_generation_admission_bounds 3 failed",
+   "pass_after": "3 passed; the PostgreSQL file is skipped here (no disposable PostgreSQL without Docker): not verified on PostgreSQL",
+   "note": "inventory e1 e2: accepted, `queued`, operator alerts GENERATION_QUEUE_OVER_CAPACITY / GENERATION_CAPACITY_NOT_CONFIGURED; PG guard wrapped in a savepoint"
+  },
+  {
+   "ids": [
+    "NEVER-FAIL-e3",
+    "HX L-25, L-26 (503 half)"
+   ],
+   "status": "ELIMINATED",
+   "root": "routes.enqueue_plan_job and retry_plan_job answered 503 CLINICAL_POLICY_NOT_APPROVED",
+   "fix_commit": "5756e0f",
+   "test": "tests/unit/test_the_candidate_is_the_only_pipeline.py::test_an_enqueue_without_a_policy_bundle_is_accepted_and_never_claimed; tests/features/plan_generation/api/test_document_provenance.py::test_without_a_signed_policy_the_request_is_accepted_and_waits; tests/features/plan_generation/api/test_retry_route.py::test_a_retry_without_the_signed_policy_is_accepted_and_waits_queued",
+   "fail_before": "main: 3 failed",
+   "pass_after": "3 passed",
+   "note": "inventory e3: recorded with policy None and held queued by the worker's claim gate (_policy_allows_claims, unchanged); CF-1 intact (the worker loads only a signed bundle outside development); operator alert CLINICAL_POLICY_NOT_APPROVED. The job is 'visibly waiting' only as status queued/step queued: a distinct progress step for a pre-claim hold needs the worker owner (see report)."
+  },
+  {
+   "ids": [
+    "NEVER-FAIL-e4",
+    "C7-5, W5-f, H2-2.1 (enqueue half)"
+   ],
+   "status": "ELIMINATED",
+   "root": "routes._assert_within_plan_limit -> 409 PLAN_LIMIT_EXCEEDED at enqueue",
+   "fix_commit": "5756e0f",
+   "test": "tests/features/plan_generation/api/test_document_provenance.py::test_a_patient_at_the_plan_limit_is_still_generated_for",
+   "fail_before": "main: 1 failed",
+   "pass_after": "1 passed",
+   "note": "inventory e4: generated; the limit stays at approval (plan writer, assert_patient_can_have_new_plan) where the doctor decides"
+  },
+  {
+   "ids": [
+    "NEVER-FAIL-e11"
+   ],
+   "status": "ELIMINATED",
+   "root": "a bundle not permitting dispatch to the provider ended the claimed run as a privacy BLOCK",
+   "fix_commit": "5756e0f",
+   "test": "tests/unit/test_never_fail_admission.py::test_a_bundle_that_does_not_permit_the_provider_holds_every_claim",
+   "fail_before": "main: 1 failed",
+   "pass_after": "passed",
+   "note": "inventory e11: configured_policy.require_generation_policy holds every claim (jobs wait queued), operator alert PROVIDER_DISPATCH_NOT_PERMITTED once per bundle; the in-pipeline check before the first byte stays as a second line (and is now a privacy draft if ever reached)"
+  },
+  {
+   "ids": [
+    "NEVER-FAIL-d34-generate"
+   ],
+   "status": "ELIMINATED",
+   "root": "routes.enqueue_plan_job 422 for a foreign/missing/textless attachment and for an undecided patient-label line",
+   "fix_commit": "5756e0f",
+   "test": "tests/features/plan_generation/api/test_document_provenance.py::test_a_document_from_another_patient_is_left_out_and_the_generation_is_queued, ::test_an_undecided_patient_label_line_is_withheld_not_refused",
+   "fail_before": "main: 2 failed",
+   "pass_after": "2 passed",
+   "note": "inventory d34 (Generate half): the document is left out (never read or sent), named in the response documents_not_attached and the command; the pipeline seam documents_not_attached raises CLINICAL_DOCUMENT_NOT_ATTACHED (4 languages) once the worker passes it. An undecided label line is withheld (never sent); the existing SOURCE_PREPARATION_REDACTION notice and approval gate apply. IntegrityError 422 KEPT (no row can be recorded)."
+  },
+  {
+   "ids": [
+    "NEVER-FAIL-d34-approval"
+   ],
+   "status": "KEPT",
+   "root": "approval refusals: signature mismatch, abstaining result, no exercise",
+   "fix_commit": "",
+   "test": "tests/unit/test_the_signed_artifact_is_persisted_once.py::test_a_tampered_artifact_is_refused (unchanged)",
+   "fail_before": "",
+   "pass_after": "",
+   "note": "integrity checks stay. An abstaining or exercise-less draft is refused at approval until the doctor's edit writes the plan (DOCTOR-CONFIRMS); that is the approval gate, not a failed generation"
+  },
+  {
+   "ids": [
+    "NEVER-FAIL-d32"
+   ],
+   "status": "KEPT",
+   "root": "infrastructure/patient_context_snapshot.snapshot_sources TenancyViolation",
+   "fix_commit": "f3978ba",
+   "test": "tests/unit/test_never_fail_admission.py::test_a_tenancy_violation_stays_a_stop_and_alerts_the_operator",
+   "fail_before": "main: 1 failed (no alert)",
+   "pass_after": "passed",
+   "note": "inventory d32: stays a stop (security: never generate from a snapshot swapped across owners or altered); operator alert TENANCY_VIOLATION with reason code"
+  },
+  {
+   "ids": [
+    "NEVER-FAIL-d29"
+   ],
+   "status": "KEPT-NEEDS-OTHER-AGENT",
+   "root": "jobs/worker.py JOB_PAYLOAD_UNREADABLE (fail_unclaimed)",
+   "fix_commit": "",
+   "test": "",
+   "fail_before": "",
+   "pass_after": "",
+   "note": "inventory d29: stays a stop (no input exists to generate from). Alert code JOB_PAYLOAD_UNREADABLE registered; worker owner must call operator_alert('JOB_PAYLOAD_UNREADABLE', job_id=...) at worker.py payload-unreadable sites"
+  },
+  {
+   "ids": [
+    "NEVER-FAIL-d28",
+    "NEVER-FAIL-d30",
+    "NEVER-FAIL-d31",
+    "NEVER-FAIL-e5",
+    "NEVER-FAIL-e6",
+    "NEVER-FAIL-e7",
+    "NEVER-FAIL-e10",
+    "NEVER-FAIL-e12"
+   ],
+   "status": "OPEN-NEEDS-OTHER-AGENT",
+   "root": "decided in jobs/worker.py (owned by the transient/deadline agent)",
+   "fix_commit": "",
+   "test": "",
+   "fail_before": "",
+   "pass_after": "",
+   "note": "d28 UNEXPECTED_ERROR, d30 PATIENT_NOT_FOUND after paid plan, d31 CLINICAL_DOCUMENT_UNAVAILABLE in the worker's snapshot check, e5 PROVIDER_AUTH_FAILURE, e6 PROVIDER_REQUEST_INVALID, e7 no provider configured (LLM_UPSTREAM_ERROR), e10 JOB_VERSION_UNSUPPORTED, e12 settings load failure. Exact changes listed in the agent report."
+  },
+  {
+   "ids": [
+    "NEVER-FAIL-e8",
+    "NEVER-FAIL-e9",
+    "NEVER-FAIL-e13"
+   ],
+   "status": "NOT-IN-SCOPE",
+   "root": "",
+   "fix_commit": "",
+   "test": "",
+   "fail_before": "",
+   "pass_after": "",
+   "note": "e8 RealApiGateClosed: kept (dev guard, non-deployed only). e9 CONTRACT_CHANGED and e13 retry mechanics: transient agent (AWAIT_SERVICE in the resolution table)."
+  }
+ ]
+}

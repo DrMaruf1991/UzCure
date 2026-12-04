@@ -1,0 +1,58 @@
+meta {
+  name: Create My Vital Sign
+  type: http
+  seq: 22
+}
+
+post {
+  url: {{baseUrl}}/api/patient-vitals/my
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{patientAccessToken}}
+}
+
+body:json {
+  {
+    "blood_pressure": "<string>",
+    "systolic_bp": 50,
+    "diastolic_bp": 20,
+    "heart_rate": 20,
+    "respiratory_rate": 4,
+    "temperature": 34.0,
+    "oxygen_saturation": 50,
+    "spo2": 50,
+    "blood_glucose": 10.0,
+    "pain_level": 1,
+    "weight_kg": 1.0,
+    "height_cm": 30.0,
+    "position": "<string>",
+    "is_resting": true,
+    "notes": "<string>"
+  }
+}
+
+docs {
+  # Create My Vital Sign
+
+  `POST /api/patient-vitals/my`
+
+  Patient records their own vital signs without passing a patient_id in the URL.
+
+  | | |
+  |---|---|
+  | App | `patient` |
+  | Role required | `patient` |
+  | Auth | Bearer `{{patientAccessToken}}` |
+  | Route group | `patient_write` |
+  | Rollout | `disabled` - reviewed and mounted, but NOT cleared for client rollout. It answers if you call it -- confirm with the backend team before shipping a screen on it. |
+
+  **Retry (requires_idempotency_key).** Repeating the call can create a DUPLICATE row. The server does not de-duplicate these today, so never retry automatically -- surface the failure and let the person decide.
+
+  ## Responses
+  - `201` Successful Response
+  - `422` Validation Error
+
+}

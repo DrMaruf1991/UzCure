@@ -1,0 +1,2067 @@
+/* ===========================================================================
+   UzCure design system — Tailwind 4 port of src/styles/tokens.css.
+
+   The legacy stylesheet is the audited source of truth: HSL triplets, semantic
+   roles, measured WCAG ratios, and light/dark/system handling. This file carries
+   those same token NAMES and VALUES across so the React app inherits the
+   identity rather than re-inventing it, and re-exposes them to Tailwind through
+   `@theme inline` so utilities (bg-surface-1, text-muted-foreground, ...)
+   resolve to the live custom properties and repaint on a theme switch with no
+   re-render.
+
+   Scope note: the legacy marketing/auth classes in globals.css keep their own
+   `--ink`/`--paper` palette. Those power the landing and sign-in routes and are
+   deliberately left alone; this system is applied through `.uz-app`.
+   =========================================================================== */
+
+/* Text size (Settings > Appearance, lib/device-preferences.ts): the root
+   font size scales, and with it every rem-sized thing in the workspace —
+   type, spacing and controls grow together, so nothing overflows its box. */
+:root[data-font-size="large"] {
+  font-size: 106.25%;
+}
+:root[data-font-size="xlarge"] {
+  font-size: 112.5%;
+}
+
+/* `[data-theme='light']` lets a nested preview (Settings > Appearance) wear
+   the light palette inside a dark page, as `[data-theme='dark']` below already
+   does the other way round. */
+:root,
+[data-theme='light'] {
+  /* Surfaces & text.
+     THE WORKSPACE WEARS THE REDESIGN'S PALETTE (uzcure-static/css/tokens.css,
+     README "Dizayn tokenlari"). Values below are the static export's hex
+     tokens written as HSL triplets so every hsl(var(--uz-*)) consumer keeps
+     working: text slate-950, sub-text slate-600, section ground gray-50,
+     rules gray-200 / gray-300, primary blue-500 → hover blue-700 → pressed
+     the README's dark blue, primary tint blue-50. The semantic hues are the same AlignUI scales the
+     landing uses (red/orange/green/purple 700 for text-bearing roles, 50 for
+     tints) — one palette from the first public page to the last clinical one. */
+  --uz-background: 0 0% 97%;
+  --uz-foreground: 222 32% 8%;
+  --uz-surface-1: 0 0% 100%;
+  --uz-surface-2: 0 0% 98%;
+  --uz-surface-3: 0 0% 96%;
+  --uz-border-c: 0 0% 92%;
+  --uz-border-subtle: 0 0% 94%;
+  --uz-border-strong: 0 0% 82%;
+  --uz-input-border: 0 0% 82%;
+  --uz-ring: 228 100% 60%;
+
+  /* Brand */
+  --uz-primary: 228 100% 60%;
+  --uz-primary-hover: 228 70% 48%;
+  --uz-primary-active: 228 70% 40%;
+  --uz-primary-foreground: 0 0% 100%;
+  --uz-primary-soft: 222 100% 96%;
+  /* The plan's SEQUENTIAL phase ramp (owner reference v3, 2026-10-11): an
+     ordered progression of one hue, monotonic lightness; its digit reads at
+     >= 4.5:1 on every step (light 5.5-10.5, dark 4.5-8.9); never a status colour. */
+  --uz-phase-1: 220 72% 50%;
+  --uz-phase-2: 220 68% 44%;
+  --uz-phase-3: 220 64% 38%;
+  --uz-phase-4: 220 64% 30%;
+  --uz-on-phase: 0 0% 100%;
+  --uz-primary-soft-foreground: 228 70% 48%;
+  --uz-secondary: 0 0% 98%;
+  --uz-secondary-foreground: 222 11% 36%;
+  --uz-muted: 0 0% 96%;
+  --uz-muted-foreground: 222 11% 36%;
+  --uz-accent: 222 100% 96%;
+  --uz-accent-foreground: 228 70% 48%;
+
+  /* Semantic */
+  --uz-danger: 355 70% 48%;
+  --uz-danger-soft: 357 100% 96%;
+  --uz-danger-soft-foreground: 355 70% 40%;
+  --uz-warning: 24 84% 44%;
+  --uz-warning-soft: 24 100% 96%;
+  --uz-warning-soft-foreground: 24 84% 36%;
+  --uz-success: 148 72% 32%;
+  --uz-success-soft: 147 56% 93%;
+  --uz-success-soft-foreground: 148 64% 24%;
+  --uz-info: 228 100% 60%;
+  --uz-info-soft: 222 100% 96%;
+  --uz-info-soft-foreground: 228 70% 48%;
+  --uz-violet: 256 88% 64%;
+  --uz-violet-soft: 252 100% 96%;
+  /* CAUTION — a run that was HELD, not one that crashed.
+     A clinical hold (a wrong-side contradiction, a fail-closed evidence
+     refusal) is not a technical failure and must not wear the danger rail; a
+     doctor reading red reaches for the retry. It is not the warning rail
+     either, which this product already spends on liveness ("this is taking
+     longer than usual") on the very same card. Built on the violet already in
+     the palette so it stays inside the system rather than adding a hue.
+     `bg-caution-soft` / `border-caution` / `text-caution-soft-foreground` were
+     already written into plan-generation-progress.tsx and generated NOTHING:
+     no --color-caution* existed, so Tailwind emitted no such utilities and the
+     clinical banner rendered unstyled. Verified against the compiled sheet. */
+  --uz-caution: 258 64% 48%;
+  --uz-caution-soft: 252 100% 96%;
+  --uz-caution-soft-foreground: 258 64% 40%;
+
+  /* Solid fills — identical in both themes so white text always clears AA. */
+  --uz-brand-solid: 228 100% 60%;
+  --uz-on-brand: 0 0% 100%;
+  /* Fixed ink/print and legacy effects keep their measured staging values. */
+  --uz-ink-black: 0 0% 0%;
+  --uz-print-line: 0 0% 60%;
+  --uz-print-mark: 0 0% 20%;
+  --uz-rehab-input-line: 220 10% 58%;
+  --uz-legacy-action-shadow-rgb: 47 107 255;
+  --uz-danger-solid: 355 70% 48%;
+  --uz-danger-solid-hover: 355 70% 40%;
+  --uz-warning-solid: 24 84% 36%;
+  --uz-success-solid: 148 64% 28%;
+  --uz-on-solid: 0 0% 100%;
+
+  /* Chart surfaces — referenced directly by SVG so a theme switch repaints. */
+  --uz-ch-grid: #ebebeb;
+  --uz-ch-axis: #717784;
+  --uz-ch-track: #f2f5f8;
+  --uz-ch-fg: #0e121b;
+
+  /* Clinical risk + plan status */
+  --uz-risk-low: 148 72% 32%;
+  --uz-risk-moderate: 228 100% 60%;
+  --uz-risk-high: 24 84% 44%;
+  --uz-risk-critical: 355 70% 48%;
+
+  /* ALIGN UI ROLES THE WORKSPACE HAD NO NAME FOR. The control kit (inputs,
+     selects, checkboxes, the neutral button family, focus halos) is built on
+     Align UI's semantic steps — bg-strong-950, bg-weak-50, text-soft-400,
+     text-disabled-300 — so each gets a token here rather than a literal in a
+     component. text-soft-400 is raised from slate-400 to slate-500: Align UI
+     paints placeholders and idle icons in it, and at slate-400 a placeholder
+     read 2.6:1 on white; slate-500 clears 4.5:1. Measured again on the
+     deployed plan screen (axe, 20 runs, 2026-09-29): at 221 8% 48% it cleared
+     white by 4.54:1 but sat on the 97-98% weak/surface-2 grounds of the
+     stepper and the section rails at 4.3:1 — 8-10 serious color-contrast
+     nodes per page load. 221 8% 44% (the muted-foreground token) reads 4.87:1 on the weak ground
+     and 5.2:1 on white, so the same token clears AA on every ground it is
+     painted on. */
+  --uz-strong: 222 32% 8%;
+  --uz-strong-hover: 221 16% 20%;
+  --uz-on-strong: 0 0% 100%;
+  --uz-weak: 0 0% 97%;
+  --uz-soft-foreground: 221 8% 44%;
+  --uz-disabled: 218 15% 82%;
+  /* Shadow inks: Align UI's regular-* shadows are cast in slate-950, its
+     custom-* stack in a neutral 20% grey. Named so every depth below is a
+     token expression, never an rgba literal. */
+  --uz-shadow-ink: 222 32% 8%;
+  --uz-shadow-gray: 0 0% 20%;
+
+  /* Shell geometry: Align UI's 272px sidebar, 80px as a collapsed icon rail. */
+  --uz-sidebar-width: 272px;
+  --uz-sidebar-collapsed-width: 5rem;
+  /* Stacking order — ONE scale for the workspace (FINAL ledger DS-008, LAY-006).
+     Values are the ones already shipped; they are named so a new layer is
+     placed on the scale instead of escalating a number. Native <dialog>
+     showModal() renders in the browser top layer above all of these.
+       raised          local lift inside a component
+       sticky-content  in-page sticky bars (plan action bar, section outline)
+       sticky-appbar   the plan's own app bar, above its section bars
+       header          the workspace session header
+       popover         in-page dropdown lists (equal to header; DOM order decides)
+       header-title    compact route title sharing the header row
+       floating        fixed toasts and run badges
+       menu            header menus and the skip link
+       scrim           full-page blocking overlays */
+  --uz-z-raised: 1;
+  --uz-z-sticky-local: 10;
+  --uz-z-document-controls: 30;
+  --uz-z-sticky-content: 20;
+  --uz-z-sticky-appbar: 25;
+  --uz-z-header: 30;
+  --uz-z-popover: 30;
+  --uz-z-header-title: 31;
+  --uz-z-floating: 40;
+  --uz-z-menu: 50;
+  --uz-z-scrim: 60;
+  --uz-topbar-height: 64px;
+  --uz-bottom-bar-height: 80px;
+  --uz-max-content-width: 1400px;
+
+  /* ---------------------------------------------------------------- type --
+     ONE governed hierarchy (mandate §5). Every role carries its size, line
+     height, weight and tracking as tokens so a component never states a pixel
+     size or an ad-hoc clamp(). Sizes are rem, so Chrome zoom and the OS text
+     size scale them; nothing a clinician reads resolves below 12px.
+
+     Why tokens and a selector, not utility classes: the workspace paints
+     legacy gate markup (`.dashboard-state`, `.dashboard-session-summary`,
+     `.workflow-card`) that no component file styles. A class-only scale would
+     leave those forty gates unreachable; tokens reach them all from one place. */
+  --type-page-title-size: 1.75rem;
+  --type-page-title-line: 1.2;
+  --type-page-title-weight: 700;
+  --type-page-title-tracking: -0.02em;
+
+  --type-section-size: 1.25rem;
+  --type-section-line: 1.3;
+  --type-section-weight: 650;
+  --type-section-tracking: -0.02em;
+
+  --type-subsection-size: 1.0625rem;
+  --type-subsection-line: 1.35;
+  --type-subsection-weight: 600;
+  --type-subsection-tracking: -0.01em;
+
+  /* Dense roles: doctor, nurse, GP, admin. */
+  --type-body-clinical-size: 0.875rem;
+  --type-body-clinical-line: 1.5;
+  --type-body-clinical-weight: 400;
+
+  /* Patient and caregiver surfaces read larger and calmer from the same scale. */
+  --type-body-patient-size: 1rem;
+  --type-body-patient-line: 1.6;
+  --type-body-patient-weight: 400;
+
+  --type-label-size: 0.75rem;
+  --type-label-line: 1.35;
+  --type-label-weight: 600;
+  --type-label-tracking: 0.02em;
+
+  --type-meta-size: 0.75rem;
+  --type-meta-line: 1.4;
+  --type-meta-weight: 400;
+
+  --type-th-size: 0.75rem;
+  --type-th-line: 1.3;
+  --type-th-weight: 650;
+
+  --type-td-size: 0.8125rem;
+  --type-td-line: 1.45;
+  --type-td-weight: 400;
+
+  /* The numeric KPI. TABULAR, because a figure that jitters horizontally
+     between polls is a clinical readability defect. It is for NUMBERS: a
+     textual value ("Not available", "No 7-day data") is a status, takes
+     --type-status, and never this size. Rendering a sentence at KPI size is
+     exactly what turned "No 7-day data" into a four-line tower. */
+  --type-kpi-size: 1.5rem;
+  --type-kpi-line: 1.33;
+  --type-kpi-weight: 500;
+  --type-kpi-tracking: -0.02em;
+
+  --type-caption-size: 0.75rem;
+  --type-caption-line: 1.4;
+  --type-caption-weight: 400;
+
+  --type-status-size: 0.8125rem;
+  --type-status-line: 1.35;
+  --type-status-weight: 600;
+
+  /* ------------------------------------------------------- metric strips --
+     The minimum inline size a metric cell is guaranteed, measured — not
+     guessed — from the longest translation, in real Chrome:
+       label  "Неразобранные предупреждения"  202px at --type-label-size
+              "Кўрилмаган огоҳлантиришлар"    182px
+              longest single WORD in any locale ≈ 108px
+       value  a number at --type-kpi-size never exceeds ~64px ("100%")
+     A label may wrap BETWEEN words; it may never break inside one, so the
+     track only has to clear the longest word, not the longest phrase. */
+  --metric-label-min: 7.5rem;
+  --metric-value-min: 4.5rem;
+  --metric-column-gap: 1rem;
+
+  /* ------------------------------------------------ align ui type steps --
+     Align UI's own names for the steps between the clinical roles above —
+     title-h4…h6 for page and hero figures, label-* for anything that names
+     a control or a card, paragraph-* for running text, subheading-* for the
+     small uppercase section titles (used with `uppercase`). Same rules as
+     the roles above: rem, nothing below 12px, consumed as text-<role>. */
+  --type-title-h4-size: 2rem;
+  --type-title-h4-line: 2.5rem;
+  --type-title-h4-weight: 500;
+  --type-title-h4-tracking: -0.005em;
+
+  --type-title-h5-size: 1.5rem;
+  --type-title-h5-line: 2rem;
+  --type-title-h5-weight: 500;
+  --type-title-h5-tracking: 0em;
+
+  --type-title-h6-size: 1.25rem;
+  --type-title-h6-line: 1.75rem;
+  --type-title-h6-weight: 500;
+  --type-title-h6-tracking: 0em;
+
+  --type-label-lg-size: 1.125rem;
+  --type-label-lg-line: 1.5rem;
+  --type-label-lg-weight: 500;
+  --type-label-lg-tracking: -0.015em;
+
+  --type-label-md-size: 1rem;
+  --type-label-md-line: 1.5rem;
+  --type-label-md-weight: 500;
+  --type-label-md-tracking: -0.011em;
+
+  --type-label-sm-size: 0.875rem;
+  --type-label-sm-line: 1.25rem;
+  --type-label-sm-weight: 500;
+  --type-label-sm-tracking: -0.006em;
+
+  --type-label-xs-size: 0.75rem;
+  --type-label-xs-line: 1rem;
+  --type-label-xs-weight: 500;
+  --type-label-xs-tracking: 0em;
+
+  --type-paragraph-lg-size: 1.125rem;
+  --type-paragraph-lg-line: 1.5rem;
+  --type-paragraph-lg-weight: 400;
+  --type-paragraph-lg-tracking: -0.015em;
+
+  --type-paragraph-md-size: 1rem;
+  --type-paragraph-md-line: 1.5rem;
+  --type-paragraph-md-weight: 400;
+  --type-paragraph-md-tracking: -0.011em;
+
+  --type-paragraph-sm-size: 0.875rem;
+  --type-paragraph-sm-line: 1.25rem;
+  --type-paragraph-sm-weight: 400;
+  --type-paragraph-sm-tracking: -0.006em;
+
+  --type-paragraph-xs-size: 0.75rem;
+  --type-paragraph-xs-line: 1rem;
+  --type-paragraph-xs-weight: 400;
+  --type-paragraph-xs-tracking: 0em;
+
+  --type-subheading-sm-size: 0.875rem;
+  --type-subheading-sm-line: 1.25rem;
+  --type-subheading-sm-weight: 500;
+  --type-subheading-sm-tracking: 0.06em;
+
+  --type-subheading-xs-size: 0.75rem;
+  --type-subheading-xs-line: 1rem;
+  --type-subheading-xs-weight: 500;
+  --type-subheading-xs-tracking: 0.04em;
+
+  /* ------------------------------------------------------------ spacing --
+     ONE rhythm for the whole workspace (product rule 2026-09-25): 24px, and
+     16px on a phone (< 640px). The page gutter, the gap between sections and
+     between cards in a grid, and a panel's inner padding are all this one
+     step, so every left and right edge on a screen lines up.
+       gutter    page edge to content      16 · 24 (sm)
+       section   between sections / cards  16 · 24 (sm)
+       panel     inside a panel             16 · 24 (sm)
+       stack     between items in a list    12 · 16 (sm)
+     Reached as utilities: px-gutter, gap-section, p-panel / px-panel,
+     gap-stack. */
+  --uz-gutter: 1rem;
+  --uz-section-gap: 1rem;
+  --uz-panel-pad: 1rem;
+  --uz-stack-gap: 0.75rem;
+}
+
+@media (min-width: 640px) {
+  :root {
+    --uz-gutter: 1.5rem;
+    --uz-section-gap: 1.5rem;
+    --uz-panel-pad: 1.5rem;
+    --uz-stack-gap: 1rem;
+  }
+}
+
+[data-theme='dark'] {
+  --uz-background: 218 55% 7%;
+  --uz-foreground: 0 0% 97%;
+  --uz-surface-1: 218 45% 10%;
+  --uz-surface-2: 218 38% 13%;
+  --uz-surface-3: 218 32% 16%;
+  --uz-border-c: 218 22% 17%;
+  /* Dark ramp chosen for the dark surface, not an inversion (v3). */
+  --uz-phase-1: 220 72% 57%;
+  --uz-phase-2: 220 80% 64%;
+  --uz-phase-3: 220 70% 71%;
+  --uz-phase-4: 220 64% 79%;
+  --uz-on-phase: 218 33% 6%;
+  --uz-border-subtle: 218 30% 13%;
+  --uz-border-strong: 218 18% 25%;
+  --uz-input-border: 218 18% 23%;
+  --uz-ring: 226 100% 71%;
+  --uz-primary: 226 100% 71%;
+  --uz-primary-hover: 226 100% 77%;
+  --uz-primary-active: 226 100% 66%;
+  --uz-primary-foreground: 218 65% 8%;
+  --uz-primary-soft: 228 55% 20%;
+  --uz-primary-soft-foreground: 220 100% 88%;
+  --uz-secondary: 218 38% 13%;
+  --uz-secondary-foreground: 0 0% 95%;
+  --uz-muted: 218 38% 13%;
+  --uz-muted-foreground: 220 12% 66%;
+  --uz-accent: 228 55% 20%;
+  --uz-accent-foreground: 220 100% 88%;
+  --uz-danger: 4 86% 63%;
+  --uz-danger-soft: 5 60% 16%;
+  --uz-danger-soft-foreground: 4 90% 82%;
+  --uz-warning: 28 90% 55%;
+  --uz-warning-soft: 30 60% 14%;
+  --uz-warning-soft-foreground: 34 90% 75%;
+  --uz-success: 152 60% 45%;
+  --uz-success-soft: 154 50% 12%;
+  --uz-success-soft-foreground: 152 70% 70%;
+  --uz-info: 226 100% 71%;
+  --uz-info-soft: 228 55% 20%;
+  --uz-info-soft-foreground: 220 100% 88%;
+  --uz-violet: 256 86% 72%;
+  --uz-violet-soft: 252 40% 22%;
+  --uz-caution: 256 86% 72%;
+  --uz-caution-soft: 252 40% 22%;
+  --uz-caution-soft-foreground: 256 90% 86%;
+  --uz-ch-grid: rgb(255, 255, 255, 0.08);
+  --uz-ch-axis: #a4a7ae;
+  --uz-ch-track: rgb(255, 255, 255, 0.1);
+  --uz-ch-fg: #f7f7f7;
+  --uz-risk-low: 152 60% 45%;
+  --uz-risk-moderate: 226 100% 71%;
+  --uz-risk-high: 28 90% 55%;
+  --uz-risk-critical: 4 86% 63%;
+  --uz-strong: 0 0% 97%;
+  --uz-strong-hover: 0 0% 85%;
+  --uz-on-strong: 218 55% 7%;
+  --uz-weak: 218 38% 13%;
+  --uz-soft-foreground: 220 10% 60%;
+  --uz-disabled: 218 18% 32%;
+  --uz-shadow-ink: 0 0% 0%;
+  --uz-shadow-gray: 0 0% 0%;
+}
+
+/* System dark — mirrors [data-theme="dark"] so an OS-dark user with no explicit
+   choice gets the full dark set, while an explicit light choice still wins. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']):not([data-theme='dark']) {
+    --uz-background: 218 55% 7%;
+    --uz-foreground: 0 0% 97%;
+    --uz-surface-1: 218 45% 10%;
+    --uz-surface-2: 218 38% 13%;
+    --uz-surface-3: 218 32% 16%;
+    --uz-border-c: 218 22% 17%;
+  /* Dark ramp chosen for the dark surface, not an inversion (v3). */
+  --uz-phase-1: 220 72% 57%;
+  --uz-phase-2: 220 80% 64%;
+  --uz-phase-3: 220 70% 71%;
+  --uz-phase-4: 220 64% 79%;
+  --uz-on-phase: 218 33% 6%;
+    --uz-border-subtle: 218 30% 13%;
+    --uz-border-strong: 218 18% 25%;
+    --uz-input-border: 218 18% 23%;
+    --uz-ring: 226 100% 71%;
+    --uz-primary: 226 100% 71%;
+    --uz-primary-hover: 226 100% 77%;
+    --uz-primary-active: 226 100% 66%;
+    --uz-primary-foreground: 218 65% 8%;
+    --uz-primary-soft: 228 55% 20%;
+    --uz-primary-soft-foreground: 220 100% 88%;
+    --uz-secondary: 218 38% 13%;
+    --uz-secondary-foreground: 0 0% 95%;
+    --uz-muted: 218 38% 13%;
+    --uz-muted-foreground: 220 12% 66%;
+    --uz-accent: 228 55% 20%;
+    --uz-accent-foreground: 220 100% 88%;
+    --uz-danger: 4 86% 63%;
+    --uz-danger-soft: 5 60% 16%;
+    --uz-danger-soft-foreground: 4 90% 82%;
+    --uz-warning: 28 90% 55%;
+    --uz-warning-soft: 30 60% 14%;
+    --uz-warning-soft-foreground: 34 90% 75%;
+    --uz-success: 152 60% 45%;
+    --uz-success-soft: 154 50% 12%;
+    --uz-success-soft-foreground: 152 70% 70%;
+    --uz-info: 226 100% 71%;
+    --uz-info-soft: 228 55% 20%;
+    --uz-info-soft-foreground: 220 100% 88%;
+    --uz-violet: 256 86% 72%;
+    --uz-violet-soft: 252 40% 22%;
+    --uz-caution: 256 86% 72%;
+    --uz-caution-soft: 252 40% 22%;
+    --uz-caution-soft-foreground: 256 90% 86%;
+    --uz-ch-grid: rgb(255, 255, 255, 0.08);
+    --uz-ch-axis: #a4a7ae;
+    --uz-ch-track: rgb(255, 255, 255, 0.1);
+    --uz-ch-fg: #f7f7f7;
+    --uz-risk-low: 152 60% 45%;
+    --uz-risk-moderate: 226 100% 71%;
+    --uz-risk-high: 28 90% 55%;
+    --uz-risk-critical: 4 86% 63%;
+    --uz-strong: 0 0% 97%;
+    --uz-strong-hover: 0 0% 85%;
+    --uz-on-strong: 218 55% 7%;
+    --uz-weak: 218 38% 13%;
+    --uz-soft-foreground: 220 10% 60%;
+    --uz-disabled: 218 18% 32%;
+    --uz-shadow-ink: 0 0% 0%;
+    --uz-shadow-gray: 0 0% 0%;
+  }
+}
+
+/* Re-expose the tokens to Tailwind. `inline` keeps the generated utilities
+   pointing at the custom properties, so theme switching is a repaint. */
+@theme inline {
+  /* ---------------------------------------------------- typography --
+     The --type-* families existed but were not in @theme, so a React
+     component could not reach them: every consumer wrote
+     text-[length:var(--type-label-size)] leading-[var(--type-label-line)] by
+     hand, or gave up and used text-xs. That is how the MDT stat strip forked
+     its own scale, and two executors independently reported it as the gap
+     that would cause the next fork.
+
+     Tailwind v4 reads --text-<name> plus the --line-height/--font-weight/
+     --letter-spacing modifiers, so `text-label` now applies all four parts of
+     the role in one utility and the scale is consumed by name. */
+  --text-page-title: var(--type-page-title-size);
+  --text-page-title--line-height: var(--type-page-title-line);
+  --text-page-title--font-weight: var(--type-page-title-weight);
+  --text-page-title--letter-spacing: var(--type-page-title-tracking);
+  --text-section: var(--type-section-size);
+  --text-section--line-height: var(--type-section-line);
+  --text-section--font-weight: var(--type-section-weight);
+  --text-section--letter-spacing: var(--type-section-tracking);
+  --text-subsection: var(--type-subsection-size);
+  --text-subsection--line-height: var(--type-subsection-line);
+  --text-subsection--font-weight: var(--type-subsection-weight);
+  --text-subsection--letter-spacing: var(--type-subsection-tracking);
+  --text-body-clinical: var(--type-body-clinical-size);
+  --text-body-clinical--line-height: var(--type-body-clinical-line);
+  --text-body-clinical--font-weight: var(--type-body-clinical-weight);
+  --text-body-clinical--letter-spacing: var(--type-body-clinical-tracking);
+  --text-body-patient: var(--type-body-patient-size);
+  --text-body-patient--line-height: var(--type-body-patient-line);
+  --text-body-patient--font-weight: var(--type-body-patient-weight);
+  --text-body-patient--letter-spacing: var(--type-body-patient-tracking);
+  --text-label: var(--type-label-size);
+  --text-label--line-height: var(--type-label-line);
+  --text-label--font-weight: var(--type-label-weight);
+  --text-label--letter-spacing: var(--type-label-tracking);
+  --text-meta: var(--type-meta-size);
+  --text-meta--line-height: var(--type-meta-line);
+  --text-meta--font-weight: var(--type-meta-weight);
+  --text-meta--letter-spacing: var(--type-meta-tracking);
+  --text-th: var(--type-th-size);
+  --text-th--line-height: var(--type-th-line);
+  --text-th--font-weight: var(--type-th-weight);
+  --text-th--letter-spacing: var(--type-th-tracking);
+  --text-td: var(--type-td-size);
+  --text-td--line-height: var(--type-td-line);
+  --text-td--font-weight: var(--type-td-weight);
+  --text-td--letter-spacing: var(--type-td-tracking);
+  --text-kpi: var(--type-kpi-size);
+  --text-kpi--line-height: var(--type-kpi-line);
+  --text-kpi--font-weight: var(--type-kpi-weight);
+  --text-kpi--letter-spacing: var(--type-kpi-tracking);
+  --text-caption: var(--type-caption-size);
+  --text-caption--line-height: var(--type-caption-line);
+  --text-caption--font-weight: var(--type-caption-weight);
+  --text-caption--letter-spacing: var(--type-caption-tracking);
+  --text-status: var(--type-status-size);
+  --text-status--line-height: var(--type-status-line);
+  --text-status--font-weight: var(--type-status-weight);
+  --text-status--letter-spacing: var(--type-status-tracking);
+  --text-title-h4: var(--type-title-h4-size);
+  --text-title-h4--line-height: var(--type-title-h4-line);
+  --text-title-h4--font-weight: var(--type-title-h4-weight);
+  --text-title-h4--letter-spacing: var(--type-title-h4-tracking);
+  --text-title-h5: var(--type-title-h5-size);
+  --text-title-h5--line-height: var(--type-title-h5-line);
+  --text-title-h5--font-weight: var(--type-title-h5-weight);
+  --text-title-h5--letter-spacing: var(--type-title-h5-tracking);
+  --text-title-h6: var(--type-title-h6-size);
+  --text-title-h6--line-height: var(--type-title-h6-line);
+  --text-title-h6--font-weight: var(--type-title-h6-weight);
+  --text-title-h6--letter-spacing: var(--type-title-h6-tracking);
+  --text-label-lg: var(--type-label-lg-size);
+  --text-label-lg--line-height: var(--type-label-lg-line);
+  --text-label-lg--font-weight: var(--type-label-lg-weight);
+  --text-label-lg--letter-spacing: var(--type-label-lg-tracking);
+  --text-label-md: var(--type-label-md-size);
+  --text-label-md--line-height: var(--type-label-md-line);
+  --text-label-md--font-weight: var(--type-label-md-weight);
+  --text-label-md--letter-spacing: var(--type-label-md-tracking);
+  --text-label-sm: var(--type-label-sm-size);
+  --text-label-sm--line-height: var(--type-label-sm-line);
+  --text-label-sm--font-weight: var(--type-label-sm-weight);
+  --text-label-sm--letter-spacing: var(--type-label-sm-tracking);
+  --text-label-xs: var(--type-label-xs-size);
+  --text-label-xs--line-height: var(--type-label-xs-line);
+  --text-label-xs--font-weight: var(--type-label-xs-weight);
+  --text-label-xs--letter-spacing: var(--type-label-xs-tracking);
+  --text-paragraph-lg: var(--type-paragraph-lg-size);
+  --text-paragraph-lg--line-height: var(--type-paragraph-lg-line);
+  --text-paragraph-lg--font-weight: var(--type-paragraph-lg-weight);
+  --text-paragraph-lg--letter-spacing: var(--type-paragraph-lg-tracking);
+  --text-paragraph-md: var(--type-paragraph-md-size);
+  --text-paragraph-md--line-height: var(--type-paragraph-md-line);
+  --text-paragraph-md--font-weight: var(--type-paragraph-md-weight);
+  --text-paragraph-md--letter-spacing: var(--type-paragraph-md-tracking);
+  --text-paragraph-sm: var(--type-paragraph-sm-size);
+  --text-paragraph-sm--line-height: var(--type-paragraph-sm-line);
+  --text-paragraph-sm--font-weight: var(--type-paragraph-sm-weight);
+  --text-paragraph-sm--letter-spacing: var(--type-paragraph-sm-tracking);
+  --text-paragraph-xs: var(--type-paragraph-xs-size);
+  --text-paragraph-xs--line-height: var(--type-paragraph-xs-line);
+  --text-paragraph-xs--font-weight: var(--type-paragraph-xs-weight);
+  --text-paragraph-xs--letter-spacing: var(--type-paragraph-xs-tracking);
+  --text-subheading-sm: var(--type-subheading-sm-size);
+  --text-subheading-sm--line-height: var(--type-subheading-sm-line);
+  --text-subheading-sm--font-weight: var(--type-subheading-sm-weight);
+  --text-subheading-sm--letter-spacing: var(--type-subheading-sm-tracking);
+  --text-subheading-xs: var(--type-subheading-xs-size);
+  --text-subheading-xs--line-height: var(--type-subheading-xs-line);
+  --text-subheading-xs--font-weight: var(--type-subheading-xs-weight);
+  --text-subheading-xs--letter-spacing: var(--type-subheading-xs-tracking);
+
+  --spacing-gutter: var(--uz-gutter);
+  --spacing-section: var(--uz-section-gap);
+  --spacing-panel: var(--uz-panel-pad);
+  --spacing-stack: var(--uz-stack-gap);
+
+  --color-background: hsl(var(--uz-background));
+  --color-foreground: hsl(var(--uz-foreground));
+  --color-surface-1: hsl(var(--uz-surface-1));
+  --color-surface-2: hsl(var(--uz-surface-2));
+  --color-surface-3: hsl(var(--uz-surface-3));
+  --color-line: hsl(var(--uz-border-c));
+  --color-line-subtle: hsl(var(--uz-border-subtle));
+  --color-line-strong: hsl(var(--uz-border-strong));
+  --color-ring: hsl(var(--uz-ring));
+  --color-primary: hsl(var(--uz-primary));
+  --color-primary-hover: hsl(var(--uz-primary-hover));
+  --color-primary-foreground: hsl(var(--uz-primary-foreground));
+  --color-primary-soft: hsl(var(--uz-primary-soft));
+  --color-primary-soft-foreground: hsl(var(--uz-primary-soft-foreground));
+  --color-muted: hsl(var(--uz-muted));
+  --color-muted-foreground: hsl(var(--uz-muted-foreground));
+  --color-accent: hsl(var(--uz-accent));
+  --color-accent-foreground: hsl(var(--uz-accent-foreground));
+  --color-danger: hsl(var(--uz-danger));
+  --color-danger-soft: hsl(var(--uz-danger-soft));
+  --color-danger-soft-foreground: hsl(var(--uz-danger-soft-foreground));
+  --color-warning: hsl(var(--uz-warning));
+  --color-warning-soft: hsl(var(--uz-warning-soft));
+  --color-warning-soft-foreground: hsl(var(--uz-warning-soft-foreground));
+  --color-success: hsl(var(--uz-success));
+  --color-success-soft: hsl(var(--uz-success-soft));
+  --color-success-soft-foreground: hsl(var(--uz-success-soft-foreground));
+  --color-info: hsl(var(--uz-info));
+  --color-info-soft: hsl(var(--uz-info-soft));
+  --color-info-soft-foreground: hsl(var(--uz-info-soft-foreground));
+  --color-caution: hsl(var(--uz-caution));
+  --color-caution-soft: hsl(var(--uz-caution-soft));
+  --color-caution-soft-foreground: hsl(var(--uz-caution-soft-foreground));
+  --color-brand-solid: hsl(var(--uz-brand-solid));
+  --color-on-brand: hsl(var(--uz-on-brand));
+  --color-danger-solid: hsl(var(--uz-danger-solid));
+  --color-danger-solid-hover: hsl(var(--uz-danger-solid-hover));
+  --color-warning-solid: hsl(var(--uz-warning-solid));
+  --color-success-solid: hsl(var(--uz-success-solid));
+  --color-on-solid: hsl(var(--uz-on-solid));
+  --color-risk-low: hsl(var(--uz-risk-low));
+  --color-risk-moderate: hsl(var(--uz-risk-moderate));
+  --color-risk-high: hsl(var(--uz-risk-high));
+  --color-risk-critical: hsl(var(--uz-risk-critical));
+  --color-strong: hsl(var(--uz-strong));
+  --color-strong-hover: hsl(var(--uz-strong-hover));
+  --color-on-strong: hsl(var(--uz-on-strong));
+  --color-weak: hsl(var(--uz-weak));
+  --color-soft-foreground: hsl(var(--uz-soft-foreground));
+  --color-disabled: hsl(var(--uz-disabled));
+  /* THE RADIUS SCALE — capped at 12px (product decision 2026-09-25): no
+     corner in the workspace is rounder than a card's. xs marks and tracks ·
+     sm tags, badges and the rows inside a popup · md anything a hand
+     touches · lg cards, panels,
+     popups and dialogs. xl and above are aliases of lg, so no utility can
+     reach past the cap. 50% / 999px stay the circle role (avatars, dots,
+     switch tracks) — a shape, not a corner. */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-xl: var(--radius-lg);
+  --radius-2xl: var(--radius-lg);
+  --radius-3xl: var(--radius-lg);
+  --radius-4xl: var(--radius-lg);
+  /* THE ELEVATION SCALE — three depths. Resting, raised, overlay. `up` is the
+     same raised depth thrown upward for a bar stuck to the bottom edge, and
+     `brand` the one glow a primary action is allowed. Shadows that are not
+     depth at all — the focus ring, the severity stripe, the inset hairline —
+     are roles and stay as they are written. */
+  /* Align UI's scale (alignui tailwind.config shadows), cast in the shadow
+     inks above. regular-* are single-layer depths; custom-* are the stacked,
+     hairline-ringed depths Align UI puts on cards, menus and toasts. */
+  --shadow-regular-xs: 0 1px 2px 0 hsl(var(--uz-shadow-ink) / 0.03);
+  --shadow-regular-sm: 0 2px 4px hsl(var(--uz-shadow-ink) / 0.04);
+  --shadow-regular-md: 0 16px 32px -12px hsl(var(--uz-shadow-ink) / 0.1);
+  --shadow-custom-xs:
+    0 0 0 1px hsl(var(--uz-shadow-gray) / 0.04), 0 4px 8px -2px hsl(var(--uz-shadow-gray) / 0.06),
+    0 2px 4px hsl(var(--uz-shadow-gray) / 0.04), 0 1px 2px hsl(var(--uz-shadow-gray) / 0.04),
+    inset 0 -1px 1px -0.5px hsl(var(--uz-shadow-gray) / 0.06);
+  --shadow-custom-sm:
+    0 0 0 1px hsl(var(--uz-shadow-gray) / 0.04), 0 16px 8px -8px hsl(var(--uz-shadow-gray) / 0.01),
+    0 12px 6px -6px hsl(var(--uz-shadow-gray) / 0.02), 0 5px 5px -2.5px hsl(var(--uz-shadow-gray) / 0.08),
+    0 1px 3px -1.5px hsl(var(--uz-shadow-gray) / 0.16), inset 0 -0.5px 0.5px hsl(var(--uz-shadow-gray) / 0.08);
+  --shadow-custom-md:
+    0 0 0 1px hsl(var(--uz-shadow-gray) / 0.04), 0 1px 1px 0.5px hsl(var(--uz-shadow-gray) / 0.04),
+    0 3px 3px -1.5px hsl(var(--uz-shadow-gray) / 0.02), 0 6px 6px -3px hsl(var(--uz-shadow-gray) / 0.04),
+    0 12px 12px -6px hsl(var(--uz-shadow-gray) / 0.04), 0 24px 24px -12px hsl(var(--uz-shadow-gray) / 0.04),
+    0 48px 48px -24px hsl(var(--uz-shadow-gray) / 0.04), inset 0 -1px 1px -0.5px hsl(var(--uz-shadow-gray) / 0.06);
+  --shadow-custom-lg:
+    0 0 0 1px hsl(var(--uz-shadow-gray) / 0.04), 0 1px 1px 0.5px hsl(var(--uz-shadow-gray) / 0.04),
+    0 3px 3px -1.5px hsl(var(--uz-shadow-gray) / 0.02), 0 6px 6px -3px hsl(var(--uz-shadow-gray) / 0.04),
+    0 12px 12px -6px hsl(var(--uz-shadow-gray) / 0.04), 0 24px 24px -12px hsl(var(--uz-shadow-gray) / 0.04),
+    0 48px 48px -24px hsl(var(--uz-shadow-gray) / 0.04), 0 96px 96px -32px hsl(var(--uz-shadow-gray) / 0.06),
+    inset 0 -1px 1px -0.5px hsl(var(--uz-shadow-gray) / 0.06);
+  --shadow-tooltip: 0 12px 24px 0 hsl(var(--uz-shadow-ink) / 0.06), 0 1px 2px 0 hsl(var(--uz-shadow-ink) / 0.03);
+  --shadow-toggle: 0 6px 10px 0 hsl(var(--uz-shadow-ink) / 0.06), 0 2px 4px 0 hsl(var(--uz-shadow-ink) / 0.03);
+  /* Focus halos — Align UI's button-*-focus: a 2px ground gap, then a 4px
+     tinted ring. The tint is 0.24 here, not Align UI's 0.10: the halo is the
+     focus indicator on its own and has to be seen on a clinical screen. */
+  --shadow-focus-primary: 0 0 0 2px hsl(var(--uz-surface-1)), 0 0 0 4px hsl(var(--uz-primary) / 0.28);
+  --shadow-focus-neutral: 0 0 0 2px hsl(var(--uz-surface-1)), 0 0 0 4px hsl(var(--uz-soft-foreground) / 0.28);
+  --shadow-focus-danger: 0 0 0 2px hsl(var(--uz-surface-1)), 0 0 0 4px hsl(var(--uz-danger) / 0.24);
+  /* The workspace's own names, now resolved onto Align UI depths. */
+  --shadow-xs: var(--shadow-regular-xs);
+  --shadow-md: var(--shadow-custom-xs);
+  --shadow-lg: var(--shadow-custom-md);
+  --shadow-up: 0 -8px 24px -12px hsl(var(--uz-shadow-ink) / 0.18);
+  --shadow-brand: 0 1px 2px 0 hsl(var(--uz-shadow-ink) / 0.24), 0 8px 18px -8px hsl(var(--uz-primary) / 0.55);
+  --shadow-sm: var(--shadow-regular-sm);
+
+  /* MOTION. Align UI moves every control state in 200ms ease-out; overlays
+     enter with fade + 95% zoom + a 2px slide from the side they open on. The
+     landing's entrance curve is the spring-like ease below. */
+  --ease-uz: cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-uz-pop: uz-pop 200ms var(--ease-uz) both;
+  --animate-uz-fade: uz-fade 200ms ease-out both;
+  --animate-uz-rise: uz-rise 320ms var(--ease-uz) both;
+  --animate-uz-toast: uz-toast 320ms var(--ease-uz) both;
+}
+
+@keyframes uz-pop {
+  from { opacity: 0; transform: translateY(-4px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes uz-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes uz-rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes uz-toast {
+  from { opacity: 0; transform: translateX(24px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ------------------------------------------------------------------ base --
+   Scoped to `.uz-app` so the marketing/auth routes are untouched. Inter is the
+   project face everywhere: tokens.css states headings and metric values must
+   NOT be serif, which is why no display serif appears in this layer. */
+.uz-app {
+  --uz-topbar-height: var(--uz-topbar-h, 4rem);
+
+  min-height: 100dvh;
+  background: hsl(var(--uz-background));
+  color: hsl(var(--uz-foreground));
+  /* The redesign faces (uzcure-fonts.ts, attached on <html>): Inter 28pt for
+     text, Inter 24pt for headings, DM Mono for figures. --font-inter stays
+     next in the stack as the per-glyph companion for anything the exported
+     .ttf files do not carry. */
+  --uz-font-display: var(--font-uzcure-display), var(--font-uzcure-sans), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --uz-font-mono: var(--font-uzcure-mono), ui-monospace, monospace;
+  font-family:
+    var(--font-uzcure-sans),
+    var(--font-inter),
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    sans-serif;
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* The workspace type scale is owned here, not by per-component utilities.
+   globals.css sets bare `h1`/`h2` rules (display sizes for the marketing and
+   auth routes) OUTSIDE any cascade layer, and unlayered CSS beats every layered
+   Tailwind utility no matter its specificity — so `text-xl` on a heading was
+   silently losing to `font-size: clamp(3.3rem, 7.2vw, 6.7rem)`. These
+   class-scoped rules are also unlayered, so they win on specificity and give the
+   workspace a clinical scale instead of an editorial one. */
+.uz-app :is(h1, h2, h3, h4) {
+  font-family: var(--uz-font-display);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  max-width: none;
+  margin: 0;
+}
+
+/* The page title is Align UI title-h5: the display cut, medium, tight. */
+.uz-app h1 {
+  font-size: 1.375rem;
+  line-height: 1.3;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+
+/* Align UI label-md for section and card titles: 16px, medium, Inter
+   Display — the weight a card title needs, not a document heading's. */
+.uz-app h2 {
+  font-size: 1rem;
+  line-height: 1.5;
+  font-weight: 500;
+  letter-spacing: -0.011em;
+}
+
+.uz-app h3 {
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+/* Patient 360: the patient's name is the subject of the page and outranks the route title
+   (Astra R11: a utility class cannot resize a heading here, these heading rules are unlayered;
+   the doubled class is this file's way to give one heading its own size, as rehab-generation.css). */
+.uz-app h2.p360-patient-name.p360-patient-name {
+  font-size: 1.625rem;
+  line-height: 2rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+@media (min-width: 640px) {
+  .uz-app h1 {
+    font-size: 1.5rem;
+  }
+}
+
+/* --------------------------------------------------------------- sidebar --
+   Align UI's light sidebar (components/uz/shell/sidebar.tsx): the card
+   ground with a hairline edge, 24px of inset (the workspace gutter; 16px in
+   the phone drawer), grouped items. An item rests in sub-600 with a soft-400
+   icon, tints bg-weak-50 on hover, and when current turns strong with a
+   primary icon, a 3px primary bar on the item's own left edge and a trailing
+   chevron. It follows the theme like every other surface.
+
+   ONE LEFT LINE AND ONE RIGHT LINE, 24px in. The brand's mark, the group
+   titles and each item's icon start exactly at the inset; an item carries
+   its own 12px (px-3) inside its tinted ground, so the menu body is inset
+   by the gutter less those 12px and the grounds reach out past the line.
+   The badges and chevrons end on the mirror line on the right.
+
+   Collapsed (html[data-sidebar="collapsed"], stamped pre-paint by
+   app/layout.tsx; or html[data-sidebar-screen="collapsed"], which the plan
+   composer route carries between 1024px and 1599px - stamped pre-paint by
+   the same script and kept by shell/sidebar-state.ts while the route is
+   open, never touching the stored preference) it becomes an 80px icon rail:
+   labels, group titles and the
+   chevron go, a group title becomes a hairline, and the unread badge becomes
+   a dot on the icon. Names stay reachable as each link's aria-label and
+   tooltip. */
+.uz-app .uz-sidebar {
+  --uz-side-pad: 1.5rem;
+  width: var(--uz-sidebar-width);
+  background: hsl(var(--uz-surface-1));
+  border-right: 1px solid hsl(var(--uz-border-c));
+  transition: width 200ms ease-out;
+}
+
+.uz-app .uz-side-head {
+  padding-inline: var(--uz-side-pad);
+}
+
+.uz-app .uz-side-body {
+  padding: var(--uz-side-pad) calc(var(--uz-side-pad) - 0.75rem);
+}
+
+.uz-app .uz-side-drawer {
+  --uz-side-pad: 1rem;
+}
+
+.uz-app .uz-side-link {
+  color: hsl(var(--uz-muted-foreground));
+  transition:
+    background-color 200ms ease-out,
+    color 200ms ease-out;
+}
+
+.uz-app .uz-side-link .uz-side-icon {
+  color: hsl(var(--uz-soft-foreground));
+  transition: color 200ms ease-out;
+}
+
+.uz-app .uz-side-link:hover {
+  background: hsl(var(--uz-weak));
+  color: hsl(var(--uz-foreground));
+}
+
+.uz-app .uz-side-link:hover .uz-side-icon {
+  color: hsl(var(--uz-muted-foreground));
+}
+
+.uz-app .uz-side-link[aria-current="page"] {
+  background: hsl(var(--uz-weak));
+  color: hsl(var(--uz-foreground));
+}
+
+.uz-app .uz-side-link[aria-current="page"] .uz-side-icon {
+  color: hsl(var(--uz-primary));
+}
+
+/* The current item's marker sits ON the item — its left edge, inside the
+   tinted ground — not on the sidebar's far edge, where it read as detached
+   from the row it marks. */
+.uz-app .uz-side-link[aria-current="page"]::before {
+  content: "";
+  position: absolute;
+  inset-block: 0.625rem;
+  inset-inline-start: 0;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: hsl(var(--uz-primary));
+}
+
+/* The unread dot is only for the collapsed rail, where the count has no room. */
+.uz-app .uz-side-dot {
+  display: none;
+  position: absolute;
+  top: -2px;
+  right: -3px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: hsl(var(--uz-danger-solid));
+  box-shadow: 0 0 0 2px hsl(var(--uz-surface-1));
+}
+
+@media (min-width: 1024px) {
+  :root:is([data-sidebar="collapsed"], [data-sidebar-screen="collapsed"]) .uz-app .uz-sidebar {
+    --uz-side-pad: 1rem;
+    width: var(--uz-sidebar-collapsed-width);
+  }
+
+  :root:is([data-sidebar="collapsed"], [data-sidebar-screen="collapsed"]) .uz-app .uz-sidebar :is(.uz-side-label, .uz-side-badge, .uz-side-text) {
+    display: none;
+  }
+
+  :root:is([data-sidebar="collapsed"], [data-sidebar-screen="collapsed"]) .uz-app .uz-sidebar .uz-side-head {
+    justify-content: center;
+  }
+
+  /* The rail centres its icons, so the menu takes the full 16px inset:
+     48px grounds, not the expanded rule's 72px. */
+  :root:is([data-sidebar="collapsed"], [data-sidebar-screen="collapsed"]) .uz-app .uz-sidebar .uz-side-body {
+    padding-inline: var(--uz-side-pad);
+  }
+
+  :root:is([data-sidebar="collapsed"], [data-sidebar-screen="collapsed"]) .uz-app .uz-sidebar .uz-side-brand {
+    padding-inline: 0;
+  }
+
+  :root:is([data-sidebar="collapsed"], [data-sidebar-screen="collapsed"]) .uz-app .uz-sidebar .uz-side-link {
+    justify-content: center;
+    padding-inline: 0;
+  }
+
+  :root:is([data-sidebar="collapsed"], [data-sidebar-screen="collapsed"]) .uz-app .uz-sidebar .uz-side-dot {
+    display: block;
+  }
+
+  :root:is([data-sidebar="collapsed"], [data-sidebar-screen="collapsed"]) .uz-app .uz-sidebar .uz-side-group-label {
+    height: 1px;
+    margin: 0.25rem 0.5rem 0.5rem;
+    padding: 0;
+    overflow: hidden;
+    color: transparent;
+    background: hsl(var(--uz-border-c));
+  }
+
+  :root:is([data-sidebar="collapsed"], [data-sidebar-screen="collapsed"]) .uz-app .uz-sidebar .uz-side-group:first-child .uz-side-group-label {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .uz-app .uz-sidebar,
+  .uz-app .uz-side-link,
+  .uz-app .uz-side-link .uz-side-icon {
+    transition: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  /* --uz-topbar-h is the header's measured height (app-shell.tsx); the
+     declared value is only the fallback before the first measurement. */
+  .uz-app {
+    --uz-topbar-height: var(--uz-topbar-h, 4rem);
+  }
+
+  /* 64px on every route, the height of the sidebar's brand row, so the two
+     hairlines meet in one line across the screen. A literal, never the
+     measured var: a height fed by its own measurement could only ever grow. */
+  /* The header's edges are the content column's edges (main is 24px in on
+     each side, the gutter), measured to what is drawn rather than to the hit
+     targets: the collapse toggle's icon sits 10px inside its 40px button and
+     the avatar 4px inside its trigger, so the padding gives those back. */
+  .uz-app .uz-workspace-topbar {
+    height: 4rem;
+    padding: 0 calc(var(--uz-gutter) - 0.25rem) 0 calc(var(--uz-gutter) - 0.625rem);
+  }
+
+  .uz-app main > [role="note"] {
+    margin-right: 17.75rem;
+    margin-bottom: 0.5rem;
+    min-height: 2.35rem;
+    padding-block: 0.5rem;
+  }
+}
+
+/* A KPI figure is Align UI's title-h5: the display cut at 24px, medium. */
+.uz-app .uz-kpi-value {
+  font-family: var(--uz-font-display);
+}
+
+/* Digits that stack in columns must align — metrics, tables, vitals. */
+.uz-app .tabular {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum';
+}
+
+.uz-app :is(a, button, [role='button'], input, select, textarea):focus-visible {
+  outline: 2px solid hsl(var(--uz-ring));
+  outline-offset: 2px;
+  border-radius: var(--radius-md);
+}
+
+/* ------------------------------------------------------------ data table --
+   The responsive layer of the Align Table (components/uz/ui/table.tsx,
+   `<Table stack>`). On a wide screen the kit's own utilities draw the table;
+   under 768px each row becomes a stacked card and every cell grows its own
+   label from `data-label`, so clinical data never forces a horizontal scroll
+   and no markup is duplicated for mobile. Labels use Align UI's label-xs
+   (12px medium sub-600), not an uppercase caption. */
+.uz-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+@media (max-width: 767px) {
+  .uz-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .uz-table tbody tr {
+    display: grid;
+    gap: 0.5rem;
+    padding: 0.875rem var(--uz-panel-pad);
+  }
+
+  .uz-table td {
+    display: grid;
+    grid-template-columns: 8rem minmax(0, 1fr);
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0;
+    /* A figure column is end-aligned on a wide table; stacked, its label
+       and value read left to right like every other row of the card. */
+    text-align: start;
+  }
+
+  /* A cell without a column name (a row action, a full-width sub-row) takes
+     the card's whole width instead of squeezing into the label track. */
+  .uz-table td:not([data-label]) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .uz-table td[data-label]::before {
+    content: attr(data-label);
+    color: hsl(var(--uz-muted-foreground));
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
+
+  /* The identity cell leads the card and needs no label. */
+  .uz-table td[data-lead] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .uz-table td[data-lead]::before {
+    content: none;
+  }
+}
+
+/* ---------------------------------------------------------------- surfaces --
+   Surface treatment harmonised across the workspace. Borders carry structure
+   and elevation stays almost imperceptible — the Linear/Stripe reading, where
+   a panel is defined by a crisp hairline and a barely-there lift rather than a
+   drop shadow. Heavy shadows read as consumer software and make dense clinical
+   screens noisy. */
+.uz-app .uz-surface {
+  border: 1px solid hsl(var(--uz-border-c));
+  background: hsl(var(--uz-surface-1));
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-regular-xs);
+}
+
+/* A panel that is only a header draws no hairline under it: the card edge is
+   already there. */
+.uz-app .uz-surface > [data-panel-header]:last-child {
+  border-bottom-width: 0;
+}
+
+/* Focus is a single consistent ring everywhere, at 2px with a 2px offset, which
+   stays visible on both themes without the halo that a thick outline creates on
+   dense layouts. */
+.uz-app :is(a, button, [role='button'], input, select, textarea, [role='tab']):focus-visible {
+  outline: 2px solid hsl(var(--uz-ring));
+  outline-offset: 2px;
+  border-radius: var(--radius-md);
+}
+
+/* The Select / Combobox trigger (components/uz/ui/select.tsx) is a button,
+   but it is a FIELD: it takes the field's focus halo (its own utilities),
+   not the 2px outline every other button gets above. */
+.uz-app .uz-select-trigger:focus-visible {
+  outline: none;
+}
+
+/* The search field inside a searchable select's popup. The popup portals to
+   <body>, outside .uz-app, where the field rules below do not reach, so it
+   carries the same look itself; inside a modal (within .uz-app) the field
+   rules apply as they do to every input. */
+.uz-select-search {
+  width: 100%;
+  min-height: 2.5rem;
+  padding: 0 0.75rem 0 2.5rem;
+  border: 1px solid hsl(var(--uz-input-border));
+  border-radius: var(--radius-md);
+  background: hsl(var(--uz-surface-1));
+  color: hsl(var(--uz-foreground));
+  font: inherit;
+  font-size: 0.875rem;
+  box-shadow: var(--shadow-regular-xs);
+  outline: none;
+  transition:
+    border-color 200ms ease-out,
+    box-shadow 200ms ease-out;
+}
+
+.uz-select-search:focus {
+  border-color: hsl(var(--uz-strong));
+  box-shadow: var(--shadow-focus-neutral);
+}
+
+/* NumberInput (components/uz/ui/field.tsx): the text field sits inside the
+   control's own ringed group with the steppers, so the field rules below
+   must not draw a second box inside it. !important because those rules are
+   deliberately unlayered and more specific than any one-class selector. */
+.uz-number-input,
+.uz-bare-field {
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  min-height: 0 !important;
+  outline: none !important;
+}
+
+/* A field drawn inside its own frame (the chat composer): no padding of its
+   own either — the frame gives it the room. */
+.uz-bare-field {
+  padding: 0 !important;
+}
+
+.uz-select-search::placeholder {
+  color: hsl(var(--uz-soft-foreground));
+}
+
+/* ------------------------------------------------------------- components --
+   Controls share one geometry so a button, an input and a tab read as the same
+   family — the Fluent/HIG discipline where control height and radius are system
+   constants rather than per-screen choices. */
+/* Text-like inputs are matched by EXCLUSION, not enumeration: the plan
+   composer's patient picker shipped at 506x24 because it carried no `type`
+   attribute and silently escaped the old  input[type='text'|...]  list, as did
+   MDT's date/text fields (38px). Widget-like types opt out below; anything
+   else — including a forgotten or future `type` — inherits the system
+   geometry and can never fall under the 40px interactive floor again. */
+.uz-app
+  :is(
+    input:not(
+        [type='checkbox'],
+        [type='radio'],
+        [type='range'],
+        [type='file'],
+        [type='color'],
+        [type='button'],
+        [type='submit'],
+        [type='reset'],
+        [type='image'],
+        [type='hidden']
+      ),
+    select,
+    textarea
+  ) {
+  min-height: 2.5rem;
+  border: 1px solid hsl(var(--uz-input-border));
+  border-radius: var(--radius-md);
+  background: hsl(var(--uz-surface-1));
+  color: hsl(var(--uz-foreground));
+  font: inherit;
+  font-size: 0.875rem;
+}
+
+.uz-app :is(input, select, textarea)::placeholder {
+  color: hsl(var(--uz-soft-foreground));
+  transition: color 200ms ease-out;
+}
+
+/* ALIGN UI FIELD STATES (alignui input.tsx / select.tsx / textarea.tsx).
+     rest      white ground, stroke-soft-200 hairline, regular-xs shadow
+     hover     bg-weak-50, the hairline and shadow fall away
+     focus     stroke-strong-950 hairline + the neutral focus halo
+     invalid   error hairline; its focus halo is the error one
+     disabled  bg-weak-50, no hairline, no shadow, text-disabled-300
+   The rules sit on the same unlayered selector the geometry above uses, so
+   they reach every field the workspace renders — shared component or raw
+   element — without a class on each. */
+.uz-app
+  :is(
+    input:not(
+        [type='checkbox'],
+        [type='radio'],
+        [type='range'],
+        [type='file'],
+        [type='color'],
+        [type='button'],
+        [type='submit'],
+        [type='reset'],
+        [type='image'],
+        [type='hidden']
+      ),
+    select,
+    textarea
+  ) {
+  border-color: hsl(var(--uz-border-c));
+  box-shadow: var(--shadow-regular-xs);
+  transition:
+    background-color 200ms ease-out,
+    border-color 200ms ease-out,
+    box-shadow 200ms ease-out,
+    color 200ms ease-out;
+}
+
+.uz-app
+  :is(
+    input:not([type='checkbox'], [type='radio'], [type='range'], [type='file'], [type='color'], [type='button'], [type='submit'], [type='reset'], [type='image'], [type='hidden']),
+    select,
+    textarea
+  ):hover:not(:focus, :disabled, [aria-invalid='true']) {
+  background-color: hsl(var(--uz-weak));
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.uz-app
+  :is(
+    input:not([type='checkbox'], [type='radio'], [type='range'], [type='file'], [type='color'], [type='button'], [type='submit'], [type='reset'], [type='image'], [type='hidden']),
+    select,
+    textarea
+  ):hover::placeholder,
+.uz-app :is(input, textarea):focus::placeholder {
+  color: hsl(var(--uz-muted-foreground));
+}
+
+.uz-app
+  :is(
+    input:not([type='checkbox'], [type='radio'], [type='range'], [type='file'], [type='color'], [type='button'], [type='submit'], [type='reset'], [type='image'], [type='hidden']),
+    select,
+    textarea
+  ):focus {
+  outline: none;
+  background-color: hsl(var(--uz-surface-1));
+  border-color: hsl(var(--uz-strong));
+  box-shadow: var(--shadow-focus-neutral);
+}
+
+.uz-app
+  :is(
+    input:not([type='checkbox'], [type='radio'], [type='range'], [type='file'], [type='color'], [type='button'], [type='submit'], [type='reset'], [type='image'], [type='hidden']),
+    select,
+    textarea
+  )[aria-invalid='true'] {
+  border-color: hsl(var(--uz-danger));
+}
+
+.uz-app
+  :is(
+    input:not([type='checkbox'], [type='radio'], [type='range'], [type='file'], [type='color'], [type='button'], [type='submit'], [type='reset'], [type='image'], [type='hidden']),
+    select,
+    textarea
+  )[aria-invalid='true']:focus {
+  border-color: hsl(var(--uz-danger));
+  box-shadow: var(--shadow-focus-danger);
+}
+
+.uz-app
+  :is(
+    input:not([type='checkbox'], [type='radio'], [type='range'], [type='file'], [type='color'], [type='button'], [type='submit'], [type='reset'], [type='image'], [type='hidden']),
+    select,
+    textarea
+  ):is(:disabled, [readonly]:not(select)) {
+  background-color: hsl(var(--uz-weak));
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.uz-app :is(input, select, textarea):disabled {
+  color: hsl(var(--uz-disabled));
+  cursor: not-allowed;
+}
+
+.uz-app :is(input, textarea):disabled::placeholder {
+  color: hsl(var(--uz-disabled));
+}
+
+/* Select: Align UI's trigger — the native control keeps its keyboard and
+   screen-reader behaviour, the chevron is drawn from the text colour so it
+   follows every state above, and it turns a half-turn while the list is open
+   where the browser exposes that (:open). */
+.uz-app select:not([multiple], [size]) {
+  -webkit-appearance: none;
+  appearance: none;
+  padding-right: 2.25rem;
+  /* Align UI's arrow-down-s: a 1.5px chevron, drawn as the two strokes of a
+     V from the text colour so it follows every field state. */
+  background-image:
+    linear-gradient(45deg, transparent calc(50% - 0.75px), currentColor calc(50% - 0.75px), currentColor calc(50% + 0.75px), transparent calc(50% + 0.75px)),
+    linear-gradient(-45deg, transparent calc(50% - 0.75px), currentColor calc(50% - 0.75px), currentColor calc(50% + 0.75px), transparent calc(50% + 0.75px));
+  background-position:
+    right 1.125rem top 50%,
+    right 0.75rem top 50%;
+  background-size: 0.375rem 0.375rem;
+  background-repeat: no-repeat;
+  cursor: pointer;
+}
+
+.uz-app select:not([multiple], [size]):disabled {
+  cursor: not-allowed;
+}
+
+.uz-app select option {
+  background-color: hsl(var(--uz-surface-1));
+  color: hsl(var(--uz-foreground));
+}
+
+.uz-app textarea {
+  border-radius: 12px;
+  line-height: 1.5;
+}
+
+/* ALIGN UI CHECKBOX, RADIO AND SWITCH (alignui checkbox.tsx / radio.tsx /
+   switch.tsx), drawn on the native elements so every one in the workspace —
+   shared component or raw markup — keeps its keyboard, form and
+   screen-reader behaviour and simply wears the system.
+
+   THE ELEMENT IS THE TARGET, THE PSEUDO-ELEMENT IS THE CONTROL. The input box
+   is 40x40 (the workspace target floor the route sweeps measure) and gives
+   12px back on every side through negative margins, so it occupies Align UI's
+   16px in the layout. The visible box is ::before, the check or thumb is
+   ::after, and the focus outline is pulled in by -10px so it hugs the 16px
+   box with a 2px gap, exactly like Align UI's focus halo.
+
+     rest      16px, 4px radius (radio: circle), 1.5px stroke-soft-200 inset
+               ring on white, Align UI's 2px drop shadow
+     hover     ring steps to stroke-sub-300
+     checked   primary-base fill, white check; hover primary-darker
+     radio     checked = white centre inside a 4px primary ring
+     switch    28x16 track, 12px thumb; checked = primary track, thumb slides
+     disabled  bg-weak-50 ground, soft ring; checked-disabled keeps the mark
+
+   In @layer base ON PURPOSE: this is a default, so a component rule that
+   already paints a particular checkbox (the settings toggle list) still wins. */
+@layer base {
+  .uz-app input:is([type='checkbox'], [type='radio']) {
+    -webkit-appearance: none;
+    appearance: none;
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: 2.5rem;
+    height: 2.5rem;
+    margin: -0.75rem;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-lg);
+    background: transparent;
+    box-shadow: none;
+    color: hsl(var(--uz-on-brand));
+    vertical-align: middle;
+    cursor: pointer;
+  }
+
+  .uz-app input[type='radio'] {
+    border-radius: 999px;
+  }
+
+  .uz-app input:is([type='checkbox'], [type='radio'])::before,
+  .uz-app input:is([type='checkbox'], [type='radio'])::after {
+    content: '';
+    grid-area: 1 / 1;
+    transition:
+      background-color 200ms ease-out,
+      box-shadow 200ms ease-out,
+      transform 200ms var(--ease-uz);
+  }
+
+  .uz-app input:is([type='checkbox'], [type='radio'])::before {
+    width: 1rem;
+    height: 1rem;
+    border-radius: 4px;
+    background-color: hsl(var(--uz-surface-1));
+    box-shadow:
+      inset 0 0 0 1.5px hsl(var(--uz-border-c)),
+      0 2px 2px hsl(var(--uz-shadow-ink) / 0.06);
+  }
+
+  .uz-app input[type='radio']::before {
+    border-radius: 999px;
+  }
+
+  .uz-app input:is([type='checkbox'], [type='radio']):hover:not(:checked, :indeterminate, :disabled)::before,
+  .uz-app label:hover > input:is([type='checkbox'], [type='radio']):not(:checked, :indeterminate, :disabled)::before {
+    box-shadow:
+      inset 0 0 0 1.5px hsl(var(--uz-border-strong)),
+      0 2px 2px hsl(var(--uz-shadow-ink) / 0.06);
+  }
+
+  /* Check mark / indeterminate bar */
+  .uz-app input[type='checkbox']::after {
+    width: 0.625rem;
+    height: 0.625rem;
+    background: currentColor;
+    clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+    transform: scale(0);
+  }
+
+  .uz-app input[type='checkbox']:is(:checked, :indeterminate)::before {
+    background-color: hsl(var(--uz-primary));
+    box-shadow: 0 2px 2px hsl(var(--uz-primary) / 0.24);
+  }
+
+  .uz-app input[type='checkbox']:is(:checked, :indeterminate):hover:not(:disabled)::before {
+    background-color: hsl(var(--uz-primary-hover));
+  }
+
+  .uz-app input[type='checkbox']:checked::after {
+    transform: scale(1);
+  }
+
+  .uz-app input[type='checkbox']:indeterminate::after {
+    height: 0.125rem;
+    border-radius: 1px;
+    clip-path: none;
+    transform: scale(1);
+  }
+
+  .uz-app input[type='radio']::after {
+    display: none;
+  }
+
+  .uz-app input[type='radio']:checked::before {
+    box-shadow:
+      inset 0 0 0 4px hsl(var(--uz-primary)),
+      0 2px 2px hsl(var(--uz-primary) / 0.24);
+  }
+
+  .uz-app input[type='radio']:checked:hover:not(:disabled)::before {
+    box-shadow:
+      inset 0 0 0 4px hsl(var(--uz-primary-hover)),
+      0 2px 2px hsl(var(--uz-primary) / 0.24);
+  }
+
+  .uz-app input:is([type='checkbox'], [type='radio']):disabled {
+    cursor: not-allowed;
+  }
+
+  .uz-app input:is([type='checkbox'], [type='radio']):disabled::before {
+    background-color: hsl(var(--uz-weak));
+    box-shadow: inset 0 0 0 1.5px hsl(var(--uz-border-subtle));
+  }
+
+  .uz-app input[type='checkbox']:disabled:is(:checked, :indeterminate)::before {
+    background-color: hsl(var(--uz-border-c));
+    box-shadow: none;
+  }
+
+  .uz-app input[type='radio']:disabled:checked::before {
+    box-shadow: inset 0 0 0 4px hsl(var(--uz-border-c));
+  }
+
+  /* Switch: 52x40 target, 28x16 track (::before), 12px thumb (::after). */
+  .uz-app input.uz-switch {
+    width: 3.25rem;
+    border-radius: var(--radius-lg);
+  }
+
+  .uz-app input.uz-switch::before {
+    width: 1.75rem;
+    height: 1rem;
+    border-radius: 999px;
+    background-color: hsl(var(--uz-border-c));
+    box-shadow: none;
+  }
+
+  .uz-app input.uz-switch:hover:not(:checked, :disabled)::before,
+  .uz-app label:hover > input.uz-switch:not(:checked, :disabled)::before {
+    background-color: hsl(var(--uz-border-strong));
+    box-shadow: none;
+  }
+
+  .uz-app input.uz-switch::after {
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 999px;
+    background: hsl(var(--uz-surface-1));
+    clip-path: none;
+    box-shadow:
+      0 4px 8px 0 hsl(var(--uz-shadow-ink) / 0.06),
+      0 2px 4px 0 hsl(var(--uz-shadow-ink) / 0.08);
+    transform: translateX(-0.375rem);
+  }
+
+  .uz-app input.uz-switch:checked::before {
+    background-color: hsl(var(--uz-primary));
+    box-shadow: none;
+  }
+
+  .uz-app input.uz-switch:checked:hover:not(:disabled)::before {
+    background-color: hsl(var(--uz-primary-hover));
+  }
+
+  .uz-app input.uz-switch:checked::after {
+    transform: translateX(0.375rem);
+  }
+
+  .uz-app input.uz-switch:disabled::before {
+    background-color: hsl(var(--uz-weak));
+    box-shadow: inset 0 0 0 1px hsl(var(--uz-border-c));
+  }
+
+  .uz-app input.uz-switch:disabled::after {
+    background: hsl(var(--uz-border-c));
+    box-shadow: none;
+  }
+}
+
+/* The shared focus ring above rounds its outline to --radius-md and offsets
+   it 2px OUT; on these 40px targets it has to come IN, to hug the 16px box
+   (the switch's 28x16 track) with a 2px gap. Unlayered, like the rule it
+   corrects. */
+.uz-app input:is([type='checkbox'], [type='radio']):focus-visible {
+  outline-offset: -10px;
+  border-radius: var(--radius-lg);
+}
+
+.uz-app input[type='radio']:focus-visible,
+.uz-app input.uz-switch:focus-visible {
+  border-radius: 999px;
+}
+
+/* ------------------------------------------------------------- overlays --
+   Align UI modal / drawer motion on the native <dialog> (components/uz/ui/
+   modal.tsx). The scrim is Align UI's overlay: a translucent grey with a
+   10px blur. Entry only — a native dialog leaves the top layer the instant
+   it closes, so there is nothing left to animate out. */
+.uz-app dialog:is(.uz-modal, .uz-drawer)::backdrop {
+  background: hsl(var(--uz-shadow-gray) / 0.24);
+  backdrop-filter: blur(10px);
+  animation: uz-fade 200ms ease-out;
+}
+
+.uz-app dialog.uz-modal[open] {
+  animation: uz-pop 200ms var(--ease-uz);
+}
+
+.uz-app dialog.uz-drawer {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(28rem, 100%);
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  border-radius: var(--radius-lg) 0 0 var(--radius-lg);
+}
+
+.uz-app dialog.uz-drawer[open] {
+  display: flex;
+  animation: uz-drawer-in 320ms var(--ease-uz);
+}
+
+@keyframes uz-drawer-in {
+  from { transform: translateX(100%); }
+  to { transform: none; }
+}
+
+@keyframes uz-sheet-in {
+  from { transform: translateY(100%); }
+  to { transform: none; }
+}
+
+/* A left drawer (the mobile navigation) opens from the edge the sidebar
+   lives on, at every width — it is a navigation panel, never a bottom sheet. */
+.uz-app dialog.uz-drawer.uz-drawer-left {
+  inset: 0 auto 0 0;
+  width: min(20rem, calc(100% - 3rem));
+  border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+}
+
+.uz-app dialog.uz-drawer.uz-drawer-left[open] {
+  animation-name: uz-drawer-in-left;
+}
+
+@keyframes uz-drawer-in-left {
+  from { transform: translateX(-100%); }
+  to { transform: none; }
+}
+
+/* Under 640px the drawer is a bottom sheet: the reachable edge on a phone. */
+@media (max-width: 639px) {
+  .uz-app dialog.uz-drawer:not(.uz-drawer-left) {
+    inset: auto 0 0 0;
+    width: 100%;
+    height: auto;
+    max-height: 90dvh;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  }
+
+  .uz-app dialog.uz-drawer:not(.uz-drawer-left)[open] {
+    animation-name: uz-sheet-in;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .uz-app dialog:is(.uz-modal, .uz-drawer)[open],
+  .uz-app dialog:is(.uz-modal, .uz-drawer)::backdrop {
+    animation: none;
+  }
+}
+
+/* Popups rendered by Base UI (menus, tooltips) portal to <body>, outside
+   .uz-app, so their motion is keyed on their own class and Base UI's
+   starting/ending attributes. */
+.uz-popup {
+  font-family: var(--font-uzcure-sans), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  transform-origin: var(--transform-origin);
+  transition:
+    opacity 150ms ease-out,
+    transform 200ms var(--ease-uz);
+}
+
+.uz-popup:is([data-starting-style], [data-ending-style]) {
+  opacity: 0;
+  transform: scale(0.96);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .uz-popup {
+    transition: opacity 150ms ease-out;
+  }
+
+  .uz-popup:is([data-starting-style], [data-ending-style]) {
+    transform: none;
+  }
+}
+
+/* A range input is a clinical instrument here (pain, mood); give it a visible
+   track and a target large enough to use on a phone. */
+/* A range input here is a clinical instrument — the patient's own pain and mood
+   score, usually entered on a phone. At the previous 24px height it fell under
+   the 40px target-size floor the route sweep enforces everywhere else, and a
+   thumb that small makes a 0-10 score genuinely hard to set accurately. The
+   control is built explicitly rather than left to `accent-color`, so the track
+   and thumb are legible in both themes and the whole row is a 44px target. */
+.uz-app input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 2.75rem;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.uz-app input[type='range']::-webkit-slider-runnable-track {
+  height: 0.5rem;
+  border-radius: 999px;
+  background: hsl(var(--uz-surface-3));
+  border: 1px solid hsl(var(--uz-border-c));
+}
+
+.uz-app input[type='range']::-moz-range-track {
+  height: 0.5rem;
+  border-radius: 999px;
+  background: hsl(var(--uz-surface-3));
+  border: 1px solid hsl(var(--uz-border-c));
+}
+
+.uz-app input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  /* Centre the thumb on an 8px track inside a 44px control. */
+  margin-top: -0.5625rem;
+  border: 2px solid hsl(var(--uz-surface-1));
+  border-radius: 999px;
+  background: hsl(var(--uz-brand-solid));
+  box-shadow: var(--shadow-xs);
+}
+
+.uz-app input[type='range']::-moz-range-thumb {
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 2px solid hsl(var(--uz-surface-1));
+  border-radius: 999px;
+  background: hsl(var(--uz-brand-solid));
+  box-shadow: var(--shadow-xs);
+}
+
+.uz-app input[type='range']:focus-visible::-webkit-slider-thumb {
+  outline: 2px solid hsl(var(--uz-ring));
+  outline-offset: 2px;
+}
+
+.uz-app input[type='range']:focus-visible::-moz-range-thumb {
+  outline: 2px solid hsl(var(--uz-ring));
+  outline-offset: 2px;
+}
+
+/* Definition lists carry paired clinical facts; keep the pair readable rather
+   than letting a long value crowd its label. */
+.uz-app dd {
+  overflow-wrap: anywhere;
+}
+
+/* Tables: the header is structure, not emphasis, so it stays quiet and the data
+   carries the weight — the density convention in Epic/Cerner worklists. */
+.uz-table thead th {
+  border-bottom: 1px solid hsl(var(--uz-border-c));
+}
+
+@media (min-width: 768px) {
+  .uz-table tbody tr:last-child {
+    border-bottom: 0;
+  }
+}
+
+/* Loading shimmer. Motion communicates "work in progress" and nothing else, so
+   it is the only ambient animation in the workspace. */
+@keyframes uz-shimmer {
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.uz-shimmer {
+  background-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    hsl(var(--uz-surface-1) / 0.75) 50%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: uz-shimmer 1.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .uz-shimmer {
+    animation: none;
+  }
+
+  .uz-app *,
+  .uz-app *::before,
+  .uz-app *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ============================================================ plan document ==
+   The generated plan, as a review workspace. Only --uz-* tokens: the legacy
+   palette declares --ink/--paper/--surface once on :root with no dark values,
+   so anything built on it is light-only by construction. */
+
+.uz-app .plan-failure {
+  margin: 0;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid hsl(var(--uz-danger));
+  border-radius: var(--radius-md);
+  background: hsl(var(--uz-danger-soft));
+  color: hsl(var(--uz-danger-soft-foreground));
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+/* -- print ---------------------------------------------------------------- */
+
+/* A printed plan is a clinical document: everything open, nothing clickable. */
+@media print {
+  .uz-app .plan-ex-side button,
+  .uz-app .plan-action-bar { display: none !important; }
+
+  .uz-app .plan-acc { break-inside: avoid; }
+}
+
+/* The background badge's live dot: a generation the doctor stepped away from
+   is still running, and must stay one click from view. */
+.uz-app .plan-gen-badge-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: currentColor;
+  animation: uz-gen-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes uz-gen-pulse { 50% { opacity: .25; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .uz-app .plan-gen-badge-dot { animation: none; }
+}
+
+/* -- Patient 360 -- */
+/* A section jump lands with its heading under the eye, not under the sticky header. */
+.uz-app [id^="p360-"] { scroll-margin-top: calc(var(--uz-topbar-height, 64px) + 1rem); }
+
+/* ------------------------------------------------- exercise video in row --
+   Video belongs to the exercise it demonstrates, so it lives in that row and
+   nowhere else. The two states are mutually exclusive: watch, or add. It plays
+   in place because navigating away mid-review loses the doctor's position in an
+   eighteen-exercise plan. */
+
+.uz-app .plan-ex-videoinput {
+  inline-size: 100%;
+  min-width: 0;
+  min-height: 2.5rem;
+  padding: 0 0.75rem;
+  border: 1px solid hsl(var(--uz-border-c));
+  border-radius: var(--radius-md);
+  background: hsl(var(--uz-surface-1));
+  color: hsl(var(--uz-foreground));
+  font-size: 0.875rem;
+}
+
+.uz-app .plan-ex-videoinput:focus-visible {
+  outline: 2px solid hsl(var(--uz-primary));
+  outline-offset: 1px;
+}
+
+/* ---------------------------------------------------------- abstention --
+   A fail-closed verdict has no plan body, so this is the only clinical
+   content on the screen and it leads. */
+.uz-app .plan-abstention {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0.75rem 0;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid hsl(var(--uz-warning));
+  border-left-width: 4px;
+  border-radius: var(--radius-md);
+  background: hsl(var(--uz-warning-soft));
+  color: hsl(var(--uz-warning-soft-foreground));
+}
+
+.uz-app .plan-abstention strong {
+  font-weight: 700;
+}
+
+/* The player replaces the cell in the same box rather than opening anywhere
+   else, so the doctor's position in an eighteen-exercise plan is preserved. */
+.uz-app .plan-ex-video-frame {
+  inline-size: 100%;
+  max-inline-size: 320px;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-md);
+  border: 1px solid hsl(var(--uz-border-c));
+  background: hsl(var(--uz-ink-black));
+}
+
+/* A dosage the safety check changed, said where the dosage is read. */
+.uz-app .plan-ex-adjusted-item {
+  padding: 0.0625rem 0.5rem;
+  border-radius: 999px;
+  background: hsl(var(--uz-warning-soft));
+  border: 1px solid hsl(var(--uz-warning) / 0.4);
+}
+
+/* THE DECISION PANEL AT THE FOOT.
+   The approve and reject halves are one decision and are laid out as one: the
+   same width, the same weight, side by side under one heading that says what
+   each does. They used to be two cards in the generic two-column form grid
+   under a bare `Safety decision` heading, so whenever one half was withheld the
+   screen showed a lone Reject button beside an empty column.
+
+   `.plan-decision-bar` stood here: a second sticky footer inside the plan
+   document, pinned at bottom 0.75rem with z-index 30 directly over the gate's
+   `.plan-action-bar` at bottom 0 with z-index 20. Its 48px covered most of the
+   65px bar that carries Go to decision and Deliver, and it restated the verdict
+   and the "{count} items to confirm" the app bar already shows. It carried no
+   action of its own, so nothing was lost by removing it. */
+
+.uz-app .plan-decision-head h2 {
+  margin: 0;
+  font-size: 1.12rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.uz-app .plan-decision-form textarea {
+  inline-size: 100%;
+  min-block-size: 6rem;
+  padding: 0.625rem 0.75rem;
+  border: 1px solid hsl(var(--uz-border-c));
+  border-radius: var(--radius-md);
+  background: hsl(var(--uz-surface-1));
+  color: hsl(var(--uz-foreground));
+  font: inherit;
+  font-size: 0.875rem;
+}
+
+.uz-app .plan-decision-form textarea:focus-visible {
+  outline: 2px solid hsl(var(--uz-ring));
+  outline-offset: 1px;
+}
+
+/* Toast motion (components/uz/ui/toast.tsx). Portalled to <body>, so keyed on
+   its own class and Base UI's starting/ending attributes: in from the right
+   edge on a wide screen, down from the top on a phone; out the same way. */
+.uz-toast {
+  font-family: var(--font-uzcure-sans), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  transition:
+    transform 320ms var(--ease-uz),
+    opacity 200ms ease-out;
+  transform: translateX(var(--toast-swipe-movement-x, 0)) translateY(var(--toast-swipe-movement-y, 0));
+}
+
+.uz-toast:is([data-starting-style], [data-ending-style]) {
+  opacity: 0;
+  transform: translateY(-1rem);
+}
+
+@media (min-width: 640px) {
+  .uz-toast:is([data-starting-style], [data-ending-style]) {
+    transform: translateX(1.5rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .uz-toast,
+  .uz-toast:is([data-starting-style], [data-ending-style]) {
+    transform: none;
+    transition: opacity 200ms ease-out;
+  }
+}
+
+/* A grid item may shrink below its content's width. Without this, a grid
+   whose track is sized by its items (every plain `grid`, whose one implicit
+   column is `auto`) grew to the width of the widest table inside it, and the
+   table's own scroll frame never engaged: /dashboard/clinic-doctors scrolled
+   the whole page 836px wide on a 390px phone. A default, so any utility
+   (`min-w-fit`) still wins. */
+@layer base {
+  .uz-app :where(.grid) > * {
+    min-width: 0;
+  }
+}
+
+/* KPI rows on a phone: two tiles a row, not a one-column tower of cards.
+   Labels wrap between words (MetricTile), so two columns hold at 360px. */
+@media (max-width: 639px) {
+  .uz-app .grid:has(> .uz-kpi) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* An odd last tile takes the whole row rather than leaving a hole beside
+     it (in a StatStrip the hole showed the hairline colour as a grey block). */
+  .uz-app .grid:has(> .uz-kpi) > .uz-kpi:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+
+/* ------------------------------------------------------ theme plumbing --
+   COLOR SCHEME. Without it the browser kept painting its own parts —
+   scrollbars, autofill, the date/number spinners, selection — in light
+   colours on a dark page, the brightest things on screen after a switch.
+
+   THEME SWITCH. Controls carry 150-300ms colour transitions, so on a switch
+   some parts changed at once and others faded across, and for a moment the
+   page was two themes at once. device-preferences.ts sets
+   `data-theme-switching` for the two frames the switch takes; nothing
+   transitions while it is set, so the whole page changes in one frame. */
+:root { color-scheme: light; }
+[data-theme='dark'] { color-scheme: dark; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']):not([data-theme='dark']) { color-scheme: dark; }
+}
+
+html[data-theme-switching] *,
+html[data-theme-switching] *::before,
+html[data-theme-switching] *::after {
+  transition: none !important;
+}
+
+/* SCROLLBARS. One thin, rounded bar for every scroller in the workspace
+   (page, sidebar, tables, drawers, popups, the messenger), drawn from the
+   theme's own tokens so it follows light and dark. The landing page keeps
+   its brand bar (uzcure-redesign.css). */
+html:not(:has(.uzc-landing)),
+html:not(:has(.uzc-landing)) * {
+  scrollbar-width: thin;
+  scrollbar-color: hsl(var(--uz-border-strong)) transparent;
+}
+html:not(:has(.uzc-landing)) *:hover {
+  scrollbar-color: hsl(var(--uz-soft-foreground) / 0.6) transparent;
+}
+html:not(:has(.uzc-landing)) ::-webkit-scrollbar { width: 10px; height: 10px; }
+html:not(:has(.uzc-landing)) ::-webkit-scrollbar-track { background: transparent; }
+html:not(:has(.uzc-landing)) ::-webkit-scrollbar-thumb {
+  border: 3px solid transparent;
+  border-radius: 9999px;
+  background: hsl(var(--uz-border-strong)) padding-box;
+}
+html:not(:has(.uzc-landing)) ::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--uz-soft-foreground) / 0.6) padding-box;
+}
+html:not(:has(.uzc-landing)) ::-webkit-scrollbar-corner { background: transparent; }
+
+/* A BARE FIELD: a text control whose frame is drawn by its wrapper (Align
+   UI's textarea with the counter inside the frame). The system field rules
+   above are unlayered and outrank utilities, so the opt-out is explicit; a
+   height on a bare field needs an important utility (`min-h-64!`) for the
+   same reason. */
+.uz-app :is(input, textarea).uz-bare,
+.uz-app :is(input, textarea).uz-bare:hover,
+.uz-app :is(input, textarea).uz-bare:focus,
+.uz-app :is(input, textarea).uz-bare:focus-visible,
+.uz-app :is(input, textarea).uz-bare:disabled {
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  outline: none !important;
+}

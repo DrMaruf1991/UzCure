@@ -1,0 +1,79 @@
+{
+  "synthetic": true,
+  "source_declarations": {
+    "actions": "Existing canonical review_route_harness.plan UI action labels.",
+    "media": "Astra explicitly declared synthetic1session/day,3days/week, exact goal and canonical empty sections. No cadence inference from legacy prose.",
+    "post_discharge_cap_weeks": "Explicit synthetic bookkeeping0: no separate postdischarge cap; total_duration_weeks governs.",
+    "post_discharge_note": "Media-only explicit withheld empty string; all existing notes preserved.",
+    "missing_medication_strings": "Explicitly withheld empty strings for original missing required duration/time text; no duration or clock inferred, all given dose_times and other clinical values preserved.",
+    "media_safety": "Explicit new synthetic case instruction and plan alert from existing canonical review_route_harness.plan; sourcequote remains unverified, not fabricated independent clinical verification. Originalempty-alert409 is preserved separately.",
+    "native_24_hours": "Explicit synthetic fixture-only numeric representation of clinically equivalent last24hours/последниесутки; original strict-format refusal retained. No runtime numeric guard change."
+  },
+  "variants": {
+    "default_job": {
+      "actions": {
+        "approve_button": "Approve",
+        "edit_button": "Edit",
+        "reject_button": "Reject"
+      },
+      "plan_metadata.post_discharge_cap_weeks": 0,
+      "medication_schedule.0.duration": "",
+      "medication_schedule.1.time": "",
+      "medication_schedule.1.duration": ""
+    },
+    "russian_job": {
+      "actions": {
+        "approve_button": "Approve",
+        "edit_button": "Edit",
+        "reject_button": "Reject"
+      },
+      "plan_metadata.post_discharge_cap_weeks": 0,
+      "medication_schedule.0.duration": "",
+      "medication_schedule.1.time": "",
+      "medication_schedule.1.duration": ""
+    },
+    "media_job": {
+      "actions": {
+        "approve_button": "Approve",
+        "edit_button": "Edit",
+        "reject_button": "Reject"
+      },
+      "plan_metadata.post_discharge_cap_weeks": 0,
+      "plan_metadata.patient_id": "7",
+      "plan_metadata.post_discharge_note": "",
+      "diet_plan": {
+        "tailored_for": [],
+        "recommended_foods": [],
+        "foods_to_avoid": [],
+        "supplements": [],
+        "additional_recommendations": []
+      },
+      "medication_schedule": [],
+      "drug_interactions": [],
+      "safety_alerts": [
+        {
+          "alert": "Stop if the knee swells",
+          "detail": "New swelling ends the session."
+        }
+      ],
+      "phases.0.goal": "Perform the recorded knee exercises with the declared supervision.",
+      "phases.0.exercises.0.frequency": "1 session on each of 3 days per week",
+      "phases.0.exercises.0.days_per_week": 3,
+      "phases.0.exercises.1.frequency": "1 session on each of 3 days per week",
+      "phases.0.exercises.1.days_per_week": 3,
+      "case_facts": [
+        {
+          "fact_id": "fixture-media-safety-1",
+          "category": "source_instruction",
+          "source_quote": "Stop if the knee swells. New swelling ends the session.",
+          "annotation_authority": "unverified"
+        }
+      ]
+    }
+  },
+  "native_text_completions": {
+    "russian_job": {
+      "phases.1.exercises.0.contraindications": "Не выполнять, если систолическое давление в покое выше 160/100 или было падение за последние 24 часа"
+    }
+  }
+}

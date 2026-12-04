@@ -1,0 +1,51 @@
+meta {
+  name: Fetch Education Cards
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/api/patient/learning/cards
+  body: none
+  auth: bearer
+}
+
+params:query {
+  ~limit: 10
+  ~slot: <Slot>
+}
+
+auth:bearer {
+  token: {{patientAccessToken}}
+}
+
+script:post-response {
+  const first = (v) => Array.isArray(v) ? v[0] : undefined;
+  const pick = (o, ...keys) => { for (const k of keys) { if (o && o[k] !== undefined && o[k] !== null) return o[k]; } };
+  const save = (name, value) => { if (value !== undefined && value !== null) bru.setEnvVar(name, String(value)); };
+
+  const b = res.getBody() || {};
+  const c = first(b.cards) || first(b.items) || first(b);
+  save("cardId", pick(c || {}, "card_id", "id"));
+}
+
+docs {
+  # Fetch Education Cards
+
+  `GET /api/patient/learning/cards`
+
+  | | |
+  |---|---|
+  | App | `patient` |
+  | Role required | `patient` |
+  | Auth | Bearer `{{patientAccessToken}}` |
+  | Route group | `patient_read` |
+  | Rollout | `shadow` - reviewed and mounted; the client may build against it. |
+
+  **Retry (safe_client_retry).** Safe to retry on timeout or 5xx with exponential backoff. Nothing changes server-side.
+
+  ## Responses
+  - `200` Successful Response
+  - `422` Validation Error
+
+}

@@ -1,0 +1,1223 @@
+{
+  "schema_version": 1,
+  "evidence_catalog": {
+    "icu_standard": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13269416/",
+    "icu": "https://www.nth.nhs.uk/resources/critical-care-rehabilitation-manual-the-road-to-recovery/",
+    "icu_therapy": "https://www.chelwest.nhs.uk/your-visit/patient-leaflets/icu",
+    "icu_programme": "https://leaflets.ekhuft.nhs.uk/critical-care-unit-rehabilitation-programme/html/",
+    "icu_transfer": "https://www.newcastle-hospitals.nhs.uk/services/physiotherapy-services/surgical-critical-care-and-cardiothoracic-physiotherapy/",
+    "car": "https://www.ouh.nhs.uk/media/rhrlxo4m/107570car.pdf",
+    "community": "https://elht.nhs.uk/services/therapy-services/community-rehabilitation-promoting-independence-your-own-home",
+    "travel": "https://www.elft.nhs.uk/sites/default/files/2023-03/occupational_therapy_transition.pdf",
+    "crossing": "https://www.gov.uk/guidance/the-highway-code/rules-for-pedestrians-1-to-35",
+    "schoolbag": "https://www.nhft.nhs.uk/childrens-physio",
+    "schoolseat": "https://childrenscommunitytherapies.uhb.nhs.uk/home/occupational-therapy/physical-disabilities-team/postural-management/",
+    "school": "https://www.whittington.nhs.uk/default.asp?c=46669",
+    "schoolreturn": "https://www.leedsth.nhs.uk/patients/resources/taking-your-child-home-with-possible-concussion/",
+    "driving": "https://www.stgeorges.nhs.uk/wp-content/uploads/2024/01/TRA_DBI.pdf",
+    "vocational": "https://www.uhdb.nhs.uk/occupational-and-vocational-rehabilitation",
+    "handling": "https://www.hse.gov.uk/msd/manual-handling/good-handling-technique.htm",
+    "dse": "https://www.hse.gov.uk/pubns/ck1.pdf",
+    "dse_breaks": "https://www.hse.gov.uk/pubns/indg36.pdf",
+    "work": "https://www.nhs.uk/mental-health/advice-for-life-situations-and-events/return-to-work-after-mental-health-issues/",
+    "fatigue": "https://www.gloshospitals.nhs.uk/your-visit/patient-information-leaflets/managing-fatigue-after-brain-injury/",
+    "cognition": "https://www.cuh.nhs.uk/patient-information/recovering-from-an-acquired-brain-injury-abi/",
+    "communication": "https://asph.nhs.uk/cognitive-communication",
+    "toilet": "https://www.kingstonandrichmond.nhs.uk/patients-and-families/patient-leaflets/raised-toilet-seat",
+    "board": "https://www.gloshospitals.nhs.uk/media/documents/MH_Booklet_Moving_Patients_pdf_version.pdf",
+    "rollator": "https://www.mskcc.org/cancer-care/patient-education/video/how-to-use-rollator",
+    "bedrail": "https://www.gov.uk/guidance/bed-rails-management-and-safe-use",
+    "sock": "https://www.leedsth.nhs.uk/services/occupational-therapy/musculoskeletal/",
+    "frame": "https://www.southtees.nhs.uk/resources/how-to-use-a-walking-frame-or-wheeled-walking-frame/",
+    "afo": "https://www.guysandstthomas.nhs.uk/health-information/ankle-foot-orthosis",
+    "afo_skin": "https://www.nth.nhs.uk/resources/ankle-foot-orthosis/",
+    "knee": "https://roh.nhs.uk/services-information/therapy/using-a-range-of-motion-rom-knee-brace",
+    "spine": "https://www.worcsacute.nhs.uk/leaflets/fitting-a-spinal-brace-tlso/",
+    "wrist": "https://www.therotherhamft.nhs.uk/patients-and-visitors/patient-information/wrist-brace",
+    "compression": "https://elht.nhs.uk/services/orthotics/patient-information/compression-hosiery",
+    "stairs": "https://www.rnoh.nhs.uk/patients-and-visitors/patient-information-guides/patients-guide-hip-and-knee-joint-replacement-surgery",
+    "aids": "https://www.cntw.nhs.uk/resources/small-aids-help-you-home",
+    "sponge": "https://www.qehkl.nhs.uk/Document/Pain%20Management/resources/personal-care.pdf"
+  },
+  "records": [
+    {
+      "exercise_id": "ASSIORTH_010",
+      "canonical_name": "Standard Walker Gait",
+      "source_file": "data/registry-import/exercise_registry_v5_2461.csv",
+      "source_line": 2158,
+      "source_locator": "V5_audited:assistive_orthotic_v2; ExerciseID=ASSIORTH_010",
+      "clinical_representation": {
+        "procedure": "Use the fitted frame and the weight-bearing pattern taught by your therapist. Lift the frame a short distance ahead and set all feet firmly down before stepping into it; if allowed to bear weight, move the weaker leg first and then the stronger leg as taught. Keep your body away from the front bar and do not reach the frame too far forward. Never pull on it to stand or use it on stairs.",
+        "source_precautions": [],
+        "source_contraindications": [],
+        "dose_policy": "Therapist assessment, prescribed weight-bearing and device-specific instructions determine assistance and practice.",
+        "source_reconciliation": "Exact imported identity checked; no exact-ID procedural candidate in internal reconciliation. Primary procedural evidence cited; device-specific variants require fitted-device teaching.",
+        "primary_sources": [
+          "https://www.southtees.nhs.uk/resources/how-to-use-a-walking-frame-or-wheeled-walking-frame/"
+        ]
+      },
+      "instructions": {
+        "en": "Use the fitted frame and the weight-bearing pattern taught by your therapist. Lift the frame a short distance ahead and set all feet firmly down before stepping into it; if allowed to bear weight, move the weaker leg first and then the stronger leg as taught. Keep your body away from the front bar and do not reach the frame too far forward. Never pull on it to stand or use it on stairs.",
+        "ru": "Используйте отрегулированные ходунки и схему нагрузки, показанную реабилитологом. Переставьте ходунки немного вперёд и устойчиво поставьте все ножки перед шагом внутрь; если нагрузка разрешена, сначала шагайте слабой, затем более сильной ногой по обученной схеме. Не прижимайтесь к передней перекладине и не ставьте ходунки слишком далеко. Не подтягивайтесь на них при вставании и не используйте на лестнице.",
+        "uz-Latn": "Terapevt moslagan yurish ramkasi va o'rgatgan oyoqqa yuk tartibidan foydalaning. Ramkani ozgina oldinga ko'tarib qo'ying, ichiga qadamdan oldin barcha oyoqchalari mustahkam tursin; oyoqqa yuk ruxsat etilsa, o'rgatilgandek avval kuchsiz, keyin kuchliroq oyoqni qo'ying. Gavdani oldingi to'singa tekkizmang, ramkani juda uzoqqa qo'ymang. Turish uchun undan tortmang va zinada ishlatmang.",
+        "uz-Cyrl": "Терапевт мослаган юриш рамкаси ва ўргатган оёққа юк тартибидан фойдаланинг. Рамкани озгина олдинга кўтариб қўйинг, ичига қадамдан олдин барча оёқчалари мустаҳкам турсин; оёққа юк рухсат этилса, ўргатилгандек аввал кучсиз, кейин кучлироқ оёқни қўйинг. Гавдани олдинги тўсинга теккизманг, рамкани жуда узоққа қўйманг. Туриш учун ундан тортманг ва зинада ишлатманг."
+      }
+    },
+    {
+      "exercise_id": "ASSIORTH_011",
+      "canonical_name": "Wheeled Walker Gait",
+      "source_file": "data/registry-import/exercise_registry_v5_2461.csv",
+      "source_line": 2159,
+      "source_locator": "V5_audited:assistive_orthotic_v2; ExerciseID=ASSIORTH_011",
+      "clinical_representation": {
+        "procedure": "Use the wheeled frame selected for your balance and weight-bearing needs. Roll it a short distance forward rather than lifting it, then step into the support area in the sequence your therapist taught. Keep the wheels close enough that you remain upright and do not let the frame run ahead. Turn in small steps, avoid slippery surfaces and do not use it on stairs or pull on it to rise.",
+        "source_precautions": [],
+        "source_contraindications": [],
+        "dose_policy": "Therapist assessment, prescribed weight-bearing and device-specific instructions determine assistance and practice.",
+        "source_reconciliation": "Exact imported identity checked; no exact-ID procedural candidate in internal reconciliation. Primary procedural evidence cited; device-specific variants require fitted-device teaching.",
+        "primary_sources": [
+          "https://www.southtees.nhs.uk/resources/how-to-use-a-walking-frame-or-wheeled-walking-frame/"
+        ]
+      },
+      "instructions": {
+        "en": "Use the wheeled frame selected for your balance and weight-bearing needs. Roll it a short distance forward rather than lifting it, then step into the support area in the sequence your therapist taught. Keep the wheels close enough that you remain upright and do not let the frame run ahead. Turn in small steps, avoid slippery surfaces and do not use it on stairs or pull on it to rise.",
+        "ru": "Используйте колёсные ходунки, подобранные для вашего равновесия и допустимой нагрузки. Прокатите их немного вперёд, не поднимая, затем шагните в опорную область в показанной последовательности. Держите колёса достаточно близко для вертикальной позы, не позволяйте ходункам уезжать вперёд. Поворачивайтесь мелкими шагами, избегайте скользких поверхностей; не используйте их на лестнице и не тянитесь за них при вставании.",
+        "uz-Latn": "Muvozanat va oyoqqa yuk ehtiyojingizga mos g'ildirakli ramkadan foydalaning. Uni ko'tarmasdan ozgina oldinga suring, so'ng terapevt o'rgatgan ketma-ketlikda tayanch maydoniga qadam qo'ying. Tik turish uchun g'ildiraklar yetarli yaqin bo'lsin, ramka oldinga qochmasin. Mayda qadam bilan buriling, sirpanchiq yuzadan saqlaning; zinada ishlatmang va turish uchun undan tortmang.",
+        "uz-Cyrl": "Мувозанат ва оёққа юк эҳтиёжингизга мос ғилдиракли рамкадан фойдаланинг. Уни кўтармасдан озгина олдинга суринг, сўнг терапевт ўргатган кетма-кетликда таянч майдонига қадам қўйинг. Тик туриш учун ғилдираклар етарли яқин бўлсин, рамка олдинга қочмасин. Майда қадам билан бурилинг, сирпанчиқ юзадан сақланинг; зинада ишлатманг ва туриш учун ундан тортманг."
+      }
+    },
+    {
+      "exercise_id": "ASSIORTH_012",
+      "canonical_name": "Rollator Brake and Seat Training",
+      "source_file": "data/registry-import/exercise_registry_v5_2461.csv",
+      "source_line": 2160,
+      "source_locator": "V5_audited:assistive_orthotic_v2; ExerciseID=ASSIORTH_012",
+      "clinical_representation": {
+        "procedure": "Have the therapist demonstrate your rollator's running and parking brakes. Check that it is fully opened and locked, and test both brakes before walking. Before sitting on the seat, stop on level ground and engage both parking brakes, then turn and lower yourself in the taught way. Keep brakes locked while seated and standing up; never use the rollator as a wheelchair or have someone push you while seated.",
+        "source_precautions": [],
+        "source_contraindications": [],
+        "dose_policy": "Therapist assessment, prescribed weight-bearing and device-specific instructions determine assistance and practice.",
+        "source_reconciliation": "Exact imported identity checked; no exact-ID procedural candidate in internal reconciliation. Primary procedural evidence cited; device-specific variants require fitted-device teaching.",
+        "primary_sources": [
+          "https://www.mskcc.org/cancer-care/patient-education/video/how-to-use-rollator"
+        ]
+      },
+      "instructions": {
+        "en": "Have the therapist demonstrate your rollator's running and parking brakes. Check that it is fully opened and locked, and test both brakes before walking. Before sitting on the seat, stop on level ground and engage both parking brakes, then turn and lower yourself in the taught way. Keep brakes locked while seated and standing up; never use the rollator as a wheelchair or have someone push you while seated.",
+        "ru": "Попросите реабилитолога показать рабочие и стояночные тормоза вашего роллатора. Проверьте полное раскрытие и фиксацию, испытайте оба тормоза до ходьбы. Перед посадкой остановитесь на ровной поверхности и включите оба стояночных тормоза, затем повернитесь и опуститесь показанным способом. Сохраняйте тормоза заблокированными сидя и при вставании; не используйте роллатор как кресло-коляску и не позволяйте толкать вас сидящим.",
+        "uz-Latn": "Terapevt rollatoringizning harakat va to'xtash tormozlarini ko'rsatsin. To'liq ochilib qulflanganini tekshiring, yurishdan oldin ikkala tormozni sinang. O'rindiqqa o'tirishdan oldin tekis joyda to'xtab, ikkala to'xtash tormozini yoqing, so'ng o'rgatilgan usulda burilib o'tiring. O'tirganda va turganda tormozlar qulflangan bo'lsin; moslamani aravacha sifatida ishlatmang, o'tirganingizda boshqalar sizni itarmasin.",
+        "uz-Cyrl": "Терапевт роллаторингизнинг ҳаракат ва тўхташ тормозларини кўрсатсин. Тўлиқ очилиб қулфланганини текширинг, юришдан олдин иккала тормозни синанг. Ўриндиққа ўтиришдан олдин текис жойда тўхтаб, иккала тўхташ тормозини ёқинг, сўнг ўргатилган усулда бурилиб ўтиринг. Ўтирганда ва турганда тормозлар қулфланган бўлсин; мосламани аравача сифатида ишлатманг, ўтирганингизда бошқалар сизни итармасин."
+      }
+    },
+    {
+      "exercise_id": "ASSIORTH_013",
+      "canonical_name": "Stair Training with Cane",
+      "source_file": "data/registry-import/exercise_registry_v5_2461.csv",
+      "source_line": 2161,
+      "source_locator": "V5_audited:assistive_orthotic_v2; ExerciseID=ASSIORTH_013",
+      "clinical_representation": {
+        "procedure": "Practise with a therapist using the rail in one hand and the cane in the other, within your permitted leg loading. For the taught step-to method, go up with the stronger leg, then bring the affected leg and cane onto the same step. Going down, place the cane below first, then the affected leg, then the stronger leg. Do not rush, carry objects or practise alone until cleared.",
+        "source_precautions": [],
+        "source_contraindications": [],
+        "dose_policy": "Therapist assessment, prescribed weight-bearing and device-specific instructions determine assistance and practice.",
+        "source_reconciliation": "Exact imported identity checked; no exact-ID procedural candidate in internal reconciliation. Primary procedural evidence cited; device-specific variants require fitted-device teaching.",
+        "primary_sources": [
+          "https://www.rnoh.nhs.uk/patients-and-visitors/patient-information-guides/patients-guide-hip-and-knee-joint-replacement-surgery"
+        ]
+      },
+      "instructions": {
+        "en": "Practise with a therapist using the rail in one hand and the cane in the other, within your permitted leg loading. For the taught step-to method, go up with the stronger leg, then bring the affected leg and cane onto the same step. Going down, place the cane below first, then the affected leg, then the stronger leg. Do not rush, carry objects or practise alone until cleared.",
+        "ru": "Практикуйтесь с реабилитологом, держась одной рукой за перила, другой за трость, в пределах разрешённой нагрузки. При обученном приставном шаге поднимайтесь сильной ногой, затем ставьте поражённую ногу и трость на ту же ступень. Вниз сначала ставьте трость, затем поражённую и сильную ногу. Не спешите, не переносите предметы и не занимайтесь в одиночку до разрешения.",
+        "uz-Latn": "Terapevt bilan bir qo'lda tutqich, ikkinchisida hassa ushlab, oyoqqa ruxsat etilgan yuk doirasida mashq qiling. O'rgatilgan har pog'onaga ikkala oyoq qo'yish usulida yuqoriga kuchliroq oyoq, so'ng zararlangan oyoq va hassani bir pog'onaga qo'ying. Pastga avval hassa, keyin zararlangan, so'ng kuchliroq oyoq tushadi. Shoshmang, buyum tashimang, ruxsatgacha yolg'iz mashq qilmang.",
+        "uz-Cyrl": "Терапевт билан бир қўлда тутқич, иккинчисида ҳасса ушлаб, оёққа рухсат этилган юк доирасида машқ қилинг. Ўргатилган ҳар поғонага иккала оёқ қўйиш усулида юқорига кучлироқ оёқ, сўнг зарарланган оёқ ва ҳассани бир поғонага қўйинг. Пастга аввал ҳасса, кейин зарарланган, сўнг кучлироқ оёқ тушади. Шошманг, буюм ташиманг, рухсатгача ёлғиз машқ қилманг."
+      }
+    },
+    {
+      "exercise_id": "ASSIORTH_014",
+      "canonical_name": "Stair Training with Crutches",
+      "source_file": "data/registry-import/exercise_registry_v5_2461.csv",
+      "source_line": 2162,
+      "source_locator": "V5_audited:assistive_orthotic_v2; ExerciseID=ASSIORTH_014",
+      "clinical_representation": {
+        "procedure": "Have the therapist teach the stair method for your crutches, rail and weight-bearing restriction. When using the assessed step-to pattern with a rail, go up with the stronger leg first, followed by the affected leg and crutch; descend with the crutch first, then affected leg and stronger leg. Keep a non-weight-bearing leg unloaded if prescribed. Stairs without a rail need a separately taught method; do not improvise.",
+        "source_precautions": [],
+        "source_contraindications": [],
+        "dose_policy": "Therapist assessment, prescribed weight-bearing and device-specific instructions determine assistance and practice.",
+        "source_reconciliation": "Exact imported identity checked; no exact-ID procedural candidate in internal reconciliation. Primary procedural evidence cited; device-specific variants require fitted-device teaching.",
+        "primary_sources": [
+          "https://www.rnoh.nhs.uk/patients-and-visitors/patient-information-guides/patients-guide-hip-and-knee-joint-replacement-surgery"
+        ]
+      },
+      "instructions": {
+        "en": "Have the therapist teach the stair method for your crutches, rail and weight-bearing restriction. When using the assessed step-to pattern with a rail, go up with the stronger leg first, followed by the affected leg and crutch; descend with the crutch first, then affected leg and stronger leg. Keep a non-weight-bearing leg unloaded if prescribed. Stairs without a rail need a separately taught method; do not improvise.",
+        "ru": "Попросите реабилитолога обучить лестнице с вашими костылями, перилами и ограничением нагрузки. При оценённом приставном шаге с перилами вверх сначала ставьте сильную ногу, затем поражённую и костыль; вниз — костыль, поражённую, затем сильную ногу. При запрете нагрузки не опирайтесь на соответствующую ногу. Лестница без перил требует отдельного обучения; не импровизируйте.",
+        "uz-Latn": "Terapevtdan qo'ltiqtayoq, tutqich va oyoqqa yuk cheklovingizga mos zina usulini o'rganing. Tutqichli baholangan pog'onama-pog'ona usulda yuqoriga avval kuchliroq oyoq, so'ng zararlangan oyoq va tayoq; pastga avval tayoq, keyin zararlangan va kuchliroq oyoq tushadi. Oyoqqa yuk taqiqlangan bo'lsa unga tayanmang. Tutqichsiz zina alohida o'rgatilgan usulni talab etadi; o'zboshimchalik qilmang.",
+        "uz-Cyrl": "Терапевтдан қўлтиқтаёқ, тутқич ва оёққа юк чекловингизга мос зина усулини ўрганинг. Тутқичли баҳоланган поғонама-поғона усулда юқорига аввал кучлироқ оёқ, сўнг зарарланган оёқ ва таёқ; пастга аввал таёқ, кейин зарарланган ва кучлироқ оёқ тушади. Оёққа юк тақиқланган бўлса унга таянманг. Тутқичсиз зина алоҳида ўргатилган усулни талаб этади; ўзбошимчалик қилманг."
+      }
+    },
+    {
+      "exercise_id": "ASSIORTH_015",
+      "canonical_name": "Ankle-Foot Orthosis Donning",
+      "source_file": "data/registry-import/exercise_registry_v5_2461.csv",
+      "source_line": 2163,
+      "source_locator": "V5_audited:assistive_orthotic_v2; ExerciseID=ASSIORTH_015",
+      "clinical_representation": {
+        "procedure": "Sit securely and use the donning method demonstrated for your ankle-foot orthosis. Wear a smooth sock, seat the heel fully in the orthosis and fasten the prescribed straps in the taught order without pinching skin. Put on the suitable shoe and check that the heel remains seated before standing. Different designs fit differently; do not force the ankle or alter the brace, and seek fitting help for pain or rubbing.",
+        "source_precautions": [],
+        "source_contraindications": [],
+        "dose_policy": "Therapist assessment, prescribed weight-bearing and device-specific instructions determine assistance and practice.",
+        "source_reconciliation": "Exact imported identity checked; no exact-ID procedural candidate in internal reconciliation. Primary procedural evidence cited; device-specific variants require fitted-device teaching.",
+        "primary_sources": [
+          "https://www.guysandstthomas.nhs.uk/health-information/ankle-foot-orthosis"
+        ]
+      },
+      "instructions": {
+        "en": "Sit securely and use the donning method demonstrated for your ankle-foot orthosis. Wear a smooth sock, seat the heel fully in the orthosis and fasten the prescribed straps in the taught order without pinching skin. Put on the suitable shoe and check that the heel remains seated before standing. Different designs fit differently; do not force the ankle or alter the brace, and seek fitting help for pain or rubbing.",
+        "ru": "Сядьте устойчиво и используйте способ надевания вашего голеностопного ортеза, показанный специалистом. Наденьте гладкий носок, полностью посадите пятку в ортез и застегните назначенные ремни в показанном порядке, не защемляя кожу. Наденьте подходящую обувь и проверьте пятку перед вставанием. Разные конструкции надеваются по-разному; не форсируйте голеностоп и не меняйте ортез, обращайтесь за подгонкой при боли или натирании.",
+        "uz-Latn": "Mustahkam o'tirib, to'piq-oyoq ortozingiz uchun ko'rsatilgan kiyish usulidan foydalaning. Silliq paypoq kiying, tovonni ortozga to'liq joylashtiring, belgilangan tasmalarni o'rgatilgan tartibda terini qisib qo'ymasdan mahkamlang. Mos oyoq kiyimni kiyib, turishdan oldin tovon joyida qolganini tekshiring. Turli tuzilishlar turlicha kiyiladi; to'piqni majburlamang yoki ortozni o'zgartirmang, og'riq yoki ishqalanishda moslash yordamini oling.",
+        "uz-Cyrl": "Мустаҳкам ўтириб, тўпиқ-оёқ ортозингиз учун кўрсатилган кийиш усулидан фойдаланинг. Силлиқ пайпоқ кийинг, товонни ортозга тўлиқ жойлаштиринг, белгиланган тасмаларни ўргатилган тартибда терини қисиб қўймасдан маҳкамланг. Мос оёқ кийимни кийиб, туришдан олдин товон жойида қолганини текширинг. Турли тузилишлар турлича кийилади; тўпиқни мажбурламанг ёки ортозни ўзгартирманг, оғриқ ёки ишқаланишда мослаш ёрдамини олинг."
+      }
+    },
+    {
+      "exercise_id": "ASSIORTH_016",
+      "canonical_name": "Ankle-Foot Orthosis Skin Check",
+      "source_file": "data/registry-import/exercise_registry_v5_2461.csv",
+      "source_line": 2164,
+      "source_locator": "V5_audited:assistive_orthotic_v2; ExerciseID=ASSIORTH_016",
+      "clinical_representation": {
+        "procedure": "Remove the orthosis as instructed and inspect the whole area it contacts, especially the heel, ankle bones and strap edges. Use a mirror or helper if needed; check for persistent redness or colour change, blisters, broken skin and swelling. Do not continue wearing it over a sore or painful pressure area. Contact the orthotics team for review and do not pad, heat, cut or reshape it yourself.",
+        "source_precautions": [],
+        "source_contraindications": [],
+        "dose_policy": "Therapist assessment, prescribed weight-bearing and device-specific instructions determine assistance and practice.",
+        "source_reconciliation": "Exact imported identity checked; no exact-ID procedural candidate in internal reconciliation. Primary procedural evidence cited; device-specific variants require fitted-device teaching.",
+        "primary_sources": [
+          "https://www.nth.nhs.uk/resources/ankle-foot-orthosis/",
+          "https://www.guysandstthomas.nhs.uk/health-information/ankle-foot-orthosis"
+        ]
+      },
+      "instructions": {
+        "en": "Remove the orthosis as instructed and inspect the whole area it contacts, especially the heel, ankle bones and strap edges. Use a mirror or helper if needed; check for persistent redness or colour change, blisters, broken skin and swelling. Do not continue wearing it over a sore or painful pressure area. Contact the orthotics team for review and do not pad, heat, cut or reshape it yourself.",
+        "ru": "Снимите ортез по инструкции и осмотрите всю контактную область, особенно пятку, лодыжки и края ремней. При необходимости используйте зеркало или помощника; ищите стойкое покраснение или изменение цвета, пузыри, повреждение кожи и отёк. Не продолжайте носить ортез поверх раны или болезненной зоны давления. Обратитесь к ортезисту и не добавляйте подкладки, не нагревайте, не обрезайте и не меняйте форму самостоятельно.",
+        "uz-Latn": "Ortozni ko'rsatmaga muvofiq yechib, tegadigan butun joyni, ayniqsa tovon, to'piq suyaklari va tasma chetlarini tekshiring. Kerak bo'lsa ko'zgu yoki yordamchi ishlating; saqlanadigan qizarish yoki rang o'zgarishi, pufak, teri buzilishi va shishni tekshiring. Yara yoki bosimdan og'riqli joy ustida kiyishni davom ettirmang. Ortoz jamoasiga murojaat qiling, o'zingiz yostiqcha qo'shmang, qizdirmang, kesmang yoki shaklini o'zgartirmang.",
+        "uz-Cyrl": "Ортозни кўрсатмага мувофиқ ечиб, тегадиган бутун жойни, айниқса товон, тўпиқ суяклари ва тасма четларини текширинг. Керак бўлса кўзгу ёки ёрдамчи ишлатинг; сақланадиган қизариш ёки ранг ўзгариши, пуфак, тери бузилиши ва шишни текширинг. Яра ёки босимдан оғриқли жой устида кийишни давом эттирманг. Ортоз жамоасига мурожаат қилинг, ўзингиз ёстиқча қўшманг, қиздирманг, кесманг ёки шаклини ўзгартирманг."
+      }
+    },
+    {
+      "exercise_id": "ASSIORTH_017",
+      "canonical_name": "Knee Brace Donning",
+      "source_file": "data/registry-import/exercise_registry_v5_2461.csv",
+      "source_line": 2165,
+      "source_locator": "V5_audited:assistive_orthotic_v2; ExerciseID=ASSIORTH_017",
+      "clinical_representation": {
+        "procedure": "Put the brace on in the supported leg position taught by your clinician, and only remove it when permitted. Align the knee hinges with the knee joint and fasten the straps in the device's taught sequence, snugly without restricting circulation. Keep the prescribed hinge settings unchanged. Check skin and foot sensation; obtain advice for slipping, persistent pressure, numbness, swelling or colour change rather than tightening excessively.",
+        "source_precautions": [],
+        "source_contraindications": [],
+        "dose_policy": "Individual assessment and fitted-device teaching govern use, assistance and wear schedule.",
+        "source_reconciliation": "Exact imported identity checked; no exact-ID internal procedural candidate. Cited primary technique with device-specific variants preserved.",
+        "primary_sources": [
+          "https://roh.nhs.uk/services-information/therapy/using-a-range-of-motion-rom-knee-brace"
+        ]
+      },
+      "instructions": {
+        "en": "Put the brace on in the supported leg position taught by your clinician, and only remove it when permitted. Align the knee hinges with the knee joint and fasten the straps in the device's taught sequence, snugly without restricting circulation. Keep the prescribed hinge settings unchanged. Check skin and foot sensation; obtain advice for slipping, persistent pressure, numbness, swelling or colour change rather than tightening excessively.",
+        "ru": "Надевайте ортез в показанном специалистом положении с опорой под ногой и снимайте только когда разрешено. Совместите шарниры с коленным суставом и застегните ремни в обученном порядке плотно, не нарушая кровообращение. Не меняйте назначенные настройки шарниров. Проверяйте кожу и чувствительность стопы; при сползании, стойком давлении, онемении, отёке или изменении цвета обращайтесь за советом, не перетягивайте.",
+        "uz-Latn": "Ortozni klinitsist ko'rsatgan oyoq tayangan holatda kiying, faqat ruxsat etilganda yeching. Sharnirlarni tizza bo'g'imiga moslab, tasmalarni o'rgatilgan tartibda qon aylanishini siqmay mahkamlang. Belgilangan sharnir sozlamalarini o'zgartirmang. Teri va oyoq sezgisini tekshiring; sirpanish, doimiy bosim, uvishish, shish yoki rang o'zgarishida ortiqcha siqish o'rniga maslahat oling.",
+        "uz-Cyrl": "Ортозни клиницист кўрсатган оёқ таянган ҳолатда кийинг, фақат рухсат этилганда ечинг. Шарнирларни тизза бўғимига мослаб, тасмаларни ўргатилган тартибда қон айланишини сиқмай маҳкамланг. Белгиланган шарнир созламаларини ўзгартирманг. Тери ва оёқ сезгисини текширинг; сирпаниш, доимий босим, увишиш, шиш ёки ранг ўзгаришида ортиқча сиқиш ўрнига маслаҳат олинг."
+      }
+    },
+    {
+      "exercise_id": "ASSIORTH_018",
+      "canonical_name": "Spinal Orthosis Donning",
+      "source_file": "data/registry-import/exercise_registry_v5_2461.csv",
+      "source_line": 2166,
+      "source_locator": "V5_audited:assistive_orthotic_v2; ExerciseID=ASSIORTH_018",
+      "clinical_representation": {
+        "procedure": "Use the exact spinal-brace fitting method taught by your orthotist, with the prescribed helper and body position. For a brace fitted lying down, roll as taught without twisting while the panels are positioned, then fasten them in the demonstrated order over the recommended clothing. Check central alignment and comfortable breathing before getting up. Do not alter straps, panels or wear rules yourself; report rubbing, new pain or poor fit.",
+        "source_precautions": [],
+        "source_contraindications": [],
+        "dose_policy": "Individual assessment and fitted-device teaching govern use, assistance and wear schedule.",
+        "source_reconciliation": "Exact imported identity checked; no exact-ID internal procedural candidate. Cited primary technique with device-specific variants preserved.",
+        "primary_sources": [
+          "https://www.worcsacute.nhs.uk/leaflets/fitting-a-spinal-brace-tlso/"
+        ]
+      },
+      "instructions": {
+        "en": "Use the exact spinal-brace fitting method taught by your orthotist, with the prescribed helper and body position. For a brace fitted lying down, roll as taught without twisting while the panels are positioned, then fasten them in the demonstrated order over the recommended clothing. Check central alignment and comfortable breathing before getting up. Do not alter straps, panels or wear rules yourself; report rubbing, new pain or poor fit.",
+        "ru": "Используйте точный способ надевания корсета, показанный ортезистом, с назначенным помощником и положением тела. Для корсета, надеваемого лёжа, поворачивайтесь освоенным способом без скручивания, пока устанавливают панели, затем застегните их в показанном порядке поверх рекомендованной одежды. Проверьте центровку и свободное дыхание перед вставанием. Не меняйте самостоятельно ремни, панели или режим ношения; сообщайте о натирании, новой боли или плохой посадке.",
+        "uz-Latn": "Umurtqa ortozini ortoz mutaxassisi o'rgatgan aniq usulda, belgilangan yordamchi va tana holati bilan kiying. Yotib kiyiladigan ortozda panellar qo'yilganda burilmasdan o'rgatilgandek yon tomonga o'girilang, so'ng tavsiya etilgan kiyim ustidan ko'rsatilgan tartibda mahkamlang. Turishdan oldin markazda joylashishi va qulay nafasni tekshiring. Tasma, panel yoki kiyish tartibini o'zingiz o'zgartirmang; ishqalanish, yangi og'riq yoki yomon moslikni ayting.",
+        "uz-Cyrl": "Умуртқа ортозини ортоз мутахассиси ўргатган аниқ усулда, белгиланган ёрдамчи ва тана ҳолати билан кийинг. Ётиб кийиладиган ортозда панеллар қўйилганда бурилмасдан ўргатилгандек ён томонга ўгириланг, сўнг тавсия этилган кийим устидан кўрсатилган тартибда маҳкамланг. Туришдан олдин марказда жойлашиши ва қулай нафасни текширинг. Тасма, панел ёки кийиш тартибини ўзингиз ўзгартирманг; ишқаланиш, янги оғриқ ёки ёмон мосликни айтинг."
+      }
+    },
+    {
+      "exercise_id": "ASSIORTH_019",
+      "canonical_name": "Wrist-Hand Orthosis Donning",
+      "source_file": "data/registry-import/exercise_registry_v5_2461.csv",
+      "source_line": 2167,
+      "source_locator": "V5_audited:assistive_orthotic_v2; ExerciseID=ASSIORTH_019",
+      "clinical_representation": {
+        "procedure": "Open the straps and place your hand into the fitted wrist-hand orthosis in the position taught by the therapist, with the thumb and palm seated correctly. Fasten the straps evenly so the support is secure without squeezing; leave the permitted fingers free to move. Follow your prescribed wear schedule. Loosen and seek advice for pain, swelling or altered sensation, and stop use if symptoms persist or skin breaks down.",
+        "source_precautions": [],
+        "source_contraindications": [],
+        "dose_policy": "Individual assessment and fitted-device teaching govern use, assistance and wear schedule.",
+        "source_reconciliation": "Exact imported identity checked; no exact-ID internal procedural candidate. Cited primary technique with device-specific variants preserved.",
+        "primary_sources": [
+          "https://www.therotherhamft.nhs.uk/patients-and-visitors/patient-information/wrist-brace"
+        ]
+      },
+      "instructions": {
+        "en": "Open the straps and place your hand into the fitted wrist-hand orthosis in the position taught by the therapist, with the thumb and palm seated correctly. Fasten the straps evenly so the support is secure without squeezing; leave the permitted fingers free to move. Follow your prescribed wear schedule. Loosen and seek advice for pain, swelling or altered sensation, and stop use if symptoms persist or skin breaks down.",
+        "ru": "Расстегните ремни и поместите кисть в подобранный ортез в положении, показанном реабилитологом, правильно разместив большой палец и ладонь. Застегните ремни равномерно, надёжно, но без сдавления; оставьте разрешённые пальцы свободными. Соблюдайте назначенный режим ношения. При боли, отёке или изменении чувствительности ослабьте ремни и обратитесь за советом; прекратите использование при сохраняющихся симптомах или повреждении кожи.",
+        "uz-Latn": "Tasmalarni ochib, qo'lni moslangan bilak-kaft ortoziga terapevt o'rgatgan holatda, bosh barmoq va kaftni to'g'ri joylashtirib qo'ying. Tasmalarni bir tekis, siqmasdan mustahkamlang; ruxsat etilgan barmoqlar erkin harakatlansin. Belgilangan kiyish jadvaliga rioya qiling. Og'riq, shish yoki sezgi o'zgarishida bo'shatib maslahat oling; belgilar saqlansa yoki teri shikastlansa ishlatishni to'xtating.",
+        "uz-Cyrl": "Тасмаларни очиб, қўлни мосланган билак-кафт ортозига терапевт ўргатган ҳолатда, бош бармоқ ва кафтни тўғри жойлаштириб қўйинг. Тасмаларни бир текис, сиқмасдан мустаҳкамланг; рухсат этилган бармоқлар эркин ҳаракатлансин. Белгиланган кийиш жадвалига риоя қилинг. Оғриқ, шиш ёки сезги ўзгаришида бўшатиб маслаҳат олинг; белгилар сақланса ёки тери шикастланса ишлатишни тўхтатинг."
+      }
+    },
+    {
+      "exercise_id": "ASSIORTH_020",
+      "canonical_name": "Compression Garment Donning",
+      "source_file": "data/registry-import/exercise_registry_v5_2461.csv",
+      "source_line": 2168,
+      "source_locator": "V5_audited:assistive_orthotic_v2; ExerciseID=ASSIORTH_020",
+      "clinical_representation": {
+        "procedure": "Use only the prescribed size and compression level, following the fitting method for your garment. For a stocking, turn it back to the heel, position the foot and heel, then ease the material up evenly without pulling only at the top. Smooth folds and keep the top from rolling into a tight band. Follow the wear schedule and seek advice for pain, numbness, colour change or lasting pressure marks.",
+        "source_precautions": [],
+        "source_contraindications": [],
+        "dose_policy": "Individual assessment and fitted-device teaching govern use, assistance and wear schedule.",
+        "source_reconciliation": "Exact imported identity checked; no exact-ID internal procedural candidate. Cited primary technique with device-specific variants preserved.",
+        "primary_sources": [
+          "https://elht.nhs.uk/services/orthotics/patient-information/compression-hosiery"
+        ]
+      },
+      "instructions": {
+        "en": "Use only the prescribed size and compression level, following the fitting method for your garment. For a stocking, turn it back to the heel, position the foot and heel, then ease the material up evenly without pulling only at the top. Smooth folds and keep the top from rolling into a tight band. Follow the wear schedule and seek advice for pain, numbness, colour change or lasting pressure marks.",
+        "ru": "Используйте только назначенные размер и степень компрессии, соблюдая способ надевания вашего изделия. Для чулка выверните его до пятки, разместите стопу и пятку, затем равномерно распределите материал вверх, не тяните только за верх. Разгладьте складки, не допускайте скручивания верхнего края в тугой жгут. Соблюдайте режим ношения и обращайтесь за советом при боли, онемении, изменении цвета или стойких следах давления.",
+        "uz-Latn": "Faqat belgilangan o'lcham va siqish darajasini, buyumingizga mos kiyish usulini ishlating. Paypoq bo'lsa tovonigacha ag'daring, oyoq va tovonni joylashtiring, so'ng faqat yuqorisidan tortmay matoni bir tekis yuqoriga taqsimlang. Buklamalarni tekislang, yuqori cheti qattiq halqa bo'lib o'ralmasin. Kiyish jadvaliga amal qiling, og'riq, uvishish, rang o'zgarishi yoki uzoq qoladigan bosim izida maslahat oling.",
+        "uz-Cyrl": "Фақат белгиланган ўлчам ва сиқиш даражасини, буюмингизга мос кийиш усулини ишлатинг. Пайпоқ бўлса товонигача ағдаринг, оёқ ва товонни жойлаштиринг, сўнг фақат юқорисидан тортмай матони бир текис юқорига тақсимланг. Букламаларни текисланг, юқори чети қаттиқ ҳалқа бўлиб ўралмасин. Кийиш жадвалига амал қилинг, оғриқ, увишиш, ранг ўзгариши ёки узоқ қоладиган босим изида маслаҳат олинг."
+      }
+    },
+    {
+      "exercise_id": "ASSIORTH_021",
+      "canonical_name": "Reacher Use Training",
+      "source_file": "data/registry-import/exercise_registry_v5_2461.csv",
+      "source_line": 2169,
+      "source_locator": "V5_audited:assistive_orthotic_v2; ExerciseID=ASSIORTH_021",
+      "clinical_representation": {
+        "procedure": "Sit or stand securely within your movement precautions and hold the reacher by its handle. Position the jaws around a light object or clothing edge, squeeze the trigger to grip, and bring it slowly within reach before releasing. Keep the object close and avoid twisting or leaning beyond your balance. Do not use the reacher as a walking support or to lift hot, heavy or sharp objects.",
+        "source_precautions": [],
+        "source_contraindications": [],
+        "dose_policy": "Individual assessment and fitted-device teaching govern use, assistance and wear schedule.",
+        "source_reconciliation": "Exact imported identity checked; no exact-ID internal procedural candidate. Cited primary technique with device-specific variants preserved.",
+        "primary_sources": [
+          "https://www.cntw.nhs.uk/resources/small-aids-help-you-home",
+          "https://www.leedsth.nhs.uk/services/occupational-therapy/musculoskeletal/"
+        ]
+      },
+      "instructions": {
+        "en": "Sit or stand securely within your movement precautions and hold the reacher by its handle. Position the jaws around a light object or clothing edge, squeeze the trigger to grip, and bring it slowly within reach before releasing. Keep the object close and avoid twisting or leaning beyond your balance. Do not use the reacher as a walking support or to lift hot, heavy or sharp objects.",
+        "ru": "Устойчиво сядьте или встаньте в пределах ограничений и держите захват за рукоятку. Поместите губки вокруг лёгкого предмета или края одежды, сожмите рычаг и медленно приблизьте предмет перед отпусканием. Держите его близко, не скручивайтесь и не наклоняйтесь за пределы равновесия. Не используйте захват как опору для ходьбы или для горячих, тяжёлых и острых предметов.",
+        "uz-Latn": "Harakat cheklovlari ichida mustahkam o'tiring yoki turing, ushlagichni dastasidan tuting. Jag'larini yengil buyum yoki kiyim chetiga qo'yib, tutqichni siqing va bo'shatishdan oldin sekin yaqinlashtiring. Buyumni yaqin tuting, burilmang yoki muvozanatdan tashqari egilmang. Ushlagichni yurish tayanchi yoki issiq, og'ir, o'tkir buyumlarni ko'tarish uchun ishlatmang.",
+        "uz-Cyrl": "Ҳаракат чекловлари ичида мустаҳкам ўтиринг ёки туринг, ушлагични дастасидан тутинг. Жағларини енгил буюм ёки кийим четига қўйиб, тутқични сиқинг ва бўшатишдан олдин секин яқинлаштиринг. Буюмни яқин тутинг, бурилманг ёки мувозанатдан ташқари эгилманг. Ушлагични юриш таянчи ёки иссиқ, оғир, ўткир буюмларни кўтариш учун ишлатманг."
+      }
+    },
+    {
+      "exercise_id": "ASSIORTH_022",
+      "canonical_name": "Sock Aid Use",
+      "source_file": "data/registry-import/exercise_registry_v5_2461.csv",
+      "source_line": 2170,
+      "source_locator": "V5_audited:assistive_orthotic_v2; ExerciseID=ASSIORTH_022",
+      "clinical_representation": {
+        "procedure": "Sit on a stable chair and place the sock over the sock aid with the heel aligned as demonstrated. Hold both cords, lower the aid to the floor and slide your foot into the opening without bending beyond your precautions. Pull the cords steadily to draw the sock over the heel and release the aid. Check for wrinkles and avoid forcing it over painful or fragile skin; request help if it catches.",
+        "source_precautions": [],
+        "source_contraindications": [],
+        "dose_policy": "Individual assessment and fitted-device teaching govern use, assistance and wear schedule.",
+        "source_reconciliation": "Exact imported identity checked; no exact-ID internal procedural candidate. Cited primary technique with device-specific variants preserved.",
+        "primary_sources": [
+          "https://www.leedsth.nhs.uk/services/occupational-therapy/musculoskeletal/"
+        ]
+      },
+      "instructions": {
+        "en": "Sit on a stable chair and place the sock over the sock aid with the heel aligned as demonstrated. Hold both cords, lower the aid to the floor and slide your foot into the opening without bending beyond your precautions. Pull the cords steadily to draw the sock over the heel and release the aid. Check for wrinkles and avoid forcing it over painful or fragile skin; request help if it catches.",
+        "ru": "Сядьте на устойчивый стул и натяните носок на приспособление, совместив пятку как показано. Держите оба шнура, опустите приспособление на пол и вставьте стопу в отверстие, не нарушая ограничений наклона. Равномерно тяните шнуры, чтобы надеть носок через пятку и освободить приспособление. Проверьте складки, не протягивайте силой по болезненной или хрупкой коже; при зацеплении просите помощь.",
+        "uz-Latn": "Mustahkam stulda o'tirib, paypoqni moslamaga tovonini ko'rsatilgandek moslab kiydiring. Ikkala ipni tutib, moslamani polga tushiring va egilish cheklovini buzmasdan oyoqni ochilishiga kiriting. Paypoqni tovondan o'tkazib, moslamani chiqarish uchun iplarni ravon torting. Buklamalarni tekshiring, og'riqli yoki nozik teri ustidan kuch bilan tortmang; ilinib qolsa yordam so'rang.",
+        "uz-Cyrl": "Мустаҳкам стулда ўтириб, пайпоқни мосламага товонини кўрсатилгандек мослаб кийдиринг. Иккала ипни тутиб, мосламани полга туширинг ва эгилиш чекловини бузмасдан оёқни очилишига киритинг. Пайпоқни товондан ўтказиб, мосламани чиқариш учун ипларни равон тортинг. Букламаларни текширинг, оғриқли ёки нозик тери устидан куч билан тортманг; илиниб қолса ёрдам сўранг."
+      }
+    },
+    {
+      "exercise_id": "ASSIORTH_023",
+      "canonical_name": "Long-Handled Sponge Use",
+      "source_file": "data/registry-import/exercise_registry_v5_2461.csv",
+      "source_line": 2171,
+      "source_locator": "V5_audited:assistive_orthotic_v2; ExerciseID=ASSIORTH_023",
+      "clinical_representation": {
+        "procedure": "Sit on the assessed stable washing seat if needed, with a non-slip surface and toiletries within reach. Use the long-handled sponge to wash areas you cannot reach comfortably without bending or twisting beyond your restrictions. Apply gentle pressure, rinse and dry the skin carefully, and clean the sponge after use. Do not use the handle to bear weight or stretch to reach an unsafe area.",
+        "source_precautions": [],
+        "source_contraindications": [],
+        "dose_policy": "Individual assessment and fitted-device teaching govern use, assistance and wear schedule.",
+        "source_reconciliation": "Exact imported identity checked; no exact-ID internal procedural candidate. Cited primary technique with device-specific variants preserved.",
+        "primary_sources": [
+          "https://www.qehkl.nhs.uk/Document/Pain%20Management/resources/personal-care.pdf"
+        ]
+      },
+      "instructions": {
+        "en": "Sit on the assessed stable washing seat if needed, with a non-slip surface and toiletries within reach. Use the long-handled sponge to wash areas you cannot reach comfortably without bending or twisting beyond your restrictions. Apply gentle pressure, rinse and dry the skin carefully, and clean the sponge after use. Do not use the handle to bear weight or stretch to reach an unsafe area.",
+        "ru": "При необходимости сядьте на подобранное устойчивое сиденье для мытья, обеспечив нескользкую поверхность и средства рядом. Длинной губкой мойте участки, до которых нельзя удобно дотянуться без запрещённого наклона или скручивания. Нажимайте мягко, тщательно ополаскивайте и высушивайте кожу, очищайте губку после использования. Не опирайтесь весом на рукоятку и не тянитесь в опасную область.",
+        "uz-Latn": "Kerak bo'lsa baholangan mustahkam yuvinish o'rindig'ida o'tiring, sirpanmaydigan yuza va yuvinish buyumlari yaqin bo'lsin. Uzoq dastali gubka bilan cheklovdan ortiq egilmay yoki burilmay qulay yetib bo'lmaydigan joylarni yuving. Yengil bosing, terini ehtiyotkor chayib quriting, ishlatgach gubkani tozalang. Dastasiga vazn bilan tayanmang, xavfli joyga cho'zilmang.",
+        "uz-Cyrl": "Керак бўлса баҳоланган мустаҳкам ювиниш ўриндиғида ўтиринг, сирпанмайдиган юза ва ювиниш буюмлари яқин бўлсин. Узоқ дастали губка билан чекловдан ортиқ эгилмай ёки бурилмай қулай етиб бўлмайдиган жойларни ювинг. Енгил босинг, терини эҳтиёткор чайиб қуритинг, ишлатгач губкани тозаланг. Дастасига вазн билан таянманг, хавфли жойга чўзилманг."
+      }
+    },
+    {
+      "exercise_id": "ASSIORTH_024",
+      "canonical_name": "Raised Toilet Seat Training",
+      "source_file": "data/registry-import/exercise_registry_v5_2461.csv",
+      "source_line": 2172,
+      "source_locator": "V5_audited:assistive_orthotic_v2; ExerciseID=ASSIORTH_024",
+      "clinical_representation": {
+        "procedure": "Use the raised seat only after assessment and correct fitting to your toilet. Check it cannot shift and that both feet can rest on the floor; do not use it if brackets or the toilet are loose. Approach, turn and lower yourself using the transfer method and any separately prescribed support taught by the therapist. Do not pull on a radiator or towel rail; request reassessment if you cannot rise safely.",
+        "source_precautions": [],
+        "source_contraindications": [],
+        "dose_policy": "Individual assessment and fitted-device teaching govern use, assistance and wear schedule.",
+        "source_reconciliation": "Exact imported identity checked; no exact-ID internal procedural candidate. Cited primary technique with device-specific variants preserved.",
+        "primary_sources": [
+          "https://www.kingstonandrichmond.nhs.uk/patients-and-families/patient-leaflets/raised-toilet-seat"
+        ]
+      },
+      "instructions": {
+        "en": "Use the raised seat only after assessment and correct fitting to your toilet. Check it cannot shift and that both feet can rest on the floor; do not use it if brackets or the toilet are loose. Approach, turn and lower yourself using the transfer method and any separately prescribed support taught by the therapist. Do not pull on a radiator or towel rail; request reassessment if you cannot rise safely.",
+        "ru": "Используйте поднятое сиденье только после оценки и правильной установки на ваш унитаз. Проверьте неподвижность и возможность поставить обе стопы на пол; не используйте при расшатанных креплениях или унитазе. Подойдите, повернитесь и опуститесь освоенным способом с отдельно назначенной опорой при необходимости. Не тянитесь за радиатор или полотенцедержатель; просите повторную оценку, если не можете безопасно встать.",
+        "uz-Latn": "Balandlatilgan o'rindiqni faqat baholash va unitazingizga to'g'ri o'rnatishdan keyin ishlating. Siljimasligi va ikkala oyoq yerga tegishini tekshiring; mahkamlagich yoki unitaz bo'sh bo'lsa ishlatmang. Terapevt o'rgatgan ko'chish usuli va alohida belgilangan tayanch bilan yaqinlashing, burilib o'tiring. Radiator yoki sochiq ilgichidan tortmang; xavfsiz tura olmasangiz qayta baholashni so'rang.",
+        "uz-Cyrl": "Баландлатилган ўриндиқни фақат баҳолаш ва унитазингизга тўғри ўрнатишдан кейин ишлатинг. Силжимаслиги ва иккала оёқ ерга тегишини текширинг; маҳкамлагич ёки унитаз бўш бўлса ишлатманг. Терапевт ўргатган кўчиш усули ва алоҳида белгиланган таянч билан яқинлашинг, бурилиб ўтиринг. Радиатор ёки сочиқ илгичидан тортманг; хавфсиз тура олмасангиз қайта баҳолашни сўранг."
+      }
+    },
+    {
+      "exercise_id": "ASSIORTH_025",
+      "canonical_name": "Transfer Board Use",
+      "source_file": "data/registry-import/exercise_registry_v5_2461.csv",
+      "source_line": 2173,
+      "source_locator": "V5_audited:assistive_orthotic_v2; ExerciseID=ASSIORTH_025",
+      "clinical_representation": {
+        "procedure": "Use a transfer board only after individual training and with the prescribed assistance. Position the two stable surfaces close together at the assessed height, apply wheelchair brakes and move obstacles as taught. Have the board positioned securely under the thigh and across to the destination, then move in small controlled shifts using the taught hand placement. Keep fingers clear of trapped edges and protect skin from dragging; stop if the board moves or support is lost.",
+        "source_precautions": [],
+        "source_contraindications": [],
+        "dose_policy": "Individual assessment and fitted-device teaching govern use, assistance and wear schedule.",
+        "source_reconciliation": "Exact imported identity checked; no exact-ID internal procedural candidate. Cited primary technique with device-specific variants preserved.",
+        "primary_sources": [
+          "https://www.gloshospitals.nhs.uk/media/documents/MH_Booklet_Moving_Patients_pdf_version.pdf"
+        ]
+      },
+      "instructions": {
+        "en": "Use a transfer board only after individual training and with the prescribed assistance. Position the two stable surfaces close together at the assessed height, apply wheelchair brakes and move obstacles as taught. Have the board positioned securely under the thigh and across to the destination, then move in small controlled shifts using the taught hand placement. Keep fingers clear of trapped edges and protect skin from dragging; stop if the board moves or support is lost.",
+        "ru": "Используйте пересадочную доску только после индивидуального обучения с назначенной помощью. Сблизьте две устойчивые поверхности на оценённой высоте, включите тормоза коляски и уберите препятствия по инструкции. Надёжно расположите доску под бедром с опорой на место назначения, затем перемещайтесь небольшими контролируемыми смещениями с показанной постановкой рук. Берегите пальцы от защемления и кожу от волочения; остановитесь при смещении доски или потере опоры.",
+        "uz-Latn": "Ko'chirish taxtasidan faqat shaxsiy o'rgatishdan keyin, belgilangan yordam bilan foydalaning. Ikkala mustahkam yuzani baholangan balandlikda yaqinlashtiring, aravacha tormozini yoqing, to'siqlarni o'rgatilgandek oling. Taxtani son ostidan boriladigan joygacha mustahkam qo'ying, so'ng qo'llarni o'rgatilgancha qo'yib kichik nazoratli siljishlar bilan ko'ching. Barmoqlarni qisilib qolishdan, terini sudralishdan saqlang; taxta siljisa yoki tayanch yo'qolsa to'xtang.",
+        "uz-Cyrl": "Кўчириш тахтасидан фақат шахсий ўргатишдан кейин, белгиланган ёрдам билан фойдаланинг. Иккала мустаҳкам юзани баҳоланган баландликда яқинлаштиринг, аравача тормозини ёқинг, тўсиқларни ўргатилгандек олинг. Тахтани сон остидан бориладиган жойгача мустаҳкам қўйинг, сўнг қўлларни ўргатилганча қўйиб кичик назоратли силжишлар билан кўчинг. Бармоқларни қисилиб қолишдан, терини судралишдан сақланг; тахта силжиса ёки таянч йўқолса тўхтанг."
+      }
+    },
+    {
+      "exercise_id": "ASSIORTH_026",
+      "canonical_name": "Bed Rail Use Education",
+      "source_file": "data/registry-import/exercise_registry_v5_2461.csv",
+      "source_line": 2174,
+      "source_locator": "V5_audited:assistive_orthotic_v2; ExerciseID=ASSIORTH_026",
+      "clinical_representation": {
+        "procedure": "Use a bed rail or grab handle only after assessment of the person, bed, mattress and equipment together. Follow the fitted device's intended use: a fall-prevention rail is not automatically safe as a pull-up handle. Check fittings and gaps as instructed, and report loosening, mattress changes or any entrapment risk. Do not climb over a rail, add improvised padding or alter it; obtain professional review if needs change.",
+        "source_precautions": [],
+        "source_contraindications": [],
+        "dose_policy": "Individual assessment and fitted-device teaching govern use, assistance and wear schedule.",
+        "source_reconciliation": "Exact imported identity checked; no exact-ID internal procedural candidate. Cited primary technique with device-specific variants preserved.",
+        "primary_sources": [
+          "https://www.gov.uk/guidance/bed-rails-management-and-safe-use"
+        ]
+      },
+      "instructions": {
+        "en": "Use a bed rail or grab handle only after assessment of the person, bed, mattress and equipment together. Follow the fitted device's intended use: a fall-prevention rail is not automatically safe as a pull-up handle. Check fittings and gaps as instructed, and report loosening, mattress changes or any entrapment risk. Do not climb over a rail, add improvised padding or alter it; obtain professional review if needs change.",
+        "ru": "Используйте ограждение кровати или поручень только после совместной оценки человека, кровати, матраса и оборудования. Соблюдайте назначение установленного устройства: ограждение от падения не обязательно пригодно для подтягивания. Проверяйте крепления и зазоры по инструкции, сообщайте о расшатывании, смене матраса и риске застревания. Не перелезайте через ограждение, не добавляйте самодельные прокладки и не изменяйте его; при изменении потребностей нужна профессиональная оценка.",
+        "uz-Latn": "Yotoq to'sig'i yoki ushlagichni faqat odam, yotoq, to'shak va jihoz birgalikda baholangach ishlating. O'rnatilgan moslamaning maqsadiga amal qiling: yiqilishdan saqlovchi to'siq tortilib turish dastasi sifatida avtomatik xavfsiz emas. Mahkamlagich va oraliqlarni ko'rsatmadagidek tekshiring, bo'shashish, to'shak o'zgarishi yoki qisilib qolish xavfini ayting. To'siqdan oshib o'tmang, o'zboshimcha yostiqcha qo'shmang yoki o'zgartirmang; ehtiyoj o'zgarsa mutaxassis qayta baholasin.",
+        "uz-Cyrl": "Ётоқ тўсиғи ёки ушлагични фақат одам, ётоқ, тўшак ва жиҳоз биргаликда баҳолангач ишлатинг. Ўрнатилган мосламанинг мақсадига амал қилинг: йиқилишдан сақловчи тўсиқ тортилиб туриш дастаси сифатида автоматик хавфсиз эмас. Маҳкамлагич ва оралиқларни кўрсатмадагидек текширинг, бўшашиш, тўшак ўзгариши ёки қисилиб қолиш хавфини айтинг. Тўсиқдан ошиб ўтманг, ўзбошимча ёстиқча қўшманг ёки ўзгартирманг; эҳтиёж ўзгарса мутахассис қайта баҳоласин."
+      }
+    },
+    {
+      "exercise_id": "VOCACOMM_001",
+      "canonical_name": "Work Tolerance Grading",
+      "source_file": "data/registry-import/exercise_registry_v5_2461.csv",
+      "source_line": 2175,
+      "source_locator": "V5_audited:vocational_community_v2; ExerciseID=VOCACOMM_001",
+      "clinical_representation": {
+        "procedure": "Choose a representative work task with your therapist and establish a tolerable starting duration. Practise at the agreed pace with planned breaks, recording symptoms during the task and recovery afterward. Review before increasing hours or demands, changing one factor at a time. Reduce the task and seek review if fatigue or symptoms accumulate rather than pushing through a full shift.",
+        "source_precautions": [],
+        "source_contraindications": [],
+        "dose_policy": "Task demands, assessed capacity and recovery determine individualized practice and progression.",
+        "source_reconciliation": "Exact imported identity checked; no exact-ID internal procedure. Cited primary vocational and rehabilitation guidance supports task-specific process, not a fixed generic exercise menu.",
+        "primary_sources": [
+          "https://www.uhdb.nhs.uk/occupational-and-vocational-rehabilitation",
+          "https://www.gloshospitals.nhs.uk/your-visit/patient-information-leaflets/managing-fatigue-after-brain-injury/"
+        ]
+      },
+      "instructions": {
+        "en": "Choose a representative work task with your therapist and establish a tolerable starting duration. Practise at the agreed pace with planned breaks, recording symptoms during the task and recovery afterward. Review before increasing hours or demands, changing one factor at a time. Reduce the task and seek review if fatigue or symptoms accumulate rather than pushing through a full shift.",
+        "ru": "Выберите с реабилитологом типичную рабочую задачу и переносимую начальную длительность. Выполняйте в согласованном темпе с запланированными перерывами, записывая симптомы во время работы и восстановление после. Оценивайте результат до увеличения часов или требований, меняя один фактор за раз. При накоплении усталости или симптомов уменьшите задачу и обратитесь за пересмотром, не преодолевайте полную смену через силу.",
+        "uz-Latn": "Terapevt bilan odatiy ish vazifasi va ko'tara oladigan boshlang'ich davomiylikni tanlang. Kelishilgan tezlikda, rejalangan tanaffus bilan bajaring, ish paytidagi belgilar va keyingi tiklanishni yozing. Soat yoki talabni oshirishdan oldin baholang, bir vaqtda bitta omilni o'zgartiring. Charchoq yoki belgilar yig'ilsa, to'liq smenani majburlash o'rniga vazifani kamaytirib qayta ko'rib chiqishni so'rang.",
+        "uz-Cyrl": "Терапевт билан одатий иш вазифаси ва кўтара оладиган бошланғич давомийликни танланг. Келишилган тезликда, режаланган танаффус билан бажаринг, иш пайтидаги белгилар ва кейинги тикланишни ёзинг. Соат ёки талабни оширишдан олдин баҳоланг, бир вақтда битта омилни ўзгартиринг. Чарчоқ ёки белгилар йиғилса, тўлиқ сменани мажбурлаш ўрнига вазифани камайтириб қайта кўриб чиқишни сўранг."
+      }
+    },
+    {
+      "exercise_id": "VOCACOMM_002",
+      "canonical_name": "Work Hardening Circuit",
+      "source_file": "data/registry-import/exercise_registry_v5_2461.csv",
+      "source_line": 2176,
+      "source_locator": "V5_audited:vocational_community_v2; ExerciseID=VOCACOMM_002",
+      "clinical_representation": {
+        "procedure": "Follow the therapist-designed circuit based on your actual job demands and assessed capacity. At each station, use the demonstrated technique and prescribed load, repetitions and rest; move to the next task only while control is maintained. Record task completion and delayed symptoms for review. Do not add maximal loads or practise hazardous machinery as a fitness challenge.",
+        "source_precautions": [],
+        "source_contraindications": [],
+        "dose_policy": "Task demands, assessed capacity and recovery determine individualized practice and progression.",
+        "source_reconciliation": "Exact imported identity checked; no exact-ID internal procedure. Cited primary vocational and rehabilitation guidance supports task-specific process, not a fixed generic exercise menu.",
+        "primary_sources": [
+          "https://www.uhdb.nhs.uk/occupational-and-vocational-rehabilitation",
+          "https://www.hse.gov.uk/msd/manual-handling/good-handling-technique.htm"
+        ]
+      },
+      "instructions": {
+        "en": "Follow the therapist-designed circuit based on your actual job demands and assessed capacity. At each station, use the demonstrated technique and prescribed load, repetitions and rest; move to the next task only while control is maintained. Record task completion and delayed symptoms for review. Do not add maximal loads or practise hazardous machinery as a fitness challenge.",
+        "ru": "Следуйте составленному реабилитологом кругу заданий на основе реальных требований работы и оценённых возможностей. На каждой станции используйте показанную технику и назначенные нагрузку, повторения и отдых; переходите дальше только при сохранении контроля. Записывайте выполнение и отсроченные симптомы для обсуждения. Не добавляйте максимальные веса и не используйте опасные станки как испытание физической формы.",
+        "uz-Latn": "Haqiqiy ish talabi va baholangan imkoniyatga asoslangan terapevt tuzgan vazifalar davrasiga amal qiling. Har bekatda ko'rsatilgan texnika, belgilangan yuk, takror va damdan foydalaning; nazorat saqlangandagina keyingi vazifaga o'ting. Bajarilgan ish va kechikkan belgilarni yozing. Maksimal yuk qo'shmang, xavfli mashinalarni jismoniy sinov sifatida mashq qilmang.",
+        "uz-Cyrl": "Ҳақиқий иш талаби ва баҳоланган имкониятга асосланган терапевт тузган вазифалар даврасига амал қилинг. Ҳар бекатда кўрсатилган техника, белгиланган юк, такрор ва дамдан фойдаланинг; назорат сақлангандагина кейинги вазифага ўтинг. Бажарилган иш ва кечиккан белгиларни ёзинг. Максимал юк қўшманг, хавфли машиналарни жисмоний синов сифатида машқ қилманг."
+      }
+    },
+    {
+      "exercise_id": "VOCACOMM_003",
+      "canonical_name": "Work Simulation Lifting",
+      "source_file": "data/registry-import/exercise_registry_v5_2461.csv",
+      "source_line": 2177,
+      "source_locator": "V5_audited:vocational_community_v2; ExerciseID=VOCACOMM_003",
+      "clinical_representation": {
+        "procedure": "Use an assessed practice load and clear the route before lifting. Stand close with stable feet, get a secure grip and keep the load close to your body. Lift smoothly using the taught movement and turn by moving your feet rather than twisting under load. Put it down in control; use equipment or help when the load exceeds your agreed capacity.",
+        "source_precautions": [],
+        "source_contraindications": [],
+        "dose_policy": "Task demands, assessed capacity and recovery determine individualized practice and progression.",
+        "source_reconciliation": "Exact imported identity checked; no exact-ID internal procedure. Cited primary vocational and rehabilitation guidance supports task-specific process, not a fixed generic exercise menu.",
+        "primary_sources": [
+          "https://www.hse.gov.uk/msd/manual-handling/good-handling-technique.htm",
+          "https://www.uhdb.nhs.uk/occupational-and-vocational-rehabilitation"
+        ]
+      },
+      "instructions": {
+        "en": "Use an assessed practice load and clear the route before lifting. Stand close with stable feet, get a secure grip and keep the load close to your body. Lift smoothly using the taught movement and turn by moving your feet rather than twisting under load. Put it down in control; use equipment or help when the load exceeds your agreed capacity.",
+        "ru": "Используйте оценённый тренировочный груз и освободите путь до подъёма. Встаньте близко с устойчивой постановкой ног, надёжно возьмитесь и держите груз рядом с телом. Поднимайте плавно освоенным способом, поворачивайтесь переступая, а не скручиваясь под нагрузкой. Опускайте контролируемо; применяйте оборудование или помощь, если груз превышает согласованные возможности.",
+        "uz-Latn": "Baholangan mashq yukidan foydalaning, ko'tarishdan oldin yo'lni bo'shating. Yaqin, oyoqlar mustahkam holda turing, mahkam ushlab yukni gavdaga yaqin tuting. O'rgatilgan harakat bilan ravon ko'taring, yuk ostida burilish o'rniga oyoqlar bilan aylaning. Nazoratli qo'ying; yuk kelishilgan imkoniyatdan oshsa jihoz yoki yordam ishlating.",
+        "uz-Cyrl": "Баҳоланган машқ юкидан фойдаланинг, кўтаришдан олдин йўлни бўшатинг. Яқин, оёқлар мустаҳкам ҳолда туринг, маҳкам ушлаб юкни гавдага яқин тутинг. Ўргатилган ҳаракат билан равон кўтаринг, юк остида бурилиш ўрнига оёқлар билан айланинг. Назоратли қўйинг; юк келишилган имкониятдан ошса жиҳоз ёки ёрдам ишлатинг."
+      }
+    },
+    {
+      "exercise_id": "VOCACOMM_004",
+      "canonical_name": "Work Simulation Carrying",
+      "source_file": "data/registry-import/exercise_registry_v5_2461.csv",
+      "source_line": 2178,
+      "source_locator": "V5_audited:vocational_community_v2; ExerciseID=VOCACOMM_004",
+      "clinical_representation": {
+        "procedure": "Practise carrying only the agreed load and distance on a clear, level route. Hold the load securely close to your body without blocking your view, and walk with controlled steps. Turn with your feet and use planned set-down points for rest. Do not carry loads while also relying on a walking aid unless a therapist has assessed the method; request a trolley or assistance when needed.",
+        "source_precautions": [],
+        "source_contraindications": [],
+        "dose_policy": "Task demands, assessed capacity and recovery determine individualized practice and progression.",
+        "source_reconciliation": "Exact imported identity checked; no exact-ID internal procedure. Cited primary vocational and rehabilitation guidance supports task-specific process, not a fixed generic exercise menu.",
+        "primary_sources": [
+          "https://www.hse.gov.uk/msd/manual-handling/good-handling-technique.htm",
+          "https://www.uhdb.nhs.uk/occupational-and-vocational-rehabilitation"
+        ]
+      },
+      "instructions": {
+        "en": "Practise carrying only the agreed load and distance on a clear, level route. Hold the load securely close to your body without blocking your view, and walk with controlled steps. Turn with your feet and use planned set-down points for rest. Do not carry loads while also relying on a walking aid unless a therapist has assessed the method; request a trolley or assistance when needed.",
+        "ru": "Переносите только согласованный груз на согласованное расстояние по свободному ровному пути. Надёжно держите груз близко, не закрывая обзор, идите контролируемыми шагами. Поворачивайтесь переступая и используйте запланированные места для постановки груза и отдыха. Не переносите груз одновременно с опорой для ходьбы без оценки способа реабилитологом; при необходимости используйте тележку или помощь.",
+        "uz-Latn": "Faqat kelishilgan yuk va masofani bo'sh tekis yo'lda mashq qiling. Yukni ko'rishni to'smasdan gavdaga yaqin mahkam tuting, nazoratli qadam bilan yuring. Oyoq bilan buriling, dam uchun rejalangan qo'yish joylaridan foydalaning. Terapevt usulni baholamagan bo'lsa yurish tayanchiga tayanib turib yuk tashimang; kerak bo'lsa aravacha yoki yordam so'rang.",
+        "uz-Cyrl": "Фақат келишилган юк ва масофани бўш текис йўлда машқ қилинг. Юкни кўришни тўсмасдан гавдага яқин маҳкам тутинг, назоратли қадам билан юринг. Оёқ билан бурилинг, дам учун режаланган қўйиш жойларидан фойдаланинг. Терапевт усулни баҳоламаган бўлса юриш таянчига таяниб туриб юк ташиманг; керак бўлса аравача ёки ёрдам сўранг."
+      }
+    },
+    {
+      "exercise_id": "VOCACOMM_005",
+      "canonical_name": "Repetitive Task Pacing",
+      "source_file": "data/registry-import/exercise_registry_v5_2461.csv",
+      "source_line": 2179,
+      "source_locator": "V5_audited:vocational_community_v2; ExerciseID=VOCACOMM_005",
+      "clinical_representation": {
+        "procedure": "Break repetitive work into planned blocks and alternate it with a different task or brief recovery period. Arrange the workspace to reduce repeated reaching and gripping, and keep the pace below the point where technique or concentration deteriorates. Review symptoms later as well as during work. Adjust the schedule with your therapist or supervisor instead of compensating with longer unbroken sessions.",
+        "source_precautions": [],
+        "source_contraindications": [],
+        "dose_policy": "Task demands, assessed capacity and recovery determine individualized practice and progression.",
+        "source_reconciliation": "Exact imported identity checked; no exact-ID internal procedure. Cited primary vocational and rehabilitation guidance supports task-specific process, not a fixed generic exercise menu.",
+        "primary_sources": [
+          "https://www.gloshospitals.nhs.uk/your-visit/patient-information-leaflets/managing-fatigue-after-brain-injury/",
+          "https://www.hse.gov.uk/pubns/indg36.pdf"
+        ]
+      },
+      "instructions": {
+        "en": "Break repetitive work into planned blocks and alternate it with a different task or brief recovery period. Arrange the workspace to reduce repeated reaching and gripping, and keep the pace below the point where technique or concentration deteriorates. Review symptoms later as well as during work. Adjust the schedule with your therapist or supervisor instead of compensating with longer unbroken sessions.",
+        "ru": "Разделите повторяющуюся работу на запланированные блоки, чередуйте с другой задачей или коротким отдыхом. Организуйте место для уменьшения повторных вытягиваний и захватов, сохраняйте темп до ухудшения техники или внимания. Оценивайте симптомы и позднее, не только во время работы. Корректируйте график с реабилитологом или руководителем, не компенсируйте длинными непрерывными занятиями.",
+        "uz-Latn": "Takroriy ishni rejalangan qismlarga bo'lib, boshqa vazifa yoki qisqa tiklanish bilan almashtiring. Takror cho'zilish va qisishni kamaytirish uchun ish joyini moslang, texnika yoki diqqat buziladigan tezlikka yetmang. Belgilarni ish paytida ham, keyin ham baholang. Uzoq uzluksiz ish bilan qoplamay, jadvalni terapevt yoki rahbar bilan moslang.",
+        "uz-Cyrl": "Такрорий ишни режаланган қисмларга бўлиб, бошқа вазифа ёки қисқа тикланиш билан алмаштиринг. Такрор чўзилиш ва қисишни камайтириш учун иш жойини мосланг, техника ёки диққат бузиладиган тезликка етманг. Белгиларни иш пайтида ҳам, кейин ҳам баҳоланг. Узоқ узлуксиз иш билан қопламай, жадвални терапевт ёки раҳбар билан мосланг."
+      }
+    },
+    {
+      "exercise_id": "VOCACOMM_006",
+      "canonical_name": "Keyboard and Mouse Ergonomics",
+      "source_file": "data/registry-import/exercise_registry_v5_2461.csv",
+      "source_line": 2180,
+      "source_locator": "V5_audited:vocational_community_v2; ExerciseID=VOCACOMM_006",
+      "clinical_representation": {
+        "procedure": "Adjust your chair and desk so shoulders stay relaxed and the keyboard and mouse are within easy reach. Keep wrists in a comfortable straight alignment, the mouse beside the keyboard and the screen positioned to avoid repeated neck bending. Support the feet and avoid pressing forearms on a sharp edge. Alternate input tasks with brief movement breaks and request a workstation assessment if symptoms persist.",
+        "source_precautions": [],
+        "source_contraindications": [],
+        "dose_policy": "Task demands, assessed capacity and recovery determine individualized practice and progression.",
+        "source_reconciliation": "Exact imported identity checked; no exact-ID internal procedure. Cited primary vocational and rehabilitation guidance supports task-specific process, not a fixed generic exercise menu.",
+        "primary_sources": [
+          "https://www.hse.gov.uk/pubns/ck1.pdf"
+        ]
+      },
+      "instructions": {
+        "en": "Adjust your chair and desk so shoulders stay relaxed and the keyboard and mouse are within easy reach. Keep wrists in a comfortable straight alignment, the mouse beside the keyboard and the screen positioned to avoid repeated neck bending. Support the feet and avoid pressing forearms on a sharp edge. Alternate input tasks with brief movement breaks and request a workstation assessment if symptoms persist.",
+        "ru": "Отрегулируйте стул и стол для расслабленных плеч и лёгкой досягаемости клавиатуры и мыши. Держите запястья удобно и прямо, мышь рядом с клавиатурой, экран без необходимости постоянно сгибать шею. Обеспечьте опору стопам, не прижимайте предплечья к острому краю. Чередуйте ввод с короткими двигательными перерывами и просите оценку места при сохраняющихся симптомах.",
+        "uz-Latn": "Stul va stolni yelkalar bo'sh, klaviatura va sichqoncha oson yetadigan qilib moslang. Bilakni qulay to'g'ri tuting, sichqoncha klaviatura yonida, ekran bo'yinni takror egishni talab qilmaydigan joyda bo'lsin. Oyoqlar tayansin, bilaklarni o'tkir chetga bosmang. Kiritish vazifalarini qisqa harakat tanaffusi bilan almashtiring, belgilar saqlansa ish joyini baholatishni so'rang.",
+        "uz-Cyrl": "Стул ва столни елкалар бўш, клавиатура ва сичқонча осон етадиган қилиб мосланг. Билакни қулай тўғри тутинг, сичқонча клавиатура ёнида, экран бўйинни такрор эгишни талаб қилмайдиган жойда бўлсин. Оёқлар таянсин, билакларни ўткир четга босманг. Киритиш вазифаларини қисқа ҳаракат танаффуси билан алмаштиринг, белгилар сақланса иш жойини баҳолатишни сўранг."
+      }
+    },
+    {
+      "exercise_id": "VOCACOMM_007",
+      "canonical_name": "Standing Workstation Training",
+      "source_file": "data/registry-import/exercise_registry_v5_2461.csv",
+      "source_line": 2181,
+      "source_locator": "V5_audited:vocational_community_v2; ExerciseID=VOCACOMM_007",
+      "clinical_representation": {
+        "procedure": "Set the standing workstation so the keyboard is reached with relaxed shoulders and the screen is comfortably visible without neck strain. Stand with feet supported on the floor and avoid locking the knees or leaning on one side. Alternate standing with sitting and movement according to your tolerance; standing all day is not the goal. Stop and sit safely if light-headed, and review persistent leg or back discomfort.",
+        "source_precautions": [],
+        "source_contraindications": [],
+        "dose_policy": "Task demands, assessed capacity and recovery determine individualized practice and progression.",
+        "source_reconciliation": "Exact imported identity checked; no exact-ID internal procedure. Cited primary vocational and rehabilitation guidance supports task-specific process, not a fixed generic exercise menu.",
+        "primary_sources": [
+          "https://www.hse.gov.uk/pubns/ck1.pdf",
+          "https://www.hse.gov.uk/pubns/indg36.pdf"
+        ]
+      },
+      "instructions": {
+        "en": "Set the standing workstation so the keyboard is reached with relaxed shoulders and the screen is comfortably visible without neck strain. Stand with feet supported on the floor and avoid locking the knees or leaning on one side. Alternate standing with sitting and movement according to your tolerance; standing all day is not the goal. Stop and sit safely if light-headed, and review persistent leg or back discomfort.",
+        "ru": "Настройте стоячее рабочее место так, чтобы клавиатура была доступна при расслабленных плечах, а экран виден без напряжения шеи. Стойте с опорой стоп на пол, не блокируйте колени и не заваливайтесь на одну сторону. Чередуйте стояние с сидением и движением по переносимости; цель не стоять весь день. При дурноте остановитесь и безопасно сядьте, при стойком дискомфорте ног или спины нужна оценка.",
+        "uz-Latn": "Tik turib ishlash joyini klaviaturaga bo'sh yelka bilan yetadigan, ekran bo'yinni zo'riqtirmay ko'rinadigan qilib moslang. Oyoqlar yerga tayansin, tizzalarni qotirmang va bir tomonga og'mang. Tik turishni o'tirish va harakat bilan bardoshingizga qarab almashtiring; maqsad kun bo'yi turish emas. Bosh aylansa to'xtab xavfsiz o'tiring, oyoq yoki bel noqulayligi saqlansa baholatishni so'rang.",
+        "uz-Cyrl": "Тик туриб ишлаш жойини клавиатурага бўш елка билан етадиган, экран бўйинни зўриқтирмай кўринадиган қилиб мосланг. Оёқлар ерга таянсин, тиззаларни қотирманг ва бир томонга оғманг. Тик туришни ўтириш ва ҳаракат билан бардошингизга қараб алмаштиринг; мақсад кун бўйи туриш эмас. Бош айланса тўхтаб хавфсиз ўтиринг, оёқ ёки бел ноқулайлиги сақланса баҳолатишни сўранг."
+      }
+    },
+    {
+      "exercise_id": "VOCACOMM_008",
+      "canonical_name": "Return-to-Work Goal Planning",
+      "source_file": "data/registry-import/exercise_registry_v5_2461.csv",
+      "source_line": 2182,
+      "source_locator": "V5_audited:vocational_community_v2; ExerciseID=VOCACOMM_008",
+      "clinical_representation": {
+        "procedure": "List the work roles you want to resume and agree achievable goals with your therapist and employer where appropriate. Specify the initial duties, hours, breaks, assistance and a review date. Include travel and recovery time, not only time at the workplace. Review what was manageable and revise the next step before increasing demands; do not use a target date as proof of fitness for safety-critical work.",
+        "source_precautions": [],
+        "source_contraindications": [],
+        "dose_policy": "Task demands, assessed capacity and recovery determine individualized practice and progression.",
+        "source_reconciliation": "Exact imported identity checked; no exact-ID internal procedure. Cited primary vocational and rehabilitation guidance supports task-specific process, not a fixed generic exercise menu.",
+        "primary_sources": [
+          "https://www.uhdb.nhs.uk/occupational-and-vocational-rehabilitation",
+          "https://www.nhs.uk/mental-health/advice-for-life-situations-and-events/return-to-work-after-mental-health-issues/"
+        ]
+      },
+      "instructions": {
+        "en": "List the work roles you want to resume and agree achievable goals with your therapist and employer where appropriate. Specify the initial duties, hours, breaks, assistance and a review date. Include travel and recovery time, not only time at the workplace. Review what was manageable and revise the next step before increasing demands; do not use a target date as proof of fitness for safety-critical work.",
+        "ru": "Перечислите рабочие роли, к которым хотите вернуться, и согласуйте достижимые цели с реабилитологом и при необходимости работодателем. Определите начальные обязанности, часы, перерывы, помощь и дату пересмотра. Учитывайте дорогу и восстановление, не только время на рабочем месте. Оцените посильность и пересмотрите следующий шаг до увеличения требований; целевая дата не доказывает готовность к работе, связанной с безопасностью.",
+        "uz-Latn": "Qaytmoqchi bo'lgan ish rollarini yozing, terapevt va tegishli bo'lsa ish beruvchi bilan erishiladigan maqsadlarni kelishing. Boshlang'ich vazifa, soat, tanaffus, yordam va qayta ko'rish sanasini belgilang. Faqat ish joyidagi vaqtni emas, qatnov va tiklanishni ham kiriting. Talabni oshirishdan oldin nima uddalanganini baholab keyingi qadamni moslang; maqsad sanasini xavfsizlikka muhim ishga tayyorlik isboti deb olmang.",
+        "uz-Cyrl": "Қайтмоқчи бўлган иш ролларини ёзинг, терапевт ва тегишли бўлса иш берувчи билан эришиладиган мақсадларни келишинг. Бошланғич вазифа, соат, танаффус, ёрдам ва қайта кўриш санасини белгиланг. Фақат иш жойидаги вақтни эмас, қатнов ва тикланишни ҳам киритинг. Талабни оширишдан олдин нима уддаланганини баҳолаб кейинги қадамни мосланг; мақсад санасини хавфсизликка муҳим ишга тайёрлик исботи деб олманг."
+      }
+    },
+    {
+      "exercise_id": "VOCACOMM_009",
+      "canonical_name": "Job Task Analysis Education",
+      "source_file": "data/registry-import/exercise_registry_v5_2461.csv",
+      "source_line": 2183,
+      "source_locator": "V5_audited:vocational_community_v2; ExerciseID=VOCACOMM_009",
+      "clinical_representation": {
+        "procedure": "Describe a normal workday step by step with your therapist, including lifting, posture, repetition, attention, communication and travel. Identify the tasks that provoke symptoms or exceed current capacity and the consequences of an error. Trial agreed changes in equipment, task order, assistance or hours. Record the result so a workplace plan is based on actual demands rather than the job title alone.",
+        "source_precautions": [],
+        "source_contraindications": [],
+        "dose_policy": "Task demands, assessed capacity and recovery determine individualized practice and progression.",
+        "source_reconciliation": "Exact imported identity checked; no exact-ID internal procedure. Cited primary vocational and rehabilitation guidance supports task-specific process, not a fixed generic exercise menu.",
+        "primary_sources": [
+          "https://www.uhdb.nhs.uk/occupational-and-vocational-rehabilitation"
+        ]
+      },
+      "instructions": {
+        "en": "Describe a normal workday step by step with your therapist, including lifting, posture, repetition, attention, communication and travel. Identify the tasks that provoke symptoms or exceed current capacity and the consequences of an error. Trial agreed changes in equipment, task order, assistance or hours. Record the result so a workplace plan is based on actual demands rather than the job title alone.",
+        "ru": "Опишите с реабилитологом обычный рабочий день по шагам: подъём, позы, повторения, внимание, общение и дорогу. Определите задачи, вызывающие симптомы или превышающие возможности, и последствия ошибки. Испытайте согласованные изменения оборудования, порядка задач, помощи или часов. Запишите результат, чтобы план отражал реальные требования, а не только название должности.",
+        "uz-Latn": "Terapevt bilan odatiy ish kunini bosqichma-bosqich, ko'tarish, holat, takror, diqqat, muloqot va qatnovni qo'shib tasvirlang. Belgi chaqiradigan yoki imkoniyatdan oshadigan vazifalar hamda xato oqibatini aniqlang. Jihoz, vazifa tartibi, yordam yoki soatdagi kelishilgan o'zgarishni sinang. Reja faqat lavozim nomiga emas, haqiqiy talablarga asoslanishi uchun natijani yozing.",
+        "uz-Cyrl": "Терапевт билан одатий иш кунини босқичма-босқич, кўтариш, ҳолат, такрор, диққат, мулоқот ва қатновни қўшиб тасвирланг. Белги чақирадиган ёки имкониятдан ошадиган вазифалар ҳамда хато оқибатини аниқланг. Жиҳоз, вазифа тартиби, ёрдам ёки соатдаги келишилган ўзгаришни синанг. Режа фақат лавозим номига эмас, ҳақиқий талабларга асосланиши учун натижани ёзинг."
+      }
+    },
+    {
+      "exercise_id": "VOCACOMM_010",
+      "canonical_name": "Energy Conservation at Work",
+      "source_file": "data/registry-import/exercise_registry_v5_2461.csv",
+      "source_line": 2184,
+      "source_locator": "V5_audited:vocational_community_v2; ExerciseID=VOCACOMM_010",
+      "clinical_representation": {
+        "procedure": "Prioritise essential duties and schedule demanding work for your better-energy periods. Break tasks into smaller parts, take planned rests before exhaustion and use seated work or equipment where this reduces effort. Include commuting and home responsibilities in the day's energy budget. Track delayed fatigue and agree changes in workload rather than repeatedly overdoing work and needing prolonged recovery.",
+        "source_precautions": [],
+        "source_contraindications": [],
+        "dose_policy": "Task demands, assessed capacity and recovery determine individualized practice and progression.",
+        "source_reconciliation": "Exact imported identity checked; no exact-ID internal procedure. Cited primary vocational and rehabilitation guidance supports task-specific process, not a fixed generic exercise menu.",
+        "primary_sources": [
+          "https://www.gloshospitals.nhs.uk/your-visit/patient-information-leaflets/managing-fatigue-after-brain-injury/"
+        ]
+      },
+      "instructions": {
+        "en": "Prioritise essential duties and schedule demanding work for your better-energy periods. Break tasks into smaller parts, take planned rests before exhaustion and use seated work or equipment where this reduces effort. Include commuting and home responsibilities in the day's energy budget. Track delayed fatigue and agree changes in workload rather than repeatedly overdoing work and needing prolonged recovery.",
+        "ru": "Выделите важные обязанности и ставьте трудные задачи на периоды большей энергии. Делите задачи, отдыхайте до истощения, используйте сидячую работу или оборудование для уменьшения усилия. Учитывайте дорогу и домашние обязанности в дневном запасе энергии. Отслеживайте отсроченную усталость и согласуйте нагрузку вместо повторного переутомления с долгим восстановлением.",
+        "uz-Latn": "Muhim vazifalarni ustun qo'yib, og'ir ishlarni quvvat ko'proq paytga rejalang. Vazifani qismlarga ajrating, holdan toyishdan oldin dam oling, kuchni kamaytirsa o'tirib ishlash yoki jihozdan foydalaning. Kunlik quvvat hisobiga qatnov va uy ishlarini ham kiriting. Takror ortiqcha ishlab uzoq tiklanish o'rniga kechikkan charchoqni kuzatib, yukdagi o'zgarishni kelishing.",
+        "uz-Cyrl": "Муҳим вазифаларни устун қўйиб, оғир ишларни қувват кўпроқ пайтга режаланг. Вазифани қисмларга ажратинг, ҳолдан тойишдан олдин дам олинг, кучни камайтирса ўтириб ишлаш ёки жиҳоздан фойдаланинг. Кунлик қувват ҳисобига қатнов ва уй ишларини ҳам киритинг. Такрор ортиқча ишлаб узоқ тикланиш ўрнига кечиккан чарчоқни кузатиб, юкдаги ўзгаришни келишинг."
+      }
+    },
+    {
+      "exercise_id": "VOCACOMM_011",
+      "canonical_name": "Cognitive Strategy at Work",
+      "source_file": "data/registry-import/exercise_registry_v5_2461.csv",
+      "source_line": 2185,
+      "source_locator": "V5_audited:vocational_community_v2; ExerciseID=VOCACOMM_011",
+      "clinical_representation": {
+        "procedure": "Choose one work task and write its steps in a checklist with the therapist. Reduce distractions, work on one step at a time and use agreed reminders or a diary for deadlines. Pause to check accuracy before submitting or moving to the next task. Use scheduled breaks and review errors or fatigue; do not return to unsupervised safety-critical tasks until assessed.",
+        "source_precautions": [],
+        "source_contraindications": [],
+        "dose_policy": "Task demands, assessed capacity and recovery determine individualized practice and progression.",
+        "source_reconciliation": "Exact imported identity checked; no exact-ID internal procedure. Cited primary vocational and rehabilitation guidance supports task-specific process, not a fixed generic exercise menu.",
+        "primary_sources": [
+          "https://www.cuh.nhs.uk/patient-information/recovering-from-an-acquired-brain-injury-abi/",
+          "https://www.gloshospitals.nhs.uk/your-visit/patient-information-leaflets/managing-fatigue-after-brain-injury/"
+        ]
+      },
+      "instructions": {
+        "en": "Choose one work task and write its steps in a checklist with the therapist. Reduce distractions, work on one step at a time and use agreed reminders or a diary for deadlines. Pause to check accuracy before submitting or moving to the next task. Use scheduled breaks and review errors or fatigue; do not return to unsupervised safety-critical tasks until assessed.",
+        "ru": "Выберите рабочую задачу и запишите её шаги в контрольный список с реабилитологом. Уменьшите отвлечения, выполняйте один шаг за раз, используйте напоминания или ежедневник для сроков. Сделайте паузу для проверки точности до передачи результата или следующей задачи. Планируйте перерывы и обсуждайте ошибки и усталость; не возвращайтесь к самостоятельным задачам, критичным для безопасности, до оценки.",
+        "uz-Latn": "Bitta ish vazifasini tanlab, terapevt bilan qadamlarini tekshiruv ro'yxatiga yozing. Chalg'ituvchilarni kamaytiring, bir vaqtda bitta qadamni bajaring, muddatlar uchun kelishilgan eslatma yoki kundalik ishlating. Natijani topshirish yoki keyingi ishga o'tishdan oldin aniqlikni tekshirishga to'xtang. Rejali damdan foydalanib xato va charchoqni ko'rib chiqing; baholashsiz xavfsizlikka muhim vazifaga nazoratsiz qaytmang.",
+        "uz-Cyrl": "Битта иш вазифасини танлаб, терапевт билан қадамларини текширув рўйхатига ёзинг. Чалғитувчиларни камайтиринг, бир вақтда битта қадамни бажаринг, муддатлар учун келишилган эслатма ёки кундалик ишлатинг. Натижани топшириш ёки кейинги ишга ўтишдан олдин аниқликни текширишга тўхтанг. Режали дамдан фойдаланиб хато ва чарчоқни кўриб чиқинг; баҳолашсиз хавфсизликка муҳим вазифага назоратсиз қайтманг."
+      }
+    },
+    {
+      "exercise_id": "VOCACOMM_012",
+      "canonical_name": "Communication Strategy at Work",
+      "source_file": "data/registry-import/exercise_registry_v5_2461.csv",
+      "source_line": 2186,
+      "source_locator": "V5_audited:vocational_community_v2; ExerciseID=VOCACOMM_012",
+      "clinical_representation": {
+        "procedure": "Practise a work conversation with the communication partner or speech therapist in a quiet setting. Agree one topic at a time, allow extra response time and use short written key points or the prescribed communication aid. Repeat back important instructions to confirm meaning and ask for clarification when needed. Plan a break if fatigue reduces understanding; do not guess at safety instructions.",
+        "source_precautions": [],
+        "source_contraindications": [],
+        "dose_policy": "Task demands, assessed capacity and recovery determine individualized practice and progression.",
+        "source_reconciliation": "Exact imported identity checked; no exact-ID internal procedure. Cited primary vocational and rehabilitation guidance supports task-specific process, not a fixed generic exercise menu.",
+        "primary_sources": [
+          "https://asph.nhs.uk/cognitive-communication",
+          "https://www.cuh.nhs.uk/patient-information/recovering-from-an-acquired-brain-injury-abi/"
+        ]
+      },
+      "instructions": {
+        "en": "Practise a work conversation with the communication partner or speech therapist in a quiet setting. Agree one topic at a time, allow extra response time and use short written key points or the prescribed communication aid. Repeat back important instructions to confirm meaning and ask for clarification when needed. Plan a break if fatigue reduces understanding; do not guess at safety instructions.",
+        "ru": "Отрабатывайте рабочий разговор с партнёром по общению или логопедом в тихом месте. Договоритесь обсуждать одну тему, оставлять больше времени для ответа и использовать короткие письменные тезисы или назначенное средство общения. Повторяйте важные указания для проверки смысла и уточняйте при необходимости. Планируйте перерыв при ухудшении понимания из-за усталости; не угадывайте указания по безопасности.",
+        "uz-Latn": "Ish suhbatini muloqot sherigi yoki nutq terapevti bilan tinch joyda mashq qiling. Bir vaqtda bitta mavzu, javob uchun qo'shimcha vaqt va qisqa yozma tayanch so'zlar yoki belgilangan muloqot vositasini kelishing. Ma'noni tasdiqlash uchun muhim ko'rsatmani qaytarib ayting, kerak bo'lsa aniqlashtiring. Charchoq tushunishni pasaytirsa tanaffus rejalang; xavfsizlik ko'rsatmasini taxmin qilmang.",
+        "uz-Cyrl": "Иш суҳбатини мулоқот шериги ёки нутқ терапевти билан тинч жойда машқ қилинг. Бир вақтда битта мавзу, жавоб учун қўшимча вақт ва қисқа ёзма таянч сўзлар ёки белгиланган мулоқот воситасини келишинг. Маънони тасдиқлаш учун муҳим кўрсатмани қайтариб айтинг, керак бўлса аниқлаштиринг. Чарчоқ тушунишни пасайтирса танаффус режаланг; хавфсизлик кўрсатмасини тахмин қилманг."
+      }
+    },
+    {
+      "exercise_id": "VOCACOMM_013",
+      "canonical_name": "Public Transport Training",
+      "source_file": "data/registry-import/exercise_registry_v5_2461.csv",
+      "source_line": 2187,
+      "source_locator": "V5_audited:vocational_community_v2; ExerciseID=VOCACOMM_013",
+      "clinical_representation": {
+        "procedure": "Plan a familiar journey with your therapist, checking the route, fare, accessibility, return trip and who to contact if problems occur. Rehearse reading the stop information, boarding, seating and getting off with the assessed support. Use handrails and wait for the vehicle to stop before transferring. Progress to independent travel only after the team has checked mobility, orientation and safety; carry the agreed contact information.",
+        "source_precautions": [],
+        "source_contraindications": [],
+        "dose_policy": "Individual assessment determines practice, assistance and progression.",
+        "source_reconciliation": "Exact imported identity; no internal exact-ID procedure. Primary rehabilitation education sources guide assessed task rehearsal. Local road and licensing rules remain local, not UK-specific instructions.",
+        "primary_sources": [
+          "https://www.elft.nhs.uk/sites/default/files/2023-03/occupational_therapy_transition.pdf",
+          "https://elht.nhs.uk/services/therapy-services/community-rehabilitation-promoting-independence-your-own-home"
+        ]
+      },
+      "instructions": {
+        "en": "Plan a familiar journey with your therapist, checking the route, fare, accessibility, return trip and who to contact if problems occur. Rehearse reading the stop information, boarding, seating and getting off with the assessed support. Use handrails and wait for the vehicle to stop before transferring. Progress to independent travel only after the team has checked mobility, orientation and safety; carry the agreed contact information.",
+        "ru": "Спланируйте знакомую поездку с реабилитологом: маршрут, оплату, доступность, обратный путь и контакт при проблемах. Отрепетируйте чтение информации остановки, посадку, сидение и выход с оценённой поддержкой. Используйте поручни и ждите остановки транспорта перед перемещением. Переходите к самостоятельным поездкам только после проверки передвижения, ориентировки и безопасности; носите согласованные контакты.",
+        "uz-Latn": "Terapevt bilan tanish qatnovni rejalab, yo'l, to'lov, kirish qulayligi, qaytish va muammoda bog'lanadigan odamni tekshiring. Bekat ma'lumoti, chiqish, o'tirish va tushishni baholangan yordam bilan mashq qiling. Tutqichdan foydalaning, ko'chishdan oldin transport to'xtashini kuting. Jamoa yurish, yo'nalishni bilish va xavfsizlikni tekshirgach mustaqil qatnovga o'ting; kelishilgan aloqa ma'lumotini olib yuring.",
+        "uz-Cyrl": "Терапевт билан таниш қатновни режалаб, йўл, тўлов, кириш қулайлиги, қайтиш ва муаммода боғланадиган одамни текширинг. Бекат маълумоти, чиқиш, ўтириш ва тушишни баҳоланган ёрдам билан машқ қилинг. Тутқичдан фойдаланинг, кўчишдан олдин транспорт тўхташини кутинг. Жамоа юриш, йўналишни билиш ва хавфсизликни текширгач мустақил қатновга ўтинг; келишилган алоқа маълумотини олиб юринг."
+      }
+    },
+    {
+      "exercise_id": "VOCACOMM_014",
+      "canonical_name": "Street Crossing Practice",
+      "source_file": "data/registry-import/exercise_registry_v5_2461.csv",
+      "source_line": 2188,
+      "source_locator": "V5_audited:vocational_community_v2; ExerciseID=VOCACOMM_014",
+      "clinical_representation": {
+        "procedure": "Practise with the therapist or agreed companion at a designated crossing suited to your walking speed and vision. Stop at the kerb, look and listen in all relevant directions and follow local pedestrian signals. Cross only after checking that traffic has stopped or the route is safe, continuing to watch while walking steadily across. Do not practise alone if attention, judgement, vision or balance is impaired.",
+        "source_precautions": [],
+        "source_contraindications": [],
+        "dose_policy": "Individual assessment determines practice, assistance and progression.",
+        "source_reconciliation": "Exact imported identity; no internal exact-ID procedure. Primary rehabilitation education sources guide assessed task rehearsal. Local road and licensing rules remain local, not UK-specific instructions.",
+        "primary_sources": [
+          "https://www.gov.uk/guidance/the-highway-code/rules-for-pedestrians-1-to-35",
+          "https://elht.nhs.uk/services/therapy-services/community-rehabilitation-promoting-independence-your-own-home"
+        ]
+      },
+      "instructions": {
+        "en": "Practise with the therapist or agreed companion at a designated crossing suited to your walking speed and vision. Stop at the kerb, look and listen in all relevant directions and follow local pedestrian signals. Cross only after checking that traffic has stopped or the route is safe, continuing to watch while walking steadily across. Do not practise alone if attention, judgement, vision or balance is impaired.",
+        "ru": "Практикуйтесь с реабилитологом или согласованным сопровождающим на переходе, подходящем вашей скорости и зрению. Остановитесь у края, осмотритесь и прислушайтесь во всех нужных направлениях, соблюдайте местные пешеходные сигналы. Переходите только убедившись, что транспорт остановился или путь безопасен, продолжая наблюдать и идти ровно. Не тренируйтесь в одиночку при нарушении внимания, суждения, зрения или равновесия.",
+        "uz-Latn": "Terapevt yoki kelishilgan hamroh bilan yurish tezligi va ko'rishingizga mos belgilangan o'tish joyida mashq qiling. Yo'l chetida to'xtang, zarur barcha tomonga qarab tinglang, mahalliy piyoda belgilariga rioya qiling. Transport to'xtaganini yoki yo'l xavfsizligini tekshirgach o'ting, tekis yurib kuzatishda davom eting. Diqqat, qaror, ko'rish yoki muvozanat buzilgan bo'lsa yolg'iz mashq qilmang.",
+        "uz-Cyrl": "Терапевт ёки келишилган ҳамроҳ билан юриш тезлиги ва кўришингизга мос белгиланган ўтиш жойида машқ қилинг. Йўл четида тўхтанг, зарур барча томонга қараб тингланг, маҳаллий пиёда белгиларига риоя қилинг. Транспорт тўхтаганини ёки йўл хавфсизлигини текширгач ўтинг, текис юриб кузатишда давом этинг. Диққат, қарор, кўриш ёки мувозанат бузилган бўлса ёлғиз машқ қилманг."
+      }
+    },
+    {
+      "exercise_id": "VOCACOMM_015",
+      "canonical_name": "Community Shopping Practice",
+      "source_file": "data/registry-import/exercise_registry_v5_2461.csv",
+      "source_line": 2189,
+      "source_locator": "V5_audited:vocational_community_v2; ExerciseID=VOCACOMM_015",
+      "clinical_representation": {
+        "procedure": "Plan a short shopping trip with a small written list, a spending limit and an accessible route. Rehearse locating items, checking prices and paying with the therapist or agreed helper. Use the prescribed mobility aid and arrange help for bags rather than compromising balance. Review fatigue, missed items and any difficulties before making the next trip longer or less supported.",
+        "source_precautions": [],
+        "source_contraindications": [],
+        "dose_policy": "Individual assessment determines practice, assistance and progression.",
+        "source_reconciliation": "Exact imported identity; no internal exact-ID procedure. Primary rehabilitation education sources guide assessed task rehearsal. Local road and licensing rules remain local, not UK-specific instructions.",
+        "primary_sources": [
+          "https://elht.nhs.uk/services/therapy-services/community-rehabilitation-promoting-independence-your-own-home",
+          "https://www.cuh.nhs.uk/patient-information/recovering-from-an-acquired-brain-injury-abi/",
+          "https://www.gloshospitals.nhs.uk/your-visit/patient-information-leaflets/managing-fatigue-after-brain-injury/"
+        ]
+      },
+      "instructions": {
+        "en": "Plan a short shopping trip with a small written list, a spending limit and an accessible route. Rehearse locating items, checking prices and paying with the therapist or agreed helper. Use the prescribed mobility aid and arrange help for bags rather than compromising balance. Review fatigue, missed items and any difficulties before making the next trip longer or less supported.",
+        "ru": "Спланируйте короткую покупку с небольшим списком, пределом расходов и доступным маршрутом. Отработайте поиск товаров, проверку цен и оплату с реабилитологом или согласованным помощником. Используйте назначенную опору, организуйте помощь с сумками, не нарушая равновесие. Оцените усталость, пропущенные товары и трудности до удлинения следующей поездки или уменьшения поддержки.",
+        "uz-Latn": "Kichik yozma ro'yxat, xarajat chegarasi va qulay yo'l bilan qisqa xaridni rejalang. Buyum topish, narx tekshirish va to'lashni terapevt yoki kelishilgan yordamchi bilan mashq qiling. Belgilangan yurish tayanchidan foydalaning, muvozanatni buzmay sumkaga yordam tashkil qiling. Keyingi borishni uzaytirish yoki yordamni kamaytirishdan oldin charchoq, unutilgan buyum va qiyinchilikni baholang.",
+        "uz-Cyrl": "Кичик ёзма рўйхат, харажат чегараси ва қулай йўл билан қисқа харидни режаланг. Буюм топиш, нарх текшириш ва тўлашни терапевт ёки келишилган ёрдамчи билан машқ қилинг. Белгиланган юриш таянчидан фойдаланинг, мувозанатни бузмай сумкага ёрдам ташкил қилинг. Кейинги боришни узайтириш ёки ёрдамни камайтиришдан олдин чарчоқ, унутилган буюм ва қийинчиликни баҳоланг."
+      }
+    },
+    {
+      "exercise_id": "VOCACOMM_016",
+      "canonical_name": "Community Navigation Practice",
+      "source_file": "data/registry-import/exercise_registry_v5_2461.csv",
+      "source_line": 2190,
+      "source_locator": "V5_audited:vocational_community_v2; ExerciseID=VOCACOMM_016",
+      "clinical_representation": {
+        "procedure": "Choose a short familiar route with the therapist and identify landmarks, safe crossings and places to rest. Use the agreed written directions, map or navigation aid and practise checking your position at each landmark. Plan how to call for help and what to do if the route changes. Keep the assessed supervision until orientation and road safety are reliable; stop in a safe place rather than wandering when lost.",
+        "source_precautions": [],
+        "source_contraindications": [],
+        "dose_policy": "Individual assessment determines practice, assistance and progression.",
+        "source_reconciliation": "Exact imported identity; no internal exact-ID procedure. Primary rehabilitation education sources guide assessed task rehearsal. Local road and licensing rules remain local, not UK-specific instructions.",
+        "primary_sources": [
+          "https://www.elft.nhs.uk/sites/default/files/2023-03/occupational_therapy_transition.pdf",
+          "https://www.cuh.nhs.uk/patient-information/recovering-from-an-acquired-brain-injury-abi/"
+        ]
+      },
+      "instructions": {
+        "en": "Choose a short familiar route with the therapist and identify landmarks, safe crossings and places to rest. Use the agreed written directions, map or navigation aid and practise checking your position at each landmark. Plan how to call for help and what to do if the route changes. Keep the assessed supervision until orientation and road safety are reliable; stop in a safe place rather than wandering when lost.",
+        "ru": "Выберите с реабилитологом короткий знакомый маршрут, ориентиры, безопасные переходы и места отдыха. Используйте согласованные письменные указания, карту или навигационное средство и проверяйте положение у каждого ориентира. Спланируйте вызов помощи и действия при изменении пути. Сохраняйте оценённое наблюдение до надёжной ориентировки и дорожной безопасности; потерявшись, остановитесь в безопасном месте, не блуждайте.",
+        "uz-Latn": "Terapevt bilan qisqa tanish yo'l, belgilar, xavfsiz o'tishlar va dam joylarini tanlang. Kelishilgan yozma yo'nalish, xarita yoki navigatsiya vositasidan foydalanib, har belgida joyingizni tekshirishni mashq qiling. Yordam chaqirish va yo'l o'zgarsa nima qilishni rejalang. Yo'nalish va yo'l xavfsizligi ishonchli bo'lguncha baholangan nazoratni saqlang; adashsangiz kezish o'rniga xavfsiz joyda to'xtang.",
+        "uz-Cyrl": "Терапевт билан қисқа таниш йўл, белгилар, хавфсиз ўтишлар ва дам жойларини танланг. Келишилган ёзма йўналиш, харита ёки навигация воситасидан фойдаланиб, ҳар белгида жойингизни текширишни машқ қилинг. Ёрдам чақириш ва йўл ўзгарса нима қилишни режаланг. Йўналиш ва йўл хавфсизлиги ишончли бўлгунча баҳоланган назоратни сақланг; адашсангиз кезиш ўрнига хавфсиз жойда тўхтанг."
+      }
+    },
+    {
+      "exercise_id": "VOCACOMM_017",
+      "canonical_name": "School Backpack Management",
+      "source_file": "data/registry-import/exercise_registry_v5_2461.csv",
+      "source_line": 2191,
+      "source_locator": "V5_audited:vocational_community_v2; ExerciseID=VOCACOMM_017",
+      "clinical_representation": {
+        "procedure": "Pack only the school items needed for the day and use both shoulder straps, adjusted so the bag stays close to the back. Distribute the contents evenly and use school storage or help with transport when the load causes leaning, pain or fatigue. Practise putting the bag on from a supported surface rather than swinging a heavy bag onto one shoulder. Report persistent discomfort for assessment.",
+        "source_precautions": [],
+        "source_contraindications": [],
+        "dose_policy": "Individual assessment determines practice, assistance and progression.",
+        "source_reconciliation": "Exact imported identity; no internal exact-ID procedure. Primary rehabilitation education sources guide assessed task rehearsal. Local road and licensing rules remain local, not UK-specific instructions.",
+        "primary_sources": [
+          "https://www.nhft.nhs.uk/childrens-physio"
+        ]
+      },
+      "instructions": {
+        "en": "Pack only the school items needed for the day and use both shoulder straps, adjusted so the bag stays close to the back. Distribute the contents evenly and use school storage or help with transport when the load causes leaning, pain or fatigue. Practise putting the bag on from a supported surface rather than swinging a heavy bag onto one shoulder. Report persistent discomfort for assessment.",
+        "ru": "Кладите только нужные на день школьные вещи и используйте обе лямки, отрегулированные для прилегания к спине. Распределяйте содержимое равномерно, используйте школьное хранение или помощь при наклоне, боли или усталости от груза. Отрабатывайте надевание с опорной поверхности, не забрасывайте тяжёлый рюкзак на одно плечо. Сообщайте о стойком дискомфорте для оценки.",
+        "uz-Latn": "Faqat shu kuni kerakli maktab buyumlarini soling, sumka orqaga yaqin turishi uchun ikkala yelka tasmasini moslab ishlating. Ichidagini tekis taqsimlang, yuk egilish, og'riq yoki charchoq keltirsa maktabda saqlash yoki tashishga yordamdan foydalaning. Og'ir sumkani bitta yelkaga siltash o'rniga tayanch yuzadan kiyishni mashq qiling. Saqlanadigan noqulaylikni baholash uchun ayting.",
+        "uz-Cyrl": "Фақат шу куни керакли мактаб буюмларини солинг, сумка орқага яқин туриши учун иккала елка тасмасини мослаб ишлатинг. Ичидагини текис тақсимланг, юк эгилиш, оғриқ ёки чарчоқ келтирса мактабда сақлаш ёки ташишга ёрдамдан фойдаланинг. Оғир сумкани битта елкага силташ ўрнига таянч юзадан кийишни машқ қилинг. Сақланадиган ноқулайликни баҳолаш учун айтинг."
+      }
+    },
+    {
+      "exercise_id": "VOCACOMM_018",
+      "canonical_name": "Classroom Seating Strategy",
+      "source_file": "data/registry-import/exercise_registry_v5_2461.csv",
+      "source_line": 2192,
+      "source_locator": "V5_audited:vocational_community_v2; ExerciseID=VOCACOMM_018",
+      "clinical_representation": {
+        "procedure": "Set the classroom chair and desk to the child's assessed size, supporting the feet and pelvis so the child can see and reach the work without collapsing forward. Position materials within easy reach and use only prescribed seating supports. Build in changes of position and movement breaks. Review pain, sliding, pressure areas or increasing fatigue with the therapy and school teams rather than forcing one posture all lesson.",
+        "source_precautions": [],
+        "source_contraindications": [],
+        "dose_policy": "Individual assessment determines practice, assistance and progression.",
+        "source_reconciliation": "Exact imported identity; no internal exact-ID procedure. Primary rehabilitation education sources guide assessed task rehearsal. Local road and licensing rules remain local, not UK-specific instructions.",
+        "primary_sources": [
+          "https://childrenscommunitytherapies.uhb.nhs.uk/home/occupational-therapy/physical-disabilities-team/postural-management/"
+        ]
+      },
+      "instructions": {
+        "en": "Set the classroom chair and desk to the child's assessed size, supporting the feet and pelvis so the child can see and reach the work without collapsing forward. Position materials within easy reach and use only prescribed seating supports. Build in changes of position and movement breaks. Review pain, sliding, pressure areas or increasing fatigue with the therapy and school teams rather than forcing one posture all lesson.",
+        "ru": "Подберите стул и стол по оценённому размеру ребёнка, обеспечив опору стопам и тазу, чтобы видеть работу и доставать её без заваливания вперёд. Разместите материалы близко, используйте только назначенные опоры сидения. Включайте смену позы и двигательные перерывы. Обсуждайте боль, сползание, зоны давления и нарастающую усталость с терапевтами и школой, не заставляйте сидеть в одной позе весь урок.",
+        "uz-Latn": "Sinf stuli va stolini bolaning baholangan o'lchamiga moslang, oyoq va chanoq tayansin, bola oldinga qulamay ishni ko'rsin va yetsin. Materiallar yaqin bo'lsin, faqat belgilangan o'tirish tayanchlarini ishlating. Holat o'zgarishi va harakat tanaffusini kiriting. Butun dars bir holatga majburlash o'rniga og'riq, sirpanish, bosim joylari yoki kuchayuvchi charchoqni terapiya va maktab jamoalari bilan ko'ring.",
+        "uz-Cyrl": "Синф стули ва столини боланинг баҳоланган ўлчамига мосланг, оёқ ва чаноқ таянсин, бола олдинга қуламай ишни кўрсин ва етсин. Материаллар яқин бўлсин, фақат белгиланган ўтириш таянчларини ишлатинг. Ҳолат ўзгариши ва ҳаракат танаффусини киритинг. Бутун дарс бир ҳолатга мажбурлаш ўрнига оғриқ, сирпаниш, босим жойлари ёки кучаювчи чарчоқни терапия ва мактаб жамоалари билан кўринг."
+      }
+    },
+    {
+      "exercise_id": "VOCACOMM_019",
+      "canonical_name": "Return-to-School Schedule Grading",
+      "source_file": "data/registry-import/exercise_registry_v5_2461.csv",
+      "source_line": 2193,
+      "source_locator": "V5_audited:vocational_community_v2; ExerciseID=VOCACOMM_019",
+      "clinical_representation": {
+        "procedure": "Agree a return-to-school plan with the child, family, school and treating team. Start with the attendance and learning load that the child tolerates, including quiet breaks, reduced homework or extra time as agreed. Monitor symptoms during school and afterward before increasing the timetable. Report worsening headaches, fatigue or concentration difficulty; return to learning does not automatically clear contact sport or other risky activity.",
+        "source_precautions": [],
+        "source_contraindications": [],
+        "dose_policy": "Individual assessment determines practice, assistance and progression.",
+        "source_reconciliation": "Exact imported identity; no internal exact-ID procedure. Primary rehabilitation education sources guide assessed task rehearsal. Local road and licensing rules remain local, not UK-specific instructions.",
+        "primary_sources": [
+          "https://www.leedsth.nhs.uk/patients/resources/taking-your-child-home-with-possible-concussion/",
+          "https://www.whittington.nhs.uk/default.asp?c=46669"
+        ]
+      },
+      "instructions": {
+        "en": "Agree a return-to-school plan with the child, family, school and treating team. Start with the attendance and learning load that the child tolerates, including quiet breaks, reduced homework or extra time as agreed. Monitor symptoms during school and afterward before increasing the timetable. Report worsening headaches, fatigue or concentration difficulty; return to learning does not automatically clear contact sport or other risky activity.",
+        "ru": "Согласуйте возвращение в школу с ребёнком, семьёй, школой и лечащей командой. Начните с переносимых посещения и учебной нагрузки, с тихими перерывами, уменьшенным домашним заданием или дополнительным временем по договорённости. Отслеживайте симптомы в школе и после до расширения расписания. Сообщайте об усилении головной боли, усталости и трудностей внимания; возвращение к учёбе не разрешает автоматически контактный спорт и рискованную активность.",
+        "uz-Latn": "Maktabga qaytish rejasini bola, oila, maktab va davolovchi jamoa bilan kelishing. Bola ko'tara oladigan qatnashish va o'qish yukidan boshlang, kelishilgan tinch tanaffus, kamroq uy vazifasi yoki qo'shimcha vaqtni kiriting. Jadvalni kengaytirishdan oldin maktabda va keyin belgilarni kuzating. Bosh og'rig'i, charchoq yoki diqqat qiyinligi kuchayishini ayting; o'qishga qaytish kontakt sport yoki boshqa xavfli faoliyatga avtomatik ruxsat emas.",
+        "uz-Cyrl": "Мактабга қайтиш режасини бола, оила, мактаб ва даволовчи жамоа билан келишинг. Бола кўтара оладиган қатнашиш ва ўқиш юкидан бошланг, келишилган тинч танаффус, камроқ уй вазифаси ёки қўшимча вақтни киритинг. Жадвални кенгайтиришдан олдин мактабда ва кейин белгиларни кузатинг. Бош оғриғи, чарчоқ ёки диққат қийинлиги кучайишини айтинг; ўқишга қайтиш контакт спорт ёки бошқа хавфли фаолиятга автоматик рухсат эмас."
+      }
+    },
+    {
+      "exercise_id": "VOCACOMM_020",
+      "canonical_name": "Study Skills After Brain Injury",
+      "source_file": "data/registry-import/exercise_registry_v5_2461.csv",
+      "source_line": 2194,
+      "source_locator": "V5_audited:vocational_community_v2; ExerciseID=VOCACOMM_020",
+      "clinical_representation": {
+        "procedure": "Choose a quiet study area and divide the assignment into short, clearly written steps. Work on one step at a time, using notes, reminders or visual cues agreed with the therapist or teacher. Pause to check understanding and take planned breaks before concentration fades. Review the amount retained rather than time spent alone, and adjust workload or request extra time when fatigue or memory problems interfere.",
+        "source_precautions": [],
+        "source_contraindications": [],
+        "dose_policy": "Individual assessment determines practice, assistance and progression.",
+        "source_reconciliation": "Exact imported identity; no internal exact-ID procedure. Primary rehabilitation education sources guide assessed task rehearsal. Local road and licensing rules remain local, not UK-specific instructions.",
+        "primary_sources": [
+          "https://www.whittington.nhs.uk/default.asp?c=46669",
+          "https://www.cuh.nhs.uk/patient-information/recovering-from-an-acquired-brain-injury-abi/"
+        ]
+      },
+      "instructions": {
+        "en": "Choose a quiet study area and divide the assignment into short, clearly written steps. Work on one step at a time, using notes, reminders or visual cues agreed with the therapist or teacher. Pause to check understanding and take planned breaks before concentration fades. Review the amount retained rather than time spent alone, and adjust workload or request extra time when fatigue or memory problems interfere.",
+        "ru": "Выберите тихое место и разделите задание на короткие, ясно записанные шаги. Выполняйте по одному, используя заметки, напоминания или зрительные подсказки, согласованные с реабилитологом или учителем. Проверяйте понимание и отдыхайте до снижения внимания. Оценивайте усвоенное, не только затраченное время, корректируйте объём или просите дополнительное время при помехах из-за усталости или памяти.",
+        "uz-Latn": "Tinch o'qish joyini tanlab, topshiriqni qisqa aniq yozilgan qadamlarga bo'ling. Terapevt yoki o'qituvchi bilan kelishilgan qayd, eslatma yoki ko'rish belgilaridan foydalanib bir qadamdan bajaring. Tushunishni tekshirishga to'xtang, diqqat pasayishidan oldin rejali dam oling. Faqat sarflangan vaqtni emas, esda qolganini baholang; charchoq yoki xotira xalal bersa yukni moslang yoki qo'shimcha vaqt so'rang.",
+        "uz-Cyrl": "Тинч ўқиш жойини танлаб, топшириқни қисқа аниқ ёзилган қадамларга бўлинг. Терапевт ёки ўқитувчи билан келишилган қайд, эслатма ёки кўриш белгиларидан фойдаланиб бир қадамдан бажаринг. Тушунишни текширишга тўхтанг, диққат пасайишидан олдин режали дам олинг. Фақат сарфланган вақтни эмас, эсда қолганини баҳоланг; чарчоқ ёки хотира халал берса юкни мосланг ёки қўшимча вақт сўранг."
+      }
+    },
+    {
+      "exercise_id": "VOCACOMM_021",
+      "canonical_name": "Driving Readiness Education",
+      "source_file": "data/registry-import/exercise_registry_v5_2461.csv",
+      "source_line": 2195,
+      "source_locator": "V5_audited:vocational_community_v2; ExerciseID=VOCACOMM_021",
+      "clinical_representation": {
+        "procedure": "Discuss vision, attention, reaction time, movement, seizures and medicines with the treating team before considering driving. Follow the medical advice and the licensing and insurance requirements that apply where you live; a specialist driving assessment may be needed. Do not test readiness by driving on public roads yourself. This education task prepares for assessment and does not provide clearance to drive.",
+        "source_precautions": [],
+        "source_contraindications": [],
+        "dose_policy": "Individual assessment determines practice, assistance and progression.",
+        "source_reconciliation": "Exact imported identity; no internal exact-ID procedure. Primary rehabilitation education sources guide assessed task rehearsal. Local road and licensing rules remain local, not UK-specific instructions.",
+        "primary_sources": [
+          "https://www.stgeorges.nhs.uk/wp-content/uploads/2024/01/TRA_DBI.pdf"
+        ]
+      },
+      "instructions": {
+        "en": "Discuss vision, attention, reaction time, movement, seizures and medicines with the treating team before considering driving. Follow the medical advice and the licensing and insurance requirements that apply where you live; a specialist driving assessment may be needed. Do not test readiness by driving on public roads yourself. This education task prepares for assessment and does not provide clearance to drive.",
+        "ru": "До рассмотрения вождения обсудите с лечащей командой зрение, внимание, реакцию, движения, судороги и лекарства. Соблюдайте медицинские указания и действующие у вас требования лицензирования и страхования; может потребоваться специализированная оценка вождения. Не проверяйте готовность самостоятельной поездкой по дорогам. Это обучение готовит к оценке и не даёт разрешения водить.",
+        "uz-Latn": "Haydashni ko'rib chiqishdan oldin ko'rish, diqqat, reaksiya vaqti, harakat, tutqanoq va dorilarni davolovchi jamoa bilan muhokama qiling. Tibbiy maslahat hamda yashash joyingizdagi haydovchilik va sug'urta talablariga amal qiling; maxsus haydash bahosi kerak bo'lishi mumkin. Tayyorlikni umumiy yo'lda o'zingiz haydab sinamang. Bu ta'lim vazifasi baholashga tayyorlaydi, haydashga ruxsat bermaydi.",
+        "uz-Cyrl": "Ҳайдашни кўриб чиқишдан олдин кўриш, диққат, реаксия вақти, ҳаракат, тутқаноқ ва дориларни даволовчи жамоа билан муҳокама қилинг. Тиббий маслаҳат ҳамда яшаш жойингиздаги ҳайдовчилик ва суғурта талабларига амал қилинг; махсус ҳайдаш баҳоси керак бўлиши мумкин. Тайёрликни умумий йўлда ўзингиз ҳайдаб синаманг. Бу таълим вазифаси баҳолашга тайёрлайди, ҳайдашга рухсат бермайди."
+      }
+    },
+    {
+      "exercise_id": "VOCACOMM_022",
+      "canonical_name": "Passenger Transfer Training",
+      "source_file": "data/registry-import/exercise_registry_v5_2461.csv",
+      "source_line": 2196,
+      "source_locator": "V5_audited:vocational_community_v2; ExerciseID=VOCACOMM_022",
+      "clinical_representation": {
+        "procedure": "Practise with the therapist in a stationary car, with the seat positioned for your precautions and the door secured open. Back up to the seat, lower yourself using the taught stable hand support, then bring the legs into the footwell without forcing a painful joint or twisting beyond restrictions. Reverse the taught sequence to get out. Use prescribed assistance or transfer equipment; never pull on a door that can swing or on another person's neck.",
+        "source_precautions": [],
+        "source_contraindications": [],
+        "dose_policy": "Individual assessment determines practice, assistance and progression.",
+        "source_reconciliation": "Exact imported identity; no internal exact-ID procedure. Primary rehabilitation education sources guide assessed task rehearsal. Local road and licensing rules remain local, not UK-specific instructions.",
+        "primary_sources": [
+          "https://www.ouh.nhs.uk/media/rhrlxo4m/107570car.pdf"
+        ]
+      },
+      "instructions": {
+        "en": "Practise with the therapist in a stationary car, with the seat positioned for your precautions and the door secured open. Back up to the seat, lower yourself using the taught stable hand support, then bring the legs into the footwell without forcing a painful joint or twisting beyond restrictions. Reverse the taught sequence to get out. Use prescribed assistance or transfer equipment; never pull on a door that can swing or on another person's neck.",
+        "ru": "Практикуйтесь с реабилитологом в неподвижной машине с сиденьем по вашим ограничениям и зафиксированной открытой дверью. Подойдите спиной к сиденью, опуститесь с показанной устойчивой опорой рук, затем перенесите ноги в салон без форсирования болезненного сустава и запрещённого скручивания. Для выхода выполните обратную обученную последовательность. Используйте назначенную помощь или оборудование; не тянитесь за подвижную дверь или шею другого человека.",
+        "uz-Latn": "Terapevt bilan to'xtab turgan mashinada, cheklovingizga mos o'rindiq va ochiq mahkamlangan eshik bilan mashq qiling. O'rindiqqa orqa bilan yaqinlashib, o'rgatilgan mustahkam qo'l tayanchi bilan o'tiring, so'ng og'riqli bo'g'imni majburlamay yoki cheklovdan ortiq burilmay oyoqlarni ichkariga kiriting. Chiqish uchun o'rgatilgan ketma-ketlikni teskari bajaring. Belgilangan yordam yoki ko'chirish jihozidan foydalaning; qimirlaydigan eshik yoki boshqa odam bo'ynidan tortmang.",
+        "uz-Cyrl": "Терапевт билан тўхтаб турган машинада, чекловингизга мос ўриндиқ ва очиқ маҳкамланган эшик билан машқ қилинг. Ўриндиққа орқа билан яқинлашиб, ўргатилган мустаҳкам қўл таянчи билан ўтиринг, сўнг оғриқли бўғимни мажбурламай ёки чекловдан ортиқ бурилмай оёқларни ичкарига киритинг. Чиқиш учун ўргатилган кетма-кетликни тескари бажаринг. Белгиланган ёрдам ёки кўчириш жиҳозидан фойдаланинг; қимирлайдиган эшик ёки бошқа одам бўйнидан тортманг."
+      }
+    },
+    {
+      "exercise_id": "VOCACOMM_023",
+      "canonical_name": "Leisure Skill Re-Engagement",
+      "source_file": "data/registry-import/exercise_registry_v5_2461.csv",
+      "source_line": 2197,
+      "source_locator": "V5_audited:vocational_community_v2; ExerciseID=VOCACOMM_023",
+      "clinical_representation": {
+        "procedure": "Choose a meaningful leisure activity with the therapist and identify the movement, thinking and social demands involved. Start with an adapted, manageable part of the activity, using agreed equipment, support and rest. Review enjoyment, symptoms and recovery before increasing complexity or duration. Keep condition-specific precautions, including fall or contact-injury restrictions, even if the activity feels familiar.",
+        "source_precautions": [],
+        "source_contraindications": [],
+        "dose_policy": "Individual assessment determines practice, assistance and progression.",
+        "source_reconciliation": "Exact imported identity; no internal exact-ID procedure. Primary rehabilitation education sources guide assessed task rehearsal. Local road and licensing rules remain local, not UK-specific instructions.",
+        "primary_sources": [
+          "https://elht.nhs.uk/services/therapy-services/community-rehabilitation-promoting-independence-your-own-home",
+          "https://www.gloshospitals.nhs.uk/your-visit/patient-information-leaflets/managing-fatigue-after-brain-injury/"
+        ]
+      },
+      "instructions": {
+        "en": "Choose a meaningful leisure activity with the therapist and identify the movement, thinking and social demands involved. Start with an adapted, manageable part of the activity, using agreed equipment, support and rest. Review enjoyment, symptoms and recovery before increasing complexity or duration. Keep condition-specific precautions, including fall or contact-injury restrictions, even if the activity feels familiar.",
+        "ru": "Выберите значимое занятие для отдыха с реабилитологом и определите двигательные, умственные и социальные требования. Начните с адаптированной посильной части с согласованными оборудованием, поддержкой и отдыхом. Оцените удовольствие, симптомы и восстановление до усложнения или удлинения. Соблюдайте ограничения по состоянию, включая падения или контактные травмы, даже если занятие знакомо.",
+        "uz-Latn": "Terapevt bilan mazmunli bo'sh vaqt faoliyatini tanlab, harakat, fikrlash va ijtimoiy talablarni aniqlang. Kelishilgan jihoz, yordam va dam bilan moslangan uddalasa bo'ladigan qismdan boshlang. Murakkablik yoki davomiylikni oshirishdan oldin zavq, belgilar va tiklanishni baholang. Faoliyat tanish tuyulsa ham holatga oid, jumladan yiqilish yoki kontakt jarohat cheklovlarini saqlang.",
+        "uz-Cyrl": "Терапевт билан мазмунли бўш вақт фаолиятини танлаб, ҳаракат, фикрлаш ва ижтимоий талабларни аниқланг. Келишилган жиҳоз, ёрдам ва дам билан мосланган уддаласа бўладиган қисмдан бошланг. Мураккаблик ёки давомийликни оширишдан олдин завқ, белгилар ва тикланишни баҳоланг. Фаолият таниш туюлса ҳам ҳолатга оид, жумладан йиқилиш ёки контакт жароҳат чекловларини сақланг."
+      }
+    },
+    {
+      "exercise_id": "VOCACOMM_024",
+      "canonical_name": "Volunteer Role Practice",
+      "source_file": "data/registry-import/exercise_registry_v5_2461.csv",
+      "source_line": 2198,
+      "source_locator": "V5_audited:vocational_community_v2; ExerciseID=VOCACOMM_024",
+      "clinical_representation": {
+        "procedure": "Agree a volunteer role that matches your current abilities with the therapist and placement supervisor. Rehearse its key tasks with clear instructions, an agreed schedule, support and rest periods. Begin with limited responsibilities and review fatigue, errors and confidence before expanding the role. Keep necessary training and safeguarding requirements; volunteering does not remove the need for safe task assessment.",
+        "source_precautions": [],
+        "source_contraindications": [],
+        "dose_policy": "Individual assessment determines practice, assistance and progression.",
+        "source_reconciliation": "Exact imported identity; no internal exact-ID procedure. Primary rehabilitation education sources guide assessed task rehearsal. Local road and licensing rules remain local, not UK-specific instructions.",
+        "primary_sources": [
+          "https://www.uhdb.nhs.uk/occupational-and-vocational-rehabilitation",
+          "https://elht.nhs.uk/services/therapy-services/community-rehabilitation-promoting-independence-your-own-home"
+        ]
+      },
+      "instructions": {
+        "en": "Agree a volunteer role that matches your current abilities with the therapist and placement supervisor. Rehearse its key tasks with clear instructions, an agreed schedule, support and rest periods. Begin with limited responsibilities and review fatigue, errors and confidence before expanding the role. Keep necessary training and safeguarding requirements; volunteering does not remove the need for safe task assessment.",
+        "ru": "Согласуйте роль волонтёра по текущим возможностям с реабилитологом и руководителем места. Отработайте ключевые задачи с ясными инструкциями, согласованным графиком, поддержкой и отдыхом. Начните с ограниченных обязанностей, оцените усталость, ошибки и уверенность до расширения роли. Соблюдайте необходимое обучение и требования защиты людей; волонтёрство не отменяет безопасную оценку задач.",
+        "uz-Latn": "Hozirgi imkoniyatingizga mos ko'ngilli rolni terapevt va joy rahbari bilan kelishing. Asosiy vazifalarni aniq ko'rsatma, kelishilgan jadval, yordam va dam bilan mashq qiling. Cheklangan mas'uliyatdan boshlang, rolni kengaytirishdan oldin charchoq, xato va ishonchni baholang. Zarur o'rgatish va odamlarni himoyalash talablarini saqlang; ko'ngillilik vazifani xavfsiz baholash ehtiyojini bekor qilmaydi.",
+        "uz-Cyrl": "Ҳозирги имкониятингизга мос кўнгилли ролни терапевт ва жой раҳбари билан келишинг. Асосий вазифаларни аниқ кўрсатма, келишилган жадвал, ёрдам ва дам билан машқ қилинг. Чекланган масъулиятдан бошланг, ролни кенгайтиришдан олдин чарчоқ, хато ва ишончни баҳоланг. Зарур ўргатиш ва одамларни ҳимоялаш талабларини сақланг; кўнгиллилик вазифани хавфсиз баҳолаш эҳтиёжини бекор қилмайди."
+      }
+    },
+    {
+      "exercise_id": "ICUPICS_001",
+      "canonical_name": "Passive Range of Motion in ICU",
+      "source_file": "data/registry-import/exercise_registry_v5_2461.csv",
+      "source_line": 2223,
+      "source_locator": "V5_audited:icu_pics_v2; ExerciseID=ICUPICS_001",
+      "clinical_representation": {
+        "procedure": "This is a staff-led ICU procedure after checking joint, surgical, line and physiological restrictions. The trained clinician supports the limb above and below the joint and moves it slowly through the permitted comfortable range while the patient remains relaxed. Do not force resistance or pull on a weak shoulder. Stop for pain, distress, increased resistance or adverse monitored changes; family members should assist only after specific teaching.",
+        "source_precautions": [],
+        "source_contraindications": [],
+        "dose_policy": "ICU multidisciplinary readiness assessment, continuous response review and patient-specific restrictions govern activity, staffing and dose. Not unsupervised home exercise.",
+        "source_reconciliation": "Exact imported identity checked; primary critical-care rehabilitation sources used. Staff-led selection and physiological monitoring are part of the procedure.",
+        "primary_sources": [
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC13269416/",
+          "https://www.chelwest.nhs.uk/your-visit/patient-leaflets/icu"
+        ]
+      },
+      "instructions": {
+        "en": "This is a staff-led ICU procedure after checking joint, surgical, line and physiological restrictions. The trained clinician supports the limb above and below the joint and moves it slowly through the permitted comfortable range while the patient remains relaxed. Do not force resistance or pull on a weak shoulder. Stop for pain, distress, increased resistance or adverse monitored changes; family members should assist only after specific teaching.",
+        "ru": "Это процедура под руководством персонала реанимации после проверки суставных, хирургических ограничений, линий и физиологического состояния. Обученный специалист поддерживает конечность выше и ниже сустава и медленно двигает в разрешённом комфортном диапазоне, пока пациент расслаблен. Не преодолевайте сопротивление силой и не тяните слабое плечо. Прекратите при боли, дистрессе, росте сопротивления или неблагоприятных изменениях мониторинга; родственники помогают только после специального обучения.",
+        "uz-Latn": "Bu bo'g'im, operatsiya, naycha va fiziologik cheklovlar tekshirilgach reanimatsiya xodimi boshqaradigan muolaja. O'rgatilgan klinitsist bo'g'im yuqori va pastidan qo'llab, bemor bo'shashgan holda ruxsat etilgan qulay oraliqda sekin harakatlantiradi. Qarshilikni kuch bilan yengmang, kuchsiz yelkadan tortmang. Og'riq, bezovtalik, qarshilik oshishi yoki monitordagi noxush o'zgarishda to'xtang; oila faqat maxsus o'rgatilgach yordamlashsin.",
+        "uz-Cyrl": "Бу бўғим, операция, найча ва физиологик чекловлар текширилгач реанимация ходими бошқарадиган муолажа. Ўргатилган клиницист бўғим юқори ва пастидан қўллаб, бемор бўшашган ҳолда рухсат этилган қулай оралиқда секин ҳаракатлантиради. Қаршиликни куч билан енгманг, кучсиз елкадан тортманг. Оғриқ, безовталик, қаршилик ошиши ёки монитордаги нохуш ўзгаришда тўхтанг; оила фақат махсус ўргатилгач ёрдамлашсин."
+      }
+    },
+    {
+      "exercise_id": "ICUPICS_002",
+      "canonical_name": "Active-Assisted Range of Motion in ICU",
+      "source_file": "data/registry-import/exercise_registry_v5_2461.csv",
+      "source_line": 2224,
+      "source_locator": "V5_audited:icu_pics_v2; ExerciseID=ICUPICS_002",
+      "clinical_representation": {
+        "procedure": "After ICU staff confirm readiness, try the instructed limb movement while the therapist supplies only the assistance needed to complete the permitted range. Keep breathing normally and avoid straining; staff support vulnerable joints and protect lines. Rest when effort rises and tell staff about pain or dizziness. Stop if control, alertness or monitored stability deteriorates; do not use another person to pull the limb through its range.",
+        "source_precautions": [],
+        "source_contraindications": [],
+        "dose_policy": "ICU multidisciplinary readiness assessment, continuous response review and patient-specific restrictions govern activity, staffing and dose. Not unsupervised home exercise.",
+        "source_reconciliation": "Exact imported identity checked; primary critical-care rehabilitation sources used. Staff-led selection and physiological monitoring are part of the procedure.",
+        "primary_sources": [
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC13269416/",
+          "https://www.chelwest.nhs.uk/your-visit/patient-leaflets/icu"
+        ]
+      },
+      "instructions": {
+        "en": "After ICU staff confirm readiness, try the instructed limb movement while the therapist supplies only the assistance needed to complete the permitted range. Keep breathing normally and avoid straining; staff support vulnerable joints and protect lines. Rest when effort rises and tell staff about pain or dizziness. Stop if control, alertness or monitored stability deteriorates; do not use another person to pull the limb through its range.",
+        "ru": "После подтверждения готовности персоналом попробуйте указанное движение конечностью; реабилитолог даёт только необходимую помощь в разрешённом диапазоне. Дышите обычно, не натуживайтесь; персонал поддерживает уязвимые суставы и защищает линии. Отдыхайте при росте усилия, сообщайте о боли или головокружении. Прекратите при ухудшении контроля, бодрствования или показателей; не позволяйте тянуть конечность для прохождения диапазона.",
+        "uz-Latn": "Reanimatsiya xodimlari tayyorlikni tasdiqlagach, buyurilgan qo'l-oyoq harakatini qiling; terapevt ruxsat etilgan oraliq uchun faqat zarur yordamni beradi. Odatdagidek nafas oling, kuchanmang; xodimlar zaif bo'g'im va naychalarni himoyalaydi. Zo'riqish oshsa dam oling, og'riq yoki bosh aylanishini ayting. Nazorat, hushyorlik yoki kuzatilgan barqarorlik yomonlashsa to'xtang; boshqa odamga oyoq-qo'lni tortib harakatlantirishga yo'l qo'ymang.",
+        "uz-Cyrl": "Реанимация ходимлари тайёрликни тасдиқлагач, буюрилган қўл-оёқ ҳаракатини қилинг; терапевт рухсат этилган оралиқ учун фақат зарур ёрдамни беради. Одатдагидек нафас олинг, кучанманг; ходимлар заиф бўғим ва найчаларни ҳимоялайди. Зўриқиш ошса дам олинг, оғриқ ёки бош айланишини айтинг. Назорат, ҳушёрлик ёки кузатилган барқарорлик ёмонлашса тўхтанг; бошқа одамга оёқ-қўлни тортиб ҳаракатлантиришга йўл қўйманг."
+      }
+    },
+    {
+      "exercise_id": "ICUPICS_003",
+      "canonical_name": "Bed-Level Active Exercise",
+      "source_file": "data/registry-import/exercise_registry_v5_2461.csv",
+      "source_line": 2225,
+      "source_locator": "V5_audited:icu_pics_v2; ExerciseID=ICUPICS_003",
+      "clinical_representation": {
+        "procedure": "Use only the bed exercises selected by ICU physiotherapy after checking your restrictions and current stability. Perform the demonstrated ankle, knee or arm movement yourself in a controlled range, returning slowly to the starting position and breathing normally. Take the prescribed rests instead of continuing to exhaustion. Tell staff immediately about pain, unusual breathlessness, dizziness or pulling on a line, and stop until reviewed.",
+        "source_precautions": [],
+        "source_contraindications": [],
+        "dose_policy": "ICU multidisciplinary readiness assessment, continuous response review and patient-specific restrictions govern activity, staffing and dose. Not unsupervised home exercise.",
+        "source_reconciliation": "Exact imported identity checked; primary critical-care rehabilitation sources used. Staff-led selection and physiological monitoring are part of the procedure.",
+        "primary_sources": [
+          "https://www.nth.nhs.uk/resources/critical-care-rehabilitation-manual-the-road-to-recovery/",
+          "https://leaflets.ekhuft.nhs.uk/critical-care-unit-rehabilitation-programme/html/"
+        ]
+      },
+      "instructions": {
+        "en": "Use only the bed exercises selected by ICU physiotherapy after checking your restrictions and current stability. Perform the demonstrated ankle, knee or arm movement yourself in a controlled range, returning slowly to the starting position and breathing normally. Take the prescribed rests instead of continuing to exhaustion. Tell staff immediately about pain, unusual breathlessness, dizziness or pulling on a line, and stop until reviewed.",
+        "ru": "Выполняйте только упражнения в кровати, выбранные физиотерапевтом реанимации после проверки ограничений и стабильности. Самостоятельно выполняйте показанное движение голеностопом, коленом или рукой в контролируемом диапазоне, медленно возвращаясь и обычно дыша. Соблюдайте назначенный отдых, не доводите до истощения. Сразу сообщите о боли, необычной одышке, головокружении или натяжении линии и прекратите до оценки.",
+        "uz-Latn": "Faqat reanimatsiya fizioterapevti cheklov va hozirgi barqarorlikni tekshirgach tanlagan yotoq mashqlarini bajaring. Ko'rsatilgan to'piq, tizza yoki qo'l harakatini o'zingiz nazoratli oraliqda, sekin qaytib va odatdagidek nafas olib bajaring. Holdan toyguncha davom etmay belgilangan damni oling. Og'riq, odatdagidan boshqacha nafas qisishi, bosh aylanishi yoki naycha tortilishini darhol ayting, tekshiruvgacha to'xtang.",
+        "uz-Cyrl": "Фақат реанимация физиотерапевти чеклов ва ҳозирги барқарорликни текширгач танлаган ётоқ машқларини бажаринг. Кўрсатилган тўпиқ, тизза ёки қўл ҳаракатини ўзингиз назоратли оралиқда, секин қайтиб ва одатдагидек нафас олиб бажаринг. Ҳолдан тойгунча давом этмай белгиланган дамни олинг. Оғриқ, одатдагидан бошқача нафас қисиши, бош айланиши ёки найча тортилишини дарҳол айтинг, текширувгача тўхтанг."
+      }
+    },
+    {
+      "exercise_id": "ICUPICS_004",
+      "canonical_name": "ICU Cycle Ergometry",
+      "source_file": "data/registry-import/exercise_registry_v5_2461.csv",
+      "source_line": 2226,
+      "source_locator": "V5_audited:icu_pics_v2; ExerciseID=ICUPICS_004",
+      "clinical_representation": {
+        "procedure": "ICU staff must assess suitability and secure the bed cycle, limb supports and all lines before use. The team selects passive, assisted or active cycling and sets the speed, resistance and duration. If awake, contribute only as instructed without holding your breath; do not change settings yourself. Staff stop for pain, distress, loss of alignment, line tension or adverse physiological changes and reassess before restarting.",
+        "source_precautions": [],
+        "source_contraindications": [],
+        "dose_policy": "ICU multidisciplinary readiness assessment, continuous response review and patient-specific restrictions govern activity, staffing and dose. Not unsupervised home exercise.",
+        "source_reconciliation": "Exact imported identity checked; primary critical-care rehabilitation sources used. Staff-led selection and physiological monitoring are part of the procedure.",
+        "primary_sources": [
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC13269416/",
+          "https://www.nth.nhs.uk/resources/critical-care-rehabilitation-manual-the-road-to-recovery/"
+        ]
+      },
+      "instructions": {
+        "en": "ICU staff must assess suitability and secure the bed cycle, limb supports and all lines before use. The team selects passive, assisted or active cycling and sets the speed, resistance and duration. If awake, contribute only as instructed without holding your breath; do not change settings yourself. Staff stop for pain, distress, loss of alignment, line tension or adverse physiological changes and reassess before restarting.",
+        "ru": "Персонал реанимации оценивает пригодность и закрепляет велоустройство, опоры конечностей и все линии до использования. Команда выбирает пассивное, ассистированное или активное вращение и задаёт скорость, сопротивление и длительность. Если бодрствуете, участвуйте только по инструкции, не задерживая дыхание; не меняйте настройки. Персонал прекращает при боли, дистрессе, смещении, натяжении линий или неблагоприятных физиологических изменениях и оценивает перед возобновлением.",
+        "uz-Latn": "Reanimatsiya xodimlari moslikni baholab, yotoq velosipedi, oyoq-qo'l tayanchlari va barcha naychalarni ishlatishdan oldin mahkamlaydi. Jamoa passiv, yordamli yoki faol aylantirishni tanlab, tezlik, qarshilik va vaqtni belgilaydi. Hushyor bo'lsangiz faqat ko'rsatmaga ko'ra, nafasni ushlamay qatnashing; sozlamani o'zgartirmang. Og'riq, bezovtalik, holat buzilishi, naycha tortilishi yoki noxush fiziologik o'zgarishda xodimlar to'xtatib, qayta boshlashdan oldin baholaydi.",
+        "uz-Cyrl": "Реанимация ходимлари мосликни баҳолаб, ётоқ велосипеди, оёқ-қўл таянчлари ва барча найчаларни ишлатишдан олдин маҳкамлайди. Жамоа пассив, ёрдамли ёки фаол айлантиришни танлаб, тезлик, қаршилик ва вақтни белгилайди. Ҳушёр бўлсангиз фақат кўрсатмага кўра, нафасни ушламай қатнашинг; созламани ўзгартирманг. Оғриқ, безовталик, ҳолат бузилиши, найча тортилиши ёки нохуш физиологик ўзгаришда ходимлар тўхтатиб, қайта бошлашдан олдин баҳолайди."
+      }
+    },
+    {
+      "exercise_id": "ICUPICS_005",
+      "canonical_name": "Bed Mobility in ICU",
+      "source_file": "data/registry-import/exercise_registry_v5_2461.csv",
+      "source_line": 2227,
+      "source_locator": "V5_audited:icu_pics_v2; ExerciseID=ICUPICS_005",
+      "clinical_representation": {
+        "procedure": "Practise rolling or repositioning only with the ICU team's planned assistance and equipment. On their cue, use the permitted arm and leg movements to help shift your weight while staff manage lines and support the trunk and limbs. Avoid twisting across surgical restrictions or pulling on tubing. Pause if painful or breathless; staff check position, skin pressure and monitoring after each movement.",
+        "source_precautions": [],
+        "source_contraindications": [],
+        "dose_policy": "ICU multidisciplinary readiness assessment, continuous response review and patient-specific restrictions govern activity, staffing and dose. Not unsupervised home exercise.",
+        "source_reconciliation": "Exact imported identity checked; primary critical-care rehabilitation sources used. Staff-led selection and physiological monitoring are part of the procedure.",
+        "primary_sources": [
+          "https://www.chelwest.nhs.uk/your-visit/patient-leaflets/icu",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC13269416/"
+        ]
+      },
+      "instructions": {
+        "en": "Practise rolling or repositioning only with the ICU team's planned assistance and equipment. On their cue, use the permitted arm and leg movements to help shift your weight while staff manage lines and support the trunk and limbs. Avoid twisting across surgical restrictions or pulling on tubing. Pause if painful or breathless; staff check position, skin pressure and monitoring after each movement.",
+        "ru": "Отрабатывайте поворот или перемещение только с запланированной помощью и оборудованием команды реанимации. По их сигналу помогайте переносить вес разрешёнными движениями рук и ног, пока персонал управляет линиями и поддерживает туловище и конечности. Не нарушайте хирургические ограничения скручиванием и не тяните трубки. Делайте паузу при боли или одышке; персонал проверяет положение, давление на кожу и мониторинг после движения.",
+        "uz-Latn": "Burilish yoki joy o'zgartirishni faqat reanimatsiya jamoasi rejalagan yordam va jihoz bilan mashq qiling. Ularning ishorasida ruxsat etilgan qo'l-oyoq harakati bilan vaznni siljitishga yordam bering, xodimlar naycha, gavda va oyoq-qo'lni boshqaradi. Operatsiya cheklovidan ortiq burilmang, naychani tortmang. Og'riq yoki nafas qisishida to'xtab turing; har harakatdan so'ng xodimlar holat, teri bosimi va monitoringni tekshiradi.",
+        "uz-Cyrl": "Бурилиш ёки жой ўзгартиришни фақат реанимация жамоаси режалаган ёрдам ва жиҳоз билан машқ қилинг. Уларнинг ишорасида рухсат этилган қўл-оёқ ҳаракати билан вазнни силжитишга ёрдам беринг, ходимлар найча, гавда ва оёқ-қўлни бошқаради. Операция чекловидан ортиқ бурилманг, найчани тортманг. Оғриқ ёки нафас қисишида тўхтаб туринг; ҳар ҳаракатдан сўнг ходимлар ҳолат, тери босими ва мониторингни текширади."
+      }
+    },
+    {
+      "exercise_id": "ICUPICS_006",
+      "canonical_name": "Supine-to-Sit in ICU",
+      "source_file": "data/registry-import/exercise_registry_v5_2461.csv",
+      "source_line": 2228,
+      "source_locator": "V5_audited:icu_pics_v2; ExerciseID=ICUPICS_006",
+      "clinical_representation": {
+        "procedure": "Move from lying to sitting only after the ICU team checks readiness and organises enough staff for your support and lines. Follow the taught sequence for turning, bringing the legs toward the bed edge and raising the trunk with assistance. Once upright, pause with support while staff check symptoms and blood pressure response. Do not continue to standing if dizzy, faint or unstable; staff will return you to a supported position if needed.",
+        "source_precautions": [],
+        "source_contraindications": [],
+        "dose_policy": "ICU multidisciplinary readiness assessment, continuous response review and patient-specific restrictions govern activity, staffing and dose. Not unsupervised home exercise.",
+        "source_reconciliation": "Exact imported identity checked; primary critical-care rehabilitation sources used. Staff-led selection and physiological monitoring are part of the procedure.",
+        "primary_sources": [
+          "https://www.chelwest.nhs.uk/your-visit/patient-leaflets/icu",
+          "https://www.newcastle-hospitals.nhs.uk/services/physiotherapy-services/surgical-critical-care-and-cardiothoracic-physiotherapy/"
+        ]
+      },
+      "instructions": {
+        "en": "Move from lying to sitting only after the ICU team checks readiness and organises enough staff for your support and lines. Follow the taught sequence for turning, bringing the legs toward the bed edge and raising the trunk with assistance. Once upright, pause with support while staff check symptoms and blood pressure response. Do not continue to standing if dizzy, faint or unstable; staff will return you to a supported position if needed.",
+        "ru": "Переходите из положения лёжа в сидячее только после оценки готовности и обеспечения достаточного персонала для поддержки и линий. Следуйте показанной последовательности поворота, перемещения ног к краю и подъёма туловища с помощью. Сидя сделайте паузу с опорой для проверки симптомов и реакции давления. Не переходите к стоянию при головокружении, дурноте или нестабильности; персонал при необходимости вернёт в поддержанное положение.",
+        "uz-Latn": "Yotishdan o'tirishga faqat reanimatsiya jamoasi tayyorlikni tekshirib, siz va naychalar uchun yetarli xodimni tashkil qilgach o'ting. O'rgatilgan burilish, oyoqlarni yotoq chetiga olib kelish va yordam bilan gavdani ko'tarish tartibiga amal qiling. Tik o'tirgach xodimlar belgi va bosim javobini tekshirguncha tayangan holda to'xtab turing. Bosh aylanishi, hush ketayotgandek holat yoki beqarorlikda turishga o'tmang; kerak bo'lsa xodimlar tayangan holatga qaytaradi.",
+        "uz-Cyrl": "Ётишдан ўтиришга фақат реанимация жамоаси тайёрликни текшириб, сиз ва найчалар учун етарли ходимни ташкил қилгач ўтинг. Ўргатилган бурилиш, оёқларни ётоқ четига олиб келиш ва ёрдам билан гавдани кўтариш тартибига амал қилинг. Тик ўтиргач ходимлар белги ва босим жавобини текширгунча таянган ҳолда тўхтаб туринг. Бош айланиши, ҳуш кетаётгандек ҳолат ёки беқарорликда туришга ўтманг; керак бўлса ходимлар таянган ҳолатга қайтаради."
+      }
+    },
+    {
+      "exercise_id": "ICUPICS_007",
+      "canonical_name": "Sitting Balance at Edge of Bed",
+      "source_file": "data/registry-import/exercise_registry_v5_2461.csv",
+      "source_line": 2229,
+      "source_locator": "V5_audited:icu_pics_v2; ExerciseID=ICUPICS_007",
+      "clinical_representation": {
+        "procedure": "Sit at the bed edge only with the assessed staff support and feet supported where possible. Find the upright midline position as the therapist guides your trunk, using your hands for permitted support. Practise only the small weight shifts or reaching tasks selected for you, without losing the secure base. Stop for dizziness, marked fatigue or loss of balance; staff maintain line safety and monitor your response throughout.",
+        "source_precautions": [],
+        "source_contraindications": [],
+        "dose_policy": "ICU multidisciplinary readiness assessment, continuous response review and patient-specific restrictions govern activity, staffing and dose. Not unsupervised home exercise.",
+        "source_reconciliation": "Exact imported identity checked; primary critical-care rehabilitation sources used. Staff-led selection and physiological monitoring are part of the procedure.",
+        "primary_sources": [
+          "https://www.chelwest.nhs.uk/your-visit/patient-leaflets/icu",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC13269416/"
+        ]
+      },
+      "instructions": {
+        "en": "Sit at the bed edge only with the assessed staff support and feet supported where possible. Find the upright midline position as the therapist guides your trunk, using your hands for permitted support. Practise only the small weight shifts or reaching tasks selected for you, without losing the secure base. Stop for dizziness, marked fatigue or loss of balance; staff maintain line safety and monitor your response throughout.",
+        "ru": "Сидите на краю только с оценённой поддержкой персонала и по возможности опорой стоп. Найдите вертикальное среднее положение с направлением туловища реабилитологом, используя руки для разрешённой опоры. Выполняйте только выбранные небольшие переносы веса или дотягивания, не теряя устойчивой базы. Прекратите при головокружении, сильной усталости или потере равновесия; персонал защищает линии и наблюдает реакцию постоянно.",
+        "uz-Latn": "Yotoq chetida faqat baholangan xodim yordami va imkon bo'lsa oyoq tayanchi bilan o'tiring. Terapevt gavdani yo'naltirganda tik o'rta holatni toping, qo'llardan ruxsat etilgan tayanch sifatida foydalaning. Faqat siz uchun tanlangan kichik vazn siljitish yoki yetish vazifalarini mustahkam asosni yo'qotmasdan bajaring. Bosh aylanishi, kuchli charchoq yoki muvozanat yo'qolishida to'xtang; xodimlar naychalar xavfsizligi va javobingizni doim kuzatadi.",
+        "uz-Cyrl": "Ётоқ четида фақат баҳоланган ходим ёрдами ва имкон бўлса оёқ таянчи билан ўтиринг. Терапевт гавдани йўналтирганда тик ўрта ҳолатни топинг, қўллардан рухсат этилган таянч сифатида фойдаланинг. Фақат сиз учун танланган кичик вазн силжитиш ёки етиш вазифаларини мустаҳкам асосни йўқотмасдан бажаринг. Бош айланиши, кучли чарчоқ ёки мувозанат йўқолишида тўхтанг; ходимлар найчалар хавфсизлиги ва жавобингизни доим кузатади."
+      }
+    },
+    {
+      "exercise_id": "ICUPICS_008",
+      "canonical_name": "Sit-to-Stand in ICU",
+      "source_file": "data/registry-import/exercise_registry_v5_2461.csv",
+      "source_line": 2230,
+      "source_locator": "V5_audited:icu_pics_v2; ExerciseID=ICUPICS_008",
+      "clinical_representation": {
+        "procedure": "Stand only with the ICU team's prescribed staff, aid and monitoring after sitting tolerance has been assessed. Place feet and hands as taught, bring your weight forward and help push up on the coordinated cue while staff support you. Pause upright rather than stepping immediately. Report dizziness, weakness or breathlessness; sit back with controlled staff assistance if you cannot maintain stability, and never pull on lines or a helper's neck.",
+        "source_precautions": [],
+        "source_contraindications": [],
+        "dose_policy": "ICU multidisciplinary readiness assessment, continuous response review and patient-specific restrictions govern activity, staffing and dose. Not unsupervised home exercise.",
+        "source_reconciliation": "Exact imported identity checked; primary critical-care rehabilitation sources used. Staff-led selection and physiological monitoring are part of the procedure.",
+        "primary_sources": [
+          "https://leaflets.ekhuft.nhs.uk/critical-care-unit-rehabilitation-programme/html/",
+          "https://www.newcastle-hospitals.nhs.uk/services/physiotherapy-services/surgical-critical-care-and-cardiothoracic-physiotherapy/"
+        ]
+      },
+      "instructions": {
+        "en": "Stand only with the ICU team's prescribed staff, aid and monitoring after sitting tolerance has been assessed. Place feet and hands as taught, bring your weight forward and help push up on the coordinated cue while staff support you. Pause upright rather than stepping immediately. Report dizziness, weakness or breathlessness; sit back with controlled staff assistance if you cannot maintain stability, and never pull on lines or a helper's neck.",
+        "ru": "Вставайте только с назначенными персоналом, опорой и мониторингом после оценки переносимости сидения. Расположите стопы и руки как показано, перенесите вес вперёд и помогите подняться по общему сигналу с поддержкой персонала. Сделайте паузу стоя, не шагайте сразу. Сообщайте о головокружении, слабости или одышке; при нестабильности контролируемо сядьте с помощью, не тяните линии или шею помощника.",
+        "uz-Latn": "O'tirish bardoshi baholangach faqat belgilangan xodim, tayanch va monitoring bilan turing. Oyoq-qo'llarni o'rgatilgandek qo'yib, vaznni oldinga olib keling va kelishilgan ishorada xodim yordami bilan ko'tarilishga qatnashing. Darhol qadam tashlamay tik holda to'xtab turing. Bosh aylanishi, kuchsizlik yoki nafas qisishini ayting; barqarorlik bo'lmasa xodim yordami bilan nazoratli o'tiring, naycha yoki yordamchining bo'ynidan tortmang.",
+        "uz-Cyrl": "Ўтириш бардоши баҳолангач фақат белгиланган ходим, таянч ва мониторинг билан туринг. Оёқ-қўлларни ўргатилгандек қўйиб, вазнни олдинга олиб келинг ва келишилган ишорада ходим ёрдами билан кўтарилишга қатнашинг. Дарҳол қадам ташламай тик ҳолда тўхтаб туринг. Бош айланиши, кучсизлик ёки нафас қисишини айтинг; барқарорлик бўлмаса ходим ёрдами билан назоратли ўтиринг, найча ёки ёрдамчининг бўйнидан тортманг."
+      }
+    },
+    {
+      "exercise_id": "ICUPICS_009",
+      "canonical_name": "Bed-to-Chair Transfer in ICU",
+      "source_file": "data/registry-import/exercise_registry_v5_2461.csv",
+      "source_line": 2231,
+      "source_locator": "V5_audited:icu_pics_v2; ExerciseID=ICUPICS_009",
+      "clinical_representation": {
+        "procedure": "The ICU team chooses a standing transfer, assisted transfer or hoist according to your strength, alertness and medical stability. Staff position and secure the chair, organise lines and explain the coordinated sequence before moving. Participate only with the movements taught and wait for each cue; do not attempt the transfer alone. Once seated, staff check support, pressure areas, symptoms and monitoring, and agree when and how you will return to bed.",
+        "source_precautions": [],
+        "source_contraindications": [],
+        "dose_policy": "ICU multidisciplinary readiness assessment, continuous response review and patient-specific restrictions govern activity, staffing and dose. Not unsupervised home exercise.",
+        "source_reconciliation": "Exact imported identity checked; primary critical-care rehabilitation sources used. Staff-led selection and physiological monitoring are part of the procedure.",
+        "primary_sources": [
+          "https://www.newcastle-hospitals.nhs.uk/services/physiotherapy-services/surgical-critical-care-and-cardiothoracic-physiotherapy/",
+          "https://www.chelwest.nhs.uk/your-visit/patient-leaflets/icu"
+        ]
+      },
+      "instructions": {
+        "en": "The ICU team chooses a standing transfer, assisted transfer or hoist according to your strength, alertness and medical stability. Staff position and secure the chair, organise lines and explain the coordinated sequence before moving. Participate only with the movements taught and wait for each cue; do not attempt the transfer alone. Once seated, staff check support, pressure areas, symptoms and monitoring, and agree when and how you will return to bed.",
+        "ru": "Команда реанимации выбирает пересаживание стоя, с помощью или подъёмником по силе, бодрствованию и медицинской стабильности. Персонал устанавливает и фиксирует кресло, организует линии и объясняет последовательность до движения. Участвуйте только освоенными движениями и ждите каждого сигнала; не пытайтесь пересесть самостоятельно. После посадки персонал проверяет опору, зоны давления, симптомы и мониторинг и согласует возвращение в кровать.",
+        "uz-Latn": "Reanimatsiya jamoasi kuch, hushyorlik va tibbiy barqarorlikka qarab tik turib, yordamli yoki ko'targich bilan ko'chishni tanlaydi. Xodimlar stulni joylashtirib mahkamlaydi, naychalarni tayyorlab, harakatdan oldin tartibni tushuntiradi. Faqat o'rgatilgan harakat bilan qatnashing, har ishorani kuting; yolg'iz ko'chishga urinmang. O'tirgach xodimlar tayanch, bosim joylari, belgilar va monitoringni tekshiradi, qachon va qanday yotoqqa qaytishni kelishadi.",
+        "uz-Cyrl": "Реанимация жамоаси куч, ҳушёрлик ва тиббий барқарорликка қараб тик туриб, ёрдамли ёки кўтаргич билан кўчишни танлайди. Ходимлар стулни жойлаштириб маҳкамлайди, найчаларни тайёрлаб, ҳаракатдан олдин тартибни тушунтиради. Фақат ўргатилган ҳаракат билан қатнашинг, ҳар ишорани кутинг; ёлғиз кўчишга уринманг. Ўтиргач ходимлар таянч, босим жойлари, белгилар ва мониторингни текширади, қачон ва қандай ётоққа қайтишни келишади."
+      }
+    }
+  ]
+}

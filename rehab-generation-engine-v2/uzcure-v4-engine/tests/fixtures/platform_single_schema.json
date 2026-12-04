@@ -1,0 +1,4039 @@
+{
+"type": "object",
+"additionalProperties": false,
+"required": [
+"assessment",
+"author",
+"review_presentations"
+],
+"properties": {
+"assessment": {
+"type": "object",
+"additionalProperties": false,
+"required": [
+"contract_version",
+"policy_version",
+"facts",
+"data_quality",
+"field_classifications",
+"acute_findings",
+"current_acute_status",
+"proposed_disposition",
+"disposition_reason",
+"evidence_queries",
+"retrieval_needs",
+"registry_targeting",
+"safety_domain_relevance"
+],
+"properties": {
+"contract_version": {
+"type": "string",
+"enum": [
+"rehab-llm-functions/2.3.0"
+]
+},
+"policy_version": {
+"type": "string",
+"minLength": 1
+},
+"facts": {
+"type": "array",
+"items": {
+"type": "object",
+"additionalProperties": false,
+"required": [
+"category",
+"field",
+"value",
+"source_id",
+"presence",
+"temporality",
+"certainty",
+"reporter",
+"laterality",
+"source_sentence_ids"
+],
+"properties": {
+"fact_id": {
+"type": "string",
+"minLength": 1,
+"maxLength": 16,
+"description": "This fact's own id: fact-01, fact-02, ... in list order. Needs cite it."
+},
+"registry_condition_keys": {
+"type": "array",
+"items": {
+"type": "string",
+"minLength": 1
+},
+"description": "Exact selected registry_targeting.condition_keywords supported by this current, present, confirmed fact. Empty otherwise. Explicit fact_ids can supply these keys to an empty need condition scope; they never broaden a non-empty need scope."
+},
+"field": {
+"type": "string",
+"minLength": 1,
+"description": "Name of the field_classifications row this fact falls under."
+},
+"category": {
+"type": "string",
+"enum": [
+"demographics",
+"index_condition",
+"comorbidity",
+"past_problem",
+"allergy",
+"medication",
+"immunization",
+"diagnostic_result",
+"vital_sign",
+"procedure",
+"medical_device",
+"functional_status",
+"alert",
+"plan_of_care",
+"patient_story",
+"social_history",
+"pregnancy",
+"advance_directive",
+"identifier"
+],
+"description": "IPS section of the fact: demographics (age, sex); index_condition (the condition this rehabilitation addresses, its mechanism and course); comorbidity (every other current problem); past_problem (resolved or inactive conditions); allergy (allergies and intolerances with their reactions); medication (current medicines, doses, schedules); immunization (immunization status); diagnostic_result (laboratory, imaging, test and scale results); vital_sign (blood pressure, heart rate, oxygen saturation, temperature, weight); procedure (surgery and other procedures); medical_device (implants, aids, oxygen, orthoses); functional_status (mobility, transfers, balance, activities of daily living, assistance); alert (precautions, restrictions, contraindications, risks such as falls); plan_of_care (orders and care already planned, prior rehabilitation); patient_story (the patient's goals, preferences, what matters to them); social_history (home, living situation, support, occupation, tobacco, alcohol); pregnancy (pregnancy status); advance_directive (advance directives and consents); identifier (name, contact, address, identity number, exact date of birth). An identifier fact is withheld from the plan."
+},
+"value": {
+"type": "string",
+"minLength": 1,
+"description": "Source-faithful observation, retaining measurements, units, qualifiers and task-specific assistance. Not a recommendation."
+},
+"source_id": {
+"type": "string",
+"minLength": 1,
+"enum": [
+"case_history"
+]
+},
+"dose": {
+"type": "string"
+},
+"date": {
+"type": "string"
+},
+"medicine_mentions": {
+"type": "array",
+"items": {
+"type": "object",
+"additionalProperties": false,
+"properties": {
+"source_name_as_written": {
+"type": "string",
+"minLength": 1,
+"maxLength": 160
+}
+},
+"required": [
+"source_name_as_written"
+]
+},
+"description": "Medication only: each medicine NAME copied literally from source_quote in its ORIGINAL script. Never an inferred generic/component/brand/salt alias. Preserve full fact dose/route/timing separately. Empty for other facts."
+},
+"medicine_route": {
+"type": "string",
+"enum": [
+"",
+"ORAL",
+"SUBLINGUAL",
+"BUCCAL",
+"SUBCUTANEOUS",
+"INTRAMUSCULAR",
+"INTRAVENOUS",
+"TOPICAL",
+"TRANSDERMAL",
+"RECTAL",
+"VAGINAL",
+"NASAL",
+"OPHTHALMIC",
+"RESPIRATORY (INHALATION)",
+"INTRATHECAL",
+"EPIDURAL"
+],
+"description": "For a medication fact only: the route the record itself states for this medicine. Empty when the record does not state one; never inferred from the usual formulation."
+},
+"medicine_names": {
+"type": "array",
+"items": {
+"type": "string",
+"minLength": 1,
+"maxLength": 80,
+"pattern": "^[^\u0400-\u04ff]*$"
+},
+"description": "For a medication fact only: the generic (INN) name of each medicine this fact records, in English, as the record identifies it (each component of a combination). Empty for every other fact."
+},
+"presence": {
+"type": "string",
+"enum": [
+"present",
+"negated",
+"unknown"
+]
+},
+"temporality": {
+"type": "string",
+"enum": [
+"current",
+"historical",
+"unknown"
+]
+},
+"certainty": {
+"type": "string",
+"enum": [
+"confirmed",
+"suspected",
+"unknown"
+]
+},
+"reporter": {
+"type": "string",
+"enum": [
+"patient_reported",
+"clinician_recorded",
+"unknown"
+],
+"description": "Unknown unless this fact is explicitly attributed to its reporter."
+},
+"laterality": {
+"type": "string",
+"enum": [
+"left",
+"right",
+"bilateral",
+"unknown"
+]
+},
+"source_sentence_ids": {
+"type": "array",
+"minItems": 1,
+"items": {
+"type": "string"
+},
+"description": "Ids [sN] of the sentences of this fact's own source that state it, in order."
+}
+}
+}
+},
+"data_quality": {
+"type": "object",
+"additionalProperties": false,
+"required": [
+"missing_required_facts",
+"blocking_missing_facts",
+"contradictions"
+],
+"properties": {
+"missing_required_facts": {
+"type": "array",
+"items": {
+"type": "string"
+},
+"description": "Every clinically relevant fact the sources do not state. The plan discloses these as unknown; they do not by themselves stop generation."
+},
+"blocking_missing_facts": {
+"type": "array",
+"items": {
+"type": "string"
+},
+"description": "The subset of missing_required_facts without which it cannot be decided whether THIS Patient may safely begin rehabilitation now, judged from this Patient's own record (for example a current state the record leaves unresolved, or a documented contraindication whose current status the record does not give), never from the kind of information that is missing. AN ABSENCE THE PLAN CAN BE WRITTEN AROUND IS NOT BLOCKING. Every missing fact that the plan can state as unknown and plan conservatively around belongs only in missing_required_facts, where the plan discloses it and continues. A listed absence does not withhold the plan: the plan is still written and the Doctor is asked for each listed absence."
+},
+"contradictions": {
+"type": "array",
+"items": {
+"type": "object",
+"additionalProperties": false,
+"required": [
+"kind",
+"first_source_id",
+"second_source_id",
+"detail"
+],
+"properties": {
+"kind": {
+"type": "string",
+"minLength": 1
+},
+"first_source_id": {
+"type": "string",
+"minLength": 1,
+"enum": [
+"case_history"
+]
+},
+"second_source_id": {
+"type": "string",
+"minLength": 1,
+"enum": [
+"case_history"
+]
+},
+"detail": {
+"type": "string",
+"minLength": 1
+}
+}
+}
+},
+"stale_or_uncertain": {
+"type": "array",
+"items": {
+"type": "string"
+}
+}
+}
+},
+"field_classifications": {
+"type": "array",
+"items": {
+"type": "object",
+"additionalProperties": false,
+"required": [
+"field",
+"classification"
+],
+"properties": {
+"field": {
+"type": "string",
+"minLength": 1
+},
+"classification": {
+"type": "string",
+"enum": [
+"DIRECT_IDENTIFIER",
+"QUASI_IDENTIFIER",
+"CLINICAL_REQUIRED",
+"CLINICAL_OPTIONAL",
+"PROHIBITED_FOR_PROVIDER",
+"UNKNOWN_CLASSIFICATION"
+]
+}
+}
+}
+},
+"source_languages": {
+"type": "array",
+"items": {
+"type": "object",
+"additionalProperties": false,
+"required": [
+"source_id",
+"language"
+],
+"properties": {
+"source_id": {
+"type": "string",
+"minLength": 1,
+"enum": [
+"case_history"
+]
+},
+"language": {
+"type": "string",
+"enum": [
+"en",
+"ru",
+"uz",
+"uz-cyrl",
+"mixed",
+"other"
+]
+}
+}
+}
+},
+"acute_findings": {
+"type": "array",
+"items": {
+"type": "object",
+"additionalProperties": false,
+"required": [
+"rule_id",
+"state",
+"source_ids"
+],
+"properties": {
+"rule_id": {
+"type": "string",
+"minLength": 1,
+"description": "Identifier for this contextual patient observation; may be coined and need not match any policy taxonomy entry."
+},
+"state": {
+"type": "string",
+"enum": [
+"PRESENT",
+"ABSENT",
+"UNCERTAIN",
+"CONTRADICTED"
+]
+},
+"currency": {
+"type": "string",
+"enum": [
+"CURRENT_UNRESOLVED",
+"RESOLVED_OR_HISTORICAL",
+"NEGATED",
+"UNCLEAR"
+]
+},
+"source_ids": {
+"type": "array",
+"items": {
+"type": "string",
+"enum": [
+"case_history"
+]
+}
+},
+"missing_information": {
+"type": "array",
+"items": {
+"type": "string"
+}
+},
+"hold_details": {
+"anyOf": [
+{
+"type": "object",
+"additionalProperties": false,
+"required": [
+"patient_specific_concern",
+"supporting_evidence",
+"urgency",
+"required_action",
+"reassessment_criteria"
+],
+"properties": {
+"patient_specific_concern": {
+"type": "object",
+"additionalProperties": false,
+"required": [
+"text",
+"source_id",
+"source_quote"
+],
+"properties": {
+"source_id": {
+"type": "string",
+"minLength": 1
+},
+"source_quote": {
+"type": "string",
+"minLength": 1
+},
+"text": {
+"type": "string",
+"minLength": 1
+}
+}
+},
+"supporting_evidence": {
+"type": "array",
+"items": {
+"type": "object",
+"additionalProperties": false,
+"required": [
+"source_id",
+"source_quote"
+],
+"properties": {
+"source_id": {
+"type": "string",
+"minLength": 1
+},
+"source_quote": {
+"type": "string",
+"minLength": 1
+}
+}
+}
+},
+"urgency": {
+"anyOf": [
+{
+"type": "object",
+"additionalProperties": false,
+"required": [
+"text",
+"source_id",
+"source_quote"
+],
+"properties": {
+"source_id": {
+"type": "string",
+"minLength": 1
+},
+"source_quote": {
+"type": "string",
+"minLength": 1
+},
+"text": {
+"type": "string",
+"minLength": 1
+}
+}
+},
+{
+"type": "null"
+}
+]
+},
+"required_action": {
+"anyOf": [
+{
+"type": "object",
+"additionalProperties": false,
+"required": [
+"text",
+"source_id",
+"source_quote"
+],
+"properties": {
+"source_id": {
+"type": "string",
+"minLength": 1
+},
+"source_quote": {
+"type": "string",
+"minLength": 1
+},
+"text": {
+"type": "string",
+"minLength": 1
+}
+}
+},
+{
+"type": "null"
+}
+]
+},
+"reassessment_criteria": {
+"type": "array",
+"items": {
+"type": "object",
+"additionalProperties": false,
+"required": [
+"text",
+"source_id",
+"source_quote"
+],
+"properties": {
+"source_id": {
+"type": "string",
+"minLength": 1
+},
+"source_quote": {
+"type": "string",
+"minLength": 1
+},
+"text": {
+"type": "string",
+"minLength": 1
+}
+}
+}
+}
+}
+},
+{
+"type": "null"
+}
+]
+}
+}
+}
+},
+"current_acute_status": {
+"type": "string",
+"enum": [
+"NONE",
+"UNCERTAIN",
+"CURRENT_UNRESOLVED"
+],
+"description": "Is there a current, unresolved acute condition now? CURRENT_UNRESOLVED also requires it in acute_findings; NONE for historical, resolved or negated. Assess patient facts independently of the policy taxonomy, including an empty taxonomy. Unresolved current concern requiring clinical clearance before Patient exercise is CURRENT_UNRESOLVED even when diagnosis is uncertain and generation can PROCEED."
+},
+"proposed_disposition": {
+"type": "string",
+"enum": [
+"PROCEED",
+"HOLD",
+"BLOCK"
+]
+},
+"disposition_reason": {
+"type": "string",
+"minLength": 1,
+"description": "One or two sentences: why this disposition, naming the fact, contradiction or acute signal that decides it and where the record states it, in plain words: never a source id, rule id or snake_case key. For PROCEED, say what remains uncertain but can be disclosed."
+},
+"evidence_queries": {
+"type": "array",
+"minItems": 0,
+"items": {
+"type": "object",
+"additionalProperties": false,
+"required": [
+"query_id",
+"condition",
+"intervention",
+"population",
+"rehabilitation_phase",
+"drugs",
+"domain",
+"status",
+"reason",
+"origin_ids",
+"search_condition",
+"search_intervention",
+"need_state"
+],
+"properties": {
+"query_id": {
+"type": "string",
+"minLength": 1
+},
+"condition": {
+"type": "string",
+"minLength": 1,
+"pattern": "^[^\u0400-\u04ff]*$"
+},
+"intervention": {
+"type": "string",
+"pattern": "^[^\u0400-\u04ff]*$"
+},
+"population": {
+"type": "string",
+"pattern": "^[^\u0400-\u04ff]*$"
+},
+"rehabilitation_phase": {
+"type": "string",
+"pattern": "^[^\u0400-\u04ff]*$"
+},
+"drugs": {
+"type": "array",
+"items": {
+"type": "string"
+}
+},
+"domain": {
+"type": "string",
+"minLength": 1
+},
+"status": {
+"type": "string",
+"enum": [
+"REQUIRED",
+"SUPPLEMENTARY"
+]
+},
+"reason": {
+"type": "string",
+"minLength": 1
+},
+"origin_ids": {
+"type": "array",
+"items": {
+"type": "string",
+"enum": [
+"case_history"
+]
+},
+"minItems": 1
+},
+"search_condition": {
+"type": "string",
+"minLength": 1,
+"pattern": "^[A-Za-z0-9][A-Za-z0-9'()/+,.-]*( [A-Za-z0-9][A-Za-z0-9'()/+,.-]*)*$",
+"description": "The indexed disease, procedure or state at the centre of this question, as a concise English index term as PubMed indexes it (usually one to four words, but never shorten a concept to fit that count), taken from this case. No patient description, timing or comorbidity."
+},
+"search_intervention": {
+"type": "string",
+"pattern": "^([A-Za-z0-9][A-Za-z0-9'()/+,.-]*( [A-Za-z0-9][A-Za-z0-9'()/+,.-]*)*)?$",
+"description": "The intervention concept as a concise English index term as PubMed indexes it (usually one to four words, but never shorten a concept to fit that count), taken from this question. Comorbidities and drugs stay in their own fields."
+},
+"safety_domain": {
+"type": "string",
+"enum": [
+"interactions",
+"medication_precautions",
+"diet",
+"supplements",
+"contraindications",
+"adverse_events",
+"red_flags_escalation",
+"stop_criteria",
+"monitoring",
+"progression_limits",
+"return_to_activity",
+"programme_dose"
+],
+"description": "The safety domain this question grounds, when it is the one question for a domain marked relevant in safety_domain_relevance; omit for any other question. Its search terms name this domain's concern for the Patient (the one its relevance reason states), never terms another question searches."
+},
+"need_id": {
+"type": "string",
+"maxLength": 48,
+"description": "For the conditional exercise evidence question of an exercise need, that need's need_id; null for every other question."
+},
+"safety_question": {
+"type": "boolean",
+"description": "true only for the question about the precautions, pain limits and warning signs for stopping or holding this Patient's exercise; false for every other question."
+},
+"need_state": {
+"type": "string",
+"enum": [
+"SUPPORTED",
+"PATIENT_FACT_MISSING",
+"INTERNAL_ASSET_GAP",
+"CLINICAL_EVIDENCE_GAP",
+"CONFLICTING_SUPPORT"
+]
+}
+}
+}
+},
+"registry_targeting": {
+"type": "object",
+"additionalProperties": false,
+"required": [
+"specialties",
+"body_regions"
+],
+"properties": {
+"specialties": {
+"type": "array",
+"items": {
+"type": "string"
+}
+},
+"body_regions": {
+"type": "array",
+"items": {
+"type": "string"
+}
+},
+"condition_keywords": {
+"type": "array",
+"items": {
+"type": "string"
+}
+}
+}
+},
+"case_restrictions": {
+"type": "array",
+"items": {
+"type": "object",
+"additionalProperties": false,
+"required": [
+"kind",
+"fact_ids",
+"origin_ids"
+],
+"properties": {
+"kind": {
+"type": "string",
+"enum": [
+"assistance",
+"equipment",
+"supervision",
+"position",
+"weight_bearing",
+"movement",
+"laterality",
+"other"
+]
+},
+"fact_ids": {
+"type": "array",
+"minItems": 1,
+"items": {
+"type": "string",
+"minLength": 1,
+"maxLength": 16
+},
+"description": "fact_id of every accepted fact that records this restriction."
+},
+"origin_ids": {
+"type": "array",
+"minItems": 1,
+"items": {
+"type": "string"
+}
+}
+}
+},
+"description": "Each restriction a clinician gave that applies to all of the Patient's activity for a period, not to one task. Empty when the record gives none."
+},
+"retrieval_needs": {
+"type": "array",
+"items": {
+"type": "object",
+"additionalProperties": false,
+"required": [
+"need_id",
+"query",
+"origin_ids"
+],
+"properties": {
+"need_id": {
+"type": "string",
+"minLength": 1,
+"maxLength": 40
+},
+"query": {
+"type": "string",
+"minLength": 1,
+"maxLength": 300,
+"pattern": "^[^\u0400-\u04ff]*$",
+"description": "One documented need of this Patient as a short English search phrase: the task, body function or participation target to address, with documented, de-identified selection qualifiers. Do not bundle independently addressable targets."
+},
+"origin_ids": {
+"type": "array",
+"items": {
+"type": "string",
+"enum": [
+"case_history"
+]
+}
+},
+"exercise_phrase": {
+"type": "string",
+"maxLength": 80,
+"pattern": "^[^\u0400-\u04ff]*$",
+"description": "An exercise need written as the exercise or training a therapist would name: two to five English words, no diagnosis, side, equipment or population. The server matches it against the registry's own exercise names and meaning. Retrieval intent only, never clinical approval."
+},
+"need_level": {
+"type": "string",
+"enum": [
+"activity",
+"body_function",
+"participation",
+"environment"
+],
+"description": "ICF component of this need."
+},
+"served_by": {
+"type": "string",
+"enum": [
+"exercise",
+"education",
+"diet",
+"monitoring",
+"referral"
+],
+"description": "The plan content that addresses this need."
+},
+"fact_ids": {
+"type": "array",
+"items": {
+"type": "string",
+"minLength": 1,
+"maxLength": 16
+},
+"description": "fact_id of every accepted fact this need answers."
+},
+"restrictions": {
+"type": "array",
+"items": {
+"type": "object",
+"additionalProperties": false,
+"required": [
+"kind",
+"text",
+"origin_ids"
+],
+"properties": {
+"kind": {
+"type": "string",
+"enum": [
+"assistance",
+"equipment",
+"supervision",
+"position",
+"weight_bearing",
+"movement",
+"laterality",
+"other"
+]
+},
+"text": {
+"type": "string",
+"minLength": 1,
+"maxLength": 300
+},
+"origin_ids": {
+"type": "array",
+"minItems": 1,
+"items": {
+"type": "string",
+"enum": [
+"case_history"
+]
+}
+}
+}
+}
+},
+"condition_keywords": {
+"type": "array",
+"items": {
+"type": "string",
+"minLength": 1
+},
+"description": "The keys from registry_targeting.condition_keywords of the conditions this need arises from; a comorbidity that does not shape this need is not listed."
+},
+"task_components": {
+"type": "array",
+"description": "Separate independently trainable tasks in a compound need; empty for an atomic need.",
+"items": {
+"type": "object",
+"additionalProperties": false,
+"required": [
+"component_id",
+"query",
+"origin_ids"
+],
+"properties": {
+"component_id": {
+"type": "string",
+"minLength": 1,
+"maxLength": 40
+},
+"query": {
+"type": "string",
+"minLength": 1,
+"maxLength": 300,
+"pattern": "^[^\u0400-\u04ff]*$"
+},
+"exercise_phrase": {
+"type": "string",
+"maxLength": 80,
+"pattern": "^[^\u0400-\u04ff]*$",
+"description": "An exercise need written as the exercise or training a therapist would name: two to five English words, no diagnosis, side, equipment or population. The server matches it against the registry's own exercise names and meaning. Retrieval intent only, never clinical approval."
+},
+"origin_ids": {
+"type": "array",
+"minItems": 1,
+"items": {
+"type": "string",
+"enum": [
+"case_history"
+]
+}
+}
+}
+}
+}
+}
+}
+},
+"safety_domain_relevance": {
+"type": "array",
+"maxItems": 12,
+"description": "One row for EVERY safety domain: whether it is relevant to THIS Patient's case history, the source ids of the facts that decide it, and why. A relevant domain needs exactly one evidence question carrying the same safety_domain.",
+"items": {
+"type": "object",
+"additionalProperties": false,
+"required": [
+"safety_domain",
+"relevant",
+"origin_ids",
+"reason"
+],
+"properties": {
+"safety_domain": {
+"type": "string",
+"enum": [
+"interactions",
+"medication_precautions",
+"diet",
+"supplements",
+"contraindications",
+"adverse_events",
+"red_flags_escalation",
+"stop_criteria",
+"monitoring",
+"progression_limits",
+"return_to_activity",
+"programme_dose"
+]
+},
+"relevant": {
+"type": "boolean"
+},
+"origin_ids": {
+"type": "array",
+"items": {
+"type": "string",
+"enum": [
+"case_history"
+]
+}
+},
+"reason": {
+"type": "string",
+"minLength": 1
+}
+}
+}
+},
+"patient_sex_by_source": {
+"type": "array",
+"maxItems": 8,
+"description": "One row for each supplied source (case history, clinician-submitted fields, recorded sources) that states the Patient's sex: the source_id, the sex it states and the verbatim clause stating it. Omit a source that does not state it; never infer a sex.",
+"items": {
+"type": "object",
+"additionalProperties": false,
+"required": [
+"source_id",
+"sex",
+"source_quote"
+],
+"properties": {
+"source_id": {
+"type": "string",
+"minLength": 1
+},
+"sex": {
+"type": "string",
+"enum": [
+"male",
+"female"
+]
+},
+"source_quote": {
+"type": "string",
+"minLength": 1
+}
+}
+}
+},
+"progression_need": {
+"type": "object",
+"additionalProperties": false,
+"required": [
+"phased",
+"phases",
+"reason",
+"source_ids"
+],
+"properties": {
+"phased": {
+"type": "boolean"
+},
+"phases": {
+"type": "array",
+"items": {
+"type": "object",
+"additionalProperties": false,
+"required": [
+"purpose",
+"source_ids"
+],
+"properties": {
+"purpose": {
+"type": "string",
+"minLength": 1
+},
+"source_ids": {
+"type": "array",
+"items": {
+"type": "string"
+}
+}
+}
+}
+},
+"reason": {
+"type": "string",
+"minLength": 1
+},
+"source_ids": {
+"type": "array",
+"minItems": 1,
+"items": {
+"type": "string"
+}
+}
+}
+}
+}
+},
+"author": {
+"type": "object",
+"additionalProperties": false,
+"required": [
+"contract_version",
+"policy_version",
+"target_language",
+"plan",
+"statements"
+],
+"properties": {
+"contract_version": {
+"type": "string",
+"enum": [
+"rehab-llm-functions/2.3.0"
+]
+},
+"policy_version": {
+"type": "string",
+"minLength": 1
+},
+"target_language": {
+"type": "string",
+"enum": [
+"en",
+"ru",
+"uz",
+"uz-cyrl"
+]
+},
+"plan": {
+"additionalProperties": false,
+"properties": {
+"plan_metadata": {
+"additionalProperties": false,
+"properties": {
+"patient_name": {
+"type": "string"
+},
+"patient_id": {
+"type": "string"
+},
+"diagnosis_short": {
+"anyOf": [
+{
+"type": "object",
+"additionalProperties": false,
+"required": [
+"en",
+"ru",
+"uz",
+"uz_cyrl"
+],
+"properties": {
+"en": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"ru": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"uz": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"uz_cyrl": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+}
+}
+},
+{
+"type": "string",
+"enum": [
+""
+]
+}
+],
+"description": "In all four texts (en, ru, uz, uz_cyrl), including English, express numerical values with Arabic digits, preserving the same values and multiplicities. Each of ru, uz and uz_cyrl contains exactly the digit numbers its own en text contains, no more and no fewer: never add a digit for a quantity the English leaves implicit (for example 'at a time', 'daily', 'each'), and never drop one."
+},
+"start_date": {
+"type": [
+"string",
+"null"
+],
+"description": "ISO 8601 calendar date YYYY-MM-DD when established by the clinical record or reviewing doctor. Otherwise null: the draft is unscheduled and the doctor must set a date before approval. Never infer it from a policy date or invent a calendar date.",
+"pattern": "^(19|20)\\d{2}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$"
+},
+"total_duration_weeks": {
+"maximum": 306783378,
+"minimum": 1,
+"type": "integer"
+},
+"total_duration_days": {
+"maximum": 2147483647,
+"minimum": 1,
+"type": "integer"
+},
+"reward_day": {
+"anyOf": [
+{
+"type": "object",
+"additionalProperties": false,
+"required": [
+"en",
+"ru",
+"uz",
+"uz_cyrl"
+],
+"properties": {
+"en": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"ru": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"uz": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"uz_cyrl": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+}
+}
+},
+{
+"type": "string",
+"enum": [
+""
+]
+}
+],
+"description": "OPTIONAL. A single weekly rest/lighter-day name, ONLY when a fixed weekly rest day suits this case. Omit it when rest should follow fatigue/participation rather than a fixed calendar, and ALWAYS omit it when withholding a plan (abstention/emergency). In all four texts (en, ru, uz, uz_cyrl), including English, express numerical values with Arabic digits, preserving the same values and multiplicities. Each of ru, uz and uz_cyrl contains exactly the digit numbers its own en text contains, no more and no fewer: never add a digit for a quantity the English leaves implicit (for example 'at a time', 'daily', 'each'), and never drop one."
+},
+"post_discharge_cap_weeks": {
+"description": "Scheduling bookkeeping, not a clinical claim: weeks after discharge the calendar may run when the record states such a limit; 0 means no separate cap and the plan follows total_duration_weeks.",
+"maximum": 306783378,
+"minimum": 0,
+"type": "integer"
+},
+"post_discharge_note": {
+"anyOf": [
+{
+"type": "object",
+"additionalProperties": false,
+"required": [
+"en",
+"ru",
+"uz",
+"uz_cyrl"
+],
+"properties": {
+"en": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"ru": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"uz": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"uz_cyrl": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+}
+}
+},
+{
+"type": "string",
+"enum": [
+""
+]
+}
+],
+"description": "In all four texts (en, ru, uz, uz_cyrl), including English, express numerical values with Arabic digits, preserving the same values and multiplicities. Each of ru, uz and uz_cyrl contains exactly the digit numbers its own en text contains, no more and no fewer: never add a digit for a quantity the English leaves implicit (for example 'at a time', 'daily', 'each'), and never drop one."
+}
+},
+"required": [
+"patient_name",
+"patient_id",
+"diagnosis_short",
+"post_discharge_cap_weeks",
+"post_discharge_note"
+],
+"type": "object"
+},
+"verdict": {
+"enum": [
+"proceed",
+"caution",
+"insufficient_information",
+"contraindicated",
+"evidence_unavailable"
+],
+"type": "string",
+"description": "Clinician-facing draft outcome. 'proceed'/'caution' REQUIRE a full plan body with phases. Current acute concerns, complexity, missing safety details and evidence gaps require explicit Doctor review, not whole-plan abstention. Describe unresolved assumptions and conditional activity; Patient activation is separately governed by clinical_safety_review and Doctor clearance. Abstain only when the supplied case contains no clinically meaningful rehabilitation question to draft around; then give the reason in abstention_reason and emit no phases. Never invent missing facts or support."
+},
+"decision": {
+"description": "Legacy field. Mirror of verdict.",
+"enum": [
+"proceed",
+"caution"
+],
+"type": "string"
+},
+"phases": {
+"description": "The rehab plan body. Non-empty (>=1 phase) for a 'proceed' or 'caution' verdict \u2014 the plan is the product. EMPTY ARRAY for an abstaining verdict (insufficient_information / contraindicated / evidence_unavailable): do not fabricate phases when the correct output is to withhold the plan.",
+"items": {
+"additionalProperties": false,
+"properties": {
+"phase_number": {
+"description": "Programme phase sequence identifier within this patient's plan. This number is not a registry-native clinical rehabilitation-stage code and does not establish membership in any registry allowed_phases value.",
+"minimum": 1,
+"type": "integer"
+},
+"phase_name": {
+"anyOf": [
+{
+"type": "object",
+"additionalProperties": false,
+"required": [
+"en",
+"ru",
+"uz",
+"uz_cyrl"
+],
+"properties": {
+"en": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"ru": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"uz": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"uz_cyrl": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+}
+}
+},
+{
+"type": "string",
+"enum": [
+""
+]
+}
+],
+"description": "In all four texts (en, ru, uz, uz_cyrl), including English, express numerical values with Arabic digits, preserving the same values and multiplicities. Each of ru, uz and uz_cyrl contains exactly the digit numbers its own en text contains, no more and no fewer: never add a digit for a quantity the English leaves implicit (for example 'at a time', 'daily', 'each'), and never drop one."
+},
+"duration_days": {
+"maximum": 2147483647,
+"minimum": 1,
+"type": [
+"integer",
+"null"
+],
+"description": "This phase's length in whole days, or null when no supplied source supports a length (the Doctor sets it). The phase's span label and the patient's schedule are built from this number."
+},
+"goal": {
+"anyOf": [
+{
+"type": "object",
+"additionalProperties": false,
+"required": [
+"en",
+"ru",
+"uz",
+"uz_cyrl"
+],
+"properties": {
+"en": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"ru": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"uz": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"uz_cyrl": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+}
+}
+},
+{
+"type": "string",
+"enum": [
+""
+]
+}
+],
+"description": "In all four texts (en, ru, uz, uz_cyrl), including English, express numerical values with Arabic digits, preserving the same values and multiplicities. Each of ru, uz and uz_cyrl contains exactly the digit numbers its own en text contains, no more and no fewer: never add a digit for a quantity the English leaves implicit (for example 'at a time', 'daily', 'each'), and never drop one."
+},
+"entry_criteria": {
+"anyOf": [
+{
+"type": "object",
+"additionalProperties": false,
+"required": [
+"en",
+"ru",
+"uz",
+"uz_cyrl"
+],
+"properties": {
+"en": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"ru": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"uz": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"uz_cyrl": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+}
+}
+},
+{
+"type": "string",
+"enum": [
+""
+]
+}
+],
+"description": "Objective readiness criteria the patient must meet to START this phase: a measurable criterion cited to a record fact or a retrieved passage. Concrete and measurable where possible. Optional; omit only when not clinically applicable (e.g. phase 1). In all four texts (en, ru, uz, uz_cyrl), including English, express numerical values with Arabic digits, preserving the same values and multiplicities. Each of ru, uz and uz_cyrl contains exactly the digit numbers its own en text contains, no more and no fewer: never add a digit for a quantity the English leaves implicit (for example 'at a time', 'daily', 'each'), and never drop one."
+},
+"progression_criteria": {
+"anyOf": [
+{
+"type": "object",
+"additionalProperties": false,
+"required": [
+"en",
+"ru",
+"uz",
+"uz_cyrl"
+],
+"properties": {
+"en": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"ru": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"uz": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"uz_cyrl": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+}
+}
+},
+{
+"type": "string",
+"enum": [
+""
+]
+}
+],
+"description": "Evidence-based, objective criteria for advancing the patient OUT of this phase to the next, from this patient's record or a cited source. Concrete and measurable where possible. Optional but strongly preferred so the doctor has clear advance criteria. Omit only when not clinically applicable. In all four texts (en, ru, uz, uz_cyrl), including English, express numerical values with Arabic digits, preserving the same values and multiplicities. Each of ru, uz and uz_cyrl contains exactly the digit numbers its own en text contains, no more and no fewer: never add a digit for a quantity the English leaves implicit (for example 'at a time', 'daily', 'each'), and never drop one."
+},
+"regression_criteria": {
+"anyOf": [
+{
+"type": "object",
+"additionalProperties": false,
+"required": [
+"en",
+"ru",
+"uz",
+"uz_cyrl"
+],
+"properties": {
+"en": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"ru": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"uz": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"uz_cyrl": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+}
+}
+},
+{
+"type": "string",
+"enum": [
+""
+]
+}
+],
+"description": "Objective criteria for stepping the patient BACK to the previous phase, or holding them in this one: a measurable criterion cited to a record fact or a retrieved passage. Concrete and measurable where possible. Optional; omit only when not clinically applicable. In all four texts (en, ru, uz, uz_cyrl), including English, express numerical values with Arabic digits, preserving the same values and multiplicities. Each of ru, uz and uz_cyrl contains exactly the digit numbers its own en text contains, no more and no fewer: never add a digit for a quantity the English leaves implicit (for example 'at a time', 'daily', 'each'), and never drop one."
+},
+"exercise_prescription": {
+"description": "'prescribed' when this phase prescribes exercises and lists them; 'none' when it prescribes no exercise until what its goal and entry_criteria name has happened, with an empty exercises list.",
+"enum": [
+"prescribed",
+"none"
+],
+"type": "string"
+},
+"exercises": {
+"items": {
+"additionalProperties": false,
+"properties": {
+"name": {
+"anyOf": [
+{
+"type": "object",
+"additionalProperties": false,
+"required": [
+"en",
+"ru",
+"uz",
+"uz_cyrl"
+],
+"properties": {
+"en": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"ru": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"uz": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"uz_cyrl": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+}
+}
+},
+{
+"type": "string",
+"enum": [
+""
+]
+}
+],
+"description": "Empty string for an exercise whose exercise_id is an offered registry candidate: the server names it from the registry in target_language. Otherwise the exercise's name in target_language. In all four texts (en, ru, uz, uz_cyrl), including English, express numerical values with Arabic digits, preserving the same values and multiplicities. Each of ru, uz and uz_cyrl contains exactly the digit numbers its own en text contains, no more and no fewer: never add a digit for a quantity the English leaves implicit (for example 'at a time', 'daily', 'each'), and never drop one."
+},
+"sets": {
+"type": [
+"integer",
+"null"
+]
+},
+"reps": {
+"type": [
+"integer",
+"null"
+]
+},
+"duration_minutes": {
+"type": [
+"integer",
+"null"
+]
+},
+"duration_seconds": {
+"type": [
+"string",
+"null"
+],
+"description": "TOTAL duration of the exercise in SECONDS, as a plain decimal string (\"30\", \"90\", \"0.5\"), exactly as the cited registry row (dose_candidates.duration_seconds), a documented prescription or a supplied evidence passage states it. Use this whenever the source states a duration; never round it into duration_minutes. Null when no source states a duration. It is not the per-repetition isometric hold (hold_seconds). Do not also set duration_minutes.",
+"pattern": "^(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)$"
+},
+"days_per_week": {
+"maximum": 7,
+"minimum": 1,
+"type": [
+"integer",
+"null"
+],
+"description": "STRUCTURED scheduling truth: how many days per week the patient performs this exercise (1-7; 7 = every day). This drives the calendar deterministically. `frequency` is only a localized display label. NULL when neither the record, a supplied evidence passage nor the cited registry row states how many days a week: never a guessed number. When a source states the exercise is done daily, including several sessions a day, this is 7 and the per-day count goes in sessions_per_day_min/max, never in sets/reps or by lowering this number. An interval or a trigger (every N minutes while sitting, whenever a symptom occurs) states neither a weekly cadence nor a session count: leave this null, state the form in cadence_form and, for an interval, its length in interval_minutes. With no cadence_form either, the doctor sees the effective schedule marked as inherited and confirms or edits it."
+},
+"cadence_form": {
+"enum": [
+"weekly",
+"interval",
+"as_needed",
+"continuous",
+null
+],
+"type": [
+"string",
+"null"
+],
+"description": "How the exercise recurs, only as the cited registry row (dose_candidates.cadence), a documented prescription or a supplied evidence passage states it: 'interval' repeats through the day every interval_minutes; 'as_needed' is done when a stated condition arises; 'continuous' is ongoing practice with no sessions; 'weekly' is counted in days_per_week. Null when no source states a form. Never a guess, and never used to avoid stating a cadence."
+},
+"interval_minutes": {
+"maximum": 9007199254740991,
+"minimum": 1,
+"type": [
+"integer",
+"null"
+],
+"description": "Minutes between repetitions when cadence_form is 'interval', from the same bound source; otherwise null."
+},
+"sessions_per_day_min": {
+"maximum": 9007199254740991,
+"minimum": 1,
+"type": [
+"integer",
+"null"
+],
+"description": "Minimum sessions on a scheduled exercise day, only from the cited registry, documented prescription or applicable supplied evidence; null when unknown. Never infer from sets/reps or days_per_week."
+},
+"sessions_per_day_max": {
+"maximum": 9007199254740991,
+"minimum": 1,
+"type": [
+"integer",
+"null"
+],
+"description": "Maximum sessions on a scheduled exercise day, only from the same bound dose source; null when unknown. Equal min/max states an exact count; never invent a missing endpoint."
+},
+"sessions_per_week_min": {
+"maximum": 9007199254740991,
+"minimum": 1,
+"type": [
+"integer",
+"null"
+],
+"description": "Minimum sessions a week, when the cited registry row (dose_candidates.sessions_per_week), a documented prescription or a supplied evidence passage states the cadence as a number of sessions a week: the lower count of a stated range, or the count itself when exact. Sessions a week are not days a week: keep days_per_week null unless a source states the days. Null when unknown; never infer it from days_per_week, sets or repetitions."
+},
+"sessions_per_week_max": {
+"maximum": 9007199254740991,
+"minimum": 1,
+"type": [
+"integer",
+"null"
+],
+"description": "Maximum sessions a week, from the same bound source: the upper count of a stated range; equal to the minimum for an exact count. Null when the source states no upper bound; never invent a missing endpoint."
+},
+"notes": {
+"anyOf": [
+{
+"type": "object",
+"additionalProperties": false,
+"required": [
+"en",
+"ru",
+"uz",
+"uz_cyrl"
+],
+"properties": {
+"en": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"ru": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"uz": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"uz_cyrl": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+}
+}
+},
+{
+"type": "string",
+"enum": [
+""
+]
+}
+],
+"description": "In all four texts (en, ru, uz, uz_cyrl), including English, express numerical values with Arabic digits, preserving the same values and multiplicities. Each of ru, uz and uz_cyrl contains exactly the digit numbers its own en text contains, no more and no fewer: never add a digit for a quantity the English leaves implicit (for example 'at a time', 'daily', 'each'), and never drop one."
+},
+"instructions": {
+"anyOf": [
+{
+"type": "object",
+"additionalProperties": false,
+"required": [
+"en",
+"ru",
+"uz",
+"uz_cyrl"
+],
+"properties": {
+"en": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"ru": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"uz": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"uz_cyrl": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+}
+}
+},
+{
+"type": "string",
+"enum": [
+""
+]
+},
+{
+"type": "null"
+}
+],
+"description": "How to perform the movement, addressed to the PATIENT in the second person, complete: every step the movement needs, no more. For a registry exercise (exercise_id from registry_candidates) whose instructions_basis is 'registry_as_written': NULL; the server inserts that exercise's reviewed instructions in the requested language, so do not rewrite, paraphrase or translate them. For a registry exercise whose instructions_basis is 'patient_adapted': the instruction for this Patient, keeping every step and safety sentence of the stored text that instruction_conflicts does not name and changing only what it names. Write it also for an exercise you author that is not in the registry, where it is the only text telling the patient what to do. Null for a non-movement entry (education, pacing). In all four texts (en, ru, uz, uz_cyrl), including English, express numerical values with Arabic digits, preserving the same values and multiplicities. Each of ru, uz and uz_cyrl contains exactly the digit numbers its own en text contains, no more and no fewer: never add a digit for a quantity the English leaves implicit (for example 'at a time', 'daily', 'each'), and never drop one."
+},
+"instructions_basis": {
+"enum": [
+"registry_as_written",
+"patient_adapted",
+null
+],
+"type": [
+"string",
+"null"
+],
+"description": "Only for an exercise with a registry exercise_id, else null. 'registry_as_written' (the usual case): leave `instructions` null and the server inserts the reviewed text in every language. Write this Patient's side, assistance, restrictions and stop rules in laterality, assistance_level, precautions and notes, never by rewriting the procedure. A conditional sentence of the stored text (do not ... if, stop if ...) is a safety rule, true for every patient, and never a reason to rewrite. 'patient_adapted' only when a sentence of the stored text is untrue for this Patient as a fact (timing after surgery, equipment, side, population) and instruction_conflicts names it."
+},
+"instruction_conflicts": {
+"description": "Only when instructions_basis is 'patient_adapted': each sentence of the candidate's stored instructions that this Patient's accepted facts make untrue, quoted exactly as stored, with those fact_ids. Empty otherwise. A rewrite without a quoted sentence and its facts is not admitted; the reviewed text is used.",
+"items": {
+"additionalProperties": false,
+"properties": {
+"quote": {
+"description": "One sentence of the candidate's stored instructions, copied exactly as stored.",
+"type": "string"
+},
+"fact_ids": {
+"description": "The accepted fact_ids of this Patient that make that sentence untrue.",
+"items": {
+"type": "string"
+},
+"type": "array"
+}
+},
+"required": [
+"quote",
+"fact_ids"
+],
+"type": "object"
+},
+"type": "array"
+},
+"intensity": {
+"anyOf": [
+{
+"type": "object",
+"additionalProperties": false,
+"required": [
+"en",
+"ru",
+"uz",
+"uz_cyrl"
+],
+"properties": {
+"en": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"ru": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"uz": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"uz_cyrl": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+}
+}
+},
+{
+"type": "string",
+"enum": [
+""
+]
+}
+],
+"description": "Target intensity: a word or a measurable value with its scale, written as the record fact or retrieved passage it is cited to states it. In all four texts (en, ru, uz, uz_cyrl), including English, express numerical values with Arabic digits, preserving the same values and multiplicities. Each of ru, uz and uz_cyrl contains exactly the digit numbers its own en text contains, no more and no fewer: never add a digit for a quantity the English leaves implicit (for example 'at a time', 'daily', 'each'), and never drop one."
+},
+"laterality": {
+"description": "Side trained: 'left', 'right', or 'bilateral'. Omit/empty when not side-specific.",
+"type": "string"
+},
+"assistance_level": {
+"description": "'independent', 'supervised', 'assisted', or 'dependent' \u2014 how much help the patient needs.",
+"type": "string"
+},
+"weight_bearing": {
+"description": "Weight-bearing status: 'NWB', 'PWB', 'WBAT', or 'FWB'. Omit/empty when not applicable.",
+"type": "string"
+},
+"hold_seconds": {
+"maximum": 600,
+"minimum": 1,
+"type": [
+"integer",
+"null"
+],
+"description": "Positive isometric hold per rep, in seconds. Null when no hold applies."
+},
+"stop_if_pain_exceeds": {
+"maximum": 10,
+"minimum": 0,
+"type": [
+"integer",
+"null"
+],
+"description": "Pain score on the 0-10 scale ABOVE which the patient must stop this exercise and not continue. This is the only pain threshold the system acts on: it drives the red-flag check, holds the next day's tasks and escalates to the clinician. Set it only from a limit that the Patient's record or a supplied evidence passage states for this exercise or this Patient's condition, and cite that source in a statement at this exercise's path. Null when neither states one; never a guessed or customary number."
+},
+"rest_seconds": {
+"maximum": 600,
+"minimum": 0,
+"type": [
+"integer",
+"null"
+],
+"description": "Rest between sets, in seconds (if any)."
+},
+"monitoring": {
+"anyOf": [
+{
+"type": "object",
+"additionalProperties": false,
+"required": [
+"en",
+"ru",
+"uz",
+"uz_cyrl"
+],
+"properties": {
+"en": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"ru": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"uz": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"uz_cyrl": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+}
+}
+},
+{
+"type": "string",
+"enum": [
+""
+]
+}
+],
+"description": "What to monitor during/after, from this patient's record or a cited source. Omit when none. In all four texts (en, ru, uz, uz_cyrl), including English, express numerical values with Arabic digits, preserving the same values and multiplicities. Each of ru, uz and uz_cyrl contains exactly the digit numbers its own en text contains, no more and no fewer: never add a digit for a quantity the English leaves implicit (for example 'at a time', 'daily', 'each'), and never drop one."
+},
+"progression": {
+"anyOf": [
+{
+"type": "object",
+"additionalProperties": false,
+"required": [
+"en",
+"ru",
+"uz",
+"uz_cyrl"
+],
+"properties": {
+"en": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"ru": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"uz": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"uz_cyrl": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+}
+}
+},
+{
+"type": "string",
+"enum": [
+""
+]
+},
+{
+"type": "null"
+}
+],
+"description": "How to make THIS exercise harder once it is tolerated, and the sign that it is time. Phase-level advancement belongs in `progression_criteria`, not here. Null when the exercise is not progressed. In all four texts (en, ru, uz, uz_cyrl), including English, express numerical values with Arabic digits, preserving the same values and multiplicities. Each of ru, uz and uz_cyrl contains exactly the digit numbers its own en text contains, no more and no fewer: never add a digit for a quantity the English leaves implicit (for example 'at a time', 'daily', 'each'), and never drop one."
+},
+"change_from_previous_phase": {
+"anyOf": [
+{
+"type": "object",
+"additionalProperties": false,
+"required": [
+"en",
+"ru",
+"uz",
+"uz_cyrl"
+],
+"properties": {
+"en": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"ru": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"uz": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"uz_cyrl": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+}
+}
+},
+{
+"type": "string",
+"enum": [
+""
+]
+}
+],
+"description": "Only when this SAME exercise was already prescribed in an earlier phase: what changes from that phase (dose, intensity, support, range or difficulty), or, when it deliberately stays the same, the patient-specific reason it does. Empty for an exercise new in this phase. In all four texts (en, ru, uz, uz_cyrl), including English, express numerical values with Arabic digits, preserving the same values and multiplicities. Each of ru, uz and uz_cyrl contains exactly the digit numbers its own en text contains, no more and no fewer: never add a digit for a quantity the English leaves implicit (for example 'at a time', 'daily', 'each'), and never drop one."
+},
+"regression": {
+"anyOf": [
+{
+"type": "object",
+"additionalProperties": false,
+"required": [
+"en",
+"ru",
+"uz",
+"uz_cyrl"
+],
+"properties": {
+"en": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"ru": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"uz": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"uz_cyrl": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+}
+}
+},
+{
+"type": "string",
+"enum": [
+""
+]
+},
+{
+"type": "null"
+}
+],
+"description": "How to scale THIS exercise back when it is not tolerated, so the patient reduces it instead of abandoning it. Null when there is nothing to scale back. In all four texts (en, ru, uz, uz_cyrl), including English, express numerical values with Arabic digits, preserving the same values and multiplicities. Each of ru, uz and uz_cyrl contains exactly the digit numbers its own en text contains, no more and no fewer: never add a digit for a quantity the English leaves implicit (for example 'at a time', 'daily', 'each'), and never drop one."
+},
+"contraindications": {
+"anyOf": [
+{
+"type": "object",
+"additionalProperties": false,
+"required": [
+"en",
+"ru",
+"uz",
+"uz_cyrl"
+],
+"properties": {
+"en": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"ru": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"uz": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"uz_cyrl": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+}
+}
+},
+{
+"type": "string",
+"enum": [
+""
+]
+}
+],
+"description": "When this specific exercise must NOT be performed. In all four texts (en, ru, uz, uz_cyrl), including English, express numerical values with Arabic digits, preserving the same values and multiplicities. Each of ru, uz and uz_cyrl contains exactly the digit numbers its own en text contains, no more and no fewer: never add a digit for a quantity the English leaves implicit (for example 'at a time', 'daily', 'each'), and never drop one."
+},
+"precautions": {
+"anyOf": [
+{
+"type": "object",
+"additionalProperties": false,
+"required": [
+"en",
+"ru",
+"uz",
+"uz_cyrl"
+],
+"properties": {
+"en": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"ru": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"uz": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"uz_cyrl": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+}
+}
+},
+{
+"type": "string",
+"enum": [
+""
+]
+},
+{
+"type": "null"
+}
+],
+"description": "Safety cautions WHILE PERFORMING this exercise -- what the patient must watch for and when to stop, addressed to the patient. This becomes the patient's STOP RULES on their daily task card, so write only genuine safety content here; general remarks belong in `notes`. Null when the exercise carries no caution of its own. In all four texts (en, ru, uz, uz_cyrl), including English, express numerical values with Arabic digits, preserving the same values and multiplicities. Each of ru, uz and uz_cyrl contains exactly the digit numbers its own en text contains, no more and no fewer: never add a digit for a quantity the English leaves implicit (for example 'at a time', 'daily', 'each'), and never drop one."
+},
+"exercise_id": {
+"type": [
+"string",
+"null"
+],
+"description": "The registry_id of the offered registry candidate this exercise is. Null only for an exercise no offered candidate fits, and such an exercise is kept only when evidence_pmids cites a supplied evidence passage that supports it."
+},
+"need_id": {
+"type": [
+"string",
+"null"
+],
+"description": "The need_id of the registry_candidates_by_need entry this exercise serves, when candidates were supplied by need; null otherwise."
+},
+"registry_gap_reason": {
+"anyOf": [
+{
+"type": "object",
+"additionalProperties": false,
+"required": [
+"en",
+"ru",
+"uz",
+"uz_cyrl"
+],
+"properties": {
+"en": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"ru": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"uz": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"uz_cyrl": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+}
+}
+},
+{
+"type": "string",
+"enum": [
+""
+]
+},
+{
+"type": "null"
+}
+],
+"description": "ONLY for an exercise with exercise_id null: one sentence in the requested language naming the documented need and why none of the offered registry candidates fits it for this Patient (the closest offered candidate and what it lacks). Null for a registry exercise. In all four texts (en, ru, uz, uz_cyrl), including English, express numerical values with Arabic digits, preserving the same values and multiplicities. Each of ru, uz and uz_cyrl contains exactly the digit numbers its own en text contains, no more and no fewer: never add a digit for a quantity the English leaves implicit (for example 'at a time', 'daily', 'each'), and never drop one."
+},
+"evidence_pmids": {
+"description": "ONLY for an exercise with exercise_id null: the PMIDs of the supplied evidence passages that support this exercise for this Patient. Use only PMIDs supplied in evidence; never invent one. Empty for a registry exercise.",
+"items": {
+"type": "string"
+},
+"type": "array"
+}
+},
+"required": [
+"name",
+"days_per_week",
+"notes"
+],
+"type": "object"
+},
+"type": "array"
+}
+},
+"required": [
+"phase_number",
+"phase_name",
+"duration_days",
+"goal",
+"exercise_prescription",
+"exercises"
+],
+"type": "object"
+},
+"minItems": 0,
+"type": "array"
+},
+"abstention_reason": {
+"anyOf": [
+{
+"type": "object",
+"additionalProperties": false,
+"required": [
+"en",
+"ru",
+"uz",
+"uz_cyrl"
+],
+"properties": {
+"en": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"ru": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"uz": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"uz_cyrl": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+}
+}
+},
+{
+"type": "string",
+"enum": [
+""
+]
+}
+],
+"description": "REQUIRED (non-empty) when verdict is a fail-closed/abstaining value (insufficient_information / contraindicated / evidence_unavailable): one or two sentences, in the output language, telling the doctor exactly what is prevents identifying a clinically meaningful rehabilitation question. Current instability or incomplete evidence alone belongs in the Doctor review, not this abstention reason. Empty for proceed/caution. In all four texts (en, ru, uz, uz_cyrl), including English, express numerical values with Arabic digits, preserving the same values and multiplicities. Each of ru, uz and uz_cyrl contains exactly the digit numbers its own en text contains, no more and no fewer: never add a digit for a quantity the English leaves implicit (for example 'at a time', 'daily', 'each'), and never drop one."
+},
+"medication_schedule": {
+"items": {
+"additionalProperties": false,
+"properties": {
+"medication": {
+"anyOf": [
+{
+"type": "object",
+"additionalProperties": false,
+"required": [
+"en",
+"ru",
+"uz",
+"uz_cyrl"
+],
+"properties": {
+"en": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"ru": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"uz": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"uz_cyrl": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+}
+}
+},
+{
+"type": "string",
+"enum": [
+""
+]
+}
+],
+"description": "The medicine's name IN THE OUTPUT LANGUAGE AND SCRIPT: the spelling of its generic name used in that language (Uzbek Latin spelling in an Uzbek-Latin plan, Cyrillic spelling in a Russian or Uzbek-Cyrillic plan), whatever language the record uses. Never an English name in a non-English plan. A brand name stays exactly as it is written on the pack. In all four texts (en, ru, uz, uz_cyrl), including English, express numerical values with Arabic digits, preserving the same values and multiplicities. Each of ru, uz and uz_cyrl contains exactly the digit numbers its own en text contains, no more and no fewer: never add a digit for a quantity the English leaves implicit (for example 'at a time', 'daily', 'each'), and never drop one."
+},
+"dose": {
+"anyOf": [
+{
+"type": "object",
+"additionalProperties": false,
+"required": [
+"en",
+"ru",
+"uz",
+"uz_cyrl"
+],
+"properties": {
+"en": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"ru": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"uz": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"uz_cyrl": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+}
+}
+},
+{
+"type": "string",
+"enum": [
+""
+]
+}
+],
+"description": "In all four texts (en, ru, uz, uz_cyrl), including English, express numerical values with Arabic digits, preserving the same values and multiplicities. Each of ru, uz and uz_cyrl contains exactly the digit numbers its own en text contains, no more and no fewer: never add a digit for a quantity the English leaves implicit (for example 'at a time', 'daily', 'each'), and never drop one."
+},
+"instructions": {
+"anyOf": [
+{
+"type": "object",
+"additionalProperties": false,
+"required": [
+"en",
+"ru",
+"uz",
+"uz_cyrl"
+],
+"properties": {
+"en": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"ru": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"uz": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"uz_cyrl": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+}
+}
+},
+{
+"type": "string",
+"enum": [
+""
+]
+}
+],
+"description": "Only how the medicine is taken as documented in the provided record: route and technical instructions, its relation to meals or to a time of day, and a documented stop or review point (for example until the surgeon's review); patient-readable, IN THE OUTPUT LANGUAGE AND SCRIPT. Leave this empty when not recorded; do not infer route from drug name, dose or usual formulation. Put any needed clarification in Doctor review. In all four texts (en, ru, uz, uz_cyrl), including English, express numerical values with Arabic digits, preserving the same values and multiplicities. Each of ru, uz and uz_cyrl contains exactly the digit numbers its own en text contains, no more and no fewer: never add a digit for a quantity the English leaves implicit (for example 'at a time', 'daily', 'each'), and never drop one."
+},
+"dose_times": {
+"description": "Only clock times the record documents. An empty array when the record gives a cadence without clock times; never derive times from a frequency label.",
+"items": {
+"description": "24-hour HH:MM clinic-local time (Asia/Tashkent, GMT+5).",
+"pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$",
+"type": "string"
+},
+"minItems": 0,
+"type": "array"
+},
+"dose_periods": {
+"description": "Only when the record states times of day for this medicine without clock times: those times of day. Empty when it states clock times (dose_times) or none.",
+"items": {
+"enum": [
+"morning",
+"midday",
+"evening",
+"bedtime"
+],
+"type": "string"
+},
+"maxItems": 4,
+"minItems": 0,
+"type": "array"
+},
+"doses_per_day": {
+"maximum": 12,
+"minimum": 1,
+"type": [
+"integer",
+"null"
+],
+"description": "How many doses per day the record states for this medicine. NULL when the record does not state a daily count; never derived from the label."
+},
+"interval_days": {
+"maximum": 366,
+"minimum": 1,
+"type": [
+"integer",
+"null"
+],
+"description": "The record's dosing interval in days: 1 for every day, 2 for every other day, and so on. NULL when the record states weekdays, an as-needed use or no interval."
+},
+"weekdays": {
+"description": "The weekdays the record names for this medicine, as ISO weekday numbers (Monday is 1, Sunday is 7). Empty when the record names no weekday.",
+"items": {
+"maximum": 7,
+"minimum": 1,
+"type": "integer"
+},
+"maxItems": 7,
+"type": "array"
+},
+"as_needed": {
+"description": "true only when the record states the medicine is taken as needed.",
+"type": "boolean"
+},
+"max_doses_per_day": {
+"maximum": 24,
+"minimum": 1,
+"type": [
+"integer",
+"null"
+],
+"description": "The most doses in one day the record allows for this medicine (an as-needed limit such as 'up to 3 times daily', or a stated daily maximum). NULL when the record states no maximum; never derived from the usual dose."
+},
+"course_days": {
+"maximum": 3650,
+"minimum": 1,
+"type": [
+"integer",
+"null"
+],
+"description": "The course length in days the record states. NULL when the record states no exact length or an ongoing course."
+},
+"open_course": {
+"description": "true only when the record states the course is ongoing with no end.",
+"type": "boolean"
+},
+"notes": {
+"anyOf": [
+{
+"type": "object",
+"additionalProperties": false,
+"required": [
+"en",
+"ru",
+"uz",
+"uz_cyrl"
+],
+"properties": {
+"en": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"ru": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"uz": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"uz_cyrl": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+}
+}
+},
+{
+"type": "string",
+"enum": [
+""
+]
+}
+],
+"description": "Evidence-grounded, patient-applicable clinician instruction from the record or RETRIEVED_EVIDENCE, in the output language. Never invent a hold rule, monitoring threshold, or food/timing instruction. Empty string is required when no supported instruction applies. In all four texts (en, ru, uz, uz_cyrl), including English, express numerical values with Arabic digits, preserving the same values and multiplicities. Each of ru, uz and uz_cyrl contains exactly the digit numbers its own en text contains, no more and no fewer: never add a digit for a quantity the English leaves implicit (for example 'at a time', 'daily', 'each'), and never drop one."
+},
+"evidence_pmids": {
+"description": "ONLY when RETRIEVED_EVIDENCE is provided in the user message: the exact PMIDs from RETRIEVED_EVIDENCE that support recommending this medication. Use ONLY PMIDs listed there; never invent a PMID. Omit/empty when no evidence was provided. Never expose PMIDs in patient-facing text \u2014 they belong only here.",
+"items": {
+"type": "string"
+},
+"type": "array"
+}
+},
+"required": [
+"medication",
+"dose",
+"instructions",
+"dose_times",
+"notes"
+],
+"type": "object"
+},
+"type": "array"
+},
+"drug_interactions": {
+"items": {
+"additionalProperties": false,
+"properties": {
+"title": {
+"anyOf": [
+{
+"type": "object",
+"additionalProperties": false,
+"required": [
+"en",
+"ru",
+"uz",
+"uz_cyrl"
+],
+"properties": {
+"en": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"ru": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"uz": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"uz_cyrl": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+}
+}
+},
+{
+"type": "string",
+"enum": [
+""
+]
+}
+],
+"description": "In all four texts (en, ru, uz, uz_cyrl), including English, express numerical values with Arabic digits, preserving the same values and multiplicities. Each of ru, uz and uz_cyrl contains exactly the digit numbers its own en text contains, no more and no fewer: never add a digit for a quantity the English leaves implicit (for example 'at a time', 'daily', 'each'), and never drop one."
+},
+"description": {
+"anyOf": [
+{
+"type": "object",
+"additionalProperties": false,
+"required": [
+"en",
+"ru",
+"uz",
+"uz_cyrl"
+],
+"properties": {
+"en": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"ru": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"uz": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"uz_cyrl": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+}
+}
+},
+{
+"type": "string",
+"enum": [
+""
+]
+}
+],
+"description": "In all four texts (en, ru, uz, uz_cyrl), including English, express numerical values with Arabic digits, preserving the same values and multiplicities. Each of ru, uz and uz_cyrl contains exactly the digit numbers its own en text contains, no more and no fewer: never add a digit for a quantity the English leaves implicit (for example 'at a time', 'daily', 'each'), and never drop one."
+},
+"severity": {
+"enum": [
+"Caution",
+"OK",
+"Block"
+],
+"type": "string"
+},
+"medicine_refs": {
+"description": "Two exact source-literal endpoints: source_id, own accepted/assessment patient_fact_id, source_name_as_written. For same-response single_llm use these references; never guess future server IDs. Patient fact refs must also be cited in patient_fact_ids.",
+"items": {
+"additionalProperties": false,
+"properties": {
+"patient_fact_id": {
+"minLength": 1,
+"type": "string"
+},
+"source_id": {
+"minLength": 1,
+"type": "string"
+},
+"source_name_as_written": {
+"maxLength": 160,
+"minLength": 1,
+"type": "string"
+}
+},
+"required": [
+"patient_fact_id",
+"source_id",
+"source_name_as_written"
+],
+"type": "object"
+},
+"maxItems": 2,
+"type": "array"
+},
+"medicine_ids": {
+"description": "Exactly two distinct source-admitted medicine_identity endpoints for a binary interaction; empty only for an unresolved/historical claim. Never infer endpoints from a grouped fact.",
+"items": {
+"type": "string"
+},
+"maxItems": 2,
+"type": "array"
+},
+"patient_fact_ids": {
+"description": "The accepted fact ids of the patient's current medicines this interaction concerns: every interacting medicine, by the fact that records it. Never a medicine the record does not name.",
+"items": {
+"type": "string"
+},
+"type": "array"
+},
+"evidence_ids": {
+"description": "The ids of the RETRIEVED_EVIDENCE passages (regulatory label sections or articles) that state this interaction. Use only ids listed there; never invent one.",
+"items": {
+"type": "string"
+},
+"type": "array"
+}
+},
+"required": [
+"title",
+"description",
+"severity"
+],
+"type": "object"
+},
+"type": "array"
+},
+"diet_plan": {
+"additionalProperties": false,
+"properties": {
+"tailored_for": {
+"items": {
+"anyOf": [
+{
+"type": "object",
+"additionalProperties": false,
+"required": [
+"en",
+"ru",
+"uz",
+"uz_cyrl"
+],
+"properties": {
+"en": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"ru": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"uz": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"uz_cyrl": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+}
+}
+},
+{
+"type": "string",
+"enum": [
+""
+]
+}
+],
+"description": "A condition or care need of this patient that the diet addresses, written in words. Never an identifier: the statement at this item's path cites the fact it rests on. In all four texts (en, ru, uz, uz_cyrl), including English, express numerical values with Arabic digits, preserving the same values and multiplicities. Each of ru, uz and uz_cyrl contains exactly the digit numbers its own en text contains, no more and no fewer: never add a digit for a quantity the English leaves implicit (for example 'at a time', 'daily', 'each'), and never drop one."
+},
+"type": "array"
+},
+"recommended_foods": {
+"items": {
+"additionalProperties": false,
+"properties": {
+"category": {
+"anyOf": [
+{
+"type": "object",
+"additionalProperties": false,
+"required": [
+"en",
+"ru",
+"uz",
+"uz_cyrl"
+],
+"properties": {
+"en": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"ru": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"uz": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"uz_cyrl": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+}
+}
+},
+{
+"type": "string",
+"enum": [
+""
+]
+}
+],
+"description": "In all four texts (en, ru, uz, uz_cyrl), including English, express numerical values with Arabic digits, preserving the same values and multiplicities. Each of ru, uz and uz_cyrl contains exactly the digit numbers its own en text contains, no more and no fewer: never add a digit for a quantity the English leaves implicit (for example 'at a time', 'daily', 'each'), and never drop one."
+},
+"examples": {
+"anyOf": [
+{
+"type": "object",
+"additionalProperties": false,
+"required": [
+"en",
+"ru",
+"uz",
+"uz_cyrl"
+],
+"properties": {
+"en": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"ru": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"uz": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"uz_cyrl": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+}
+}
+},
+{
+"type": "string",
+"enum": [
+""
+]
+}
+],
+"description": "In all four texts (en, ru, uz, uz_cyrl), including English, express numerical values with Arabic digits, preserving the same values and multiplicities. Each of ru, uz and uz_cyrl contains exactly the digit numbers its own en text contains, no more and no fewer: never add a digit for a quantity the English leaves implicit (for example 'at a time', 'daily', 'each'), and never drop one."
+},
+"purpose": {
+"anyOf": [
+{
+"type": "object",
+"additionalProperties": false,
+"required": [
+"en",
+"ru",
+"uz",
+"uz_cyrl"
+],
+"properties": {
+"en": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"ru": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"uz": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"uz_cyrl": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+}
+}
+},
+{
+"type": "string",
+"enum": [
+""
+]
+}
+],
+"description": "In all four texts (en, ru, uz, uz_cyrl), including English, express numerical values with Arabic digits, preserving the same values and multiplicities. Each of ru, uz and uz_cyrl contains exactly the digit numbers its own en text contains, no more and no fewer: never add a digit for a quantity the English leaves implicit (for example 'at a time', 'daily', 'each'), and never drop one."
+}
+},
+"required": [
+"category",
+"examples",
+"purpose"
+],
+"type": "object"
+},
+"type": "array"
+},
+"foods_to_avoid": {
+"items": {
+"additionalProperties": false,
+"properties": {
+"category": {
+"anyOf": [
+{
+"type": "object",
+"additionalProperties": false,
+"required": [
+"en",
+"ru",
+"uz",
+"uz_cyrl"
+],
+"properties": {
+"en": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"ru": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"uz": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"uz_cyrl": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+}
+}
+},
+{
+"type": "string",
+"enum": [
+""
+]
+}
+],
+"description": "In all four texts (en, ru, uz, uz_cyrl), including English, express numerical values with Arabic digits, preserving the same values and multiplicities. Each of ru, uz and uz_cyrl contains exactly the digit numbers its own en text contains, no more and no fewer: never add a digit for a quantity the English leaves implicit (for example 'at a time', 'daily', 'each'), and never drop one."
+},
+"reason": {
+"anyOf": [
+{
+"type": "object",
+"additionalProperties": false,
+"required": [
+"en",
+"ru",
+"uz",
+"uz_cyrl"
+],
+"properties": {
+"en": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"ru": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"uz": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"uz_cyrl": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+}
+}
+},
+{
+"type": "string",
+"enum": [
+""
+]
+}
+],
+"description": "In all four texts (en, ru, uz, uz_cyrl), including English, express numerical values with Arabic digits, preserving the same values and multiplicities. Each of ru, uz and uz_cyrl contains exactly the digit numbers its own en text contains, no more and no fewer: never add a digit for a quantity the English leaves implicit (for example 'at a time', 'daily', 'each'), and never drop one."
+}
+},
+"required": [
+"category",
+"reason"
+],
+"type": "object"
+},
+"type": "array"
+},
+"supplements": {
+"items": {
+"additionalProperties": false,
+"properties": {
+"name": {
+"anyOf": [
+{
+"type": "object",
+"additionalProperties": false,
+"required": [
+"en",
+"ru",
+"uz",
+"uz_cyrl"
+],
+"properties": {
+"en": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"ru": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"uz": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"uz_cyrl": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+}
+}
+},
+{
+"type": "string",
+"enum": [
+""
+]
+}
+],
+"description": "In all four texts (en, ru, uz, uz_cyrl), including English, express numerical values with Arabic digits, preserving the same values and multiplicities. Each of ru, uz and uz_cyrl contains exactly the digit numbers its own en text contains, no more and no fewer: never add a digit for a quantity the English leaves implicit (for example 'at a time', 'daily', 'each'), and never drop one."
+},
+"reason": {
+"anyOf": [
+{
+"type": "object",
+"additionalProperties": false,
+"required": [
+"en",
+"ru",
+"uz",
+"uz_cyrl"
+],
+"properties": {
+"en": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"ru": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"uz": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"uz_cyrl": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+}
+}
+},
+{
+"type": "string",
+"enum": [
+""
+]
+}
+],
+"description": "In all four texts (en, ru, uz, uz_cyrl), including English, express numerical values with Arabic digits, preserving the same values and multiplicities. Each of ru, uz and uz_cyrl contains exactly the digit numbers its own en text contains, no more and no fewer: never add a digit for a quantity the English leaves implicit (for example 'at a time', 'daily', 'each'), and never drop one."
+},
+"frequency": {
+"anyOf": [
+{
+"type": "object",
+"additionalProperties": false,
+"required": [
+"en",
+"ru",
+"uz",
+"uz_cyrl"
+],
+"properties": {
+"en": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"ru": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"uz": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"uz_cyrl": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+}
+}
+},
+{
+"type": "string",
+"enum": [
+""
+]
+}
+],
+"description": "In all four texts (en, ru, uz, uz_cyrl), including English, express numerical values with Arabic digits, preserving the same values and multiplicities. Each of ru, uz and uz_cyrl contains exactly the digit numbers its own en text contains, no more and no fewer: never add a digit for a quantity the English leaves implicit (for example 'at a time', 'daily', 'each'), and never drop one."
+},
+"duration": {
+"anyOf": [
+{
+"type": "object",
+"additionalProperties": false,
+"required": [
+"en",
+"ru",
+"uz",
+"uz_cyrl"
+],
+"properties": {
+"en": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"ru": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"uz": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"uz_cyrl": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+}
+}
+},
+{
+"type": "string",
+"enum": [
+""
+]
+}
+],
+"description": "In all four texts (en, ru, uz, uz_cyrl), including English, express numerical values with Arabic digits, preserving the same values and multiplicities. Each of ru, uz and uz_cyrl contains exactly the digit numbers its own en text contains, no more and no fewer: never add a digit for a quantity the English leaves implicit (for example 'at a time', 'daily', 'each'), and never drop one."
+},
+"evidence_pmids": {
+"description": "ONLY when RETRIEVED_EVIDENCE is provided in the user message: the exact PMIDs from RETRIEVED_EVIDENCE that support recommending this supplement. Use ONLY PMIDs listed there; never invent a PMID. Omit/empty when no evidence was provided. Never expose PMIDs in patient-facing text \u2014 they belong only here.",
+"items": {
+"type": "string"
+},
+"type": "array"
+}
+},
+"required": [
+"name",
+"reason",
+"frequency",
+"duration"
+],
+"type": "object"
+},
+"type": "array"
+},
+"additional_recommendations": {
+"items": {
+"anyOf": [
+{
+"type": "object",
+"additionalProperties": false,
+"required": [
+"en",
+"ru",
+"uz",
+"uz_cyrl"
+],
+"properties": {
+"en": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"ru": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"uz": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"uz_cyrl": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+}
+}
+},
+{
+"type": "string",
+"enum": [
+""
+]
+}
+],
+"description": "In all four texts (en, ru, uz, uz_cyrl), including English, express numerical values with Arabic digits, preserving the same values and multiplicities. Each of ru, uz and uz_cyrl contains exactly the digit numbers its own en text contains, no more and no fewer: never add a digit for a quantity the English leaves implicit (for example 'at a time', 'daily', 'each'), and never drop one."
+},
+"type": "array"
+}
+},
+"required": [
+"tailored_for",
+"recommended_foods",
+"foods_to_avoid",
+"supplements",
+"additional_recommendations"
+],
+"type": "object"
+},
+"safety_alerts": {
+"items": {
+"additionalProperties": false,
+"properties": {
+"alert": {
+"anyOf": [
+{
+"type": "object",
+"additionalProperties": false,
+"required": [
+"en",
+"ru",
+"uz",
+"uz_cyrl"
+],
+"properties": {
+"en": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"ru": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"uz": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"uz_cyrl": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+}
+}
+},
+{
+"type": "string",
+"enum": [
+""
+]
+}
+],
+"description": "In all four texts (en, ru, uz, uz_cyrl), including English, express numerical values with Arabic digits, preserving the same values and multiplicities. Each of ru, uz and uz_cyrl contains exactly the digit numbers its own en text contains, no more and no fewer: never add a digit for a quantity the English leaves implicit (for example 'at a time', 'daily', 'each'), and never drop one."
+},
+"detail": {
+"anyOf": [
+{
+"type": "object",
+"additionalProperties": false,
+"required": [
+"en",
+"ru",
+"uz",
+"uz_cyrl"
+],
+"properties": {
+"en": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"ru": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"uz": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"uz_cyrl": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+}
+}
+},
+{
+"type": "string",
+"enum": [
+""
+]
+}
+],
+"description": "In all four texts (en, ru, uz, uz_cyrl), including English, express numerical values with Arabic digits, preserving the same values and multiplicities. Each of ru, uz and uz_cyrl contains exactly the digit numbers its own en text contains, no more and no fewer: never add a digit for a quantity the English leaves implicit (for example 'at a time', 'daily', 'each'), and never drop one."
+},
+"binds_every_exercise": {
+"description": "True only for the alert that states one of case_restrictions, addressed to the Patient: it is shown with every exercise of the plan. False for every other alert.",
+"type": "boolean"
+},
+"case_restriction_id": {
+"type": [
+"string",
+"null"
+],
+"description": "The restriction_id of the case restriction this alert states, exactly as written there; null when the alert states no case restriction."
+},
+"acute_rule_id": {
+"type": [
+"string",
+"null"
+],
+"description": "The rule_id of the acute finding of the assessment this alert states, exactly as written there; null when the alert states no acute finding."
+}
+},
+"required": [
+"alert",
+"detail"
+],
+"type": "object"
+},
+"type": "array",
+"minItems": 1,
+"description": "REQUIRED, at least one. Patient-specific safety alerts the rehabilitation team must act on, each taken from this patient's record or a cited source."
+},
+"reassessment": {
+"type": "array",
+"items": {
+"anyOf": [
+{
+"type": "object",
+"additionalProperties": false,
+"required": [
+"en",
+"ru",
+"uz",
+"uz_cyrl"
+],
+"properties": {
+"en": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"ru": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"uz": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"uz_cyrl": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+}
+}
+},
+{
+"type": "string",
+"enum": [
+""
+]
+}
+],
+"description": "In all four texts (en, ru, uz, uz_cyrl), including English, express numerical values with Arabic digits, preserving the same values and multiplicities. Each of ru, uz and uz_cyrl contains exactly the digit numbers its own en text contains, no more and no fewer: never add a digit for a quantity the English leaves implicit (for example 'at a time', 'daily', 'each'), and never drop one."
+}
+},
+"untranslated_terms": {
+"type": "array",
+"items": {
+"type": "string",
+"minLength": 2,
+"maxLength": 80
+},
+"description": "Every proper name you deliberately left in its original form: published guideline titles, standardized instrument names, brand names, device names. Copy each exactly as it appears in the plan. Not a place for ordinary words."
+},
+"uncertainty": {
+"type": "array",
+"items": {
+"anyOf": [
+{
+"type": "object",
+"additionalProperties": false,
+"required": [
+"en",
+"ru",
+"uz",
+"uz_cyrl"
+],
+"properties": {
+"en": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"ru": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"uz": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"uz_cyrl": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+}
+}
+},
+{
+"type": "string",
+"enum": [
+""
+]
+}
+],
+"description": "In all four texts (en, ru, uz, uz_cyrl), including English, express numerical values with Arabic digits, preserving the same values and multiplicities. Each of ru, uz and uz_cyrl contains exactly the digit numbers its own en text contains, no more and no fewer: never add a digit for a quantity the English leaves implicit (for example 'at a time', 'daily', 'each'), and never drop one."
+}
+},
+"omitted_sections": {
+"type": "array",
+"items": {
+"type": "object",
+"additionalProperties": false,
+"required": [
+"section",
+"reason"
+],
+"properties": {
+"section": {
+"type": "object",
+"additionalProperties": false,
+"required": [
+"en",
+"ru",
+"uz",
+"uz_cyrl"
+],
+"properties": {
+"en": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"ru": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"uz": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"uz_cyrl": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+}
+},
+"description": "In all four texts (en, ru, uz, uz_cyrl), including English, express numerical values with Arabic digits, preserving the same values and multiplicities. Each of ru, uz and uz_cyrl contains exactly the digit numbers its own en text contains, no more and no fewer: never add a digit for a quantity the English leaves implicit (for example 'at a time', 'daily', 'each'), and never drop one."
+},
+"reason": {
+"type": "object",
+"additionalProperties": false,
+"required": [
+"en",
+"ru",
+"uz",
+"uz_cyrl"
+],
+"properties": {
+"en": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"ru": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"uz": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"uz_cyrl": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+}
+},
+"description": "In all four texts (en, ru, uz, uz_cyrl), including English, express numerical values with Arabic digits, preserving the same values and multiplicities. Each of ru, uz and uz_cyrl contains exactly the digit numbers its own en text contains, no more and no fewer: never add a digit for a quantity the English leaves implicit (for example 'at a time', 'daily', 'each'), and never drop one."
+},
+"section_keys": {
+"type": "array",
+"items": {
+"type": "string",
+"enum": [
+"abstention_reason",
+"actions",
+"decision",
+"diet_plan",
+"drug_interactions",
+"goals",
+"medication_schedule",
+"phases",
+"plan_metadata",
+"reassessment",
+"safety_alerts",
+"uncertainty",
+"verdict"
+]
+},
+"description": "Untranslated schema keys of the plan sections this omission explains."
+},
+"fact_ids": {
+"type": "array",
+"items": {
+"type": "string"
+},
+"description": "The accepted patient fact ids this omission leaves out of the plan, e.g. every current medicine not placed in medication_schedule. Empty when it names none."
+}
+}
+}
+},
+"goals": {
+"items": {
+"additionalProperties": false,
+"properties": {
+"text": {
+"type": "object",
+"additionalProperties": false,
+"required": [
+"en",
+"ru",
+"uz",
+"uz_cyrl"
+],
+"properties": {
+"en": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S",
+"maxLength": 500
+},
+"ru": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"uz": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"uz_cyrl": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+}
+},
+"description": "In all four texts (en, ru, uz, uz_cyrl), including English, express numerical values with Arabic digits, preserving the same values and multiplicities. Each of ru, uz and uz_cyrl contains exactly the digit numbers its own en text contains, no more and no fewer: never add a digit for a quantity the English leaves implicit (for example 'at a time', 'daily', 'each'), and never drop one."
+},
+"kind": {
+"enum": [
+"primary",
+"functional",
+"outcome"
+],
+"type": "string"
+},
+"measure": {
+"anyOf": [
+{
+"type": "object",
+"additionalProperties": false,
+"required": [
+"en",
+"ru",
+"uz",
+"uz_cyrl"
+],
+"properties": {
+"en": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S",
+"maxLength": 300
+},
+"ru": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"uz": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"uz_cyrl": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+}
+}
+},
+{
+"type": "string",
+"enum": [
+""
+]
+}
+],
+"description": "In all four texts (en, ru, uz, uz_cyrl), including English, express numerical values with Arabic digits, preserving the same values and multiplicities. Each of ru, uz and uz_cyrl contains exactly the digit numbers its own en text contains, no more and no fewer: never add a digit for a quantity the English leaves implicit (for example 'at a time', 'daily', 'each'), and never drop one."
+},
+"phase_number": {
+"minimum": 1,
+"type": [
+"integer",
+"null"
+]
+}
+},
+"required": [
+"text"
+],
+"type": "object"
+},
+"type": "array"
+}
+},
+"required": [
+"verdict",
+"plan_metadata",
+"phases",
+"medication_schedule",
+"drug_interactions",
+"diet_plan",
+"safety_alerts"
+],
+"type": "object"
+},
+"statements": {
+"type": "array",
+"minItems": 1,
+"items": {
+"type": "object",
+"additionalProperties": false,
+"required": [
+"claim_path",
+"text",
+"provenance",
+"support_state"
+],
+"properties": {
+"claim_path": {
+"type": "string",
+"minLength": 1,
+"description": "The plan path this statement supports, in EXACTLY this form: dotted, zero-based, no 'plan.' prefix, no brackets. Examples: 'phases.0.exercises.2' (an exercise), 'phases.1.goal', 'medication_schedule.3', 'safety_alerts.0', 'drug_interactions.1'. A statement about an item of a list section names that item's index ('safety_alerts.2', 'reassessment.1'), never the bare list name. A statement about the case as a whole uses 'statements.<n>'."
+},
+"text": {
+"anyOf": [
+{
+"type": "string",
+"minLength": 1
+},
+{
+"type": "null"
+}
+],
+"description": "Null references the exact existing canonical plan value at claim_path. Independent reasoning and case statements require explicit text."
+},
+"provenance": {
+"anyOf": [
+{
+"type": "object",
+"additionalProperties": false,
+"required": [
+"channel"
+],
+"properties": {
+"channel": {
+"type": "string",
+"enum": [
+"GENERAL_EVIDENCE"
+]
+},
+"evidence_id": {
+"type": "string"
+},
+"pmid": {
+"type": "string"
+}
+}
+},
+{
+"type": "object",
+"additionalProperties": false,
+"required": [
+"channel"
+],
+"properties": {
+"channel": {
+"type": "string",
+"enum": [
+"PATIENT_FACT"
+]
+},
+"patient_fact_id": {
+"type": "string"
+}
+}
+},
+{
+"type": "object",
+"additionalProperties": false,
+"required": [
+"channel"
+],
+"properties": {
+"channel": {
+"type": "string",
+"enum": [
+"CLINICIAN_FACT"
+]
+},
+"clinician_fact_id": {
+"type": "string"
+}
+}
+},
+{
+"type": "object",
+"additionalProperties": false,
+"required": [
+"channel"
+],
+"properties": {
+"channel": {
+"type": "string",
+"enum": [
+"REGISTRY"
+]
+},
+"registry_id": {
+"type": "string"
+}
+}
+},
+{
+"type": "object",
+"additionalProperties": false,
+"required": [
+"channel"
+],
+"properties": {
+"channel": {
+"type": "string",
+"enum": [
+"DERIVED_STRUCTURE"
+]
+},
+"derivation_rule_id": {
+"type": "string"
+}
+}
+}
+]
+},
+"support_state": {
+"type": "string",
+"enum": [
+"SUPPORTED",
+"UNSUPPORTED"
+]
+},
+"missing_support": {
+"type": "array",
+"items": {
+"anyOf": [
+{
+"type": "object",
+"additionalProperties": false,
+"required": [
+"en",
+"ru",
+"uz",
+"uz_cyrl"
+],
+"properties": {
+"en": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"ru": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"uz": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"uz_cyrl": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+}
+}
+},
+{
+"type": "string",
+"enum": [
+""
+]
+}
+],
+"description": "In all four texts (en, ru, uz, uz_cyrl), including English, express numerical values with Arabic digits, preserving the same values and multiplicities. Each of ru, uz and uz_cyrl contains exactly the digit numbers its own en text contains, no more and no fewer: never add a digit for a quantity the English leaves implicit (for example 'at a time', 'daily', 'each'), and never drop one."
+}
+},
+"clarification_request": {
+"anyOf": [
+{
+"type": "object",
+"additionalProperties": false,
+"required": [
+"en",
+"ru",
+"uz",
+"uz_cyrl"
+],
+"properties": {
+"en": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"ru": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"uz": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"uz_cyrl": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+}
+}
+},
+{
+"type": "string",
+"enum": [
+""
+]
+}
+],
+"description": "In all four texts (en, ru, uz, uz_cyrl), including English, express numerical values with Arabic digits, preserving the same values and multiplicities. Each of ru, uz and uz_cyrl contains exactly the digit numbers its own en text contains, no more and no fewer: never add a digit for a quantity the English leaves implicit (for example 'at a time', 'daily', 'each'), and never drop one."
+}
+}
+}
+},
+"localized_disclosures": {
+"type": "array",
+"items": {
+"type": "object",
+"additionalProperties": false,
+"required": [
+"disclosure_id",
+"text"
+],
+"properties": {
+"disclosure_id": {
+"type": "string",
+"minLength": 1
+},
+"text": {
+"type": "object",
+"additionalProperties": false,
+"required": [
+"en",
+"ru",
+"uz",
+"uz_cyrl"
+],
+"properties": {
+"en": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"ru": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"uz": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"uz_cyrl": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+}
+},
+"description": "In all four texts (en, ru, uz, uz_cyrl), including English, express numerical values with Arabic digits, preserving the same values and multiplicities. Each of ru, uz and uz_cyrl contains exactly the digit numbers its own en text contains, no more and no fewer: never add a digit for a quantity the English leaves implicit (for example 'at a time', 'daily', 'each'), and never drop one."
+}
+}
+}
+}
+}
+},
+"review_presentations": {
+"type": "array",
+"items": {
+"type": "object",
+"additionalProperties": false,
+"required": [
+"source_kind",
+"source_path",
+"text"
+],
+"properties": {
+"source_kind": {
+"type": "string",
+"enum": [
+"assessment_missing_fact",
+"assessment_conflict",
+"assessment_safety_review"
+]
+},
+"source_path": {
+"type": "string",
+"minLength": 1
+},
+"text": {
+"type": "object",
+"additionalProperties": false,
+"required": [
+"en",
+"ru",
+"uz",
+"uz_cyrl"
+],
+"properties": {
+"en": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"ru": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"uz": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+},
+"uz_cyrl": {
+"type": "string",
+"minLength": 1,
+"pattern": "\\S"
+}
+},
+"description": "In all four texts (en, ru, uz, uz_cyrl), including English, express numerical values with Arabic digits, preserving the same values and multiplicities. Each of ru, uz and uz_cyrl contains exactly the digit numbers its own en text contains, no more and no fewer: never add a digit for a quantity the English leaves implicit (for example 'at a time', 'daily', 'each'), and never drop one."
+}
+}
+}
+}
+}
+}

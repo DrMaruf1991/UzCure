@@ -1,0 +1,229 @@
+{
+ "rows": 8259,
+ "rows_changed": 458,
+ "codes_removed": [
+  [
+   "icu_acquired_weakness",
+   128
+  ],
+  [
+   "amyotrophic_lateral_sclerosis",
+   91
+  ],
+  [
+   "interstitial_lung_disease",
+   58
+  ],
+  [
+   "fracture_unspecified",
+   49
+  ],
+  [
+   "systemic_lupus_erythematosus",
+   41
+  ],
+  [
+   "peripheral_neuropathy",
+   25
+  ],
+  [
+   "spinal_cord_injury",
+   19
+  ],
+  [
+   "vestibular_hypofunction",
+   18
+  ],
+  [
+   "burn_injury",
+   15
+  ],
+  [
+   "cognitive_impairment",
+   12
+  ],
+  [
+   "balance_impairment",
+   11
+  ],
+  [
+   "adolescent_idiopathic_scoliosis",
+   7
+  ],
+  [
+   "frailty",
+   6
+  ],
+  [
+   "femoroacetabular_impingement",
+   4
+  ],
+  [
+   "lumbar_disc_herniation",
+   3
+  ],
+  [
+   "adl_deficit",
+   2
+  ],
+  [
+   "total_hip_arthroplasty",
+   2
+  ],
+  [
+   "achilles_tendinopathy",
+   1
+  ],
+  [
+   "low_back_pain",
+   1
+  ],
+  [
+   "muscular_dystrophy",
+   1
+  ],
+  [
+   "thoracic_back_pain",
+   1
+  ],
+  [
+   "stroke",
+   1
+  ]
+ ],
+ "codes_added": [
+  [
+   "cerebral_palsy",
+   31
+  ],
+  [
+   "dementia",
+   23
+  ],
+  [
+   "cognitive_impairment",
+   16
+  ],
+  [
+   "osteoarthritis_unspecified",
+   8
+  ],
+  [
+   "cervical_radiculopathy",
+   5
+  ],
+  [
+   "achilles_tendinopathy",
+   5
+  ],
+  [
+   "lumbar_radiculopathy",
+   4
+  ],
+  [
+   "hand_intrinsic_tightness",
+   4
+  ],
+  [
+   "thoracic_back_pain",
+   4
+  ],
+  [
+   "muscular_dystrophy",
+   4
+  ],
+  [
+   "adl_deficit",
+   2
+  ],
+  [
+   "coronary_artery_bypass_grafting",
+   2
+  ],
+  [
+   "copd",
+   2
+  ],
+  [
+   "balance_impairment",
+   1
+  ],
+  [
+   "fall_risk",
+   1
+  ],
+  [
+   "peripheral_neuropathy",
+   1
+  ],
+  [
+   "lumbar_disc_herniation",
+   1
+  ],
+  [
+   "adhesive_capsulitis",
+   1
+  ],
+  [
+   "preterm_infant",
+   1
+  ],
+  [
+   "gait_instability",
+   1
+  ],
+  [
+   "acl_injury",
+   1
+  ],
+  [
+   "obesity",
+   1
+  ],
+  [
+   "rheumatoid_arthritis",
+   1
+  ],
+  [
+   "developmental_coordination_disorder",
+   1
+  ],
+  [
+   "chronic_pain",
+   1
+  ],
+  [
+   "diastasis_recti",
+   1
+  ]
+ ],
+ "rows_with_zero_codes_after_fix": 0,
+ "examples": [
+  "AMP_UPPER_LIMB_PROSTH_CONTROL_004: -['fracture_unspecified'] +[]",
+  "BAL_SENSORY_INTEGRATION_FOAM_003: -['balance_impairment'] +[]",
+  "COGNREHA_013: -['systemic_lupus_erythematosus'] +[]",
+  "COG_SPACED_RETRIEVAL_MEM_002: -['interstitial_lung_disease'] +['cognitive_impairment']",
+  "HAND_CTS_TENDON_MEDIAN_GLIDE_001: -['amyotrophic_lateral_sclerosis', 'spinal_cord_injury'] +[]",
+  "ICUPICS_001: -['peripheral_neuropathy'] +[]",
+  "ICUPICS_002: -['peripheral_neuropathy'] +[]",
+  "ICUPICS_003: -['peripheral_neuropathy'] +[]",
+  "ICUPICS_004: -['peripheral_neuropathy'] +[]",
+  "ICUPICS_005: -['peripheral_neuropathy'] +[]",
+  "ICUPICS_006: -['peripheral_neuropathy'] +[]",
+  "ICUPICS_007: -['peripheral_neuropathy'] +[]",
+  "ICUPICS_008: -['peripheral_neuropathy'] +[]",
+  "ICUPICS_009: -['peripheral_neuropathy'] +[]",
+  "ICUPICS_010: -['peripheral_neuropathy'] +[]",
+  "ICUPICS_011: -['peripheral_neuropathy'] +[]",
+  "ICUPICS_012: -['peripheral_neuropathy'] +[]",
+  "ICUPICS_013: -['peripheral_neuropathy'] +[]",
+  "ICUPICS_014: -['peripheral_neuropathy'] +[]",
+  "ICUPICS_015: -['peripheral_neuropathy'] +[]",
+  "ICUPICS_016: -['peripheral_neuropathy'] +[]",
+  "ICUPICS_017: -['peripheral_neuropathy'] +[]",
+  "ICUPICS_018: -['peripheral_neuropathy'] +[]",
+  "ICUPICS_019: -['peripheral_neuropathy'] +[]",
+  "ICUPICS_020: -['peripheral_neuropathy'] +[]"
+ ],
+ "note": "name-blob second pass uses an f-string, so this harness exercises the applicable_conditions path (the path producing all 633 substring hits)."
+}

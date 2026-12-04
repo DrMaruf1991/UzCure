@@ -1,0 +1,26 @@
+meta {
+  name: Health
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/health
+  body: none
+  auth: none
+}
+
+headers {
+  X-Internal-Probe: {{internalProbe}}
+}
+
+docs {
+  # Health
+
+  `GET /health`
+
+  Service identity. With the internal probe header it also returns `commit_sha`, which is the only reliable way to tell WHICH build answered you -- the old container keeps serving for a minute or two after a deploy.
+
+  Not in the OpenAPI schema (`include_in_schema=False`) and not in the mobile contract -- these are operational probes, not app endpoints.
+
+}

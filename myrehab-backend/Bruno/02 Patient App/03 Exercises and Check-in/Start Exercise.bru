@@ -1,0 +1,60 @@
+meta {
+  name: Start Exercise
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{baseUrl}}/api/patient/exercises/{{taskId}}/start
+  body: json
+  auth: bearer
+}
+
+params:path {
+  task_id: {{taskId}}
+}
+
+auth:bearer {
+  token: {{patientAccessToken}}
+}
+
+body:json {
+  {
+    "pain_level_before": 1
+  }
+}
+
+docs {
+  # Start Exercise
+
+  `POST /api/patient/exercises/{task_id}/start`
+
+  Mark an exercise task as started.
+
+  `complete_exercise` is refused with 409 until this has run: the execution
+  gate added in 76a8da2a requires `started_at`, and the web path got its
+  paired `/start` in that same commit while this one did not.
+
+  The clinic-scoped lookup mirrors `complete_exercise` rather than leaning on
+  `start_task`'s own guard: that guard filters on `patient_id` alone, so a task
+  carrying another clinic's `clinic_id` would fail later on the plan check and
+  answer 409 where its sibling route answers 404.
+
+  | | |
+  |---|---|
+  | App | `patient` |
+  | Role required | `patient` |
+  | Auth | Bearer `{{patientAccessToken}}` |
+  | Route group | `patient_write` |
+  | Rollout | `disabled` - reviewed and mounted, but NOT cleared for client rollout. It answers if you call it -- confirm with the backend team before shipping a screen on it. |
+
+  **Retry (server_idempotent).** Repeating the call produces the same end state, so a retry is safe -- but it is a WRITE, so retry with backoff, not in a tight loop.
+
+  ## Responses
+  - `200` Successful Response
+  - `422` Validation Error
+
+  ## Variables
+  - `{{taskId}}` - filled in by `GET /api/patient/exercises`
+
+}

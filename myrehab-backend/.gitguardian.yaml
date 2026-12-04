@@ -1,0 +1,15 @@
+# GitGuardian configuration
+#
+# The credential-shaped strings in tests/ are SYNTHETIC test passwords. Each is
+# declared in the same test file that creates the throwaway user it belongs to,
+# against a dedicated local PostgreSQL test database (TEST_DATABASE_URL, which
+# conftest refuses to point at a dev or production database). None is valid
+# anywhere.
+#
+# Declared rather than edited away: editing the current files would not retract
+# the strings from commits already in a pull request, so the check would stay
+# red.
+version: 2
+secret:
+  ignored-paths:
+    - "tests/**"

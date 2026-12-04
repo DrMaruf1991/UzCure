@@ -1,0 +1,8574 @@
+{
+"created": "2026-12-03",
+"model": "label mapping 2026-12-03, sensitive and high-volume labels reviewed",
+"provenance": "pending_owner_confirmation",
+"about": "Registry applicable_conditions labels that no condition_vocab.json entry reached (4,668 labels). Only 'same', 'subtype' or reviewed 'population' relations are applied; 'none' labels stay unmapped. Three new codes. Revert: delete this file. Labels for children are not mapped to a general (adult) code (2026-12-04: an adult with that code would be offered children's exercises); they stay without a code as before.",
+"new_codes": {
+"tetraplegia": {
+"label_en": "Tetraplegia (cervical spinal cord injury affecting all four limbs)",
+"group": "spinal_neurological"
+},
+"spasticity": {
+"label_en": "Spasticity (velocity-dependent increased muscle tone of central origin)",
+"group": "neurological_disorder"
+},
+"freezing_of_gait": {
+"label_en": "Freezing of gait",
+"group": "neuro_progressive"
+}
+},
+"map": {
+"a1_pulley_catching": {
+"code": "trigger_finger",
+"relation": "same"
+},
+"abdominal_core_weakness": {
+"code": "core_weakness",
+"relation": "same"
+},
+"abdominal_wall_paresis": {
+"code": "core_weakness",
+"relation": "subtype"
+},
+"ac_joint_osteoarthritis": {
+"code": "osteoarthritis_unspecified",
+"relation": "subtype"
+},
+"acetabular_fracture_orif": {
+"code": "fracture_unspecified",
+"relation": "subtype"
+},
+"acetabular_labral_tear": {
+"code": "hip_labral_tear",
+"relation": "same"
+},
+"acetabular_labral_tear_conservative": {
+"code": "hip_labral_tear",
+"relation": "same"
+},
+"acetabular_labral_tear_nonop": {
+"code": "hip_labral_tear",
+"relation": "same"
+},
+"achilles_enthesitis": {
+"code": "enthesitis",
+"relation": "subtype"
+},
+"achilles_enthesitis_recovery": {
+"code": "enthesitis",
+"relation": "subtype"
+},
+"achilles_tendinopathy_late": {
+"code": "achilles_tendinopathy",
+"relation": "subtype"
+},
+"achilles_tendinopathy_rts": {
+"code": "achilles_tendinopathy",
+"relation": "same"
+},
+"achilles_tendinopathy_runner": {
+"code": "achilles_tendinopathy",
+"relation": "subtype"
+},
+"achilles_tendinopathy_stage3": {
+"code": "achilles_tendinopathy",
+"relation": "subtype"
+},
+"achilles_tendinopathy_stage4": {
+"code": "achilles_tendinopathy",
+"relation": "subtype"
+},
+"acl_bptb_graft_early": {
+"code": "acl_reconstruction",
+"relation": "subtype"
+},
+"acl_cyclist_rehab": {
+"code": "acl_injury",
+"relation": "subtype"
+},
+"acl_cyclist_rts": {
+"code": "acl_injury",
+"relation": "subtype"
+},
+"acl_early_deceleration_prep": {
+"code": "acl_injury",
+"relation": "same"
+},
+"acl_early_stage": {
+"code": "acl_injury",
+"relation": "same"
+},
+"acl_hamstring_graft": {
+"code": "acl_reconstruction",
+"relation": "subtype"
+},
+"acl_hamstring_graft_early": {
+"code": "acl_reconstruction",
+"relation": "subtype"
+},
+"acl_hamstring_graft_late": {
+"code": "acl_reconstruction",
+"relation": "subtype"
+},
+"acl_hamstring_graft_mid": {
+"code": "acl_reconstruction",
+"relation": "subtype"
+},
+"acl_hamstring_graft_rehab": {
+"code": "acl_reconstruction",
+"relation": "subtype"
+},
+"acl_late_stage": {
+"code": "acl_injury",
+"relation": "same"
+},
+"acl_mid_stage": {
+"code": "acl_injury",
+"relation": "subtype"
+},
+"acl_proprioceptive_retraining": {
+"code": "acl_injury",
+"relation": "same"
+},
+"acl_qt_graft_early": {
+"code": "acl_reconstruction",
+"relation": "subtype"
+},
+"acl_reconstruction_early": {
+"code": "acl_reconstruction",
+"relation": "subtype"
+},
+"acl_reconstruction_early_mid": {
+"code": "acl_reconstruction",
+"relation": "same"
+},
+"acl_reconstruction_late": {
+"code": "acl_reconstruction",
+"relation": "same"
+},
+"acl_reconstruction_mid": {
+"code": "acl_reconstruction",
+"relation": "subtype"
+},
+"acl_reconstruction_mid_late": {
+"code": "acl_reconstruction",
+"relation": "same"
+},
+"acl_reconstruction_rehab": {
+"code": "acl_reconstruction",
+"relation": "same"
+},
+"acl_return_to_running": {
+"code": "acl_reconstruction",
+"relation": "subtype"
+},
+"acl_rower_rehab": {
+"code": "acl_injury",
+"relation": "subtype"
+},
+"acl_rts": {
+"code": "acl_injury",
+"relation": "subtype"
+},
+"acl_rts_deceleration": {
+"code": "acl_reconstruction",
+"relation": "subtype"
+},
+"acl_rts_hop_criteria": {
+"code": "acl_reconstruction",
+"relation": "subtype"
+},
+"acl_rts_hop_progression": {
+"code": "acl_reconstruction",
+"relation": "subtype"
+},
+"acl_rts_horizontal_power": {
+"code": "acl_reconstruction",
+"relation": "subtype"
+},
+"acl_rts_neurocognitive": {
+"code": "acl_reconstruction",
+"relation": "subtype"
+},
+"acl_rts_plyometric_phase1": {
+"code": "acl_reconstruction",
+"relation": "subtype"
+},
+"acl_rts_reactive_power": {
+"code": "acl_reconstruction",
+"relation": "subtype"
+},
+"acl_rts_rotational_stability": {
+"code": "acl_reconstruction",
+"relation": "subtype"
+},
+"acl_swimmer_rehab": {
+"code": "acl_injury",
+"relation": "same"
+},
+"acquired_cerebellar_ataxia": {
+"code": "cerebellar_ataxia",
+"relation": "subtype"
+},
+"acromioclavicular_separation": {
+"code": "acromioclavicular_joint_sprain",
+"relation": "subtype"
+},
+"active_chemotherapy_rehab": {
+"code": "cancer",
+"relation": "same"
+},
+"acute_achilles_tendon_rupture_postop": {
+"code": "achilles_tendon_rupture_repair",
+"relation": "same"
+},
+"acute_cervical_radiculopathy": {
+"code": "cervical_radiculopathy",
+"relation": "subtype"
+},
+"acute_cervicalgia": {
+"code": "neck_pain",
+"relation": "same"
+},
+"acute_discogenic_lbp": {
+"code": "discogenic_low_back_pain",
+"relation": "subtype"
+},
+"acute_hamstring_strain_grade1_2": {
+"code": "hamstring_strain",
+"relation": "subtype"
+},
+"acute_hospital_deconditioning": {
+"code": "hospital_deconditioning",
+"relation": "subtype"
+},
+"acute_labyrinthitis": {
+"code": "labyrinthitis",
+"relation": "subtype"
+},
+"acute_low_back_pain": {
+"code": "low_back_pain",
+"relation": "subtype"
+},
+"acute_lumbar_disc_derangement": {
+"code": "lumbar_derangement_syndrome",
+"relation": "subtype"
+},
+"acute_lumbar_lateral_shift": {
+"code": "lumbar_lateral_shift",
+"relation": "subtype"
+},
+"acute_neck_pain": {
+"code": "neck_pain",
+"relation": "subtype"
+},
+"acute_shoulder_stiffness": {
+"code": "shoulder_stiffness",
+"relation": "subtype"
+},
+"acute_vestibular_neuritis": {
+"code": "vestibular_neuritis",
+"relation": "subtype"
+},
+"adductor_myofascial_pelvic_pain": {
+"code": "myofascial_pain",
+"relation": "subtype"
+},
+"adductor_referred_groin_pain": {
+"code": "groin_pain",
+"relation": "subtype"
+},
+"adductor_related_groin_pain": {
+"code": "groin_pain",
+"relation": "subtype"
+},
+"adductor_related_groin_pain_late": {
+"code": "groin_pain",
+"relation": "subtype"
+},
+"adductor_related_groin_pain_rts": {
+"code": "groin_pain",
+"relation": "subtype"
+},
+"adductor_spasticity": {
+"code": "spasticity",
+"relation": "subtype"
+},
+"adductor_strain_grade1_2": {
+"code": "adductor_strain",
+"relation": "subtype"
+},
+"adductor_strain_late_rehab": {
+"code": "adductor_strain",
+"relation": "subtype"
+},
+"adductor_strain_subacute": {
+"code": "adductor_strain",
+"relation": "subtype"
+},
+"adductor_tendinopathy": {
+"code": "tendinopathy_unspecified",
+"relation": "subtype"
+},
+"adductor_tightness": {
+"code": "muscle_tightness",
+"relation": "subtype"
+},
+"adductor_trigger_points_pelvic_pain": {
+"code": "myofascial_trigger_points",
+"relation": "subtype"
+},
+"adhesive_capsulitis_freezing_phase": {
+"code": "adhesive_capsulitis",
+"relation": "subtype"
+},
+"adhesive_capsulitis_freezing_stage": {
+"code": "adhesive_capsulitis",
+"relation": "subtype"
+},
+"adhesive_capsulitis_frozen_phase": {
+"code": "adhesive_capsulitis",
+"relation": "subtype"
+},
+"adhesive_capsulitis_frozen_stage": {
+"code": "adhesive_capsulitis",
+"relation": "subtype"
+},
+"adhesive_capsulitis_oncology": {
+"code": "adhesive_capsulitis",
+"relation": "same"
+},
+"adhesive_capsulitis_thawing_stage": {
+"code": "adhesive_capsulitis",
+"relation": "subtype"
+},
+"adl_decline": {
+"code": "adl_deficit",
+"relation": "same"
+},
+"adl_dressing_deficit": {
+"code": "adl_deficit",
+"relation": "subtype"
+},
+"adl_drinking_deficit": {
+"code": "adl_deficit",
+"relation": "subtype"
+},
+"adl_eating_deficit": {
+"code": "adl_deficit",
+"relation": "subtype"
+},
+"adl_feeding_deficit": {
+"code": "adl_deficit",
+"relation": "subtype"
+},
+"adl_feeding_difficulty": {
+"code": "adl_deficit",
+"relation": "subtype"
+},
+"adl_fine_motor_deficit": {
+"code": "fine_motor_impairment",
+"relation": "same"
+},
+"adl_grooming_deficit": {
+"code": "adl_deficit",
+"relation": "subtype"
+},
+"adl_impairment": {
+"code": "adl_deficit",
+"relation": "same"
+},
+"adl_kitchen_deficit": {
+"code": "adl_deficit",
+"relation": "subtype"
+},
+"adl_limitation": {
+"code": "adl_deficit",
+"relation": "same"
+},
+"adl_neglect_omissions": {
+"code": "hemispatial_neglect",
+"relation": "subtype"
+},
+"adl_shoulder_deficit": {
+"code": "adl_deficit",
+"relation": "subtype"
+},
+"adt_bone_density_loss": {
+"code": "osteopenia",
+"relation": "subtype"
+},
+"adt_osteopenia": {
+"code": "osteopenia",
+"relation": "subtype"
+},
+"adt_sarcopenia": {
+"code": "sarcopenia",
+"relation": "same"
+},
+"adt_upper_body_weakness": {
+"code": "upper_body_weakness",
+"relation": "same"
+},
+"adult_acquired_flatfoot_stage1_2": {
+"code": "pes_planus",
+"relation": "subtype"
+},
+"adult_congenital_heart_disease": {
+"code": "congenital_heart_disease",
+"relation": "subtype"
+},
+"advanced_als": {
+"code": "amyotrophic_lateral_sclerosis",
+"relation": "subtype"
+},
+"advanced_cancer_breathlessness": {
+"code": "dyspnea",
+"relation": "subtype"
+},
+"advanced_cancer_frailty": {
+"code": "frailty",
+"relation": "subtype"
+},
+"advanced_cancer_lymphedema_comfort": {
+"code": "lymphedema",
+"relation": "subtype"
+},
+"advanced_cancer_palliative": {
+"code": "cancer",
+"relation": "subtype"
+},
+"advanced_cancer_supportive_care": {
+"code": "cancer",
+"relation": "subtype"
+},
+"advanced_incurable_cancer": {
+"code": "cancer",
+"relation": "subtype"
+},
+"advanced_lung_cancer": {
+"code": "lung_cancer",
+"relation": "subtype"
+},
+"advanced_lung_cancer_dyspnea": {
+"code": "lung_cancer",
+"relation": "subtype"
+},
+"advanced_neuromuscular_disease": {
+"code": "neuromuscular_disease",
+"relation": "subtype"
+},
+"advanced_pd": {
+"code": "parkinsons_disease",
+"relation": "subtype"
+},
+"aerobic_deconditioning": {
+"code": "deconditioning",
+"relation": "subtype"
+},
+"aerobic_deconditioning_cp": {
+"code": "cerebral_palsy",
+"relation": "subtype"
+},
+"aerobic_deconditioning_youth": {
+"code": "deconditioning",
+"relation": "subtype"
+},
+"aerobic_fitness_cp": {
+"code": "cerebral_palsy",
+"relation": "subtype"
+},
+"age_related_balance_decline": {
+"code": "balance_impairment",
+"relation": "subtype"
+},
+"age_related_deconditioning": {
+"code": "deconditioning",
+"relation": "subtype"
+},
+"age_related_kyphosis": {
+"code": "thoracic_kyphosis",
+"relation": "subtype"
+},
+"als_communication": {
+"code": "amyotrophic_lateral_sclerosis",
+"relation": "same"
+},
+"altered_center_of_mass_balance": {
+"code": "balance_impairment",
+"relation": "subtype"
+},
+"alzheimers_mobility_maintenance": {
+"code": "alzheimers_disease",
+"relation": "same"
+},
+"amnesia": {
+"code": "cognitive_impairment",
+"relation": "subtype"
+},
+"ankle_cai_late": {
+"code": "chronic_ankle_instability",
+"relation": "same"
+},
+"ankle_cai_mid": {
+"code": "chronic_ankle_instability",
+"relation": "subtype"
+},
+"ankle_cai_rts": {
+"code": "chronic_ankle_instability",
+"relation": "same"
+},
+"ankle_dorsiflexion_deficit": {
+"code": "ankle_stiffness",
+"relation": "subtype"
+},
+"ankle_dorsiflexion_limitation": {
+"code": "ankle_stiffness",
+"relation": "subtype"
+},
+"ankle_dorsiflexor_weakness": {
+"code": "ankle_weakness",
+"relation": "subtype"
+},
+"ankle_fracture_rts": {
+"code": "ankle_fracture",
+"relation": "same"
+},
+"ankle_instability": {
+"code": "joint_instability",
+"relation": "subtype"
+},
+"ankle_instability_dpn": {
+"code": "joint_instability",
+"relation": "subtype"
+},
+"ankle_inversion_instability": {
+"code": "joint_instability",
+"relation": "subtype"
+},
+"ankle_orif_rehab": {
+"code": "ankle_fracture",
+"relation": "subtype"
+},
+"ankle_rigidity": {
+"code": "ankle_stiffness",
+"relation": "subtype"
+},
+"ankle_strategy_impairment": {
+"code": "balance_impairment",
+"relation": "subtype"
+},
+"ankylosing_spondylitis_kyphosis": {
+"code": "axial_spondyloarthritis",
+"relation": "subtype"
+},
+"anosognosia_mild_moderate": {
+"code": "cognitive_impairment",
+"relation": "subtype"
+},
+"anterior_canal_bppv": {
+"code": "benign_paroxysmal_positional_vertigo",
+"relation": "subtype"
+},
+"anterior_capsular_tightness": {
+"code": "shoulder_stiffness",
+"relation": "subtype"
+},
+"anterior_cervical_discectomy_fusion_acdf": {
+"code": "spinal_fusion",
+"relation": "subtype"
+},
+"anterior_chest_wall_tightness": {
+"code": "chest_wall_stiffness",
+"relation": "subtype"
+},
+"anterior_cruciate_ligament_rehab": {
+"code": "acl_injury",
+"relation": "same"
+},
+"anterior_cuff_tendinopathy": {
+"code": "rotator_cuff_tendinopathy",
+"relation": "subtype"
+},
+"anterior_cuff_weakness": {
+"code": "rotator_cuff_weakness",
+"relation": "subtype"
+},
+"anterior_glenohumeral_instability": {
+"code": "shoulder_instability",
+"relation": "subtype"
+},
+"anterior_hip_flexor_tightness": {
+"code": "hip_flexor_tightness",
+"relation": "same"
+},
+"anterior_hip_impingement": {
+"code": "femoroacetabular_impingement",
+"relation": "subtype"
+},
+"anterior_hip_impingement_stiffness": {
+"code": "femoroacetabular_impingement",
+"relation": "subtype"
+},
+"anterior_humeral_glide_syndrome": {
+"code": "shoulder_dysfunction",
+"relation": "subtype"
+},
+"anterior_instability_late_stage": {
+"code": "shoulder_instability",
+"relation": "subtype"
+},
+"anterior_instability_rehab": {
+"code": "shoulder_instability",
+"relation": "subtype"
+},
+"anterior_pelvic_tilt_lbp": {
+"code": "anterior_pelvic_tilt",
+"relation": "same"
+},
+"anterior_pelvic_tilt_sij": {
+"code": "anterior_pelvic_tilt",
+"relation": "same"
+},
+"anterior_rotator_cuff_weakness": {
+"code": "rotator_cuff_weakness",
+"relation": "subtype"
+},
+"anterior_shin_tightness": {
+"code": "muscle_tightness",
+"relation": "subtype"
+},
+"anterior_shoulder_dislocation": {
+"code": "shoulder_instability",
+"relation": "subtype"
+},
+"anterior_shoulder_impingement": {
+"code": "subacromial_pain_syndrome",
+"relation": "subtype"
+},
+"anterior_shoulder_instability": {
+"code": "shoulder_instability",
+"relation": "subtype"
+},
+"anterior_shoulder_instability_late": {
+"code": "shoulder_instability",
+"relation": "subtype"
+},
+"anterior_shoulder_microinstability": {
+"code": "shoulder_instability",
+"relation": "subtype"
+},
+"anterior_tibialis_weakness": {
+"code": "ankle_weakness",
+"relation": "subtype"
+},
+"anticipatory_postural_deficit": {
+"code": "postural_instability",
+"relation": "subtype"
+},
+"aortic_stenosis_repaired": {
+"code": "valvular_heart_disease",
+"relation": "subtype"
+},
+"aortic_valve_replacement": {
+"code": "heart_valve_surgery",
+"relation": "subtype"
+},
+"apathy_deconditioning": {
+"code": "deconditioning",
+"relation": "subtype"
+},
+"apogeotropic_horizontal_canal_bppv": {
+"code": "horizontal_canal_bppv",
+"relation": "subtype"
+},
+"appendicular_muscle_loss": {
+"code": "sarcopenia",
+"relation": "subtype"
+},
+"apraxia_mild": {
+"code": "cognitive_impairment",
+"relation": "subtype"
+},
+"aromatase_inhibitor_osteopenia": {
+"code": "osteopenia",
+"relation": "subtype"
+},
+"arrhythmia_cardiac_rehab": {
+"code": "cardiac_arrhythmia",
+"relation": "same"
+},
+"asthma_imt": {
+"code": "asthma",
+"relation": "subtype"
+},
+"asymmetric_quadriceps_weakness": {
+"code": "quadriceps_weakness",
+"relation": "subtype"
+},
+"asymmetric_weight_bearing_cp": {
+"code": "cerebral_palsy",
+"relation": "subtype"
+},
+"ataxic_balance_impairment": {
+"code": "balance_impairment",
+"relation": "subtype"
+},
+"ataxic_cerebral_palsy": {
+"code": "cerebral_palsy",
+"relation": "subtype"
+},
+"atfl_cfl_injury": {
+"code": "ankle_sprain",
+"relation": "subtype"
+},
+"athletic_incontinence": {
+"code": "urinary_incontinence_unspecified",
+"relation": "subtype"
+},
+"athletic_low_back_pain": {
+"code": "low_back_pain",
+"relation": "subtype"
+},
+"athletic_pubalgia_late": {
+"code": "athletic_pubalgia",
+"relation": "same"
+},
+"athletic_pubalgia_rehab": {
+"code": "athletic_pubalgia",
+"relation": "same"
+},
+"athletic_pubalgia_rts": {
+"code": "athletic_pubalgia",
+"relation": "same"
+},
+"athletic_shoulder_instability": {
+"code": "shoulder_instability",
+"relation": "subtype"
+},
+"athletic_stress_urinary_incontinence": {
+"code": "stress_urinary_incontinence",
+"relation": "subtype"
+},
+"atrial_fibrillation_rate_controlled": {
+"code": "atrial_fibrillation",
+"relation": "subtype"
+},
+"attention_deficit": {
+"code": "cognitive_impairment",
+"relation": "subtype"
+},
+"autonomic_central_sensitization_cpps": {
+"code": "central_sensitization",
+"relation": "subtype"
+},
+"axonal_polyneuropathy": {
+"code": "peripheral_neuropathy",
+"relation": "subtype"
+},
+"axspa_cardiovascular_fitness": {
+"code": "axial_spondyloarthritis",
+"relation": "same"
+},
+"axspa_disease_activity_reduction": {
+"code": "axial_spondyloarthritis",
+"relation": "same"
+},
+"backward_instability": {
+"code": "balance_impairment",
+"relation": "subtype"
+},
+"balance_decline": {
+"code": "balance_impairment",
+"relation": "same"
+},
+"balance_impairment_adl": {
+"code": "balance_impairment",
+"relation": "same"
+},
+"balance_impairment_gait_aid": {
+"code": "balance_impairment",
+"relation": "subtype"
+},
+"balance_pain_impairment": {
+"code": "balance_impairment",
+"relation": "same"
+},
+"bankart_repair_rehab": {
+"code": "bankart_repair",
+"relation": "same"
+},
+"basal_thumb_hypermobility": {
+"code": "joint_instability",
+"relation": "subtype"
+},
+"basal_thumb_instability": {
+"code": "joint_instability",
+"relation": "subtype"
+},
+"basketball_ankle_cai_rts": {
+"code": "chronic_ankle_instability",
+"relation": "subtype"
+},
+"basketball_patellar_tendinopathy_rts": {
+"code": "patellar_tendinopathy",
+"relation": "subtype"
+},
+"bcrl_survivorship_conditioning": {
+"code": "breast_cancer_related_lymphedema",
+"relation": "same"
+},
+"becker_muscular_dystrophy": {
+"code": "muscular_dystrophy",
+"relation": "subtype"
+},
+"bed_bound_deconditioning": {
+"code": "deconditioning",
+"relation": "subtype"
+},
+"bed_mobility_deficit": {
+"code": "adl_deficit",
+"relation": "subtype"
+},
+"bells_palsy_idiopathic_facial_paralysis": {
+"code": "facial_nerve_palsy",
+"relation": "subtype"
+},
+"bending_dizziness": {
+"code": "dizziness",
+"relation": "subtype"
+},
+"bending_kinesiophobia": {
+"code": "kinesiophobia",
+"relation": "subtype"
+},
+"biceps_femoris_injury": {
+"code": "hamstring_strain",
+"relation": "subtype"
+},
+"biceps_femoris_strain": {
+"code": "hamstring_strain",
+"relation": "subtype"
+},
+"biceps_spasticity": {
+"code": "spasticity",
+"relation": "subtype"
+},
+"bicuspid_aortic_valve_aortopathy": {
+"code": "valvular_heart_disease",
+"relation": "subtype"
+},
+"bilateral_cerebral_palsy": {
+"code": "cerebral_palsy",
+"relation": "subtype"
+},
+"bilateral_cp_gmfcs_1_2": {
+"code": "cerebral_palsy",
+"relation": "subtype"
+},
+"bilateral_cp_ul": {
+"code": "cerebral_palsy",
+"relation": "subtype"
+},
+"bilateral_thoracotomy_stiffness": {
+"code": "thoracotomy",
+"relation": "subtype"
+},
+"bimalleolar_ankle_fracture": {
+"code": "ankle_fracture",
+"relation": "subtype"
+},
+"bimanual_coordination_cp": {
+"code": "cerebral_palsy",
+"relation": "subtype"
+},
+"bimanual_deficit": {
+"code": "fine_motor_impairment",
+"relation": "subtype"
+},
+"bimanual_precision_deficit": {
+"code": "fine_motor_impairment",
+"relation": "subtype"
+},
+"bone_metastasis_precaution": {
+"code": "bone_metastases",
+"relation": "same"
+},
+"bone_stress_injury_rts": {
+"code": "stress_fracture",
+"relation": "subtype"
+},
+"bone_stress_injury_runner": {
+"code": "stress_fracture",
+"relation": "same"
+},
+"bppv_post_repositioning": {
+"code": "benign_paroxysmal_positional_vertigo",
+"relation": "same"
+},
+"braced_adolescent_idiopathic_scoliosis": {
+"code": "adolescent_idiopathic_scoliosis",
+"relation": "subtype"
+},
+"brachial_plexopathy": {
+"code": "brachial_plexus_injury",
+"relation": "same"
+},
+"brachial_plexus_compression": {
+"code": "brachial_plexus_injury",
+"relation": "subtype"
+},
+"brachial_plexus_injury_bpi": {
+"code": "brachial_plexus_injury",
+"relation": "same"
+},
+"breast_cancer_lymphedema": {
+"code": "breast_cancer_related_lymphedema",
+"relation": "same"
+},
+"breast_cancer_rehab": {
+"code": "breast_cancer",
+"relation": "same"
+},
+"breast_lymphedema": {
+"code": "breast_cancer_related_lymphedema",
+"relation": "subtype"
+},
+"breast_truncal_lymphedema": {
+"code": "lymphedema",
+"relation": "subtype"
+},
+"breaststroker_knee_mcl": {
+"code": "mcl_sprain",
+"relation": "subtype"
+},
+"breathing_pattern_disorder": {
+"code": "dysfunctional_breathing",
+"relation": "same"
+},
+"bronchial_asthma": {
+"code": "asthma",
+"relation": "same"
+},
+"bronchiectasis_non_cf": {
+"code": "bronchiectasis",
+"relation": "subtype"
+},
+"burn_injury_contracture_risk": {
+"code": "burn_injury",
+"relation": "same"
+},
+"buttock_pain_axspa": {
+"code": "axial_spondyloarthritis",
+"relation": "same"
+},
+"c6_c7_radiculopathy": {
+"code": "cervical_radiculopathy",
+"relation": "subtype"
+},
+"c8_t1_radiculopathy": {
+"code": "cervical_radiculopathy",
+"relation": "subtype"
+},
+"cai_late": {
+"code": "chronic_ankle_instability",
+"relation": "same"
+},
+"calcaneus_fracture_orif": {
+"code": "fracture_unspecified",
+"relation": "subtype"
+},
+"calcific_tendinopathy_subacute": {
+"code": "calcific_shoulder_tendinopathy",
+"relation": "subtype"
+},
+"calcineurin_steroid_myopathy": {
+"code": "steroid_induced_myopathy",
+"relation": "subtype"
+},
+"calf_atrophy": {
+"code": "muscle_atrophy",
+"relation": "subtype"
+},
+"calf_spasticity": {
+"code": "spasticity",
+"relation": "subtype"
+},
+"cancer_cachexia_recovery": {
+"code": "cancer_cachexia",
+"relation": "subtype"
+},
+"cancer_fatigue_transfers": {
+"code": "cancer_related_fatigue",
+"relation": "subtype"
+},
+"cancer_related_cognitive_impairment": {
+"code": "cognitive_impairment",
+"relation": "same"
+},
+"cancer_sarcopenia": {
+"code": "sarcopenia",
+"relation": "same"
+},
+"cancer_survivorship_deconditioning": {
+"code": "deconditioning",
+"relation": "subtype"
+},
+"cardiometabolic_risk_sci": {
+"code": "spinal_cord_injury",
+"relation": "population"
+},
+"cardiopulmonary_deconditioning": {
+"code": "deconditioning",
+"relation": "subtype"
+},
+"cardiopulmonary_dyspnea_adl": {
+"code": "dyspnea",
+"relation": "subtype"
+},
+"cardiorespiratory_deconditioning": {
+"code": "deconditioning",
+"relation": "subtype"
+},
+"cardiovascular_deconditioning": {
+"code": "deconditioning",
+"relation": "subtype"
+},
+"carpal_tunnel_adl": {
+"code": "carpal_tunnel_syndrome",
+"relation": "same"
+},
+"carpal_tunnel_dexterity": {
+"code": "carpal_tunnel_syndrome",
+"relation": "subtype"
+},
+"carpal_tunnel_neuropathy": {
+"code": "carpal_tunnel_syndrome",
+"relation": "same"
+},
+"carpal_tunnel_office_worker": {
+"code": "carpal_tunnel_syndrome",
+"relation": "subtype"
+},
+"carpal_tunnel_return_to_work": {
+"code": "carpal_tunnel_syndrome",
+"relation": "same"
+},
+"carpal_tunnel_rtw": {
+"code": "carpal_tunnel_syndrome",
+"relation": "subtype"
+},
+"carrying_avoidance": {
+"code": "fear_avoidance",
+"relation": "subtype"
+},
+"central_or_peripheral_motion_sensitivity": {
+"code": "motion_sensitivity",
+"relation": "subtype"
+},
+"central_vestibular_concussion": {
+"code": "concussion",
+"relation": "subtype"
+},
+"central_vestibular_dysfunction": {
+"code": "vestibular_disorder_unspecified",
+"relation": "subtype"
+},
+"cerebellar_stroke": {
+"code": "stroke",
+"relation": "subtype"
+},
+"cerebral_palsy_diplegia": {
+"code": "cerebral_palsy",
+"relation": "subtype"
+},
+"cerebral_palsy_equinus": {
+"code": "cerebral_palsy",
+"relation": "subtype"
+},
+"cerebral_palsy_gmfcs_1_2": {
+"code": "cerebral_palsy",
+"relation": "subtype"
+},
+"cerebral_palsy_gmfcs_1_3": {
+"code": "cerebral_palsy",
+"relation": "subtype"
+},
+"cerebral_palsy_gmfcs_1_4": {
+"code": "cerebral_palsy",
+"relation": "subtype"
+},
+"cerebral_palsy_gmfcs_1_to_3": {
+"code": "cerebral_palsy",
+"relation": "subtype"
+},
+"cerebral_palsy_gmfcs_2_3": {
+"code": "cerebral_palsy",
+"relation": "subtype"
+},
+"cerebral_palsy_gmfcs_4_5": {
+"code": "cerebral_palsy",
+"relation": "subtype"
+},
+"cervical_discogenic_pain": {
+"code": "neck_pain",
+"relation": "subtype"
+},
+"cervical_dystonia": {
+"code": "torticollis",
+"relation": "subtype"
+},
+"cervical_dystonia_spasmodic_torticollis": {
+"code": "torticollis",
+"relation": "subtype"
+},
+"cervical_extensor_weakness": {
+"code": "spinal_extensor_weakness",
+"relation": "subtype"
+},
+"cervical_facet_arthropathy": {
+"code": "facet_joint_osteoarthritis",
+"relation": "subtype"
+},
+"cervical_facet_stiffness": {
+"code": "neck_stiffness",
+"relation": "subtype"
+},
+"cervical_hypomobility": {
+"code": "neck_stiffness",
+"relation": "subtype"
+},
+"cervical_jia": {
+"code": "juvenile_idiopathic_arthritis",
+"relation": "subtype"
+},
+"cervical_kinesiophobia": {
+"code": "kinesiophobia",
+"relation": "subtype"
+},
+"cervical_osteoarthritis": {
+"code": "cervical_spondylosis",
+"relation": "subtype"
+},
+"cervical_proprioceptive_imbalance": {
+"code": "balance_impairment",
+"relation": "subtype"
+},
+"cervical_radiculopathy_extension_bias": {
+"code": "cervical_radiculopathy",
+"relation": "subtype"
+},
+"cervical_radiculopathy_recovery": {
+"code": "cervical_radiculopathy",
+"relation": "same"
+},
+"cervical_radiculopathy_subacute": {
+"code": "cervical_radiculopathy",
+"relation": "subtype"
+},
+"cervical_rotation_loss": {
+"code": "neck_stiffness",
+"relation": "subtype"
+},
+"cervical_rotational_stiffness": {
+"code": "neck_stiffness",
+"relation": "subtype"
+},
+"cervical_sci": {
+"code": "tetraplegia",
+"relation": "same"
+},
+"cervical_sci_c3_c8": {
+"code": "tetraplegia",
+"relation": "subtype"
+},
+"cervical_sci_c4_c6": {
+"code": "tetraplegia",
+"relation": "subtype"
+},
+"cervical_sci_c4_c7": {
+"code": "tetraplegia",
+"relation": "subtype"
+},
+"cervical_sci_c4_c8": {
+"code": "tetraplegia",
+"relation": "subtype"
+},
+"cervical_sci_c5": {
+"code": "spinal_cord_injury",
+"relation": "subtype"
+},
+"cervical_sci_c5_c6": {
+"code": "tetraplegia",
+"relation": "subtype"
+},
+"cervical_sci_c5_c8": {
+"code": "spinal_cord_injury",
+"relation": "subtype"
+},
+"cervical_sci_c6": {
+"code": "tetraplegia",
+"relation": "subtype"
+},
+"cervical_sci_c6_c8": {
+"code": "spinal_cord_injury",
+"relation": "subtype"
+},
+"cervical_sci_c7": {
+"code": "tetraplegia",
+"relation": "subtype"
+},
+"cervical_sci_c7_c8": {
+"code": "spinal_cord_injury",
+"relation": "subtype"
+},
+"cervical_spondylosis_oa": {
+"code": "cervical_spondylosis",
+"relation": "same"
+},
+"cervical_stiffness_hn": {
+"code": "neck_stiffness",
+"relation": "same"
+},
+"cervicalgia": {
+"code": "neck_pain",
+"relation": "same"
+},
+"cervicogenic_dizziness": {
+"code": "dizziness",
+"relation": "subtype"
+},
+"cervicogenic_dizziness_athlete": {
+"code": "dizziness",
+"relation": "subtype"
+},
+"cervicogenic_headache_post_concussion": {
+"code": "cervicogenic_headache",
+"relation": "subtype"
+},
+"cf_osteopenia": {
+"code": "osteopenia",
+"relation": "subtype"
+},
+"chair_rise_difficulty": {
+"code": "adl_deficit",
+"relation": "subtype"
+},
+"chemotherapy_deconditioning": {
+"code": "deconditioning",
+"relation": "subtype"
+},
+"chemotherapy_induced_neuropathy": {
+"code": "chemotherapy_induced_peripheral_neuropathy",
+"relation": "same"
+},
+"chest_wall_lymphedema": {
+"code": "lymphedema",
+"relation": "subtype"
+},
+"chest_wall_restriction": {
+"code": "chest_wall_stiffness",
+"relation": "same"
+},
+"chest_wall_tightness": {
+"code": "chest_wall_stiffness",
+"relation": "same"
+},
+"chest_wall_truncal_lymphedema": {
+"code": "lymphedema",
+"relation": "subtype"
+},
+"chronic_ankle_instability_rts": {
+"code": "chronic_ankle_instability",
+"relation": "same"
+},
+"chronic_ankle_knee_pain": {
+"code": "chronic_pain",
+"relation": "subtype"
+},
+"chronic_bronchitis": {
+"code": "copd",
+"relation": "subtype"
+},
+"chronic_dizziness": {
+"code": "dizziness",
+"relation": "subtype"
+},
+"chronic_dyspnea": {
+"code": "dyspnea",
+"relation": "subtype"
+},
+"chronic_fatigue_pacing": {
+"code": "chronic_fatigue",
+"relation": "same"
+},
+"chronic_fatigue_pain": {
+"code": "chronic_fatigue",
+"relation": "same"
+},
+"chronic_gout_post_flare": {
+"code": "gout",
+"relation": "subtype"
+},
+"chronic_heart_failure": {
+"code": "heart_failure",
+"relation": "subtype"
+},
+"chronic_hip_pain": {
+"code": "chronic_pain",
+"relation": "subtype"
+},
+"chronic_imbalance": {
+"code": "balance_impairment",
+"relation": "same"
+},
+"chronic_inflammatory_demyelinating_polyneuropathy_cidp": {
+"code": "chronic_inflammatory_demyelinating_polyneuropathy",
+"relation": "same"
+},
+"chronic_infraspinatus_tendinopathy": {
+"code": "rotator_cuff_tendinopathy",
+"relation": "subtype"
+},
+"chronic_kidney_disease_fall_risk": {
+"code": "fall_risk",
+"relation": "same"
+},
+"chronic_kidney_disease_sarcopenia": {
+"code": "sarcopenia",
+"relation": "same"
+},
+"chronic_lateral_epicondylalgia": {
+"code": "lateral_epicondylalgia",
+"relation": "subtype"
+},
+"chronic_lbp_flare": {
+"code": "low_back_pain",
+"relation": "subtype"
+},
+"chronic_low_back_pain_adl": {
+"code": "low_back_pain",
+"relation": "subtype"
+},
+"chronic_low_back_pain_flare": {
+"code": "low_back_pain",
+"relation": "subtype"
+},
+"chronic_low_back_pain_late": {
+"code": "low_back_pain",
+"relation": "subtype"
+},
+"chronic_low_back_pain_standing": {
+"code": "low_back_pain",
+"relation": "subtype"
+},
+"chronic_low_back_standing": {
+"code": "low_back_pain",
+"relation": "subtype"
+},
+"chronic_lower_limb_pain": {
+"code": "chronic_pain",
+"relation": "subtype"
+},
+"chronic_medial_epicondylalgia": {
+"code": "medial_epicondylalgia",
+"relation": "subtype"
+},
+"chronic_mid_back_pain": {
+"code": "thoracic_back_pain",
+"relation": "subtype"
+},
+"chronic_motion_sensitivity": {
+"code": "motion_sensitivity",
+"relation": "subtype"
+},
+"chronic_musculoskeletal_pain": {
+"code": "chronic_pain",
+"relation": "subtype"
+},
+"chronic_oscillopsia": {
+"code": "oscillopsia",
+"relation": "subtype"
+},
+"chronic_pain_autonomic_arousal": {
+"code": "chronic_pain",
+"relation": "subtype"
+},
+"chronic_pain_depression_comorbid": {
+"code": "chronic_pain",
+"relation": "same"
+},
+"chronic_pain_flare": {
+"code": "chronic_pain",
+"relation": "subtype"
+},
+"chronic_pain_hrv": {
+"code": "chronic_pain",
+"relation": "same"
+},
+"chronic_pain_low_mood": {
+"code": "chronic_pain",
+"relation": "same"
+},
+"chronic_pain_sleep": {
+"code": "chronic_pain",
+"relation": "same"
+},
+"chronic_pain_vocational": {
+"code": "chronic_pain",
+"relation": "same"
+},
+"chronic_pelvic_pain": {
+"code": "pelvic_pain",
+"relation": "subtype"
+},
+"chronic_pelvic_pain_male": {
+"code": "pelvic_pain",
+"relation": "subtype"
+},
+"chronic_pelvic_pain_syndrome": {
+"code": "pelvic_pain",
+"relation": "subtype"
+},
+"chronic_pelvic_pain_syndrome_male": {
+"code": "pelvic_pain",
+"relation": "subtype"
+},
+"chronic_primary_musculoskeletal_pain": {
+"code": "chronic_pain",
+"relation": "subtype"
+},
+"chronic_primary_pain": {
+"code": "chronic_pain",
+"relation": "subtype"
+},
+"chronic_rotator_cuff_tendinopathy": {
+"code": "rotator_cuff_tendinopathy",
+"relation": "subtype"
+},
+"chronic_shoulder_pain": {
+"code": "chronic_pain",
+"relation": "subtype"
+},
+"chronic_subjective_dizziness": {
+"code": "persistent_postural_perceptual_dizziness",
+"relation": "same"
+},
+"chronic_supraspinatus_tendinopathy": {
+"code": "rotator_cuff_tendinopathy",
+"relation": "subtype"
+},
+"chronic_tension_headache": {
+"code": "tension_type_headache",
+"relation": "subtype"
+},
+"chronic_thoracic_pain": {
+"code": "thoracic_back_pain",
+"relation": "subtype"
+},
+"chronic_tmd_pain": {
+"code": "temporomandibular_disorder",
+"relation": "subtype"
+},
+"chronic_unilateral_vestibular_hypofunction": {
+"code": "unilateral_vestibular_hypofunction",
+"relation": "subtype"
+},
+"chronic_venous_lymphedema": {
+"code": "lymphedema",
+"relation": "subtype"
+},
+"chronic_vestibular_hypofunction": {
+"code": "vestibular_hypofunction",
+"relation": "subtype"
+},
+"chronic_vestibular_imbalance": {
+"code": "balance_impairment",
+"relation": "subtype"
+},
+"cirrhosis_frailty": {
+"code": "frailty",
+"relation": "subtype"
+},
+"ckd_diabetic_neuropathy": {
+"code": "diabetic_peripheral_neuropathy",
+"relation": "same"
+},
+"ckd_frailty": {
+"code": "frailty",
+"relation": "subtype"
+},
+"ckd_sarcopenia": {
+"code": "sarcopenia",
+"relation": "subtype"
+},
+"cmc1_thumb_base_osteoarthritis": {
+"code": "thumb_cmc_osteoarthritis",
+"relation": "same"
+},
+"cmc_joint_instability": {
+"code": "joint_instability",
+"relation": "subtype"
+},
+"coccydynia_pelvic_pain": {
+"code": "pelvic_pain",
+"relation": "subtype"
+},
+"cognitive_functional_deficit": {
+"code": "cognitive_impairment",
+"relation": "same"
+},
+"cognitive_rigidity": {
+"code": "cognitive_impairment",
+"relation": "subtype"
+},
+"collateral_knee_ligament_injury": {
+"code": "ligament_injury_unspecified",
+"relation": "subtype"
+},
+"colorectal_cancer_active_chemo": {
+"code": "cancer",
+"relation": "subtype"
+},
+"colorectal_cancer_elderly_prehab": {
+"code": "cancer",
+"relation": "subtype"
+},
+"colorectal_cancer_ostomy": {
+"code": "cancer",
+"relation": "subtype"
+},
+"colorectal_cancer_rehab": {
+"code": "cancer",
+"relation": "subtype"
+},
+"colorectal_cancer_resection": {
+"code": "cancer",
+"relation": "subtype"
+},
+"colorectal_cancer_survivor": {
+"code": "cancer",
+"relation": "subtype"
+},
+"colorectal_cancer_survivorship": {
+"code": "cancer",
+"relation": "subtype"
+},
+"community_adl_deficit": {
+"code": "adl_deficit",
+"relation": "subtype"
+},
+"community_gait_instability": {
+"code": "gait_instability",
+"relation": "subtype"
+},
+"community_reintegration_adl": {
+"code": "adl_deficit",
+"relation": "same"
+},
+"community_reintegration_sci": {
+"code": "spinal_cord_injury",
+"relation": "population"
+},
+"community_scanning_dizziness": {
+"code": "dizziness",
+"relation": "subtype"
+},
+"commuting_dizziness": {
+"code": "dizziness",
+"relation": "subtype"
+},
+"complete_sci_cardiometabolic": {
+"code": "spinal_cord_injury",
+"relation": "subtype"
+},
+"concussion_cervical_component": {
+"code": "concussion",
+"relation": "same"
+},
+"concussion_return_to_play": {
+"code": "concussion",
+"relation": "same"
+},
+"connective_tissue_ild": {
+"code": "interstitial_lung_disease",
+"relation": "subtype"
+},
+"convergence_insufficiency_post_concussion": {
+"code": "concussion",
+"relation": "same"
+},
+"copd_chronic_obstructive_pulmonary_disease": {
+"code": "copd",
+"relation": "same"
+},
+"copd_dyspnea": {
+"code": "copd",
+"relation": "same"
+},
+"copd_energy_conservation": {
+"code": "copd",
+"relation": "same"
+},
+"copd_hypersecretion": {
+"code": "copd",
+"relation": "same"
+},
+"copd_rehab": {
+"code": "copd",
+"relation": "same"
+},
+"copd_rollator_pacing": {
+"code": "copd",
+"relation": "same"
+},
+"core_deconditioning": {
+"code": "deconditioning",
+"relation": "subtype"
+},
+"core_weakness_youth": {
+"code": "core_weakness",
+"relation": "same"
+},
+"costoclavicular_compression": {
+"code": "thoracic_outlet_syndrome",
+"relation": "subtype"
+},
+"costovertebral_restriction": {
+"code": "chest_wall_stiffness",
+"relation": "subtype"
+},
+"costovertebral_stiffness": {
+"code": "thoracic_spine_stiffness",
+"relation": "subtype"
+},
+"cough_induced_sui": {
+"code": "stress_urinary_incontinence",
+"relation": "subtype"
+},
+"critical_illness_polyneuropathy": {
+"code": "peripheral_neuropathy",
+"relation": "subtype"
+},
+"crouch_gait_cp": {
+"code": "cerebral_palsy",
+"relation": "subtype"
+},
+"crouch_gait_hamstring_tightness": {
+"code": "hamstring_tightness",
+"relation": "same"
+},
+"crps": {
+"code": "complex_regional_pain_syndrome",
+"relation": "same"
+},
+"crps_edema": {
+"code": "complex_regional_pain_syndrome",
+"relation": "subtype"
+},
+"crps_hand": {
+"code": "complex_regional_pain_syndrome",
+"relation": "subtype"
+},
+"crps_joint_stiffness": {
+"code": "complex_regional_pain_syndrome",
+"relation": "subtype"
+},
+"crps_lower_limb": {
+"code": "complex_regional_pain_syndrome",
+"relation": "subtype"
+},
+"crps_upper_limb": {
+"code": "complex_regional_pain_syndrome",
+"relation": "subtype"
+},
+"cteph": {
+"code": "pulmonary_hypertension",
+"relation": "subtype"
+},
+"cubital_tunnel_irritation": {
+"code": "cubital_tunnel_syndrome",
+"relation": "same"
+},
+"cubital_tunnel_syndrome_mild": {
+"code": "cubital_tunnel_syndrome",
+"relation": "subtype"
+},
+"cupulolithiasis": {
+"code": "benign_paroxysmal_positional_vertigo",
+"relation": "subtype"
+},
+"cupulolithiasis_hc": {
+"code": "horizontal_canal_bppv",
+"relation": "subtype"
+},
+"curved_path_dizziness": {
+"code": "dizziness",
+"relation": "subtype"
+},
+"cutlery_adl_deficit": {
+"code": "adl_deficit",
+"relation": "subtype"
+},
+"cybersickness": {
+"code": "visually_induced_dizziness",
+"relation": "subtype"
+},
+"cyclist_fai_adaptation": {
+"code": "femoroacetabular_impingement",
+"relation": "subtype"
+},
+"cyclist_itb_syndrome": {
+"code": "iliotibial_band_syndrome",
+"relation": "subtype"
+},
+"cyclist_knee_pfp": {
+"code": "patellofemoral_pain",
+"relation": "subtype"
+},
+"cyclist_knee_pfp_late": {
+"code": "patellofemoral_pain",
+"relation": "subtype"
+},
+"cyclist_low_back_pain": {
+"code": "low_back_pain",
+"relation": "subtype"
+},
+"cyclist_neck_pain": {
+"code": "neck_pain",
+"relation": "subtype"
+},
+"cyclists_ulnar_palsy": {
+"code": "peripheral_neuropathy",
+"relation": "subtype"
+},
+"cystocele": {
+"code": "pelvic_organ_prolapse",
+"relation": "subtype"
+},
+"cystocele_rectocele_conservative": {
+"code": "pelvic_organ_prolapse",
+"relation": "subtype"
+},
+"darkness_imbalance": {
+"code": "balance_impairment",
+"relation": "subtype"
+},
+"de_quervain_office": {
+"code": "de_quervain_tenosynovitis",
+"relation": "subtype"
+},
+"de_quervains_neural_overlap": {
+"code": "de_quervain_tenosynovitis",
+"relation": "subtype"
+},
+"de_quervains_tenosynovitis": {
+"code": "de_quervain_tenosynovitis",
+"relation": "same"
+},
+"deconditioned_core": {
+"code": "core_weakness",
+"relation": "same"
+},
+"deconditioned_obesity": {
+"code": "deconditioning",
+"relation": "subtype"
+},
+"deconditioned_t2dm": {
+"code": "deconditioning",
+"relation": "subtype"
+},
+"deconditioning_chronic_pain": {
+"code": "deconditioning",
+"relation": "subtype"
+},
+"deconditioning_psa": {
+"code": "deconditioning",
+"relation": "same"
+},
+"deconditioning_ssc": {
+"code": "deconditioning",
+"relation": "same"
+},
+"deep_gluteal_tightness": {
+"code": "muscle_tightness",
+"relation": "subtype"
+},
+"deep_hip_rotator_weakness": {
+"code": "hip_external_rotator_weakness",
+"relation": "same"
+},
+"degenerative_meniscal_tear": {
+"code": "meniscal_tear",
+"relation": "subtype"
+},
+"deltoid_weakness": {
+"code": "upper_body_weakness",
+"relation": "subtype"
+},
+"dementia_anxiety_agitation": {
+"code": "dementia",
+"relation": "subtype"
+},
+"dementia_bathroom_fall_risk": {
+"code": "dementia",
+"relation": "subtype"
+},
+"dementia_gait_hesitation": {
+"code": "dementia",
+"relation": "subtype"
+},
+"dementia_gait_shuffling": {
+"code": "dementia",
+"relation": "subtype"
+},
+"dementia_geriatric_transfers": {
+"code": "dementia",
+"relation": "same"
+},
+"dementia_mild_moderate": {
+"code": "dementia",
+"relation": "subtype"
+},
+"dementia_mild_to_moderate": {
+"code": "dementia",
+"relation": "subtype"
+},
+"dementia_mild_to_severe": {
+"code": "dementia",
+"relation": "same"
+},
+"dementia_moderate_to_severe": {
+"code": "dementia",
+"relation": "subtype"
+},
+"dementia_non_ambulatory": {
+"code": "dementia",
+"relation": "subtype"
+},
+"dementia_sundowning_agitation": {
+"code": "dementia",
+"relation": "subtype"
+},
+"dermatomyositis": {
+"code": "neuromuscular_disease",
+"relation": "subtype"
+},
+"desk_pain_sensitization": {
+"code": "central_sensitization",
+"relation": "subtype"
+},
+"desk_postural_kyphosis": {
+"code": "postural_kyphosis",
+"relation": "subtype"
+},
+"desk_related_neck_pain": {
+"code": "neck_pain",
+"relation": "subtype"
+},
+"dexterity_deficit": {
+"code": "fine_motor_impairment",
+"relation": "same"
+},
+"diabetic_intrinsic_foot_atrophy": {
+"code": "muscle_atrophy",
+"relation": "subtype"
+},
+"diabetic_neuropathy_ckd": {
+"code": "diabetic_peripheral_neuropathy",
+"relation": "same"
+},
+"diabetic_neuropathy_intact_skin": {
+"code": "diabetic_peripheral_neuropathy",
+"relation": "subtype"
+},
+"diabetic_upper_limb_neuropathy": {
+"code": "diabetic_peripheral_neuropathy",
+"relation": "subtype"
+},
+"diagonal_canal_sensitivity": {
+"code": "motion_sensitivity",
+"relation": "subtype"
+},
+"dialysis_frail_conditioning": {
+"code": "frailty",
+"relation": "same"
+},
+"diastasis_recti_abdominis": {
+"code": "diastasis_recti",
+"relation": "same"
+},
+"diastasis_recti_adjunct": {
+"code": "diastasis_recti",
+"relation": "same"
+},
+"diastolic_heart_failure": {
+"code": "heart_failure_preserved_ef",
+"relation": "same"
+},
+"digital_screen_dizziness": {
+"code": "visually_induced_dizziness",
+"relation": "subtype"
+},
+"discogenic_lbp": {
+"code": "discogenic_low_back_pain",
+"relation": "same"
+},
+"distal_biceps_cubital_enthesitis": {
+"code": "enthesitis",
+"relation": "subtype"
+},
+"distal_biceps_tendinopathy": {
+"code": "tendinopathy_unspecified",
+"relation": "subtype"
+},
+"distal_hand_weakness": {
+"code": "hand_weakness",
+"relation": "subtype"
+},
+"distal_humerus_fracture": {
+"code": "elbow_fracture",
+"relation": "subtype"
+},
+"distal_motor_neuropathy": {
+"code": "peripheral_neuropathy",
+"relation": "subtype"
+},
+"distal_radius_fracture_with_gait_need": {
+"code": "distal_radius_fracture",
+"relation": "same"
+},
+"distal_radius_osteopenia": {
+"code": "osteopenia",
+"relation": "subtype"
+},
+"distal_tibia_plafond_fracture": {
+"code": "ankle_fracture",
+"relation": "subtype"
+},
+"distal_triceps_tendinopathy": {
+"code": "tendinopathy_unspecified",
+"relation": "subtype"
+},
+"divided_attention_deficit": {
+"code": "cognitive_impairment",
+"relation": "subtype"
+},
+"dmd_adult": {
+"code": "duchenne_muscular_dystrophy",
+"relation": "subtype"
+},
+"dmd_respiratory": {
+"code": "duchenne_muscular_dystrophy",
+"relation": "subtype"
+},
+"domestic_adl_avoidance": {
+"code": "fear_avoidance",
+"relation": "subtype"
+},
+"donor_site_patellar_tendinopathy": {
+"code": "patellar_tendinopathy",
+"relation": "subtype"
+},
+"dorsal_interossei_weakness": {
+"code": "hand_weakness",
+"relation": "subtype"
+},
+"double_major_ais": {
+"code": "adolescent_idiopathic_scoliosis",
+"relation": "subtype"
+},
+"double_major_ais_4c": {
+"code": "adolescent_idiopathic_scoliosis",
+"relation": "subtype"
+},
+"double_major_scoliosis": {
+"code": "scoliosis",
+"relation": "subtype"
+},
+"downhill_fall_risk": {
+"code": "fall_risk",
+"relation": "subtype"
+},
+"dressing_adl_limitation": {
+"code": "adl_deficit",
+"relation": "subtype"
+},
+"dressing_deficit": {
+"code": "adl_deficit",
+"relation": "subtype"
+},
+"driving_readiness_cervical_stiffness": {
+"code": "neck_stiffness",
+"relation": "same"
+},
+"driving_readiness_post_stroke": {
+"code": "stroke",
+"relation": "same"
+},
+"driving_readiness_shoulder_stroke": {
+"code": "stroke",
+"relation": "population"
+},
+"driving_readiness_tbi": {
+"code": "traumatic_brain_injury",
+"relation": "subtype"
+},
+"drooped_shoulder_tos": {
+"code": "thoracic_outlet_syndrome",
+"relation": "subtype"
+},
+"druj_instability": {
+"code": "joint_instability",
+"relation": "subtype"
+},
+"dynamic_balance_cp": {
+"code": "cerebral_palsy",
+"relation": "subtype"
+},
+"dynamic_balance_dcd": {
+"code": "balance_impairment",
+"relation": "subtype"
+},
+"dynamic_balance_deficit": {
+"code": "balance_impairment",
+"relation": "subtype"
+},
+"dynamic_balance_fibro": {
+"code": "fibromyalgia",
+"relation": "subtype"
+},
+"dynamic_carpal_instability": {
+"code": "joint_instability",
+"relation": "subtype"
+},
+"dynamic_gait_instability": {
+"code": "gait_instability",
+"relation": "subtype"
+},
+"dynamic_oscillopsia": {
+"code": "oscillopsia",
+"relation": "subtype"
+},
+"dynamic_turning_instability": {
+"code": "balance_impairment",
+"relation": "subtype"
+},
+"dynapenia_grip_weakness": {
+"code": "grip_weakness",
+"relation": "same"
+},
+"dynapenia_low_grip_strength": {
+"code": "grip_weakness",
+"relation": "same"
+},
+"dysfunctional_breathing_youth": {
+"code": "dysfunctional_breathing",
+"relation": "same"
+},
+"dysgraphia_motor": {
+"code": "fine_motor_impairment",
+"relation": "subtype"
+},
+"dyspareunia_hypertonic": {
+"code": "dyspareunia",
+"relation": "subtype"
+},
+"dyspnea_limited_strength": {
+"code": "dyspnea",
+"relation": "same"
+},
+"dyspnea_management": {
+"code": "dyspnea",
+"relation": "same"
+},
+"early_ambulatory_dmd": {
+"code": "duchenne_muscular_dystrophy",
+"relation": "subtype"
+},
+"early_ankylosing_spondylitis": {
+"code": "axial_spondyloarthritis",
+"relation": "subtype"
+},
+"early_moderate_als": {
+"code": "amyotrophic_lateral_sclerosis",
+"relation": "subtype"
+},
+"early_morning_hip_stiffness": {
+"code": "hip_stiffness",
+"relation": "subtype"
+},
+"early_parkinsons_disease": {
+"code": "parkinsons_disease",
+"relation": "subtype"
+},
+"early_stage_als_mrc_gte_3": {
+"code": "amyotrophic_lateral_sclerosis",
+"relation": "subtype"
+},
+"eccentric_quad_weakness": {
+"code": "quadriceps_weakness",
+"relation": "subtype"
+},
+"eccentric_quadriceps_deficit": {
+"code": "quadriceps_weakness",
+"relation": "subtype"
+},
+"ecrb_tendinopathy": {
+"code": "lateral_epicondylalgia",
+"relation": "subtype"
+},
+"ecu_tendinopathy": {
+"code": "wrist_tendinopathy",
+"relation": "subtype"
+},
+"edc_tendinopathy": {
+"code": "wrist_tendinopathy",
+"relation": "subtype"
+},
+"elbow_dislocation": {
+"code": "elbow_instability",
+"relation": "subtype"
+},
+"elbow_flexion_contracture": {
+"code": "elbow_stiffness",
+"relation": "subtype"
+},
+"elbow_flexion_contracture_dmd": {
+"code": "duchenne_muscular_dystrophy",
+"relation": "subtype"
+},
+"elbow_flexion_deficit": {
+"code": "elbow_stiffness",
+"relation": "subtype"
+},
+"elbow_flexor_spasticity": {
+"code": "spasticity",
+"relation": "subtype"
+},
+"elbow_ucl_injury": {
+"code": "ulnar_collateral_ligament_injury",
+"relation": "same"
+},
+"elbow_ucl_sprain": {
+"code": "ulnar_collateral_ligament_injury",
+"relation": "subtype"
+},
+"elderly_bppv_intolerant_of_rolls": {
+"code": "benign_paroxysmal_positional_vertigo",
+"relation": "subtype"
+},
+"elderly_motion_sensitivity": {
+"code": "motion_sensitivity",
+"relation": "subtype"
+},
+"elevator_dizziness": {
+"code": "dizziness",
+"relation": "subtype"
+},
+"emphysema": {
+"code": "copd",
+"relation": "subtype"
+},
+"end_stage_hip_oa": {
+"code": "hip_osteoarthritis",
+"relation": "subtype"
+},
+"end_stage_knee_oa": {
+"code": "knee_osteoarthritis",
+"relation": "subtype"
+},
+"endometrial_cervical_ovarian_cancer": {
+"code": "cancer",
+"relation": "subtype"
+},
+"episodic_breathlessness_crisis": {
+"code": "dyspnea",
+"relation": "subtype"
+},
+"equinus_contracture_dmd": {
+"code": "duchenne_muscular_dystrophy",
+"relation": "subtype"
+},
+"equinus_gait_cp": {
+"code": "cerebral_palsy",
+"relation": "subtype"
+},
+"erb_duchenne_palsy": {
+"code": "brachial_plexus_injury",
+"relation": "subtype"
+},
+"erbs_palsy": {
+"code": "brachial_plexus_injury",
+"relation": "subtype"
+},
+"erectile_dysfunction_post_rp": {
+"code": "prostatectomy",
+"relation": "same"
+},
+"escalator_dizziness": {
+"code": "visually_induced_dizziness",
+"relation": "subtype"
+},
+"escalator_visual_vertigo": {
+"code": "visually_induced_dizziness",
+"relation": "subtype"
+},
+"executive_dysfunction": {
+"code": "cognitive_impairment",
+"relation": "subtype"
+},
+"executive_slowing": {
+"code": "cognitive_impairment",
+"relation": "subtype"
+},
+"exercise_intolerance_chronic_pain": {
+"code": "chronic_pain",
+"relation": "same"
+},
+"exercise_intolerance_hfpef": {
+"code": "heart_failure_preserved_ef",
+"relation": "same"
+},
+"extension_fear_avoidance": {
+"code": "fear_avoidance",
+"relation": "subtype"
+},
+"extension_intolerant_lbp": {
+"code": "low_back_pain",
+"relation": "subtype"
+},
+"extension_preference_lbp": {
+"code": "low_back_pain",
+"relation": "subtype"
+},
+"extension_sensitive_lbp": {
+"code": "low_back_pain",
+"relation": "subtype"
+},
+"extensor_carpi_radialis_brevis_tendinopathy": {
+"code": "lateral_epicondylalgia",
+"relation": "subtype"
+},
+"extensor_spasticity": {
+"code": "spasticity",
+"relation": "subtype"
+},
+"extensor_spasticity_cp": {
+"code": "cerebral_palsy",
+"relation": "subtype"
+},
+"extrinsic_extensor_tightness": {
+"code": "muscle_tightness",
+"relation": "subtype"
+},
+"extrinsic_flexor_tightness": {
+"code": "muscle_tightness",
+"relation": "subtype"
+},
+"facial_lymphedema_post_surgery": {
+"code": "lymphedema",
+"relation": "subtype"
+},
+"facial_nerve_palsy_cn7_recovery": {
+"code": "facial_nerve_palsy",
+"relation": "same"
+},
+"facioscapulohumeral_dystrophy": {
+"code": "muscular_dystrophy",
+"relation": "subtype"
+},
+"fai": {
+"code": "femoroacetabular_impingement",
+"relation": "same"
+},
+"fai_conservative_rehab": {
+"code": "femoroacetabular_impingement",
+"relation": "subtype"
+},
+"fai_late_rehab": {
+"code": "femoroacetabular_impingement",
+"relation": "same"
+},
+"fai_syndrome": {
+"code": "femoroacetabular_impingement",
+"relation": "same"
+},
+"fall_recovery_sci": {
+"code": "spinal_cord_injury",
+"relation": "population"
+},
+"fall_risk_obesity": {
+"code": "fall_risk",
+"relation": "same"
+},
+"fall_risk_older_adult": {
+"code": "fall_risk",
+"relation": "subtype"
+},
+"fall_risk_rheumatic": {
+"code": "fall_risk",
+"relation": "subtype"
+},
+"fall_risk_sarcopenia": {
+"code": "fall_risk",
+"relation": "same"
+},
+"fatigue_related_afternoon_incontinence": {
+"code": "urinary_incontinence_unspecified",
+"relation": "subtype"
+},
+"fear_avoidance_beliefs": {
+"code": "fear_avoidance",
+"relation": "same"
+},
+"fear_avoidance_dizziness": {
+"code": "fear_avoidance",
+"relation": "subtype"
+},
+"fear_avoidance_lumbar": {
+"code": "fear_avoidance",
+"relation": "subtype"
+},
+"femoral_neck_fracture_orif": {
+"code": "hip_fracture",
+"relation": "subtype"
+},
+"femoral_neck_orif": {
+"code": "hip_fracture",
+"relation": "subtype"
+},
+"femoral_neck_osteopenia": {
+"code": "osteopenia",
+"relation": "subtype"
+},
+"femoroacetabular_impingement_fai": {
+"code": "femoroacetabular_impingement",
+"relation": "same"
+},
+"fhl_tendinopathy": {
+"code": "tendinopathy_unspecified",
+"relation": "subtype"
+},
+"fibromyalgia_fatigue_mood": {
+"code": "fibromyalgia",
+"relation": "subtype"
+},
+"fibromyalgia_flare": {
+"code": "fibromyalgia",
+"relation": "subtype"
+},
+"fibromyalgia_flare_management": {
+"code": "fibromyalgia",
+"relation": "subtype"
+},
+"fibromyalgia_mecfs_overlap": {
+"code": "fibromyalgia",
+"relation": "subtype"
+},
+"fibromyalgia_sleep_disturbance": {
+"code": "fibromyalgia",
+"relation": "subtype"
+},
+"fifth_metacarpal_boxers_fracture_recovery": {
+"code": "fracture_unspecified",
+"relation": "subtype"
+},
+"fifth_mt_avulsion_late": {
+"code": "fracture_unspecified",
+"relation": "subtype"
+},
+"fifth_mt_avulsion_mid": {
+"code": "fracture_unspecified",
+"relation": "subtype"
+},
+"fifth_mt_avulsion_rts": {
+"code": "fracture_unspecified",
+"relation": "subtype"
+},
+"fifth_mt_jones_mid": {
+"code": "stress_fracture",
+"relation": "subtype"
+},
+"fifth_mt_jones_mid_late": {
+"code": "stress_fracture",
+"relation": "subtype"
+},
+"fifth_mt_jones_rts": {
+"code": "stress_fracture",
+"relation": "subtype"
+},
+"fine_motor_coordination_deficit": {
+"code": "fine_motor_impairment",
+"relation": "subtype"
+},
+"fine_motor_dexterity_dcd": {
+"code": "fine_motor_impairment",
+"relation": "same"
+},
+"fine_motor_dexterity_deficit": {
+"code": "fine_motor_impairment",
+"relation": "same"
+},
+"fine_motor_dressing_dcd": {
+"code": "fine_motor_impairment",
+"relation": "subtype"
+},
+"fine_motor_grading_deficit": {
+"code": "fine_motor_impairment",
+"relation": "subtype"
+},
+"fine_motor_hand_impairment": {
+"code": "fine_motor_impairment",
+"relation": "subtype"
+},
+"fine_motor_incoordination": {
+"code": "fine_motor_impairment",
+"relation": "subtype"
+},
+"fine_motor_isolation_deficit": {
+"code": "fine_motor_impairment",
+"relation": "subtype"
+},
+"fine_motor_limitation": {
+"code": "fine_motor_impairment",
+"relation": "same"
+},
+"finger_flexor_spasticity": {
+"code": "spasticity",
+"relation": "subtype"
+},
+"finger_individuation_deficit": {
+"code": "fine_motor_impairment",
+"relation": "subtype"
+},
+"finger_interphalangeal_osteoarthritis": {
+"code": "hand_osteoarthritis",
+"relation": "subtype"
+},
+"first_dorsal_compartment_tendinopathy": {
+"code": "de_quervain_tenosynovitis",
+"relation": "same"
+},
+"first_dorsal_interosseous_atrophy": {
+"code": "muscle_atrophy",
+"relation": "subtype"
+},
+"first_mtp_osteoarthritis": {
+"code": "osteoarthritis_unspecified",
+"relation": "subtype"
+},
+"flatfoot_neuropathic": {
+"code": "pes_planus",
+"relation": "subtype"
+},
+"flatfoot_support": {
+"code": "pes_planus",
+"relation": "same"
+},
+"flexible_flatfoot": {
+"code": "pes_planus",
+"relation": "subtype"
+},
+"flexion_biased_lbp": {
+"code": "low_back_pain",
+"relation": "subtype"
+},
+"flexion_fear_avoidance": {
+"code": "fear_avoidance",
+"relation": "subtype"
+},
+"flexion_intolerant_lbp": {
+"code": "low_back_pain",
+"relation": "subtype"
+},
+"flexion_preference_lbp": {
+"code": "low_back_pain",
+"relation": "subtype"
+},
+"flexion_rotation_fear": {
+"code": "kinesiophobia",
+"relation": "subtype"
+},
+"flexor_pronator_tendinopathy": {
+"code": "medial_epicondylalgia",
+"relation": "same"
+},
+"flexor_spasms": {
+"code": "muscle_spasm",
+"relation": "subtype"
+},
+"flexor_tendon_repair": {
+"code": "hand_tendon_repair",
+"relation": "subtype"
+},
+"flexor_tenosynovitis_wrist": {
+"code": "wrist_tendinopathy",
+"relation": "subtype"
+},
+"flexor_tightness_post_trauma": {
+"code": "muscle_tightness",
+"relation": "subtype"
+},
+"floor_transfer_deficit": {
+"code": "adl_deficit",
+"relation": "subtype"
+},
+"floor_transfer_difficulty": {
+"code": "adl_deficit",
+"relation": "subtype"
+},
+"fontan_circulation": {
+"code": "congenital_heart_disease",
+"relation": "subtype"
+},
+"foot_intrinsic_atrophy": {
+"code": "muscle_atrophy",
+"relation": "subtype"
+},
+"football_groin_rehab": {
+"code": "groin_pain",
+"relation": "subtype"
+},
+"foraminal_stenosis": {
+"code": "spinal_stenosis",
+"relation": "subtype"
+},
+"forearm_extensor_tightness": {
+"code": "muscle_tightness",
+"relation": "subtype"
+},
+"forearm_fracture_recovery": {
+"code": "fracture_unspecified",
+"relation": "subtype"
+},
+"forearm_grip_weakness_bcrl": {
+"code": "grip_weakness",
+"relation": "subtype"
+},
+"forearm_hand_lymphedema": {
+"code": "upper_limb_lymphedema",
+"relation": "subtype"
+},
+"forearm_lymphedema": {
+"code": "upper_limb_lymphedema",
+"relation": "subtype"
+},
+"forearm_overuse_tightness": {
+"code": "muscle_tightness",
+"relation": "subtype"
+},
+"forearm_pronation_contracture_dmd": {
+"code": "duchenne_muscular_dystrophy",
+"relation": "subtype"
+},
+"forearm_pronation_tightness": {
+"code": "forearm_stiffness",
+"relation": "subtype"
+},
+"forearm_rotation_deficit": {
+"code": "forearm_stiffness",
+"relation": "subtype"
+},
+"forearm_tightness": {
+"code": "muscle_tightness",
+"relation": "subtype"
+},
+"forefoot_intrinsic_weakness": {
+"code": "intrinsic_foot_weakness",
+"relation": "subtype"
+},
+"forefoot_weakness": {
+"code": "intrinsic_foot_weakness",
+"relation": "subtype"
+},
+"forward_head_posture_dizziness": {
+"code": "forward_head_posture",
+"relation": "same"
+},
+"forward_head_posture_tos": {
+"code": "forward_head_posture",
+"relation": "subtype"
+},
+"frailty_fall_prevention": {
+"code": "frailty",
+"relation": "subtype"
+},
+"frailty_sppb_4_6": {
+"code": "frailty",
+"relation": "subtype"
+},
+"frailty_syndrome": {
+"code": "frailty",
+"relation": "same"
+},
+"frontal_lobe_stroke": {
+"code": "stroke",
+"relation": "subtype"
+},
+"frozen_shoulder_adjunct": {
+"code": "adhesive_capsulitis",
+"relation": "same"
+},
+"frozen_shoulder_frozen_phase": {
+"code": "adhesive_capsulitis",
+"relation": "subtype"
+},
+"frozen_shoulder_recovery": {
+"code": "adhesive_capsulitis",
+"relation": "same"
+},
+"fshd": {
+"code": "muscular_dystrophy",
+"relation": "subtype"
+},
+"functional_trunk_weakness": {
+"code": "trunk_weakness",
+"relation": "same"
+},
+"gait_instability_dpn": {
+"code": "gait_instability",
+"relation": "same"
+},
+"gait_veering": {
+"code": "gait_instability",
+"relation": "subtype"
+},
+"gastrocnemius_tightness": {
+"code": "calf_tightness",
+"relation": "subtype"
+},
+"gastrocnemius_weakness": {
+"code": "calf_weakness",
+"relation": "subtype"
+},
+"gbs_recovery": {
+"code": "guillain_barre_syndrome",
+"relation": "subtype"
+},
+"genital_pelvic_lymphedema": {
+"code": "lymphedema",
+"relation": "subtype"
+},
+"geotropic_horizontal_canal_bppv": {
+"code": "horizontal_canal_bppv",
+"relation": "subtype"
+},
+"geotropic_horizontal_canal_bppv_home": {
+"code": "horizontal_canal_bppv",
+"relation": "subtype"
+},
+"geriatric_adl_rehab": {
+"code": "adl_deficit",
+"relation": "subtype"
+},
+"geriatric_cardiac_frailty": {
+"code": "frailty",
+"relation": "subtype"
+},
+"geriatric_fall_prevention": {
+"code": "fall_risk",
+"relation": "same"
+},
+"geriatric_fall_risk": {
+"code": "fall_risk",
+"relation": "subtype"
+},
+"geriatric_fragility_hip_fracture": {
+"code": "hip_fracture",
+"relation": "subtype"
+},
+"geriatric_frailty": {
+"code": "frailty",
+"relation": "subtype"
+},
+"geriatric_high_fall_risk": {
+"code": "fall_risk",
+"relation": "subtype"
+},
+"geriatric_stroke_community": {
+"code": "stroke",
+"relation": "subtype"
+},
+"geriatric_surgical_frailty_prehab": {
+"code": "frailty",
+"relation": "same"
+},
+"gird_glenohumeral_internal_rotation_deficit": {
+"code": "glenohumeral_internal_rotation_deficit",
+"relation": "same"
+},
+"gird_internal_rotation_deficit": {
+"code": "glenohumeral_internal_rotation_deficit",
+"relation": "same"
+},
+"gird_shoulder": {
+"code": "glenohumeral_internal_rotation_deficit",
+"relation": "same"
+},
+"glenohumeral_microinstability": {
+"code": "shoulder_instability",
+"relation": "subtype"
+},
+"glenohumeral_osteoarthritis": {
+"code": "shoulder_osteoarthritis",
+"relation": "same"
+},
+"glenohumeral_subluxation": {
+"code": "shoulder_instability",
+"relation": "subtype"
+},
+"global_obpi": {
+"code": "brachial_plexus_injury",
+"relation": "subtype"
+},
+"glucocorticoid_myopathy": {
+"code": "steroid_induced_myopathy",
+"relation": "same"
+},
+"glucocorticoid_osteopenia": {
+"code": "osteopenia",
+"relation": "subtype"
+},
+"gluteal_amnesia": {
+"code": "gluteal_weakness",
+"relation": "same"
+},
+"gluteal_atrophy": {
+"code": "muscle_atrophy",
+"relation": "subtype"
+},
+"gluteal_deconditioning": {
+"code": "gluteal_weakness",
+"relation": "same"
+},
+"gluteal_myofascial_pain": {
+"code": "myofascial_pain",
+"relation": "subtype"
+},
+"gluteal_myofascial_tension": {
+"code": "muscle_tightness",
+"relation": "subtype"
+},
+"gluteal_power_loss": {
+"code": "gluteal_weakness",
+"relation": "same"
+},
+"gluteal_stiffness": {
+"code": "muscle_tightness",
+"relation": "subtype"
+},
+"gluteal_tendinopathy_gtps": {
+"code": "gluteal_tendinopathy",
+"relation": "same"
+},
+"gluteal_tendinopathy_late": {
+"code": "gluteal_tendinopathy",
+"relation": "subtype"
+},
+"gluteal_tendinopathy_runner": {
+"code": "gluteal_tendinopathy",
+"relation": "subtype"
+},
+"gluteal_trigger_points_cpps": {
+"code": "myofascial_trigger_points",
+"relation": "subtype"
+},
+"gluteus_maximus_weakness": {
+"code": "gluteal_weakness",
+"relation": "subtype"
+},
+"gluteus_medius_sarcopenia": {
+"code": "sarcopenia",
+"relation": "subtype"
+},
+"gluteus_medius_tendinopathy": {
+"code": "gluteal_tendinopathy",
+"relation": "subtype"
+},
+"gluteus_medius_weakness_sb": {
+"code": "hip_abductor_weakness",
+"relation": "subtype"
+},
+"gluteus_minimus_weakness": {
+"code": "hip_abductor_weakness",
+"relation": "subtype"
+},
+"golfers_elbow_flexor_pronator": {
+"code": "medial_epicondylalgia",
+"relation": "same"
+},
+"gout_ankle_instability": {
+"code": "gout",
+"relation": "same"
+},
+"gout_ankle_stiffness": {
+"code": "gout",
+"relation": "same"
+},
+"gout_antalgic_gait": {
+"code": "gout",
+"relation": "same"
+},
+"gout_calf_weakness": {
+"code": "gout",
+"relation": "subtype"
+},
+"gout_cardiometabolic_care": {
+"code": "gout",
+"relation": "subtype"
+},
+"gout_first_mtp_stiffness": {
+"code": "gout",
+"relation": "subtype"
+},
+"gout_foot_weakness": {
+"code": "gout",
+"relation": "subtype"
+},
+"gout_lower_limb_deconditioning": {
+"code": "gout",
+"relation": "subtype"
+},
+"gout_post_flare": {
+"code": "gout",
+"relation": "subtype"
+},
+"gout_post_flare_edema": {
+"code": "gout",
+"relation": "subtype"
+},
+"grasp_release_impairment": {
+"code": "fine_motor_impairment",
+"relation": "subtype"
+},
+"greater_trochanteric_enthesitis": {
+"code": "enthesitis",
+"relation": "subtype"
+},
+"grip_strength_deficit": {
+"code": "grip_weakness",
+"relation": "same"
+},
+"grip_weakness_ra": {
+"code": "grip_weakness",
+"relation": "same"
+},
+"groin_adductor_injury": {
+"code": "adductor_strain",
+"relation": "subtype"
+},
+"groin_pain_athlete": {
+"code": "groin_pain",
+"relation": "subtype"
+},
+"groin_pain_rehab": {
+"code": "groin_pain",
+"relation": "same"
+},
+"groin_strain_subacute": {
+"code": "adductor_strain",
+"relation": "subtype"
+},
+"groin_testicular_referred_pain": {
+"code": "groin_pain",
+"relation": "subtype"
+},
+"gtps_late": {
+"code": "greater_trochanteric_pain_syndrome",
+"relation": "same"
+},
+"guillain_barre_syndrome_aidp_aman": {
+"code": "guillain_barre_syndrome",
+"relation": "subtype"
+},
+"guyons_canal_syndrome": {
+"code": "peripheral_neuropathy",
+"relation": "subtype"
+},
+"gynecologic_cancer_lymphedema": {
+"code": "lymphedema",
+"relation": "subtype"
+},
+"gynecologic_cancer_post_plnd": {
+"code": "cancer",
+"relation": "subtype"
+},
+"gynecologic_cancer_rehab": {
+"code": "cancer",
+"relation": "subtype"
+},
+"gynecologic_cancer_survivor": {
+"code": "cancer",
+"relation": "subtype"
+},
+"gynecologic_cancer_survivorship": {
+"code": "cancer",
+"relation": "subtype"
+},
+"gynecologic_oncology_postop": {
+"code": "cancer",
+"relation": "subtype"
+},
+"gynecologic_oncology_survivor": {
+"code": "cancer",
+"relation": "subtype"
+},
+"hallux_rigidus": {
+"code": "osteoarthritis_unspecified",
+"relation": "subtype"
+},
+"hamstring_pelvic_floor_tightness": {
+"code": "muscle_tightness",
+"relation": "subtype"
+},
+"hamstring_post_injury_prep": {
+"code": "hamstring_strain",
+"relation": "same"
+},
+"hamstring_shortening": {
+"code": "hamstring_tightness",
+"relation": "same"
+},
+"hamstring_strain_aquatic_rehab": {
+"code": "hamstring_strain",
+"relation": "same"
+},
+"hamstring_strain_grade1_2": {
+"code": "hamstring_strain",
+"relation": "subtype"
+},
+"hamstring_strain_late": {
+"code": "hamstring_strain",
+"relation": "subtype"
+},
+"hamstring_strain_late_rehab": {
+"code": "hamstring_strain",
+"relation": "subtype"
+},
+"hamstring_strain_mid": {
+"code": "hamstring_strain",
+"relation": "same"
+},
+"hamstring_strain_mid_late": {
+"code": "hamstring_strain",
+"relation": "subtype"
+},
+"hamstring_strain_recovery": {
+"code": "hamstring_strain",
+"relation": "same"
+},
+"hamstring_strain_rts": {
+"code": "hamstring_strain",
+"relation": "same"
+},
+"hamstring_strain_subacute": {
+"code": "hamstring_strain",
+"relation": "subtype"
+},
+"hand_clumsiness": {
+"code": "fine_motor_impairment",
+"relation": "same"
+},
+"hand_dexterity_deficit": {
+"code": "fine_motor_impairment",
+"relation": "same"
+},
+"hand_dexterity_loss": {
+"code": "fine_motor_impairment",
+"relation": "same"
+},
+"hand_osteoarthritis_adl": {
+"code": "hand_osteoarthritis",
+"relation": "subtype"
+},
+"hand_osteoarthritis_mild": {
+"code": "hand_osteoarthritis",
+"relation": "subtype"
+},
+"hand_release_deficit": {
+"code": "fine_motor_impairment",
+"relation": "subtype"
+},
+"hand_spasticity": {
+"code": "spasticity",
+"relation": "subtype"
+},
+"hand_spasticity_mild": {
+"code": "spasticity",
+"relation": "subtype"
+},
+"hand_weakness_adl": {
+"code": "hand_weakness",
+"relation": "same"
+},
+"hand_wrist_lymphedema": {
+"code": "upper_limb_lymphedema",
+"relation": "subtype"
+},
+"head_and_neck_cancer_prophylactic": {
+"code": "head_and_neck_cancer",
+"relation": "same"
+},
+"head_and_neck_lymphedema": {
+"code": "lymphedema",
+"relation": "subtype"
+},
+"head_neck_cancer_dysphagia": {
+"code": "head_and_neck_cancer",
+"relation": "population"
+},
+"head_neck_cancer_rehab": {
+"code": "head_and_neck_cancer",
+"relation": "same"
+},
+"head_neck_lymphedema": {
+"code": "lymphedema",
+"relation": "subtype"
+},
+"head_neck_radiation_fibrosis": {
+"code": "radiation_fibrosis",
+"relation": "subtype"
+},
+"healed_vertebral_fracture": {
+"code": "vertebral_fracture",
+"relation": "subtype"
+},
+"heart_failure_imt": {
+"code": "heart_failure",
+"relation": "same"
+},
+"heart_failure_stable": {
+"code": "heart_failure",
+"relation": "subtype"
+},
+"heart_failure_valvular": {
+"code": "heart_failure",
+"relation": "subtype"
+},
+"heavy_lifting_kinesiophobia": {
+"code": "kinesiophobia",
+"relation": "subtype"
+},
+"hemianopia_stroke": {
+"code": "stroke",
+"relation": "subtype"
+},
+"hemiparetic_shoulder_subluxation": {
+"code": "shoulder_instability",
+"relation": "subtype"
+},
+"hemiplegic_shoulder_subluxation": {
+"code": "stroke",
+"relation": "population"
+},
+"hemodialysis_balance_impairment": {
+"code": "balance_impairment",
+"relation": "same"
+},
+"hemorrhagic_stroke": {
+"code": "stroke",
+"relation": "subtype"
+},
+"hfpef": {
+"code": "heart_failure_preserved_ef",
+"relation": "same"
+},
+"hfpef_heart_failure": {
+"code": "heart_failure_preserved_ef",
+"relation": "same"
+},
+"hfref": {
+"code": "heart_failure_reduced_ef",
+"relation": "same"
+},
+"hfref_heart_failure": {
+"code": "heart_failure_reduced_ef",
+"relation": "same"
+},
+"high_ankle_sprain": {
+"code": "ankle_sprain",
+"relation": "subtype"
+},
+"high_fall_risk_older_adult": {
+"code": "fall_risk",
+"relation": "subtype"
+},
+"high_paraplegia": {
+"code": "paraplegia",
+"relation": "subtype"
+},
+"high_tetraplegia": {
+"code": "tetraplegia",
+"relation": "subtype"
+},
+"high_thoracic_sci": {
+"code": "paraplegia",
+"relation": "subtype"
+},
+"high_thoracic_sci_t1_t6": {
+"code": "paraplegia",
+"relation": "subtype"
+},
+"hip_abductor_weakness_cp": {
+"code": "cerebral_palsy",
+"relation": "subtype"
+},
+"hip_adductor_spasticity": {
+"code": "spasticity",
+"relation": "subtype"
+},
+"hip_adductor_tightness": {
+"code": "muscle_tightness",
+"relation": "subtype"
+},
+"hip_arthroplasty_rehab": {
+"code": "total_hip_arthroplasty",
+"relation": "same"
+},
+"hip_extension_weakness_cp": {
+"code": "cerebral_palsy",
+"relation": "subtype"
+},
+"hip_extensor_weakness": {
+"code": "gluteal_weakness",
+"relation": "subtype"
+},
+"hip_external_rotator_tightness": {
+"code": "muscle_tightness",
+"relation": "subtype"
+},
+"hip_flexion_contracture_dmd": {
+"code": "duchenne_muscular_dystrophy",
+"relation": "subtype"
+},
+"hip_flexor_tendinopathy_late": {
+"code": "tendinopathy_unspecified",
+"relation": "subtype"
+},
+"hip_gluteal_weakness": {
+"code": "gluteal_weakness",
+"relation": "same"
+},
+"hip_hemiarthroplasty_postop": {
+"code": "hip_hemiarthroplasty",
+"relation": "same"
+},
+"hip_instability_athlete": {
+"code": "hip_instability",
+"relation": "same"
+},
+"hip_ir_deficit": {
+"code": "hip_stiffness",
+"relation": "subtype"
+},
+"hip_knee_osteoarthritis_cane": {
+"code": "osteoarthritis_unspecified",
+"relation": "subtype"
+},
+"hip_microinstability": {
+"code": "hip_instability",
+"relation": "subtype"
+},
+"hip_osteoarthritis_mild": {
+"code": "hip_osteoarthritis",
+"relation": "subtype"
+},
+"hip_osteoarthritis_prehab": {
+"code": "hip_osteoarthritis",
+"relation": "same"
+},
+"hip_rotational_stiffness": {
+"code": "hip_stiffness",
+"relation": "subtype"
+},
+"hip_rotator_tightness": {
+"code": "muscle_tightness",
+"relation": "subtype"
+},
+"home_fall_risk": {
+"code": "fall_risk",
+"relation": "subtype"
+},
+"horizontal_canal_bppv_apogeotropic": {
+"code": "horizontal_canal_bppv",
+"relation": "subtype"
+},
+"horizontal_canal_bppv_geotropic": {
+"code": "horizontal_canal_bppv",
+"relation": "subtype"
+},
+"hospital_associated_deconditioning": {
+"code": "hospital_deconditioning",
+"relation": "same"
+},
+"hsct_fatigue_steroid_myopathy": {
+"code": "steroid_induced_myopathy",
+"relation": "subtype"
+},
+"humeral_diaphysis_orif_postop": {
+"code": "fracture_unspecified",
+"relation": "subtype"
+},
+"humeral_fracture_radial_nerve_monitoring": {
+"code": "fracture_unspecified",
+"relation": "subtype"
+},
+"humeral_shaft_fracture_sarmiento_brace": {
+"code": "fracture_unspecified",
+"relation": "subtype"
+},
+"huntingtons_disease_early_mid_stage": {
+"code": "huntington_disease",
+"relation": "subtype"
+},
+"hyperkyphosis": {
+"code": "thoracic_kyphosis",
+"relation": "same"
+},
+"hyperkyphosis_osteoporosis_rehab": {
+"code": "osteoporosis",
+"relation": "subtype"
+},
+"hypermobile_shoulder": {
+"code": "shoulder_instability",
+"relation": "subtype"
+},
+"hypertonic_pelvic_floor_male": {
+"code": "hypertonic_pelvic_floor",
+"relation": "subtype"
+},
+"hypothenar_atrophy": {
+"code": "muscle_atrophy",
+"relation": "subtype"
+},
+"iadl_finance_deficit": {
+"code": "adl_deficit",
+"relation": "subtype"
+},
+"icd_implantable_defibrillator": {
+"code": "implantable_cardioverter_defibrillator",
+"relation": "same"
+},
+"idiopathic_scoliosis_adult_stiffness": {
+"code": "adult_scoliosis",
+"relation": "subtype"
+},
+"iliopsoas_related_groin_pain": {
+"code": "groin_pain",
+"relation": "subtype"
+},
+"iliopsoas_tendinopathy": {
+"code": "tendinopathy_unspecified",
+"relation": "subtype"
+},
+"iliotibial_band_syndrome_itbs": {
+"code": "iliotibial_band_syndrome",
+"relation": "same"
+},
+"iliotibial_band_syndrome_runner": {
+"code": "iliotibial_band_syndrome",
+"relation": "subtype"
+},
+"impact_fear_avoidance": {
+"code": "fear_avoidance",
+"relation": "subtype"
+},
+"impaired_ankle_balance_strategy": {
+"code": "balance_impairment",
+"relation": "subtype"
+},
+"impaired_balance": {
+"code": "balance_impairment",
+"relation": "same"
+},
+"impaired_protective_stepping": {
+"code": "balance_impairment",
+"relation": "subtype"
+},
+"impaired_self_awareness": {
+"code": "cognitive_impairment",
+"relation": "subtype"
+},
+"impaired_sitting_balance": {
+"code": "balance_impairment",
+"relation": "subtype"
+},
+"impingement_late_stage": {
+"code": "subacromial_pain_syndrome",
+"relation": "subtype"
+},
+"impingement_rehab": {
+"code": "subacromial_pain_syndrome",
+"relation": "same"
+},
+"in_hand_manipulation_deficit": {
+"code": "fine_motor_impairment",
+"relation": "subtype"
+},
+"inclusion_body_myositis": {
+"code": "neuromuscular_disease",
+"relation": "subtype"
+},
+"incomplete_sci": {
+"code": "spinal_cord_injury",
+"relation": "subtype"
+},
+"incomplete_sci_ais_c": {
+"code": "spinal_cord_injury",
+"relation": "subtype"
+},
+"incomplete_sci_ais_cd": {
+"code": "spinal_cord_injury",
+"relation": "subtype"
+},
+"incomplete_sci_ais_d": {
+"code": "spinal_cord_injury",
+"relation": "subtype"
+},
+"industrial_back_injury_rehab": {
+"code": "work_related_injury",
+"relation": "subtype"
+},
+"industrial_reconditioning": {
+"code": "deconditioning",
+"relation": "subtype"
+},
+"infant_carrying_deconditioning": {
+"code": "deconditioning",
+"relation": "subtype"
+},
+"infant_crawling_delay": {
+"code": "gross_motor_delay",
+"relation": "subtype"
+},
+"infant_sitting_delay": {
+"code": "gross_motor_delay",
+"relation": "subtype"
+},
+"infraspinatus_tendinopathy": {
+"code": "rotator_cuff_tendinopathy",
+"relation": "subtype"
+},
+"infraspinatus_weakness": {
+"code": "rotator_cuff_weakness",
+"relation": "subtype"
+},
+"inpatient_bedrest_atrophy": {
+"code": "muscle_atrophy",
+"relation": "subtype"
+},
+"inpatient_leukemia": {
+"code": "cancer",
+"relation": "subtype"
+},
+"inpatient_lymphoma": {
+"code": "cancer",
+"relation": "subtype"
+},
+"insertional_achilles_enthesitis": {
+"code": "enthesitis",
+"relation": "subtype"
+},
+"insertional_achilles_tendinopathy": {
+"code": "achilles_tendinopathy",
+"relation": "subtype"
+},
+"insertional_achilles_tendinopathy_late": {
+"code": "achilles_tendinopathy",
+"relation": "subtype"
+},
+"insomnia_chronic_pain": {
+"code": "chronic_pain",
+"relation": "same"
+},
+"intact_skin_dpn": {
+"code": "diabetic_peripheral_neuropathy",
+"relation": "same"
+},
+"intercritical_gout": {
+"code": "gout",
+"relation": "subtype"
+},
+"internal_impingement_thrower": {
+"code": "throwing_shoulder_pain",
+"relation": "subtype"
+},
+"interossei_weakness": {
+"code": "hand_weakness",
+"relation": "subtype"
+},
+"interphalangeal_hand_osteoarthritis": {
+"code": "hand_osteoarthritis",
+"relation": "subtype"
+},
+"intertrochanteric_femur_im_nail": {
+"code": "hip_fracture",
+"relation": "subtype"
+},
+"intertrochanteric_fracture": {
+"code": "hip_fracture",
+"relation": "subtype"
+},
+"intraarticular_calcaneal_fracture": {
+"code": "fracture_unspecified",
+"relation": "subtype"
+},
+"intraarticular_knee_fracture_postop": {
+"code": "fracture_unspecified",
+"relation": "subtype"
+},
+"intradialytic_muscle_cramps": {
+"code": "muscle_spasm",
+"relation": "subtype"
+},
+"intrinsic_foot_atrophy": {
+"code": "muscle_atrophy",
+"relation": "subtype"
+},
+"intrinsic_hand_weakness": {
+"code": "hand_weakness",
+"relation": "subtype"
+},
+"intrinsic_muscle_tightness": {
+"code": "hand_intrinsic_tightness",
+"relation": "same"
+},
+"intrinsic_muscle_tightness_hand": {
+"code": "hand_intrinsic_tightness",
+"relation": "same"
+},
+"intrinsic_weakness": {
+"code": "hand_weakness",
+"relation": "subtype"
+},
+"irritable_frozen_shoulder": {
+"code": "adhesive_capsulitis",
+"relation": "subtype"
+},
+"ischemic_stroke": {
+"code": "stroke",
+"relation": "subtype"
+},
+"ischial_tuberosity_tendon_pain": {
+"code": "proximal_hamstring_tendinopathy",
+"relation": "same"
+},
+"itb_contracture_dmd": {
+"code": "duchenne_muscular_dystrophy",
+"relation": "subtype"
+},
+"itb_runner": {
+"code": "iliotibial_band_syndrome",
+"relation": "subtype"
+},
+"jar_opening_difficulty": {
+"code": "adl_deficit",
+"relation": "subtype"
+},
+"jia_joint_contracture": {
+"code": "juvenile_idiopathic_arthritis",
+"relation": "subtype"
+},
+"jia_tmj_involvement": {
+"code": "juvenile_idiopathic_arthritis",
+"relation": "subtype"
+},
+"jumper_knee": {
+"code": "patellar_tendinopathy",
+"relation": "same"
+},
+"juvenile_idiopathic_arthritis_flare": {
+"code": "juvenile_idiopathic_arthritis",
+"relation": "subtype"
+},
+"juvenile_idiopathic_arthritis_hand": {
+"code": "juvenile_idiopathic_arthritis",
+"relation": "subtype"
+},
+"juvenile_idiopathic_arthritis_remission": {
+"code": "juvenile_idiopathic_arthritis",
+"relation": "subtype"
+},
+"key_pinch_weakness": {
+"code": "grip_weakness",
+"relation": "subtype"
+},
+"kinesiophobia_chronic_pain": {
+"code": "kinesiophobia",
+"relation": "same"
+},
+"klumpke_palsy": {
+"code": "brachial_plexus_injury",
+"relation": "subtype"
+},
+"knee_ankle_ra_offloading": {
+"code": "rheumatoid_arthritis",
+"relation": "same"
+},
+"knee_arthroplasty_rehab": {
+"code": "total_knee_arthroplasty",
+"relation": "same"
+},
+"knee_flexion_contracture": {
+"code": "knee_stiffness",
+"relation": "subtype"
+},
+"knee_flexion_contracture_dmd": {
+"code": "duchenne_muscular_dystrophy",
+"relation": "subtype"
+},
+"knee_flexion_contracture_preop": {
+"code": "knee_stiffness",
+"relation": "subtype"
+},
+"knee_hip_oa_obesity": {
+"code": "osteoarthritis_unspecified",
+"relation": "subtype"
+},
+"knee_oa_chronic": {
+"code": "knee_osteoarthritis",
+"relation": "same"
+},
+"knee_oa_cyclist": {
+"code": "knee_osteoarthritis",
+"relation": "subtype"
+},
+"knee_oa_with_ohs": {
+"code": "knee_osteoarthritis",
+"relation": "subtype"
+},
+"knee_osteoarthritis_adl": {
+"code": "knee_osteoarthritis",
+"relation": "same"
+},
+"knee_osteoarthritis_mild": {
+"code": "knee_osteoarthritis",
+"relation": "subtype"
+},
+"knee_osteoarthritis_obesity": {
+"code": "knee_osteoarthritis",
+"relation": "subtype"
+},
+"knee_osteoarthritis_prehab": {
+"code": "knee_osteoarthritis",
+"relation": "subtype"
+},
+"knee_osteoarthritis_t2dm": {
+"code": "knee_osteoarthritis",
+"relation": "subtype"
+},
+"knee_proprioceptive_deficit": {
+"code": "knee_proprioceptive_impairment",
+"relation": "same"
+},
+"knee_stiffness_rotational": {
+"code": "knee_stiffness",
+"relation": "subtype"
+},
+"kyphoscoliosis_hypoventilation": {
+"code": "kyphoscoliosis",
+"relation": "subtype"
+},
+"kyphoscoliosis_restrictive": {
+"code": "kyphoscoliosis",
+"relation": "subtype"
+},
+"kyphotic_posture": {
+"code": "postural_kyphosis",
+"relation": "same"
+},
+"l2_l4_radiculopathy": {
+"code": "lumbar_radiculopathy",
+"relation": "subtype"
+},
+"lactation_upper_crossed_posture": {
+"code": "upper_crossed_syndrome",
+"relation": "same"
+},
+"late_effects_of_poliomyelitis": {
+"code": "neuromuscular_disease",
+"relation": "subtype"
+},
+"lateral_ankle_sprain": {
+"code": "ankle_sprain",
+"relation": "subtype"
+},
+"lateral_ankle_sprain_late": {
+"code": "ankle_sprain",
+"relation": "subtype"
+},
+"lateral_ankle_sprain_recovery": {
+"code": "ankle_sprain",
+"relation": "subtype"
+},
+"lateral_ankle_sprain_rts": {
+"code": "ankle_sprain",
+"relation": "subtype"
+},
+"lateral_ankle_sprain_subacute": {
+"code": "ankle_sprain",
+"relation": "subtype"
+},
+"lateral_core_deconditioning": {
+"code": "core_weakness",
+"relation": "subtype"
+},
+"lateral_core_weakness": {
+"code": "core_weakness",
+"relation": "subtype"
+},
+"lateral_epicondyle_enthesitis": {
+"code": "enthesitis",
+"relation": "subtype"
+},
+"lateral_epicondylitis_rtw": {
+"code": "lateral_epicondylalgia",
+"relation": "same"
+},
+"lateral_fall_risk": {
+"code": "fall_risk",
+"relation": "subtype"
+},
+"lateral_instability_geriatric": {
+"code": "lateral_balance_instability",
+"relation": "same"
+},
+"lateral_knee_runner_pain": {
+"code": "lateral_knee_pain",
+"relation": "subtype"
+},
+"lateral_meniscus_root_repair": {
+"code": "meniscus_repair",
+"relation": "subtype"
+},
+"lateral_patellar_tilt": {
+"code": "patellar_maltracking",
+"relation": "subtype"
+},
+"lateral_pinch_weakness": {
+"code": "grip_weakness",
+"relation": "subtype"
+},
+"lateral_stability_deficit": {
+"code": "lateral_balance_instability",
+"relation": "same"
+},
+"lateral_vestibular_instability": {
+"code": "lateral_balance_instability",
+"relation": "subtype"
+},
+"lateropulsion": {
+"code": "postural_instability",
+"relation": "subtype"
+},
+"latissimus_tightness": {
+"code": "muscle_tightness",
+"relation": "subtype"
+},
+"lcl_sprain": {
+"code": "ligament_injury_unspecified",
+"relation": "subtype"
+},
+"left_inattention": {
+"code": "hemispatial_neglect",
+"relation": "subtype"
+},
+"left_lumbar_ais": {
+"code": "adolescent_idiopathic_scoliosis",
+"relation": "subtype"
+},
+"letter_formation_difficulty": {
+"code": "fine_motor_impairment",
+"relation": "subtype"
+},
+"leukemia_remission": {
+"code": "cancer",
+"relation": "subtype"
+},
+"levator_ani_spasm": {
+"code": "hypertonic_pelvic_floor",
+"relation": "subtype"
+},
+"levator_scapulae_myalgia": {
+"code": "myofascial_pain",
+"relation": "subtype"
+},
+"levator_scapulae_tightness": {
+"code": "muscle_tightness",
+"relation": "subtype"
+},
+"lifting_fear_avoidance": {
+"code": "fear_avoidance",
+"relation": "subtype"
+},
+"lifting_kinesiophobia": {
+"code": "kinesiophobia",
+"relation": "same"
+},
+"lipedema_with_lymphedema": {
+"code": "lymphedema",
+"relation": "same"
+},
+"lisfranc_fracture_dislocation_orif": {
+"code": "lisfranc_injury",
+"relation": "subtype"
+},
+"lisfranc_fracture_rehab": {
+"code": "lisfranc_injury",
+"relation": "subtype"
+},
+"long_covid_dysfunctional_breathing": {
+"code": "post_covid_condition",
+"relation": "subtype"
+},
+"long_covid_pacing": {
+"code": "post_covid_condition",
+"relation": "same"
+},
+"long_covid_pese": {
+"code": "post_covid_condition",
+"relation": "subtype"
+},
+"long_covid_pots": {
+"code": "post_covid_condition",
+"relation": "subtype"
+},
+"long_lie_prevention": {
+"code": "long_lie_risk",
+"relation": "same"
+},
+"low_aerobic_fitness_youth": {
+"code": "deconditioning",
+"relation": "subtype"
+},
+"low_back_pain_chronic": {
+"code": "low_back_pain",
+"relation": "subtype"
+},
+"low_back_pain_thoracic_deficit": {
+"code": "low_back_pain",
+"relation": "subtype"
+},
+"low_back_rehab_late": {
+"code": "low_back_pain",
+"relation": "subtype"
+},
+"low_back_rehab_mid": {
+"code": "low_back_pain",
+"relation": "subtype"
+},
+"low_back_stiffness": {
+"code": "lumbar_hypomobility",
+"relation": "same"
+},
+"low_gait_speed_geriatric": {
+"code": "slow_gait_speed",
+"relation": "subtype"
+},
+"low_grip_strength": {
+"code": "grip_weakness",
+"relation": "same"
+},
+"low_handgrip_strength": {
+"code": "grip_weakness",
+"relation": "same"
+},
+"low_seat_transfer_difficulty": {
+"code": "adl_deficit",
+"relation": "subtype"
+},
+"low_thoracic_sci": {
+"code": "spinal_cord_injury",
+"relation": "subtype"
+},
+"low_thoracic_sci_t9_t12": {
+"code": "paraplegia",
+"relation": "subtype"
+},
+"low_vision_fall_risk": {
+"code": "fall_risk",
+"relation": "subtype"
+},
+"lower_extremity_pad": {
+"code": "peripheral_artery_disease",
+"relation": "same"
+},
+"lower_limb_deconditioning": {
+"code": "deconditioning",
+"relation": "subtype"
+},
+"lower_limb_enthesitis": {
+"code": "enthesitis",
+"relation": "subtype"
+},
+"lower_limb_fracture_crutches": {
+"code": "fracture_unspecified",
+"relation": "subtype"
+},
+"lower_limb_lymphedema": {
+"code": "lymphedema",
+"relation": "subtype"
+},
+"lower_limb_lymphedema_gyn_onc": {
+"code": "lymphedema",
+"relation": "subtype"
+},
+"lower_limb_osteoarthritis": {
+"code": "osteoarthritis_unspecified",
+"relation": "subtype"
+},
+"lower_limb_sarcopenia": {
+"code": "sarcopenia",
+"relation": "subtype"
+},
+"lower_limb_spasticity": {
+"code": "spasticity",
+"relation": "subtype"
+},
+"lumbar_compression_pain": {
+"code": "low_back_pain",
+"relation": "subtype"
+},
+"lumbar_disc_derangement": {
+"code": "lumbar_derangement_syndrome",
+"relation": "subtype"
+},
+"lumbar_disc_herniation_radiculopathy": {
+"code": "lumbar_disc_herniation",
+"relation": "subtype"
+},
+"lumbar_disc_herniation_recovery": {
+"code": "lumbar_disc_herniation",
+"relation": "subtype"
+},
+"lumbar_disc_herniation_subacute": {
+"code": "lumbar_disc_herniation",
+"relation": "subtype"
+},
+"lumbar_disc_rtw": {
+"code": "lumbar_disc_herniation",
+"relation": "subtype"
+},
+"lumbar_discogenic_pain": {
+"code": "discogenic_low_back_pain",
+"relation": "same"
+},
+"lumbar_extension_loss": {
+"code": "lumbar_hypomobility",
+"relation": "subtype"
+},
+"lumbar_facet_arthropathy": {
+"code": "facet_joint_osteoarthritis",
+"relation": "subtype"
+},
+"lumbar_facet_osteoarthritis": {
+"code": "facet_joint_osteoarthritis",
+"relation": "subtype"
+},
+"lumbar_facet_stiffness": {
+"code": "lumbar_hypomobility",
+"relation": "subtype"
+},
+"lumbar_flexion_stiffness": {
+"code": "lumbar_hypomobility",
+"relation": "subtype"
+},
+"lumbar_fusion_rehab": {
+"code": "lumbar_spinal_fusion",
+"relation": "same"
+},
+"lumbar_instability": {
+"code": "lumbar_segmental_instability",
+"relation": "same"
+},
+"lumbar_instability_athlete": {
+"code": "lumbar_segmental_instability",
+"relation": "subtype"
+},
+"lumbar_multilevel_spinal_fusion_postop": {
+"code": "lumbar_spinal_fusion",
+"relation": "subtype"
+},
+"lumbar_pelvic_instability": {
+"code": "lumbar_segmental_instability",
+"relation": "subtype"
+},
+"lumbar_pelvic_stiffness": {
+"code": "lumbar_hypomobility",
+"relation": "subtype"
+},
+"lumbar_primary_ais": {
+"code": "adolescent_idiopathic_scoliosis",
+"relation": "subtype"
+},
+"lumbar_radiculopathy_extension_bias": {
+"code": "lumbar_radiculopathy",
+"relation": "subtype"
+},
+"lumbar_rotational_instability": {
+"code": "lumbar_segmental_instability",
+"relation": "subtype"
+},
+"lumbar_sci": {
+"code": "spinal_cord_injury",
+"relation": "subtype"
+},
+"lumbar_scoliosis": {
+"code": "scoliosis",
+"relation": "subtype"
+},
+"lumbar_spondylolisthesis": {
+"code": "spondylolisthesis",
+"relation": "subtype"
+},
+"lumbar_stiffness": {
+"code": "lumbar_hypomobility",
+"relation": "same"
+},
+"lung_cancer_dyspnea": {
+"code": "dyspnea",
+"relation": "subtype"
+},
+"lung_cancer_prehabilitation": {
+"code": "lung_cancer",
+"relation": "same"
+},
+"lung_cancer_rehab": {
+"code": "lung_cancer",
+"relation": "same"
+},
+"lung_cancer_sarcopenia": {
+"code": "sarcopenia",
+"relation": "same"
+},
+"lung_cancer_survivor": {
+"code": "lung_cancer",
+"relation": "same"
+},
+"lung_cancer_survivorship": {
+"code": "lung_cancer",
+"relation": "subtype"
+},
+"lymphoma_steroid_myopathy": {
+"code": "steroid_induced_myopathy",
+"relation": "same"
+},
+"lymphoma_survivor": {
+"code": "cancer",
+"relation": "subtype"
+},
+"major_cancer_surgery_prehab": {
+"code": "cancer",
+"relation": "same"
+},
+"male_hypertonic_pelvic_floor": {
+"code": "hypertonic_pelvic_floor",
+"relation": "subtype"
+},
+"male_overactive_bladder": {
+"code": "overactive_bladder",
+"relation": "subtype"
+},
+"male_pelvic_floor_overactivity": {
+"code": "hypertonic_pelvic_floor",
+"relation": "same"
+},
+"male_stress_incontinence": {
+"code": "stress_urinary_incontinence",
+"relation": "subtype"
+},
+"male_stress_urinary_incontinence": {
+"code": "stress_urinary_incontinence",
+"relation": "subtype"
+},
+"male_urge_incontinence": {
+"code": "urge_urinary_incontinence",
+"relation": "subtype"
+},
+"martial_arts_acl_rehab": {
+"code": "acl_injury",
+"relation": "subtype"
+},
+"martial_arts_ankle_cai": {
+"code": "chronic_ankle_instability",
+"relation": "subtype"
+},
+"masticatory_myalgia": {
+"code": "jaw_pain",
+"relation": "subtype"
+},
+"mcl_sprain_football_rts": {
+"code": "mcl_sprain",
+"relation": "subtype"
+},
+"mcl_sprain_grade2_3": {
+"code": "mcl_sprain",
+"relation": "subtype"
+},
+"mcl_sprain_grade2_3_early": {
+"code": "mcl_sprain",
+"relation": "subtype"
+},
+"mcl_sprain_late": {
+"code": "mcl_sprain",
+"relation": "subtype"
+},
+"mcl_sprain_mid": {
+"code": "mcl_sprain",
+"relation": "same"
+},
+"mcl_sprain_mid_late": {
+"code": "mcl_sprain",
+"relation": "same"
+},
+"mcl_sprain_rts": {
+"code": "mcl_sprain",
+"relation": "same"
+},
+"mechanical_neck_pain": {
+"code": "neck_pain",
+"relation": "subtype"
+},
+"medial_epicondyle_enthesitis": {
+"code": "enthesitis",
+"relation": "subtype"
+},
+"medial_epicondylopathy_thrower": {
+"code": "medial_epicondylalgia",
+"relation": "same"
+},
+"medial_meniscus_posterior_root_repair": {
+"code": "meniscus_repair",
+"relation": "subtype"
+},
+"medial_scapular_winging": {
+"code": "scapular_dyskinesis",
+"relation": "subtype"
+},
+"median_nerve_palsy_reinnervation": {
+"code": "median_nerve_entrapment",
+"relation": "subtype"
+},
+"median_ulnar_nerve_repair": {
+"code": "peripheral_nerve_repair",
+"relation": "subtype"
+},
+"medication_management_deficit": {
+"code": "adl_deficit",
+"relation": "subtype"
+},
+"mediolateral_instability": {
+"code": "lateral_balance_instability",
+"relation": "same"
+},
+"memory_impairment": {
+"code": "cognitive_impairment",
+"relation": "subtype"
+},
+"meniscus_repair_late": {
+"code": "meniscus_repair",
+"relation": "same"
+},
+"meniscus_repair_mid": {
+"code": "meniscus_repair",
+"relation": "same"
+},
+"meniscus_repair_rts": {
+"code": "meniscus_repair",
+"relation": "same"
+},
+"meniscus_root_repair_late": {
+"code": "meniscus_repair",
+"relation": "subtype"
+},
+"meniscus_root_repair_mid": {
+"code": "meniscus_repair",
+"relation": "subtype"
+},
+"menopause_gluteal_sarcopenia": {
+"code": "sarcopenia",
+"relation": "subtype"
+},
+"metacarpal_fracture": {
+"code": "fracture_unspecified",
+"relation": "subtype"
+},
+"mid_back_myofascial_tightness": {
+"code": "muscle_tightness",
+"relation": "subtype"
+},
+"mid_back_stiffness": {
+"code": "thoracic_spine_stiffness",
+"relation": "same"
+},
+"midcarpal_instability": {
+"code": "joint_instability",
+"relation": "subtype"
+},
+"midfoot_ligamentous_reconstruction": {
+"code": "midfoot_sprain",
+"relation": "subtype"
+},
+"midportion_achilles_tendinopathy_late": {
+"code": "midportion_achilles_tendinopathy",
+"relation": "subtype"
+},
+"midportion_achilles_tendinopathy_stage3": {
+"code": "midportion_achilles_tendinopathy",
+"relation": "subtype"
+},
+"mild_cognitive_impairment": {
+"code": "cognitive_impairment",
+"relation": "subtype"
+},
+"mild_cognitive_impairment_adl": {
+"code": "cognitive_impairment",
+"relation": "subtype"
+},
+"mild_moderate_memory_impairment": {
+"code": "cognitive_impairment",
+"relation": "subtype"
+},
+"mild_moderate_ms_edss_2_5": {
+"code": "multiple_sclerosis",
+"relation": "subtype"
+},
+"mild_peripheral_neuropathy": {
+"code": "peripheral_neuropathy",
+"relation": "subtype"
+},
+"mild_tbi": {
+"code": "traumatic_brain_injury",
+"relation": "subtype"
+},
+"mitral_regurgitation_repaired": {
+"code": "valvular_heart_disease",
+"relation": "subtype"
+},
+"mitral_valve_repair": {
+"code": "heart_valve_surgery",
+"relation": "subtype"
+},
+"moderate_tbi": {
+"code": "traumatic_brain_injury",
+"relation": "subtype"
+},
+"morning_heel_pain": {
+"code": "heel_pain",
+"relation": "subtype"
+},
+"morning_knee_stiffness": {
+"code": "knee_stiffness",
+"relation": "subtype"
+},
+"morning_stiffness_fibromyalgia": {
+"code": "fibromyalgia",
+"relation": "same"
+},
+"motion_provoked_dizziness": {
+"code": "motion_sensitivity",
+"relation": "same"
+},
+"mouse_elbow_lateral_epicondylitis": {
+"code": "lateral_epicondylalgia",
+"relation": "same"
+},
+"ms_ataxia": {
+"code": "multiple_sclerosis",
+"relation": "subtype"
+},
+"ms_balance_deficit": {
+"code": "multiple_sclerosis",
+"relation": "subtype"
+},
+"ms_dizziness": {
+"code": "dizziness",
+"relation": "subtype"
+},
+"ms_dysarthria": {
+"code": "multiple_sclerosis",
+"relation": "subtype"
+},
+"ms_gait_impairment": {
+"code": "multiple_sclerosis",
+"relation": "subtype"
+},
+"ms_hand_clumsiness": {
+"code": "fine_motor_impairment",
+"relation": "subtype"
+},
+"ms_lower_limb_weakness": {
+"code": "multiple_sclerosis",
+"relation": "same"
+},
+"multi_canal_vestibular_deficit": {
+"code": "vestibular_hypofunction",
+"relation": "subtype"
+},
+"multi_joint_osteoarthritis": {
+"code": "osteoarthritis_unspecified",
+"relation": "subtype"
+},
+"multi_limb_fracture_recovery": {
+"code": "fracture_unspecified",
+"relation": "subtype"
+},
+"multidirectional_instability_athlete": {
+"code": "multidirectional_shoulder_instability",
+"relation": "same"
+},
+"multidirectional_stepping_deficit": {
+"code": "balance_impairment",
+"relation": "subtype"
+},
+"multifactorial_imbalance": {
+"code": "balance_impairment",
+"relation": "same"
+},
+"multifidus_atrophy": {
+"code": "muscle_atrophy",
+"relation": "subtype"
+},
+"multifidus_weakness": {
+"code": "spinal_extensor_weakness",
+"relation": "subtype"
+},
+"multifocal_enthesitis": {
+"code": "enthesitis",
+"relation": "subtype"
+},
+"multiple_sclerosis_cognitive": {
+"code": "multiple_sclerosis",
+"relation": "same"
+},
+"multiple_sclerosis_fatigue": {
+"code": "multiple_sclerosis",
+"relation": "subtype"
+},
+"multiple_sclerosis_foot_drop": {
+"code": "multiple_sclerosis",
+"relation": "subtype"
+},
+"multisensory_balance_impairment": {
+"code": "balance_impairment",
+"relation": "subtype"
+},
+"musculoskeletal_work_injury": {
+"code": "work_related_injury",
+"relation": "same"
+},
+"myasthenia_gravis": {
+"code": "neuromuscular_disease",
+"relation": "subtype"
+},
+"myofascial_neck_pain": {
+"code": "myofascial_pain",
+"relation": "subtype"
+},
+"myofascial_tightness": {
+"code": "muscle_tightness",
+"relation": "subtype"
+},
+"myopathy": {
+"code": "neuromuscular_disease",
+"relation": "subtype"
+},
+"myotonic_dystrophy": {
+"code": "muscular_dystrophy",
+"relation": "subtype"
+},
+"myotonic_dystrophy_dm1": {
+"code": "muscular_dystrophy",
+"relation": "subtype"
+},
+"narrow_bos_instability": {
+"code": "balance_impairment",
+"relation": "subtype"
+},
+"neck_dissection_shoulder_dysfunction": {
+"code": "shoulder_dysfunction",
+"relation": "subtype"
+},
+"neck_rsi_office_rehab": {
+"code": "repetitive_strain_injury",
+"relation": "subtype"
+},
+"neer_2_3_part_humeral_fracture": {
+"code": "proximal_humerus_fracture",
+"relation": "subtype"
+},
+"neglect_dyslexia": {
+"code": "hemispatial_neglect",
+"relation": "subtype"
+},
+"neurogenic_tos": {
+"code": "thoracic_outlet_syndrome",
+"relation": "subtype"
+},
+"neuromuscular_scoliosis": {
+"code": "scoliosis",
+"relation": "subtype"
+},
+"neuropathic_fall_risk": {
+"code": "fall_risk",
+"relation": "subtype"
+},
+"nighttime_dizziness_imbalance": {
+"code": "dizziness",
+"relation": "subtype"
+},
+"nocturia_fall_risk": {
+"code": "fall_risk",
+"relation": "subtype"
+},
+"nocturnal_bruxism": {
+"code": "bruxism",
+"relation": "subtype"
+},
+"nocturnal_fall_risk": {
+"code": "fall_risk",
+"relation": "subtype"
+},
+"non_ambulatory_dmd": {
+"code": "duchenne_muscular_dystrophy",
+"relation": "subtype"
+},
+"non_cf_bronchiectasis": {
+"code": "bronchiectasis",
+"relation": "subtype"
+},
+"nsclc_lung_resection_prehab": {
+"code": "lung_cancer",
+"relation": "subtype"
+},
+"nsclc_resection_prehab": {
+"code": "lung_cancer",
+"relation": "subtype"
+},
+"obesity_knee_hip_oa": {
+"code": "osteoarthritis_unspecified",
+"relation": "subtype"
+},
+"obesity_knee_osteoarthritis": {
+"code": "knee_osteoarthritis",
+"relation": "subtype"
+},
+"obesity_osteoarthritis": {
+"code": "osteoarthritis_unspecified",
+"relation": "same"
+},
+"obesity_quadriceps_weakness": {
+"code": "quadriceps_weakness",
+"relation": "same"
+},
+"obstetric_brachial_plexus_injury": {
+"code": "brachial_plexus_injury",
+"relation": "subtype"
+},
+"obstetric_brachial_plexus_palsy": {
+"code": "brachial_plexus_injury",
+"relation": "subtype"
+},
+"obturator_internus_myalgia": {
+"code": "myofascial_pain",
+"relation": "subtype"
+},
+"obturator_internus_myofascial_pain": {
+"code": "myofascial_pain",
+"relation": "subtype"
+},
+"obturator_internus_spasm": {
+"code": "muscle_spasm",
+"relation": "subtype"
+},
+"obturator_internus_trigger_points": {
+"code": "myofascial_trigger_points",
+"relation": "subtype"
+},
+"occupational_lifting_rehab": {
+"code": "lifting_dysfunction",
+"relation": "subtype"
+},
+"office_cervicalgia": {
+"code": "neck_pain",
+"relation": "same"
+},
+"office_low_back_pain": {
+"code": "low_back_pain",
+"relation": "subtype"
+},
+"office_postural_kyphosis": {
+"code": "postural_kyphosis",
+"relation": "subtype"
+},
+"office_rsi_ergonomics": {
+"code": "repetitive_strain_injury",
+"relation": "subtype"
+},
+"oi_pes_planus": {
+"code": "pes_planus",
+"relation": "subtype"
+},
+"older_adult_fall_prevention": {
+"code": "fall_risk",
+"relation": "same"
+},
+"older_adult_fall_risk": {
+"code": "fall_risk",
+"relation": "same"
+},
+"olecranon_fracture": {
+"code": "elbow_fracture",
+"relation": "subtype"
+},
+"oncology_fatigue_iadl": {
+"code": "cancer_related_fatigue",
+"relation": "same"
+},
+"open_space_dizziness": {
+"code": "visually_induced_dizziness",
+"relation": "subtype"
+},
+"oral_aperture_restriction": {
+"code": "microstomia",
+"relation": "same"
+},
+"orthopedic_cancer_surgery_prehab": {
+"code": "cancer",
+"relation": "subtype"
+},
+"orthostatic_fall_risk": {
+"code": "fall_risk",
+"relation": "subtype"
+},
+"orthostatic_hypotension_sci": {
+"code": "spinal_cord_injury",
+"relation": "population"
+},
+"osa_ohs_overlap": {
+"code": "obesity_hypoventilation_syndrome",
+"relation": "subtype"
+},
+"oscillopsia_during_gait": {
+"code": "oscillopsia",
+"relation": "subtype"
+},
+"osteopenia_femoral_neck": {
+"code": "osteopenia",
+"relation": "subtype"
+},
+"osteopenia_menopause": {
+"code": "osteopenia",
+"relation": "subtype"
+},
+"osteoporosis_medically_cleared_for_impact": {
+"code": "osteoporosis",
+"relation": "same"
+},
+"osteoporosis_moderate_impact_cleared": {
+"code": "osteoporosis",
+"relation": "subtype"
+},
+"osteoporosis_moderate_impact_safe": {
+"code": "osteoporosis",
+"relation": "same"
+},
+"osteoporosis_no_acute_fracture": {
+"code": "osteoporosis",
+"relation": "same"
+},
+"osteoporosis_no_vertebral_fracture": {
+"code": "osteoporosis",
+"relation": "subtype"
+},
+"osteoporosis_spine_protection": {
+"code": "osteoporosis",
+"relation": "same"
+},
+"osteoporosis_spine_sparing": {
+"code": "osteoporosis",
+"relation": "same"
+},
+"osteoporosis_stable": {
+"code": "osteoporosis",
+"relation": "subtype"
+},
+"osteoporotic_kyphosis": {
+"code": "thoracic_kyphosis",
+"relation": "subtype"
+},
+"osteoporotic_proximal_femur_fracture": {
+"code": "hip_fracture",
+"relation": "subtype"
+},
+"osteoporotic_spine_fracture": {
+"code": "vertebral_fracture",
+"relation": "subtype"
+},
+"osteoporotic_thoracic_kyphosis": {
+"code": "thoracic_kyphosis",
+"relation": "subtype"
+},
+"osteoporotic_vertebral_compression_fracture": {
+"code": "vertebral_fracture",
+"relation": "subtype"
+},
+"osteoporotic_vertebral_fracture": {
+"code": "vertebral_fracture",
+"relation": "subtype"
+},
+"ototoxicity_vestibulopathy": {
+"code": "vestibular_disorder_unspecified",
+"relation": "subtype"
+},
+"outdoor_gait_instability": {
+"code": "gait_instability",
+"relation": "subtype"
+},
+"outdoor_mobility_limitation": {
+"code": "adl_deficit",
+"relation": "subtype"
+},
+"overhead_adl_limitation": {
+"code": "adl_deficit",
+"relation": "subtype"
+},
+"overhead_impingement": {
+"code": "subacromial_pain_syndrome",
+"relation": "subtype"
+},
+"overhead_kinesiophobia": {
+"code": "kinesiophobia",
+"relation": "subtype"
+},
+"overhead_throwing_shoulder": {
+"code": "throwing_shoulder_pain",
+"relation": "same"
+},
+"overhead_worker_neck_strain": {
+"code": "neck_pain",
+"relation": "subtype"
+},
+"oxaliplatin_cipn": {
+"code": "chemotherapy_induced_peripheral_neuropathy",
+"relation": "subtype"
+},
+"palliative_cancer_fatigue": {
+"code": "cancer_related_fatigue",
+"relation": "same"
+},
+"palliative_heart_failure": {
+"code": "heart_failure",
+"relation": "same"
+},
+"palliative_malignant_lymphedema": {
+"code": "lymphedema",
+"relation": "subtype"
+},
+"palmar_fibromatosis": {
+"code": "dupuytren_contracture",
+"relation": "same"
+},
+"palmar_interossei_weakness": {
+"code": "hand_weakness",
+"relation": "subtype"
+},
+"panic_disorder_rehab": {
+"code": "panic_disorder",
+"relation": "same"
+},
+"paraplegia_aerobic_conditioning": {
+"code": "paraplegia",
+"relation": "subtype"
+},
+"paraplegia_t1_l4": {
+"code": "paraplegia",
+"relation": "subtype"
+},
+"paraplegia_wc_strength": {
+"code": "paraplegia",
+"relation": "subtype"
+},
+"paraspinal_hypertonicity": {
+"code": "muscle_spasm",
+"relation": "subtype"
+},
+"paraspinal_myofascial_tension": {
+"code": "muscle_tightness",
+"relation": "subtype"
+},
+"paraspinous_hypertonicity": {
+"code": "muscle_tightness",
+"relation": "subtype"
+},
+"parkinson_disease": {
+"code": "parkinsons_disease",
+"relation": "same"
+},
+"parkinson_hypokinetic_dysarthria": {
+"code": "parkinsons_disease",
+"relation": "subtype"
+},
+"parkinson_hypophonia_dysphagia": {
+"code": "parkinsons_disease",
+"relation": "subtype"
+},
+"parkinsons_adl": {
+"code": "parkinsons_disease",
+"relation": "same"
+},
+"parkinsons_dexterity": {
+"code": "fine_motor_impairment",
+"relation": "subtype"
+},
+"parkinsons_fine_motor_adl": {
+"code": "fine_motor_impairment",
+"relation": "subtype"
+},
+"parkinsons_rollator_control": {
+"code": "parkinsons_disease",
+"relation": "same"
+},
+"parkinsons_tremor_adl": {
+"code": "parkinsons_disease",
+"relation": "same"
+},
+"parkinsons_turning_safety": {
+"code": "parkinsons_disease",
+"relation": "same"
+},
+"paroxysmal_afib": {
+"code": "atrial_fibrillation",
+"relation": "subtype"
+},
+"paroxysmal_afib_rehab": {
+"code": "atrial_fibrillation",
+"relation": "subtype"
+},
+"partial_rotator_cuff_tear": {
+"code": "rotator_cuff_disorder",
+"relation": "subtype"
+},
+"patellar_apophysitis": {
+"code": "osgood_schlatter_disease",
+"relation": "same"
+},
+"patellar_enthesitis": {
+"code": "enthesitis",
+"relation": "subtype"
+},
+"patellar_tendinopathy_early": {
+"code": "patellar_tendinopathy",
+"relation": "same"
+},
+"patellar_tendinopathy_jumpers_knee": {
+"code": "patellar_tendinopathy",
+"relation": "same"
+},
+"patellar_tendinopathy_late": {
+"code": "patellar_tendinopathy",
+"relation": "subtype"
+},
+"patellar_tendinopathy_mid": {
+"code": "patellar_tendinopathy",
+"relation": "same"
+},
+"patellar_tendinopathy_runner": {
+"code": "patellar_tendinopathy",
+"relation": "same"
+},
+"patellar_tendinopathy_stage2": {
+"code": "patellar_tendinopathy",
+"relation": "subtype"
+},
+"patellar_tendinopathy_stage3": {
+"code": "patellar_tendinopathy",
+"relation": "subtype"
+},
+"patellar_tendinopathy_stage4": {
+"code": "patellar_tendinopathy",
+"relation": "subtype"
+},
+"patellofemoral_athlete": {
+"code": "patellofemoral_pain",
+"relation": "subtype"
+},
+"patellofemoral_oa": {
+"code": "knee_osteoarthritis",
+"relation": "subtype"
+},
+"patellofemoral_osteoarthritis": {
+"code": "knee_osteoarthritis",
+"relation": "subtype"
+},
+"patellofemoral_pain_late": {
+"code": "patellofemoral_pain",
+"relation": "subtype"
+},
+"patellofemoral_pain_mid": {
+"code": "patellofemoral_pain",
+"relation": "subtype"
+},
+"patellofemoral_pain_rts": {
+"code": "patellofemoral_pain",
+"relation": "same"
+},
+"patellofemoral_pain_runner": {
+"code": "patellofemoral_pain",
+"relation": "same"
+},
+"patellofemoral_pain_sport": {
+"code": "patellofemoral_pain",
+"relation": "same"
+},
+"patellofemoral_pain_syndrome": {
+"code": "patellofemoral_pain",
+"relation": "same"
+},
+"pcl_injury": {
+"code": "pcl_sprain",
+"relation": "same"
+},
+"pcl_injury_nonop": {
+"code": "pcl_sprain",
+"relation": "subtype"
+},
+"pcl_reconstruction_late": {
+"code": "pcl_reconstruction",
+"relation": "same"
+},
+"pcl_reconstruction_mid": {
+"code": "pcl_reconstruction",
+"relation": "subtype"
+},
+"pcl_reconstruction_rehab": {
+"code": "pcl_reconstruction",
+"relation": "subtype"
+},
+"pcl_reconstruction_rts": {
+"code": "pcl_reconstruction",
+"relation": "same"
+},
+"pcl_tear_nonop_mid": {
+"code": "pcl_sprain",
+"relation": "subtype"
+},
+"pectoral_chest_lymphedema": {
+"code": "lymphedema",
+"relation": "subtype"
+},
+"pectoral_shortening": {
+"code": "pectoral_tightness",
+"relation": "same"
+},
+"pectoral_shoulder_weakness": {
+"code": "upper_body_weakness",
+"relation": "subtype"
+},
+"pectoralis_minor_shortening": {
+"code": "pectoral_tightness",
+"relation": "subtype"
+},
+"pectoralis_minor_syndrome": {
+"code": "thoracic_outlet_syndrome",
+"relation": "subtype"
+},
+"pectoralis_minor_tightness": {
+"code": "pectoral_tightness",
+"relation": "subtype"
+},
+"pectoralis_tightness": {
+"code": "pectoral_tightness",
+"relation": "same"
+},
+"pediatric_gross_motor_delay": {
+"code": "gross_motor_delay",
+"relation": "same"
+},
+"pediatric_neuromotor_delay": {
+"code": "developmental_delay",
+"relation": "subtype"
+},
+"pelvic_drop_balance_sb": {
+"code": "balance_impairment",
+"relation": "subtype"
+},
+"pelvic_floor_hypertonicity": {
+"code": "hypertonic_pelvic_floor",
+"relation": "same"
+},
+"pelvic_floor_myalgia": {
+"code": "myofascial_pain",
+"relation": "subtype"
+},
+"pelvic_floor_tightness_male": {
+"code": "hypertonic_pelvic_floor",
+"relation": "same"
+},
+"pelvic_genital_lymphedema": {
+"code": "lymphedema",
+"relation": "subtype"
+},
+"pelvic_gynecologic_lymphedema": {
+"code": "lymphedema",
+"relation": "subtype"
+},
+"pelvic_lymphedema": {
+"code": "lymphedema",
+"relation": "subtype"
+},
+"pelvic_organ_prolapse_protection": {
+"code": "pelvic_organ_prolapse",
+"relation": "same"
+},
+"pelvic_organ_prolapse_stage_1_2": {
+"code": "pelvic_organ_prolapse",
+"relation": "subtype"
+},
+"pelvic_organ_prolapse_stage_1_3": {
+"code": "pelvic_organ_prolapse",
+"relation": "subtype"
+},
+"pelvic_ring_fracture_orif": {
+"code": "fracture_unspecified",
+"relation": "subtype"
+},
+"perineal_scar_dyspareunia": {
+"code": "dyspareunia",
+"relation": "subtype"
+},
+"peripheral_neuropathy_afo": {
+"code": "peripheral_neuropathy",
+"relation": "same"
+},
+"peripheral_neuropathy_balance": {
+"code": "peripheral_neuropathy",
+"relation": "same"
+},
+"peripheral_neuropathy_imbalance": {
+"code": "peripheral_neuropathy",
+"relation": "subtype"
+},
+"peripheral_vestibular_hypofunction": {
+"code": "vestibular_hypofunction",
+"relation": "subtype"
+},
+"permanent_pacemaker": {
+"code": "cardiac_pacemaker",
+"relation": "subtype"
+},
+"peroneal_neuropathy": {
+"code": "peripheral_neuropathy",
+"relation": "subtype"
+},
+"peroneal_tendinopathy_late": {
+"code": "peroneal_tendinopathy",
+"relation": "same"
+},
+"peroneal_weakness": {
+"code": "ankle_weakness",
+"relation": "subtype"
+},
+"peroneal_weakness_clubfoot": {
+"code": "ankle_weakness",
+"relation": "subtype"
+},
+"perseveration": {
+"code": "cognitive_impairment",
+"relation": "subtype"
+},
+"persistent_afib": {
+"code": "atrial_fibrillation",
+"relation": "subtype"
+},
+"persistent_extension_preference_lbp": {
+"code": "low_back_pain",
+"relation": "subtype"
+},
+"pes_planus_arch_collapse": {
+"code": "pes_planus",
+"relation": "same"
+},
+"pes_planus_athlete": {
+"code": "pes_planus",
+"relation": "subtype"
+},
+"pes_planus_functional": {
+"code": "pes_planus",
+"relation": "subtype"
+},
+"pes_planus_ra": {
+"code": "pes_planus",
+"relation": "subtype"
+},
+"pfj_arthroplasty_late": {
+"code": "joint_arthroplasty_unspecified",
+"relation": "subtype"
+},
+"phalangeal_fracture": {
+"code": "fracture_unspecified",
+"relation": "subtype"
+},
+"phlebolymphedema": {
+"code": "lymphedema",
+"relation": "subtype"
+},
+"physical_frailty_syndrome": {
+"code": "frailty",
+"relation": "same"
+},
+"pinch_strength_deficit": {
+"code": "hand_weakness",
+"relation": "subtype"
+},
+"pinch_weakness": {
+"code": "hand_weakness",
+"relation": "subtype"
+},
+"pinch_weakness_post_trauma": {
+"code": "hand_weakness",
+"relation": "subtype"
+},
+"piriformis_nerve_irritation": {
+"code": "deep_gluteal_syndrome",
+"relation": "subtype"
+},
+"piriformis_pelvic_floor_spasm": {
+"code": "muscle_spasm",
+"relation": "subtype"
+},
+"piriformis_tightness": {
+"code": "muscle_tightness",
+"relation": "subtype"
+},
+"piriformis_weakness": {
+"code": "hip_external_rotator_weakness",
+"relation": "subtype"
+},
+"pitch_motion_sensitivity": {
+"code": "motion_sensitivity",
+"relation": "subtype"
+},
+"plantar_fascia_enthesitis": {
+"code": "enthesitis",
+"relation": "subtype"
+},
+"plantar_fasciitis_acute": {
+"code": "plantar_fasciopathy",
+"relation": "same"
+},
+"plantar_fasciitis_late": {
+"code": "plantar_fasciopathy",
+"relation": "same"
+},
+"plantar_fasciitis_rts": {
+"code": "plantar_fasciopathy",
+"relation": "same"
+},
+"plantar_fasciopathy_late": {
+"code": "plantar_fasciopathy",
+"relation": "subtype"
+},
+"plantar_fasciopathy_recovery": {
+"code": "plantar_fasciopathy",
+"relation": "subtype"
+},
+"plantar_fasciopathy_runner": {
+"code": "plantar_fasciopathy",
+"relation": "same"
+},
+"plantar_heel_pain": {
+"code": "heel_pain",
+"relation": "subtype"
+},
+"plantar_intrinsic_weakness": {
+"code": "intrinsic_foot_weakness",
+"relation": "same"
+},
+"plantarflexor_tightness": {
+"code": "calf_tightness",
+"relation": "same"
+},
+"plantarflexor_weakness": {
+"code": "calf_weakness",
+"relation": "same"
+},
+"platinum_neuropathy": {
+"code": "chemotherapy_induced_peripheral_neuropathy",
+"relation": "subtype"
+},
+"playground_agility_cp": {
+"code": "cerebral_palsy",
+"relation": "subtype"
+},
+"polyarticular_oa": {
+"code": "osteoarthritis_unspecified",
+"relation": "subtype"
+},
+"polyarticular_osteoarthritis": {
+"code": "osteoarthritis_unspecified",
+"relation": "subtype"
+},
+"polymyositis": {
+"code": "neuromuscular_disease",
+"relation": "subtype"
+},
+"poor_head_control_cp": {
+"code": "cerebral_palsy",
+"relation": "subtype"
+},
+"popliteus_tendinopathy": {
+"code": "tendinopathy_unspecified",
+"relation": "subtype"
+},
+"positional_motion_sensitivity": {
+"code": "motion_sensitivity",
+"relation": "subtype"
+},
+"post_acl_bptb_graft": {
+"code": "acl_reconstruction",
+"relation": "subtype"
+},
+"post_acl_hamstring_graft": {
+"code": "acl_reconstruction",
+"relation": "subtype"
+},
+"post_acl_reconstruction": {
+"code": "acl_reconstruction",
+"relation": "same"
+},
+"post_afib_ablation": {
+"code": "atrial_fibrillation",
+"relation": "subtype"
+},
+"post_alnd": {
+"code": "axillary_lymph_node_dissection",
+"relation": "same"
+},
+"post_alnd_lymphedema": {
+"code": "upper_limb_lymphedema",
+"relation": "subtype"
+},
+"post_alnd_strength_reconditioning": {
+"code": "axillary_lymph_node_dissection",
+"relation": "same"
+},
+"post_ankle_orif_late": {
+"code": "ankle_fracture",
+"relation": "subtype"
+},
+"post_ankle_orif_mid": {
+"code": "ankle_fracture",
+"relation": "subtype"
+},
+"post_ankle_sprain_dorsiflexion_deficit": {
+"code": "ankle_sprain",
+"relation": "same"
+},
+"post_ankle_sprain_early": {
+"code": "ankle_sprain",
+"relation": "same"
+},
+"post_ankle_sprain_late": {
+"code": "ankle_sprain",
+"relation": "same"
+},
+"post_ankle_sprain_stiffness": {
+"code": "ankle_sprain",
+"relation": "subtype"
+},
+"post_ankle_sprain_swimmer": {
+"code": "ankle_sprain",
+"relation": "subtype"
+},
+"post_arthroplasty_weaning": {
+"code": "joint_arthroplasty_unspecified",
+"relation": "same"
+},
+"post_axillary_lymph_node_dissection": {
+"code": "axillary_lymph_node_dissection",
+"relation": "same"
+},
+"post_bankart_repair": {
+"code": "bankart_repair",
+"relation": "same"
+},
+"post_bankart_repair_late": {
+"code": "bankart_repair",
+"relation": "subtype"
+},
+"post_bankart_repair_rts": {
+"code": "bankart_repair",
+"relation": "subtype"
+},
+"post_bankart_repair_subacute": {
+"code": "bankart_repair",
+"relation": "subtype"
+},
+"post_bariatric_lean_mass_loss": {
+"code": "muscle_atrophy",
+"relation": "same"
+},
+"post_bennett_fracture_recovery": {
+"code": "fracture_unspecified",
+"relation": "subtype"
+},
+"post_bppv_imbalance": {
+"code": "balance_impairment",
+"relation": "subtype"
+},
+"post_bppv_motion_sensitivity": {
+"code": "motion_sensitivity",
+"relation": "subtype"
+},
+"post_bppv_residual_dizziness": {
+"code": "dizziness",
+"relation": "subtype"
+},
+"post_breast_conserving_surgery": {
+"code": "breast_lumpectomy",
+"relation": "same"
+},
+"post_breast_radiation_fibrosis": {
+"code": "radiation_fibrosis",
+"relation": "subtype"
+},
+"post_cabg_cleared_union": {
+"code": "coronary_artery_bypass_grafting",
+"relation": "same"
+},
+"post_cancer_rtw": {
+"code": "cancer",
+"relation": "same"
+},
+"post_cancer_surgery_recovery": {
+"code": "cancer",
+"relation": "same"
+},
+"post_carpal_tunnel_release": {
+"code": "carpal_tunnel_syndrome",
+"relation": "same"
+},
+"post_carpal_tunnel_release_subacute": {
+"code": "carpal_tunnel_syndrome",
+"relation": "subtype"
+},
+"post_carpal_tunnel_release_surgery": {
+"code": "carpal_tunnel_syndrome",
+"relation": "subtype"
+},
+"post_cesarean_ergonomics": {
+"code": "cesarean_delivery",
+"relation": "subtype"
+},
+"post_cesarean_recovery": {
+"code": "cesarean_delivery",
+"relation": "same"
+},
+"post_cesarean_rehab": {
+"code": "cesarean_delivery",
+"relation": "same"
+},
+"post_cesarean_section_acute": {
+"code": "cesarean_delivery",
+"relation": "subtype"
+},
+"post_cesarean_subacute": {
+"code": "cesarean_delivery",
+"relation": "subtype"
+},
+"post_chemotherapy_deconditioning": {
+"code": "deconditioning",
+"relation": "subtype"
+},
+"post_cmc1_arthroplasty_rehab": {
+"code": "joint_arthroplasty_unspecified",
+"relation": "subtype"
+},
+"post_concussion_balance_deficit": {
+"code": "balance_impairment",
+"relation": "subtype"
+},
+"post_concussion_cervical": {
+"code": "concussion",
+"relation": "subtype"
+},
+"post_concussion_dizziness": {
+"code": "dizziness",
+"relation": "subtype"
+},
+"post_concussion_rehab": {
+"code": "concussion",
+"relation": "same"
+},
+"post_concussion_vestibular_dysfunction": {
+"code": "vestibular_disorder_unspecified",
+"relation": "subtype"
+},
+"post_copd_exacerbation": {
+"code": "copd",
+"relation": "same"
+},
+"post_covid_19_condition": {
+"code": "post_covid_condition",
+"relation": "same"
+},
+"post_covid_dyspnea": {
+"code": "dyspnea",
+"relation": "subtype"
+},
+"post_distal_radius_adl": {
+"code": "distal_radius_fracture",
+"relation": "subtype"
+},
+"post_distal_radius_druj_pain": {
+"code": "distal_radius_fracture",
+"relation": "subtype"
+},
+"post_distal_radius_extension_deficit": {
+"code": "distal_radius_fracture",
+"relation": "subtype"
+},
+"post_distal_radius_fine_motor": {
+"code": "distal_radius_fracture",
+"relation": "subtype"
+},
+"post_distal_radius_fracture": {
+"code": "distal_radius_fracture",
+"relation": "subtype"
+},
+"post_distal_radius_fracture_late": {
+"code": "distal_radius_fracture",
+"relation": "same"
+},
+"post_distal_radius_fracture_wrist": {
+"code": "distal_radius_fracture",
+"relation": "subtype"
+},
+"post_distal_radius_late": {
+"code": "distal_radius_fracture",
+"relation": "subtype"
+},
+"post_distal_radius_rehab": {
+"code": "distal_radius_fracture",
+"relation": "subtype"
+},
+"post_distal_radius_stiffness": {
+"code": "forearm_stiffness",
+"relation": "subtype"
+},
+"post_dupuytren_fasciectomy_healed": {
+"code": "dupuytren_contracture",
+"relation": "subtype"
+},
+"post_dupuytren_rehab": {
+"code": "dupuytren_contracture",
+"relation": "subtype"
+},
+"post_dupuytren_release": {
+"code": "dupuytren_contracture",
+"relation": "subtype"
+},
+"post_elbow_dislocation_late": {
+"code": "elbow_instability",
+"relation": "subtype"
+},
+"post_elbow_fracture_arthrofibrosis": {
+"code": "elbow_fracture",
+"relation": "subtype"
+},
+"post_esophagectomy": {
+"code": "thoracic_surgery_unspecified",
+"relation": "subtype"
+},
+"post_exercise_dyspnea": {
+"code": "exertional_dyspnea",
+"relation": "same"
+},
+"post_extensor_tendon_rehab_late": {
+"code": "hand_tendon_repair",
+"relation": "subtype"
+},
+"post_extensor_tendon_repair_late": {
+"code": "hand_tendon_repair",
+"relation": "subtype"
+},
+"post_flexor_tendon_scar_adhesion": {
+"code": "hand_flexor_tendon_adhesions",
+"relation": "subtype"
+},
+"post_forearm_immobilization_stiffness": {
+"code": "forearm_stiffness",
+"relation": "subtype"
+},
+"post_fracture_dexterity": {
+"code": "fine_motor_impairment",
+"relation": "subtype"
+},
+"post_fracture_geriatric_gait": {
+"code": "fracture_unspecified",
+"relation": "subtype"
+},
+"post_gynecologic_cancer_lymphedema": {
+"code": "lymphedema",
+"relation": "subtype"
+},
+"post_hand_fracture": {
+"code": "fracture_unspecified",
+"relation": "subtype"
+},
+"post_hand_fracture_fine_motor": {
+"code": "fine_motor_impairment",
+"relation": "subtype"
+},
+"post_hand_surgery_adl": {
+"code": "adl_deficit",
+"relation": "subtype"
+},
+"post_hand_trauma_adl": {
+"code": "adl_deficit",
+"relation": "subtype"
+},
+"post_hand_trauma_fine_motor": {
+"code": "fine_motor_impairment",
+"relation": "subtype"
+},
+"post_hand_trauma_weakness": {
+"code": "hand_weakness",
+"relation": "subtype"
+},
+"post_heart_transplant": {
+"code": "heart_transplant",
+"relation": "subtype"
+},
+"post_hip_fracture_discharge": {
+"code": "hip_fracture",
+"relation": "same"
+},
+"post_hip_fracture_mobility_loss": {
+"code": "hip_fracture",
+"relation": "subtype"
+},
+"post_hip_fracture_recovery": {
+"code": "hip_fracture",
+"relation": "subtype"
+},
+"post_hip_fracture_subacute": {
+"code": "hip_fracture",
+"relation": "subtype"
+},
+"post_hospital_autonomic_deconditioning": {
+"code": "hospital_deconditioning",
+"relation": "subtype"
+},
+"post_hospital_deconditioning": {
+"code": "hospital_deconditioning",
+"relation": "same"
+},
+"post_hospital_functional_decline": {
+"code": "hospital_associated_disability",
+"relation": "same"
+},
+"post_hospitalization_deconditioning": {
+"code": "hospital_deconditioning",
+"relation": "same"
+},
+"post_icd_implant": {
+"code": "implantable_cardioverter_defibrillator",
+"relation": "same"
+},
+"post_icd_long_term_rehab": {
+"code": "implantable_cardioverter_defibrillator",
+"relation": "subtype"
+},
+"post_icu_weakness": {
+"code": "icu_acquired_weakness",
+"relation": "same"
+},
+"post_immobilization_shoulder_stiffness": {
+"code": "shoulder_stiffness",
+"relation": "subtype"
+},
+"post_injury_kinesiophobia": {
+"code": "kinesiophobia",
+"relation": "subtype"
+},
+"post_lateral_ankle_sprain": {
+"code": "ankle_sprain",
+"relation": "subtype"
+},
+"post_lobectomy": {
+"code": "lung_resection",
+"relation": "subtype"
+},
+"post_lobectomy_nsclc": {
+"code": "lung_resection",
+"relation": "subtype"
+},
+"post_lt_sarcopenia": {
+"code": "sarcopenia",
+"relation": "subtype"
+},
+"post_lumbar_laminectomy": {
+"code": "spinal_laminectomy",
+"relation": "subtype"
+},
+"post_lung_lobectomy": {
+"code": "lung_resection",
+"relation": "subtype"
+},
+"post_lung_resection": {
+"code": "lung_resection",
+"relation": "same"
+},
+"post_mastectomy_postural_guarding": {
+"code": "postural_dysfunction",
+"relation": "subtype"
+},
+"post_mastectomy_rehab": {
+"code": "mastectomy",
+"relation": "same"
+},
+"post_mastectomy_shoulder_stiffness": {
+"code": "shoulder_stiffness",
+"relation": "subtype"
+},
+"post_maxillectomy_trismus": {
+"code": "trismus",
+"relation": "subtype"
+},
+"post_meniscectomy_acute": {
+"code": "meniscectomy",
+"relation": "subtype"
+},
+"post_meniscectomy_early": {
+"code": "meniscectomy",
+"relation": "subtype"
+},
+"post_meniscectomy_late": {
+"code": "meniscectomy",
+"relation": "same"
+},
+"post_meniscectomy_mid": {
+"code": "meniscectomy",
+"relation": "subtype"
+},
+"post_metacarpal_fracture": {
+"code": "fracture_unspecified",
+"relation": "subtype"
+},
+"post_mi_inpatient": {
+"code": "myocardial_infarction",
+"relation": "subtype"
+},
+"post_mitral_valve_repair": {
+"code": "heart_valve_surgery",
+"relation": "subtype"
+},
+"post_myocardial_infarction": {
+"code": "myocardial_infarction",
+"relation": "same"
+},
+"post_neck_dissection_stiffness": {
+"code": "neck_stiffness",
+"relation": "subtype"
+},
+"post_needle_aponeurotomy_dupuytren": {
+"code": "dupuytren_contracture",
+"relation": "subtype"
+},
+"post_nerve_injury_dexterity": {
+"code": "fine_motor_impairment",
+"relation": "subtype"
+},
+"post_nerve_repair": {
+"code": "peripheral_nerve_repair",
+"relation": "same"
+},
+"post_nerve_repair_dexterity": {
+"code": "peripheral_nerve_repair",
+"relation": "subtype"
+},
+"post_nerve_repair_late": {
+"code": "peripheral_nerve_repair",
+"relation": "subtype"
+},
+"post_op_thoracic": {
+"code": "thoracic_surgery_unspecified",
+"relation": "same"
+},
+"post_oral_cancer_jaw_restriction": {
+"code": "jaw_stiffness",
+"relation": "subtype"
+},
+"post_orthopedic_trauma_deconditioning": {
+"code": "deconditioning",
+"relation": "subtype"
+},
+"post_pacemaker_cleared_leads": {
+"code": "cardiac_pacemaker",
+"relation": "subtype"
+},
+"post_pacemaker_implant": {
+"code": "cardiac_pacemaker",
+"relation": "same"
+},
+"post_pad_revascularization": {
+"code": "peripheral_artery_disease",
+"relation": "subtype"
+},
+"post_partial_meniscectomy": {
+"code": "meniscectomy",
+"relation": "subtype"
+},
+"post_pci_revascularization": {
+"code": "percutaneous_coronary_intervention",
+"relation": "same"
+},
+"post_pcl_reconstruction": {
+"code": "pcl_reconstruction",
+"relation": "same"
+},
+"post_pelvic_cancer_lymphedema": {
+"code": "lymphedema",
+"relation": "subtype"
+},
+"post_pelvic_radiation_fibrosis": {
+"code": "radiation_fibrosis",
+"relation": "subtype"
+},
+"post_pneumonectomy": {
+"code": "lung_resection",
+"relation": "subtype"
+},
+"post_pneumonectomy_stable": {
+"code": "lung_resection",
+"relation": "subtype"
+},
+"post_pneumonia_recovery": {
+"code": "pneumonia",
+"relation": "same"
+},
+"post_polio_syndrome": {
+"code": "neuromuscular_disease",
+"relation": "subtype"
+},
+"post_posterior_labral_repair": {
+"code": "shoulder_labral_repair",
+"relation": "subtype"
+},
+"post_prostatectomy_core_rehab": {
+"code": "prostatectomy",
+"relation": "same"
+},
+"post_prostatectomy_ed": {
+"code": "prostatectomy",
+"relation": "same"
+},
+"post_prostatectomy_erectile_dysfunction": {
+"code": "prostatectomy",
+"relation": "same"
+},
+"post_prostatectomy_incontinence": {
+"code": "urinary_incontinence_unspecified",
+"relation": "subtype"
+},
+"post_prostatectomy_sexual_rehab": {
+"code": "prostatectomy",
+"relation": "subtype"
+},
+"post_prostatectomy_urgency": {
+"code": "prostatectomy",
+"relation": "same"
+},
+"post_prostatectomy_urinary_incontinence": {
+"code": "urinary_incontinence_unspecified",
+"relation": "subtype"
+},
+"post_proximal_phalanx_fracture": {
+"code": "fracture_unspecified",
+"relation": "subtype"
+},
+"post_radial_head_fracture": {
+"code": "elbow_fracture",
+"relation": "subtype"
+},
+"post_radial_head_stiffness": {
+"code": "elbow_stiffness",
+"relation": "subtype"
+},
+"post_radiation_chest_fibrosis": {
+"code": "radiation_fibrosis",
+"relation": "subtype"
+},
+"post_radiation_deconditioning": {
+"code": "deconditioning",
+"relation": "subtype"
+},
+"post_radiation_kyphosis": {
+"code": "thoracic_kyphosis",
+"relation": "subtype"
+},
+"post_radiation_pectoral_fibrosis": {
+"code": "radiation_fibrosis",
+"relation": "subtype"
+},
+"post_radiation_shoulder_stiffness": {
+"code": "shoulder_stiffness",
+"relation": "subtype"
+},
+"post_radical_prostatectomy": {
+"code": "prostatectomy",
+"relation": "subtype"
+},
+"post_radical_prostatectomy_incontinence": {
+"code": "urinary_incontinence_unspecified",
+"relation": "subtype"
+},
+"post_repositioning_unsteadiness": {
+"code": "balance_impairment",
+"relation": "subtype"
+},
+"post_rotator_cuff_stiffness": {
+"code": "shoulder_stiffness",
+"relation": "subtype"
+},
+"post_savr": {
+"code": "heart_valve_surgery",
+"relation": "subtype"
+},
+"post_scaphoid_fracture_late": {
+"code": "fracture_unspecified",
+"relation": "subtype"
+},
+"post_segmentectomy": {
+"code": "lung_resection",
+"relation": "subtype"
+},
+"post_skin_graft_rehabilitation": {
+"code": "skin_graft",
+"relation": "same"
+},
+"post_slap_repair": {
+"code": "shoulder_labral_repair",
+"relation": "subtype"
+},
+"post_stroke_adl_deficit": {
+"code": "stroke",
+"relation": "same"
+},
+"post_stroke_afo": {
+"code": "stroke",
+"relation": "same"
+},
+"post_stroke_aos": {
+"code": "stroke",
+"relation": "population"
+},
+"post_stroke_aphasia": {
+"code": "stroke",
+"relation": "population"
+},
+"post_stroke_ataxia": {
+"code": "stroke",
+"relation": "population"
+},
+"post_stroke_bimanual_rehab": {
+"code": "stroke",
+"relation": "subtype"
+},
+"post_stroke_cerebellar_dysmetria": {
+"code": "stroke",
+"relation": "population"
+},
+"post_stroke_cognitive_iadl": {
+"code": "cognitive_impairment",
+"relation": "subtype"
+},
+"post_stroke_cognitive_impairment": {
+"code": "cognitive_impairment",
+"relation": "subtype"
+},
+"post_stroke_cognitive_motor": {
+"code": "stroke",
+"relation": "subtype"
+},
+"post_stroke_community": {
+"code": "stroke",
+"relation": "subtype"
+},
+"post_stroke_community_gait": {
+"code": "stroke",
+"relation": "same"
+},
+"post_stroke_community_mobility": {
+"code": "stroke",
+"relation": "subtype"
+},
+"post_stroke_deconditioning": {
+"code": "deconditioning",
+"relation": "subtype"
+},
+"post_stroke_digital_access": {
+"code": "stroke",
+"relation": "subtype"
+},
+"post_stroke_discharge_prep": {
+"code": "stroke",
+"relation": "subtype"
+},
+"post_stroke_dizziness": {
+"code": "dizziness",
+"relation": "subtype"
+},
+"post_stroke_driving": {
+"code": "stroke",
+"relation": "subtype"
+},
+"post_stroke_driving_rehab": {
+"code": "stroke",
+"relation": "subtype"
+},
+"post_stroke_dysarthria": {
+"code": "stroke",
+"relation": "population"
+},
+"post_stroke_dysphagia": {
+"code": "stroke",
+"relation": "population"
+},
+"post_stroke_executive_deficit": {
+"code": "cognitive_impairment",
+"relation": "subtype"
+},
+"post_stroke_fatigue": {
+"code": "stroke",
+"relation": "subtype"
+},
+"post_stroke_fine_motor": {
+"code": "stroke",
+"relation": "subtype"
+},
+"post_stroke_foot_drop": {
+"code": "stroke",
+"relation": "population"
+},
+"post_stroke_gait_impairment": {
+"code": "gait_instability",
+"relation": "subtype"
+},
+"post_stroke_hemianopia": {
+"code": "stroke",
+"relation": "population"
+},
+"post_stroke_hemineglect": {
+"code": "hemispatial_neglect",
+"relation": "same"
+},
+"post_stroke_hemiparesis": {
+"code": "stroke",
+"relation": "population"
+},
+"post_stroke_hemiparesis_wc": {
+"code": "stroke",
+"relation": "subtype"
+},
+"post_stroke_home_safety": {
+"code": "stroke",
+"relation": "subtype"
+},
+"post_stroke_iadl": {
+"code": "stroke",
+"relation": "subtype"
+},
+"post_stroke_left_hemineglect": {
+"code": "hemispatial_neglect",
+"relation": "subtype"
+},
+"post_stroke_memory_deficit": {
+"code": "stroke",
+"relation": "subtype"
+},
+"post_stroke_mild_hemiparesis": {
+"code": "stroke",
+"relation": "same"
+},
+"post_stroke_mobility": {
+"code": "stroke",
+"relation": "same"
+},
+"post_stroke_moderate_assist": {
+"code": "stroke",
+"relation": "subtype"
+},
+"post_stroke_rollator": {
+"code": "stroke",
+"relation": "same"
+},
+"post_stroke_rtw": {
+"code": "stroke",
+"relation": "subtype"
+},
+"post_stroke_sensory_loss": {
+"code": "stroke",
+"relation": "population"
+},
+"post_stroke_spasticity": {
+"code": "spasticity",
+"relation": "subtype"
+},
+"post_stroke_trunk_weakness": {
+"code": "trunk_weakness",
+"relation": "subtype"
+},
+"post_stroke_upper_limb_motor": {
+"code": "stroke",
+"relation": "subtype"
+},
+"post_tavr": {
+"code": "heart_valve_surgery",
+"relation": "subtype"
+},
+"post_tbi_cognitive_impairment": {
+"code": "cognitive_impairment",
+"relation": "subtype"
+},
+"post_tbi_neck_pain": {
+"code": "neck_pain",
+"relation": "subtype"
+},
+"post_tbi_return_to_work": {
+"code": "traumatic_brain_injury",
+"relation": "subtype"
+},
+"post_tbi_spasticity": {
+"code": "spasticity",
+"relation": "subtype"
+},
+"post_tendon_nerve_fine_motor": {
+"code": "fine_motor_impairment",
+"relation": "subtype"
+},
+"post_tha_adl": {
+"code": "total_hip_arthroplasty",
+"relation": "subtype"
+},
+"post_tha_arthroplasty": {
+"code": "total_hip_arthroplasty",
+"relation": "same"
+},
+"post_tha_late": {
+"code": "total_hip_arthroplasty",
+"relation": "subtype"
+},
+"post_thoracic_oncology_surgery": {
+"code": "thoracic_surgery_unspecified",
+"relation": "subtype"
+},
+"post_thoracic_surgery": {
+"code": "thoracic_surgery_unspecified",
+"relation": "same"
+},
+"post_thoracoscopic_surgery": {
+"code": "video_assisted_thoracic_surgery",
+"relation": "same"
+},
+"post_thoracotomy_stiffness": {
+"code": "thoracotomy",
+"relation": "subtype"
+},
+"post_thumb_fracture_stiffness": {
+"code": "fracture_unspecified",
+"relation": "subtype"
+},
+"post_tka_floor_recovery": {
+"code": "total_knee_arthroplasty",
+"relation": "subtype"
+},
+"post_tka_kneeling_intolerant": {
+"code": "total_knee_arthroplasty",
+"relation": "same"
+},
+"post_tka_late": {
+"code": "total_knee_arthroplasty",
+"relation": "subtype"
+},
+"post_tka_mid": {
+"code": "total_knee_arthroplasty",
+"relation": "same"
+},
+"post_tka_no_kneeling": {
+"code": "total_knee_arthroplasty",
+"relation": "subtype"
+},
+"post_tka_subacute": {
+"code": "total_knee_arthroplasty",
+"relation": "same"
+},
+"post_tmd_rehab": {
+"code": "temporomandibular_disorder",
+"relation": "same"
+},
+"post_transplant_sarcopenia": {
+"code": "sarcopenia",
+"relation": "subtype"
+},
+"post_trauma_deconditioning": {
+"code": "deconditioning",
+"relation": "subtype"
+},
+"post_traumatic_dizziness": {
+"code": "dizziness",
+"relation": "subtype"
+},
+"post_traumatic_elbow_stiffness": {
+"code": "elbow_stiffness",
+"relation": "subtype"
+},
+"post_traumatic_pronation_deficit": {
+"code": "forearm_stiffness",
+"relation": "subtype"
+},
+"post_traumatic_supination_deficit": {
+"code": "forearm_stiffness",
+"relation": "subtype"
+},
+"post_turp_dribble": {
+"code": "urinary_incontinence_unspecified",
+"relation": "subtype"
+},
+"post_turp_incontinence": {
+"code": "urinary_incontinence_unspecified",
+"relation": "subtype"
+},
+"post_txp_balance_deficit": {
+"code": "balance_impairment",
+"relation": "subtype"
+},
+"post_txp_osteopenia": {
+"code": "osteopenia",
+"relation": "subtype"
+},
+"post_txp_peripheral_deconditioning": {
+"code": "deconditioning",
+"relation": "subtype"
+},
+"post_valve_surgery_recovery": {
+"code": "heart_valve_surgery",
+"relation": "same"
+},
+"post_vats_lobectomy": {
+"code": "lung_resection",
+"relation": "subtype"
+},
+"post_vats_lung_resection": {
+"code": "lung_resection",
+"relation": "subtype"
+},
+"post_vats_resection": {
+"code": "video_assisted_thoracic_surgery",
+"relation": "subtype"
+},
+"post_vats_thoracoscopy": {
+"code": "video_assisted_thoracic_surgery",
+"relation": "same"
+},
+"post_vertebral_fracture_healed": {
+"code": "vertebral_fracture",
+"relation": "same"
+},
+"post_wrist_fracture": {
+"code": "fracture_unspecified",
+"relation": "subtype"
+},
+"post_wrist_sprain": {
+"code": "ligament_injury_unspecified",
+"relation": "subtype"
+},
+"post_wrist_trauma": {
+"code": "wrist_injury_unspecified",
+"relation": "same"
+},
+"posterior_canal_bppv_home": {
+"code": "posterior_canal_bppv",
+"relation": "same"
+},
+"posterior_capsular_tightness": {
+"code": "shoulder_posterior_capsule_tightness",
+"relation": "same"
+},
+"posterior_cervical_fusion_pcf": {
+"code": "spinal_fusion",
+"relation": "subtype"
+},
+"posterior_chain_deconditioning": {
+"code": "deconditioning",
+"relation": "subtype"
+},
+"posterior_cruciate_ligament_pcl_reconstruction": {
+"code": "pcl_reconstruction",
+"relation": "same"
+},
+"posterior_cuff_tendinopathy": {
+"code": "rotator_cuff_tendinopathy",
+"relation": "subtype"
+},
+"posterior_cuff_tightness": {
+"code": "muscle_tightness",
+"relation": "subtype"
+},
+"posterior_cuff_weakness": {
+"code": "rotator_cuff_weakness",
+"relation": "subtype"
+},
+"posterior_hip_tightness": {
+"code": "muscle_tightness",
+"relation": "subtype"
+},
+"posterior_rib_stiffness": {
+"code": "chest_wall_stiffness",
+"relation": "subtype"
+},
+"posterior_shoulder_dislocation": {
+"code": "shoulder_instability",
+"relation": "subtype"
+},
+"posterior_shoulder_instability": {
+"code": "shoulder_instability",
+"relation": "subtype"
+},
+"posterior_shoulder_tightness": {
+"code": "shoulder_posterior_capsule_tightness",
+"relation": "same"
+},
+"posterior_thigh_tendinopathy": {
+"code": "proximal_hamstring_tendinopathy",
+"relation": "same"
+},
+"posterior_tibial_dysfunction": {
+"code": "posterior_tibial_tendon_dysfunction",
+"relation": "same"
+},
+"posterior_tibial_tendinopathy": {
+"code": "posterior_tibial_tendon_dysfunction",
+"relation": "same"
+},
+"posterior_tibial_tendon_dysfunction_ra": {
+"code": "posterior_tibial_tendon_dysfunction",
+"relation": "subtype"
+},
+"posterior_wall_acetabulum_fixation": {
+"code": "fracture_unspecified",
+"relation": "subtype"
+},
+"posterolateral_corner_sprain": {
+"code": "ligament_injury_unspecified",
+"relation": "subtype"
+},
+"posterolateral_rotatory_instability": {
+"code": "elbow_instability",
+"relation": "subtype"
+},
+"posterolateral_rotatory_instability_late": {
+"code": "elbow_instability",
+"relation": "subtype"
+},
+"postmenopausal_osteoporosis": {
+"code": "osteoporosis",
+"relation": "subtype"
+},
+"postmenopausal_osteoporosis_fall_prevention": {
+"code": "osteoporosis",
+"relation": "subtype"
+},
+"postop_shoulder_stiffness": {
+"code": "shoulder_stiffness",
+"relation": "same"
+},
+"postoperative_hip_fracture_older_adult": {
+"code": "hip_fracture",
+"relation": "subtype"
+},
+"postpartum_gluteal_weakness": {
+"code": "gluteal_weakness",
+"relation": "subtype"
+},
+"postpartum_lumbar_pain": {
+"code": "low_back_pain",
+"relation": "subtype"
+},
+"postpartum_pelvic_girdle_pain": {
+"code": "pelvic_girdle_pain",
+"relation": "subtype"
+},
+"postpartum_prolapse_heaviness": {
+"code": "pelvic_organ_prolapse",
+"relation": "subtype"
+},
+"postpartum_pubic_pain": {
+"code": "pelvic_girdle_pain",
+"relation": "subtype"
+},
+"postpartum_sij_pain": {
+"code": "sacroiliac_joint_pain",
+"relation": "subtype"
+},
+"posttraumatic_elbow_stiffness": {
+"code": "elbow_stiffness",
+"relation": "subtype"
+},
+"postural_asymmetry": {
+"code": "postural_dysfunction",
+"relation": "subtype"
+},
+"postural_breathing_dysfunction": {
+"code": "dysfunctional_breathing",
+"relation": "subtype"
+},
+"postural_deconditioning": {
+"code": "deconditioning",
+"relation": "subtype"
+},
+"postural_hyperkyphosis": {
+"code": "postural_kyphosis",
+"relation": "same"
+},
+"postural_low_back_pain": {
+"code": "low_back_pain",
+"relation": "subtype"
+},
+"postural_muscle_loss": {
+"code": "muscle_atrophy",
+"relation": "subtype"
+},
+"postural_neck_pain": {
+"code": "neck_pain",
+"relation": "subtype"
+},
+"postural_slump": {
+"code": "postural_dysfunction",
+"relation": "subtype"
+},
+"postural_slumping": {
+"code": "postural_dysfunction",
+"relation": "subtype"
+},
+"postural_syndrome": {
+"code": "postural_dysfunction",
+"relation": "same"
+},
+"postural_thoracic_pain": {
+"code": "thoracic_back_pain",
+"relation": "subtype"
+},
+"pragmatic_social_deficit": {
+"code": "cognitive_impairment",
+"relation": "subtype"
+},
+"pre_frailty_sppb_7_9": {
+"code": "frailty",
+"relation": "subtype"
+},
+"pre_transplant_frailty": {
+"code": "frailty",
+"relation": "subtype"
+},
+"prefrailty_sppb_7_9": {
+"code": "frailty",
+"relation": "subtype"
+},
+"pregnancy_low_back_pain": {
+"code": "pregnancy_related_low_back_pain",
+"relation": "same"
+},
+"pregnancy_pelvic_girdle_pain": {
+"code": "pelvic_girdle_pain",
+"relation": "subtype"
+},
+"pregnancy_pgp": {
+"code": "pelvic_girdle_pain",
+"relation": "same"
+},
+"pregnancy_rib_flare_thoracic_pain": {
+"code": "thoracic_back_pain",
+"relation": "subtype"
+},
+"pregnancy_sij_dysfunction": {
+"code": "sacroiliac_joint_pain",
+"relation": "subtype"
+},
+"prenatal_pelvic_girdle_pain": {
+"code": "pelvic_girdle_pain",
+"relation": "subtype"
+},
+"preop_frail_older_adult": {
+"code": "frailty",
+"relation": "same"
+},
+"preop_lung_resection": {
+"code": "lung_resection",
+"relation": "same"
+},
+"presbyvestibulopathy_aging_balance": {
+"code": "bilateral_vestibulopathy",
+"relation": "subtype"
+},
+"preterm_infant_motor_delay": {
+"code": "gross_motor_delay",
+"relation": "subtype"
+},
+"primary_lymphedema": {
+"code": "lymphedema",
+"relation": "subtype"
+},
+"processing_speed_deficit": {
+"code": "cognitive_impairment",
+"relation": "subtype"
+},
+"progressive_multiple_sclerosis": {
+"code": "multiple_sclerosis",
+"relation": "subtype"
+},
+"prolonged_sitting_lbp": {
+"code": "low_back_pain",
+"relation": "subtype"
+},
+"prolonged_sitting_slump": {
+"code": "postural_dysfunction",
+"relation": "subtype"
+},
+"pronator_spasticity": {
+"code": "spasticity",
+"relation": "subtype"
+},
+"pronator_teres_syndrome": {
+"code": "median_nerve_entrapment",
+"relation": "subtype"
+},
+"pronator_teres_tendinopathy": {
+"code": "tendinopathy_unspecified",
+"relation": "subtype"
+},
+"proprioceptive_loss_sci": {
+"code": "spinal_cord_injury",
+"relation": "population"
+},
+"proprioceptive_postural_deficit": {
+"code": "postural_instability",
+"relation": "subtype"
+},
+"prospective_memory_failure": {
+"code": "cognitive_impairment",
+"relation": "subtype"
+},
+"prostate_cancer_adt": {
+"code": "cancer",
+"relation": "subtype"
+},
+"prostate_cancer_adt_sarcopenia": {
+"code": "sarcopenia",
+"relation": "subtype"
+},
+"prostate_cancer_rehab": {
+"code": "cancer",
+"relation": "subtype"
+},
+"prostatodynia": {
+"code": "pelvic_pain",
+"relation": "subtype"
+},
+"protective_extension_delay": {
+"code": "gross_motor_delay",
+"relation": "subtype"
+},
+"proximal_femur_fracture_recovery": {
+"code": "hip_fracture",
+"relation": "subtype"
+},
+"proximal_hamstring_enthesitis": {
+"code": "enthesitis",
+"relation": "subtype"
+},
+"proximal_hamstring_tendinopathy_stage3": {
+"code": "proximal_hamstring_tendinopathy",
+"relation": "subtype"
+},
+"proximal_hamstring_tendinopathy_stage4": {
+"code": "proximal_hamstring_tendinopathy",
+"relation": "subtype"
+},
+"proximal_humerus_fracture_orif": {
+"code": "proximal_humerus_fracture",
+"relation": "same"
+},
+"proximal_humerus_nonoperative_rehab": {
+"code": "proximal_humerus_fracture",
+"relation": "same"
+},
+"proximal_median_neuropathy": {
+"code": "peripheral_neuropathy",
+"relation": "subtype"
+},
+"proximal_ul_weakness": {
+"code": "upper_body_weakness",
+"relation": "subtype"
+},
+"proximal_upper_limb_weakness": {
+"code": "upper_body_weakness",
+"relation": "subtype"
+},
+"proximal_weakness_sma": {
+"code": "spinal_muscular_atrophy",
+"relation": "subtype"
+},
+"psa_achilles_enthesitis": {
+"code": "psoriatic_arthritis",
+"relation": "subtype"
+},
+"psa_ankle_foot_involvement": {
+"code": "psoriatic_arthritis",
+"relation": "subtype"
+},
+"psa_ankle_involvement": {
+"code": "psoriatic_arthritis",
+"relation": "subtype"
+},
+"psa_axial_disease": {
+"code": "psoriatic_arthritis",
+"relation": "subtype"
+},
+"psa_cardiometabolic_care": {
+"code": "psoriatic_arthritis",
+"relation": "subtype"
+},
+"psa_dactylitis": {
+"code": "psoriatic_arthritis",
+"relation": "subtype"
+},
+"psa_distal_interphalangeal_arthritis": {
+"code": "psoriatic_arthritis",
+"relation": "subtype"
+},
+"psa_hamstring_enthesitis": {
+"code": "psoriatic_arthritis",
+"relation": "subtype"
+},
+"psa_knee_synovitis": {
+"code": "psoriatic_arthritis",
+"relation": "subtype"
+},
+"psa_lateral_epicondyle_enthesitis": {
+"code": "psoriatic_arthritis",
+"relation": "subtype"
+},
+"psa_lower_limb_arthritis": {
+"code": "psoriatic_arthritis",
+"relation": "subtype"
+},
+"psa_lower_limb_enthesitis": {
+"code": "psoriatic_arthritis",
+"relation": "subtype"
+},
+"psa_lower_limb_swelling": {
+"code": "psoriatic_arthritis",
+"relation": "subtype"
+},
+"psa_medial_epicondyle_enthesitis": {
+"code": "psoriatic_arthritis",
+"relation": "subtype"
+},
+"psa_patellar_enthesitis": {
+"code": "psoriatic_arthritis",
+"relation": "subtype"
+},
+"psa_plantar_enthesitis": {
+"code": "psoriatic_arthritis",
+"relation": "subtype"
+},
+"psa_shoulder_enthesitis": {
+"code": "psoriatic_arthritis",
+"relation": "subtype"
+},
+"psa_tarsitis": {
+"code": "psoriatic_arthritis",
+"relation": "subtype"
+},
+"psa_trochanteric_enthesitis": {
+"code": "psoriatic_arthritis",
+"relation": "subtype"
+},
+"psoriatic_arthritis_axial": {
+"code": "psoriatic_arthritis",
+"relation": "subtype"
+},
+"psoriatic_arthritis_remission": {
+"code": "psoriatic_arthritis",
+"relation": "subtype"
+},
+"pttd_stage1": {
+"code": "posterior_tibial_tendon_dysfunction",
+"relation": "subtype"
+},
+"pttd_stage1_2": {
+"code": "posterior_tibial_tendon_dysfunction",
+"relation": "subtype"
+},
+"pttd_stage2": {
+"code": "posterior_tibial_tendon_dysfunction",
+"relation": "subtype"
+},
+"pttd_stage3": {
+"code": "posterior_tibial_tendon_dysfunction",
+"relation": "subtype"
+},
+"pulmonary_arterial_hypertension": {
+"code": "pulmonary_hypertension",
+"relation": "subtype"
+},
+"pulmonary_deconditioning": {
+"code": "deconditioning",
+"relation": "subtype"
+},
+"pulmonary_sarcopenia": {
+"code": "sarcopenia",
+"relation": "subtype"
+},
+"quadriceps_dynapenia": {
+"code": "quadriceps_weakness",
+"relation": "same"
+},
+"quadriceps_gluteal_atrophy": {
+"code": "muscle_atrophy",
+"relation": "subtype"
+},
+"quadriceps_gluteal_weakness_cp": {
+"code": "cerebral_palsy",
+"relation": "subtype"
+},
+"quadriceps_inhibition": {
+"code": "quadriceps_weakness",
+"relation": "subtype"
+},
+"quadriceps_power_loss": {
+"code": "quadriceps_weakness",
+"relation": "subtype"
+},
+"quadriceps_rfd_deficit": {
+"code": "quadriceps_weakness",
+"relation": "subtype"
+},
+"quadriceps_sarcopenia": {
+"code": "sarcopenia",
+"relation": "subtype"
+},
+"quadriceps_strength_deficit": {
+"code": "quadriceps_weakness",
+"relation": "same"
+},
+"quadriceps_tendinopathy": {
+"code": "tendinopathy_unspecified",
+"relation": "subtype"
+},
+"quadriceps_tendinopathy_late": {
+"code": "tendinopathy_unspecified",
+"relation": "subtype"
+},
+"quadriceps_tendinopathy_stage3": {
+"code": "tendinopathy_unspecified",
+"relation": "subtype"
+},
+"quadriceps_tendinopathy_stage4": {
+"code": "tendinopathy_unspecified",
+"relation": "subtype"
+},
+"quadriceps_tightness_growth_spurt": {
+"code": "muscle_tightness",
+"relation": "subtype"
+},
+"quadriplegic_cerebral_palsy": {
+"code": "cerebral_palsy",
+"relation": "subtype"
+},
+"ra_adl_adaptation": {
+"code": "rheumatoid_arthritis",
+"relation": "subtype"
+},
+"ra_ankle_foot_involvement": {
+"code": "rheumatoid_arthritis",
+"relation": "subtype"
+},
+"ra_cardiovascular_conditioning": {
+"code": "rheumatoid_arthritis",
+"relation": "subtype"
+},
+"ra_cardiovascular_risk": {
+"code": "rheumatoid_arthritis",
+"relation": "same"
+},
+"ra_cervical_stiffness": {
+"code": "rheumatoid_arthritis",
+"relation": "subtype"
+},
+"ra_fine_motor_deficit": {
+"code": "rheumatoid_arthritis",
+"relation": "subtype"
+},
+"ra_foot_ankle_involvement": {
+"code": "rheumatoid_arthritis",
+"relation": "same"
+},
+"ra_forefoot_deformity_prevention": {
+"code": "rheumatoid_arthritis",
+"relation": "subtype"
+},
+"ra_forefoot_metatarsalgia": {
+"code": "rheumatoid_arthritis",
+"relation": "subtype"
+},
+"ra_glenohumeral_synovitis": {
+"code": "rheumatoid_arthritis",
+"relation": "subtype"
+},
+"ra_grip_weakness": {
+"code": "rheumatoid_arthritis",
+"relation": "subtype"
+},
+"ra_hand_strengthening": {
+"code": "rheumatoid_arthritis",
+"relation": "subtype"
+},
+"ra_hindfoot_stiffness": {
+"code": "rheumatoid_arthritis",
+"relation": "subtype"
+},
+"ra_hip_involvement": {
+"code": "rheumatoid_arthritis",
+"relation": "subtype"
+},
+"ra_hip_stiffness": {
+"code": "hip_stiffness",
+"relation": "subtype"
+},
+"ra_hip_synovitis": {
+"code": "rheumatoid_arthritis",
+"relation": "subtype"
+},
+"ra_hip_weakness": {
+"code": "rheumatoid_arthritis",
+"relation": "subtype"
+},
+"ra_intrinsic_weakness": {
+"code": "rheumatoid_arthritis",
+"relation": "subtype"
+},
+"ra_knee_hip_involvement": {
+"code": "rheumatoid_arthritis",
+"relation": "subtype"
+},
+"ra_knee_protection": {
+"code": "rheumatoid_arthritis",
+"relation": "subtype"
+},
+"ra_knee_stiffness": {
+"code": "knee_stiffness",
+"relation": "subtype"
+},
+"ra_knee_synovitis": {
+"code": "rheumatoid_arthritis",
+"relation": "subtype"
+},
+"ra_knee_weakness": {
+"code": "rheumatoid_arthritis",
+"relation": "subtype"
+},
+"ra_lower_limb_arthritis": {
+"code": "rheumatoid_arthritis",
+"relation": "subtype"
+},
+"ra_lower_limb_weakness": {
+"code": "rheumatoid_arthritis",
+"relation": "subtype"
+},
+"ra_metatarsalgia": {
+"code": "rheumatoid_arthritis",
+"relation": "same"
+},
+"ra_morning_stiffness": {
+"code": "rheumatoid_arthritis",
+"relation": "subtype"
+},
+"ra_pes_planus_arch_support": {
+"code": "rheumatoid_arthritis",
+"relation": "subtype"
+},
+"ra_polyarticular_stiffness": {
+"code": "rheumatoid_arthritis",
+"relation": "subtype"
+},
+"ra_quadriceps_weakness": {
+"code": "quadriceps_weakness",
+"relation": "subtype"
+},
+"ra_shoulder_stiffness": {
+"code": "rheumatoid_arthritis",
+"relation": "subtype"
+},
+"ra_shoulder_synovitis": {
+"code": "rheumatoid_arthritis",
+"relation": "subtype"
+},
+"ra_ulnar_drift_prevention": {
+"code": "rheumatoid_arthritis",
+"relation": "subtype"
+},
+"ra_upper_body_deconditioning": {
+"code": "rheumatoid_arthritis",
+"relation": "subtype"
+},
+"ra_wrist_elbow_stiffness": {
+"code": "rheumatoid_arthritis",
+"relation": "subtype"
+},
+"ra_wrist_instability": {
+"code": "rheumatoid_arthritis",
+"relation": "subtype"
+},
+"ra_wrist_synovitis": {
+"code": "rheumatoid_arthritis",
+"relation": "subtype"
+},
+"radial_head_fracture": {
+"code": "elbow_fracture",
+"relation": "subtype"
+},
+"radial_neuropathy": {
+"code": "peripheral_neuropathy",
+"relation": "subtype"
+},
+"radial_styloid_pain": {
+"code": "wrist_pain",
+"relation": "subtype"
+},
+"radial_tunnel_irritation": {
+"code": "radial_tunnel_syndrome",
+"relation": "same"
+},
+"radial_tunnel_recovery": {
+"code": "radial_tunnel_syndrome",
+"relation": "same"
+},
+"radiation_fibrosis_neck": {
+"code": "radiation_fibrosis",
+"relation": "subtype"
+},
+"radiation_fibrosis_thorax": {
+"code": "radiation_fibrosis",
+"relation": "subtype"
+},
+"radiation_induced_neck_fibrosis": {
+"code": "radiation_fibrosis",
+"relation": "subtype"
+},
+"radiation_induced_trismus": {
+"code": "trismus",
+"relation": "subtype"
+},
+"radiation_therapy_fatigue": {
+"code": "cancer_related_fatigue",
+"relation": "subtype"
+},
+"ramsay_hunt_facial_paresis": {
+"code": "facial_nerve_palsy",
+"relation": "subtype"
+},
+"reaching_deficit": {
+"code": "adl_deficit",
+"relation": "subtype"
+},
+"rectocele": {
+"code": "pelvic_organ_prolapse",
+"relation": "subtype"
+},
+"rectus_abdominis_trigger_points_cpps": {
+"code": "myofascial_trigger_points",
+"relation": "subtype"
+},
+"rectus_femoris_tightness": {
+"code": "muscle_tightness",
+"relation": "subtype"
+},
+"rectus_femoris_weakness": {
+"code": "quadriceps_weakness",
+"relation": "subtype"
+},
+"recurrent_ankle_sprain": {
+"code": "ankle_sprain",
+"relation": "subtype"
+},
+"recurrent_ankle_sprains_heds": {
+"code": "ankle_sprain",
+"relation": "subtype"
+},
+"recurrent_bppv": {
+"code": "benign_paroxysmal_positional_vertigo",
+"relation": "subtype"
+},
+"recurrent_falls": {
+"code": "history_of_falls",
+"relation": "subtype"
+},
+"recurrent_falls_older_adult": {
+"code": "history_of_falls",
+"relation": "subtype"
+},
+"recurrent_lateral_ankle_sprain": {
+"code": "ankle_sprain",
+"relation": "subtype"
+},
+"recurrent_lbp": {
+"code": "low_back_pain",
+"relation": "subtype"
+},
+"recurrent_mechanical_lbp": {
+"code": "mechanical_low_back_pain",
+"relation": "subtype"
+},
+"recurrent_tmj_subluxation": {
+"code": "temporomandibular_disorder",
+"relation": "subtype"
+},
+"reduced_chest_expansion": {
+"code": "chest_wall_stiffness",
+"relation": "same"
+},
+"refractory_bppv": {
+"code": "benign_paroxysmal_positional_vertigo",
+"relation": "subtype"
+},
+"refractory_dyspnea_palliative": {
+"code": "dyspnea",
+"relation": "subtype"
+},
+"renal_sarcopenia": {
+"code": "sarcopenia",
+"relation": "subtype"
+},
+"repaired_aortic_coarctation": {
+"code": "congenital_heart_disease",
+"relation": "subtype"
+},
+"repaired_asd": {
+"code": "congenital_heart_disease",
+"relation": "subtype"
+},
+"repaired_tetralogy_of_fallot": {
+"code": "congenital_heart_disease",
+"relation": "subtype"
+},
+"repaired_vsd": {
+"code": "congenital_heart_disease",
+"relation": "subtype"
+},
+"repetitive_pinch_tendinopathy": {
+"code": "tendinopathy_unspecified",
+"relation": "subtype"
+},
+"residual_dizziness": {
+"code": "dizziness",
+"relation": "subtype"
+},
+"residual_dizziness_post_bppv": {
+"code": "dizziness",
+"relation": "subtype"
+},
+"residual_positional_dizziness": {
+"code": "dizziness",
+"relation": "subtype"
+},
+"residual_post_bppv_dizziness": {
+"code": "dizziness",
+"relation": "subtype"
+},
+"reverse_total_shoulder_arthroplasty": {
+"code": "shoulder_arthroplasty",
+"relation": "subtype"
+},
+"rheumatoid_arthritis_balance": {
+"code": "rheumatoid_arthritis",
+"relation": "subtype"
+},
+"rheumatoid_arthritis_flare": {
+"code": "rheumatoid_arthritis",
+"relation": "subtype"
+},
+"rheumatoid_arthritis_foot": {
+"code": "rheumatoid_arthritis",
+"relation": "subtype"
+},
+"rheumatoid_arthritis_hip": {
+"code": "rheumatoid_arthritis",
+"relation": "subtype"
+},
+"rheumatoid_arthritis_knee": {
+"code": "rheumatoid_arthritis",
+"relation": "subtype"
+},
+"rheumatoid_arthritis_polyarticular": {
+"code": "rheumatoid_arthritis",
+"relation": "subtype"
+},
+"rheumatoid_arthritis_remission": {
+"code": "rheumatoid_arthritis",
+"relation": "subtype"
+},
+"rheumatoid_arthritis_shoulder": {
+"code": "rheumatoid_arthritis",
+"relation": "subtype"
+},
+"rheumatoid_arthritis_wrist": {
+"code": "rheumatoid_arthritis",
+"relation": "subtype"
+},
+"rheumatoid_hand": {
+"code": "rheumatoid_arthritis",
+"relation": "subtype"
+},
+"rheumatoid_hand_joint_protection": {
+"code": "rheumatoid_arthritis",
+"relation": "subtype"
+},
+"rheumatoid_hand_rehab": {
+"code": "rheumatoid_arthritis",
+"relation": "subtype"
+},
+"rheumatoid_wrist_walker": {
+"code": "rheumatoid_arthritis",
+"relation": "same"
+},
+"rhizarthrosis": {
+"code": "thumb_cmc_osteoarthritis",
+"relation": "same"
+},
+"rib_cage_stiffness": {
+"code": "chest_wall_stiffness",
+"relation": "same"
+},
+"right_hemisphere_stroke": {
+"code": "stroke",
+"relation": "subtype"
+},
+"right_thoracic_ais": {
+"code": "adolescent_idiopathic_scoliosis",
+"relation": "subtype"
+},
+"rolling_milestone_delay": {
+"code": "gross_motor_delay",
+"relation": "subtype"
+},
+"rotational_core_instability": {
+"code": "trunk_rotational_instability",
+"relation": "same"
+},
+"rotational_fear_avoidance": {
+"code": "fear_avoidance",
+"relation": "subtype"
+},
+"rotational_knee_instability": {
+"code": "joint_instability",
+"relation": "subtype"
+},
+"rotational_trunk_weakness": {
+"code": "trunk_weakness",
+"relation": "subtype"
+},
+"rotator_cuff_impingement_oncology": {
+"code": "subacromial_pain_syndrome",
+"relation": "subtype"
+},
+"rotator_cuff_rehab": {
+"code": "rotator_cuff_disorder",
+"relation": "same"
+},
+"rotator_cuff_tendinopathy_late": {
+"code": "rotator_cuff_tendinopathy",
+"relation": "subtype"
+},
+"rotator_cuff_tendinopathy_sport": {
+"code": "rotator_cuff_tendinopathy",
+"relation": "same"
+},
+"rotator_cuff_weakness_breast_cancer": {
+"code": "rotator_cuff_weakness",
+"relation": "same"
+},
+"rounded_shoulder_posture": {
+"code": "postural_dysfunction",
+"relation": "subtype"
+},
+"rounded_shoulders": {
+"code": "postural_dysfunction",
+"relation": "subtype"
+},
+"rower_ankle_stiffness": {
+"code": "ankle_stiffness",
+"relation": "same"
+},
+"rower_hamstring_flexibility_deficit": {
+"code": "hamstring_tightness",
+"relation": "same"
+},
+"rower_knee_pfp_rehab": {
+"code": "patellofemoral_pain",
+"relation": "subtype"
+},
+"rower_low_back_rehab": {
+"code": "low_back_pain",
+"relation": "same"
+},
+"rower_thoracic_stiffness": {
+"code": "thoracic_spine_stiffness",
+"relation": "same"
+},
+"runners_knee_lateral": {
+"code": "lateral_knee_pain",
+"relation": "same"
+},
+"saccular_vertical_sensitivity": {
+"code": "motion_sensitivity",
+"relation": "subtype"
+},
+"sarcopenia_ewgsop2_low_grip": {
+"code": "sarcopenia",
+"relation": "same"
+},
+"sarcopenia_older_adults": {
+"code": "sarcopenia",
+"relation": "same"
+},
+"sarcopenia_power_loss": {
+"code": "sarcopenia",
+"relation": "same"
+},
+"sarcopenia_ssc": {
+"code": "sarcopenia",
+"relation": "same"
+},
+"sarcopenic_copd": {
+"code": "copd",
+"relation": "subtype"
+},
+"sarcopenic_obesity": {
+"code": "sarcopenia",
+"relation": "subtype"
+},
+"saturday_night_palsy_recovery": {
+"code": "peripheral_neuropathy",
+"relation": "subtype"
+},
+"scalene_tightness": {
+"code": "muscle_tightness",
+"relation": "subtype"
+},
+"scaphoid_fracture": {
+"code": "fracture_unspecified",
+"relation": "subtype"
+},
+"scaphoid_fracture_recovery": {
+"code": "fracture_unspecified",
+"relation": "subtype"
+},
+"scapholunate_instability": {
+"code": "joint_instability",
+"relation": "subtype"
+},
+"scapholunate_instability_late": {
+"code": "joint_instability",
+"relation": "subtype"
+},
+"scapholunate_ligament_injury": {
+"code": "ligament_injury_unspecified",
+"relation": "subtype"
+},
+"scapholunate_ligament_rehab_late": {
+"code": "ligament_injury_unspecified",
+"relation": "subtype"
+},
+"scapholunate_ligament_sprain": {
+"code": "ligament_injury_unspecified",
+"relation": "subtype"
+},
+"scapholunate_sprain": {
+"code": "ligament_injury_unspecified",
+"relation": "subtype"
+},
+"scapular_dyskinesis_athlete": {
+"code": "scapular_dyskinesis",
+"relation": "same"
+},
+"scapular_dyskinesis_tos": {
+"code": "scapular_dyskinesis",
+"relation": "subtype"
+},
+"scapular_instability": {
+"code": "joint_instability",
+"relation": "subtype"
+},
+"scapular_winging": {
+"code": "scapular_dyskinesis",
+"relation": "subtype"
+},
+"schatzker_tibial_plateau_fixation": {
+"code": "fracture_unspecified",
+"relation": "subtype"
+},
+"school_fine_motor_deficit": {
+"code": "fine_motor_impairment",
+"relation": "same"
+},
+"school_mobility_cp": {
+"code": "cerebral_palsy",
+"relation": "subtype"
+},
+"sci_locomotor_recovery": {
+"code": "spinal_cord_injury",
+"relation": "subtype"
+},
+"sci_pressure_injury_prevention": {
+"code": "spinal_cord_injury",
+"relation": "population"
+},
+"sci_shoulder_overuse": {
+"code": "spinal_cord_injury",
+"relation": "population"
+},
+"sci_spasticity": {
+"code": "spasticity",
+"relation": "subtype"
+},
+"sciatic_neuropathy": {
+"code": "peripheral_neuropathy",
+"relation": "subtype"
+},
+"sciatica_recovery": {
+"code": "sciatica",
+"relation": "subtype"
+},
+"scissoring_gait": {
+"code": "gait_instability",
+"relation": "subtype"
+},
+"scoliosis_core_care": {
+"code": "scoliosis",
+"relation": "same"
+},
+"scoliosis_motor_control": {
+"code": "scoliosis",
+"relation": "same"
+},
+"screen_scrolling_dizziness": {
+"code": "visually_induced_dizziness",
+"relation": "subtype"
+},
+"seated_postural_collapse": {
+"code": "postural_dysfunction",
+"relation": "subtype"
+},
+"segmental_lumbar_instability": {
+"code": "lumbar_segmental_instability",
+"relation": "same"
+},
+"sensory_ataxia_dpn": {
+"code": "diabetic_peripheral_neuropathy",
+"relation": "same"
+},
+"serratus_anterior_weakness_postop": {
+"code": "serratus_anterior_weakness",
+"relation": "subtype"
+},
+"severe_deconditioning": {
+"code": "deconditioning",
+"relation": "subtype"
+},
+"severe_diabetic_peripheral_neuropathy": {
+"code": "diabetic_peripheral_neuropathy",
+"relation": "subtype"
+},
+"severe_frailty": {
+"code": "frailty",
+"relation": "subtype"
+},
+"severe_frailty_sppb_0_3": {
+"code": "frailty",
+"relation": "subtype"
+},
+"severe_hand_paresis": {
+"code": "hand_weakness",
+"relation": "subtype"
+},
+"severe_knee_oa": {
+"code": "knee_osteoarthritis",
+"relation": "subtype"
+},
+"severe_knee_oa_floor_recovery": {
+"code": "knee_osteoarthritis",
+"relation": "subtype"
+},
+"severe_knee_osteoarthritis": {
+"code": "knee_osteoarthritis",
+"relation": "subtype"
+},
+"severe_kyphoscoliosis": {
+"code": "kyphoscoliosis",
+"relation": "subtype"
+},
+"severe_memory_impairment": {
+"code": "cognitive_impairment",
+"relation": "subtype"
+},
+"severe_ms_disability": {
+"code": "multiple_sclerosis",
+"relation": "subtype"
+},
+"severe_obesity_dyspnea": {
+"code": "dyspnea",
+"relation": "subtype"
+},
+"severe_tbi": {
+"code": "traumatic_brain_injury",
+"relation": "subtype"
+},
+"severe_trismus_hn_cancer": {
+"code": "trismus",
+"relation": "subtype"
+},
+"severe_ul_paresis": {
+"code": "upper_body_weakness",
+"relation": "subtype"
+},
+"shoulder_abduction_restriction": {
+"code": "shoulder_stiffness",
+"relation": "subtype"
+},
+"shoulder_arthritis_adl": {
+"code": "shoulder_osteoarthritis",
+"relation": "same"
+},
+"shoulder_arthroplasty_rehab": {
+"code": "shoulder_arthroplasty",
+"relation": "same"
+},
+"shoulder_elevation_deficit": {
+"code": "shoulder_dysfunction",
+"relation": "subtype"
+},
+"shoulder_flexion_contracture": {
+"code": "shoulder_stiffness",
+"relation": "subtype"
+},
+"shoulder_flexion_weakness": {
+"code": "upper_body_weakness",
+"relation": "subtype"
+},
+"shoulder_hand_syndrome": {
+"code": "crps_type_1",
+"relation": "subtype"
+},
+"shoulder_hemiarthroplasty_trauma": {
+"code": "shoulder_arthroplasty",
+"relation": "subtype"
+},
+"shoulder_impingement_overhead": {
+"code": "subacromial_pain_syndrome",
+"relation": "same"
+},
+"shoulder_impingement_secondary": {
+"code": "subacromial_pain_syndrome",
+"relation": "subtype"
+},
+"shoulder_instability_athlete": {
+"code": "shoulder_instability",
+"relation": "subtype"
+},
+"shoulder_instability_late": {
+"code": "shoulder_instability",
+"relation": "subtype"
+},
+"shoulder_internal_rotation_tightness": {
+"code": "glenohumeral_internal_rotation_deficit",
+"relation": "same"
+},
+"shoulder_microinstability": {
+"code": "shoulder_instability",
+"relation": "subtype"
+},
+"shoulder_mobility_deficit": {
+"code": "shoulder_stiffness",
+"relation": "same"
+},
+"shoulder_osteoarthritis_prehab": {
+"code": "shoulder_osteoarthritis",
+"relation": "same"
+},
+"shoulder_overhead_restriction": {
+"code": "shoulder_stiffness",
+"relation": "subtype"
+},
+"shoulder_subluxation": {
+"code": "shoulder_instability",
+"relation": "subtype"
+},
+"sick_scapula_thrower": {
+"code": "scapular_dyskinesis",
+"relation": "same"
+},
+"sij_hypermobility": {
+"code": "joint_instability",
+"relation": "subtype"
+},
+"simple_achd": {
+"code": "congenital_heart_disease",
+"relation": "subtype"
+},
+"single_leg_dynamic_balance": {
+"code": "balance_impairment",
+"relation": "subtype"
+},
+"single_leg_stance_deficit_cp": {
+"code": "cerebral_palsy",
+"relation": "subtype"
+},
+"single_limb_stance_deficit": {
+"code": "balance_impairment",
+"relation": "subtype"
+},
+"single_thoracic_ais_3c": {
+"code": "adolescent_idiopathic_scoliosis",
+"relation": "subtype"
+},
+"single_ventricle_achd": {
+"code": "congenital_heart_disease",
+"relation": "subtype"
+},
+"sit_to_stand_deficit": {
+"code": "adl_deficit",
+"relation": "subtype"
+},
+"sitting_balance_sb": {
+"code": "balance_impairment",
+"relation": "subtype"
+},
+"skiers_thumb_rehab": {
+"code": "ligament_injury_unspecified",
+"relation": "subtype"
+},
+"sle_arthralgia": {
+"code": "systemic_lupus_erythematosus",
+"relation": "subtype"
+},
+"sle_cardiovascular_conditioning": {
+"code": "systemic_lupus_erythematosus",
+"relation": "subtype"
+},
+"sle_deconditioning": {
+"code": "systemic_lupus_erythematosus",
+"relation": "subtype"
+},
+"sle_fatigue": {
+"code": "systemic_lupus_erythematosus",
+"relation": "same"
+},
+"sle_glucocorticoid_osteoporosis_prevention": {
+"code": "systemic_lupus_erythematosus",
+"relation": "subtype"
+},
+"sle_hand_arthralgia": {
+"code": "systemic_lupus_erythematosus",
+"relation": "subtype"
+},
+"sle_muscle_weakness": {
+"code": "systemic_lupus_erythematosus",
+"relation": "same"
+},
+"sle_myalgia": {
+"code": "systemic_lupus_erythematosus",
+"relation": "same"
+},
+"sle_postural_fatigue": {
+"code": "systemic_lupus_erythematosus",
+"relation": "subtype"
+},
+"sle_steroid_myopathy_recovery": {
+"code": "steroid_induced_myopathy",
+"relation": "same"
+},
+"sle_upper_body_deconditioning": {
+"code": "systemic_lupus_erythematosus",
+"relation": "subtype"
+},
+"slouched_posture": {
+"code": "postural_dysfunction",
+"relation": "subtype"
+},
+"slow_community_gait": {
+"code": "slow_gait_speed",
+"relation": "subtype"
+},
+"slow_walking_speed": {
+"code": "slow_gait_speed",
+"relation": "same"
+},
+"sma": {
+"code": "spinal_muscular_atrophy",
+"relation": "same"
+},
+"sma_type_3": {
+"code": "spinal_muscular_atrophy",
+"relation": "subtype"
+},
+"sma_type_4": {
+"code": "spinal_muscular_atrophy",
+"relation": "subtype"
+},
+"social_cognition_deficit": {
+"code": "cognitive_impairment",
+"relation": "subtype"
+},
+"social_deconditioning": {
+"code": "deconditioning",
+"relation": "subtype"
+},
+"social_memory_deficit": {
+"code": "cognitive_impairment",
+"relation": "subtype"
+},
+"soleus_ankle_weakness": {
+"code": "calf_weakness",
+"relation": "subtype"
+},
+"soleus_tightness": {
+"code": "calf_tightness",
+"relation": "subtype"
+},
+"soleus_weakness": {
+"code": "calf_weakness",
+"relation": "subtype"
+},
+"solid_organ_transplant_osteopenia": {
+"code": "osteopenia",
+"relation": "subtype"
+},
+"somatosensory_balance_deficit": {
+"code": "balance_impairment",
+"relation": "subtype"
+},
+"spastic_diplegia": {
+"code": "spastic_cerebral_palsy",
+"relation": "subtype"
+},
+"spatial_inattention": {
+"code": "hemispatial_neglect",
+"relation": "same"
+},
+"spinal_cord_injury_cardiometabolic": {
+"code": "spinal_cord_injury",
+"relation": "subtype"
+},
+"spinal_cord_injury_driving_independence": {
+"code": "spinal_cord_injury",
+"relation": "subtype"
+},
+"spinal_cord_injury_paraplegia": {
+"code": "paraplegia",
+"relation": "subtype"
+},
+"spinal_cord_injury_pressure_prevention": {
+"code": "spinal_cord_injury",
+"relation": "same"
+},
+"spinal_cord_injury_strength": {
+"code": "spinal_cord_injury",
+"relation": "subtype"
+},
+"spinal_cord_injury_tetraplegia": {
+"code": "tetraplegia",
+"relation": "same"
+},
+"spinal_cord_injury_transfers": {
+"code": "spinal_cord_injury",
+"relation": "same"
+},
+"spinal_cord_injury_wheelchair": {
+"code": "spinal_cord_injury",
+"relation": "same"
+},
+"spinal_kyphosis": {
+"code": "thoracic_kyphosis",
+"relation": "same"
+},
+"spinal_stenosis_decompression_prehab": {
+"code": "spinal_stenosis",
+"relation": "same"
+},
+"spinocerebellar_ataxia": {
+"code": "cerebellar_ataxia",
+"relation": "subtype"
+},
+"spondylolisthesis_grade1": {
+"code": "spondylolisthesis",
+"relation": "subtype"
+},
+"spondylolysis_recovery": {
+"code": "spondylolysis",
+"relation": "same"
+},
+"sport_related_concussion": {
+"code": "concussion",
+"relation": "subtype"
+},
+"sprint_ankle_stiffness": {
+"code": "ankle_stiffness",
+"relation": "subtype"
+},
+"sprint_hamstring_injury": {
+"code": "hamstring_strain",
+"relation": "subtype"
+},
+"squat_dorsiflexion_deficit": {
+"code": "ankle_stiffness",
+"relation": "subtype"
+},
+"squat_fear_avoidance": {
+"code": "fear_avoidance",
+"relation": "subtype"
+},
+"stable_bcrl_stage_1_2": {
+"code": "breast_cancer_related_lymphedema",
+"relation": "subtype"
+},
+"stable_generalized_mg": {
+"code": "neuromuscular_disease",
+"relation": "subtype"
+},
+"stable_lower_limb_lymphedema": {
+"code": "lymphedema",
+"relation": "subtype"
+},
+"stable_mgfa_class_i_ii": {
+"code": "neuromuscular_disease",
+"relation": "subtype"
+},
+"stable_thoracolumbar_fracture": {
+"code": "vertebral_fracture",
+"relation": "subtype"
+},
+"stage_1_2_bcrl": {
+"code": "breast_cancer_related_lymphedema",
+"relation": "subtype"
+},
+"stage_1_2_upper_limb_lymphedema": {
+"code": "upper_limb_lymphedema",
+"relation": "subtype"
+},
+"stage_2_3_bcrl": {
+"code": "breast_cancer_related_lymphedema",
+"relation": "subtype"
+},
+"stage_2_lower_lymphedema": {
+"code": "lymphedema",
+"relation": "subtype"
+},
+"stair_climbing_deficit": {
+"code": "stair_negotiation_difficulty",
+"relation": "same"
+},
+"stair_climbing_difficulty": {
+"code": "stair_negotiation_difficulty",
+"relation": "same"
+},
+"stair_climbing_limitation": {
+"code": "stair_negotiation_difficulty",
+"relation": "same"
+},
+"stair_climbing_weakness": {
+"code": "stair_negotiation_difficulty",
+"relation": "same"
+},
+"stair_descent_deficit": {
+"code": "stair_negotiation_difficulty",
+"relation": "subtype"
+},
+"stair_dizziness": {
+"code": "dizziness",
+"relation": "subtype"
+},
+"stair_negotiation_cp": {
+"code": "cerebral_palsy",
+"relation": "subtype"
+},
+"stair_negotiation_deficit": {
+"code": "stair_negotiation_difficulty",
+"relation": "same"
+},
+"stair_power_deficit": {
+"code": "stair_negotiation_difficulty",
+"relation": "subtype"
+},
+"stair_weakness": {
+"code": "stair_negotiation_difficulty",
+"relation": "same"
+},
+"standing_flexion_kinesiophobia": {
+"code": "kinesiophobia",
+"relation": "subtype"
+},
+"static_balance_deficit": {
+"code": "balance_impairment",
+"relation": "subtype"
+},
+"stenosing_flexor_tenosynovitis": {
+"code": "trigger_finger",
+"relation": "same"
+},
+"sternoclavicular_instability": {
+"code": "joint_instability",
+"relation": "subtype"
+},
+"steroid_induced_osteopenia": {
+"code": "osteopenia",
+"relation": "subtype"
+},
+"steroid_myopathy_txp": {
+"code": "steroid_induced_myopathy",
+"relation": "subtype"
+},
+"stooped_posture": {
+"code": "postural_dysfunction",
+"relation": "subtype"
+},
+"stress_related_tmd": {
+"code": "temporomandibular_disorder",
+"relation": "subtype"
+},
+"stress_urinary_incontinence_male": {
+"code": "stress_urinary_incontinence",
+"relation": "subtype"
+},
+"stroke_adl_recovery": {
+"code": "stroke",
+"relation": "same"
+},
+"stroke_vocational_rehab": {
+"code": "stroke",
+"relation": "same"
+},
+"subacromial_impingement": {
+"code": "subacromial_pain_syndrome",
+"relation": "same"
+},
+"suboccipital_tension_headache": {
+"code": "tension_type_headache",
+"relation": "subtype"
+},
+"suboccipital_tightness": {
+"code": "muscle_tightness",
+"relation": "subtype"
+},
+"subpectoral_expander_tightness": {
+"code": "pectoral_tightness",
+"relation": "subtype"
+},
+"subscapularis_tendinopathy": {
+"code": "rotator_cuff_tendinopathy",
+"relation": "subtype"
+},
+"subscapularis_weakness": {
+"code": "rotator_cuff_weakness",
+"relation": "subtype"
+},
+"subtalar_instability": {
+"code": "joint_instability",
+"relation": "subtype"
+},
+"subtalar_osteoarthritis": {
+"code": "ankle_osteoarthritis",
+"relation": "subtype"
+},
+"superficial_radial_neuropathy": {
+"code": "peripheral_neuropathy",
+"relation": "subtype"
+},
+"superior_or_posterior_canal_hypofunction": {
+"code": "vestibular_hypofunction",
+"relation": "subtype"
+},
+"supermarket_dizziness": {
+"code": "visually_induced_dizziness",
+"relation": "subtype"
+},
+"supermarket_syndrome": {
+"code": "visually_induced_dizziness",
+"relation": "subtype"
+},
+"supination_deficit": {
+"code": "forearm_stiffness",
+"relation": "subtype"
+},
+"supinator_tightness": {
+"code": "muscle_tightness",
+"relation": "subtype"
+},
+"suprapubic_groin_referred_myofascial_pain": {
+"code": "myofascial_pain",
+"relation": "subtype"
+},
+"supraspinatus_tendinopathy": {
+"code": "rotator_cuff_tendinopathy",
+"relation": "subtype"
+},
+"surgical_menopause_osteopenia": {
+"code": "osteopenia",
+"relation": "subtype"
+},
+"swimmer_acl_rts": {
+"code": "acl_injury",
+"relation": "same"
+},
+"swimmer_hip_ir_deficit": {
+"code": "hip_stiffness",
+"relation": "subtype"
+},
+"swimmer_low_back_rehab": {
+"code": "low_back_pain",
+"relation": "subtype"
+},
+"swimmer_patellar_tendinopathy_stage4": {
+"code": "patellar_tendinopathy",
+"relation": "subtype"
+},
+"swimmers_shoulder": {
+"code": "subacromial_pain_syndrome",
+"relation": "subtype"
+},
+"symphysis_pubis_dysfunction": {
+"code": "pelvic_girdle_pain",
+"relation": "subtype"
+},
+"syndesmotic_ankle_injury": {
+"code": "ankle_sprain",
+"relation": "subtype"
+},
+"taxane_cipn": {
+"code": "chemotherapy_induced_peripheral_neuropathy",
+"relation": "subtype"
+},
+"taxane_neuropathy": {
+"code": "chemotherapy_induced_peripheral_neuropathy",
+"relation": "subtype"
+},
+"tbi_balance_deficit": {
+"code": "balance_impairment",
+"relation": "subtype"
+},
+"tbi_cognitive_communication_disorder": {
+"code": "traumatic_brain_injury",
+"relation": "same"
+},
+"tbi_cognitive_iadl": {
+"code": "traumatic_brain_injury",
+"relation": "same"
+},
+"tbi_communication": {
+"code": "traumatic_brain_injury",
+"relation": "same"
+},
+"tbi_executive_dysfunction": {
+"code": "traumatic_brain_injury",
+"relation": "same"
+},
+"tbi_executive_iadl": {
+"code": "traumatic_brain_injury",
+"relation": "same"
+},
+"tbi_memory_impairment": {
+"code": "traumatic_brain_injury",
+"relation": "same"
+},
+"tbi_return_to_work": {
+"code": "traumatic_brain_injury",
+"relation": "subtype"
+},
+"temporalis_myalgia": {
+"code": "jaw_muscle_tension",
+"relation": "subtype"
+},
+"tennis_ankle_cai_rts": {
+"code": "chronic_ankle_instability",
+"relation": "subtype"
+},
+"tennis_elbow_ecrb_tendinopathy": {
+"code": "lateral_epicondylalgia",
+"relation": "same"
+},
+"tennis_hip_fai_late": {
+"code": "femoroacetabular_impingement",
+"relation": "subtype"
+},
+"tennis_patellar_tendinopathy_rts": {
+"code": "patellar_tendinopathy",
+"relation": "subtype"
+},
+"teres_minor_weakness": {
+"code": "rotator_cuff_weakness",
+"relation": "subtype"
+},
+"tetraplegia_c5_c7": {
+"code": "tetraplegia",
+"relation": "subtype"
+},
+"tetraplegia_c5_c8": {
+"code": "tetraplegia",
+"relation": "subtype"
+},
+"tetraplegia_c6_c7_wc": {
+"code": "tetraplegia",
+"relation": "subtype"
+},
+"tetraplegia_c6_c8": {
+"code": "tetraplegia",
+"relation": "subtype"
+},
+"tfcc_injury": {
+"code": "wrist_injury_unspecified",
+"relation": "subtype"
+},
+"tfcc_triangular_fibrocartilage_tear": {
+"code": "wrist_injury_unspecified",
+"relation": "subtype"
+},
+"thenar_weakness_carpal_tunnel": {
+"code": "carpal_tunnel_syndrome",
+"relation": "subtype"
+},
+"thigh_lymphedema": {
+"code": "lymphedema",
+"relation": "subtype"
+},
+"thoracic_cage_stiffness": {
+"code": "chest_wall_stiffness",
+"relation": "same"
+},
+"thoracic_extensor_weakness": {
+"code": "spinal_extensor_weakness",
+"relation": "subtype"
+},
+"thoracic_facet_pain": {
+"code": "thoracic_back_pain",
+"relation": "subtype"
+},
+"thoracic_facet_stiffness": {
+"code": "thoracic_spine_stiffness",
+"relation": "subtype"
+},
+"thoracic_hyperkyphosis": {
+"code": "thoracic_kyphosis",
+"relation": "same"
+},
+"thoracic_hypokyphosis_ais": {
+"code": "adolescent_idiopathic_scoliosis",
+"relation": "subtype"
+},
+"thoracic_hypomobility": {
+"code": "thoracic_spine_stiffness",
+"relation": "same"
+},
+"thoracic_kyphosis_geriatric": {
+"code": "thoracic_kyphosis",
+"relation": "subtype"
+},
+"thoracic_kyphosis_sarcopenia": {
+"code": "thoracic_kyphosis",
+"relation": "same"
+},
+"thoracic_lateral_hypomobility": {
+"code": "thoracic_spine_stiffness",
+"relation": "subtype"
+},
+"thoracic_mobility_deficit": {
+"code": "thoracic_spine_stiffness",
+"relation": "same"
+},
+"thoracic_outlet_neurogenic_mild": {
+"code": "thoracic_outlet_syndrome",
+"relation": "subtype"
+},
+"thoracic_postural_pain": {
+"code": "thoracic_back_pain",
+"relation": "subtype"
+},
+"thoracic_rib_stiffness": {
+"code": "chest_wall_stiffness",
+"relation": "subtype"
+},
+"thoracic_rotation_deficit": {
+"code": "spinal_rotation_limitation",
+"relation": "subtype"
+},
+"thoracic_rotation_loss": {
+"code": "spinal_rotation_limitation",
+"relation": "subtype"
+},
+"thoracic_rotator_weakness": {
+"code": "trunk_weakness",
+"relation": "subtype"
+},
+"thoracic_sci": {
+"code": "spinal_cord_injury",
+"relation": "subtype"
+},
+"thoracic_scoliosis": {
+"code": "scoliosis",
+"relation": "subtype"
+},
+"thoracic_scoliosis_care": {
+"code": "scoliosis",
+"relation": "subtype"
+},
+"thoracic_spine_osteoarthritis": {
+"code": "osteoarthritis_unspecified",
+"relation": "subtype"
+},
+"thoracic_stiffness_geriatric": {
+"code": "thoracic_spine_stiffness",
+"relation": "same"
+},
+"thoracolumbar_fragility_fracture": {
+"code": "vertebral_fracture",
+"relation": "subtype"
+},
+"thrower_shoulder_rehab": {
+"code": "throwing_shoulder_pain",
+"relation": "same"
+},
+"throwers_gird": {
+"code": "glenohumeral_internal_rotation_deficit",
+"relation": "same"
+},
+"throwers_shoulder": {
+"code": "throwing_shoulder_pain",
+"relation": "same"
+},
+"throwing_medial_elbow_instability": {
+"code": "elbow_instability",
+"relation": "subtype"
+},
+"throwing_shoulder_rehab": {
+"code": "throwing_shoulder_pain",
+"relation": "same"
+},
+"thumb_cmc1_osteoarthritis": {
+"code": "thumb_cmc_osteoarthritis",
+"relation": "same"
+},
+"thumb_cmc_instability": {
+"code": "joint_instability",
+"relation": "subtype"
+},
+"thumb_cmc_mcp_hypermobility": {
+"code": "joint_instability",
+"relation": "subtype"
+},
+"thumb_cmc_oa": {
+"code": "thumb_cmc_osteoarthritis",
+"relation": "same"
+},
+"thumb_mcp_hyperextension_instability": {
+"code": "joint_instability",
+"relation": "subtype"
+},
+"thumb_ucl_sprain": {
+"code": "ligament_injury_unspecified",
+"relation": "subtype"
+},
+"tibial_bone_stress_injury": {
+"code": "stress_fracture",
+"relation": "subtype"
+},
+"tibial_bone_stress_recovery": {
+"code": "stress_fracture",
+"relation": "subtype"
+},
+"tibial_bone_stress_rts": {
+"code": "stress_fracture",
+"relation": "subtype"
+},
+"tibial_pilon_fracture_orif": {
+"code": "ankle_fracture",
+"relation": "subtype"
+},
+"tibial_plateau_fracture_orif": {
+"code": "fracture_unspecified",
+"relation": "subtype"
+},
+"tibialis_anterior_tendinopathy": {
+"code": "tendinopathy_unspecified",
+"relation": "subtype"
+},
+"tibialis_anterior_weakness": {
+"code": "ankle_weakness",
+"relation": "subtype"
+},
+"tibialis_posterior_tendinopathy": {
+"code": "posterior_tibial_tendon_dysfunction",
+"relation": "subtype"
+},
+"tlif_plif_alif_postoperative_rehab": {
+"code": "lumbar_spinal_fusion",
+"relation": "subtype"
+},
+"tmd_pain": {
+"code": "temporomandibular_disorder",
+"relation": "subtype"
+},
+"tmj_arthralgia": {
+"code": "temporomandibular_disorder",
+"relation": "subtype"
+},
+"tmj_capsular_tightness": {
+"code": "jaw_stiffness",
+"relation": "subtype"
+},
+"tmj_clicking_pain": {
+"code": "temporomandibular_disorder",
+"relation": "subtype"
+},
+"tmj_disc_displacement": {
+"code": "temporomandibular_disorder",
+"relation": "subtype"
+},
+"tmj_disc_displacement_without_reduction": {
+"code": "temporomandibular_disorder",
+"relation": "subtype"
+},
+"tmj_disorder": {
+"code": "temporomandibular_disorder",
+"relation": "same"
+},
+"tmj_hypermobility": {
+"code": "temporomandibular_disorder",
+"relation": "subtype"
+},
+"tmj_hypomobility": {
+"code": "temporomandibular_disorder",
+"relation": "subtype"
+},
+"tmj_instability": {
+"code": "temporomandibular_disorder",
+"relation": "subtype"
+},
+"tmj_myofascial_pain": {
+"code": "myofascial_pain",
+"relation": "subtype"
+},
+"tmj_stiffness_ssc": {
+"code": "jaw_stiffness",
+"relation": "subtype"
+},
+"tmj_subluxation": {
+"code": "temporomandibular_disorder",
+"relation": "subtype"
+},
+"toe_walking_cp": {
+"code": "cerebral_palsy",
+"relation": "subtype"
+},
+"top_shelf_dizziness": {
+"code": "dizziness",
+"relation": "subtype"
+},
+"total_hip_arthroplasty_adl": {
+"code": "total_hip_arthroplasty",
+"relation": "same"
+},
+"total_hip_arthroplasty_anterior": {
+"code": "total_hip_arthroplasty",
+"relation": "subtype"
+},
+"total_hip_arthroplasty_posterior": {
+"code": "total_hip_arthroplasty",
+"relation": "subtype"
+},
+"total_hip_precautions_adl": {
+"code": "total_hip_arthroplasty",
+"relation": "subtype"
+},
+"total_hip_replacement": {
+"code": "total_hip_arthroplasty",
+"relation": "same"
+},
+"total_shoulder_arthroplasty": {
+"code": "shoulder_arthroplasty",
+"relation": "subtype"
+},
+"transfer_apraxia": {
+"code": "cognitive_impairment",
+"relation": "subtype"
+},
+"transfer_assistance_needed": {
+"code": "adl_deficit",
+"relation": "subtype"
+},
+"transfer_deficit": {
+"code": "adl_deficit",
+"relation": "subtype"
+},
+"transfer_dependence": {
+"code": "adl_deficit",
+"relation": "subtype"
+},
+"transfer_difficulty": {
+"code": "adl_deficit",
+"relation": "subtype"
+},
+"transfer_resistance_dementia": {
+"code": "dementia",
+"relation": "subtype"
+},
+"transitional_stress_incontinence": {
+"code": "stress_urinary_incontinence",
+"relation": "subtype"
+},
+"transtibial_pullout_meniscus_fixation": {
+"code": "meniscus_repair",
+"relation": "subtype"
+},
+"traumatic_brain_injury_communication": {
+"code": "traumatic_brain_injury",
+"relation": "same"
+},
+"treatment_induced_osteopenia": {
+"code": "osteopenia",
+"relation": "subtype"
+},
+"trigger_thumb": {
+"code": "trigger_finger",
+"relation": "subtype"
+},
+"trimalleolar_ankle_fracture": {
+"code": "ankle_fracture",
+"relation": "subtype"
+},
+"trip_fall_risk": {
+"code": "tripping_risk",
+"relation": "same"
+},
+"tripping_falls": {
+"code": "history_of_falls",
+"relation": "subtype"
+},
+"tripping_prevention": {
+"code": "tripping_risk",
+"relation": "same"
+},
+"tripping_risk_dpn": {
+"code": "tripping_risk",
+"relation": "same"
+},
+"trochanteric_pain": {
+"code": "greater_trochanteric_pain_syndrome",
+"relation": "same"
+},
+"truncal_ataxia": {
+"code": "cerebellar_ataxia",
+"relation": "subtype"
+},
+"truncal_breast_lymphedema": {
+"code": "breast_cancer_related_lymphedema",
+"relation": "subtype"
+},
+"truncal_lymphedema": {
+"code": "lymphedema",
+"relation": "subtype"
+},
+"trunk_balance_deficit": {
+"code": "balance_impairment",
+"relation": "subtype"
+},
+"trunk_control_deficit_cp": {
+"code": "cerebral_palsy",
+"relation": "subtype"
+},
+"trunk_extensor_weakness": {
+"code": "spinal_extensor_weakness",
+"relation": "same"
+},
+"trunk_instability": {
+"code": "trunk_rotational_instability",
+"relation": "subtype"
+},
+"trunk_instability_geriatric": {
+"code": "trunk_rotational_instability",
+"relation": "subtype"
+},
+"trunk_rotation_deficit": {
+"code": "spinal_rotation_limitation",
+"relation": "subtype"
+},
+"trunk_spasticity": {
+"code": "spasticity",
+"relation": "subtype"
+},
+"turf_toe_late": {
+"code": "ligament_injury_unspecified",
+"relation": "subtype"
+},
+"turf_toe_plantar_plate_sprain": {
+"code": "ligament_injury_unspecified",
+"relation": "subtype"
+},
+"turning_dizziness": {
+"code": "dizziness",
+"relation": "subtype"
+},
+"turning_fall_risk": {
+"code": "fall_risk",
+"relation": "subtype"
+},
+"turning_falls": {
+"code": "history_of_falls",
+"relation": "subtype"
+},
+"turning_freeze": {
+"code": "freezing_of_gait",
+"relation": "subtype"
+},
+"turning_instability": {
+"code": "balance_impairment",
+"relation": "subtype"
+},
+"turning_instability_dpn": {
+"code": "gait_instability",
+"relation": "subtype"
+},
+"ucl_rehab_late": {
+"code": "ulnar_collateral_ligament_injury",
+"relation": "same"
+},
+"ucl_sprain_rehab": {
+"code": "ulnar_collateral_ligament_injury",
+"relation": "subtype"
+},
+"ucl_sprain_thrower_rehab": {
+"code": "ulnar_collateral_ligament_injury",
+"relation": "subtype"
+},
+"ucl_valgus_elbow_protection": {
+"code": "ulnar_collateral_ligament_injury",
+"relation": "same"
+},
+"ucl_valgus_rehab": {
+"code": "ulnar_collateral_ligament_injury",
+"relation": "same"
+},
+"ulnar_nerve_entrapment_elbow": {
+"code": "cubital_tunnel_syndrome",
+"relation": "same"
+},
+"ulnar_nerve_neuropathy_claw_prevention": {
+"code": "peripheral_neuropathy",
+"relation": "subtype"
+},
+"ulnar_neuropathy": {
+"code": "peripheral_neuropathy",
+"relation": "subtype"
+},
+"ulnar_neuropathy_at_elbow": {
+"code": "cubital_tunnel_syndrome",
+"relation": "same"
+},
+"ulnar_neuropathy_recovery": {
+"code": "peripheral_neuropathy",
+"relation": "subtype"
+},
+"ulnar_neuropathy_rehab": {
+"code": "peripheral_neuropathy",
+"relation": "subtype"
+},
+"ulnar_sided_wrist_pain": {
+"code": "wrist_pain",
+"relation": "subtype"
+},
+"uneven_surface_dizziness": {
+"code": "dizziness",
+"relation": "subtype"
+},
+"uneven_terrain_instability": {
+"code": "gait_instability",
+"relation": "subtype"
+},
+"unicompartmental_knee_arthroplasty": {
+"code": "joint_arthroplasty_unspecified",
+"relation": "subtype"
+},
+"unilateral_cerebral_palsy": {
+"code": "hemiplegic_cerebral_palsy",
+"relation": "same"
+},
+"unilateral_cp_hemiplegia": {
+"code": "hemiplegic_cerebral_palsy",
+"relation": "same"
+},
+"unilateral_glute_weakness": {
+"code": "gluteal_weakness",
+"relation": "subtype"
+},
+"unilateral_lbp": {
+"code": "low_back_pain",
+"relation": "subtype"
+},
+"unilateral_lumbar_radiculopathy": {
+"code": "lumbar_radiculopathy",
+"relation": "subtype"
+},
+"unilateral_multifidus_atrophy": {
+"code": "muscle_atrophy",
+"relation": "subtype"
+},
+"unilateral_spastic_cp": {
+"code": "hemiplegic_cerebral_palsy",
+"relation": "subtype"
+},
+"unilateral_spatial_inattention": {
+"code": "hemispatial_neglect",
+"relation": "same"
+},
+"unilateral_spatial_neglect": {
+"code": "hemispatial_neglect",
+"relation": "same"
+},
+"upper_back_myofascial_pain": {
+"code": "myofascial_pain",
+"relation": "subtype"
+},
+"upper_back_sarcopenia": {
+"code": "sarcopenia",
+"relation": "subtype"
+},
+"upper_back_stiffness": {
+"code": "thoracic_spine_stiffness",
+"relation": "same"
+},
+"upper_body_deconditioning": {
+"code": "deconditioning",
+"relation": "subtype"
+},
+"upper_body_sarcopenia": {
+"code": "sarcopenia",
+"relation": "subtype"
+},
+"upper_body_strength_loss": {
+"code": "upper_body_weakness",
+"relation": "same"
+},
+"upper_cervical_hypomobility": {
+"code": "neck_stiffness",
+"relation": "subtype"
+},
+"upper_cervical_stiffness": {
+"code": "neck_stiffness",
+"relation": "subtype"
+},
+"upper_crossed_posture": {
+"code": "upper_crossed_syndrome",
+"relation": "same"
+},
+"upper_extremity_weakness": {
+"code": "upper_body_weakness",
+"relation": "subtype"
+},
+"upper_limb_contracture_dmd": {
+"code": "duchenne_muscular_dystrophy",
+"relation": "subtype"
+},
+"upper_limb_deconditioning": {
+"code": "deconditioning",
+"relation": "subtype"
+},
+"upper_limb_fracture": {
+"code": "fracture_unspecified",
+"relation": "subtype"
+},
+"upper_limb_muscle_loss": {
+"code": "muscle_atrophy",
+"relation": "subtype"
+},
+"upper_limb_neuropathy": {
+"code": "peripheral_neuropathy",
+"relation": "subtype"
+},
+"upper_limb_power_deficit": {
+"code": "upper_body_weakness",
+"relation": "subtype"
+},
+"upper_limb_power_loss": {
+"code": "upper_body_weakness",
+"relation": "subtype"
+},
+"upper_limb_sarcopenia": {
+"code": "sarcopenia",
+"relation": "subtype"
+},
+"upper_limb_spasticity": {
+"code": "spasticity",
+"relation": "subtype"
+},
+"upper_limb_weakness": {
+"code": "upper_body_weakness",
+"relation": "subtype"
+},
+"upper_limb_weakness_geriatric": {
+"code": "upper_body_weakness",
+"relation": "subtype"
+},
+"upper_limb_weakness_ra": {
+"code": "upper_body_weakness",
+"relation": "subtype"
+},
+"upper_lumbar_radiculopathy_l2_l4": {
+"code": "lumbar_radiculopathy",
+"relation": "subtype"
+},
+"upper_trapezius_hypertonicity": {
+"code": "muscle_tightness",
+"relation": "subtype"
+},
+"upper_trapezius_myalgia": {
+"code": "myofascial_pain",
+"relation": "subtype"
+},
+"upper_trapezius_tender_points": {
+"code": "myofascial_trigger_points",
+"relation": "subtype"
+},
+"upright_standing_dizziness": {
+"code": "dizziness",
+"relation": "subtype"
+},
+"uremic_sarcopenia": {
+"code": "sarcopenia",
+"relation": "subtype"
+},
+"urgency_urinary_incontinence": {
+"code": "urge_urinary_incontinence",
+"relation": "same"
+},
+"urinary_incontinence_fall_risk": {
+"code": "fall_risk",
+"relation": "subtype"
+},
+"uterine_prolapse": {
+"code": "pelvic_organ_prolapse",
+"relation": "subtype"
+},
+"utricular_otolith_dysfunction": {
+"code": "vestibular_disorder_unspecified",
+"relation": "subtype"
+},
+"valvular_frailty": {
+"code": "frailty",
+"relation": "subtype"
+},
+"vascular_tos": {
+"code": "thoracic_outlet_syndrome",
+"relation": "subtype"
+},
+"venous_insufficiency_lymphedema": {
+"code": "lymphedema",
+"relation": "subtype"
+},
+"venous_lymphatic_edema": {
+"code": "lymphedema",
+"relation": "subtype"
+},
+"venous_lymphedema": {
+"code": "lymphedema",
+"relation": "subtype"
+},
+"venous_lymphedema_phlebolymphedema": {
+"code": "lymphedema",
+"relation": "subtype"
+},
+"vertebral_compression_fracture": {
+"code": "vertebral_fracture",
+"relation": "subtype"
+},
+"vertebral_fracture_history": {
+"code": "vertebral_fracture",
+"relation": "subtype"
+},
+"vertebral_fracture_posture": {
+"code": "vertebral_fracture",
+"relation": "subtype"
+},
+"vertebral_fracture_recovery": {
+"code": "vertebral_fracture",
+"relation": "subtype"
+},
+"vestibular_balance_deficit": {
+"code": "balance_impairment",
+"relation": "subtype"
+},
+"vestibular_gait_instability": {
+"code": "gait_instability",
+"relation": "subtype"
+},
+"vestibular_hypofunction_age": {
+"code": "vestibular_hypofunction",
+"relation": "subtype"
+},
+"vestibular_reading_dizziness": {
+"code": "dizziness",
+"relation": "subtype"
+},
+"vestibular_stroke_rtw": {
+"code": "stroke",
+"relation": "population"
+},
+"vinca_alkaloid_cipn": {
+"code": "chemotherapy_induced_peripheral_neuropathy",
+"relation": "subtype"
+},
+"vinca_alkaloid_neuropathy": {
+"code": "chemotherapy_induced_peripheral_neuropathy",
+"relation": "subtype"
+},
+"vincristine_induced_neuropathy": {
+"code": "chemotherapy_induced_peripheral_neuropathy",
+"relation": "subtype"
+},
+"vincristine_neuropathy": {
+"code": "chemotherapy_induced_peripheral_neuropathy",
+"relation": "subtype"
+},
+"visual_dependence_balance": {
+"code": "visual_dependence",
+"relation": "subtype"
+},
+"visual_motion_sensitivity": {
+"code": "motion_sensitivity",
+"relation": "subtype"
+},
+"visual_vertigo_pppd": {
+"code": "persistent_postural_perceptual_dizziness",
+"relation": "same"
+},
+"visually_dependent_balance": {
+"code": "visual_dependence",
+"relation": "same"
+},
+"visually_dependent_vestibular_loss": {
+"code": "visual_dependence",
+"relation": "subtype"
+},
+"visuospatial_dementia_impairment": {
+"code": "dementia",
+"relation": "subtype"
+},
+"visuospatial_disorientation": {
+"code": "cognitive_impairment",
+"relation": "subtype"
+},
+"visuospatial_memory_deficit": {
+"code": "cognitive_impairment",
+"relation": "subtype"
+},
+"vmo_atrophy": {
+"code": "quadriceps_atrophy",
+"relation": "subtype"
+},
+"vulvodynia_vestibulodynia": {
+"code": "vulvodynia",
+"relation": "subtype"
+},
+"weight_shift_deficit": {
+"code": "balance_impairment",
+"relation": "subtype"
+},
+"wheelchair_user_rotator_cuff": {
+"code": "rotator_cuff_disorder",
+"relation": "subtype"
+},
+"whiplash_fear_avoidance": {
+"code": "whiplash_associated_disorder",
+"relation": "same"
+},
+"whiplash_late_stage": {
+"code": "whiplash_associated_disorder",
+"relation": "subtype"
+},
+"whiplash_recovery": {
+"code": "whiplash_associated_disorder",
+"relation": "same"
+},
+"who_fc_iii_ph": {
+"code": "pulmonary_hypertension",
+"relation": "subtype"
+},
+"widespread_allodynia": {
+"code": "allodynia",
+"relation": "subtype"
+},
+"widespread_musculoskeletal_pain": {
+"code": "chronic_widespread_pain",
+"relation": "same"
+},
+"widespread_myofascial_pain": {
+"code": "myofascial_pain",
+"relation": "subtype"
+},
+"working_memory_deficit": {
+"code": "cognitive_impairment",
+"relation": "subtype"
+},
+"wrist_extensor_weakness": {
+"code": "upper_body_weakness",
+"relation": "subtype"
+},
+"wrist_flexor_spasticity": {
+"code": "spasticity",
+"relation": "subtype"
+},
+"wrist_flexor_tightness": {
+"code": "muscle_tightness",
+"relation": "subtype"
+},
+"wrist_instability_dynamic": {
+"code": "joint_instability",
+"relation": "subtype"
+},
+"wrist_tendinopathy_adl": {
+"code": "wrist_tendinopathy",
+"relation": "same"
+},
+"wrist_tendinopathy_rsi": {
+"code": "wrist_tendinopathy",
+"relation": "subtype"
+},
+"writing_dexterity_deficit": {
+"code": "fine_motor_impairment",
+"relation": "subtype"
+},
+"writing_utensil_pinch_weakness": {
+"code": "hand_weakness",
+"relation": "subtype"
+},
+"yardwork_fear_avoidance": {
+"code": "fear_avoidance",
+"relation": "subtype"
+},
+"yaw_motion_sensitivity": {
+"code": "motion_sensitivity",
+"relation": "subtype"
+}
+}
+}

@@ -1,0 +1,50 @@
+meta {
+  name: Get Scoped Patient
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/api/caregiver/patients/{{patientId}}
+  body: none
+  auth: bearer
+}
+
+params:path {
+  patient_id: {{patientId}}
+}
+
+auth:bearer {
+  token: {{caregiverAccessToken}}
+}
+
+docs {
+  # Get Scoped Patient
+
+  `GET /api/caregiver/patients/{patient_id}`
+
+  Exactly what this patient has shared with this caregiver, and nothing else.
+
+  One gate (`verify_caregiver_patient_access`) proves the link, then each
+  section is included only if its own flag is set. The flags are read from
+  the link that gate returned rather than re-queried, so a permission cannot
+  change between the check and the read.
+
+  | | |
+  |---|---|
+  | App | `caregiver` |
+  | Role required | `caregiver` |
+  | Auth | Bearer `{{caregiverAccessToken}}` |
+  | Route group | `caregiver_read` |
+  | Rollout | `shadow` - reviewed and mounted; the client may build against it. |
+
+  **Retry (safe_client_retry).** Safe to retry on timeout or 5xx with exponential backoff. Nothing changes server-side.
+
+  ## Responses
+  - `200` Successful Response
+  - `422` Validation Error
+
+  ## Variables
+  - `{{patientId}}` - filled in by `GET /api/patient/home`
+
+}

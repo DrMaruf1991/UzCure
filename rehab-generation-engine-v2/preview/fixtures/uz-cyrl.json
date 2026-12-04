@@ -1,0 +1,2427 @@
+{
+ "fixture_version": 1,
+ "language": "uz-cyrl",
+ "provenance": {
+  "kind": "v2 live run (2026-10-04) replayed offline through the real engine code",
+  "engine_commit": "cc06a76598f62754a31b8cec32d45daa2a893b33",
+  "policy_version": "uzcure-rehab-policy/2026-10-03-minimum-evidence-staging-draft",
+  "recorded_job_status": "succeeded",
+  "projection": "app.features.plan_generation.api.routes.get_plan_job (job poll), job row and call ledger supplied from the live record",
+  "not_in_the_live_export": [
+   "clinical_stages and lifecycle events (plan_generation_events table): projected empty",
+   "current registry media content reviews: none (0 rows passed content review on 2026-10-04)"
+  ],
+  "sanitised": [
+   "job_id",
+   "patient_id",
+   "worker_id",
+   "plan_metadata.patient_name",
+   "plan_metadata.patient_id"
+  ],
+  "recorded_not_replayed": [
+   "result.__meta.safety.segment_seconds",
+   "result.__meta.safety.wall_seconds",
+   "result.__meta.safety.evidence_ncbi_http_requests",
+   "result.__meta.safety.evidence_ncbi_http_retries",
+   "result.__meta.safety.evidence_ncbi_http_429s",
+   "result.__meta.safety.evidence_ncbi_http_accounting_complete",
+   "result.__meta.safety.evidence_query_audit",
+   "result.__meta.safety.physical_call_accounting",
+   "result.__meta.safety.registry_targeting"
+  ]
+ },
+ "case": {
+  "text": "62 ёшли эркак, олти ҳафта олдин чап тизза бўғимини тўлиқ алмаштириш операцияси ўтказилган. Ҳозир тизза букилиши 85 градус, ёзилиши минус 10 градус. Ҳасса билан 200 метр юради, зинадан чиқишда оғриқ 5 балл. Қандли диабет 2 тип, метформин қабул қилади. Мақсад: невараларини кўриш учун учинчи қаватга мустақил чиқиш.",
+  "source_ids": [
+   "case_history"
+  ],
+  "word_count": 47
+ },
+ "progression": {
+  "time_base": "milliseconds since the live job was created (job.created_at)",
+  "total_ms": 139157,
+  "segment_seconds": {
+   "registry_retrieval": 0.082,
+   "evidence_retrieval": 1.695,
+   "llm:verify_complete_artifact": 19.706,
+   "deterministic_kernel": 0.006,
+   "llm:assess_patient_context": 8.185,
+   "llm:author_grounded_rehabilitation_plan": 44.767,
+   "unattributed": 0.359
+  },
+  "pipeline_wall_seconds": 74.8,
+  "timeline": [
+   {
+    "kind": "lifecycle",
+    "step": "queued",
+    "source": "worker",
+    "at_ms": 0,
+    "timing": "recorded:job.created_at",
+    "seq": 0
+   },
+   {
+    "kind": "lifecycle",
+    "step": "running",
+    "source": "worker",
+    "at_ms": 64301,
+    "timing": "recorded:job.started_at",
+    "seq": 1
+   },
+   {
+    "kind": "step",
+    "step": "prepare_case",
+    "source": "pipeline",
+    "at_ms": 64301,
+    "timing": "recorded:gap start (previous anchor)",
+    "seq": 2
+   },
+   {
+    "kind": "step",
+    "step": "assess_patient_context",
+    "source": "pipeline",
+    "at_ms": 64493,
+    "timing": "recorded:call.created_at (reported immediately before the call)",
+    "seq": 3
+   },
+   {
+    "kind": "call_start",
+    "stage": "assess_patient_context",
+    "call_no": 1,
+    "at_ms": 64493,
+    "timing": "recorded:call.created_at",
+    "seq": 4
+   },
+   {
+    "kind": "call_end",
+    "stage": "assess_patient_context",
+    "call_no": 1,
+    "at_ms": 72678,
+    "duration_ms": 8185,
+    "timing": "recorded:call.created_at+latency_ms",
+    "seq": 5
+   },
+   {
+    "kind": "step",
+    "step": "check_readiness",
+    "source": "pipeline",
+    "at_ms": 72678,
+    "timing": "recorded:gap start (previous anchor)",
+    "seq": 6
+   },
+   {
+    "kind": "step",
+    "step": "match_exercises",
+    "source": "pipeline",
+    "at_ms": 72806,
+    "timing": "recorded:segment_seconds.registry_retrieval=0.082",
+    "seq": 7
+   },
+   {
+    "kind": "step",
+    "step": "retrieve_evidence",
+    "source": "pipeline",
+    "at_ms": 72888,
+    "timing": "recorded:segment_seconds.evidence_retrieval=1.695",
+    "seq": 8
+   },
+   {
+    "kind": "step",
+    "step": "author_grounded_rehabilitation_plan",
+    "source": "pipeline",
+    "at_ms": 74583,
+    "timing": "recorded:call.created_at (reported immediately before the call)",
+    "seq": 9
+   },
+   {
+    "kind": "call_start",
+    "stage": "author_grounded_rehabilitation_plan",
+    "call_no": 2,
+    "at_ms": 74583,
+    "timing": "recorded:call.created_at",
+    "seq": 10
+   },
+   {
+    "kind": "call_end",
+    "stage": "author_grounded_rehabilitation_plan",
+    "call_no": 2,
+    "at_ms": 119350,
+    "duration_ms": 44767,
+    "timing": "recorded:call.created_at+latency_ms",
+    "seq": 11
+   },
+   {
+    "kind": "step",
+    "step": "validate_prescriptions",
+    "source": "pipeline",
+    "at_ms": 119350,
+    "timing": "recorded:gap start (previous anchor)",
+    "seq": 12
+   },
+   {
+    "kind": "step",
+    "step": "verify_complete_artifact",
+    "source": "pipeline",
+    "at_ms": 119443,
+    "timing": "recorded:call.created_at (reported immediately before the call)",
+    "seq": 13
+   },
+   {
+    "kind": "call_start",
+    "stage": "verify_complete_artifact",
+    "call_no": 3,
+    "at_ms": 119443,
+    "timing": "recorded:call.created_at",
+    "seq": 14
+   },
+   {
+    "kind": "call_end",
+    "stage": "verify_complete_artifact",
+    "call_no": 3,
+    "at_ms": 139086,
+    "duration_ms": 19643,
+    "timing": "recorded:call.created_at+latency_ms",
+    "seq": 15
+   },
+   {
+    "kind": "step",
+    "step": "bind_demonstrations",
+    "source": "pipeline",
+    "at_ms": 139086,
+    "timing": "recorded:gap start (previous anchor)",
+    "seq": 16
+   },
+   {
+    "kind": "lifecycle",
+    "step": "prepare_review",
+    "source": "worker",
+    "at_ms": 139101,
+    "timing": "derived:job.started_at+safety.wall_seconds",
+    "seq": 17
+   },
+   {
+    "kind": "lifecycle",
+    "step": "done",
+    "source": "worker",
+    "at_ms": 139157,
+    "timing": "recorded:job.completed_at",
+    "seq": 18
+   }
+  ]
+ },
+ "engine_steps": [
+  "prepare_case",
+  "assess_patient_context",
+  "check_readiness",
+  "match_exercises",
+  "retrieve_evidence",
+  "author_grounded_rehabilitation_plan",
+  "validate_prescriptions",
+  "verify_complete_artifact",
+  "bind_demonstrations"
+ ],
+ "accounting": {
+  "physical_calls": 3,
+  "logical_calls": 3,
+  "calls": [
+   {
+    "call_no": 1,
+    "stage": "assess_patient_context",
+    "attempt_no": 1,
+    "outcome": "completed",
+    "provider": "openai",
+    "model": "gpt-5.6-luna",
+    "routing_tier": "economy",
+    "reasoning_effort": "low",
+    "input_tokens": 11202,
+    "cached_tokens": 6271,
+    "output_tokens": 1814,
+    "reasoning_tokens": 63,
+    "latency_ms": 8185,
+    "estimated_cost_usd": 0.00707
+   },
+   {
+    "call_no": 2,
+    "stage": "author_grounded_rehabilitation_plan",
+    "attempt_no": 1,
+    "outcome": "completed",
+    "provider": "openai",
+    "model": "gpt-6-sol",
+    "routing_tier": "balanced",
+    "reasoning_effort": "medium",
+    "input_tokens": 26311,
+    "cached_tokens": 7623,
+    "output_tokens": 7832,
+    "reasoning_tokens": 443,
+    "latency_ms": 44767,
+    "estimated_cost_usd": 0.253126
+   },
+   {
+    "call_no": 3,
+    "stage": "verify_complete_artifact",
+    "attempt_no": 1,
+    "outcome": "completed",
+    "provider": "openai",
+    "model": "gpt-5.6-terra",
+    "routing_tier": "balanced",
+    "reasoning_effort": "medium",
+    "input_tokens": 21204,
+    "cached_tokens": 0,
+    "output_tokens": 4102,
+    "reasoning_tokens": 886,
+    "latency_ms": 19643,
+    "estimated_cost_usd": 0.204465
+   }
+  ],
+  "totals": {
+   "input_tokens": 58717,
+   "cached_tokens": 13894,
+   "output_tokens": 13748,
+   "reasoning_tokens": 1392,
+   "latency_ms": 72595,
+   "estimated_cost_usd": 0.464661,
+   "wall_ms": 139157
+  }
+ },
+ "replay_fidelity": {
+  "compared": "every top-level plan field except __meta (operator record) and the identity fields the worker binds from the patient table",
+  "identical": true,
+  "differences": [],
+  "doctor_view_differences": [],
+  "doctor_view_compared": "routes.get_plan_job(result) for the replayed result against the same projection of the result the live run stored"
+ },
+ "poll": {
+  "timing": {
+   "contract_version": "generation-timing/1.0.0",
+   "clock_origin": "durable_server_admission",
+   "observed_at": "2026-10-04T12:17:44.420600+00:00",
+   "admitted_at": "2026-10-04T12:15:25.263583+00:00",
+   "first_dispatch_at": null,
+   "current_attempt_started_at": null,
+   "current_attempt_run_seconds": null,
+   "current_attempt_elapsed_seconds": null,
+   "queue_seconds": null,
+   "run_seconds": null,
+   "end_to_end_seconds": 139.157017,
+   "episode_started_at": null,
+   "episode_first_dispatch_at": null,
+   "episode_queue_seconds": null,
+   "episode_run_seconds": null,
+   "episode_elapsed_seconds": null,
+   "slo_objective_seconds": 180.0,
+   "slo_exceeded": false,
+   "episode_slo_exceeded": null,
+   "intervals_known": false,
+   "timing_issues": [
+    "missing_dispatch_transition",
+    "missing_event_history"
+   ]
+  },
+  "job_id": "preview-uz-cyrl",
+  "status": "succeeded",
+  "progress_step": "done",
+  "episode_status": null,
+  "condition": {
+   "version": 1,
+   "scope": "retained_call_ledger",
+   "history_coverage": "retained_only",
+   "observed_at": "2026-10-04T12:17:44.420600+00:00",
+   "snapshot_state": "observed",
+   "reserved_calls": 3,
+   "physical_call_limit": 6,
+   "remaining_calls": 3,
+   "physical_budget": "within",
+   "stage_ownership": "recognized",
+   "logical_stage_count": 3,
+   "recorded_pending_calls": 0,
+   "dispatch_recovery": {
+    "scope": "retained_checkpoint_and_call_ledger",
+    "checkpoint_state": "not_recorded",
+    "checkpoint_pending_calls": null,
+    "state": "none_observed",
+    "owner_action": "none",
+    "in_flight_until": null,
+    "replay_authorized": false
+   },
+   "reasons": []
+  },
+  "escalation_level": "routine",
+  "escalation_reasons": [],
+  "verdict": "caution",
+  "is_actionable": true,
+  "liveness": "unknown",
+  "worker_id": null,
+  "heartbeat_age_seconds": null,
+  "attempt_count": 1,
+  "stage_usage": {
+   "assess_patient_context": {
+    "calls": 1.0,
+    "pending_calls": 0.0,
+    "latency_ms": 8185.0,
+    "physical_calls": 1.0,
+    "unknown_usage_calls": 0.0,
+    "cost_is_partial": false,
+    "ledger_snapshot_complete": true,
+    "aborted_calls": 0.0
+   },
+   "author_grounded_rehabilitation_plan": {
+    "calls": 1.0,
+    "pending_calls": 0.0,
+    "latency_ms": 44767.0,
+    "physical_calls": 1.0,
+    "unknown_usage_calls": 0.0,
+    "cost_is_partial": false,
+    "ledger_snapshot_complete": true,
+    "aborted_calls": 0.0
+   },
+   "verify_complete_artifact": {
+    "calls": 1.0,
+    "pending_calls": 0.0,
+    "latency_ms": 19643.0,
+    "physical_calls": 1.0,
+    "unknown_usage_calls": 0.0,
+    "cost_is_partial": false,
+    "ledger_snapshot_complete": true,
+    "aborted_calls": 0.0
+   }
+  },
+  "stage_timeline": [
+   {
+    "stage": "assess_patient_context",
+    "state": "complete",
+    "started_at": "2026-10-04T12:16:29.757017+00:00",
+    "ended_at": "2026-10-04T12:16:37.942017+00:00",
+    "seconds": 8.19,
+    "calls": 1
+   },
+   {
+    "stage": "author_grounded_rehabilitation_plan",
+    "state": "complete",
+    "started_at": "2026-10-04T12:16:39.846706+00:00",
+    "ended_at": "2026-10-04T12:17:24.613706+00:00",
+    "seconds": 44.77,
+    "calls": 1
+   },
+   {
+    "stage": "verify_complete_artifact",
+    "state": "complete",
+    "started_at": "2026-10-04T12:17:24.706716+00:00",
+    "ended_at": "2026-10-04T12:17:44.349716+00:00",
+    "seconds": 19.64,
+    "calls": 1
+   }
+  ],
+  "clinical_stages": [],
+  "cost_is_partial": false,
+  "unknown_usage_calls": 0,
+  "phases": [
+   {
+    "id": "understanding",
+    "state": "done",
+    "started_at": "2026-10-04T12:16:29.757017+00:00",
+    "completed_at": "2026-10-04T12:16:37.942017+00:00"
+   },
+   {
+    "id": "constructing",
+    "state": "done",
+    "started_at": "2026-10-04T12:16:39.846706+00:00",
+    "completed_at": "2026-10-04T12:17:24.613706+00:00"
+   },
+   {
+    "id": "verifying",
+    "state": "done",
+    "started_at": "2026-10-04T12:17:24.706716+00:00",
+    "completed_at": "2026-10-04T12:17:44.349716+00:00"
+   }
+  ],
+  "patient_id": null,
+  "output_language": "uz-cyrl",
+  "edit_count": 0,
+  "has_original_result": false,
+  "result": {
+   "plan_metadata": {
+    "patient_name": "",
+    "patient_id": null,
+    "diagnosis_short": "Чап тизза бўғими тўлиқ алмаштирилганидан кейинги реабилитация",
+    "start_date": null,
+    "total_duration_weeks": 4,
+    "total_duration_days": 28,
+    "reward_day": "",
+    "post_discharge_cap_weeks": 0,
+    "post_discharge_note": "Касалхонадан чиққандан кейинги алоҳида муддат кўрсатилмаган. Бошланиш санаси ва таклиф этилган кўрик даврини шифокор тасдиқлайди."
+   },
+   "verdict": "caution",
+   "decision": "caution",
+   "phases": [
+    {
+     "phase_number": 1,
+     "phase_name": "Ҳаракатни тиклаш ва хавфсиз функционал машқлар",
+     "duration": "1–4-ҳафталар",
+     "duration_days": 28,
+     "goal": "Чап тиззанинг букилиши ва ёзилишини, ҳасса билан юришни ҳамда тутқич ёрдамида зинадан чиқишни қайта баҳолаб, беморнинг учинчи қаватга мустақил чиқиш мақсадига хавфсиз яқинлашиш.",
+     "entry_criteria": "Шифокор жароҳат ҳолати, жорий ҳаракат ва оёққа юк тушириш чекловларини текшириб, машқни бошлашга рухсат берган; зина ва юриш машқлари учун зарур ёрдам даражаси баҳоланган.",
+     "progression_criteria": "Ҳаракат, юриш ва зина вазифалари қайта баҳоланганда машқлар назоратли бажарилса ҳамда оғриқ ёки бошқа белгилар машқни давом эттиришга тўсқинлик қилмаса, кейинги мураккабликни шифокор ёки физиотерапевт белгилайди. Учинчи қаватга мустақил чиқиш автоматик равишда рухсат этилмайди.",
+     "regression_criteria": "Машқ вақтида оғриқ кучайса, тиззада янги шиш ёки бошқа хавотирли белги пайдо бўлса ёхуд мувозанат сақланмаса, вазифани тўхтатиб, юкламани қайта баҳолаш учун клиник жамоага мурожаат қилиш.",
+     "exercises": [
+      {
+       "name": "Товон сирпаниши",
+       "sets": 3,
+       "reps": 10,
+       "duration_minutes": null,
+       "frequency": "кунига 3 марта",
+       "days_per_week": 7,
+       "notes": "Чап тизза учун; операциядан кейинги ҳаракат чегарасини шифокордан аниқлаш керак. Ҳозирги букилиш 85°, ёзилиш −10°.",
+       "instructions": "Оёқ таянчда турган ҳолда чалқанча ётинг. Тиззани букиш учун товонни думба томон, ёзиш учун эса узоққа сирпантиринг. Операциядан кейинги ҳаракат чегарасидан чиқманг. Мениск тикилгандан кейинги белгиланган чекловга, протокол талаб қилса 4–6 ҳафта давомида 90 даража чегарасига амал қилинг.",
+       "intensity": "",
+       "laterality": "left",
+       "assistance_level": "",
+       "weight_bearing": "",
+       "hold_seconds": 5,
+       "stop_if_pain_exceeds": null,
+       "rest_seconds": null,
+       "monitoring": "Машқдан олдин ва кейин тизза ҳаракати, оғриқ ва шишни кузатиш.",
+       "progression": "Ҳаракат оралиғини фақат операциядан кейинги чекловлар аниқланиб, ҳаракат кўтарилганда мутахассис кўрсатмасига мувофиқ кенгайтириш.",
+       "regression": "Ҳаракат оғриқни кучайтирса, кичикроқ, қулай оралиққа қайтиш ва мутахассисга хабар бериш.",
+       "contraindications": "",
+       "precautions": "Тиззани куч билан букманг ёки ёзманг; белгиланган операциядан кейинги ҳаракат чегарасидан чиқманг. Оғриқ кучайса ёки янги шиш пайдо бўлса, машқни тўхтатиб, клиник жамоага хабар беринг.",
+       "has_video": false,
+       "video_url": "",
+       "media_state": "unavailable",
+       "origin": "registry",
+       "evidence_source": "JOSPT 2012, APTA TKA 2020",
+       "evidence_level": "A",
+       "evidence_pmids": [],
+       "dose_applicability": {
+        "sets": {
+         "state": "stated"
+        },
+        "reps": {
+         "state": "stated"
+        },
+        "hold_seconds": {
+         "state": "stated"
+        },
+        "duration_minutes": {
+         "state": "not_applicable",
+         "reason": "repetition_based"
+        },
+        "rest_seconds": {
+         "state": "missing"
+        },
+        "days_per_week": {
+         "state": "stated"
+        },
+        "intensity": {
+         "state": "missing"
+        },
+        "progression": {
+         "state": "stated"
+        },
+        "regression": {
+         "state": "stated"
+        }
+       }
+      },
+      {
+       "name": "Тиззани пассив ёзиш чўзилиши (товон остига таянч)",
+       "sets": 1,
+       "reps": 1,
+       "duration_minutes": null,
+       "frequency": "кунига 3 марта",
+       "days_per_week": 7,
+       "notes": "Чап тизза учун, қўшимча оғирликсиз; ёзилишнинг бошланғич кўрсаткичи −10°.",
+       "instructions": "Ётиб ёки ўтириб, товонни ўралган сочиққа қўйинг, тизза таянчсиз бўлсин. Белгиланган вақт оғирлик кучи билан тиззанинг енгил ёзилишига имкон беринг. Терапевт айнан белгилаб кўрсатмаган бўлса, тўпиққа юк ёки қўшимча босим қўшманг.",
+       "intensity": "енгил чўзиш",
+       "laterality": "left",
+       "assistance_level": "",
+       "weight_bearing": "",
+       "hold_seconds": 600,
+       "stop_if_pain_exceeds": null,
+       "rest_seconds": null,
+       "monitoring": "Ёзилиш оралиғи, оғриқ ва шишни кузатиш.",
+       "progression": "Қўшимча босим ёки оғирликни мустақил қўшмаслик; ўзгаришни мутахассис билан белгилаш.",
+       "regression": "Чўзиш кўтарилмаса, тўхтатиб, давомийлик ва ҳаракат оралиғини мутахассис билан қайта кўриб чиқиш.",
+       "contraindications": "",
+       "precautions": "Тиззани босиб мажбуран ёзманг ва ўзингизча оғирлик қўшманг. Оғриқ кучайса ёки янги шиш пайдо бўлса, тўхтанг ва клиник жамоага хабар беринг.",
+       "has_video": false,
+       "video_url": "",
+       "media_state": "unavailable",
+       "origin": "registry",
+       "evidence_source": "JOSPT 2012, APTA TKA 2020",
+       "evidence_level": "A",
+       "evidence_pmids": [],
+       "dose_applicability": {
+        "sets": {
+         "state": "stated"
+        },
+        "reps": {
+         "state": "stated"
+        },
+        "hold_seconds": {
+         "state": "stated"
+        },
+        "duration_minutes": {
+         "state": "not_applicable",
+         "reason": "repetition_based"
+        },
+        "rest_seconds": {
+         "state": "not_applicable",
+         "reason": "single_set"
+        },
+        "days_per_week": {
+         "state": "stated"
+        },
+        "intensity": {
+         "state": "stated"
+        },
+        "progression": {
+         "state": "stated"
+        },
+        "regression": {
+         "state": "stated"
+        }
+       }
+      },
+      {
+       "name": "Ўтирган ҳолатда тиззани ёзиш",
+       "sets": 3,
+       "reps": 10,
+       "duration_minutes": null,
+       "frequency": "кунига 2 марта",
+       "days_per_week": 7,
+       "notes": "Чап оёқ учун. Ҳаракат оралиғи ва қўшимча юк масаласини операциядан кейинги чекловларга мувофиқлаштириш; ҳозирча қўшимча оғирлик белгиланмайди.",
+       "instructions": "Сон остида таянч билан ўтиринг. Тиззани рухсат этилган оралиқда секин ёзинг, кейин панжани бошқариб туширинг. Тизза протезлангандан кейинги кўрсатмага амал қилинг. Олдинги хочсимон бойлам яқинда тикланган бўлса, жарроҳлик жамоасининг аниқ ҳаракат чегараси ва рухсатисиз тўлиқ оралиқда бажарманг.",
+       "intensity": "",
+       "laterality": "left",
+       "assistance_level": "",
+       "weight_bearing": "",
+       "hold_seconds": 3,
+       "stop_if_pain_exceeds": null,
+       "rest_seconds": null,
+       "monitoring": "Тиззани бошқариб ёза олиш, оғриқ ва шишни кузатиш.",
+       "progression": "Қўшимча қаршилик фақат мутахассис ҳаракат ва юкламага рухсат берганидан кейин кўриб чиқилади.",
+       "regression": "Оғриқ ёки ҳаракатни назорат қилиш қийинлашса, ҳаракат оралиғини камайтириш ва мутахассис билан маслаҳатлашиш.",
+       "contraindications": "",
+       "precautions": "Рухсат этилган ҳаракат оралиғидан чиқманг; тиззани силтаб ёзманг. Оғриқ кучайса ёки янги шиш пайдо бўлса, тўхтанг.",
+       "has_video": false,
+       "video_url": "",
+       "media_state": "unavailable",
+       "origin": "registry",
+       "evidence_source": "APTA TKA 2020",
+       "evidence_level": "A",
+       "evidence_pmids": [],
+       "dose_applicability": {
+        "sets": {
+         "state": "stated"
+        },
+        "reps": {
+         "state": "stated"
+        },
+        "hold_seconds": {
+         "state": "stated"
+        },
+        "duration_minutes": {
+         "state": "not_applicable",
+         "reason": "repetition_based"
+        },
+        "rest_seconds": {
+         "state": "missing"
+        },
+        "days_per_week": {
+         "state": "stated"
+        },
+        "intensity": {
+         "state": "missing"
+        },
+        "progression": {
+         "state": "stated"
+        },
+        "regression": {
+         "state": "stated"
+        }
+       }
+      },
+      {
+       "name": "Юришни қайта ўргатиш",
+       "sets": 1,
+       "reps": null,
+       "duration_minutes": 15,
+       "frequency": "ҳар куни",
+       "days_per_week": 7,
+       "notes": "Беморнинг қайд этилган кўрсаткичи — ҳасса билан 200 метр юриш; бу масофани ёрдамсиз босиб ўта олиши қайд этилмаган. Оёққа рухсат этилган юклама ва зарур ёрдамни аввал аниқлаш.",
+       "instructions": "Белгиланган таянч билан юриб, терапевт ўргатган қадам узунлиги, ритми ва ҳар бир оёққа таяниш вақтини машқ қилинг. Кўзгу ёки видео орқали гавда оғиши ва тос тушишини тузатинг. Таянчни фақат кўрсатма билан камайтиринг. Таяниш тақиқланганда бажарманг.",
+       "intensity": "",
+       "laterality": "left",
+       "assistance_level": "",
+       "weight_bearing": "",
+       "hold_seconds": null,
+       "stop_if_pain_exceeds": null,
+       "rest_seconds": null,
+       "monitoring": "Юриш масофаси, ҳассага эҳтиёж, қадам назорати, оғриқ ва мувозанатни кузатиш.",
+       "progression": "Юриш барқарор бўлиб, мутахассис маъқуллаганда масофа ёки таянч даражасини қайта кўриб чиқиш; ҳассани фақат вақт ўтгани учун ташламаслик.",
+       "regression": "Мувозанат ёки қадам назорати ёмонлашса, тўхтаб дам олиш ва зарур таянчни қайта баҳолаш.",
+       "contraindications": "Оёққа таяниш тақиқланган бўлса, бажармаслик.",
+       "precautions": "Ҳассадан ўзингизча воз кечманг. Мувозанат йўқолса, оғриқ кучайса ёки янги шиш пайдо бўлса, юриш машқини тўхтатиб, клиник жамоага хабар беринг.",
+       "has_video": false,
+       "video_url": "",
+       "media_state": "unavailable",
+       "origin": "registry",
+       "evidence_source": "JOSPT 2023, AAOS 2022",
+       "evidence_level": "A",
+       "evidence_pmids": [],
+       "dose_applicability": {
+        "sets": {
+         "state": "stated"
+        },
+        "reps": {
+         "state": "not_applicable",
+         "reason": "time_based"
+        },
+        "hold_seconds": {
+         "state": "not_applicable",
+         "reason": "time_based"
+        },
+        "duration_minutes": {
+         "state": "stated"
+        },
+        "rest_seconds": {
+         "state": "not_applicable",
+         "reason": "time_based"
+        },
+        "days_per_week": {
+         "state": "stated"
+        },
+        "intensity": {
+         "state": "missing"
+        },
+        "progression": {
+         "state": "stated"
+        },
+        "regression": {
+         "state": "stated"
+        }
+       }
+      },
+      {
+       "name": "Тизза бўғимини тўлиқ эндопротезлашдан кейин зинадан чиқиш ва тушишни машқ қилиш",
+       "sets": 2,
+       "reps": 10,
+       "duration_minutes": null,
+       "frequency": "ҳар куни, фақат дастлабки хавфсизлик баҳосидан кейин",
+       "days_per_week": 7,
+       "notes": "Зинадан чиқишда оғриқ 5 балл деб қайд этилган. Дастлаб тутқич, хавфсизлик учун белгиланган ёрдам ва бир поғонадан қадам ташлаш усули билан машқ қилиш; уч қаватга чиқишни ҳозирги машқ дозаси деб қабул қилмаслик.",
+       "instructions": "Юқорига чиқишда биринчи бўлиб операция қилинмаган оёқ билан қадам қўйинг. Пастга тушишда биринчи бўлиб операция қилинган оёқ билан қадам қўйинг. Панжарадан ушланг. Навбатма-навбат қадам қўйишга ўтинг.",
+       "intensity": "",
+       "laterality": "left",
+       "assistance_level": "supervised",
+       "weight_bearing": "",
+       "hold_seconds": null,
+       "stop_if_pain_exceeds": null,
+       "rest_seconds": null,
+       "monitoring": "Зинадаги оғриқ, тутқичга эҳтиёж, мувозанат ва кейинги шишни кузатиш.",
+       "progression": "Оғриқ ва мувозанат қайта баҳоланиб, қадамлар назоратли бажарилганда зина вазифасини мутахассис билан босқичма-босқич мураккаблаштириш.",
+       "regression": "Оғриқ кучайса ёки мувозанат бузилса, зина машқини тўхтатиш ва енгилроқ вазифага қайтиш масаласини мутахассис билан ҳал қилиш.",
+       "contraindications": "Хавфсиз тутқич ёки зарур ёрдам мавжуд бўлмаса, зина машқини бошламаслик.",
+       "precautions": "Тутқични ушланг; дастлаб мутахассис зарур ёрдам даражасини белгиласин. Оғриқ кучайса ёки мувозанат йўқолса, зинадаги машқни тўхтатинг; учинчи қаватга мустақил чиқишга ҳали ўтманг.",
+       "has_video": false,
+       "video_url": "",
+       "media_state": "unavailable",
+       "origin": "registry",
+       "evidence_source": "APTA TKA CPG 2020",
+       "evidence_level": "A",
+       "evidence_pmids": [],
+       "dose_applicability": {
+        "sets": {
+         "state": "stated"
+        },
+        "reps": {
+         "state": "stated"
+        },
+        "hold_seconds": {
+         "state": "not_applicable",
+         "reason": "repetition_based"
+        },
+        "duration_minutes": {
+         "state": "not_applicable",
+         "reason": "repetition_based"
+        },
+        "rest_seconds": {
+         "state": "missing"
+        },
+        "days_per_week": {
+         "state": "stated"
+        },
+        "intensity": {
+         "state": "missing"
+        },
+        "progression": {
+         "state": "stated"
+        },
+        "regression": {
+         "state": "stated"
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "abstention_reason": "",
+   "output_language": "uz-cyrl",
+   "medication_schedule": [],
+   "drug_interactions": [],
+   "diet_plan": {
+    "tailored_for": [],
+    "recommended_foods": [],
+    "foods_to_avoid": [],
+    "supplements": [],
+    "additional_recommendations": []
+   },
+   "safety_alerts": [
+    {
+     "alert": "Операциядан кейинги чекловларни текшириш",
+     "detail": "Чап тизза операциясидан олти ҳафта ўтган. Машқ бошланишидан олдин шифокор жароҳат ҳолати, рухсат этилган ҳаракат оралиғи ва оёққа юк тушириш тартибини аниқласин; улар ҳозирги маълумотда кўрсатилмаган.",
+     "finding_id": "3885dc75f7b8"
+    },
+    {
+     "alert": "Зинада оғриқ ва хавфсизлик",
+     "detail": "Зинадан чиқишда оғриқ 5 балл. Зина машқини тутқич ва баҳоланган ёрдам билан бошлаш, оғриқ ҳамда мувозанатни кузатиш керак; қайд этилган оғриқ баҳоси машқни тўхтатиш учун белгиланган чегара эмас.",
+     "finding_id": "75d2c6c09306"
+    },
+    {
+     "alert": "Диабетга оид маълумотлар етишмайди",
+     "detail": "Беморда 2-тип қандли диабет бор ва у метформин қабул қилади. Қон глюкозасини назорат қилиш тартиби, нейропатия ва бошқа асоратлар ҳолати кўрсатилмаган; машқ хавфсизлигини белгилашда шифокор буларни текширсин.",
+     "finding_id": "128917adc642"
+    }
+   ],
+   "actions": {
+    "approve_button": "Кўриб чиқиб тасдиқлаш",
+    "edit_button": "Таҳрирлаш",
+    "reject_button": "Рад этиш"
+   },
+   "claim_provenance": [
+    {
+     "claim_path": "phases.0.goal",
+     "claim_text": "Чап тиззанинг букилиши ва ёзилишини, ҳасса билан юришни ҳамда тутқич ёрдамида зинадан чиқишни қайта баҳолаб, беморнинг учинчи қаватга мустақил чиқиш мақсадига хавфсиз яқинлашиш.",
+     "grounding_source": "patient_context",
+     "evidence_pmids": [],
+     "applicability": "applicable",
+     "conflict_status": "unchecked",
+     "freshness_status": "unknown"
+    },
+    {
+     "claim_path": "safety_alerts.0",
+     "claim_text": "{\"alert\": \"Операциядан кейинги чекловларни текшириш\", \"detail\": \"Чап тизза операциясидан олти ҳафта ўтган. Машқ бошланишидан олдин шифокор жароҳат ҳолати, рухсат этилган ҳаракат оралиғи ва оёққа юк тушириш тартибини аниқласин; улар ҳозирги маълумотда кўрсатилмаган.\"}",
+     "grounding_source": "patient_context",
+     "evidence_pmids": [],
+     "applicability": "applicable",
+     "conflict_status": "unchecked",
+     "freshness_status": "unknown"
+    },
+    {
+     "claim_path": "safety_alerts.1",
+     "claim_text": "{\"alert\": \"Зинада оғриқ ва хавфсизлик\", \"detail\": \"Зинадан чиқишда оғриқ 5 балл. Зина машқини тутқич ва баҳоланган ёрдам билан бошлаш, оғриқ ҳамда мувозанатни кузатиш керак; қайд этилган оғриқ баҳоси машқни тўхтатиш учун белгиланган чегара эмас.\"}",
+     "grounding_source": "patient_context",
+     "evidence_pmids": [],
+     "applicability": "applicable",
+     "conflict_status": "unchecked",
+     "freshness_status": "unknown"
+    },
+    {
+     "claim_path": "safety_alerts.2",
+     "claim_text": "{\"alert\": \"Диабетга оид маълумотлар етишмайди\", \"detail\": \"Беморда 2-тип қандли диабет бор ва у метформин қабул қилади. Қон глюкозасини назорат қилиш тартиби, нейропатия ва бошқа асоратлар ҳолати кўрсатилмаган; машқ хавфсизлигини белгилашда шифокор буларни текширсин.\"}",
+     "grounding_source": "patient_context",
+     "evidence_pmids": [],
+     "applicability": "applicable",
+     "conflict_status": "unchecked",
+     "freshness_status": "unknown"
+    },
+    {
+     "claim_path": "reassessment.0",
+     "claim_text": "Чап тиззанинг букилиши ва ёзилишини қайта ўлчаб, бошланғич 85° ва −10° кўрсаткичлари билан солиштириш.",
+     "grounding_source": "patient_context",
+     "evidence_pmids": [],
+     "applicability": "applicable",
+     "conflict_status": "unchecked",
+     "freshness_status": "unknown"
+    },
+    {
+     "claim_path": "reassessment.1",
+     "claim_text": "Ҳасса билан хавфсиз юриш масофаси ва зарур ёрдамни қайта баҳолаб, бошланғич 200 метр билан солиштириш.",
+     "grounding_source": "patient_context",
+     "evidence_pmids": [],
+     "applicability": "applicable",
+     "conflict_status": "unchecked",
+     "freshness_status": "unknown"
+    },
+    {
+     "claim_path": "reassessment.2",
+     "claim_text": "Зинадан чиқишдаги оғриқни, тутқич ва ёрдамга эҳтиёжни ҳамда учинчи қаватга мустақил чиқиш мақсади сари хавфсиз ўзгаришни баҳолаш.",
+     "grounding_source": "patient_context",
+     "evidence_pmids": [],
+     "applicability": "applicable",
+     "conflict_status": "unchecked",
+     "freshness_status": "unknown"
+    },
+    {
+     "claim_path": "goals.0",
+     "claim_text": "{\"kind\": \"primary\", \"measure\": \"Учинчи қаватга чиқишда тутқич, ҳасса ва бошқа шахс ёрдамига эҳтиёжни баҳолаш.\", \"phase_number\": 1, \"text\": \"Неварларини кўриш учун учинчи қаватга мустақил чиқишга эришиш; бу мақсадга қачон хавфсиз етишишини олдиндан белгиламаслик.\"}",
+     "grounding_source": "patient_context",
+     "evidence_pmids": [],
+     "applicability": "applicable",
+     "conflict_status": "unchecked",
+     "freshness_status": "unknown"
+    },
+    {
+     "claim_path": "goals.1",
+     "claim_text": "{\"kind\": \"outcome\", \"measure\": \"Тизза букилиши 85°, ёзилиши −10° ва ҳасса билан юриш 200 метр бошланғич кўрсаткичларига нисбатан қайта ўлчаш.\", \"phase_number\": 1, \"text\": \"Чап тизза ҳаракати ва ҳасса билан юришдаги ўзгаришни кузатиш.\"}",
+     "grounding_source": "patient_context",
+     "evidence_pmids": [],
+     "applicability": "applicable",
+     "conflict_status": "unchecked",
+     "freshness_status": "unknown"
+    }
+   ],
+   "findings": [
+    {
+     "finding_id": "f07390cf57ee",
+     "code": "TIMELINE_AWAITING_DOCTOR",
+     "claim_path": "plan_metadata.total_duration_weeks",
+     "message_key": "finding.TIMELINE_AWAITING_DOCTOR",
+     "detail": "Давомийлик мустақил текширувда тасдиқланмаган. Режани тасдиқлашдан олдин уни текширинг ва тасдиқланг ёки ўзгартиринг.",
+     "subject": "4",
+     "subject_source": "plan",
+     "detail_language": "uz-cyrl"
+    },
+    {
+     "finding_id": "5f487d4a7fd3",
+     "code": "TIMELINE_AWAITING_DOCTOR",
+     "claim_path": "plan_metadata.total_duration_days",
+     "message_key": "finding.TIMELINE_AWAITING_DOCTOR",
+     "detail": "Давомийлик мустақил текширувда тасдиқланмаган. Режани тасдиқлашдан олдин уни текширинг ва тасдиқланг ёки ўзгартиринг.",
+     "subject": "",
+     "subject_source": "",
+     "detail_language": "uz-cyrl"
+    },
+    {
+     "finding_id": "cd28024085d9",
+     "code": "TIMELINE_AWAITING_DOCTOR",
+     "claim_path": "phases.0.duration",
+     "message_key": "finding.TIMELINE_AWAITING_DOCTOR",
+     "detail": "Давомийлик мустақил текширувда тасдиқланмаган. Режани тасдиқлашдан олдин уни текширинг ва тасдиқланг ёки ўзгартиринг.",
+     "subject": "",
+     "subject_source": "",
+     "detail_language": "uz-cyrl"
+    },
+    {
+     "finding_id": "853cc1e1dce5",
+     "code": "TIMELINE_AWAITING_DOCTOR",
+     "claim_path": "phases.0.duration_days",
+     "message_key": "finding.TIMELINE_AWAITING_DOCTOR",
+     "detail": "Давомийлик мустақил текширувда тасдиқланмаган. Режани тасдиқлашдан олдин уни текширинг ва тасдиқланг ёки ўзгартиринг.",
+     "subject": "",
+     "subject_source": "",
+     "detail_language": "uz-cyrl"
+    }
+   ],
+   "reassessment": [
+    "Чап тиззанинг букилиши ва ёзилишини қайта ўлчаб, бошланғич 85° ва −10° кўрсаткичлари билан солиштириш.",
+    "Ҳасса билан хавфсиз юриш масофаси ва зарур ёрдамни қайта баҳолаб, бошланғич 200 метр билан солиштириш.",
+    "Зинадан чиқишдаги оғриқни, тутқич ва ёрдамга эҳтиёжни ҳамда учинчи қаватга мустақил чиқиш мақсади сари хавфсиз ўзгаришни баҳолаш."
+   ],
+   "untranslated_terms": [],
+   "uncertainty": [
+    "Тўрт ҳафта давом этадиган давр даволаш натижаси ёки тикланиш муддати ваъдаси эмас; айнан операциядан олти ҳафта кейинги ушбу бемор учун дастур муддатини асослайдиган маълумот йўқ. Бу таклиф этилган қайта кўрик даврини шифокор тасдиқлаши керак.",
+    "Жароҳат ҳолати, инфекция ёки бошқа жорий асорат белгилари, операциядан кейинги ҳаракат ва оёққа юк тушириш чекловлари ҳужжатда кўрсатилмаган; уларнинг йўқлиги тасдиқланмаган.",
+    "Метформин дозаси, қабул қилиш тартиби, вақти ва юбориш йўли кўрсатилмаган. Аллергиялар ҳамда дорига тоқатсизликлар ҳақида маълумот йўқ.",
+    "Қон глюкозаси назорати, нейропатия, йиқилиш тарихи ва зинадаги оғриқ учун шифокор белгилаган тўхтатиш чегараси номаълум. Ҳасса билан юришдан ташқари ёрдам даражасини аниқлаш зарур."
+   ],
+   "omitted_sections": [
+    {
+     "section": "Дори қабул қилиш жадвали ва ўзаро таъсирлар",
+     "reason": "Метформин қабул қилиши қайд этилган, лекин дозаси, қабул қилиш тартиби, вақти ва юбориш йўли берилмаган; жадвал ёки дори ўзаро таъсирини тахмин қилиб бўлмайди. Шифокор жорий рецептни текширсин.",
+     "section_keys": [
+      "medication_schedule",
+      "drug_interactions"
+     ]
+    },
+    {
+     "section": "Овқатланиш ва қўшимчалар",
+     "reason": "Бемор учун муайян овқатланиш тартиби ёки қўшимча воситага оид кўрсатма берилмаган; янги тавсия қўшилмади.",
+     "section_keys": [
+      "diet_plan"
+     ]
+    },
+    {
+     "section": "Машқ учун рақамли оғриқ чегараси",
+     "reason": "Зинадаги 5 баллик оғриқ — кузатилган кўрсаткич; машқни тўхтатиш учун белгиланган чегара берилмаган. Бундай чегарани шифокордан аниқлаш керак.",
+     "section_keys": [
+      "phases"
+     ]
+    }
+   ],
+   "goals": [
+    {
+     "text": "Неварларини кўриш учун учинчи қаватга мустақил чиқишга эришиш; бу мақсадга қачон хавфсиз етишишини олдиндан белгиламаслик.",
+     "kind": "primary",
+     "measure": "Учинчи қаватга чиқишда тутқич, ҳасса ва бошқа шахс ёрдамига эҳтиёжни баҳолаш.",
+     "phase_number": 1
+    },
+    {
+     "text": "Чап тизза ҳаракати ва ҳасса билан юришдаги ўзгаришни кузатиш.",
+     "kind": "outcome",
+     "measure": "Тизза букилиши 85°, ёзилиши −10° ва ҳасса билан юриш 200 метр бошланғич кўрсаткичларига нисбатан қайта ўлчаш.",
+     "phase_number": 1
+    }
+   ],
+   "case_facts": [
+    {
+     "category": "source_excerpt",
+     "source_quote": "62 ёшли эркак",
+     "presence": "",
+     "temporality": "",
+     "certainty": "",
+     "laterality": "",
+     "annotation_authority": "unverified",
+     "assessment_annotations": {
+      "category": "demographics",
+      "presence": "present",
+      "temporality": "current",
+      "certainty": "confirmed",
+      "laterality": "unknown"
+     }
+    },
+    {
+     "category": "source_excerpt",
+     "source_quote": "олти ҳафта олдин чап тизза бўғимини тўлиқ алмаштириш операцияси ўтказилган",
+     "presence": "",
+     "temporality": "",
+     "certainty": "",
+     "laterality": "",
+     "annotation_authority": "unverified",
+     "assessment_annotations": {
+      "category": "index_condition",
+      "presence": "present",
+      "temporality": "current",
+      "certainty": "confirmed",
+      "laterality": "left"
+     }
+    },
+    {
+     "category": "source_excerpt",
+     "source_quote": "чап тизза бўғимини тўлиқ алмаштириш операцияси ўтказилган",
+     "presence": "",
+     "temporality": "",
+     "certainty": "",
+     "laterality": "",
+     "annotation_authority": "unverified",
+     "assessment_annotations": {
+      "category": "procedure",
+      "presence": "present",
+      "temporality": "historical",
+      "certainty": "confirmed",
+      "laterality": "left"
+     }
+    },
+    {
+     "category": "source_excerpt",
+     "source_quote": "Ҳозир тизза букилиши 85 градус",
+     "presence": "",
+     "temporality": "",
+     "certainty": "",
+     "laterality": "",
+     "annotation_authority": "unverified",
+     "assessment_annotations": {
+      "category": "diagnostic_result",
+      "presence": "present",
+      "temporality": "current",
+      "certainty": "confirmed",
+      "laterality": "left"
+     }
+    },
+    {
+     "category": "source_excerpt",
+     "source_quote": "ёзилиши минус 10 градус",
+     "presence": "",
+     "temporality": "",
+     "certainty": "",
+     "laterality": "",
+     "annotation_authority": "unverified",
+     "assessment_annotations": {
+      "category": "diagnostic_result",
+      "presence": "present",
+      "temporality": "current",
+      "certainty": "confirmed",
+      "laterality": "left"
+     }
+    },
+    {
+     "category": "source_excerpt",
+     "source_quote": "Ҳасса билан 200 метр юради",
+     "presence": "",
+     "temporality": "",
+     "certainty": "",
+     "laterality": "",
+     "annotation_authority": "unverified",
+     "assessment_annotations": {
+      "category": "functional_status",
+      "presence": "present",
+      "temporality": "current",
+      "certainty": "confirmed",
+      "laterality": "unknown"
+     }
+    },
+    {
+     "category": "source_excerpt",
+     "source_quote": "зинадан чиқишда оғриқ 5 балл",
+     "presence": "",
+     "temporality": "",
+     "certainty": "",
+     "laterality": "",
+     "annotation_authority": "unverified",
+     "assessment_annotations": {
+      "category": "functional_status",
+      "presence": "present",
+      "temporality": "current",
+      "certainty": "confirmed",
+      "laterality": "unknown"
+     }
+    },
+    {
+     "category": "source_excerpt",
+     "source_quote": "Қандли диабет 2 тип",
+     "presence": "",
+     "temporality": "",
+     "certainty": "",
+     "laterality": "",
+     "annotation_authority": "unverified",
+     "assessment_annotations": {
+      "category": "comorbidity",
+      "presence": "present",
+      "temporality": "current",
+      "certainty": "confirmed",
+      "laterality": "unknown"
+     }
+    },
+    {
+     "category": "source_excerpt",
+     "source_quote": "метформин қабул қилади",
+     "presence": "",
+     "temporality": "",
+     "certainty": "",
+     "laterality": "",
+     "annotation_authority": "unverified",
+     "assessment_annotations": {
+      "category": "medication",
+      "presence": "present",
+      "temporality": "current",
+      "certainty": "confirmed",
+      "laterality": "unknown"
+     }
+    },
+    {
+     "category": "source_excerpt",
+     "source_quote": "Мақсад: невараларини кўриш учун учинчи қаватга мустақил чиқиш",
+     "presence": "",
+     "temporality": "",
+     "certainty": "",
+     "laterality": "",
+     "annotation_authority": "unverified",
+     "assessment_annotations": {
+      "category": "patient_story",
+      "presence": "present",
+      "temporality": "current",
+      "certainty": "confirmed",
+      "laterality": "unknown"
+     }
+    }
+   ],
+   "requires_doctor_review": true,
+   "is_actionable": true,
+   "escalation_level": "routine",
+   "escalation_reasons": [],
+   "ai_disclosure": {
+    "ai_generated": true,
+    "requires_clinician_review": true,
+    "editable": true,
+    "code": "ai_generated_review_required"
+   },
+   "__meta": {
+    "ai_suggested_exercise_count": 0,
+    "deterministic_drug_interactions": 0,
+    "ai_extension_drug_interactions": 0,
+    "verdict": "caution",
+    "is_actionable": true,
+    "escalation_level": "routine",
+    "escalation_reasons": [],
+    "safety": {
+     "pipeline": "three-layer",
+     "logical_layers": [
+      "assess_patient_context",
+      "author_grounded_rehabilitation_plan",
+      "verify_complete_artifact"
+     ],
+     "physical_calls": 3,
+     "replayed_calls": 0,
+     "physical_call_accounting": {
+      "physical_calls": 3,
+      "per_stage": {
+       "assess_patient_context": 1,
+       "author_grounded_rehabilitation_plan": 1,
+       "verify_complete_artifact": 1
+      },
+      "unknown_usage_calls": 0,
+      "cost_is_partial": false,
+      "latency_ms": 72595
+     },
+     "aborted_attempts": [],
+     "physical_call_accounting_scope": "execution_attempt",
+     "whole_job_usage_source": "job.stage_usage",
+     "evidence_retrievals": 1,
+     "evidence_query_audit": [
+      {
+       "query": {
+        "condition": "Total knee arthroplasty",
+        "domain": "exercise safety",
+        "icd10_code": null,
+        "max_results": 10,
+        "drugs": [],
+        "query_id": "q1",
+        "intervention": "Therapeutic exercise",
+        "population": "Older adults after total knee arthroplasty with type 2 diabetes",
+        "rehabilitation_phase": "Six weeks postoperative",
+        "status": "REQUIRED",
+        "reason": "Бу беморда чап тизза бўғими тўлиқ алмаштирилганига олти ҳафта бўлган, тизза ҳаракати чекланган ва зинадан чиқишда оғриқ 5 балл. Метформин қабул қиладиган 2-тип қандли диабет фонида машқ пайтидаги эҳтиёт чоралари, оғриқ чегаралари ва машқни тўхтатиш ёки ушлаб туриш белгилари бўйича беморга хос далил керак.",
+        "origin_ids": [
+         "case_history"
+        ],
+        "search_condition": "Total knee arthroplasty",
+        "search_intervention": "Therapeutic exercise"
+       },
+       "query_id": "q1",
+       "kind": "cache_lookup",
+       "source": "evidence_cache",
+       "lookup_key": "4ca864629d00c47b8050a216161cb5ec",
+       "outcome": "miss",
+       "physical_request": false
+      },
+      {
+       "kind": "pubmed_exact_cache",
+       "physical_request": false,
+       "query": {
+        "condition": "Total knee arthroplasty",
+        "domain": "exercise safety",
+        "icd10_code": null,
+        "max_results": 10,
+        "drugs": [],
+        "query_id": "q1",
+        "intervention": "Therapeutic exercise",
+        "population": "Older adults after total knee arthroplasty with type 2 diabetes",
+        "rehabilitation_phase": "Six weeks postoperative",
+        "status": "REQUIRED",
+        "reason": "Бу беморда чап тизза бўғими тўлиқ алмаштирилганига олти ҳафта бўлган, тизза ҳаракати чекланган ва зинадан чиқишда оғриқ 5 балл. Метформин қабул қиладиган 2-тип қандли диабет фонида машқ пайтидаги эҳтиёт чоралари, оғриқ чегаралари ва машқни тўхтатиш ёки ушлаб туриш белгилари бўйича беморга хос далил керак.",
+        "origin_ids": [
+         "case_history"
+        ],
+        "search_condition": "Total knee arthroplasty",
+        "search_intervention": "Therapeutic exercise"
+       },
+       "lookup_key": "4fe7ad1dd2bed2755dc2948be55ce6646a11bc10570170ab3f679d86d7459c56",
+       "outcome": "miss",
+       "duration_ms": 0.9
+      },
+      {
+       "kind": "pubmed_dispatch",
+       "physical_request": true,
+       "query": {
+        "condition": "Total knee arthroplasty",
+        "domain": "exercise safety",
+        "icd10_code": null,
+        "max_results": 10,
+        "drugs": [],
+        "query_id": "q1",
+        "intervention": "Therapeutic exercise",
+        "population": "Older adults after total knee arthroplasty with type 2 diabetes",
+        "rehabilitation_phase": "Six weeks postoperative",
+        "status": "REQUIRED",
+        "reason": "Бу беморда чап тизза бўғими тўлиқ алмаштирилганига олти ҳафта бўлган, тизза ҳаракати чекланган ва зинадан чиқишда оғриқ 5 балл. Метформин қабул қиладиган 2-тип қандли диабет фонида машқ пайтидаги эҳтиёт чоралари, оғриқ чегаралари ва машқни тўхтатиш ёки ушлаб туриш белгилари бўйича беморга хос далил керак.",
+        "origin_ids": [
+         "case_history"
+        ],
+        "search_condition": "Total knee arthroplasty",
+        "search_intervention": "Therapeutic exercise"
+       },
+       "candidate_condition": "Total knee arthroplasty",
+       "candidate_intervention": "(Therapeutic exercise)",
+       "parameters": {
+        "max_results": 10,
+        "icd10_code": null,
+        "restrict_to_rehab": false,
+        "allow_widening": false
+       },
+       "outcome": "completed",
+       "http_requests": [
+        {
+         "request_id": "772eee9c7f3a4bc1950c6a720d302597",
+         "endpoint": "esearch.fcgi",
+         "attempt": 1,
+         "outcome": "completed",
+         "http_status": 200,
+         "duration_ms": 728.78
+        },
+        {
+         "request_id": "ad15e2318cb94e369515707e286313a7",
+         "endpoint": "esummary.fcgi",
+         "attempt": 1,
+         "outcome": "completed",
+         "http_status": 200,
+         "duration_ms": 210.083
+        },
+        {
+         "request_id": "c9e084c0595946ccb60ddf38c45db7b5",
+         "endpoint": "efetch.fcgi",
+         "attempt": 1,
+         "outcome": "completed",
+         "http_status": 200,
+         "duration_ms": 689.83
+        }
+       ],
+       "duration_ms": 1639.137
+      },
+      {
+       "query": {
+        "condition": "Total knee arthroplasty",
+        "domain": "exercise safety",
+        "icd10_code": null,
+        "max_results": 10,
+        "drugs": [],
+        "query_id": "q1",
+        "intervention": "Therapeutic exercise",
+        "population": "Older adults after total knee arthroplasty with type 2 diabetes",
+        "rehabilitation_phase": "Six weeks postoperative",
+        "status": "REQUIRED",
+        "reason": "Бу беморда чап тизза бўғими тўлиқ алмаштирилганига олти ҳафта бўлган, тизза ҳаракати чекланган ва зинадан чиқишда оғриқ 5 балл. Метформин қабул қиладиган 2-тип қандли диабет фонида машқ пайтидаги эҳтиёт чоралари, оғриқ чегаралари ва машқни тўхтатиш ёки ушлаб туриш белгилари бўйича беморга хос далил керак.",
+        "origin_ids": [
+         "case_history"
+        ],
+        "search_condition": "Total knee arthroplasty",
+        "search_intervention": "Therapeutic exercise"
+       },
+       "query_id": "q1",
+       "kind": "pubmed_search",
+       "memo_hit": false,
+       "physical_request": false,
+       "candidate_condition": "Total knee arthroplasty",
+       "candidate_intervention": "(Therapeutic exercise)",
+       "query_form": "assessor_search_terms",
+       "audit": {
+        "condition": "Total knee arthroplasty",
+        "intervention": "(Therapeutic exercise)",
+        "full_query_string": "(Total knee arthroplasty) AND ((Therapeutic exercise)) AND (systematic review[pt] OR randomized controlled trial[pt] OR meta-analysis[pt] OR practice guideline[pt] OR guideline[pt]) AND humans[MeSH] AND 2016:2026[dp]",
+        "pmids_returned": [
+         "32542403",
+         "32643252",
+         "35302954",
+         "33846757",
+         "37052919",
+         "33715964",
+         "39267026",
+         "39336430",
+         "33352007",
+         "36125444"
+        ],
+        "pmids_retracted_filtered": [],
+        "pmids_decayed": [],
+        "pmids_final": [
+         "32542403",
+         "32643252",
+         "35302954",
+         "33846757",
+         "37052919",
+         "33715964",
+         "39267026",
+         "39336430",
+         "33352007",
+         "36125444"
+        ],
+        "pmids_suppressed": [],
+        "pmids_population_filtered": [],
+        "population_mesh_applied": "",
+        "evidence_grade": {
+         "level": "A",
+         "confidence": "Strong",
+         "sr_count": 8,
+         "rct_count": 2,
+         "meta_analysis_count": 5,
+         "guideline_count": 2,
+         "unknown_type_count": 0,
+         "decayed_count": 0,
+         "suppressed_count": 0,
+         "grading_method": "pubtype_metadata"
+        },
+        "widening_applied": false,
+        "widening_reason": "",
+        "ncbi_query_translation": "(\"arthroplasty, replacement, knee\"[MeSH Terms] OR (\"arthroplasty\"[All Fields] AND \"replacement\"[All Fields] AND \"knee\"[All Fields]) OR \"knee replacement arthroplasty\"[All Fields] OR (\"total\"[All Fields] AND \"knee\"[All Fields] AND \"arthroplasty\"[All Fields]) OR \"total knee arthroplasty\"[All Fields]) AND (\"exercise therapy\"[MeSH Terms] OR (\"exercise\"[All Fields] AND \"therapy\"[All Fields]) OR \"exercise therapy\"[All Fields] OR (\"therapeutic\"[All Fields] AND \"exercise\"[All Fields]) OR \"therapeutic exercise\"[All Fields]) AND (\"systematic review\"[Publication Type] OR \"randomized controlled trial\"[Publication Type] OR \"meta-analysis\"[Publication Type] OR \"practice guideline\"[Publication Type] OR \"guideline\"[Publication Type]) AND \"humans\"[MeSH Terms] AND 2016/01/01:2026/12/31[Date - Publication]",
+        "ncbi_warnings": {},
+        "pmids_abstract_truncated": [],
+        "search_duration_ms": 1638.9,
+        "source": "pubmed_live",
+        "mesh_query_used": false,
+        "mesh_icd10_code": "",
+        "mesh_term_matched": "",
+        "service_version": "3.0.0"
+       }
+      },
+      {
+       "query": {
+        "condition": "Total knee arthroplasty",
+        "domain": "exercise safety",
+        "icd10_code": null,
+        "max_results": 10,
+        "drugs": [],
+        "query_id": "q1",
+        "intervention": "Therapeutic exercise",
+        "population": "Older adults after total knee arthroplasty with type 2 diabetes",
+        "rehabilitation_phase": "Six weeks postoperative",
+        "status": "REQUIRED",
+        "reason": "Бу беморда чап тизза бўғими тўлиқ алмаштирилганига олти ҳафта бўлган, тизза ҳаракати чекланган ва зинадан чиқишда оғриқ 5 балл. Метформин қабул қиладиган 2-тип қандли диабет фонида машқ пайтидаги эҳтиёт чоралари, оғриқ чегаралари ва машқни тўхтатиш ёки ушлаб туриш белгилари бўйича беморга хос далил керак.",
+        "origin_ids": [
+         "case_history"
+        ],
+        "search_condition": "Total knee arthroplasty",
+        "search_intervention": "Therapeutic exercise"
+       },
+       "query_id": "q1",
+       "kind": "retraction_check",
+       "status": "not_listed_locally",
+       "pmids_excluded": [],
+       "checked_local_log": true
+      },
+      {
+       "query": {
+        "condition": "Total knee arthroplasty",
+        "domain": "exercise safety",
+        "icd10_code": null,
+        "max_results": 10,
+        "drugs": [],
+        "query_id": "q1",
+        "intervention": "Therapeutic exercise",
+        "population": "Older adults after total knee arthroplasty with type 2 diabetes",
+        "rehabilitation_phase": "Six weeks postoperative",
+        "status": "REQUIRED",
+        "reason": "Бу беморда чап тизза бўғими тўлиқ алмаштирилганига олти ҳафта бўлган, тизза ҳаракати чекланган ва зинадан чиқишда оғриқ 5 балл. Метформин қабул қиладиган 2-тип қандли диабет фонида машқ пайтидаги эҳтиёт чоралари, оғриқ чегаралари ва машқни тўхтатиш ёки ушлаб туриш белгилари бўйича беморга хос далил керак.",
+        "origin_ids": [
+         "case_history"
+        ],
+        "search_condition": "Total knee arthroplasty",
+        "search_intervention": "Therapeutic exercise"
+       },
+       "query_id": "q1",
+       "kind": "retrieval_summary",
+       "outcome": "returned",
+       "memo_hit": false,
+       "duration_ms": 1664.096,
+       "pmids": [
+        "32542403",
+        "32643252",
+        "35302954",
+        "33846757",
+        "37052919",
+        "33715964",
+        "39267026",
+        "39336430",
+        "33352007",
+        "36125444"
+       ],
+       "evidence_source": "pubmed",
+       "forms_searched": [
+        {
+         "query_form": "assessor_search_terms",
+         "source": "pubmed_live",
+         "ncbi_returned": 10,
+         "service_kept": 10,
+         "service_dropped": {}
+        }
+       ],
+       "retrieved_count": 10,
+       "kept_count": 10,
+       "dropped_count": 0,
+       "dropped_by_reason": {},
+       "empty_reason": ""
+      }
+     ],
+     "evidence_need_routing": [
+      {
+       "query_id": "q1",
+       "declared_state": "CLINICAL_EVIDENCE_GAP",
+       "external_search": true,
+       "required": true,
+       "reason": "Бу беморда чап тизза бўғими тўлиқ алмаштирилганига олти ҳафта бўлган, тизза ҳаракати чекланган ва зинадан чиқишда оғриқ 5 балл. Метформин қабул қиладиган 2-тип қандли диабет фонида машқ пайтидаги эҳтиёт чоралари, оғриқ чегаралари ва машқни тўхтатиш ёки ушлаб туриш белгилари бўйича беморга хос далил керак.",
+       "origin_ids": [
+        "case_history"
+       ]
+      }
+     ],
+     "evidence_ncbi_http_requests": 3,
+     "evidence_ncbi_http_retries": 0,
+     "evidence_ncbi_http_429s": 0,
+     "evidence_ncbi_http_accounting_complete": true,
+     "evidence_ncbi_http_accounting_scope": "recorded_retrieval_audit_including_checkpoints",
+     "registry_offered": 40,
+     "registry_targeting": {
+      "specialties": [
+       "msk",
+       "metabolic",
+       "geriatric"
+      ],
+      "condition_keywords": [
+       "tka_rehab",
+       "total_knee_arthroplasty",
+       "joint_replacement",
+       "stair_difficulty",
+       "knee_stiffness"
+      ],
+      "body_regions": [
+       "KNEE",
+       "LOWER_EXTREMITY",
+       "GAIT",
+       "ADL",
+       "FUNCTIONAL"
+      ],
+      "functional_targets": [
+       "Yoga for Arthritis",
+       "Yoga-Based Therapy (MSK)"
+      ],
+      "functional_target_observations": {
+       "state": "observed",
+       "scope": "active_registry_task_phrase_snapshot",
+       "clinical_fit_assessed": false,
+       "targets": [
+        {
+         "input_index": 0,
+         "status": "unmatched",
+         "canonical_names": [],
+         "matching_candidate_count": 0,
+         "offered_ids": []
+        },
+        {
+         "input_index": 1,
+         "status": "unmatched",
+         "canonical_names": [],
+         "matching_candidate_count": 0,
+         "offered_ids": []
+        },
+        {
+         "input_index": 2,
+         "status": "offered",
+         "canonical_names": [
+          "Yoga for Arthritis",
+          "Yoga-Based Therapy (MSK)"
+         ],
+         "matching_candidate_count": 2,
+         "offered_ids": [
+          "OA_YOGA_001",
+          "OA_YOGA_MSK_001"
+         ]
+        }
+       ],
+       "diagnostic_scope": "expanded_condition_keywords_in_request_order",
+       "diagnostic_targets": [
+        {
+         "input_index": 0,
+         "status": "offered",
+         "canonical_names": [],
+         "matching_candidate_count": 4,
+         "offered_ids": [
+          "KNEE_TKA_STAIR_TRAIN_001",
+          "KNEE_TKA_BALANCE_001",
+          "KNEE_TKA_LATERAL_STEP_001",
+          "KNEE_TKA_RECUMBENT_BIKE_001"
+         ]
+        },
+        {
+         "input_index": 1,
+         "status": "offered",
+         "canonical_names": [],
+         "matching_candidate_count": 27,
+         "offered_ids": [
+          "TKA_GAIT_TRAINING_001",
+          "TKA_HAMSTRING_STRETCH_001",
+          "TKA_LONG_ARC_QUAD_001",
+          "TKA_SHORT_ARC_QUAD_001",
+          "TKA_SIT_TO_STAND_001",
+          "TKA_ANKLE_PUMP_001",
+          "TKA_GLUT_SET_001",
+          "TKA_CALF_STRETCH_001",
+          "ACL_BIKE_001",
+          "ACL_STEP_UP_001",
+          "ACL_BALANCE_SINGLE_001",
+          "ACL_HAMSTRING_CURL_001",
+          "ACL_HEEL_SLIDE_001",
+          "ACL_KNEE_EXT_STRETCH_001",
+          "ACL_LATERAL_STEP_001",
+          "ACL_LEG_PRESS_001",
+          "ACL_MINI_SQUAT_001",
+          "ACL_PATELLAR_MOB_001"
+         ]
+        },
+        {
+         "input_index": 2,
+         "status": "offered",
+         "canonical_names": [],
+         "matching_candidate_count": 12,
+         "offered_ids": [
+          "KNEE_TKA_STAIR_TRAIN_001",
+          "KNEE_TKA_BALANCE_001",
+          "KNEE_TKA_LATERAL_STEP_001",
+          "KNEE_TKA_RECUMBENT_BIKE_001",
+          "TKA_GAIT_TRAINING_001",
+          "TKA_HAMSTRING_STRETCH_001",
+          "TKA_LONG_ARC_QUAD_001",
+          "TKA_SHORT_ARC_QUAD_001",
+          "TKA_SIT_TO_STAND_001",
+          "TKA_ANKLE_PUMP_001",
+          "TKA_GLUT_SET_001",
+          "TKA_CALF_STRETCH_001"
+         ]
+        },
+        {
+         "input_index": 3,
+         "status": "offered",
+         "canonical_names": [],
+         "matching_candidate_count": 21,
+         "offered_ids": [
+          "ARTHR_BAL_RETRAIN_001",
+          "ARTHR_TRANSFER_001",
+          "MSKV3_033",
+          "OA_SWIM_001",
+          "MSK_SUSP_SQUAT_001",
+          "OA_CYCLING_001",
+          "OA_ELLIPTICAL_001",
+          "FX_GAIT_RETRAIN_001",
+          "MSK_ISOKINETIC_001",
+          "OA_STEP_CIRCUIT_001",
+          "MSK_BFR_001",
+          "MSK_COCONTRACT_001",
+          "MSK_END_RANGE_001",
+          "MSK_NMR_001"
+         ]
+        },
+        {
+         "input_index": 4,
+         "status": "offered",
+         "canonical_names": [],
+         "matching_candidate_count": 1,
+         "offered_ids": [
+          "GER_FALL_STAIR_TRAIN_001"
+         ]
+        },
+        {
+         "input_index": 5,
+         "status": "offered",
+         "canonical_names": [],
+         "matching_candidate_count": 1,
+         "offered_ids": [
+          "KNEE_MENISC_BIKE_001"
+         ]
+        }
+       ]
+      }
+     },
+     "registry_pool_ids": [
+      "KNEE_TKA_STAIR_TRAIN_001",
+      "TKA_GAIT_TRAINING_001",
+      "OA_YOGA_001",
+      "ARTHR_BAL_RETRAIN_001",
+      "GER_FALL_STAIR_TRAIN_001",
+      "KNEE_MENISC_BIKE_001",
+      "KNEE_TKA_BALANCE_001",
+      "TKA_HAMSTRING_STRETCH_001",
+      "OA_YOGA_MSK_001",
+      "KNEE_TKA_LATERAL_STEP_001",
+      "ARTHR_TRANSFER_001",
+      "KNEE_TKA_RECUMBENT_BIKE_001",
+      "TKA_LONG_ARC_QUAD_001",
+      "TKA_SHORT_ARC_QUAD_001",
+      "MSKV3_033",
+      "TKA_SIT_TO_STAND_001",
+      "TKA_ANKLE_PUMP_001",
+      "OA_SWIM_001",
+      "TKA_GLUT_SET_001",
+      "TKA_CALF_STRETCH_001",
+      "MSK_SUSP_SQUAT_001",
+      "ACL_BIKE_001",
+      "OA_CYCLING_001",
+      "ACL_STEP_UP_001",
+      "OA_ELLIPTICAL_001",
+      "ACL_BALANCE_SINGLE_001",
+      "FX_GAIT_RETRAIN_001",
+      "ACL_HAMSTRING_CURL_001",
+      "MSK_ISOKINETIC_001",
+      "ACL_HEEL_SLIDE_001",
+      "OA_STEP_CIRCUIT_001",
+      "ACL_KNEE_EXT_STRETCH_001",
+      "MSK_BFR_001",
+      "ACL_LATERAL_STEP_001",
+      "MSK_COCONTRACT_001",
+      "ACL_LEG_PRESS_001",
+      "MSK_END_RANGE_001",
+      "ACL_MINI_SQUAT_001",
+      "MSK_NMR_001",
+      "ACL_PATELLAR_MOB_001"
+     ],
+     "privacy_quarantined": [],
+     "model_authored_exercises": [],
+     "withheld_paths": [],
+     "repaired_paths": [],
+     "repair_used": false,
+     "gates": [
+      {
+       "gate": "repair",
+       "decision": "skipped",
+       "reason": "every claim was supported",
+       "repairable": [],
+       "unrepairable": [],
+       "folded_sentences": []
+      },
+      {
+       "gate": "content_authority",
+       "decision": "applied",
+       "withheld_content_paths": [],
+       "withheld_statement_paths": []
+      }
+     ],
+     "finding_kinds": {
+      "timeline_awaiting_doctor": 1
+     },
+     "segment_seconds": {
+      "registry_retrieval": 0.082,
+      "evidence_retrieval": 1.695,
+      "llm:verify_complete_artifact": 19.706,
+      "deterministic_kernel": 0.006,
+      "llm:assess_patient_context": 8.185,
+      "llm:author_grounded_rehabilitation_plan": 44.767,
+      "unattributed": 0.359
+     },
+     "wall_seconds": 74.8,
+     "context_trim": {
+      "evidence_sent": 9,
+      "evidence_sent_uncited_safety": 9,
+      "evidence_withheld_uncited": 1,
+      "registry_sent": 5,
+      "registry_withheld_unused": 35
+     },
+     "registry_names_rebound": [
+      {
+       "exercise_id": "ACL_HEEL_SLIDE_001",
+       "was": "Товонни сирпантириб тиззани букиш ва ёзиш",
+       "now": "Товон сирпаниши"
+      },
+      {
+       "exercise_id": "ACL_KNEE_EXT_STRETCH_001",
+       "was": "Товонни таянчга қўйиб тиззани енгил ёзиш",
+       "now": "Тиззани пассив ёзиш чўзилиши (товон остига таянч)"
+      },
+      {
+       "exercise_id": "TKA_LONG_ARC_QUAD_001",
+       "was": "Ўтирган ҳолда тиззани ёзиш",
+       "now": "Ўтирган ҳолатда тиззани ёзиш"
+      },
+      {
+       "exercise_id": "FX_GAIT_RETRAIN_001",
+       "was": "Ҳасса билан юришни қайта машқ қилиш",
+       "now": "Юришни қайта ўргатиш"
+      },
+      {
+       "exercise_id": "KNEE_TKA_STAIR_TRAIN_001",
+       "was": "Тутқич ёрдамида зина машқи",
+       "now": "Тизза бўғимини тўлиқ эндопротезлашдан кейин зинадан чиқиш ва тушишни машқ қилиш"
+      }
+     ],
+     "disclosed_absences": [
+      "Операциядан кейинги жароҳат ҳолати, инфекция белгилари ва шифокорнинг жорий чекловлари ушбу ҳолат тавсифида кўрсатилмаган.",
+      "Тиззада шиш, қизариш, иссиқлик, иситма ёки бошқа жорий асорат белгилари ушбу ҳолат тавсифида кўрсатилмаган.",
+      "Аллергиялар ва дорига тоқатсизликлар ушбу ҳолат тавсифида кўрсатилмаган.",
+      "Метформиннинг дозаси ва қабул қилиш жадвали ушбу ҳолат тавсифида кўрсатилмаган.",
+      "Қон глюкозаси назорати, нейропатия ва бошқа диабетга боғлиқ асоратлар ҳақида маълумот ушбу ҳолат тавсифида кўрсатилмаган.",
+      "Зинадан чиқишдаги оғриқнинг бошқа хусусиятлари ва машқни тўхтатиш белгилари ушбу ҳолат тавсифида кўрсатилмаган.",
+      "Юришда ҳассадан ташқари ёрдам даражаси, мувозанат ва йиқилиш тарихи ушбу ҳолат тавсифида кўрсатилмаган."
+     ],
+     "disclosure_provenance": [
+      {
+       "disclosure_id": "absence_065939e542e9b2258d26f341adf98010_0",
+       "source_kind": "assessment_missing_fact",
+       "source_text": "Операциядан кейинги жароҳат ҳолати, инфекция белгилари ва шифокорнинг жорий чекловлари кўрсатилмаган is not stated in the case.",
+       "text": "Операциядан кейинги жароҳат ҳолати, инфекция белгилари ва шифокорнинг жорий чекловлари ушбу ҳолат тавсифида кўрсатилмаган.",
+       "verification": "verified"
+      },
+      {
+       "disclosure_id": "absence_065939e542e9b2258d26f341adf98010_1",
+       "source_kind": "assessment_missing_fact",
+       "source_text": "Тиззада шиш, қизариш, иссиқлик, иситма ёки бошқа жорий асорат белгилари кўрсатилмаган is not stated in the case.",
+       "text": "Тиззада шиш, қизариш, иссиқлик, иситма ёки бошқа жорий асорат белгилари ушбу ҳолат тавсифида кўрсатилмаган.",
+       "verification": "verified"
+      },
+      {
+       "disclosure_id": "absence_065939e542e9b2258d26f341adf98010_2",
+       "source_kind": "assessment_missing_fact",
+       "source_text": "Аллергиялар ва дорига тоқатсизликлар кўрсатилмаган is not stated in the case.",
+       "text": "Аллергиялар ва дорига тоқатсизликлар ушбу ҳолат тавсифида кўрсатилмаган.",
+       "verification": "verified"
+      },
+      {
+       "disclosure_id": "absence_065939e542e9b2258d26f341adf98010_3",
+       "source_kind": "assessment_missing_fact",
+       "source_text": "Метформиннинг дозаси ва қабул қилиш жадвали кўрсатилмаган is not stated in the case.",
+       "text": "Метформиннинг дозаси ва қабул қилиш жадвали ушбу ҳолат тавсифида кўрсатилмаган.",
+       "verification": "verified"
+      },
+      {
+       "disclosure_id": "absence_065939e542e9b2258d26f341adf98010_4",
+       "source_kind": "assessment_missing_fact",
+       "source_text": "Қон глюкозаси назорати, нейропатия ва бошқа диабетга боғлиқ асоратлар ҳақида маълумот кўрсатилмаган is not stated in the case.",
+       "text": "Қон глюкозаси назорати, нейропатия ва бошқа диабетга боғлиқ асоратлар ҳақида маълумот ушбу ҳолат тавсифида кўрсатилмаган.",
+       "verification": "verified"
+      },
+      {
+       "disclosure_id": "absence_065939e542e9b2258d26f341adf98010_5",
+       "source_kind": "assessment_missing_fact",
+       "source_text": "Зинадан чиқишдаги оғриқнинг бошқа хусусиятлари ва машқни тўхтатиш белгилари кўрсатилмаган is not stated in the case.",
+       "text": "Зинадан чиқишдаги оғриқнинг бошқа хусусиятлари ва машқни тўхтатиш белгилари ушбу ҳолат тавсифида кўрсатилмаган.",
+       "verification": "verified"
+      },
+      {
+       "disclosure_id": "absence_065939e542e9b2258d26f341adf98010_6",
+       "source_kind": "assessment_missing_fact",
+       "source_text": "Юришда ҳассадан ташқари ёрдам даражаси, мувозанат ва йиқилиш тарихи кўрсатилмаган is not stated in the case.",
+       "text": "Юришда ҳассадан ташқари ёрдам даражаси, мувозанат ва йиқилиш тарихи ушбу ҳолат тавсифида кўрсатилмаган.",
+       "verification": "verified"
+      },
+      {
+       "disclosure_id": "absence_065939e542e9b2258d26f341adf98010_7",
+       "source_kind": "assessment_safety_review",
+       "source_path": "reason",
+       "source_text": "Манбада бугунги кунга хос, реабилитацияни бошлашни хавфсизлик нуқтаи назаридан тўхтатадиган ўткир ҳолат қайд этилмаган. Операциядан кейинги жароҳат ҳолати, жорий чекловлар ва аллергиялар номаълум бўлиб қолмоқда, аммо уларни режада очиқ кўрсатиб, эҳтиёткорона мослаштириш мумкин.",
+       "text": "Манбада айнан бугунга оид, хавфсизлик нуқтаи назаридан реабилитацияни бошлашни тўхтатадиган ўткир ҳолат қайд этилмаган. Операциядан кейинги жароҳат ҳолати, жорий чекловлар ва аллергиялар номаълумлигича қолмоқда, аммо уларни режада очиқ кўрсатиб, эҳтиёткорлик билан мослаштириш мумкин.",
+       "verification": "verified"
+      }
+     ],
+     "availability_notices": [],
+     "source_preparation_notices": [],
+     "source_preparation_attested_lines": 0,
+     "media_bindings": [
+      {
+       "claim_path": "phases.0.exercises.0",
+       "registry_id": "ACL_HEEL_SLIDE_001",
+       "registry_version": 4,
+       "registry_content_sha256": "51561c1eade1de660a060520e9594d2b06daaf34ef470d26e8797912332f9559",
+       "media_state": "DOCTOR_MAY_ADD",
+       "video": null,
+       "reason": "registry video state 'verified'",
+       "preview_candidate_url": "https://staging.uzcure.com/media/exercise-videos/0005_ACL_HEEL_SLIDE_001/0005_ACL_HEEL_SLIDE_001.mp4",
+       "reason_code": "REGISTRY_MEDIA_CONTENT_REVIEW_REQUIRED"
+      },
+      {
+       "claim_path": "phases.0.exercises.1",
+       "registry_id": "ACL_KNEE_EXT_STRETCH_001",
+       "registry_version": 4,
+       "registry_content_sha256": "7a85385ec0fc7fdb84f47142a63e4b5c43ee335caa3d82b1747619e780746e58",
+       "media_state": "DOCTOR_MAY_ADD",
+       "video": null,
+       "reason": "registry video state 'verified'",
+       "preview_candidate_url": "https://staging.uzcure.com/media/exercise-videos/0007_ACL_KNEE_EXT_STRETCH_001/0007_ACL_KNEE_EXT_STRETCH_001.mp4",
+       "reason_code": "REGISTRY_MEDIA_CONTENT_REVIEW_REQUIRED"
+      },
+      {
+       "claim_path": "phases.0.exercises.2",
+       "registry_id": "TKA_LONG_ARC_QUAD_001",
+       "registry_version": 4,
+       "registry_content_sha256": "3388f55141da667da75b1a954bb98e05a42fa55a3fe6b49ea516fe4a494fa26d",
+       "media_state": "DOCTOR_MAY_ADD",
+       "video": null,
+       "reason": "registry video state 'verified'",
+       "preview_candidate_url": "https://staging.uzcure.com/media/exercise-videos/0394_TKA_LONG_ARC_QUAD_001/0394_TKA_LONG_ARC_QUAD_001.mp4",
+       "reason_code": "REGISTRY_MEDIA_CONTENT_REVIEW_REQUIRED"
+      },
+      {
+       "claim_path": "phases.0.exercises.3",
+       "registry_id": "FX_GAIT_RETRAIN_001",
+       "registry_version": 4,
+       "registry_content_sha256": "8cce57a4ded05b7e037f4dbfa23bceec7cc2807e0132803e77f326489f30bbe9",
+       "media_state": "DOCTOR_MAY_ADD",
+       "video": null,
+       "reason": "registry video state 'verified'",
+       "preview_candidate_url": "https://staging.uzcure.com/media/exercise-videos/0071_FX_GAIT_RETRAIN_001/0071_FX_GAIT_RETRAIN_001.mp4",
+       "reason_code": "REGISTRY_MEDIA_CONTENT_REVIEW_REQUIRED"
+      },
+      {
+       "claim_path": "phases.0.exercises.4",
+       "registry_id": "KNEE_TKA_STAIR_TRAIN_001",
+       "registry_version": 4,
+       "registry_content_sha256": "d36aa480177ffe1950c6a8788cce142aca7be94a9416e337330102525dff4592",
+       "media_state": "DOCTOR_MAY_ADD",
+       "video": null,
+       "reason": "registry video state 'verified'",
+       "preview_candidate_url": "https://staging.uzcure.com/media/exercise-videos/0197_KNEE_TKA_STAIR_TRAIN_001/0197_KNEE_TKA_STAIR_TRAIN_001.mp4",
+       "reason_code": "REGISTRY_MEDIA_CONTENT_REVIEW_REQUIRED"
+      }
+     ],
+     "artifact_signature": "b48b73e94237398e8baff3fcd00316f8492505d4d3a551e0abd7d76c391c3776",
+     "policy_version": "uzcure-rehab-policy/2026-10-03-minimum-evidence-staging-draft",
+     "policy_hash": "9a6f509c9b1e6494318eef8beaee90c8e092510b939817497bd05e1fbbcd22c3",
+     "progress_phases": [
+      {
+       "id": "assess_patient_context",
+       "index": 0,
+       "label_key": "generation.phase.assess_patient_context",
+       "label_default": "assess patient context",
+       "state": "done",
+       "physical_calls": 1,
+       "replayed_calls": 0
+      },
+      {
+       "id": "author_grounded_rehabilitation_plan",
+       "index": 1,
+       "label_key": "generation.phase.author_grounded_rehabilitation_plan",
+       "label_default": "author grounded rehabilitation plan",
+       "state": "done",
+       "physical_calls": 1,
+       "replayed_calls": 0
+      },
+      {
+       "id": "verify_complete_artifact",
+       "index": 2,
+       "label_key": "generation.phase.verify_complete_artifact",
+       "label_default": "verify complete artifact",
+       "state": "done",
+       "physical_calls": 1,
+       "replayed_calls": 0
+      }
+     ],
+     "clinical_gap_disclosures": []
+    },
+    "evidence_ledger_id": null,
+    "exercise_provenance": [
+     {
+      "phase_number": 1,
+      "index": 0,
+      "name": "Товон сирпаниши",
+      "exercise_id": "ACL_HEEL_SLIDE_001",
+      "origin": "registry",
+      "ai_suggested": false,
+      "registry_gap_reason": null,
+      "evidence_pmids": [],
+      "evidence_source": "JOSPT 2012, APTA TKA 2020",
+      "evidence_level": "A"
+     },
+     {
+      "phase_number": 1,
+      "index": 1,
+      "name": "Тиззани пассив ёзиш чўзилиши (товон остига таянч)",
+      "exercise_id": "ACL_KNEE_EXT_STRETCH_001",
+      "origin": "registry",
+      "ai_suggested": false,
+      "registry_gap_reason": null,
+      "evidence_pmids": [],
+      "evidence_source": "JOSPT 2012, APTA TKA 2020",
+      "evidence_level": "A"
+     },
+     {
+      "phase_number": 1,
+      "index": 2,
+      "name": "Ўтирган ҳолатда тиззани ёзиш",
+      "exercise_id": "TKA_LONG_ARC_QUAD_001",
+      "origin": "registry",
+      "ai_suggested": false,
+      "registry_gap_reason": null,
+      "evidence_pmids": [],
+      "evidence_source": "APTA TKA 2020",
+      "evidence_level": "A"
+     },
+     {
+      "phase_number": 1,
+      "index": 3,
+      "name": "Юришни қайта ўргатиш",
+      "exercise_id": "FX_GAIT_RETRAIN_001",
+      "origin": "registry",
+      "ai_suggested": false,
+      "registry_gap_reason": null,
+      "evidence_pmids": [],
+      "evidence_source": "JOSPT 2023, AAOS 2022",
+      "evidence_level": "A"
+     },
+     {
+      "phase_number": 1,
+      "index": 4,
+      "name": "Тизза бўғимини тўлиқ эндопротезлашдан кейин зинадан чиқиш ва тушишни машқ қилиш",
+      "exercise_id": "KNEE_TKA_STAIR_TRAIN_001",
+      "origin": "registry",
+      "ai_suggested": false,
+      "registry_gap_reason": null,
+      "evidence_pmids": [],
+      "evidence_source": "APTA TKA CPG 2020",
+      "evidence_level": "A"
+     }
+    ],
+    "language": {
+     "requested": "uz-cyrl",
+     "source": "request",
+     "resolved": "uz-cyrl",
+     "stamped": "uz-cyrl",
+     "expected_script": "cyrillic",
+     "observed_script": "cyrillic",
+     "foreign_prose_words": [],
+     "mixed_script_words": [],
+     "field_script_mismatches": [],
+     "field_language_mismatches": [],
+     "consistent": true,
+     "mismatches": []
+    },
+    "artifact": {
+     "timeline": {
+      "claim_path": "plan_metadata.total_duration_weeks",
+      "paths": [
+       "plan_metadata.total_duration_weeks",
+       "plan_metadata.total_duration_days",
+       "phases.0.duration",
+       "phases.0.duration_days"
+      ],
+      "derived": {
+       "phases.0.duration_days": "server:single-phase-days-from-total",
+       "plan_metadata.total_duration_days": "server:total-days-from-weeks"
+      },
+      "problems": [],
+      "reasons": {
+       "plan_metadata.total_duration_weeks": "author:UNSUPPORTED"
+      },
+      "state": "AWAITING_DOCTOR"
+     },
+     "exercise_drafts": {},
+     "safety_awaiting_doctor": {},
+     "disclosure_provenance": [
+      {
+       "disclosure_id": "absence_065939e542e9b2258d26f341adf98010_0",
+       "source_kind": "assessment_missing_fact",
+       "source_text": "Операциядан кейинги жароҳат ҳолати, инфекция белгилари ва шифокорнинг жорий чекловлари кўрсатилмаган is not stated in the case.",
+       "text": "Операциядан кейинги жароҳат ҳолати, инфекция белгилари ва шифокорнинг жорий чекловлари ушбу ҳолат тавсифида кўрсатилмаган.",
+       "verification": "verified"
+      },
+      {
+       "disclosure_id": "absence_065939e542e9b2258d26f341adf98010_1",
+       "source_kind": "assessment_missing_fact",
+       "source_text": "Тиззада шиш, қизариш, иссиқлик, иситма ёки бошқа жорий асорат белгилари кўрсатилмаган is not stated in the case.",
+       "text": "Тиззада шиш, қизариш, иссиқлик, иситма ёки бошқа жорий асорат белгилари ушбу ҳолат тавсифида кўрсатилмаган.",
+       "verification": "verified"
+      },
+      {
+       "disclosure_id": "absence_065939e542e9b2258d26f341adf98010_2",
+       "source_kind": "assessment_missing_fact",
+       "source_text": "Аллергиялар ва дорига тоқатсизликлар кўрсатилмаган is not stated in the case.",
+       "text": "Аллергиялар ва дорига тоқатсизликлар ушбу ҳолат тавсифида кўрсатилмаган.",
+       "verification": "verified"
+      },
+      {
+       "disclosure_id": "absence_065939e542e9b2258d26f341adf98010_3",
+       "source_kind": "assessment_missing_fact",
+       "source_text": "Метформиннинг дозаси ва қабул қилиш жадвали кўрсатилмаган is not stated in the case.",
+       "text": "Метформиннинг дозаси ва қабул қилиш жадвали ушбу ҳолат тавсифида кўрсатилмаган.",
+       "verification": "verified"
+      },
+      {
+       "disclosure_id": "absence_065939e542e9b2258d26f341adf98010_4",
+       "source_kind": "assessment_missing_fact",
+       "source_text": "Қон глюкозаси назорати, нейропатия ва бошқа диабетга боғлиқ асоратлар ҳақида маълумот кўрсатилмаган is not stated in the case.",
+       "text": "Қон глюкозаси назорати, нейропатия ва бошқа диабетга боғлиқ асоратлар ҳақида маълумот ушбу ҳолат тавсифида кўрсатилмаган.",
+       "verification": "verified"
+      },
+      {
+       "disclosure_id": "absence_065939e542e9b2258d26f341adf98010_5",
+       "source_kind": "assessment_missing_fact",
+       "source_text": "Зинадан чиқишдаги оғриқнинг бошқа хусусиятлари ва машқни тўхтатиш белгилари кўрсатилмаган is not stated in the case.",
+       "text": "Зинадан чиқишдаги оғриқнинг бошқа хусусиятлари ва машқни тўхтатиш белгилари ушбу ҳолат тавсифида кўрсатилмаган.",
+       "verification": "verified"
+      },
+      {
+       "disclosure_id": "absence_065939e542e9b2258d26f341adf98010_6",
+       "source_kind": "assessment_missing_fact",
+       "source_text": "Юришда ҳассадан ташқари ёрдам даражаси, мувозанат ва йиқилиш тарихи кўрсатилмаган is not stated in the case.",
+       "text": "Юришда ҳассадан ташқари ёрдам даражаси, мувозанат ва йиқилиш тарихи ушбу ҳолат тавсифида кўрсатилмаган.",
+       "verification": "verified"
+      },
+      {
+       "disclosure_id": "absence_065939e542e9b2258d26f341adf98010_7",
+       "source_kind": "assessment_safety_review",
+       "source_path": "reason",
+       "source_text": "Манбада бугунги кунга хос, реабилитацияни бошлашни хавфсизлик нуқтаи назаридан тўхтатадиган ўткир ҳолат қайд этилмаган. Операциядан кейинги жароҳат ҳолати, жорий чекловлар ва аллергиялар номаълум бўлиб қолмоқда, аммо уларни режада очиқ кўрсатиб, эҳтиёткорона мослаштириш мумкин.",
+       "text": "Манбада айнан бугунга оид, хавфсизлик нуқтаи назаридан реабилитацияни бошлашни тўхтатадиган ўткир ҳолат қайд этилмаган. Операциядан кейинги жароҳат ҳолати, жорий чекловлар ва аллергиялар номаълумлигича қолмоқда, аммо уларни режада очиқ кўрсатиб, эҳтиёткорлик билан мослаштириш мумкин.",
+       "verification": "verified"
+      }
+     ],
+     "safety_review": {
+      "state": "NORMAL",
+      "activation_review_required": false,
+      "current_acute_status": "NONE",
+      "integrity_codes": [],
+      "gate_disposition": "PROCEED",
+      "proposed_disposition": "PROCEED",
+      "reason": "Манбада айнан бугунга оид, хавфсизлик нуқтаи назаридан реабилитацияни бошлашни тўхтатадиган ўткир ҳолат қайд этилмаган. Операциядан кейинги жароҳат ҳолати, жорий чекловлар ва аллергиялар номаълумлигича қолмоқда, аммо уларни режада очиқ кўрсатиб, эҳтиёткорлик билан мослаштириш мумкин.",
+      "concerns": [],
+      "blocking_missing_facts": [],
+      "contradictions": [],
+      "script_converted": false,
+      "localization": {
+       "target_language": "uz-cyrl",
+       "verification": "verified",
+       "unverified_paths": []
+      }
+     },
+     "doctor_review_proposals": {},
+     "requires_verification_findings_review": false
+    }
+   }
+  },
+  "error_code": null,
+  "failure_class": null,
+  "outcome_kind": null,
+  "retryable": null,
+  "server_time": "2026-10-04T12:17:44.420600+00:00",
+  "error_detail": null,
+  "error_message": null,
+  "self_report": null,
+  "created_at": "2026-10-04T12:15:25.263583+00:00",
+  "started_at": "2026-10-04T12:16:29.564635+00:00",
+  "completed_at": "2026-10-04T12:17:44.420600+00:00"
+ },
+ "patient_preview": {
+  "phase": {
+   "phase_number": 1,
+   "phase_name": "Ҳаракатни тиклаш ва хавфсиз функционал машқлар",
+   "is_current": true,
+   "expected_duration_days": 28,
+   "goal": "Чап тиззанинг букилиши ва ёзилишини, ҳасса билан юришни ҳамда тутқич ёрдамида зинадан чиқишни қайта баҳолаб, беморнинг учинчи қаватга мустақил чиқиш мақсадига хавфсиз яқинлашиш.",
+   "entry_criteria": "Шифокор жароҳат ҳолати, жорий ҳаракат ва оёққа юк тушириш чекловларини текшириб, машқни бошлашга рухсат берган; зина ва юриш машқлари учун зарур ёрдам даражаси баҳоланган.",
+   "exit_criteria": "Ҳаракат, юриш ва зина вазифалари қайта баҳоланганда машқлар назоратли бажарилса ҳамда оғриқ ёки бошқа белгилар машқни давом эттиришга тўсқинлик қилмаса, кейинги мураккабликни шифокор ёки физиотерапевт белгилайди. Учинчи қаватга мустақил чиқиш автоматик равишда рухсат этилмайди.",
+   "regression_criteria": "Машқ вақтида оғриқ кучайса, тиззада янги шиш ёки бошқа хавотирли белги пайдо бўлса ёхуд мувозанат сақланмаса, вазифани тўхтатиб, юкламани қайта баҳолаш учун клиник жамоага мурожаат қилиш."
+  },
+  "later_phases": 0,
+  "exercises": [
+   {
+    "phase_number": 1,
+    "exercise_name": "Товон сирпаниши",
+    "video_source": null,
+    "exercise_id": "ACL_HEEL_SLIDE_001",
+    "sets": 3,
+    "reps": 10,
+    "duration_minutes": null,
+    "hold_seconds": 5,
+    "stop_if_pain_exceeds": null,
+    "frequency": "кунига 3 марта",
+    "days_per_week": 7,
+    "precautions": "Тиззани куч билан букманг ёки ёзманг; белгиланган операциядан кейинги ҳаракат чегарасидан чиқманг. Оғриқ кучайса ёки янги шиш пайдо бўлса, машқни тўхтатиб, клиник жамоага хабар беринг.",
+    "contraindications": null,
+    "exercise_description": "Оёқ таянчда турган ҳолда чалқанча ётинг. Тиззани букиш учун товонни думба томон, ёзиш учун эса узоққа сирпантиринг. Операциядан кейинги ҳаракат чегарасидан чиқманг. Мениск тикилгандан кейинги белгиланган чекловга, протокол талаб қилса 4–6 ҳафта давомида 90 даража чегарасига амал қилинг.",
+    "evidence_source": "JOSPT 2012, APTA TKA 2020",
+    "evidence_level": "A",
+    "video_url": null,
+    "thumbnail_url": null,
+    "sort_order": 100
+   },
+   {
+    "phase_number": 1,
+    "exercise_name": "Тиззани пассив ёзиш чўзилиши (товон остига таянч)",
+    "video_source": null,
+    "exercise_id": "ACL_KNEE_EXT_STRETCH_001",
+    "sets": 1,
+    "reps": 1,
+    "duration_minutes": null,
+    "hold_seconds": 600,
+    "stop_if_pain_exceeds": null,
+    "frequency": "кунига 3 марта",
+    "days_per_week": 7,
+    "precautions": "Тиззани босиб мажбуран ёзманг ва ўзингизча оғирлик қўшманг. Оғриқ кучайса ёки янги шиш пайдо бўлса, тўхтанг ва клиник жамоага хабар беринг.",
+    "contraindications": null,
+    "exercise_description": "Ётиб ёки ўтириб, товонни ўралган сочиққа қўйинг, тизза таянчсиз бўлсин. Белгиланган вақт оғирлик кучи билан тиззанинг енгил ёзилишига имкон беринг. Терапевт айнан белгилаб кўрсатмаган бўлса, тўпиққа юк ёки қўшимча босим қўшманг.",
+    "evidence_source": "JOSPT 2012, APTA TKA 2020",
+    "evidence_level": "A",
+    "video_url": null,
+    "thumbnail_url": null,
+    "sort_order": 101
+   },
+   {
+    "phase_number": 1,
+    "exercise_name": "Ўтирган ҳолатда тиззани ёзиш",
+    "video_source": null,
+    "exercise_id": "TKA_LONG_ARC_QUAD_001",
+    "sets": 3,
+    "reps": 10,
+    "duration_minutes": null,
+    "hold_seconds": 3,
+    "stop_if_pain_exceeds": null,
+    "frequency": "кунига 2 марта",
+    "days_per_week": 7,
+    "precautions": "Рухсат этилган ҳаракат оралиғидан чиқманг; тиззани силтаб ёзманг. Оғриқ кучайса ёки янги шиш пайдо бўлса, тўхтанг.",
+    "contraindications": null,
+    "exercise_description": "Сон остида таянч билан ўтиринг. Тиззани рухсат этилган оралиқда секин ёзинг, кейин панжани бошқариб туширинг. Тизза протезлангандан кейинги кўрсатмага амал қилинг. Олдинги хочсимон бойлам яқинда тикланган бўлса, жарроҳлик жамоасининг аниқ ҳаракат чегараси ва рухсатисиз тўлиқ оралиқда бажарманг.",
+    "evidence_source": "APTA TKA 2020",
+    "evidence_level": "A",
+    "video_url": null,
+    "thumbnail_url": null,
+    "sort_order": 102
+   },
+   {
+    "phase_number": 1,
+    "exercise_name": "Юришни қайта ўргатиш",
+    "video_source": null,
+    "exercise_id": "FX_GAIT_RETRAIN_001",
+    "sets": 1,
+    "reps": null,
+    "duration_minutes": 15,
+    "hold_seconds": null,
+    "stop_if_pain_exceeds": null,
+    "frequency": "ҳар куни",
+    "days_per_week": 7,
+    "precautions": "Ҳассадан ўзингизча воз кечманг. Мувозанат йўқолса, оғриқ кучайса ёки янги шиш пайдо бўлса, юриш машқини тўхтатиб, клиник жамоага хабар беринг.",
+    "contraindications": "Оёққа таяниш тақиқланган бўлса, бажармаслик.",
+    "exercise_description": "Белгиланган таянч билан юриб, терапевт ўргатган қадам узунлиги, ритми ва ҳар бир оёққа таяниш вақтини машқ қилинг. Кўзгу ёки видео орқали гавда оғиши ва тос тушишини тузатинг. Таянчни фақат кўрсатма билан камайтиринг. Таяниш тақиқланганда бажарманг.",
+    "evidence_source": "JOSPT 2023, AAOS 2022",
+    "evidence_level": "A",
+    "video_url": null,
+    "thumbnail_url": null,
+    "sort_order": 103
+   },
+   {
+    "phase_number": 1,
+    "exercise_name": "Тизза бўғимини тўлиқ эндопротезлашдан кейин зинадан чиқиш ва тушишни машқ қилиш",
+    "video_source": null,
+    "exercise_id": "KNEE_TKA_STAIR_TRAIN_001",
+    "sets": 2,
+    "reps": 10,
+    "duration_minutes": null,
+    "hold_seconds": null,
+    "stop_if_pain_exceeds": null,
+    "frequency": "ҳар куни, фақат дастлабки хавфсизлик баҳосидан кейин",
+    "days_per_week": 7,
+    "precautions": "Тутқични ушланг; дастлаб мутахассис зарур ёрдам даражасини белгиласин. Оғриқ кучайса ёки мувозанат йўқолса, зинадаги машқни тўхтатинг; учинчи қаватга мустақил чиқишга ҳали ўтманг.",
+    "contraindications": "Хавфсиз тутқич ёки зарур ёрдам мавжуд бўлмаса, зина машқини бошламаслик.",
+    "exercise_description": "Юқорига чиқишда биринчи бўлиб операция қилинмаган оёқ билан қадам қўйинг. Пастга тушишда биринчи бўлиб операция қилинган оёқ билан қадам қўйинг. Панжарадан ушланг. Навбатма-навбат қадам қўйишга ўтинг.",
+    "evidence_source": "APTA TKA CPG 2020",
+    "evidence_level": "A",
+    "video_url": null,
+    "thumbnail_url": null,
+    "sort_order": 104
+   }
+  ],
+  "short_term_goals": [
+   "Чап тизза ҳаракати ва ҳасса билан юришдаги ўзгаришни кузатиш. (Тизза букилиши 85°, ёзилиши −10° ва ҳасса билан юриш 200 метр бошланғич кўрсаткичларига нисбатан қайта ўлчаш.)"
+  ],
+  "long_term_goals": [
+   "Неварларини кўриш учун учинчи қаватга мустақил чиқишга эришиш; бу мақсадга қачон хавфсиз етишишини олдиндан белгиламаслик. (Учинчи қаватга чиқишда тутқич, ҳасса ва бошқа шахс ёрдамига эҳтиёжни баҳолаш.)"
+  ],
+  "diet": {
+   "tailored_for": [],
+   "recommended_foods": [],
+   "foods_to_avoid": [],
+   "supplements": [],
+   "additional_recommendations": []
+  },
+  "medications": [],
+  "medications_shown_to_patient": false
+ },
+ "evidence_pack": {
+  "source": "live author request `evidence` (the pack the plan was written from)",
+  "cited_pmids": [],
+  "articles": [
+   {
+    "pmid": "32542403",
+    "title": "Physical Therapist Management of Total Knee Arthroplasty.",
+    "year": "2020",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32542403/",
+    "source": "pubmed",
+    "domain": "exercise safety",
+    "publication_types": [
+     "Research Support, Non-U.S. Gov't",
+     "Practice Guideline",
+     "Systematic Review",
+     "Journal Article"
+    ],
+    "is_guideline": true,
+    "is_systematic_review": true,
+    "is_meta_analysis": false,
+    "is_rct": false,
+    "retraction_status": "not_listed_locally",
+    "cited_by_plan": false
+   },
+   {
+    "pmid": "32643252",
+    "title": "A clinical practice guideline for physical therapy in patients with hip or knee osteoarthritis.",
+    "year": "2020",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32643252/",
+    "source": "pubmed",
+    "domain": "exercise safety",
+    "publication_types": [
+     "Research Support, Non-U.S. Gov't",
+     "Practice Guideline",
+     "Systematic Review",
+     "Journal Article"
+    ],
+    "is_guideline": true,
+    "is_systematic_review": true,
+    "is_meta_analysis": false,
+    "is_rct": false,
+    "retraction_status": "not_listed_locally",
+    "cited_by_plan": false
+   },
+   {
+    "pmid": "33352007",
+    "title": "The Combination of Exercise and Manual Therapy Versus Exercise Alone in Total Knee Arthroplasty Rehabilitation: A Randomized Controlled Clinical Trial.",
+    "year": "2021",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/33352007/",
+    "source": "pubmed",
+    "domain": "exercise safety",
+    "publication_types": [
+     "Randomized Controlled Trial",
+     "Research Support, Non-U.S. Gov't",
+     "Journal Article"
+    ],
+    "is_guideline": false,
+    "is_systematic_review": false,
+    "is_meta_analysis": false,
+    "is_rct": true,
+    "retraction_status": "not_listed_locally",
+    "cited_by_plan": false
+   },
+   {
+    "pmid": "33715964",
+    "title": "Effects of progressive resistance training for early postoperative fast-track total hip or knee arthroplasty: A systematic review and meta-analysis.",
+    "year": "2021",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/33715964/",
+    "source": "pubmed",
+    "domain": "exercise safety",
+    "publication_types": [
+     "Meta-Analysis",
+     "Systematic Review",
+     "Journal Article"
+    ],
+    "is_guideline": false,
+    "is_systematic_review": true,
+    "is_meta_analysis": true,
+    "is_rct": false,
+    "retraction_status": "not_listed_locally",
+    "cited_by_plan": false
+   },
+   {
+    "pmid": "33846757",
+    "title": "Effectiveness of total knee arthroplasty rehabilitation programmes: A systematic review and meta-analysis.",
+    "year": "2021",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/33846757/",
+    "source": "pubmed",
+    "domain": "exercise safety",
+    "publication_types": [
+     "Meta-Analysis",
+     "Systematic Review",
+     "Journal Article"
+    ],
+    "is_guideline": false,
+    "is_systematic_review": true,
+    "is_meta_analysis": true,
+    "is_rct": false,
+    "retraction_status": "not_listed_locally",
+    "cited_by_plan": false
+   },
+   {
+    "pmid": "35302954",
+    "title": "Prehabilitation for Total Knee or Total Hip Arthroplasty: A Systematic Review.",
+    "year": "2023",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/35302954/",
+    "source": "pubmed",
+    "domain": "exercise safety",
+    "publication_types": [
+     "Research Support, U.S. Gov't, P.H.S.",
+     "Systematic Review",
+     "Journal Article"
+    ],
+    "is_guideline": false,
+    "is_systematic_review": true,
+    "is_meta_analysis": false,
+    "is_rct": false,
+    "retraction_status": "not_listed_locally",
+    "cited_by_plan": false
+   },
+   {
+    "pmid": "36125444",
+    "title": "Prehabilitation Improves Knee Functioning Before and Within the First Year After Total Knee Arthroplasty: A Systematic Review With Meta-analysis.",
+    "year": "2022",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/36125444/",
+    "source": "pubmed",
+    "domain": "exercise safety",
+    "publication_types": [
+     "Meta-Analysis",
+     "Systematic Review",
+     "Journal Article"
+    ],
+    "is_guideline": false,
+    "is_systematic_review": true,
+    "is_meta_analysis": true,
+    "is_rct": false,
+    "retraction_status": "not_listed_locally",
+    "cited_by_plan": false
+   },
+   {
+    "pmid": "37052919",
+    "title": "Prehabilitation for Patients Undergoing Orthopedic Surgery: A Systematic Review and Meta-analysis.",
+    "year": "2023",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37052919/",
+    "source": "pubmed",
+    "domain": "exercise safety",
+    "publication_types": [
+     "Research Support, Non-U.S. Gov't",
+     "Meta-Analysis",
+     "Systematic Review",
+     "Journal Article"
+    ],
+    "is_guideline": false,
+    "is_systematic_review": true,
+    "is_meta_analysis": true,
+    "is_rct": false,
+    "retraction_status": "not_listed_locally",
+    "cited_by_plan": false
+   },
+   {
+    "pmid": "39267026",
+    "title": "Effects of lower-limb active resistance exercise on mobility, physical function, knee strength and pain intensity in patients with total knee arthroplasty: a systematic review and meta-analysis.",
+    "year": "2024",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/39267026/",
+    "source": "pubmed",
+    "domain": "exercise safety",
+    "publication_types": [
+     "Meta-Analysis",
+     "Systematic Review",
+     "Journal Article"
+    ],
+    "is_guideline": false,
+    "is_systematic_review": true,
+    "is_meta_analysis": true,
+    "is_rct": false,
+    "retraction_status": "not_listed_locally",
+    "cited_by_plan": false
+   },
+   {
+    "pmid": "39336430",
+    "title": "The Effect of Combined Balance Exercise on Knee Range of Motion, Balance, Gait, and Functional Outcomes in Acute Phase Following Total Knee Arthroplasty: A Single-Blind Randomized Controlled Trial.",
+    "year": "2024",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/39336430/",
+    "source": "pubmed",
+    "domain": "exercise safety",
+    "publication_types": [
+     "Randomized Controlled Trial",
+     "Journal Article"
+    ],
+    "is_guideline": false,
+    "is_systematic_review": false,
+    "is_meta_analysis": false,
+    "is_rct": true,
+    "retraction_status": "not_listed_locally",
+    "cited_by_plan": false
+   }
+  ],
+  "named_without_record": []
+ }
+}

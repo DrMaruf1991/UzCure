@@ -1,0 +1,335 @@
+#!/usr/bin/env bash
+# Deploys MyRehab on the Hetzner host. Runs as root; the CI runner calls it
+# through a sudoers rule that allows this one file and nothing else.
+#
+#   myrehab-deploy backend  <env> <source-dir> <commit>    build the api image from a checkout, roll it out
+#   myrehab-deploy web      <env> <source-dir> <commit>    build the static web app, switch to it
+#   myrehab-deploy images   <env> <api-image> <mobile-image>  roll out images already on the host
+#   myrehab-deploy rollback <backend|web> <env>            return to the release before the last deploy
+#   myrehab-deploy status
+#
+# A backend rollout takes a pgBackRest backup first (the api migrates the schema
+# as it boots), waits for each container to report healthy, checks it through
+# nginx, and restores the previous images on any failure. A web rollout builds
+# into a new release directory and switches one symlink, so the old release is
+# served until the new one is complete.
+set -euo pipefail
+
+ROOT=/srv/myrehab
+INFRA=$ROOT/infra
+LOGFILE=$ROOT/status/deploys.log
+NODE_IMAGE=node:22-bookworm
+KEEP_WEB_RELEASES=5
+
+die() { echo "myrehab-deploy: $*" >&2; exit 1; }
+say() { echo "[$(date -u +%FT%TZ)] $*"; }
+record() { echo "$(date -u +%FT%TZ) $*" >> "$LOGFILE"; }
+
+hosts() {  # hosts <env> -> WEB_HOST API_HOST MOBILE_HOST API_BASE
+  case $1 in
+    prod)    WEB_HOST=uzcure.com;          API_HOST=api.uzcure.com;         MOBILE_HOST=mobile-api.uzcure.com ;;
+    staging) WEB_HOST=staging.uzcure.com;  API_HOST=api-staging.uzcure.com; MOBILE_HOST=mobile-api-staging.uzcure.com ;;
+    *) die "unknown environment: $1 (prod or staging)" ;;
+  esac
+  API_BASE=https://$API_HOST/api
+}
+
+# The edge answers on 127.0.0.1 with the real Host, so checks exercise nginx too.
+probe() { curl -sk --max-time 20 -o /dev/null -w '%{http_code}' --resolve "$1:443:127.0.0.1" "https://$1$2"; }
+
+compose() { local f=(-f "$INFRA/compose/app.yml") o; for o in "$INFRA"/compose/app."$1"-*.yml; do [[ -f $o ]] && f+=(-f "$o"); done; docker compose --env-file "$ROOT/env/$1/stack.env" "${f[@]}" "${@:2}"; }
+
+wait_healthy() {  # wait_healthy <container> <seconds>
+  local c=$1 limit=$2 s
+  for ((i = 0; i < limit; i += 5)); do
+    s=$(docker inspect -f '{{if .State.Health}}{{.State.Health.Status}}{{else}}{{.State.Status}}{{end}}' "$c" 2>/dev/null || echo missing)
+    [[ $s == healthy ]] && return 0
+    [[ $s == unhealthy || $s == exited || $s == dead ]] && break
+    sleep 5
+  done
+  say "$c is $s; last log lines:"; docker logs --tail 40 "$c" 2>&1 | sed 's/^/    /'
+  return 1
+}
+
+set_images() {  # set_images <env> <api> <mobile>
+  local f=$ROOT/env/$1/stack.env
+  sed -i -e "s|^API_IMAGE=.*|API_IMAGE=$2|" -e "s|^MOBILE_IMAGE=.*|MOBILE_IMAGE=$3|" "$f"
+}
+
+# A DEPLOY NEVER CUTS AN ADMITTED PLAN GENERATION (register RC-1, RC-027): every
+# start, recreate or rollback of the api goes through the one implementation in
+# stop-budget.sh (rsynced beside this script), which refuses a stop budget the
+# image's drain outlives and drains the replaced container with the full budget.
+source "$INFRA/deploy/stop-budget.sh"
+compose_stack() { compose "$env" "$@"; }  # the stack of the environment being deployed
+
+previous_api_image() { grep '^API_IMAGE=' "$ROOT/env/$1/stack.env" | cut -d= -f2; }
+
+# S1: A CONTAINER ENV WITHOUT ITS DEPLOYMENT CLASS IS NEVER ROLLED OUT. Staging
+# ran ENVIRONMENT=development with no DEPLOYMENT_CLASS, so every safety gate
+# took its development branch (unsigned draft policy, no preflight, localhost
+# CORS). Both env files the stack reads must declare the class of the host.
+check_deployment_class() {  # check_deployment_class <env>
+  local want f
+  case $1 in
+    prod) want=production ;;
+    staging) want=staging ;;
+    *) die "unknown environment $1" ;;
+  esac
+  for f in "$ROOT/env/$1/app.env" "$ROOT/env/$1/mobile.env"; do
+    [[ -f $f ]] || die "$f is missing"
+    grep -qx "DEPLOYMENT_CLASS=$want" "$f"       || die "$f does not declare DEPLOYMENT_CLASS=$want; a real deployment must (app/core/deployment_class.py). Nothing changed."
+    ! grep -qx "ENVIRONMENT=development" "$f"       || die "$f runs ENVIRONMENT=development on a real deployment. Nothing changed."
+  done
+}
+
+roll_out() {  # roll_out <env> <api-image> <mobile-image> <label> [<api image id>]
+  # With an image id (sha256:..., the content digest of the image built for this rollout),
+  # the rollout is accepted only if the running api container runs exactly that content:
+  # a tag can be rebuilt over, an image id cannot.
+  local env=$1 api=$2 mobile=$3 label=$4 api_id=${5:-} stack=$ROOT/env/$1/stack.env
+  hosts "$env"
+  check_deployment_class "$env"
+  docker image inspect "$api" "$mobile" >/dev/null 2>&1 || die "image missing on the host: $api / $mobile"
+  check_image_stop_budget api "$api"
+  cp -p "$stack" "$stack.prev"
+
+  if docker ps --format '{{.Names}}' | grep -qx "myrehab-$env-postgres-1"; then
+    say "backup before the rollout (the api migrates the schema at boot)"
+    /srv/myrehab/infra/backup/myrehab-backup "$env" diff >/dev/null || die "pre-deploy backup failed; nothing changed"
+  fi
+
+  # Check the existing catalogue using its matching schema before migration.
+  # The candidate is checked again after its migration and before acceptance.
+  # Selecting candidate ORM columns before migration rejects every additive schema change.
+  if [[ $env == staging ]]; then
+    if ! compose "$env" run --rm -T --no-deps --entrypoint python api -m app.scripts.check_canonical_registry_integrity --check-media; then
+      cp -p "$stack.prev" "$stack"
+      die "canonical registry integrity failed; existing containers unchanged"
+    fi
+  fi
+  set_images "$env" "$api" "$mobile"
+  local ok=1
+  say "starting api $api"
+  service_up api "$api" && wait_healthy "myrehab-$env-api-1" 900 || ok=0
+  if (( ok )); then
+    say "starting mobile $mobile"
+    compose "$env" up -d --no-deps mobile && wait_healthy "myrehab-$env-mobile-1" 300 || ok=0
+  fi
+  if (( ok )) && [[ -n $api_id ]]; then
+    running=$(docker inspect -f '{{.Image}}' "myrehab-$env-api-1" 2>/dev/null || true)
+    [[ $running == "$api_id" ]] || { say "api runs $running, not the built $api_id"; ok=0; }
+  fi
+  if (( ok )); then
+    [[ $(probe "$API_HOST" /health/live) == 200 ]] || { say "api not answering through nginx"; ok=0; }
+    [[ $(probe "$MOBILE_HOST" /health/live) == 200 ]] || { say "mobile not answering through nginx"; ok=0; }
+  fi
+
+  if (( ok )) && [[ $env == staging ]]; then
+    docker exec -i myrehab-staging-api-1 python -m app.scripts.check_canonical_registry_integrity || ok=0
+    docker exec -i myrehab-staging-mobile-1 python -m app.scripts.check_canonical_registry_integrity || ok=0
+  fi
+  if (( ! ok )); then
+    say "rolling back to the previous images"
+    cp -p "$stack.prev" "$stack"
+    service_up api "$(previous_api_image "$env")" || true
+    compose "$env" up -d --no-deps mobile || true
+    record "$env backend FAILED $label (rolled back)"
+    die "backend rollout failed; the previous release is running again"
+  fi
+  record "$env backend ok $label api=$api${api_id:+ content=$api_id} mobile=$mobile"
+  say "backend $env is running $label"
+}
+
+# The backend is built from exactly the commit it is labelled with, or not at all (the web
+# path already refuses a mismatched or dirty tree through build.json). Two source kinds:
+# a git checkout (HEAD must be the commit, nothing modified or untracked), or an assembly
+# from the engine's host-integration/assemble.sh (built from that host commit, and every
+# file still matching its ASSEMBLED_FILES.json attestation).
+verify_backend_source() {  # verify_backend_source <source-dir> <commit>
+  local src=$1 commit=$2 head dirty py out
+  py=$(command -v python3 || command -v python) || die "python3 is required to verify the backend source"
+  if [[ -e $src/.git ]]; then
+    head=$(git -C "$src" rev-parse --verify HEAD) || die "backend source HEAD is unavailable"
+    [[ $head == "$commit" ]] || die "backend source HEAD $head is not the requested $commit"
+    dirty=$(git -C "$src" status --porcelain --untracked-files=all) || die "cannot inspect the backend source"
+    [[ -z $dirty ]] || die "the backend source tree is dirty; it would ship labelled $commit"
+  elif [[ -f $src/ASSEMBLY.txt && -f $src/ASSEMBLED_FILES.json ]]; then
+    grep -qx "host_repo_commit=$commit" "$src/ASSEMBLY.txt"       || die "the assembly in $src was not built from host commit $commit"
+    "$py" -c 'import runpy, sys; runpy.run_path(sys.argv[1] + "/host-integration/final_manifest.py")["verify"](sys.argv[1])' "$src"       || die "the assembly in $src no longer matches its attested files"
+  else
+    die "backend source $src is neither a git checkout nor an attested assembly"
+  fi
+  # A lazy import of a missing module only fails when its code path runs, so refuse it here.
+  out=$("$py" "$INFRA/deploy/check-imports-resolve.py" "$src") || die "the source in $src imports modules it does not contain: ${out//$'\n'/; }"
+}
+
+# Only staging web deployments share this lock. The descriptor remains open
+# through build, switch, health check and cleanup (or explicit web rollback).
+lock_staging_web() {
+  [[ $1 == staging ]] || return 0
+  install -d -m 0755 "$ROOT/locks"
+  exec 9>"$ROOT/locks/staging-web-deploy.lock"
+  flock -x 9 || die "could not lock staging web deployment"
+}
+
+guard_staging_web_source() {
+  local env=$1 src=$2 requested=$3 live head dirty
+  [[ $env == staging ]] || return 0
+  head=$(git -C "$src" rev-parse --verify HEAD) || die "staging web source HEAD is unavailable"
+  [[ $head == "$requested" ]] || die "staging web source HEAD $head differs from requested $requested"
+  dirty=$(git -C "$src" status --porcelain --untracked-files=no) || die "cannot inspect staging web source"
+  [[ -z $dirty ]] || die "staging web source has tracked changes"
+  live=$(jq -er '.commit' "$ROOT/web/staging/current/build.json") || die "current staging web commit is unavailable"
+  [[ $live =~ ^[0-9a-f]{40}$ ]] || die "current staging web commit is invalid"
+  git -C "$src" cat-file -e "$live^{commit}" 2>/dev/null || die "current staging web commit $live is absent from source history"
+  git -C "$src" merge-base --is-ancestor "$live" "$requested" || die "staging web deployment $requested does not include current $live; use explicit rollback for an intentional reversal"
+}
+
+retain_staging_static() {
+  local base=$1 candidate=$2 retained
+  for retained in "$base"/releases/*; do
+    [[ -d $retained && $retained != "$candidate" ]] || continue
+    python3 "$INFRA/deploy/retain-web-static.py" "$retained" "$candidate" || return
+  done
+}
+
+case ${1:-} in
+  backend)
+    env=${2:?env} src=${3:?source dir} commit=${4:?commit}
+    [[ $commit =~ ^[0-9a-f]{40}$ ]] || die "commit must be a full 40-character sha"
+    [[ -f $src/Dockerfile ]] || die "no Dockerfile in $src"
+    hosts "$env"
+    # D1 guard: from P1-T13 on, generation needs the physician-signed policy.
+    if [[ $env == prod ]] && grep -rq "def require_generation_policy" "$src/app" 2>/dev/null \
+       && ! grep -q '^PLAN_V3_APPROVED_POLICY_HASH=.\+' "$ROOT/env/prod/app.env"; then
+      die "production has no signed clinical policy (D1); this backend would hold every plan generation. Configure PLAN_V3_POLICY_BUNDLE and PLAN_V3_APPROVED_POLICY_HASH first."
+    fi
+    verify_backend_source "$src" "$commit"
+    tag=myrehab-api:${commit:0:12}
+    say "building $tag"
+    docker build -q --build-arg GIT_COMMIT_SHA="$commit" -t "$tag" "$src" >/dev/null
+    # The content digest of what was just built: the tag only names where it was put.
+    id=$(docker image inspect --format '{{.Id}}' "$tag") || die "cannot read the built image id"
+    [[ $id =~ ^sha256:[0-9a-f]{64}$ ]] || die "the built image has no content digest: $id"
+    say "built $tag = $id"
+    roll_out "$env" "$tag" "$tag" "${commit:0:12}" "$id"
+    ;;
+
+  images)
+    env=${2:?env} api=${3:?api image} mobile=${4:?mobile image}
+    roll_out "$env" "$api" "$mobile" "images"
+    ;;
+
+  web)
+    env=${2:?env} src=${3:?source dir} commit=${4:?commit}
+    [[ $commit =~ ^[0-9a-f]{40}$ ]] || die "commit must be a full 40-character sha"
+    [[ -f $src/apps/web/package.json ]] || die "no apps/web in $src"
+    hosts "$env"
+    lock_staging_web "$env"
+    guard_staging_web_source "$env" "$src" "$commit"
+    id=${commit:0:12}
+    base=$ROOT/web/$env
+    if [[ $env == staging ]]; then
+      # Validate the original directory spelling before install/rsync can write.
+      python3 "$INFRA/deploy/retain-web-static.py" --validate-release "$base/releases" || die "invalid staging releases directory"
+      python3 "$INFRA/deploy/retain-web-static.py" --validate-release "$base/pending" || die "invalid staging pending directory"
+    fi
+    if [[ $env == staging && $(jq -r .commit "$base/current/build.json") == "$commit" ]]; then
+      [[ $(jq -r .dirty "$base/current/build.json") == false ]] || die "current staging artifact is dirty"
+      say "staging already serves $id; immutable release unchanged"
+      exit 0
+    fi
+    say "building the web app for $WEB_HOST (API $API_BASE)"
+    docker run --rm -v "$src:/src" -w /src/apps/web \
+      -e NEXT_DEPLOY_TARGET=static-export -e NEXT_PUBLIC_API_BASE_URL="$API_BASE" \
+      -e NEXT_TELEMETRY_DISABLED=1 "$NODE_IMAGE" \
+      bash -c 'git config --global --add safe.directory "*" && npm ci --no-audit --no-fund --loglevel=error && npm run build' \
+      || die "web build failed; nothing changed"
+    out=$src/apps/web/out
+    [[ -f $out/index.html && -f $out/build.json ]] || die "the build produced no static export at $out"
+    stamped=$(jq -r .commit "$out/build.json")
+    [[ $stamped == "$commit" ]] || die "build.json names $stamped, not $commit"
+    [[ $(jq -r .dirty "$out/build.json") == false ]] || die "the build tree was dirty"
+    target=$base/releases/$id
+    if [[ $env == staging ]]; then
+      [[ ! -e $target && ! -L $target ]] || die "refusing to overwrite a published staging release"
+      target=$base/pending/$id
+      [[ ! -L $base/pending && ! -L $target ]] || die "staging pending directory must not be a symlink"
+    fi
+    install -d -m 0755 "$target"
+    rsync -a --delete "$out/" "$target/"
+    if [[ $env == staging ]]; then
+      # Failed candidates stay outside the published immutable asset pool.
+      # Retain every published generation before making this candidate public.
+      retain_staging_static "$base" "$target"
+      mv -T "$target" "$base/releases/$id"
+    fi
+    prev=$(readlink "$base/current" 2>/dev/null || true)
+    ln -sfn "releases/$id" "$base/current.new" && mv -T "$base/current.new" "$base/current"
+    [[ -n $prev ]] && echo "$prev" > "$base/previous"
+    live=$(curl -sk --max-time 20 --resolve "$WEB_HOST:443:127.0.0.1" "https://$WEB_HOST/build.json" | jq -r .commit 2>/dev/null || true)
+    if [[ $live != "$commit" ]]; then
+      [[ -n $prev ]] && ln -sfn "$prev" "$base/current.new" && mv -T "$base/current.new" "$base/current"
+      record "$env web FAILED $id (switched back)"
+      die "the edge serves $live after the switch; switched back"
+    fi
+    # Keep the newest releases and whatever current and previous point at.
+    keep=$(printf '%s\n%s\n' "$(readlink "$base/current")" "$(cat "$base/previous" 2>/dev/null)" | sed 's|releases/||')
+    ls -1t "$base/releases" | tail -n +$((KEEP_WEB_RELEASES + 1)) | while read -r r; do
+      grep -qx "$r" <<<"$keep" || rm -rf "${base:?}/releases/$r"
+    done
+    record "$env web ok $id"
+    say "web $env is serving $id"
+    ;;
+
+  rollback)
+    what=${2:?backend or web} env=${3:?env}
+    hosts "$env"
+    case $what in
+      backend)
+        stack=$ROOT/env/$env/stack.env
+        [[ -f $stack.prev ]] || die "no previous backend release recorded"
+        cp -p "$stack" "$stack.rolledback"; cp -p "$stack.prev" "$stack"
+        service_up api "$(previous_api_image "$env")"
+        compose "$env" up -d --no-deps mobile
+        wait_healthy "myrehab-$env-api-1" 600 && wait_healthy "myrehab-$env-mobile-1" 300
+        record "$env backend rollback to $(grep ^API_IMAGE= "$stack")"
+        ;;
+      web)
+        lock_staging_web "$env"
+        base=$ROOT/web/$env
+        prev=$(cat "$base/previous" 2>/dev/null) || die "no previous web release recorded"
+        cur=$(readlink "$base/current")
+        if [[ $env == staging ]]; then
+          [[ $prev =~ ^releases/[0-9a-f]{12}$ && -d $base/$prev ]] || die "invalid previous staging release"
+          python3 "$INFRA/deploy/retain-web-static.py" --validate-release "$base/$prev" || die "invalid previous staging release path"
+          if [[ $prev == "$cur" ]]; then
+            say "staging already serves $prev; immutable release unchanged"
+            exit 0
+          fi
+          retain_staging_static "$base" "$base/$prev"
+        fi
+        ln -sfn "$prev" "$base/current.new" && mv -T "$base/current.new" "$base/current"
+        echo "$cur" > "$base/previous"
+        record "$env web rollback to $prev"
+        ;;
+      *) die "rollback backend|web <env>" ;;
+    esac
+    say "rolled back $what on $env"
+    ;;
+
+  status)
+    for env in prod staging; do
+      hosts "$env"
+      printf '%-8s api=%s mobile=%s web=%s  api:%s mobile:%s web:%s\n' "$env" \
+        "$(grep ^API_IMAGE= "$ROOT/env/$env/stack.env" | cut -d= -f2)" \
+        "$(grep ^MOBILE_IMAGE= "$ROOT/env/$env/stack.env" | cut -d= -f2)" \
+        "$(readlink "$ROOT/web/$env/current" | sed 's|releases/||')" \
+        "$(probe "$API_HOST" /health/live)" "$(probe "$MOBILE_HOST" /health/live)" "$(probe "$WEB_HOST" /)"
+    done
+    tail -n 5 "$LOGFILE" 2>/dev/null || true
+    ;;
+
+  *) sed -n '2,12p' "$0"; exit 2 ;;
+esac

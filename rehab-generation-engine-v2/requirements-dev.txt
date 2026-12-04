@@ -1,0 +1,17 @@
+# Test-only dependencies.
+#
+# These shipped inside the RUNTIME image because they were declared in
+# requirements.txt: a test runner in a clinical production container is
+# extra attack surface and extra image weight for no runtime benefit.
+# Verified before splitting: no module under app/ imports pytest or
+# hypothesis, and scripts/test_migrations.py (run by start.sh at boot)
+# imports only ast, sys and pathlib.
+#
+#   pip install -r requirements.txt -r requirements-dev.txt
+
+pytest==9.0.3
+pytest-socket==0.8.1
+pytest-asyncio==1.3.0
+hypothesis==6.167.1
+# compose and deploy YAML parsed by the stop-budget and drain tests
+PyYAML==6.0.2

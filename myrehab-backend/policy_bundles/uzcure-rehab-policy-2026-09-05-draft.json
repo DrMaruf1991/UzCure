@@ -1,0 +1,74 @@
+{
+  "policy_version": "uzcure-rehab-policy/2026-09-05-draft",
+  "effective_date": "2026-09-05",
+  "approved_by": "DRAFT for staging validation only - pending sign-off by Dr. Maruf Salokhiddinov (owner, physician); not for production until approved_by names the signer and the draft suffix is removed",
+  "schema_version": "rehab-policy-bundle/1.0.0",
+  "authorization_policy_refs": [
+    "docs/superpowers/specs/2026-09-12-rehab-generation-three-call-requirements.md"
+  ],
+  "_privacy_note": "QUASI_IDENTIFIER (age, sex, dates, weight) is admitted: it is clinical context rehabilitation cannot be planned without, and labelled direct identifiers are redacted server-side before dispatch (app.core.phi_deid). DIRECT_IDENTIFIER, PROHIBITED_FOR_PROVIDER and UNKNOWN_CLASSIFICATION still block. Staging job 760fbfd0 (2026-09-05) blocked on age classified QUASI_IDENTIFIER.",
+  "provider_privacy_policies": [
+    {
+      "provider": "openai",
+      "allowed_classifications": ["CLINICAL_REQUIRED", "CLINICAL_OPTIONAL", "QUASI_IDENTIFIER"],
+      "allow_direct_identifiers": false
+    }
+  ],
+  "field_classification_map": {
+    "case": "CLINICAL_REQUIRED",
+    "already_accepted_facts": "CLINICAL_REQUIRED",
+    "source_ids": "CLINICAL_OPTIONAL",
+    "target_language": "CLINICAL_OPTIONAL",
+    "registry_vocabulary": "CLINICAL_OPTIONAL",
+    "diagnosis": "CLINICAL_REQUIRED",
+    "medications": "CLINICAL_REQUIRED",
+    "allergies": "CLINICAL_REQUIRED",
+    "comorbidities": "CLINICAL_REQUIRED",
+    "laterality": "CLINICAL_REQUIRED",
+    "patient_name": "DIRECT_IDENTIFIER",
+    "name": "DIRECT_IDENTIFIER",
+    "phone": "DIRECT_IDENTIFIER",
+    "email": "DIRECT_IDENTIFIER",
+    "address": "DIRECT_IDENTIFIER",
+    "national_id": "DIRECT_IDENTIFIER",
+    "date_of_birth": "QUASI_IDENTIFIER"
+  },
+  "required_patient_facts": [],
+  "contradiction_policy": {
+    "laterality": "HOLD",
+    "medication": "HOLD",
+    "diagnosis": "HOLD",
+    "default": "HOLD"
+  },
+  "acute_danger_taxonomy": [],
+  "acute_disposition_rules": {
+    "UNKNOWN_RULE_ID": "HOLD",
+    "REQUIRED_FACT_MISSING": "HOLD",
+    "FACT_CONTRADICTION": "HOLD",
+    "EVIDENCE_NOT_VERIFIED": "PROCEED",
+    "REGISTRY_ID_INVALID": "HOLD",
+    "PRIVACY_FIELD_NOT_ALLOWED": "BLOCK"
+  },
+  "evidence_source_requirements": {
+    "note": "Consequential claims cite retrieved sources only; an id the server did not retrieve is withheld (server-enforced, candidate_pipeline._admit_statements / _verify)."
+  },
+  "population_applicability_requirements": {},
+  "retraction_freshness_requirements": {},
+  "exercise_registry_rules": {
+    "note": "The registry is the only hardcoded clinical source and a subset: a miss falls through to authored, verified content; registry ids must exist; media binds only to exact canonical media; video never drives selection."
+  },
+  "language_requirements": {
+    "supported": ["en", "ru", "uz", "uz-Cyrl"],
+    "note": "The plan is authored in the target language in Call 2 and its meaning verified in Call 3; no separate translation call."
+  },
+  "provenance_requirements": {
+    "channels": ["PATIENT_FACT", "REGISTRY", "GENERAL_EVIDENCE", "DERIVED_STRUCTURE"],
+    "note": "Every consequential statement carries a channel and an id the server can check for membership."
+  },
+  "doctor_edit_requirements": {
+    "note": "A doctor edit is attributed and re-signed; the approval signature covers subject, policy hash and artifact."
+  },
+  "delivery_signoff_requirements": {
+    "note": "Explicit doctor approval is mandatory before patient delivery; HOLD/BLOCK artifacts are never approvable."
+  }
+}

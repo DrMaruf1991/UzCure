@@ -1,0 +1,384 @@
+{
+  "plan_metadata": {
+    "patient_name": "",
+    "patient_id": "",
+    "diagnosis_short": "Ishemik kelib chiqishli, chap qorincha chiqarish fraksiyasi pasaygan surunkali yurak yetishmovchiligi, NYHA III; oldingi miokard infarktidan keyingi holat.",
+    "start_date": "2026-09-05",
+    "total_duration_weeks": 4,
+    "total_duration_days": 28,
+    "post_discharge_cap_weeks": 0,
+    "post_discharge_note": "Boshlanish sanasini shifokor tasdiqlaydi; reja faqat oldindan belgilangan tekshiruv mezonlari bajarilgandan keyin boshlanadi."
+  },
+  "verdict": "caution",
+  "decision": "caution",
+  "phases": [
+    {
+      "phase_number": 1,
+      "phase_name": "Nazorat ostida boshlang‘ich moslashuv",
+      "duration": "1–2-haftalar",
+      "duration_days": 14,
+      "goal": "Past yuklamali qisqa mashqlar orqali hansirashni boshqarish, kundalik harakatga xavfsiz qaytish va muvozanatni saqlash.",
+      "progression_criteria": "2-hafta yakunida mashqlar vaqtida ko‘krak og‘rig‘i, hushdan ketish, tinch holatdagi nafas qisishi yoki yangi tungi bo‘g‘ilish bo‘lmasa hamda shifokor klinik barqarorlikni tasdiqlasa, keyingi bosqichga o‘tiladi.",
+      "regression_criteria": "Oyoq shishi sezilarli kuchaysa, yotganda nafas qisishi paydo bo‘lsa, bosh aylanishi kuzatilsa yoki mashq vaqtida ko‘krak og‘rigi bo‘lsa, yuklamani oshirmang va shifokor baholaguncha shu bosqichda qoling.",
+      "exercises": [
+        {
+          "name": "Mikro-qisqa mashg‘ulotlar",
+          "sets": 6,
+          "reps": null,
+          "duration_minutes": 5,
+          "frequency": "har kuni",
+          "days_per_week": 7,
+          "notes": "Kun davomida 6 ta alohida 5 daqiqalik past–o‘rtacha yuklamali harakat bo‘lagi; jami 30 daqiqa. Uy ichida tekis yuzada sekin yurish tanlanadi.",
+          "instructions": "Kun davomida olti marta 5 daqiqadan sekin yuring. Har bir bo‘lakdan keyin o‘tirib dam oling va nafas tiklanishini kuting.",
+          "intensity": "past–o‘rtacha",
+          "hold_seconds": null,
+          "stop_if_pain_exceeds": null,
+          "rest_seconds": null,
+          "monitoring": "Hansirash, bosh aylanishi, ko‘krakdagi og‘riq va oyoq shishini kuzating.",
+          "progression": "Bu bosqichda davomiylikni mustaqil oshirmang; keyingi bosqichga o‘tish shifokor baholashidan keyin belgilanadi.",
+          "regression": "Hansirash yoki charchoq avvalgidan kuchaysa, mashg‘ulot bo‘laklarini to‘xtating va keyingi kun yuklamani oshirmang.",
+          "contraindications": "Yurak yetishmovchiligi kuchayishi belgilari, tinch holatdagi ko‘krak og‘rig‘i, hushdan ketish yoki yangi tungi bo‘g‘ilish bo‘lsa bajarilmaydi.",
+          "precautions": "Ko‘krak og‘rig‘i, bosh aylanishi, hushdan ketishga yaqin holat yoki tinch holatdagi nafas qisishi bo‘lsa, darhol to‘xtating.",
+          "exercise_id": "CR_AEROBIC_MICRO_BOUT_001"
+        },
+        {
+          "name": "Labni chimirib nafas chiqarish",
+          "sets": null,
+          "reps": 10,
+          "duration_minutes": null,
+          "frequency": "har kuni va hansirash paytida",
+          "days_per_week": 7,
+          "notes": "10 nafas sikli. Nafas qisishi paytida ham qo‘llanadi.",
+          "instructions": "Burun orqali 2 soniya davomida nafas oling. Lablaringizni chimirib, 4 soniya davomida sekin nafas chiqaring.",
+          "intensity": "juda past",
+          "assistance_level": "independent",
+          "hold_seconds": null,
+          "stop_if_pain_exceeds": null,
+          "rest_seconds": null,
+          "monitoring": "Bosh aylanishi yoki noqulaylik bo‘lsa to‘xtating.",
+          "progression": null,
+          "regression": "Noqulaylik bo‘lsa, nafasni majburlamasdan sekinroq bajaring.",
+          "precautions": "Nafasni majburan chuqurlashtirmang; bosh aylanishi boshlansa to‘xtating.",
+          "exercise_id": "CR_BREATH_PURSED_LIP_001"
+        },
+        {
+          "name": "Tana vaznini ko‘chirish",
+          "sets": 2,
+          "reps": 10,
+          "duration_minutes": null,
+          "frequency": "har kuni",
+          "days_per_week": 7,
+          "notes": "Yon tomonga, oldinga va orqaga harakatni bajaring.",
+          "instructions": "Mustahkam tayanch yonida tik turing. Tana vaznini sekin yon tomonga, oldinga va orqaga ko‘chiring; oyoqlaringizni yerdan uzmang.",
+          "intensity": "past",
+          "laterality": "bilateral",
+          "assistance_level": "independent",
+          "hold_seconds": null,
+          "stop_if_pain_exceeds": null,
+          "rest_seconds": null,
+          "monitoring": "Muvozanat yo‘qolishi yoki bosh aylanishini kuzating.",
+          "progression": null,
+          "regression": "Muvozanat qiyinlashsa, tayanchni ikki qo‘l bilan ushlang yoki mashqni to‘xtating.",
+          "precautions": "Faqat mustahkam tayanch yonida bajaring. Muvozanat yo‘qolsa yoki bosh aylansa, darhol to‘xtating.",
+          "exercise_id": "CR_BAL_WEIGHT_SHIFT_001"
+        }
+      ]
+    },
+    {
+      "phase_number": 2,
+      "phase_name": "Nazoratli aerob va funksional mashqlar",
+      "duration": "3–4-haftalar",
+      "duration_days": 14,
+      "goal": "Nazoratli aerob mashq va funksional turib-o‘tirish orqali yurish hamda kundalik faoliyatga chidamlilikni yaxshilash.",
+      "entry_criteria": "1-bosqich yakunida ko‘krak og‘rig‘i, hushdan ketish, tinch holatdagi nafas qisishi yoki yangi tungi bo‘g‘ilishsiz mashqlarni bajara olish va shifokor tomonidan klinik barqarorlik tasdiqlanishi.",
+      "progression_criteria": "4-hafta yakunida qayta baholash o‘tkaziladi. Keyingi yuklama faqat shifokor funksional natijalar, suyuqlik holati, ortostatik alomatlar va qand nazoratini ko‘rib chiqqandan keyin belgilanadi.",
+      "regression_criteria": "Mashqdan keyin hansirash, bosh aylanishi, oyoq shishi yoki kundalik faoliyatdagi charchoq kuchaysa, aerob mashqni to‘xtating va oldingi bosqichga qayting.",
+      "exercises": [
+        {
+          "name": "Yarim yotgan stepper",
+          "sets": null,
+          "reps": null,
+          "duration_minutes": 15,
+          "frequency": "haftasiga 3 marta",
+          "days_per_week": 3,
+          "notes": "Reabilitatsiya markazidagi yarim yotgan stepperda past–o‘rtacha yuklama bilan bajariladi.",
+          "instructions": "Yarim yotgan holatda oyoqlarni silliq va bir maromda harakatlantiring. Mashq tugagach, birdan to‘xtamasdan sekin dam oling.",
+          "intensity": "past–o‘rtacha",
+          "laterality": "bilateral",
+          "assistance_level": "supervised",
+          "hold_seconds": null,
+          "stop_if_pain_exceeds": null,
+          "rest_seconds": null,
+          "monitoring": "Hansirash, bosh aylanishi, ko‘krakdagi og‘riq va oyoq shishini kuzating.",
+          "progression": "Davomiylik va qarshilik faqat 4-haftadagi qayta baholashdan keyin o‘zgartiriladi.",
+          "regression": "Noqulay alomat paydo bo‘lsa mashqni to‘xtating; keyingi mashg‘ulotda yuklamani oshirmang.",
+          "contraindications": "Yurak yetishmovchiligi kuchayishi, tinch holatdagi ko‘krak og‘rig‘i, hushdan ketish yoki yangi tungi bo‘g‘ilish bo‘lsa bajarilmaydi.",
+          "precautions": "Ko‘krak og‘rig‘i, bosh aylanishi, hushdan ketishga yaqin holat yoki tinch holatdagi nafas qisishi bo‘lsa darhol to‘xtating.",
+          "exercise_id": "CR_AEROBIC_STEPPER_001"
+        },
+        {
+          "name": "Muvozanat ushlash bilan stuldan turish",
+          "sets": 2,
+          "reps": 10,
+          "duration_minutes": null,
+          "frequency": "har kuni",
+          "days_per_week": 7,
+          "notes": "Har tik turgandan keyin muvozanatni 5 soniya ushlang.",
+          "instructions": "Barqaror stuldan sekin turing va tik holatda 5 soniya muvozanatni saqlang. Zarur bo‘lsa qo‘llaringizdan foydalaning va keyin nazorat bilan o‘tiring.",
+          "intensity": "past",
+          "laterality": "bilateral",
+          "assistance_level": "independent",
+          "hold_seconds": 5,
+          "stop_if_pain_exceeds": null,
+          "rest_seconds": null,
+          "monitoring": "Bosh aylanishi, hansirash va muvozanat yo‘qolishini kuzating.",
+          "progression": null,
+          "regression": "Bosh aylanishi yoki muvozanat buzilishi bo‘lsa, qo‘llar bilan yordam oling yoki mashqni to‘xtating.",
+          "precautions": "Stul sirpanmasin. Muvozanat yo‘qolsa yoki bosh aylansa, darhol o‘tiring va mashqni to‘xtating.",
+          "exercise_id": "CR_BAL_SIT_STAND_HOLD_001"
+        },
+        {
+          "name": "Tiklanish nafas mashqi",
+          "sets": null,
+          "reps": null,
+          "duration_minutes": 3,
+          "frequency": "har bir aerob mashqdan keyin",
+          "days_per_week": 3,
+          "notes": "Aerob mashqdan keyin nafas va yurak urishi tinchlanguncha bajariladi.",
+          "instructions": "Qulay o‘tirib, burun orqali sekin nafas oling va labni chimirib uzoqroq nafas chiqaring. Nafasni ushlab turmang.",
+          "intensity": "juda past",
+          "assistance_level": "independent",
+          "hold_seconds": null,
+          "stop_if_pain_exceeds": null,
+          "rest_seconds": null,
+          "monitoring": "Nafas tiklanishini va bosh aylanishi yo‘qligini kuzating.",
+          "progression": null,
+          "regression": null,
+          "precautions": "Bosh aylanishi yoki ko‘krak og‘rig‘i bo‘lsa to‘xtating.",
+          "exercise_id": "CR_BREATH_RECOVERY_001"
+        }
+      ]
+    }
+  ],
+  "medication_schedule": [
+    {
+      "time": "Ertalab va kechqurun",
+      "medication": "sakubitril/valsartan",
+      "dose": "49/51 mg",
+      "instructions": "Og‘iz orqali qabul qilinadi.",
+      "duration": "Davomiyligi qaydda ko‘rsatilmagan.",
+      "frequency": "kuniga ikki mahal",
+      "dose_times": [],
+      "notes": ""
+    },
+    {
+      "time": "Ertalab",
+      "medication": "bisoprolol",
+      "dose": "2,5 mg",
+      "instructions": "Og‘iz orqali qabul qilinadi.",
+      "duration": "Davomiyligi qaydda ko‘rsatilmagan.",
+      "frequency": "kuniga bir mahal",
+      "dose_times": [],
+      "notes": ""
+    },
+    {
+      "time": "Ertalab",
+      "medication": "spironolakton",
+      "dose": "12,5 mg",
+      "instructions": "Og‘iz orqali qabul qilinadi.",
+      "duration": "Davomiyligi qaydda ko‘rsatilmagan.",
+      "frequency": "kuniga bir mahal",
+      "dose_times": [],
+      "notes": ""
+    },
+    {
+      "time": "Ertalab",
+      "medication": "empagliflozin",
+      "dose": "10 mg",
+      "instructions": "Og‘iz orqali qabul qilinadi.",
+      "duration": "Davomiyligi qaydda ko‘rsatilmagan.",
+      "frequency": "kuniga bir mahal",
+      "dose_times": [],
+      "notes": ""
+    },
+    {
+      "time": "Ertalab",
+      "medication": "furosemid",
+      "dose": "40 mg",
+      "instructions": "Og‘iz orqali qabul qilinadi.",
+      "duration": "Davomiyligi qaydda ko‘rsatilmagan.",
+      "frequency": "kuniga bir mahal",
+      "dose_times": [],
+      "notes": ""
+    },
+    {
+      "time": "Vaqti qaydda ko‘rsatilmagan",
+      "medication": "asetilsalitsil kislota",
+      "dose": "81 mg",
+      "instructions": "Qabul qilish yo‘li qaydda ko‘rsatilmagan.",
+      "duration": "Davomiyligi qaydda ko‘rsatilmagan.",
+      "frequency": "kuniga bir mahal",
+      "dose_times": [],
+      "notes": ""
+    },
+    {
+      "time": "Vaqti qaydda ko‘rsatilmagan",
+      "medication": "klopidogrel",
+      "dose": "75 mg",
+      "instructions": "Qabul qilish yo‘li qaydda ko‘rsatilmagan.",
+      "duration": "Davomiyligi qaydda ko‘rsatilmagan.",
+      "frequency": "kuniga bir mahal",
+      "dose_times": [],
+      "notes": ""
+    },
+    {
+      "time": "Kechqurun",
+      "medication": "atorvastatin",
+      "dose": "80 mg",
+      "instructions": "Qabul qilish yo‘li qaydda ko‘rsatilmagan.",
+      "duration": "Davomiyligi qaydda ko‘rsatilmagan.",
+      "frequency": "kuniga bir mahal",
+      "dose_times": [],
+      "notes": ""
+    },
+    {
+      "time": "Vaqti qaydda ko‘rsatilmagan",
+      "medication": "ezetimib",
+      "dose": "10 mg",
+      "instructions": "Qabul qilish yo‘li qaydda ko‘rsatilmagan.",
+      "duration": "Davomiyligi qaydda ko‘rsatilmagan.",
+      "frequency": "kuniga bir mahal",
+      "dose_times": [],
+      "notes": ""
+    },
+    {
+      "time": "Ertalab",
+      "medication": "pantoprazol",
+      "dose": "20 mg",
+      "instructions": "Qabul qilish yo‘li qaydda ko‘rsatilmagan.",
+      "duration": "Davomiyligi qaydda ko‘rsatilmagan.",
+      "frequency": "kuniga bir mahal",
+      "dose_times": [],
+      "notes": ""
+    },
+    {
+      "time": "Ertalab va kechqurun ovqat bilan",
+      "medication": "metformin",
+      "dose": "500 mg",
+      "instructions": "Og‘iz orqali ovqat bilan qabul qilinadi.",
+      "duration": "Davomiyligi qaydda ko‘rsatilmagan.",
+      "frequency": "kuniga ikki mahal",
+      "dose_times": [],
+      "notes": ""
+    },
+    {
+      "time": "22:00",
+      "medication": "insulin glargin",
+      "dose": "16 birlik",
+      "instructions": "Teri ostiga yuboriladi.",
+      "duration": "Davomiyligi qaydda ko‘rsatilmagan.",
+      "frequency": "har kuni",
+      "dose_times": [
+        "22:00"
+      ],
+      "notes": ""
+    }
+  ],
+  "drug_interactions": [],
+  "diet_plan": {
+    "tailored_for": [],
+    "recommended_foods": [],
+    "foods_to_avoid": [],
+    "supplements": [],
+    "additional_recommendations": []
+  },
+  "safety_alerts": [
+    {
+      "alert": "Suyuqlik to‘planishi va yurak yetishmovchiligi kuchayishi xavfi",
+      "detail": "Olti hafta oldin vazn 4 kg oshishi, oyoq shishi va yotganda nafas qisishi sababli shifoxonaga yotqizilgan. Hozir ham kechga borib oyoq panjalari atrofida yengil shish bor."
+    },
+    {
+      "alert": "Ortostatik alomat va bradikardiya xavfi",
+      "detail": "O‘tirgandagi arterial bosim 110/68 mm simob ustuni, tik turgandan 3 daqiqa keyin 98/62 mm simob ustuni bo‘lgan. Ilgari bisoprolol 5 mg fonida yurak urishi 48 martagacha tushib, bosh aylanishi kuzatilgan."
+    },
+    {
+      "alert": "Gipoglikemiya xavfi",
+      "detail": "Insulin glargin qabul qiladi; bir oy oldin kechki ovqatni yemagan kuni glyukoza 3,6 mmol/L bo‘lgan."
+    },
+    {
+      "alert": "Yiqilish va oyoqni shikastlash xavfi",
+      "detail": "Distal diabetik polineyropatiya va oyoq kaftlarida vibratsion sezgi pasayishi bor. Faol yara, nekroz va Charcot deformatsiyasi qayd etilmagan."
+    },
+    {
+      "alert": "Dori qabulini chalkashtirish xavfi",
+      "detail": "Ertalabgi va kechki dorilarni ba’zan chalkashtiradi; dorilarni qizi haftalik qutiga joylaydi."
+    }
+  ],
+  "pre_clearance_criteria": [
+    "Shifokor mashq boshlanishidan oldin yurak yetishmovchiligi klinik jihatdan kuchaymaganini, jumladan tinch holatdagi nafas qisishi va yangi tungi bo‘g‘ilish yo‘qligini tasdiqlashi kerak.",
+    "Tik turgandagi qon bosimi pasayishi bilan bog‘liq bosh aylanishi yoki hushdan ketishga yaqin alomatlar bor-yo‘qligi aniqlanishi kerak.",
+    "Insulin glargin qabul qilishi va avvalgi 3,6 mmol/L glyukoza epizodi hisobga olinib, mashq kunlari uchun individual glyukoza boshqaruvi rejasi belgilanishi kerak.",
+    "Bemor va parvarishlovchi bilan amaldagi dori ro‘yxati, ertalabki-kechki qabul va oxirgi dozalar qayta tekshirilishi kerak."
+  ],
+  "emergency_stop_criteria": [
+    "Mashq paytida yoki undan keyin ko‘krak og‘rig‘i paydo bo‘lsa.",
+    "Hushdan ketish, hushdan ketishga yaqin holat yoki davomli bosh aylanishi yuz bersa.",
+    "Tinch holatdagi nafas qisishi yoki yangi tungi bo‘g‘ilish paydo bo‘lsa.",
+    "Oyoq shishi keskin kuchaysa yoki yotganda nafas qisishi paydo bo‘lsa.",
+    "Gipoglikemiya alomatlari yoki hush buzilishi yuz bersa."
+  ],
+  "emergency_action": "Har qanday to‘xtatish mezoni yuz bersa, mashqni darhol to‘xtating va o‘tiring yoki yoting. Ko‘krak og‘rig‘i, hushdan ketish, hush buzilishi yoki tinch holatdagi nafas qisishida zudlik bilan tez tibbiy yordamga murojaat qiling. Shish yoki yotganda nafas qisishi kuchaysa, mashqni qayta boshlamang va shu kunning o‘zida davolovchi shifokor bilan bog‘laning.",
+  "actions": {
+    "approve_button": "Shifokor tasdiqlashi",
+    "edit_button": "Rejani tahrirlash",
+    "reject_button": "Rejani rad etish"
+  },
+  "reassessment": [
+    "2-hafta va 4-hafta yakunida hansirash, charchoq, oyoq shishi, yotganda nafas qisishi hamda ortostatik alomatlarni qayta baholang.",
+    "4-haftada 6-minute walk test natijasini boshlang‘ich 208 metr ko‘rsatkich bilan solishtiring; to‘xtashlar soni, hansirash va oyoq holsizligini qayd eting.",
+    "O‘tirgan va tik turgan arterial bosimni, yurak urishini, tana vaznini hamda oyoq shishini qayd eting.",
+    "Glyukoza bilan bog‘liq alomatlar, dorilarni to‘g‘ri qabul qilish va qizining dori qutisini to‘ldirish tartibini tekshiring.",
+    "Oyoqlarni faol yara, nekroz yoki yangi shikastlanish belgilari bo‘yicha ko‘zdan kechiring."
+  ],
+  "untranslated_terms": [
+    "NYHA",
+    "sakubitril/valsartan",
+    "bisoprolol",
+    "spironolakton",
+    "empagliflozin",
+    "furosemid",
+    "asetilsalitsil kislota",
+    "klopidogrel",
+    "atorvastatin",
+    "ezetimib",
+    "pantoprazol",
+    "metformin",
+    "insulin glargin",
+    "6-minute walk test"
+  ],
+  "uncertainty": [
+    "Reabilitatsiyani boshlash uchun shifokorning alohida jismoniy yuklama cheklovlari yoki rasmiy ruxsati qaydda ko‘rsatilmagan.",
+    "Joriy dori qabuliga rioya qilish darajasi va oxirgi qabul qilingan dozalar vaqti ko‘rsatilmagan.",
+    "Tik turgandagi qon bosimi pasayishiga bog‘liq alomatlar bor-yo‘qligi aniqlanmagan.",
+    "Joriy ko‘rikning aniq kalendar sanasi qaydda yo‘q.",
+    "Mashq bilan bog‘liq glyukoza nazoratining individual tartibi ko‘rsatilmagan; u shifokor tomonidan belgilanishi kerak."
+  ],
+  "omitted_sections": [
+    {
+      "section": "Ovqatlanish va qo‘shimchalar",
+      "reason": "Individual ovqatlanish baholashi, buyrak va yurak holatiga mos ovqatlanish ko‘rsatmasi hamda qo‘shimcha qabul qilishga asos bo‘ladigan ma’lumot berilmagan."
+    },
+    {
+      "section": "Qarshilik mashqlari",
+      "reason": "Qarshilik mashqlari uchun bemorga mos boshlang‘ich yuklama, jihoz va sonli dozalash ko‘rsatkichi berilmagan."
+    },
+    {
+      "section": "Yuqori intensiv intervalli mashqlar",
+      "reason": "Hozirgi NYHA III yurak yetishmovchiligi, yaqindagi shifoxonaga yotish va ortostatik bosim pasayishi fonida bu reja uchun mos emas."
+    },
+    {
+      "section": "Dori o‘zaro ta’sirlari",
+      "reason": "Berilgan ma’lumotlarda mazkur bemor uchun dori o‘zaro ta’siriga oid aniq klinik ko‘rsatma berilmagan."
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+meta {
+  name: Get Audit Logs
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/audit/logs
+  body: none
+  auth: bearer
+}
+
+params:query {
+  ~page: 1
+  ~limit: 100
+  ~patient_id: 1
+  ~doctor_id: 1
+  ~action_type: <string>
+  ~status: <string>
+  ~requires_review: False
+  ~date_from: 2026-09-05T09:00:00Z
+  ~date_to: 2026-09-05T09:00:00Z
+}
+
+auth:bearer {
+  token: {{doctorAccessToken}}
+}
+
+docs {
+  # Get Audit Logs
+
+  `GET /api/audit/logs`
+
+  Get audit logs with optional filters.
+
+  Doctors are scoped to their own audit actions (`doctor_id == current_user.id`);
+  admins see all clinic activity. Date range (`date_from` / `date_to`) trims the
+  `timestamp` window — both are inclusive and timezone-aware.
+
+  | | |
+  |---|---|
+  | App | `doctor` |
+  | Role required | `doctor` |
+  | Auth | Bearer `{{doctorAccessToken}}` |
+  | Route group | `doctor_read` |
+  | Rollout | `shadow` - reviewed and mounted; the client may build against it. |
+
+  **Retry (safe_client_retry).** Safe to retry on timeout or 5xx with exponential backoff. Nothing changes server-side.
+
+  ## Responses
+  - `200` Successful Response
+  - `422` Validation Error
+
+}

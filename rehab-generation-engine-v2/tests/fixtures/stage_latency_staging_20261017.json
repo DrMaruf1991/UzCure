@@ -1,0 +1,67 @@
+{
+ "source": "staging api-staging.uzcure.com plan_generation_calls, engine 8a6b5e84, 2026-10-17 11:35 UTC (jobs 270c0634, f9416806, set-2 ru/uz-Cyrl, author effort low) and the ASSESS replay of ledger row 1843 at medium/high (artifacts/claude-four-cases-c22, scratchpad assess_effort_probe.py)",
+ "contract": "four-language AUTHOR wire, ASSESS schema-guided on claude-sonnet-5-5, AUTHOR on claude-opus-5-5 at effort low",
+ "calls": [
+  {
+   "job": "270c0634",
+   "stage": "assess_patient_context",
+   "outcome": "completed",
+   "effort": "low",
+   "latency_s": 22.305
+  },
+  {
+   "job": "bfeaf29f",
+   "stage": "assess_patient_context",
+   "outcome": "completed",
+   "effort": "low",
+   "latency_s": 23.47
+  },
+  {
+   "job": "5aa1d9d1",
+   "stage": "assess_patient_context",
+   "outcome": "completed",
+   "effort": "low",
+   "latency_s": 29.609
+  },
+  {
+   "job": "f9416806",
+   "stage": "assess_patient_context",
+   "outcome": "completed",
+   "effort": "low",
+   "latency_s": 15.818
+  },
+  {
+   "job": "replay-1843",
+   "stage": "assess_patient_context",
+   "outcome": "completed",
+   "effort": "medium",
+   "latency_s": 93.0
+  },
+  {
+   "job": "replay-1843",
+   "stage": "assess_patient_context",
+   "outcome": "completed",
+   "effort": "high",
+   "latency_s": 179.7
+  },
+  {
+   "job": "270c0634",
+   "stage": "author_grounded_rehabilitation_plan",
+   "outcome": "completed",
+   "effort": "low",
+   "latency_s": 140.443
+  },
+  {
+   "job": "f9416806",
+   "stage": "author_grounded_rehabilitation_plan",
+   "outcome": "completed",
+   "effort": "low",
+   "latency_s": 124.009
+  }
+ ],
+ "evidence_retrieval_max_s": 18.0,
+ "served_effort": {
+  "assess_patient_context": "medium",
+  "author_grounded_rehabilitation_plan": "low"
+ }
+}

@@ -1,0 +1,105 @@
+diff --git a/tests/unit/test_awaited_database_work_stays_off_the_event_loop.py b/tests/unit/test_awaited_database_work_stays_off_the_event_loop.py
+index 5a53ff1..db6d34c 100644
+--- a/tests/unit/test_awaited_database_work_stays_off_the_event_loop.py
++++ b/tests/unit/test_awaited_database_work_stays_off_the_event_loop.py
+@@ -540,7 +540,8 @@ async def test_pubmed_search_given_a_session_queries_it_off_the_loop(monkeypatch
+ 
+     with SessionLocal() as db, _sql_on_the_event_loop() as on_loop:
+         articles, _ = await pubmed_service.PubMedService(db).search(
+-            condition="knee osteoarthritis", icd10_code="M17.0"
++            # The ICD-10 -> MeSH branch is gone from the engine (E2-3); the retraction filter remains.
++            condition="knee osteoarthritis"
+         )
+ 
+     assert [a.pmid for a in articles] == [_PMID], "the search pipeline must run end to end"
+diff --git a/tests/unit/test_no_paid_dispatch_without_a_ledger.py b/tests/unit/test_no_paid_dispatch_without_a_ledger.py
+index 9dfdef7..48af50f 100644
+--- a/tests/unit/test_no_paid_dispatch_without_a_ledger.py
++++ b/tests/unit/test_no_paid_dispatch_without_a_ledger.py
+@@ -40,7 +40,10 @@ from sqlalchemy.orm import sessionmaker
+ from sqlalchemy.pool import StaticPool
+ 
+ from app.features.plan_generation.application import call_ledger, spend_ledger
+-from app.features.plan_generation.application.dispatch_budget import PhysicalCallCapReached
++from app.features.plan_generation.application.dispatch_budget import (
++    MAX_PHYSICAL_CALLS_PER_JOB,
++    PhysicalCallCapReached,
++)
+ from app.features.plan_generation.application.ports import LLMRequest, LLMResponse
+ from app.features.plan_generation.application.spend_ledger import SpendTrackingLLMProvider
+ from app.features.plan_generation.infrastructure.call_recorder import RecordingLLMProvider
+@@ -442,7 +445,7 @@ def test_reopening_an_evaluation_run_does_not_reset_its_spent_budget(ledger_db):
+     ],
+ )
+ def test_an_evaluation_cannot_open_an_uncapped_or_unattributable_ledger(run_id, cap):
+-    """The cap is a job's (1..6). The run id must fit the ledger's job_id column
++    """The cap is a job's (1..MAX_PHYSICAL_CALLS_PER_JOB). The run id must fit the ledger's job_id column
+     with its prefix and carry nothing that could not be read back as the run."""
+     with pytest.raises(ValueError):
+         call_ledger.begin_evaluation(run_id, cap=cap)
+@@ -533,7 +536,8 @@ def test_the_cost_alert_counts_job_and_evaluation_spend_once_each(ledger_db):
+     _job_spend_as_the_worker_leaves_it(ledger_db)
+     _other_subsystem_spend(ledger_db)
+     provider = _recorded_leaf(_PaidLeaf(cost=0.25))
+-    call_ledger.begin_evaluation("alert-run", cap=6)
++    # A job's whole cap: five requests since the engine's logical-call contract (1cec938).
++    call_ledger.begin_evaluation("alert-run", cap=MAX_PHYSICAL_CALLS_PER_JOB)
+     asyncio.run(provider.call_with_tool(_request()))
+     asyncio.run(provider.call_with_tool(_request(AUTHOR)))
+ 
+@@ -587,7 +591,7 @@ def test_an_over_budget_alert_names_the_evaluation_spend(ledger_db, monkeypatch,
+     monkeypatch.setattr(cost_alert_job, "SessionLocal", ledger_db)
+     monkeypatch.setattr(config.settings, "DAILY_COST_BUDGET_USD", 0.10, raising=False)
+     provider = _recorded_leaf(_PaidLeaf(cost=0.25))
+-    call_ledger.begin_evaluation("over-budget-run", cap=6)
++    call_ledger.begin_evaluation("over-budget-run", cap=MAX_PHYSICAL_CALLS_PER_JOB)
+     asyncio.run(provider.call_with_tool(_request()))
+     asyncio.run(provider.call_with_tool(_request(AUTHOR)))
+ 
+diff --git a/tests/unit/test_rate_limiter_condition.py b/tests/unit/test_rate_limiter_condition.py
+index f3ff102..17a004b 100644
+--- a/tests/unit/test_rate_limiter_condition.py
++++ b/tests/unit/test_rate_limiter_condition.py
+@@ -117,12 +117,9 @@ def test_no_split_brain_when_both_limiters_agree(monkeypatch):
+ 
+     monkeypatch.setattr(rm._manager, "_mode", "redis", raising=False)
+     monkeypatch.setattr(rm, "_rate_limit_disabled", lambda: False, raising=False)
+-    monkeypatch.setattr(
+-        "app.core.rate_limit.rate_limit_storage_uri", lambda: "redis://c:6379/0", raising=False
+-    )
+-    monkeypatch.setattr(
+-        "app.core.rate_limit.rate_limit_enforcement_scope", lambda: "shared", raising=False
+-    )
++    # The shared store is stubbed: probing it resolved the host "c" over the network (the offline
++    # test guard refuses any external lookup).
++    _stub_backend(monkeypatch, uri="redis://c:6379/0", scope="shared")
+ 
+     cond = rm.rate_limiter_condition()
+ 
+diff --git a/tests/unit/test_the_scheduler_has_its_own_pool.py b/tests/unit/test_the_scheduler_has_its_own_pool.py
+index fab20b1..7b56521 100644
+--- a/tests/unit/test_the_scheduler_has_its_own_pool.py
++++ b/tests/unit/test_the_scheduler_has_its_own_pool.py
+@@ -159,7 +159,8 @@ def test_strict_rls_bypasses_scheduler_sessions_and_fails_web_ones_closed(
+     nothing, so the policy denies, in the scheduler's context too."""
+     from app.db import rls_session as rls
+ 
+-    monkeypatch.setattr(rls, "_strict_enabled", lambda: True)
++    # The engine's rls_session no longer asks whether the policy is strict (DA-5): every session
++    # states what it is, always, so the strict case needs no switch.
+     scheduler, web = database.scheduler_engine(), database.app_engine
+     bypass = f"SET LOCAL {rls.RLS_BYPASS_SETTING} = 'on'"
+     cases = {
+diff --git a/tests/unit/test_no_paid_sdk_call_bypasses_the_ledger.py b/tests/unit/test_no_paid_sdk_call_bypasses_the_ledger.py
+--- a/tests/unit/test_no_paid_sdk_call_bypasses_the_ledger.py
++++ b/tests/unit/test_no_paid_sdk_call_bypasses_the_ledger.py
+@@ -32,6 +32,9 @@ _LEDGER_WRAPPERS = {"_ledgered", "_ledgered_embedding", "ledger_call"}
+ # embedding_provider.RecordingEmbeddingProvider).
+ _ENGINE_LEAF_ADAPTERS = {
+     "features/plan_generation/infrastructure/openai_provider.py",
++    # The tier-aware Claude adapter (owner decision 2026-10-12), built only by
++    # llm_factory._PROVIDER_BUILDERS and wrapped by _accounted_leaf like OpenAI.
++    "features/plan_generation/infrastructure/anthropic_provider.py",
+     "features/plan_generation/infrastructure/embedding_provider.py",
+ }
+ _CLIENTS = {"AsyncOpenAI", "OpenAI", "AsyncAnthropic", "Anthropic"}

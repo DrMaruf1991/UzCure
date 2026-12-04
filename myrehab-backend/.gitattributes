@@ -1,0 +1,24 @@
+﻿* text=auto
+*.py text eol=lf
+*.sh text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+Bruno/** text eol=lf
+*.ps1 text eol=crlf
+*.png binary
+*.jpg binary
+*.ico binary
+*.zip binary
+# These hashes are pinned over CRLF bytes (check_canonical_registry_integrity.py, migration v1139).
+data/registry-import/exercise_registry_v5_2461.csv text eol=crlf
+data/registry-import/exercise_video_manifest.csv text eol=crlf
+alembic/data/registry_instructions_v1139.json text eol=crlf
+alembic/data/registry_instructions_v1140.json text eol=lf
+alembic/data/registry_instructions_v1141.json text eol=lf
+alembic/data/registry_instruction_repairs_v1142.json text eol=lf
+alembic/data/registry_exercise_text_v1143.json text eol=lf
+alembic/data/registry_text_v1142.json text eol=lf
+data/registry-import/exercise_video_unrecovered.csv text eol=crlf
+# The runtime enrichment loader verifies these exact Git blob bytes.
+ops/releases/backend-overlay/data/registry-import/registry_source_enrichment_v1.json text eol=lf
+ops/releases/backend-overlay/alembic/frozen/registry_source_enrichment_v1_20261129.json text eol=lf

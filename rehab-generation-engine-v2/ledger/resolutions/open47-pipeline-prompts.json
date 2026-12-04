@@ -1,0 +1,104 @@
+{
+ "resolutions": [
+  {
+   "ids": ["OM-54", "L-10", "R1-02"],
+   "status": "ELIMINATED",
+   "root": "application/candidate_pipeline.py:1839-1848 (at 65b73a6): an author `evidence_unavailable` verdict over a NON-EMPTY pack took FailureKind.EVIDENCE_UNAVAILABLE -> doctor_draft cause GENERATION_DRAFT_EVIDENCE_UNAVAILABLE, whose 4-language sentence says 'No published source passed retrieval and relevance screening' while sources had passed (evidence_pack_size > 0); the comment 'stays retryable' was false under NEVER-FAIL (DOCTOR_DRAFT, no retry). The stop after 2 paid calls is correct (an abstaining plan has no claim to verify) and the job is delivered as a draft, never failed. Fix: over a non-empty pack the verdict is AUTHOR_ABSTAINED (the author's clinical question, its reason shown as the subject); doctor_draft._verdict keeps the author's verdict. The empty-pack case keeps EVIDENCE_NOT_FOUND. The CONTRACT_CHANGED reuse half of L-10/R1-02 is ELIMINATED under OM-5 (jobs-recovery 26433fa).",
+   "fix_commit": "3530ca4",
+   "test": "tests/unit/test_an_author_abstaining_over_supplied_evidence.py; tests/unit/test_a_hold_is_only_a_clinical_question.py::test_an_author_that_found_no_usable_evidence_is_delivered_as_a_doctor_draft; tests/unit/test_candidate_evidence_failure_kind.py",
+   "fail_before": "65b73a6: 1 failed, 2 passed ([evidence_unavailable]: disposition TECHNICAL_FAILURE, cause EVIDENCE_UNAVAILABLE); mutation revert candidate_pipeline hunk: 1 failed ('TECHNICAL_FAILURE' == 'HOLD'); mutation revert doctor_draft._verdict hunk: 1 failed ('insufficient_information' == 'evidence_unavailable')",
+   "pass_after": "3 passed; related set (hold, evidence kind, never-fail internal stops, fail_closed, abstention contract, codex wave2) 97 passed; replay 24 staging jobs: plans 24 -> 24, stage sequences unchanged, findings delta none",
+   "note": ""
+  },
+  {
+   "ids": ["C8-4"],
+   "status": "ELIMINATED",
+   "root": "policy/engine.py:538-604 evaluate() took statements/exercises/evidence_ids/evidence_pmids/patient_fact_ids/registry_ids/derivation_rule_ids, each defaulting to (), and graded EVIDENCE_NOT_VERIFIED/REGISTRY_ID_INVALID from them; its only production caller, pipeline/admission.py:146-162 _gate (layer 1, before retrieval and authoring), passed none, so both checks graded empty lists on every job. The stale copy (evaluate_citations, evaluate_registry) also diverged from the contract (rejected CLINICIAN_FACT, demanded derivation-rule ids). Fix: evaluate() no longer accepts or grades those inputs; citation membership has one authority that runs on real inputs, pipeline/admission._admit_statements (per claim), plus V2-N1 per-exercise withholding; the one rule only the never-fed copy held (literature attached to a non-evidence channel) moved into admission; bundle keys EVIDENCE_NOT_VERIFIED/REGISTRY_ID_INVALID load and validate as PER_CLAIM_RULE_KEYS and grade no job disposition.",
+   "fix_commit": "f6f7992",
+   "test": "tests/unit/test_the_policy_gate_grades_only_what_it_is_given.py; tests/unit/test_three_logical_layers_contract.py; tests/unit/test_registry_integrity_has_its_own_disposition.py; tests/features/plan_generation/test_the_policy_bundle_keeps_its_clinical_decisions.py",
+   "fail_before": "65b73a6: test_every_input_the_gate_can_be_graded_on_is_one_the_gate_supplies failed: never supplied ['derivation_rule_ids','evidence_ids','evidence_pmids','exercises','patient_fact_ids','registry_ids','statements']; mutation revert engine+admission hunks: 4 failed, 73 passed",
+   "pass_after": "125 passed (affected set); replay 24 staging jobs: plans 24 -> 24, stage sequences unchanged, findings delta none; corpus scan: 0 of 1,683 recorded statements carry literature on a non-evidence channel",
+   "note": "Bundle revision (data, signed) should drop the two PER_CLAIM_RULE_KEYS at its next signing; until then they load and change nothing, as they never did in production."
+  },
+  {
+   "ids": ["C8-7"],
+   "status": "ELIMINATED",
+   "root": "domain/entities.py (module docstring :7-11, MedicationScheduleEntry :884-886, DrugInteraction :899-916, Supplement :924-927, exercise_provenance :1363-1365) and jobs/worker.py (_outcome_to_result :3181, :3238) said evidence PMIDs and DrugInteraction.source are stripped from the public API; GeneratedPlan.to_api_dict serves both on purpose (doctor reviews the evidence and the interaction tier). No patient surface carries PMIDs (application/patient_projection.py writes no evidence_pmids). Fix: the withheld set has one source, entities.API_WITHHELD_EXERCISE_FIELDS, used by to_api_dict; every false comment corrected; a guard fails on a comment that says a served field is stripped. No behaviour or model-facing schema change (author tool schema byte-identical).",
+   "fix_commit": "879cf4c",
+   "test": "tests/unit/test_the_api_plan_says_what_it_withholds.py",
+   "fail_before": "65b73a6: 2 failed (7 offending comment blocks: entities.py:1, 884, 899, 924, 1363; worker.py:3181, 3238; API_WITHHELD_EXERCISE_FIELDS absent)",
+   "pass_after": "2 passed",
+   "note": ""
+  },
+  {
+   "ids": ["E2-8", "E2-9"],
+   "status": "ELIMINATED",
+   "root": "E2-8: infrastructure/patient_repo._compute_age used date.today() (container UTC) - fixed 706664d (clinic_today). E2-9: jobs/failure_audit.py -> audit_service.log stamped manifest ENGINE_VERSION '6.1.0' on generation_failed rows while plan rows carry engine_identity 'v2' - fixed e3c4472 (engine_identity.ENGINE_VERSION + CONTRACT_VERSION). Both halves were already fixed; the row stayed open because the combined id kept the older OPEN status.",
+   "fix_commit": "706664d",
+   "test": "tests/unit/test_patient_age_is_counted_on_the_clinic_day.py; tests/unit/test_a_failed_generation_names_the_engine_that_ran.py",
+   "fail_before": "this session, mutation on 65b73a6: _compute_age today=date.today() -> 1 failed; failure_audit without engine_version=ENGINE_VERSION -> 1 failed ('6.1.0' != 'v2')",
+   "pass_after": "4 passed (65b73a6 and branch head)",
+   "note": "E2-9 fix commit e3c4472 (lead-verification)."
+  },
+  {
+   "ids": ["C5-7", "C5-8", "C8-6(dead)", "E2-4", "DD-10", "OM-12(dead)", "OP-12", "C2-5(dead)", "F-15"],
+   "status": "OPEN-NEEDS-FIX — remaining step: (1) infrastructure/patient_context_snapshot.py:528-611 reads the patient twice: SqlPatientRepo.get_for_generation (patient_repo.py:71-109) joins and decrypts users.full_name into PatientSnapshot.display_name and loads allergies/comorbidities/icd10, and the only caller uses diagnosis, gender, age_years and clinical_context, re-reading patient/baseline/allergies itself; narrow the port to what the snapshot uses (no name decryption) and drop the duplicate reads; (2) the '~20 legacy modules' are not enumerated in any v2 source; an inventory (modules under app/ unreachable from the plan_generation entry points and host imports, per the v2 host import contract) is owed before removal.",
+   "root": "Removed in this session (no app/ caller, constructor or raiser, proven by tests/unit/test_no_dead_code_claims_behaviour.py): domain/errors.py LateralityMismatch, ConsentMissingError, SchemaValidationError, LanguageComplianceError, GenerationCooldownActive (and their 4 HTTP mappings in api/exception_handlers.py); ports PatientRepo.has_ai_consent + SqlPatientRepo.has_ai_consent (DA-9), ExerciseRepo/SqlExerciseRepo.log_ai_suggested(+_many) (the real writer is job_repo._append_registry_gaps), CooldownGuard (RC-4), PmidVerifier. looks_compliant was already removed (pinned). C2-5 comment corrected earlier (419a678).",
+   "fix_commit": "47c93a7",
+   "test": "tests/unit/test_no_dead_code_claims_behaviour.py; tests/unit/test_agentG_tenant_isolation_and_caches.py::test_agentG_the_ai_suggestion_write_path_does_carry_a_clinic",
+   "fail_before": "f355099: 2 failed (never-constructed errors ['ConsentMissingError','LateralityMismatch','SchemaValidationError','LanguageComplianceError','GenerationCooldownActive']; removed names present)",
+   "pass_after": "2 passed (guard) + 11 passed (guard and ports); regression tests/unit + tests/features/plan_generation + tests/bench + tests/independence + tests/api: 7,048 passed, 316 skipped, 1 xfailed, 1 failed (this guard matching a historical comment; regex narrowed to code, then 2 passed); replay 24 staging jobs unchanged",
+   "note": ""
+  },
+  {
+   "ids": ["OP-11"],
+   "status": "OPEN-NEEDS-FIX — remaining step: decompose CandidatePipeline._run (application/candidate_pipeline.py:621, 3,490 lines at 879cf4c, grown from the 2,653 the row names) into stage methods with an unchanged call sequence, proven by the 24-job staging replay (plans, stage sequences, findings and request bytes identical) and the full suite; 7 plan_generation files exceed 1,500 lines (candidate_pipeline 4,738, worker 3,315, job_repo 2,345, routes 2,186, llm_functions 2,118, plan_writer 2,082, evidence_retriever 1,621). A behaviour-preserving refactor of this size was not started in this session.",
+   "root": "application/candidate_pipeline.py:621 _run (3,490 lines, measured with ast at 879cf4c); jobs/worker.py:1996 _run_job_inner 846 lines; pipeline/verification.py:251 _verify 662 lines",
+   "fix_commit": "",
+   "test": "",
+   "fail_before": "n/a (no behavioural defect; size measured: _run 3,490 lines)",
+   "pass_after": "",
+   "note": ""
+  },
+  {
+   "ids": ["HX F-G14"],
+   "status": "OPEN-NEEDS-FIX — remaining step: per repetition named by forensic G-execution-graph F-G14, either pass the first result down or prove the repeat is an independent gate on changed input: configured_policy loaded at routes.py:549 and worker.py:468/:1783; snapshot_sources 4x (worker.py:483-565); the model schema checked 3x (provider strict decode, candidate_recovery schema_violations, candidate_pipeline fp.assess_model_output); derive_timeline 2x (before verify and after repair - changed input, by design); bind_media 2-3x (names before verify, media after); assignment checked at routes.py:524 and patient_repo. Measured cost ms-scale inside the 1.0 s non-LLM total; not investigated further in this session.",
+   "root": "various (forensic 2026-10-01 G-execution-graph F-G14)",
+   "fix_commit": "",
+   "test": "",
+   "fail_before": "not reproduced in this session",
+   "pass_after": "",
+   "note": ""
+  },
+  {
+   "ids": ["OM-80"],
+   "status": "ELIMINATED",
+   "root": "llm_functions.py PATIENT_CONTEXT_ASSESSMENT_SCHEMA (old :160) had no stage or rehabilitation-needs field. v2 added progression_need (stage, PL-2, 86a4caf) and retrieval_needs (documented needs with origin facts, SPEC-ORCHESTRATOR, 1a8ac2e); symptoms/function are IPS fact categories functional_status/patient_story on the required facts array; plan goals disclosed when absent (9ec0f3f).",
+   "fix_commit": "86a4caf",
+   "test": "tests/unit/test_call_one_states_stage_symptoms_and_needs.py; tests/unit/test_empty_plan_goals_are_disclosed.py",
+   "fail_before": "baseline 44d9f78 (old engine copy), same test: 2 failed (KeyError 'progression_need', KeyError 'retrieval_needs'), 1 passed (IPS categories existed)",
+   "pass_after": "3 passed (test commit 24d7530)",
+   "note": "Fix commits 86a4caf (stage), 1a8ac2e (needs), 9ec0f3f (goals)."
+  },
+  {
+   "ids": ["HX B-09", "L-17"],
+   "status": "ELIMINATED",
+   "root": "llm_functions.py:1697 GROUNDED_REHAB_PLAN_SCHEMA carried top-level `clarifications_requested` (no reader in app/) and the plan's `actions` button labels (the web client resolves its own labels from locale files) - output the author was paid to write and nothing read. Fix: author plan schema = delivered shape less SERVER_OWNED_PLAN_KEYS ('actions'), set by the server (SERVER_PLAN_ACTIONS) right after authoring; `clarifications_requested` leaves the contract; current_author_answer drops retired/server-owned keys from answers recorded before the change (candidate_recovery before its schema check, and CandidatePipeline._author); repaired plans graded against DELIVERED_PLAN_SCHEMA. The 'three fact-coverage authorities' half has no code in v2: required_fact_coverage / derive_fact_coverage / required_fact_ids_by_path are absent at the baseline 44d9f78 and since (git grep, exit 1).",
+   "fix_commit": "f355099",
+   "test": "tests/unit/test_the_author_writes_nothing_nobody_reads.py; tests/unit/test_author_schema_is_as_strict_as_the_domain.py; tests/unit/test_measured_generation_context.py",
+   "fail_before": "879cf4c: 3 failed, 1 passed (schema still has both keys; no SERVER_PLAN_ACTIONS); mutation without the server-set actions: 2 failed; mutation without recovery normalization: 2 failed; without pipeline normalization: 30 failed in tests/unit (e.g. test_a_missing_fact_holds_only_if_the_bundle_says_so: \"plan: Additional properties are not allowed ('actions' was unexpected)\")",
+   "pass_after": "4 passed; replay 24 staging jobs (recorded answers carry both keys): plans 24 -> 24, stage sequences unchanged, findings delta none",
+   "note": "Model-facing contract change (author tool schema); CONTRACT_VERSION not bumped: the prompt hash of the author request changes, so OM-5 adoption re-buys only the author stage for an in-flight job."
+  },
+  {
+   "ids": ["HX D-08", "F§2.3", "A-3"],
+   "status": "ELIMINATED",
+   "root": "domain/entities.py Exercise.name was required of the author for every exercise and bind_media (pipeline/registry_binding.py:173-179) replaced it on every registry exercise with the registry's display name (forensic: 73/75 rebound on eede7418, 57 on b480a3b7); an empty authored name was a structural fault (plan_body.validate_plan_body: 'name is empty' -> whole plan MISSING_REQUIRED_FIELDS). Fix: the schema tells the author to leave a registry exercise's name empty; pipeline/registry_binding.name_registry_exercises names it from the registry before the body is graded (an authored name is still rebound and recorded). Phase half: the only phase field the server sets over an authored value is a single-phase plan's duration_days (derive_timeline), and the authored number is read, compared and disclosed (PHASE_SPLIT_DOES_NOT_MATCH_TOTAL, OM-78), not discarded.",
+   "fix_commit": "f355099",
+   "test": "tests/unit/test_the_registry_names_its_own_exercises.py; tests/unit/test_one_plan_schema_one_table_one_cap.py",
+   "fail_before": "879cf4c: 2 failed, 1 passed (no name description; empty registry name -> TECHNICAL_FAILURE 'plan.phases.0.exercises.0.name is empty'); mutation without name_registry_exercises call: 1 failed",
+   "pass_after": "3 passed; frozen delivered schema updated for the name description; replay unchanged (see B-09)",
+   "note": ""
+  }
+ ]
+}

@@ -1,0 +1,1672 @@
+{
+  "schema_version": 1,
+  "source_file": "app/services/registries/cardiac_registry.py",
+  "records": [
+    {
+      "exercise_id": "CR_RPE_INTERVAL_001",
+      "canonical_name": "RPE-Based Interval Training (Cardiac)",
+      "source_file": "app/services/registries/cardiac_registry.py",
+      "source_line": 11263,
+      "source_fields": [
+        "precautions",
+        "contraindications",
+        "equipment_needed",
+        "canonical_name"
+      ],
+      "clinical_representation": {
+        "procedure": "Alternate the prescribed harder activity intervals with easier recovery intervals, using the Borg perceived-exertion scale rather than a heart-rate target. Keep the work and recovery effort, interval length and number of intervals within your cardiac rehabilitation prescription. Do not start with unstable angina, worsening heart failure or an uncontrolled heart rhythm.",
+        "patient_dose_policy": "Effort, duration, repetitions, frequency, load, device settings and clearance are individualized in the patient prescription; no registry default is a universal prescription.",
+        "source_precautions": [
+          "Work: RPE 13-15 (somewhat hard) for 2-4 min",
+          "Recovery: RPE 9-11 (light) for 1-3 min",
+          "4-6 intervals per session",
+          "Safe when HR monitoring unavailable or on beta-blockers"
+        ],
+        "source_contraindications": [
+          "Unstable angina",
+          "Decompensated HF",
+          "Uncontrolled arrhythmia"
+        ],
+        "source_policy": "Internal exact-ID procedural and safety facts transformed into patient instructions; historical generated plans not used."
+      },
+      "instructions": {
+        "en": "Alternate the prescribed harder activity intervals with easier recovery intervals, using the Borg perceived-exertion scale rather than a heart-rate target. Keep the work and recovery effort, interval length and number of intervals within your cardiac rehabilitation prescription. Do not start with unstable angina, worsening heart failure or an uncontrolled heart rhythm.",
+        "ru": "Чередуйте назначенные интервалы более интенсивной активности с облегчёнными восстановительными интервалами, ориентируясь на шкалу субъективной нагрузки Борга, а не на целевой пульс. Соблюдайте назначенные при кардиореабилитации интенсивность, длительность и число рабочих и восстановительных интервалов. Не начинайте при нестабильной стенокардии, ухудшении сердечной недостаточности или неконтролируемом нарушении ритма.",
+        "uz-Latn": "Belgilangan kuchliroq faollik oraliqlarini yengil tiklanish oraliqlari bilan almashtiring; maqsadli pulsga emas, Borg seziladigan zo‘riqish shkalasiga tayaning. Ish va tiklanish zo‘riqishi, oraliqlar davomiyligi hamda sonini yurak reabilitatsiyasi ko‘rsatmasi doirasida saqlang. Beqaror stenokardiya, yurak yetishmovchiligi kuchayishi yoki nazoratsiz yurak ritmi buzilishida boshlamang.",
+        "uz-Cyrl": "Белгиланган кучлироқ фаоллик оралиқларини енгил тикланиш оралиқлари билан алмаштиринг; мақсадли пульсга эмас, Борг сезиладиган зўриқиш шкаласига таянинг. Иш ва тикланиш зўриқиши, оралиқлар давомийлиги ҳамда сонини юрак реабилитацияси кўрсатмаси доирасида сақланг. Беқарор стенокардия, юрак етишмовчилиги кучайиши ёки назоратсиз юрак ритми бузилишида бошламанг."
+      }
+    },
+    {
+      "exercise_id": "CR_PULM_WALK_001",
+      "canonical_name": "Pulmonary Walking Program",
+      "source_file": "app/services/registries/cardiac_registry.py",
+      "source_line": 11305,
+      "source_fields": [
+        "precautions",
+        "contraindications",
+        "equipment_needed",
+        "canonical_name"
+      ],
+      "clinical_representation": {
+        "procedure": "Walk in intervals, adjusting your pace so breathlessness stays within the prescribed Borg breathlessness range. Rest when breathlessness exceeds your limit, then resume only after recovery. Monitor oxygen saturation if directed and use supplemental oxygen only as prescribed; do not alter its flow yourself. Do not start with acute respiratory failure or resting oxygen saturation below the clinical safety limit.",
+        "patient_dose_policy": "Effort, duration, repetitions, frequency, load, device settings and clearance are individualized in the patient prescription; no registry default is a universal prescription.",
+        "source_precautions": [
+          "Walk to Borg dyspnea 3-4/10",
+          "Rest when dyspnea exceeds 4/10",
+          "Interval format: walk 2-5 min, rest 1-2 min",
+          "SpO2 monitoring if available, supplemental O2 if prescribed"
+        ],
+        "source_contraindications": [
+          "SpO2 <85% at rest",
+          "Acute respiratory failure"
+        ],
+        "source_policy": "Internal exact-ID procedural and safety facts transformed into patient instructions; historical generated plans not used."
+      },
+      "instructions": {
+        "en": "Walk in intervals, adjusting your pace so breathlessness stays within the prescribed Borg breathlessness range. Rest when breathlessness exceeds your limit, then resume only after recovery. Monitor oxygen saturation if directed and use supplemental oxygen only as prescribed; do not alter its flow yourself. Do not start with acute respiratory failure or resting oxygen saturation below the clinical safety limit.",
+        "ru": "Ходите интервалами, подбирая темп так, чтобы одышка оставалась в назначенном диапазоне шкалы Борга. Отдыхайте, если одышка превышает установленный предел; возобновляйте ходьбу только после восстановления. Контролируйте насыщение крови кислородом по указанию и используйте кислород только по назначению; самостоятельно не меняйте его поток. Не начинайте при острой дыхательной недостаточности или насыщении кислородом в покое ниже установленного безопасного предела.",
+        "uz-Latn": "Tanaffuslar bilan yuring, tezlikni hansirash Borg shkalasida belgilangan oraliqda qoladigan qilib tanlang. Hansirash belgilangan chegaradan oshsa, dam oling va faqat tiklangach davom eting. Ko‘rsatma bo‘lsa kislorod to‘yinganligini kuzating va qo‘shimcha kislorodni faqat buyurilganidek ishlating; uning oqimini o‘zingiz o‘zgartirmang. O‘tkir nafas yetishmovchiligi yoki tinch holatda kislorod to‘yinganligi belgilangan xavfsiz chegaradan past bo‘lsa, boshlamang.",
+        "uz-Cyrl": "Танаффуслар билан юринг, тезликни ҳансираш Борг шкаласида белгиланган оралиқда қоладиган қилиб танланг. Ҳансираш белгиланган чегарадан ошса, дам олинг ва фақат тиклангач давом этинг. Кўрсатма бўлса кислород тўйинганлигини кузатинг ва қўшимча кислородни фақат буюрилганидек ишлатинг; унинг оқимини ўзингиз ўзгартирманг. Ўткир нафас етишмовчилиги ёки тинч ҳолатда кислород тўйинганлиги белгиланган хавфсиз чегарадан паст бўлса, бошламанг."
+      }
+    },
+    {
+      "exercise_id": "CR_EXT_COVID_CARDIAC_001",
+      "canonical_name": "Post-COVID Cardiac Reconditioning",
+      "source_file": "app/services/registries/cardiac_registry.py",
+      "source_line": 11040,
+      "source_fields": [
+        "precautions",
+        "contraindications",
+        "equipment_needed",
+        "canonical_name"
+      ],
+      "clinical_representation": {
+        "procedure": "Start only after the team has assessed and managed exertional oxygen desaturation and cardiac impairment. Use symptom-limited activity and monitor oxygen saturation as prescribed. If activity causes delayed symptom worsening, use pacing and seek reassessment rather than increasing exercise on a fixed schedule. Do not exercise with active myocarditis, rising troponin or active cardiac inflammation; return after myocarditis requires cardiology clearance.",
+        "patient_dose_policy": "Effort, duration, repetitions, frequency, load, device settings and clearance are individualized in the patient prescription; no registry default is a universal prescription.",
+        "source_precautions": [
+          "Graded return to exercise protocol (BJSM 2020)",
+          "Start 50% previous capacity",
+          "SpO2 monitoring",
+          "Stop if desaturation <94%",
+          "3-6 month post-myocarditis wait"
+        ],
+        "source_contraindications": [
+          "Active myocarditis",
+          "Troponin rising",
+          "CMR showing active inflammation"
+        ],
+        "source_safety_resolution": {
+          "resolution": "Removed automatic 50% start and calendar progression; PESE requires pacing and reassessment.",
+          "sources": [
+            "https://www.who.int/teams/health-care-readiness/post-covid-19-condition"
+          ]
+        },
+        "source_policy": "Internal exact-ID procedural and safety facts transformed into patient instructions; historical generated plans not used."
+      },
+      "instructions": {
+        "en": "Start only after the team has assessed and managed exertional oxygen desaturation and cardiac impairment. Use symptom-limited activity and monitor oxygen saturation as prescribed. If activity causes delayed symptom worsening, use pacing and seek reassessment rather than increasing exercise on a fixed schedule. Do not exercise with active myocarditis, rising troponin or active cardiac inflammation; return after myocarditis requires cardiology clearance.",
+        "ru": "Начинайте только после оценки и коррекции специалистами снижения насыщения кислородом при нагрузке и нарушений работы сердца. Ограничивайте активность по симптомам и контролируйте насыщение кислородом по назначению. Если после нагрузки симптомы усиливаются с задержкой, распределяйте активность с отдыхом и обратитесь для повторной оценки, а не увеличивайте нагрузку по фиксированному графику. Не тренируйтесь при активном миокардите, росте тропонина или активном воспалении сердца; возвращение после миокардита требует разрешения кардиолога.",
+        "uz-Latn": "Faqat mutaxassislar jismoniy zo‘riqishda kislorod pasayishi va yurak faoliyati buzilishini baholab, zarur choralarni ko‘rgach boshlang. Faollikni alomatlarga qarab cheklang va kislorod to‘yinganligini buyurilganidek kuzating. Faollikdan keyin alomatlar kechikib kuchaysa, mashqni qat’iy jadval bo‘yicha oshirmang; faollikni dam olish bilan taqsimlab, qayta baholatish uchun murojaat qiling. Faol miokardit, troponin ko‘tarilishi yoki yurakda faol yallig‘lanish bo‘lsa mashq qilmang; miokarditdan keyin qaytish uchun kardiolog ruxsati kerak.",
+        "uz-Cyrl": "Фақат мутахассислар жисмоний зўриқишда кислород пасайиши ва юрак фаолияти бузилишини баҳолаб, зарур чораларни кўргач бошланг. Фаолликни аломатларга қараб чекланг ва кислород тўйинганлигини буюрилганидек кузатинг. Фаолликдан кейин аломатлар кечикиб кучайса, машқни қатъий жадвал бўйича оширманг; фаолликни дам олиш билан тақсимлаб, қайта баҳолатиш учун мурожаат қилинг. Фаол миокардит, тропонин кўтарилиши ёки юракда фаол яллиғланиш бўлса машқ қилманг; миокардитдан кейин қайтиш учун кардиолог рухсати керак."
+      }
+    },
+    {
+      "exercise_id": "CR_EXT_TRANSPLANT_001",
+      "canonical_name": "Denervated Heart Training (Transplant)",
+      "source_file": "app/services/registries/cardiac_registry.py",
+      "source_line": 10972,
+      "source_fields": [
+        "precautions",
+        "contraindications",
+        "equipment_needed",
+        "canonical_name"
+      ],
+      "clinical_representation": {
+        "procedure": "After transplant-team clearance and current rejection screening, begin with the prescribed extended warm-up and finish with the extended cool-down. Guide effort by perceived exertion: the transplanted heart responds slowly, so do not chase a heart-rate target. Do not train during acute rejection or unstable circulation.",
+        "patient_dose_policy": "Effort, duration, repetitions, frequency, load, device settings and clearance are individualized in the patient prescription; no registry default is a universal prescription.",
+        "source_precautions": [
+          "RPE only — HR response delayed 5-10 min",
+          "Extended warm-up 10-15 min mandatory",
+          "Extended cool-down 10-15 min",
+          "No HR targets",
+          "Rejection screening current"
+        ],
+        "source_contraindications": [
+          "Acute rejection episode",
+          "Hemodynamic instability"
+        ],
+        "source_policy": "Internal exact-ID procedural and safety facts transformed into patient instructions; historical generated plans not used."
+      },
+      "instructions": {
+        "en": "After transplant-team clearance and current rejection screening, begin with the prescribed extended warm-up and finish with the extended cool-down. Guide effort by perceived exertion: the transplanted heart responds slowly, so do not chase a heart-rate target. Do not train during acute rejection or unstable circulation.",
+        "ru": "После разрешения трансплантационной команды и актуальной проверки на отторжение начинайте с назначенной длительной разминки и заканчивайте длительной заминкой. Ориентируйтесь на субъективную нагрузку: пересаженное сердце реагирует медленно, поэтому не стремитесь достичь целевого пульса. Не тренируйтесь при остром отторжении или нестабильном кровообращении.",
+        "uz-Latn": "Transplantatsiya jamoasi ruxsati va rad etilish bo‘yicha yangilangan tekshiruvdan so‘ng belgilangan uzaytirilgan qizish bilan boshlang, uzaytirilgan sekinlashish bilan yakunlang. Zo‘riqishni o‘z his qilishingizga qarab boshqaring: ko‘chirib o‘tkazilgan yurak sekin javob beradi, shuning uchun maqsadli pulsga erishishga urinmang. O‘tkir rad etilish yoki beqaror qon aylanishida mashq qilmang.",
+        "uz-Cyrl": "Трансплантация жамоаси рухсати ва рад этилиш бўйича янгиланган текширувдан сўнг белгиланган узайтирилган қизиш билан бошланг, узайтирилган секинлашиш билан якунланг. Зўриқишни ўз ҳис қилишингизга қараб бошқаринг: кўчириб ўтказилган юрак секин жавоб беради, шунинг учун мақсадли пульсга эришишга уринманг. Ўткир рад этилиш ёки беқарор қон айланишида машқ қилманг."
+      }
+    },
+    {
+      "exercise_id": "CR_EXT_LVAD_001",
+      "canonical_name": "LVAD Exercise Protocol",
+      "source_file": "app/services/registries/cardiac_registry.py",
+      "source_line": 11006,
+      "source_fields": [
+        "precautions",
+        "contraindications",
+        "equipment_needed",
+        "canonical_name"
+      ],
+      "clinical_representation": {
+        "procedure": "Follow the LVAD team's exercise plan, using perceived exertion and prescribed power settings to guide effort. Secure and protect the driveline; avoid contact activities. Let trained staff use the appropriate Doppler blood-pressure method when needed and confirm anticoagulation review. Do not exercise with device malfunction, driveline infection or haemolysis.",
+        "patient_dose_policy": "Effort, duration, repetitions, frequency, load, device settings and clearance are individualized in the patient prescription; no registry default is a universal prescription.",
+        "source_precautions": [
+          "RPE and power/watt guided (no pulsatile BP)",
+          "MAP via Doppler if needed",
+          "Protect driveline site",
+          "Avoid contact sports",
+          "Anticoagulation status checked"
+        ],
+        "source_contraindications": [
+          "Device malfunction",
+          "Active driveline infection",
+          "Hemolysis"
+        ],
+        "source_policy": "Internal exact-ID procedural and safety facts transformed into patient instructions; historical generated plans not used."
+      },
+      "instructions": {
+        "en": "Follow the LVAD team's exercise plan, using perceived exertion and prescribed power settings to guide effort. Secure and protect the driveline; avoid contact activities. Let trained staff use the appropriate Doppler blood-pressure method when needed and confirm anticoagulation review. Do not exercise with device malfunction, driveline infection or haemolysis.",
+        "ru": "Следуйте плану команды по LVAD, ориентируясь на субъективную нагрузку и назначенную мощность. Закрепите и защищайте кабель, проходящий через кожу; избегайте контактных занятий. При необходимости давление должны измерять обученные сотрудники подходящим допплеровским методом; убедитесь, что антикоагулянтная терапия проверена. Не тренируйтесь при неисправности устройства, инфекции в месте выхода кабеля или гемолизе.",
+        "uz-Latn": "LVAD jamoasining mashq rejasiga amal qiling, zo‘riqishni seziladigan yuklama va belgilangan quvvat bo‘yicha boshqaring. Teridan chiqadigan kabelni mahkamlang va himoya qiling; to‘qnashuvli faoliyatdan saqlaning. Zarur bo‘lsa qon bosimini o‘qitilgan xodimlar mos Doppler usulida o‘lchasin; antikoagulyant davolash tekshirilganini tasdiqlang. Qurilma nosozligi, kabel chiqish joyi infeksiyasi yoki gemolizda mashq qilmang.",
+        "uz-Cyrl": "ЛВАД жамоасининг машқ режасига амал қилинг, зўриқишни сезиладиган юклама ва белгиланган қувват бўйича бошқаринг. Теридан чиқадиган кабелни маҳкамланг ва ҳимоя қилинг; тўқнашувли фаолиятдан сақланинг. Зарур бўлса қон босимини ўқитилган ходимлар мос Допплер усулида ўлчасин; антикоагулянт даволаш текширилганини тасдиқланг. Қурилма носозлиги, кабел чиқиш жойи инфекцияси ёки гемолизда машқ қилманг."
+      }
+    },
+    {
+      "exercise_id": "CR_EXT_CACHEXIA_001",
+      "canonical_name": "Cardiac Cachexia Exercise Program",
+      "source_file": "app/services/registries/cardiac_registry.py",
+      "source_line": 11083,
+      "source_fields": [
+        "precautions",
+        "contraindications",
+        "equipment_needed",
+        "canonical_name"
+      ],
+      "clinical_representation": {
+        "procedure": "Use short, frequent bouts of low-effort activity and the prescribed resistance exercises. Coordinate the exercise plan with the dietitian's protein and nutrition plan rather than increasing training while losing weight. Do not start during worsening heart failure or an acute decline with severe underweight; obtain reassessment first.",
+        "patient_dose_policy": "Effort, duration, repetitions, frequency, load, device settings and clearance are individualized in the patient prescription; no registry default is a universal prescription.",
+        "source_precautions": [
+          "Low intensity RPE 9-11",
+          "Protein intake optimization",
+          "Short frequent bouts",
+          "Resistance training prioritized",
+          "Nutritionist collaboration"
+        ],
+        "source_contraindications": [
+          "Active decompensation",
+          "BMI <18 with acute decline"
+        ],
+        "source_policy": "Internal exact-ID procedural and safety facts transformed into patient instructions; historical generated plans not used."
+      },
+      "instructions": {
+        "en": "Use short, frequent bouts of low-effort activity and the prescribed resistance exercises. Coordinate the exercise plan with the dietitian's protein and nutrition plan rather than increasing training while losing weight. Do not start during worsening heart failure or an acute decline with severe underweight; obtain reassessment first.",
+        "ru": "Выполняйте короткие частые отрезки активности небольшой интенсивности и назначенные упражнения с сопротивлением. Согласуйте тренировочный план с планом белкового и общего питания диетолога, а не повышайте нагрузку на фоне снижения веса. Не начинайте при ухудшении сердечной недостаточности или остром ухудшении с выраженным дефицитом массы; сначала пройдите повторную оценку.",
+        "uz-Latn": "Past zo‘riqishli faollikni qisqa va tez-tez bajaring, belgilangan qarshilik mashqlarini qo‘shing. Vazn kamayib borayotganida mashqni oshirish o‘rniga, mashq rejasini dietologning oqsil va ovqatlanish rejasi bilan muvofiqlashtiring. Yurak yetishmovchiligi kuchayganda yoki juda kam vazn bilan o‘tkir yomonlashishda boshlamang; avval qayta baholating.",
+        "uz-Cyrl": "Паст зўриқишли фаолликни қисқа ва тез-тез бажаринг, белгиланган қаршилик машқларини қўшинг. Вазн камайиб бораётганида машқни ошириш ўрнига, машқ режасини диетологнинг оқсил ва овқатланиш режаси билан мувофиқлаштиринг. Юрак етишмовчилиги кучайганда ёки жуда кам вазн билан ўткир ёмонлашишда бошламанг; аввал қайта баҳолатинг."
+      }
+    },
+    {
+      "exercise_id": "CR_EXT_BP_EXERCISE_001",
+      "canonical_name": "Blood Pressure Management Exercise Protocol",
+      "source_file": "app/services/registries/cardiac_registry.py",
+      "source_line": 10749,
+      "source_fields": [
+        "precautions",
+        "contraindications",
+        "equipment_needed",
+        "canonical_name"
+      ],
+      "clinical_representation": {
+        "procedure": "Check blood pressure before exercise and use the prescribed aerobic activity and intensity. If blood pressure is above your team's start limit, defer the session and follow its advice; avoid sustained static straining when pressure is uncontrolled. Finish gradually and watch for light-headedness from a fall in blood pressure after exercise.",
+        "patient_dose_policy": "Effort, duration, repetitions, frequency, load, device settings and clearance are individualized in the patient prescription; no registry default is a universal prescription.",
+        "source_precautions": [
+          "Pre-exercise BP check",
+          "Avoid isometric if uncontrolled",
+          "Aerobic 40-60% VO2R preferred",
+          "Post-exercise hypotension awareness"
+        ],
+        "source_contraindications": [
+          "Uncontrolled HTN >180/110 (defer until controlled)"
+        ],
+        "source_policy": "Internal exact-ID procedural and safety facts transformed into patient instructions; historical generated plans not used."
+      },
+      "instructions": {
+        "en": "Check blood pressure before exercise and use the prescribed aerobic activity and intensity. If blood pressure is above your team's start limit, defer the session and follow its advice; avoid sustained static straining when pressure is uncontrolled. Finish gradually and watch for light-headedness from a fall in blood pressure after exercise.",
+        "ru": "Измерьте давление перед занятием и выполняйте назначенную аэробную нагрузку установленной интенсивности. Если давление превышает допустимый для начала предел, отложите занятие и следуйте рекомендациям команды; при неконтролируемом давлении избегайте длительного статического натуживания. Завершайте нагрузку постепенно и следите за головокружением при падении давления после занятия.",
+        "uz-Latn": "Mashqdan oldin qon bosimini o‘lchang, belgilangan aerob faollik va zo‘riqishni qo‘llang. Bosim jamoangiz belgilagan boshlash chegarasidan yuqori bo‘lsa, mashg‘ulotni qoldirib, uning ko‘rsatmasiga amal qiling; bosim nazoratsiz bo‘lsa uzoq statik kuchanishdan saqlaning. Mashqni asta yakunlang va undan keyin bosim pasayishi sababli bosh aylanishini kuzating.",
+        "uz-Cyrl": "Машқдан олдин қон босимини ўлчанг, белгиланган аэроб фаоллик ва зўриқишни қўлланг. Босим жамоангиз белгилаган бошлаш чегарасидан юқори бўлса, машғулотни қолдириб, унинг кўрсатмасига амал қилинг; босим назоратсиз бўлса узоқ статик кучанишдан сақланинг. Машқни аста якунланг ва ундан кейин босим пасайиши сабабли бош айланишини кузатинг."
+      }
+    },
+    {
+      "exercise_id": "CR_EXT_FONTAN_001",
+      "canonical_name": "Fontan Exercise Protocol",
+      "source_file": "app/services/registries/cardiac_registry.py",
+      "source_line": 11117,
+      "source_fields": [
+        "precautions",
+        "contraindications",
+        "equipment_needed",
+        "canonical_name"
+      ],
+      "clinical_representation": {
+        "procedure": "Use the exercise prescription based on your cardiopulmonary test, with oxygen-saturation monitoring throughout as directed by the Fontan team. Include the prescribed lower-limb muscle-pump activity, avoid prolonged standing and follow your individual fluid plan. Do not start during Fontan failure, active protein-losing enteropathy or severe cyanosis.",
+        "patient_dose_policy": "Effort, duration, repetitions, frequency, load, device settings and clearance are individualized in the patient prescription; no registry default is a universal prescription.",
+        "source_precautions": [
+          "SpO2 monitoring mandatory",
+          "Lower limb muscle pump critical",
+          "Avoid prolonged standing",
+          "Hydration",
+          "CPET-guided prescription"
+        ],
+        "source_contraindications": [
+          "Fontan failure/PLE active",
+          "Severe cyanosis SpO2 <85%"
+        ],
+        "source_policy": "Internal exact-ID procedural and safety facts transformed into patient instructions; historical generated plans not used."
+      },
+      "instructions": {
+        "en": "Use the exercise prescription based on your cardiopulmonary test, with oxygen-saturation monitoring throughout as directed by the Fontan team. Include the prescribed lower-limb muscle-pump activity, avoid prolonged standing and follow your individual fluid plan. Do not start during Fontan failure, active protein-losing enteropathy or severe cyanosis.",
+        "ru": "Следуйте назначению по результатам кардиопульмонального нагрузочного теста, контролируя насыщение кислородом во время занятия по указанию команды Фонтена. Включайте назначенные движения для мышечной помпы ног, избегайте длительного стояния и соблюдайте индивидуальный питьевой режим. Не начинайте при недостаточности кровообращения Фонтена, активной энтеропатии с потерей белка или выраженном цианозе.",
+        "uz-Latn": "Fontan jamoasi ko‘rsatmasiga ko‘ra mashg‘ulot davomida kislorod to‘yinganligini kuzatib, kardiopulmonal yuklama testi asosidagi mashq rejasiga amal qiling. Oyoq mushaklarining qon qaytarish faoliyati uchun belgilangan harakatlarni bajaring, uzoq tik turmang va shaxsiy suyuqlik rejasiga rioya qiling. Fontan qon aylanishi yetishmovchiligi, faol oqsil yo‘qotuvchi enteropatiya yoki kuchli sianozda boshlamang.",
+        "uz-Cyrl": "Фонтан жамоаси кўрсатмасига кўра машғулот давомида кислород тўйинганлигини кузатиб, кардиопульмонал юклама тести асосидаги машқ режасига амал қилинг. Оёқ мушакларининг қон қайтариш фаолияти учун белгиланган ҳаракатларни бажаринг, узоқ тик турманг ва шахсий суюқлик режасига риоя қилинг. Фонтан қон айланиши етишмовчилиги, фаол оқсил йўқотувчи энтеропатия ёки кучли цианозда бошламанг."
+      }
+    },
+    {
+      "exercise_id": "CR_EXT_ANTIANGINAL_PROG_001",
+      "canonical_name": "Anti-Anginal Exercise Progression",
+      "source_file": "app/services/registries/cardiac_registry.py",
+      "source_line": 10569,
+      "source_fields": [
+        "precautions",
+        "contraindications",
+        "equipment_needed",
+        "canonical_name"
+      ],
+      "clinical_representation": {
+        "procedure": "Keep an angina diary and increase exercise only according to the agreed progression when sessions remain free of angina. Report a change in the effort that brings on symptoms before progressing; the team may need to repeat exercise testing. Do not train with unstable angina or increasingly frequent or severe attacks.",
+        "patient_dose_policy": "Effort, duration, repetitions, frequency, load, device settings and clearance are individualized in the patient prescription; no registry default is a universal prescription.",
+        "source_precautions": [
+          "Increase 5-10% intensity every 2 weeks if angina-free",
+          "Repeat stress test if threshold changes",
+          "Document angina diary"
+        ],
+        "source_contraindications": [
+          "Unstable angina",
+          "Crescendo angina pattern"
+        ],
+        "source_policy": "Internal exact-ID procedural and safety facts transformed into patient instructions; historical generated plans not used."
+      },
+      "instructions": {
+        "en": "Keep an angina diary and increase exercise only according to the agreed progression when sessions remain free of angina. Report a change in the effort that brings on symptoms before progressing; the team may need to repeat exercise testing. Do not train with unstable angina or increasingly frequent or severe attacks.",
+        "ru": "Ведите дневник стенокардии и повышайте нагрузку только по согласованному плану, если занятия проходят без приступов. До повышения нагрузки сообщите об изменении уровня усилия, вызывающего симптомы: может понадобиться повторный нагрузочный тест. Не тренируйтесь при нестабильной стенокардии или учащении либо усилении приступов.",
+        "uz-Latn": "Stenokardiya kundaligini yuriting va mashg‘ulotlar xurujsiz o‘tsagina kelishilgan reja bo‘yicha yuklamani oshiring. Alomatlarni keltirib chiqaradigan zo‘riqish darajasi o‘zgarsa, yuklamani oshirishdan oldin xabar bering; jamoa yuklama testini takrorlashi kerak bo‘lishi mumkin. Beqaror stenokardiya yoki tezlashib yoxud kuchayib borayotgan xurujlarda mashq qilmang.",
+        "uz-Cyrl": "Стенокардия кундалигини юритинг ва машғулотлар хуружсиз ўтсагина келишилган режа бўйича юкламани оширинг. Аломатларни келтириб чиқарадиган зўриқиш даражаси ўзгарса, юкламани оширишдан олдин хабар беринг; жамоа юклама тестини такрорлаши керак бўлиши мумкин. Беқарор стенокардия ёки тезлашиб ёхуд кучайиб бораётган хуружларда машқ қилманг."
+      }
+    },
+    {
+      "exercise_id": "CR_EXT_GTN_EXERCISE_001",
+      "canonical_name": "GTN-Prophylaxis Exercise Protocol",
+      "source_file": "app/services/registries/cardiac_registry.py",
+      "source_line": 10532,
+      "source_fields": [
+        "precautions",
+        "contraindications",
+        "equipment_needed",
+        "canonical_name"
+      ],
+      "clinical_representation": {
+        "procedure": "Use GTN before exercise only if it is prescribed for you, at the prescribed dose and time, while seated; follow the blood-pressure monitoring plan. Do not combine it with medicines for erectile dysfunction: GTN must not be used for at least 24 hours after sildenafil or vardenafil, or 48 hours after tadalafil. If you have low blood pressure or severe aortic stenosis, obtain specific medical clearance before this protocol.",
+        "patient_dose_policy": "Effort, duration, repetitions, frequency, load, device settings and clearance are individualized in the patient prescription; no registry default is a universal prescription.",
+        "source_precautions": [
+          "GTN spray 5 min before exercise if predictable angina",
+          "Seated for GTN admin",
+          "Monitor BP post-GTN",
+          "Education on GTN use"
+        ],
+        "source_contraindications": [
+          "Hypotension SBP <90",
+          "Severe aortic stenosis",
+          "PDE-5 inhibitor use <24h"
+        ],
+        "source_safety_resolution": {
+          "resolution": "Corrected blanket PDE-5 24-hour restriction to named-drug windows; no new GTN dose prescribed.",
+          "sources": [
+            "https://www.nhs.uk/medicines/glyceryl-trinitrate-gtn/common-questions-about-glyceryl-trinitrate-gtn/"
+          ]
+        },
+        "source_policy": "Internal exact-ID procedural and safety facts transformed into patient instructions; historical generated plans not used."
+      },
+      "instructions": {
+        "en": "Use GTN before exercise only if it is prescribed for you, at the prescribed dose and time, while seated; follow the blood-pressure monitoring plan. Do not combine it with medicines for erectile dysfunction: GTN must not be used for at least 24 hours after sildenafil or vardenafil, or 48 hours after tadalafil. If you have low blood pressure or severe aortic stenosis, obtain specific medical clearance before this protocol.",
+        "ru": "Применяйте GTN перед нагрузкой только если он вам назначен, в назначенной дозе и в назначенное время, сидя; соблюдайте план контроля давления. Не сочетайте его с препаратами для лечения эректильной дисфункции: GTN нельзя применять как минимум 24 часа после силденафила или варденафила и 48 часов после тадалафила. При низком давлении или тяжёлом аортальном стенозе перед этим протоколом необходимо специальное разрешение врача.",
+        "uz-Latn": "GTNni mashqdan oldin faqat sizga buyurilgan bo‘lsa, belgilangan doza va vaqtda, o‘tirgan holda ishlating; qon bosimini kuzatish rejasiga amal qiling. Uni erektil disfunksiya dorilari bilan birga ishlatmang: sildenafil yoki vardenafildan keyin kamida 24 soat, tadalafildan keyin esa 48 soat GTN ishlatish mumkin emas. Qon bosimi past yoki og‘ir aorta stenozi bo‘lsa, bu protokoldan oldin shifokorning alohida ruxsatini oling.",
+        "uz-Cyrl": "ГТНни машқдан олдин фақат сизга буюрилган бўлса, белгиланган доза ва вақтда, ўтирган ҳолда ишлатинг; қон босимини кузатиш режасига амал қилинг. Уни эректил дисфункция дорилари билан бирга ишлатманг: силденафил ёки варденафилдан кейин камида 24 соат, тадалафилдан кейин эса 48 соат ГТН ишлатиш мумкин эмас. Қон босими паст ёки оғир аорта стенози бўлса, бу протоколдан олдин шифокорнинг алоҳида рухсатини олинг."
+      }
+    },
+    {
+      "exercise_id": "CR_EXT_RPP_GUIDED_001",
+      "canonical_name": "Rate-Pressure Product Guided Training",
+      "source_file": "app/services/registries/cardiac_registry.py",
+      "source_line": 10496,
+      "source_fields": [
+        "precautions",
+        "contraindications",
+        "equipment_needed",
+        "canonical_name"
+      ],
+      "clinical_representation": {
+        "procedure": "Use the heart-rate and systolic blood-pressure product limit set from your exercise test. Have blood pressure checked before, during and after the prescribed activity; keep the product below your individual ischaemic threshold rather than a universal target. Do not begin with unstable angina or uncontrolled blood pressure.",
+        "patient_dose_policy": "Effort, duration, repetitions, frequency, load, device settings and clearance are individualized in the patient prescription; no registry default is a universal prescription.",
+        "source_precautions": [
+          "Keep HR x SBP below ischemic threshold from stress test",
+          "BP check pre/during/post",
+          "Typically RPP <20,000 target"
+        ],
+        "source_contraindications": [
+          "Unstable angina",
+          "Uncontrolled HTN"
+        ],
+        "source_policy": "Internal exact-ID procedural and safety facts transformed into patient instructions; historical generated plans not used."
+      },
+      "instructions": {
+        "en": "Use the heart-rate and systolic blood-pressure product limit set from your exercise test. Have blood pressure checked before, during and after the prescribed activity; keep the product below your individual ischaemic threshold rather than a universal target. Do not begin with unstable angina or uncontrolled blood pressure.",
+        "ru": "Соблюдайте предел произведения пульса на систолическое давление, установленный по нагрузочному тесту. Контролируйте давление до, во время и после назначенной активности; удерживайте произведение ниже индивидуального ишемического порога, а не универсального значения. Не начинайте при нестабильной стенокардии или неконтролируемом давлении.",
+        "uz-Latn": "Yuklama testi bilan belgilangan puls va sistolik qon bosimi ko‘paytmasi chegarasiga amal qiling. Belgilangan faollikdan oldin, davomida va keyin bosimni tekshirtiring; ko‘paytmani umumiy raqamdan emas, shaxsiy ishemiya chegarangizdan past saqlang. Beqaror stenokardiya yoki nazoratsiz qon bosimida boshlamang.",
+        "uz-Cyrl": "Юклама тести билан белгиланган пульс ва систолик қон босими кўпайтмаси чегарасига амал қилинг. Белгиланган фаолликдан олдин, давомида ва кейин босимни текширтиринг; кўпайтмани умумий рақамдан эмас, шахсий ишемия чегарангиздан паст сақланг. Беқарор стенокардия ёки назоратсиз қон босимида бошламанг."
+      }
+    },
+    {
+      "exercise_id": "CR_EXT_YOGA_001",
+      "canonical_name": "Yoga-Based Cardiac Rehabilitation",
+      "source_file": "app/services/registries/cardiac_registry.py",
+      "source_line": 11151,
+      "source_fields": [
+        "precautions",
+        "contraindications",
+        "equipment_needed",
+        "canonical_name"
+      ],
+      "clinical_representation": {
+        "procedure": "Use the cardiac-adapted yoga positions taught to you, choosing the chair-supported version when prescribed. Breathe continuously without holding your breath or straining. Avoid prolonged inverted positions and hot yoga. After sternotomy, perform only positions cleared by your surgical team rather than returning to full poses by the calendar alone.",
+        "patient_dose_policy": "Effort, duration, repetitions, frequency, load, device settings and clearance are individualized in the patient prescription; no registry default is a universal prescription.",
+        "source_precautions": [
+          "Modified poses for cardiac",
+          "No prolonged inversions",
+          "No hot yoga",
+          "Breathing without Valsalva",
+          "Chair yoga option"
+        ],
+        "source_contraindications": [
+          "Post sternotomy <8 weeks for full poses"
+        ],
+        "source_policy": "Internal exact-ID procedural and safety facts transformed into patient instructions; historical generated plans not used."
+      },
+      "instructions": {
+        "en": "Use the cardiac-adapted yoga positions taught to you, choosing the chair-supported version when prescribed. Breathe continuously without holding your breath or straining. Avoid prolonged inverted positions and hot yoga. After sternotomy, perform only positions cleared by your surgical team rather than returning to full poses by the calendar alone.",
+        "ru": "Выполняйте адаптированные для сердца позы йоги, которым вас обучили; при назначении выбирайте вариант с опорой на стул. Дышите непрерывно, без задержки дыхания и натуживания. Избегайте длительных перевёрнутых поз и горячей йоги. После стернотомии выполняйте только позы, разрешённые хирургической командой, а не возвращайтесь к полным позам лишь по календарному сроку.",
+        "uz-Latn": "Sizga o‘rgatilgan yurakka moslashtirilgan yoga holatlarini bajaring, belgilansa stul tayanchli variantni tanlang. Nafasni ushlamasdan va kuchanmasdan uzluksiz nafas oling. Uzoq teskari holatlar va issiq yogadan saqlaning. Sternotomiyadan so‘ng faqat jarrohlik jamoasi ruxsat bergan holatlarni bajaring; faqat vaqt o‘tganiga qarab to‘liq holatlarga qaytmang.",
+        "uz-Cyrl": "Сизга ўргатилган юракка мослаштирилган ёга ҳолатларини бажаринг, белгиланса стул таянчли вариантни танланг. Нафасни ушламасдан ва кучанмасдан узлуксиз нафас олинг. Узоқ тескари ҳолатлар ва иссиқ ёгадан сақланинг. Стернотомиядан сўнг фақат жарроҳлик жамоаси рухсат берган ҳолатларни бажаринг; фақат вақт ўтганига қараб тўлиқ ҳолатларга қайтманг."
+      }
+    },
+    {
+      "exercise_id": "CR_EXT_COLLATERAL_001",
+      "canonical_name": "Coronary Collateral Stimulation Training",
+      "source_file": "app/services/registries/cardiac_registry.py",
+      "source_line": 10601,
+      "source_fields": [
+        "precautions",
+        "contraindications",
+        "equipment_needed",
+        "canonical_name"
+      ],
+      "clinical_representation": {
+        "procedure": "Perform the prescribed sustained moderate aerobic activity, preferably in supervised cardiac rehabilitation. Keep effort and session duration within your individual plan and progress only as agreed with the team. Do not exercise with unstable angina or untreated significant left-main coronary disease; this programme does not replace assessment or coronary treatment.",
+        "patient_dose_policy": "Effort, duration, repetitions, frequency, load, device settings and clearance are individualized in the patient prescription; no registry default is a universal prescription.",
+        "source_precautions": [
+          "Moderate intensity 60-70% HRR",
+          "Sustained 30+ min sessions",
+          "Minimum 12 weeks program",
+          "Supervision recommended"
+        ],
+        "source_contraindications": [
+          "Unstable angina",
+          "Unrevascularized left main"
+        ],
+        "source_policy": "Internal exact-ID procedural and safety facts transformed into patient instructions; historical generated plans not used."
+      },
+      "instructions": {
+        "en": "Perform the prescribed sustained moderate aerobic activity, preferably in supervised cardiac rehabilitation. Keep effort and session duration within your individual plan and progress only as agreed with the team. Do not exercise with unstable angina or untreated significant left-main coronary disease; this programme does not replace assessment or coronary treatment.",
+        "ru": "Выполняйте назначенную продолжительную аэробную нагрузку умеренной интенсивности, предпочтительно под наблюдением в кардиореабилитации. Соблюдайте индивидуально назначенные интенсивность и длительность, повышая нагрузку только по согласованию с командой. Не тренируйтесь при нестабильной стенокардии или нелеченном значимом поражении ствола левой коронарной артерии; программа не заменяет обследование и лечение коронарных артерий.",
+        "uz-Latn": "Belgilangan davomli o‘rtacha aerob faollikni, afzal ravishda nazoratli yurak reabilitatsiyasida bajaring. Zo‘riqish va mashg‘ulot davomiyligini shaxsiy reja doirasida saqlang, faqat jamoa bilan kelishib oshiring. Beqaror stenokardiya yoki chap asosiy koronar arteriyaning davolanmagan muhim zararlanishida mashq qilmang; bu dastur tekshiruv yoki koronar davolash o‘rnini bosmaydi.",
+        "uz-Cyrl": "Белгиланган давомли ўртача аэроб фаолликни, афзал равишда назоратли юрак реабилитациясида бажаринг. Зўриқиш ва машғулот давомийлигини шахсий режа доирасида сақланг, фақат жамоа билан келишиб оширинг. Беқарор стенокардия ёки чап асосий коронар артериянинг даволанмаган муҳим зарарланишида машқ қилманг; бу дастур текширув ёки коронар даволаш ўрнини босмайди."
+      }
+    },
+    {
+      "exercise_id": "CR_EXT_ANGINA_THRESH_001",
+      "canonical_name": "Angina Threshold Training",
+      "source_file": "app/services/registries/cardiac_registry.py",
+      "source_line": 10431,
+      "source_fields": [
+        "precautions",
+        "contraindications",
+        "equipment_needed",
+        "canonical_name"
+      ],
+      "clinical_representation": {
+        "procedure": "Use the exercise-test angina threshold to stay below the heart-rate ceiling prescribed by the team, with the prescribed perceived-effort limit. Keep your prescribed GTN accessible and use ECG monitoring when required in supervised rehabilitation. Stop if angina occurs; do not deliberately train through chest pain. Do not start with unstable angina or untreated left-main coronary disease.",
+        "patient_dose_policy": "Effort, duration, repetitions, frequency, load, device settings and clearance are individualized in the patient prescription; no registry default is a universal prescription.",
+        "source_precautions": [
+          "Exercise 10 bpm below angina-onset HR from stress test",
+          "RPE 11-13",
+          "GTN available",
+          "ECG monitoring phase 2"
+        ],
+        "source_contraindications": [
+          "Unstable angina",
+          "Unrevascularized left main disease"
+        ],
+        "source_safety_resolution": {
+          "resolution": "Explicit stop-on-angina; do not train through chest pain.",
+          "sources": [
+            "https://www.bhf.org.uk/informationsupport/heart-matters-magazine/activity/exercising-with-a-heart-condition/exercising-with-angina"
+          ]
+        },
+        "source_policy": "Internal exact-ID procedural and safety facts transformed into patient instructions; historical generated plans not used."
+      },
+      "instructions": {
+        "en": "Use the exercise-test angina threshold to stay below the heart-rate ceiling prescribed by the team, with the prescribed perceived-effort limit. Keep your prescribed GTN accessible and use ECG monitoring when required in supervised rehabilitation. Stop if angina occurs; do not deliberately train through chest pain. Do not start with unstable angina or untreated left-main coronary disease.",
+        "ru": "По порогу стенокардии, определённому нагрузочным тестом, удерживайте пульс ниже назначенного командой предела и соблюдайте ограничение субъективной нагрузки. Держите назначенный GTN под рукой и используйте ЭКГ-контроль, когда он требуется при реабилитации под наблюдением. При стенокардии остановитесь; не продолжайте тренировку намеренно через боль в груди. Не начинайте при нестабильной стенокардии или нелеченном поражении ствола левой коронарной артерии.",
+        "uz-Latn": "Yuklama testida aniqlangan stenokardiya chegarasiga ko‘ra pulsni jamoa belgilagan eng yuqori darajadan past saqlang va seziladigan zo‘riqish chegarasiga amal qiling. Buyurilgan GTNni yoningizda tuting, nazoratli reabilitatsiyada talab etilsa EKG kuzatuvidan foydalaning. Stenokardiya bo‘lsa to‘xtang; ko‘krak og‘rig‘iga qaramay ataylab davom etmang. Beqaror stenokardiya yoki chap asosiy koronar arteriyaning davolanmagan zararlanishida boshlamang.",
+        "uz-Cyrl": "Юклама тестида аниқланган стенокардия чегарасига кўра пульсни жамоа белгилаган энг юқори даражадан паст сақланг ва сезиладиган зўриқиш чегарасига амал қилинг. Буюрилган ГТНни ёнингизда тутинг, назоратли реабилитацияда талаб этилса ЭКГ кузатувидан фойдаланинг. Стенокардия бўлса тўхтанг; кўкрак оғриғига қарамай атайлаб давом этманг. Беқарор стенокардия ёки чап асосий коронар артериянинг даволанмаган зарарланишида бошламанг."
+      }
+    },
+    {
+      "exercise_id": "CR_EXT_FRAILTY_001",
+      "canonical_name": "Frailty Rehabilitation Program (Cardiac)",
+      "source_file": "app/services/registries/cardiac_registry.py",
+      "source_line": 9026,
+      "source_fields": [
+        "precautions",
+        "contraindications",
+        "equipment_needed",
+        "canonical_name"
+      ],
+      "clinical_representation": {
+        "procedure": "After frailty assessment, follow the combined aerobic, strength and balance programme selected for your abilities. Use the assistance specified for balance activities and coordinate exercise with nutritional support. Do not start during decompensated heart failure; the team must reassess your condition and programme.",
+        "patient_dose_policy": "Effort, duration, repetitions, frequency, load, device settings and clearance are individualized in the patient prescription; no registry default is a universal prescription.",
+        "source_precautions": [
+          "Frailty screening first (Fried criteria)",
+          "Multicomponent: aerobic+strength+balance",
+          "Nutritional support"
+        ],
+        "source_contraindications": [
+          "Decompensated HF"
+        ],
+        "source_policy": "Internal exact-ID procedural and safety facts transformed into patient instructions; historical generated plans not used."
+      },
+      "instructions": {
+        "en": "After frailty assessment, follow the combined aerobic, strength and balance programme selected for your abilities. Use the assistance specified for balance activities and coordinate exercise with nutritional support. Do not start during decompensated heart failure; the team must reassess your condition and programme.",
+        "ru": "После оценки старческой астении выполняйте подобранную по вашим возможностям программу аэробной нагрузки, силы и равновесия. Используйте назначенную помощь при упражнениях на равновесие и сочетайте занятия с нутритивной поддержкой. Не начинайте при декомпенсированной сердечной недостаточности; команда должна повторно оценить состояние и программу.",
+        "uz-Latn": "Jismoniy zaiflik baholangach, imkoniyatingizga mos tanlangan aerob, kuch va muvozanat dasturiga amal qiling. Muvozanat mashqlarida belgilangan yordamdan foydalaning va mashqni ovqatlanish yordami bilan muvofiqlashtiring. Dekompensatsiyalangan yurak yetishmovchiligida boshlamang; jamoa holatingiz va dasturni qayta baholashi kerak.",
+        "uz-Cyrl": "Жисмоний заифлик баҳолангач, имкониятингизга мос танланган аэроб, куч ва мувозанат дастурига амал қилинг. Мувозанат машқларида белгиланган ёрдамдан фойдаланинг ва машқни овқатланиш ёрдами билан мувофиқлаштиринг. Декомпенсацияланган юрак етишмовчилигида бошламанг; жамоа ҳолатингиз ва дастурни қайта баҳолаши керак."
+      }
+    },
+    {
+      "exercise_id": "CR_EXT_SMOKE_EXERCISE_001",
+      "canonical_name": "Smoking Cessation Support Exercise",
+      "source_file": "app/services/registries/cardiac_registry.py",
+      "source_line": 10710,
+      "source_fields": [
+        "precautions",
+        "contraindications",
+        "equipment_needed",
+        "canonical_name"
+      ],
+      "clinical_representation": {
+        "procedure": "When a craving occurs, use a short bout of walking or the activity agreed with your cardiac rehabilitation team. Keep it within your prescribed exercise limits and use it alongside your smoking-cessation plan. Record whether the activity helps the craving so you and the team can adjust the strategy.",
+        "patient_dose_policy": "Effort, duration, repetitions, frequency, load, device settings and clearance are individualized in the patient prescription; no registry default is a universal prescription.",
+        "source_precautions": [
+          "Brief exercise bouts reduce cravings",
+          "Coordinate with cessation program",
+          "10 min walk when craving hits"
+        ],
+        "source_contraindications": [
+          "None"
+        ],
+        "source_policy": "Internal exact-ID procedural and safety facts transformed into patient instructions; historical generated plans not used."
+      },
+      "instructions": {
+        "en": "When a craving occurs, use a short bout of walking or the activity agreed with your cardiac rehabilitation team. Keep it within your prescribed exercise limits and use it alongside your smoking-cessation plan. Record whether the activity helps the craving so you and the team can adjust the strategy.",
+        "ru": "При тяге к курению используйте короткую прогулку или активность, согласованную с командой кардиореабилитации. Соблюдайте назначенные ограничения нагрузки и применяйте этот приём вместе с планом отказа от курения. Отмечайте, помогает ли активность уменьшить тягу, чтобы вместе с командой корректировать подход.",
+        "uz-Latn": "Chekish istagi paydo bo‘lsa, qisqa yurish yoki yurak reabilitatsiyasi jamoasi bilan kelishilgan faollikni bajaring. Belgilangan mashq chegaralaridan chiqmay, buni chekishni tashlash rejangiz bilan birga qo‘llang. Faollik istakni kamaytirishini qayd eting, shunda jamoa bilan usulni moslashtira olasiz.",
+        "uz-Cyrl": "Чекиш истаги пайдо бўлса, қисқа юриш ёки юрак реабилитацияси жамоаси билан келишилган фаолликни бажаринг. Белгиланган машқ чегараларидан чиқмай, буни чекишни ташлаш режангиз билан бирга қўлланг. Фаоллик истакни камайтиришини қайд этинг, шунда жамоа билан усулни мослаштира оласиз."
+      }
+    },
+    {
+      "exercise_id": "CR_EXT_SPORT_COND_001",
+      "canonical_name": "Return-to-Sport Cardiac Conditioning",
+      "source_file": "app/services/registries/cardiac_registry.py",
+      "source_line": 9588,
+      "source_fields": [
+        "precautions",
+        "contraindications",
+        "equipment_needed",
+        "canonical_name"
+      ],
+      "clinical_representation": {
+        "procedure": "Return to sport only after cardiology clearance. Use the sport-specific, staged conditioning plan based on your assessment, including cardiopulmonary testing when arranged; do not jump directly to competition demands. Do not begin with uncontrolled arrhythmia or high-risk hypertrophic cardiomyopathy until the specialist has determined an appropriate plan.",
+        "patient_dose_policy": "Effort, duration, repetitions, frequency, load, device settings and clearance are individualized in the patient prescription; no registry default is a universal prescription.",
+        "source_precautions": [
+          "Cardiology clearance mandatory",
+          "Sport-specific MET matching",
+          "CPET recommended",
+          "Gradual return protocol"
+        ],
+        "source_contraindications": [
+          "HCM with high-risk features",
+          "Uncontrolled arrhythmia"
+        ],
+        "source_policy": "Internal exact-ID procedural and safety facts transformed into patient instructions; historical generated plans not used."
+      },
+      "instructions": {
+        "en": "Return to sport only after cardiology clearance. Use the sport-specific, staged conditioning plan based on your assessment, including cardiopulmonary testing when arranged; do not jump directly to competition demands. Do not begin with uncontrolled arrhythmia or high-risk hypertrophic cardiomyopathy until the specialist has determined an appropriate plan.",
+        "ru": "Возвращайтесь к спорту только после разрешения кардиолога. Следуйте поэтапному плану подготовки к конкретному спорту, составленному по обследованию, включая кардиопульмональный тест, если он назначен; не переходите сразу к соревновательным нагрузкам. При неконтролируемой аритмии или гипертрофической кардиомиопатии высокого риска не начинайте, пока специалист не определит подходящий план.",
+        "uz-Latn": "Sportga faqat kardiolog ruxsatidan keyin qayting. Baholash va, tayinlangan bo‘lsa, kardiopulmonal test asosida tuzilgan sportga xos bosqichma-bosqich tayyorgarlik rejasiga amal qiling; darhol musobaqa yuklamasiga o‘tmang. Nazoratsiz aritmiya yoki yuqori xavfli gipertrofik kardiomiopatiyada mutaxassis mos rejani aniqlamaguncha boshlamang.",
+        "uz-Cyrl": "Спортга фақат кардиолог рухсатидан кейин қайтинг. Баҳолаш ва, тайинланган бўлса, кардиопульмонал тест асосида тузилган спортга хос босқичма-босқич тайёргарлик режасига амал қилинг; дарҳол мусобақа юкламасига ўтманг. Назоратсиз аритмия ёки юқори хавфли гипертрофик кардиомиопатияда мутахассис мос режани аниқламагунча бошламанг."
+      }
+    },
+    {
+      "exercise_id": "CR_EXT_AF_RATE_001",
+      "canonical_name": "AF Rate-Control Exercise Protocol",
+      "source_file": "app/services/registries/cardiac_registry.py",
+      "source_line": 10939,
+      "source_fields": [
+        "precautions",
+        "contraindications",
+        "equipment_needed",
+        "canonical_name"
+      ],
+      "clinical_representation": {
+        "procedure": "Check your rhythm as instructed before exercise. With atrial fibrillation, guide effort by the prescribed perceived-exertion range and ability to talk rather than trying to reach a peak heart-rate target. Do not begin if your resting ventricular rate is uncontrolled or atrial fibrillation is newly diagnosed; obtain the team's assessment first.",
+        "patient_dose_policy": "Effort, duration, repetitions, frequency, load, device settings and clearance are individualized in the patient prescription; no registry default is a universal prescription.",
+        "source_precautions": [
+          "RPE primary guide (HR unreliable in AF)",
+          "Talk test",
+          "Avoid peak HR targets",
+          "Rhythm check pre-exercise"
+        ],
+        "source_contraindications": [
+          "Uncontrolled ventricular rate >110 at rest",
+          "New-onset AF <48h"
+        ],
+        "source_policy": "Internal exact-ID procedural and safety facts transformed into patient instructions; historical generated plans not used."
+      },
+      "instructions": {
+        "en": "Check your rhythm as instructed before exercise. With atrial fibrillation, guide effort by the prescribed perceived-exertion range and ability to talk rather than trying to reach a peak heart-rate target. Do not begin if your resting ventricular rate is uncontrolled or atrial fibrillation is newly diagnosed; obtain the team's assessment first.",
+        "ru": "Перед занятием проверьте ритм по инструкции. При фибрилляции предсердий ориентируйтесь на назначенный диапазон субъективной нагрузки и возможность разговаривать, а не стремитесь достичь пикового целевого пульса. Не начинайте при неконтролируемой частоте желудочковых сокращений в покое или впервые выявленной фибрилляции предсердий; сначала получите оценку команды.",
+        "uz-Latn": "Mashqdan oldin ritmni ko‘rsatilganidek tekshiring. Bo‘lmachalar fibrillyatsiyasida eng yuqori maqsadli pulsga intilish o‘rniga, belgilangan seziladigan zo‘riqish oralig‘i va gapira olish qobiliyatiga qarab yuklamani boshqaring. Tinch holatda qorinchalar urish tezligi nazoratsiz bo‘lsa yoki bo‘lmachalar fibrillyatsiyasi yangi aniqlangan bo‘lsa, boshlamang; avval jamoaga baholating.",
+        "uz-Cyrl": "Машқдан олдин ритмни кўрсатилганидек текширинг. Бўлмачалар фибрилляциясида энг юқори мақсадли пульсга интилиш ўрнига, белгиланган сезиладиган зўриқиш оралиғи ва гапира олиш қобилиятига қараб юкламани бошқаринг. Тинч ҳолатда қоринчалар уриш тезлиги назоратсиз бўлса ёки бўлмачалар фибрилляцияси янги аниқланган бўлса, бошламанг; аввал жамоага баҳолатинг."
+      }
+    },
+    {
+      "exercise_id": "CR_EXT_ENDOTHELIAL_001",
+      "canonical_name": "Endothelial Function Training",
+      "source_file": "app/services/registries/cardiac_registry.py",
+      "source_line": 10634,
+      "source_fields": [
+        "precautions",
+        "contraindications",
+        "equipment_needed",
+        "canonical_name"
+      ],
+      "clinical_representation": {
+        "procedure": "Perform the moderate aerobic activity selected in your prescription at a consistent, tolerable effort. Follow the agreed regular schedule over time rather than compensating for missed sessions with a very intense workout. Do not start with unstable angina.",
+        "patient_dose_policy": "Effort, duration, repetitions, frequency, load, device settings and clearance are individualized in the patient prescription; no registry default is a universal prescription.",
+        "source_precautions": [
+          "Moderate aerobic 50-70% VO2max",
+          "Consistent daily sessions",
+          "8+ weeks minimum for vascular adaptation"
+        ],
+        "source_contraindications": [
+          "Unstable angina"
+        ],
+        "source_policy": "Internal exact-ID procedural and safety facts transformed into patient instructions; historical generated plans not used."
+      },
+      "instructions": {
+        "en": "Perform the moderate aerobic activity selected in your prescription at a consistent, tolerable effort. Follow the agreed regular schedule over time rather than compensating for missed sessions with a very intense workout. Do not start with unstable angina.",
+        "ru": "Выполняйте выбранную в назначении аэробную активность умеренной интенсивности, сохраняя устойчивую переносимую нагрузку. Соблюдайте согласованный регулярный график длительно, а не компенсируйте пропуски чрезмерно интенсивной тренировкой. Не начинайте при нестабильной стенокардии.",
+        "uz-Latn": "Ko‘rsatmangizda tanlangan o‘rtacha aerob faollikni bir maromdagi, ko‘tara oladigan zo‘riqishda bajaring. Qoldirilgan mashg‘ulotni juda kuchli mashq bilan qoplash o‘rniga, kelishilgan muntazam jadvalga uzoq muddat amal qiling. Beqaror stenokardiyada boshlamang.",
+        "uz-Cyrl": "Кўрсатмангизда танланган ўртача аэроб фаолликни бир маромдаги, кўтара оладиган зўриқишда бажаринг. Қолдирилган машғулотни жуда кучли машқ билан қоплаш ўрнига, келишилган мунтазам жадвалга узоқ муддат амал қилинг. Беқарор стенокардияда бошламанг."
+      }
+    },
+    {
+      "exercise_id": "CR_EXT_PREHAB_001",
+      "canonical_name": "Cardiac Prehabilitation Program",
+      "source_file": "app/services/registries/cardiac_registry.py",
+      "source_line": 10222,
+      "source_fields": [
+        "precautions",
+        "contraindications",
+        "equipment_needed",
+        "canonical_name"
+      ],
+      "clinical_representation": {
+        "procedure": "Before surgery, follow the team-selected combination of aerobic, strength and breathing activities. Coordinate sessions with the planned operation and nutrition programme, using the prescribed effort and rest periods. Do not start with unstable circulation or active cardiac ischaemia; notify the surgical or rehabilitation team.",
+        "patient_dose_policy": "Effort, duration, repetitions, frequency, load, device settings and clearance are individualized in the patient prescription; no registry default is a universal prescription.",
+        "source_precautions": [
+          "2-8 weeks before surgery",
+          "Multicomponent: aerobic+strength+respiratory",
+          "Nutritional optimization"
+        ],
+        "source_contraindications": [
+          "Hemodynamic instability",
+          "Active ischemia"
+        ],
+        "source_policy": "Internal exact-ID procedural and safety facts transformed into patient instructions; historical generated plans not used."
+      },
+      "instructions": {
+        "en": "Before surgery, follow the team-selected combination of aerobic, strength and breathing activities. Coordinate sessions with the planned operation and nutrition programme, using the prescribed effort and rest periods. Do not start with unstable circulation or active cardiac ischaemia; notify the surgical or rehabilitation team.",
+        "ru": "До операции выполняйте подобранное командой сочетание аэробных, силовых и дыхательных упражнений. Согласуйте занятия с планом операции и питания, соблюдая назначенную интенсивность и отдых. Не начинайте при нестабильном кровообращении или активной ишемии сердца; сообщите хирургической или реабилитационной команде.",
+        "uz-Latn": "Operatsiyadan oldin jamoa tanlagan aerob, kuch va nafas faoliyatlari majmuasini bajaring. Mashg‘ulotlarni rejalashtirilgan operatsiya va ovqatlanish dasturi bilan muvofiqlashtirib, belgilangan zo‘riqish va dam olishga amal qiling. Beqaror qon aylanishi yoki yurakning faol ishemiyasida boshlamang; jarrohlik yoki reabilitatsiya jamoasiga xabar bering.",
+        "uz-Cyrl": "Операциядан олдин жамоа танлаган аэроб, куч ва нафас фаолиятлари мажмуасини бажаринг. Машғулотларни режалаштирилган операция ва овқатланиш дастури билан мувофиқлаштириб, белгиланган зўриқиш ва дам олишга амал қилинг. Беқарор қон айланиши ёки юракнинг фаол ишемиясида бошламанг; жарроҳлик ёки реабилитация жамоасига хабар беринг."
+      }
+    },
+    {
+      "exercise_id": "CR_EXT_LIPID_EXERCISE_001",
+      "canonical_name": "Lipid Management Exercise Protocol",
+      "source_file": "app/services/registries/cardiac_registry.py",
+      "source_line": 10788,
+      "source_fields": [
+        "precautions",
+        "contraindications",
+        "equipment_needed",
+        "canonical_name"
+      ],
+      "clinical_representation": {
+        "procedure": "Accumulate the prescribed weekly volume of aerobic activity across manageable sessions. Build regular participation rather than making each session harder, and combine the activity plan with dietary counselling. Follow your cardiac rehabilitation limits and individual progression.",
+        "patient_dose_policy": "Effort, duration, repetitions, frequency, load, device settings and clearance are individualized in the patient prescription; no registry default is a universal prescription.",
+        "source_precautions": [
+          "Volume > intensity for lipid benefit",
+          "150+ min/week minimum",
+          "Combined with dietary counseling"
+        ],
+        "source_contraindications": [
+          "None"
+        ],
+        "source_policy": "Internal exact-ID procedural and safety facts transformed into patient instructions; historical generated plans not used."
+      },
+      "instructions": {
+        "en": "Accumulate the prescribed weekly volume of aerobic activity across manageable sessions. Build regular participation rather than making each session harder, and combine the activity plan with dietary counselling. Follow your cardiac rehabilitation limits and individual progression.",
+        "ru": "Набирайте назначенный недельный объём аэробной активности посильными занятиями. Развивайте регулярность, а не делайте каждое занятие всё тяжелее; сочетайте план активности с консультацией по питанию. Соблюдайте ограничения кардиореабилитации и индивидуальный план повышения нагрузки.",
+        "uz-Latn": "Belgilangan haftalik aerob faollik hajmini ko‘tara oladigan mashg‘ulotlarga taqsimlab yig‘ing. Har bir mashg‘ulotni og‘irlashtirish o‘rniga muntazamlikni oshiring va faollik rejasini ovqatlanish maslahati bilan birga olib boring. Yurak reabilitatsiyasi chegaralari va shaxsiy yuklama oshirish rejasiga amal qiling.",
+        "uz-Cyrl": "Белгиланган ҳафталик аэроб фаоллик ҳажмини кўтара оладиган машғулотларга тақсимлаб йиғинг. Ҳар бир машғулотни оғирлаштириш ўрнига мунтазамликни оширинг ва фаоллик режасини овқатланиш маслаҳати билан бирга олиб боринг. Юрак реабилитацияси чегаралари ва шахсий юклама ошириш режасига амал қилинг."
+      }
+    },
+    {
+      "exercise_id": "CR_EXT_WEARABLE_001",
+      "canonical_name": "Wearable-Guided Walking Program",
+      "source_file": "app/services/registries/cardiac_registry.py",
+      "source_line": 9848,
+      "source_fields": [
+        "precautions",
+        "contraindications",
+        "equipment_needed",
+        "canonical_name"
+      ],
+      "clinical_representation": {
+        "procedure": "Wear the monitor as instructed and check that the clinician-set heart-rate zone and upper-limit alerts are active before walking. Walk within the prescribed range, responding to symptoms as well as the device; an alert is a reason to follow the agreed stop or review plan. Share the walking and heart-rate record with your care team; do not raise the alert limit yourself.",
+        "patient_dose_policy": "Effort, duration, repetitions, frequency, load, device settings and clearance are individualized in the patient prescription; no registry default is a universal prescription.",
+        "source_precautions": [
+          "HR zone targets set by clinician",
+          "Automated alerts for HR ceiling",
+          "Data shared with care team"
+        ],
+        "source_contraindications": [
+          "None"
+        ],
+        "source_policy": "Internal exact-ID procedural and safety facts transformed into patient instructions; historical generated plans not used."
+      },
+      "instructions": {
+        "en": "Wear the monitor as instructed and check that the clinician-set heart-rate zone and upper-limit alerts are active before walking. Walk within the prescribed range, responding to symptoms as well as the device; an alert is a reason to follow the agreed stop or review plan. Share the walking and heart-rate record with your care team; do not raise the alert limit yourself.",
+        "ru": "Наденьте монитор по инструкции и перед ходьбой проверьте, что заданные врачом зона пульса и предупреждения о верхнем пределе включены. Ходите в назначенном диапазоне, учитывая симптомы наряду с показаниями прибора; при сигнале следуйте согласованному плану остановки или оценки. Передавайте команде записи ходьбы и пульса; не повышайте предел предупреждения самостоятельно.",
+        "uz-Latn": "Monitorni ko‘rsatilganidek taqing va yurishdan oldin shifokor belgilagan puls oralig‘i hamda yuqori chegara ogohlantirishlari yoqilganini tekshiring. Belgilangan oraliqda yuring, qurilma bilan birga alomatlarni ham hisobga oling; signal bo‘lsa kelishilgan to‘xtash yoki tekshirtirish rejasiga amal qiling. Yurish va puls yozuvlarini davolovchi jamoaga ulashing; ogohlantirish chegarasini o‘zingiz oshirmang.",
+        "uz-Cyrl": "Мониторни кўрсатилганидек тақинг ва юришдан олдин шифокор белгилаган пульс оралиғи ҳамда юқори чегара огоҳлантиришлари ёқилганини текширинг. Белгиланган оралиқда юринг, қурилма билан бирга аломатларни ҳам ҳисобга олинг; сигнал бўлса келишилган тўхташ ёки текширтириш режасига амал қилинг. Юриш ва пульс ёзувларини даволовчи жамоага улашинг; огоҳлантириш чегарасини ўзингиз оширманг."
+      }
+    },
+    {
+      "exercise_id": "CR_STERN_LIFT_PROGRESS_001",
+      "canonical_name": "Lifting Progression Protocol",
+      "source_file": "app/services/registries/cardiac_registry.py",
+      "source_line": 4791,
+      "source_fields": [
+        "precautions",
+        "contraindications",
+        "equipment_needed",
+        "canonical_name"
+      ],
+      "clinical_representation": {
+        "procedure": "After sternotomy, use only the lifting load cleared for your healing stage by the surgical team. Lift light objects with both hands close to your body; increase load gradually only after review rather than following a universal weight-by-week table. Stop and report new wound pain, swelling or a feeling of movement at the breastbone.",
+        "patient_dose_policy": "Effort, duration, repetitions, frequency, load, device settings and clearance are individualized in the patient prescription; no registry default is a universal prescription.",
+        "source_precautions": [
+          "Weeks 0-6: 2-5 kg max",
+          "Weeks 6-8: gradual increase",
+          "Weeks 8-12: 5-7 kg",
+          "12+ weeks: near normal"
+        ],
+        "source_contraindications": [],
+        "source_safety_resolution": {
+          "resolution": "Replaced universal weight-by-week clearance with surgical healing assessment and close-body two-handed lift.",
+          "sources": [
+            "https://www.kentcht.nhs.uk/leaflet/early-post-cardiac-surgery-care/"
+          ]
+        },
+        "source_policy": "Internal exact-ID procedural and safety facts transformed into patient instructions; historical generated plans not used."
+      },
+      "instructions": {
+        "en": "After sternotomy, use only the lifting load cleared for your healing stage by the surgical team. Lift light objects with both hands close to your body; increase load gradually only after review rather than following a universal weight-by-week table. Stop and report new wound pain, swelling or a feeling of movement at the breastbone.",
+        "ru": "После стернотомии поднимайте только вес, разрешённый хирургической командой для вашей стадии заживления. Лёгкие предметы поднимайте двумя руками близко к туловищу; увеличивайте вес постепенно только после оценки, а не по универсальной таблице веса по неделям. Остановитесь и сообщите о новой боли в ране, отёке или ощущении подвижности грудины.",
+        "uz-Latn": "Sternotomiyadan so‘ng faqat jarrohlik jamoasi bitish bosqichingiz uchun ruxsat bergan yukni ko‘taring. Yengil buyumlarni ikki qo‘l bilan gavdaga yaqin tutib ko‘taring; yukni umumiy haftalik vazn jadvaliga qarab emas, faqat tekshiruvdan keyin asta oshiring. Yarada yangi og‘riq, shish yoki to‘sh suyagi qimirlayotgandek sezgi bo‘lsa, to‘xtab xabar bering.",
+        "uz-Cyrl": "Стернотомиядан сўнг фақат жарроҳлик жамоаси битиш босқичингиз учун рухсат берган юкни кўтаринг. Енгил буюмларни икки қўл билан гавдага яқин тутиб кўтаринг; юкни умумий ҳафталик вазн жадвалига қараб эмас, фақат текширувдан кейин аста оширинг. Ярада янги оғриқ, шиш ёки тўш суяги қимирлаётгандек сезги бўлса, тўхтаб хабар беринг."
+      }
+    },
+    {
+      "exercise_id": "CR_EXT_SECONDARY_PREV_001",
+      "canonical_name": "Secondary Prevention Education (Ischemic)",
+      "source_file": "app/services/registries/cardiac_registry.py",
+      "source_line": 10899,
+      "source_fields": [
+        "precautions",
+        "contraindications",
+        "equipment_needed",
+        "canonical_name"
+      ],
+      "clinical_representation": {
+        "procedure": "Review your medication schedule, agreed risk-factor targets and daily lifestyle plan with the care team. Explain back how you will take the prescribed medicines and carry out the agreed changes, then record your follow-up appointments. Raise any difficulty with the team rather than stopping or changing medication yourself.",
+        "patient_dose_policy": "Effort, duration, repetitions, frequency, load, device settings and clearance are individualized in the patient prescription; no registry default is a universal prescription.",
+        "source_precautions": [
+          "Medication adherence",
+          "Risk factor targets",
+          "Lifestyle modification plan",
+          "Follow-up scheduling"
+        ],
+        "source_contraindications": [
+          "None"
+        ],
+        "source_policy": "Internal exact-ID procedural and safety facts transformed into patient instructions; historical generated plans not used."
+      },
+      "instructions": {
+        "en": "Review your medication schedule, agreed risk-factor targets and daily lifestyle plan with the care team. Explain back how you will take the prescribed medicines and carry out the agreed changes, then record your follow-up appointments. Raise any difficulty with the team rather than stopping or changing medication yourself.",
+        "ru": "Разберите с командой расписание лекарств, согласованные целевые показатели факторов риска и ежедневный план образа жизни. Своими словами объясните, как будете принимать назначенные препараты и выполнять согласованные изменения, затем запишите контрольные приёмы. При трудностях обращайтесь к команде, а не отменяйте и не меняйте лекарства самостоятельно.",
+        "uz-Latn": "Davolovchi jamoa bilan dori jadvali, xavf omillari uchun kelishilgan maqsadlar va kundalik turmush rejasini ko‘rib chiqing. Buyurilgan dorilarni qanday qabul qilishingiz va kelishilgan o‘zgarishlarni qanday bajarishingizni o‘z so‘zingiz bilan tushuntiring, so‘ng nazorat qabullarini yozib oling. Qiyinchilik bo‘lsa dorini o‘zingiz to‘xtatish yoki o‘zgartirish o‘rniga jamoaga murojaat qiling.",
+        "uz-Cyrl": "Даволовчи жамоа билан дори жадвали, хавф омиллари учун келишилган мақсадлар ва кундалик турмуш режасини кўриб чиқинг. Буюрилган дориларни қандай қабул қилишингиз ва келишилган ўзгаришларни қандай бажаришингизни ўз сўзингиз билан тушунтиринг, сўнг назорат қабулларини ёзиб олинг. Қийинчилик бўлса дорини ўзингиз тўхтатиш ёки ўзгартириш ўрнига жамоага мурожаат қилинг."
+      }
+    },
+    {
+      "exercise_id": "CR_EXT_ISCH_PRECOND_001",
+      "canonical_name": "Ischemic Preconditioning Warm-Up",
+      "source_file": "app/services/registries/cardiac_registry.py",
+      "source_line": 10464,
+      "source_fields": [
+        "precautions",
+        "contraindications",
+        "equipment_needed",
+        "canonical_name"
+      ],
+      "clinical_representation": {
+        "procedure": "Use the warm-up, rest and repeat-warm-up sequence only when specifically prescribed and supervised by your cardiac rehabilitation team. Keep it below the level that causes angina; do not deliberately provoke chest pain. If pain occurs, stop, rest and follow your prescribed angina action plan rather than continuing to the main session. Do not start with unstable angina or a recent acute coronary event without medical clearance.",
+        "patient_dose_policy": "Effort, duration, repetitions, frequency, load, device settings and clearance are individualized in the patient prescription; no registry default is a universal prescription.",
+        "source_precautions": [
+          "Warm-up 5 min -> rest 5 min -> warm-up again 5 min -> main session",
+          "First warm-up may provoke mild angina (expected)",
+          "GTN available"
+        ],
+        "source_contraindications": [
+          "Unstable angina",
+          "Recent ACS <48h"
+        ],
+        "source_safety_resolution": {
+          "resolution": "Removed instruction to provoke angina; retained prescribed supervised warm-up/rest/repeat sequence with stop-on-pain rule. No claim of induced ischaemia benefit.",
+          "sources": [
+            "https://www.bhf.org.uk/informationsupport/heart-matters-magazine/activity/exercising-with-a-heart-condition/exercising-with-angina"
+          ]
+        },
+        "source_policy": "Internal exact-ID procedural and safety facts transformed into patient instructions; historical generated plans not used."
+      },
+      "instructions": {
+        "en": "Use the warm-up, rest and repeat-warm-up sequence only when specifically prescribed and supervised by your cardiac rehabilitation team. Keep it below the level that causes angina; do not deliberately provoke chest pain. If pain occurs, stop, rest and follow your prescribed angina action plan rather than continuing to the main session. Do not start with unstable angina or a recent acute coronary event without medical clearance.",
+        "ru": "Используйте последовательность «разминка, отдых, повторная разминка» только по специальному назначению и под наблюдением команды кардиореабилитации. Держите нагрузку ниже уровня, вызывающего стенокардию; не провоцируйте боль в груди намеренно. Если боль появилась, остановитесь, отдохните и следуйте назначенному плану действий при стенокардии, а не переходите к основной тренировке. Не начинайте при нестабильной стенокардии или после недавнего острого коронарного события без разрешения врача.",
+        "uz-Latn": "Qizish, dam olish va takroriy qizish ketma-ketligini faqat yurak reabilitatsiyasi jamoasi alohida buyurganida va uning nazoratida bajaring. Yuklamani stenokardiya chaqiradigan darajadan past saqlang; ko‘krak og‘rig‘ini ataylab keltirib chiqarmang. Og‘riq bo‘lsa asosiy mashg‘ulotga o‘tmay, to‘xtang, dam oling va stenokardiya uchun buyurilgan harakat rejasiga amal qiling. Beqaror stenokardiyada yoki yaqinda o‘tkir koronar hodisa bo‘lganida shifokor ruxsatisiz boshlamang.",
+        "uz-Cyrl": "Қизиш, дам олиш ва такрорий қизиш кетма-кетлигини фақат юрак реабилитацияси жамоаси алоҳида буюрганида ва унинг назоратида бажаринг. Юкламани стенокардия чақирадиган даражадан паст сақланг; кўкрак оғриғини атайлаб келтириб чиқарманг. Оғриқ бўлса асосий машғулотга ўтмай, тўхтанг, дам олинг ва стенокардия учун буюрилган ҳаракат режасига амал қилинг. Беқарор стенокардияда ёки яқинда ўткир коронар ҳодиса бўлганида шифокор рухсатисиз бошламанг."
+      },
+      "name_corrections": {
+        "en": "Supervised Repeated Warm-Up",
+        "ru": "Повторная разминка под наблюдением",
+        "uz-Latn": "Nazorat ostida takroriy qizish",
+        "uz-Cyrl": "Назорат остида такрорий қизиш"
+      }
+    },
+    {
+      "exercise_id": "CR_EXT_AQUA_RESIST_001",
+      "canonical_name": "Aquatic Resistance Training (Cardiac)",
+      "source_file": "app/services/registries/cardiac_registry.py",
+      "source_line": 11199,
+      "source_fields": [
+        "precautions",
+        "contraindications",
+        "equipment_needed",
+        "canonical_name"
+      ],
+      "clinical_representation": {
+        "procedure": "Use the prescribed water-resistance movements with a trained partner or supervisor and the pool temperature and depth approved by your cardiac team. Judge effort by perceived exertion; chest-deep immersion increases the blood returning to the heart. Do not enter with an open wound, uncontrolled heart failure or an unhealed sternotomy. Obtain individual clearance if you have an implanted defibrillator.",
+        "patient_dose_policy": "Effort, duration, repetitions, frequency, load, device settings and clearance are individualized in the patient prescription; no registry default is a universal prescription.",
+        "source_precautions": [
+          "Water temp 28-31C",
+          "Chest-depth immersion increases preload",
+          "RPE primary guide",
+          "Buddy system"
+        ],
+        "source_contraindications": [
+          "Open wound",
+          "ICD (relative)",
+          "Post sternotomy <12 weeks",
+          "Uncontrolled HF"
+        ],
+        "source_policy": "Internal exact-ID procedural and safety facts transformed into patient instructions; historical generated plans not used."
+      },
+      "instructions": {
+        "en": "Use the prescribed water-resistance movements with a trained partner or supervisor and the pool temperature and depth approved by your cardiac team. Judge effort by perceived exertion; chest-deep immersion increases the blood returning to the heart. Do not enter with an open wound, uncontrolled heart failure or an unhealed sternotomy. Obtain individual clearance if you have an implanted defibrillator.",
+        "ru": "Выполняйте назначенные движения с сопротивлением воды с обученным партнёром или специалистом, при температуре и глубине бассейна, разрешённых кардиологической командой. Оценивайте субъективную нагрузку: погружение до груди увеличивает возврат крови к сердцу. Не входите в воду при открытой ране, неконтролируемой сердечной недостаточности или незажившей стернотомии. При имплантированном дефибрилляторе получите индивидуальное разрешение.",
+        "uz-Latn": "Suv qarshiligi bilan belgilangan harakatlarni o‘qitilgan hamroh yoki mutaxassis bilan, yurak jamoasi ruxsat bergan suv harorati va chuqurligida bajaring. Zo‘riqishni his qilishingizga qarab baholang; ko‘krakkacha suvga tushish yurakka qaytadigan qonni ko‘paytiradi. Ochiq yara, nazoratsiz yurak yetishmovchiligi yoki bitmagan sternotomiya bo‘lsa suvga kirmang. Implantatsiya qilingan defibrillyatoringiz bo‘lsa, alohida ruxsat oling.",
+        "uz-Cyrl": "Сув қаршилиги билан белгиланган ҳаракатларни ўқитилган ҳамроҳ ёки мутахассис билан, юрак жамоаси рухсат берган сув ҳарорати ва чуқурлигида бажаринг. Зўриқишни ҳис қилишингизга қараб баҳоланг; кўкраккача сувга тушиш юракка қайтадиган қонни кўпайтиради. Очиқ яра, назоратсиз юрак етишмовчилиги ёки битмаган стернотомия бўлса сувга кирманг. Имплантация қилинган дефибрилляторингиз бўлса, алоҳида рухсат олинг."
+      }
+    },
+    {
+      "exercise_id": "CR_EXT_STAIR_NEG_001",
+      "canonical_name": "Stair Negotiation Training",
+      "source_file": "app/services/registries/cardiac_registry.py",
+      "source_line": 7570,
+      "source_fields": [
+        "precautions",
+        "contraindications",
+        "equipment_needed",
+        "canonical_name"
+      ],
+      "clinical_representation": {
+        "procedure": "Hold the handrail and practise the stair pattern assessed for you: one foot after the other on successive steps, or both feet meeting on each step. Use the prescribed pace and assistance, watching for symptoms rather than rushing. Do not begin with unstable angina or severe decompensated heart failure; complete the supervised stair assessment before using stairs independently.",
+        "patient_dose_policy": "Effort, duration, repetitions, frequency, load, device settings and clearance are individualized in the patient prescription; no registry default is a universal prescription.",
+        "source_precautions": [
+          "Handrail use",
+          "Step-over-step or step-to pattern",
+          "Monitor symptoms",
+          "Pre-discharge assessment"
+        ],
+        "source_contraindications": [
+          "Unstable angina",
+          "Severe decompensated HF"
+        ],
+        "source_policy": "Internal exact-ID procedural and safety facts transformed into patient instructions; historical generated plans not used."
+      },
+      "instructions": {
+        "en": "Hold the handrail and practise the stair pattern assessed for you: one foot after the other on successive steps, or both feet meeting on each step. Use the prescribed pace and assistance, watching for symptoms rather than rushing. Do not begin with unstable angina or severe decompensated heart failure; complete the supervised stair assessment before using stairs independently.",
+        "ru": "Держитесь за перила и отрабатывайте подобранный способ: поочерёдно ставьте ноги на следующие ступени либо приставляйте вторую ногу на ту же ступень. Соблюдайте назначенный темп и помощь, следите за симптомами и не спешите. Не начинайте при нестабильной стенокардии или тяжёлой декомпенсированной сердечной недостаточности; перед самостоятельной ходьбой по лестнице пройдите оценку под наблюдением.",
+        "uz-Latn": "Tutqichdan ushlang va siz uchun baholangan zinadan yurish usulini mashq qiling: oyoqlarni navbatdagi pog‘onalarga navbat bilan qo‘yish yoki har bir pog‘onada ikkala oyoqni birlashtirish. Belgilangan tezlik va yordamdan foydalaning, shoshilmay alomatlarni kuzating. Beqaror stenokardiya yoki og‘ir dekompensatsiyalangan yurak yetishmovchiligida boshlamang; zinadan mustaqil yurishdan oldin nazorat ostida baholashdan o‘ting.",
+        "uz-Cyrl": "Тутқичдан ушланг ва сиз учун баҳоланган зинадан юриш усулини машқ қилинг: оёқларни навбатдаги поғоналарга навбат билан қўйиш ёки ҳар бир поғонада иккала оёқни бирлаштириш. Белгиланган тезлик ва ёрдамдан фойдаланинг, шошилмай аломатларни кузатинг. Беқарор стенокардия ёки оғир декомпенсацияланган юрак етишмовчилигида бошламанг; зинадан мустақил юришдан олдин назорат остида баҳолашдан ўтинг."
+      }
+    },
+    {
+      "exercise_id": "CR_EXT_SELF_MONITOR_001",
+      "canonical_name": "Cardiac Self-Monitoring Training",
+      "source_file": "app/services/registries/cardiac_registry.py",
+      "source_line": 10826,
+      "source_fields": [
+        "precautions",
+        "contraindications",
+        "equipment_needed",
+        "canonical_name"
+      ],
+      "clinical_representation": {
+        "procedure": "Practise measuring your pulse and blood pressure using the technique and equipment demonstrated by the care team. Record the readings and any symptoms, then compare them with your individual action limits. Explain back which symptoms require stopping activity, contacting the team or obtaining emergency care; use the written action plan instead of changing treatment yourself.",
+        "patient_dose_policy": "Effort, duration, repetitions, frequency, load, device settings and clearance are individualized in the patient prescription; no registry default is a universal prescription.",
+        "source_precautions": [
+          "HR monitoring skill",
+          "BP self-measurement",
+          "Symptom recognition",
+          "When to seek emergency care"
+        ],
+        "source_contraindications": [
+          "None"
+        ],
+        "source_policy": "Internal exact-ID procedural and safety facts transformed into patient instructions; historical generated plans not used."
+      },
+      "instructions": {
+        "en": "Practise measuring your pulse and blood pressure using the technique and equipment demonstrated by the care team. Record the readings and any symptoms, then compare them with your individual action limits. Explain back which symptoms require stopping activity, contacting the team or obtaining emergency care; use the written action plan instead of changing treatment yourself.",
+        "ru": "Отработайте измерение пульса и давления техникой и прибором, показанными командой. Записывайте показания и симптомы, затем сравнивайте их с индивидуальными порогами для действий. Своими словами объясните, при каких симптомах нужно прекратить активность, связаться с командой или обратиться за экстренной помощью; следуйте письменному плану, а не меняйте лечение самостоятельно.",
+        "uz-Latn": "Jamoa ko‘rsatgan usul va asbob bilan puls hamda qon bosimini o‘lchashni mashq qiling. Natijalar va alomatlarni yozing, so‘ng ularni shaxsiy harakat chegaralaringiz bilan solishtiring. Qaysi alomatlarda faollikni to‘xtatish, jamoaga murojaat qilish yoki shoshilinch yordam olish kerakligini o‘z so‘zingiz bilan tushuntiring; davolashni o‘zingiz o‘zgartirmay, yozma rejaga amal qiling.",
+        "uz-Cyrl": "Жамоа кўрсатган усул ва асбоб билан пульс ҳамда қон босимини ўлчашни машқ қилинг. Натижалар ва аломатларни ёзинг, сўнг уларни шахсий ҳаракат чегараларингиз билан солиштиринг. Қайси аломатларда фаолликни тўхтатиш, жамоага мурожаат қилиш ёки шошилинч ёрдам олиш кераклигини ўз сўзингиз билан тушунтиринг; даволашни ўзингиз ўзгартирмай, ёзма режага амал қилинг."
+      }
+    },
+    {
+      "exercise_id": "CR_EXT_MENOPAUSE_001",
+      "canonical_name": "Menopause Cardiac Fitness Program",
+      "source_file": "app/services/registries/cardiac_registry.py",
+      "source_line": 10184,
+      "source_fields": [
+        "precautions",
+        "contraindications",
+        "equipment_needed",
+        "canonical_name"
+      ],
+      "clinical_representation": {
+        "procedure": "Follow the cardiac fitness plan that includes weight-bearing activity selected for your bone health. Adjust the environment and pace to avoid overheating, and follow your prescribed hydration advice. Do not start with unstable angina; the team should adapt the activities if bone fragility limits impact or loading.",
+        "patient_dose_policy": "Effort, duration, repetitions, frequency, load, device settings and clearance are individualized in the patient prescription; no registry default is a universal prescription.",
+        "source_precautions": [
+          "Bone density consideration",
+          "Weight-bearing exercise included",
+          "Thermoregulation awareness"
+        ],
+        "source_contraindications": [
+          "Unstable angina"
+        ],
+        "source_policy": "Internal exact-ID procedural and safety facts transformed into patient instructions; historical generated plans not used."
+      },
+      "instructions": {
+        "en": "Follow the cardiac fitness plan that includes weight-bearing activity selected for your bone health. Adjust the environment and pace to avoid overheating, and follow your prescribed hydration advice. Do not start with unstable angina; the team should adapt the activities if bone fragility limits impact or loading.",
+        "ru": "Следуйте кардиотренировочному плану с нагрузкой весом тела, подобранной с учётом состояния костей. Подбирайте условия и темп, избегая перегрева, и соблюдайте назначенный питьевой режим. Не начинайте при нестабильной стенокардии; при хрупкости костей команда должна адаптировать ударную и весовую нагрузку.",
+        "uz-Latn": "Suyaklaringiz holatiga mos tanlangan tana vazni tushadigan faollikni o‘z ichiga olgan yurak jismoniy tayyorgarlik rejasiga amal qiling. Qizib ketmaslik uchun muhit va tezlikni moslashtiring, belgilangan suyuqlik tavsiyasiga rioya qiling. Beqaror stenokardiyada boshlamang; suyak mo‘rtligi zarba yoki yukni cheklasa, jamoa faollikni moslashtirishi kerak.",
+        "uz-Cyrl": "Суякларингиз ҳолатига мос танланган тана вазни тушадиган фаолликни ўз ичига олган юрак жисмоний тайёргарлик режасига амал қилинг. Қизиб кетмаслик учун муҳит ва тезликни мослаштиринг, белгиланган суюқлик тавсиясига риоя қилинг. Беқарор стенокардияда бошламанг; суяк мўртлиги зарба ёки юкни чекласа, жамоа фаолликни мослаштириши керак."
+      }
+    },
+    {
+      "exercise_id": "CR_EXT_STRESS_RESIL_001",
+      "canonical_name": "Stress-Resilient Exercise Training",
+      "source_file": "app/services/registries/cardiac_registry.py",
+      "source_line": 9759,
+      "source_fields": [
+        "precautions",
+        "contraindications",
+        "equipment_needed",
+        "canonical_name"
+      ],
+      "clinical_representation": {
+        "procedure": "With the rehabilitation team, practise the agreed activity at a manageable effort, then progress through the planned steps while recording your response. Use the coping strategy taught by the psychologist and acknowledge completed steps. Do not use exercise to push through an unmanaged panic episode; arrange assessment and support before continuing the programme.",
+        "patient_dose_policy": "Effort, duration, repetitions, frequency, load, device settings and clearance are individualized in the patient prescription; no registry default is a universal prescription.",
+        "source_precautions": [
+          "Psychologist collaboration recommended",
+          "Graded exertion exposure",
+          "Positive reinforcement"
+        ],
+        "source_contraindications": [
+          "Active panic disorder unmanaged"
+        ],
+        "source_policy": "Internal exact-ID procedural and safety facts transformed into patient instructions; historical generated plans not used."
+      },
+      "instructions": {
+        "en": "With the rehabilitation team, practise the agreed activity at a manageable effort, then progress through the planned steps while recording your response. Use the coping strategy taught by the psychologist and acknowledge completed steps. Do not use exercise to push through an unmanaged panic episode; arrange assessment and support before continuing the programme.",
+        "ru": "С реабилитационной командой отрабатывайте согласованную активность при посильном усилии, затем переходите по запланированным ступеням, записывая реакцию. Используйте приём совладания, которому обучил психолог, и отмечайте выполненные шаги. Не пытайтесь преодолеть неконтролируемую паническую атаку нагрузкой; перед продолжением программы организуйте оценку и поддержку.",
+        "uz-Latn": "Reabilitatsiya jamoasi bilan kelishilgan faollikni ko‘tara oladigan zo‘riqishda mashq qiling, so‘ng javobingizni yozib, rejalashtirilgan bosqichlardan o‘ting. Psixolog o‘rgatgan yengish usulidan foydalaning va bajarilgan bosqichlarni qayd eting. Nazorat qilinmagan vahima xurujini mashq bilan yengishga urinmang; dasturni davom ettirishdan oldin baholash va yordamni tashkil qiling.",
+        "uz-Cyrl": "Реабилитация жамоаси билан келишилган фаолликни кўтара оладиган зўриқишда машқ қилинг, сўнг жавобингизни ёзиб, режалаштирилган босқичлардан ўтинг. Психолог ўргатган енгиш усулидан фойдаланинг ва бажарилган босқичларни қайд этинг. Назорат қилинмаган ваҳима хуружини машқ билан енгишга уринманг; дастурни давом эттиришдан олдин баҳолаш ва ёрдамни ташкил қилинг."
+      }
+    },
+    {
+      "exercise_id": "CR_EXT_POWER_001",
+      "canonical_name": "Low-Load, High-Velocity Power Training - Cardiac",
+      "source_file": "app/services/registries/cardiac_registry.py",
+      "source_line": 10075,
+      "source_fields": [
+        "precautions",
+        "contraindications",
+        "equipment_needed",
+        "canonical_name"
+      ],
+      "clinical_representation": {
+        "procedure": "After strength and muscle-loss assessment, use the prescribed light load. Perform the lifting phase briskly but with control, then lower slowly; keep breathing and do not hold your breath or strain. Use only the movement and repetitions taught in your programme. Do not start with unstable angina or severe aortic stenosis.",
+        "patient_dose_policy": "Effort, duration, repetitions, frequency, load, device settings and clearance are individualized in the patient prescription; no registry default is a universal prescription.",
+        "source_precautions": [
+          "30-50% 1RM fast concentric / slow eccentric",
+          "Avoid Valsalva",
+          "Sarcopenia screening first"
+        ],
+        "source_contraindications": [
+          "Unstable angina",
+          "Severe aortic stenosis"
+        ],
+        "source_policy": "Internal exact-ID procedural and safety facts transformed into patient instructions; historical generated plans not used."
+      },
+      "instructions": {
+        "en": "After strength and muscle-loss assessment, use the prescribed light load. Perform the lifting phase briskly but with control, then lower slowly; keep breathing and do not hold your breath or strain. Use only the movement and repetitions taught in your programme. Do not start with unstable angina or severe aortic stenosis.",
+        "ru": "После оценки силы и потери мышечной массы используйте назначенный лёгкий вес. Подъём выполняйте быстро, но контролируемо, затем опускайте медленно; продолжайте дышать, не задерживая дыхание и не натуживаясь. Выполняйте только движение и число повторений, которым вас обучили в программе. Не начинайте при нестабильной стенокардии или тяжёлом аортальном стенозе.",
+        "uz-Latn": "Kuch va mushak kamayishi baholangach, belgilangan yengil yukdan foydalaning. Ko‘tarish bosqichini tez, ammo nazorat bilan bajaring, keyin sekin tushiring; nafasni ushlamay va kuchanmay nafas olishda davom eting. Faqat dasturingizda o‘rgatilgan harakat va takrorlar sonini bajaring. Beqaror stenokardiya yoki og‘ir aorta stenozida boshlamang.",
+        "uz-Cyrl": "Куч ва мушак камайиши баҳолангач, белгиланган енгил юкдан фойдаланинг. Кўтариш босқичини тез, аммо назорат билан бажаринг, кейин секин туширинг; нафасни ушламай ва кучанмай нафас олишда давом этинг. Фақат дастурингизда ўргатилган ҳаракат ва такрорлар сонини бажаринг. Беқарор стенокардия ёки оғир аорта стенозида бошламанг."
+      }
+    },
+    {
+      "exercise_id": "CR_STERN_RETURN_ACTIVITY_001",
+      "canonical_name": "Return to Activity Timeline",
+      "source_file": "app/services/registries/cardiac_registry.py",
+      "source_line": 4910,
+      "source_fields": [
+        "precautions",
+        "contraindications",
+        "equipment_needed",
+        "canonical_name"
+      ],
+      "clinical_representation": {
+        "procedure": "Review with the surgical team when you may resume swimming, golf, sexual activity and heavy work. Return in stages according to wound healing, breastbone stability, symptoms and your individual clearance, rather than using a fixed week number as permission. Delay water activities until the wound is healed and the team has approved them; report new wound pain or instability before progressing.",
+        "patient_dose_policy": "Effort, duration, repetitions, frequency, load, device settings and clearance are individualized in the patient prescription; no registry default is a universal prescription.",
+        "source_precautions": [
+          "Swimming: 6-8 weeks",
+          "Golf: 8-12 weeks",
+          "Sexual activity: 4-6 weeks",
+          "Heavy work: 12+ weeks"
+        ],
+        "source_contraindications": [],
+        "source_safety_resolution": {
+          "resolution": "Removed universal return week numbers; requires wound healing and individual surgical clearance.",
+          "sources": [
+            "https://www.kentcht.nhs.uk/leaflet/early-post-cardiac-surgery-care/"
+          ]
+        },
+        "source_policy": "Internal exact-ID procedural and safety facts transformed into patient instructions; historical generated plans not used."
+      },
+      "instructions": {
+        "en": "Review with the surgical team when you may resume swimming, golf, sexual activity and heavy work. Return in stages according to wound healing, breastbone stability, symptoms and your individual clearance, rather than using a fixed week number as permission. Delay water activities until the wound is healed and the team has approved them; report new wound pain or instability before progressing.",
+        "ru": "Обсудите с хирургической командой сроки возвращения к плаванию, гольфу, половой жизни и тяжёлой работе. Возвращайтесь поэтапно с учётом заживления раны, устойчивости грудины, симптомов и индивидуального разрешения; номер недели сам по себе не является разрешением. Отложите занятия в воде до заживления раны и разрешения команды; перед повышением нагрузки сообщите о новой боли в ране или нестабильности.",
+        "uz-Latn": "Jarrohlik jamoasi bilan suzish, golf, jinsiy hayot va og‘ir ishga qachon qaytishingizni ko‘rib chiqing. Haftalar sonini ruxsat deb qabul qilmay, yara bitishi, to‘sh suyagi barqarorligi, alomatlar va shaxsiy ruxsatga ko‘ra bosqichma-bosqich qayting. Yara bitib, jamoa ruxsat bermaguncha suvdagi faoliyatni qoldiring; yuklamani oshirishdan oldin yangi yara og‘rig‘i yoki beqarorlik haqida xabar bering.",
+        "uz-Cyrl": "Жарроҳлик жамоаси билан сузиш, гольф, жинсий ҳаёт ва оғир ишга қачон қайтишингизни кўриб чиқинг. Ҳафталар сонини рухсат деб қабул қилмай, яра битиши, тўш суяги барқарорлиги, аломатлар ва шахсий рухсатга кўра босқичма-босқич қайтинг. Яра битиб, жамоа рухсат бермагунча сувдаги фаолиятни қолдиринг; юкламани оширишдан олдин янги яра оғриғи ёки беқарорлик ҳақида хабар беринг."
+      }
+    },
+    {
+      "exercise_id": "CR_EXT_PREG_CARDIAC_001",
+      "canonical_name": "Pregnancy-Postpartum Cardiac Exercise",
+      "source_file": "app/services/registries/cardiac_registry.py",
+      "source_line": 10143,
+      "source_fields": [
+        "precautions",
+        "contraindications",
+        "equipment_needed",
+        "canonical_name"
+      ],
+      "clinical_representation": {
+        "procedure": "Exercise only after both obstetric and cardiology clearance, staying within your prescribed perceived-effort limit. Avoid lying flat on your back after 20 weeks of pregnancy and follow your individual hydration plan. Do not start with severe aortic stenosis, Marfan syndrome with aortic enlargement or decompensated heart failure; the specialist team must reassess.",
+        "patient_dose_policy": "Effort, duration, repetitions, frequency, load, device settings and clearance are individualized in the patient prescription; no registry default is a universal prescription.",
+        "source_precautions": [
+          "Obstetric + cardiology clearance",
+          "Avoid supine after 20 weeks",
+          "RPE 12-14 max",
+          "Hydration"
+        ],
+        "source_contraindications": [
+          "Severe aortic stenosis",
+          "Marfan with aortic dilation",
+          "Decompensated HF"
+        ],
+        "source_policy": "Internal exact-ID procedural and safety facts transformed into patient instructions; historical generated plans not used."
+      },
+      "instructions": {
+        "en": "Exercise only after both obstetric and cardiology clearance, staying within your prescribed perceived-effort limit. Avoid lying flat on your back after 20 weeks of pregnancy and follow your individual hydration plan. Do not start with severe aortic stenosis, Marfan syndrome with aortic enlargement or decompensated heart failure; the specialist team must reassess.",
+        "ru": "Занимайтесь только после разрешения акушера и кардиолога, соблюдая назначенный предел субъективной нагрузки. После 20 недель беременности избегайте положения лёжа на спине и соблюдайте индивидуальный питьевой режим. Не начинайте при тяжёлом аортальном стенозе, синдроме Марфана с расширением аорты или декомпенсированной сердечной недостаточности; требуется повторная оценка специалистов.",
+        "uz-Latn": "Faqat akusher va kardiolog ruxsatidan so‘ng, belgilangan seziladigan zo‘riqish chegarasida mashq qiling. Homiladorlikning 20 haftasidan keyin chalqancha tekis yotishdan saqlaning va shaxsiy suyuqlik rejasiga amal qiling. Og‘ir aorta stenozi, aorta kengayishi bilan Marfan sindromi yoki dekompensatsiyalangan yurak yetishmovchiligida boshlamang; mutaxassislar qayta baholashi kerak.",
+        "uz-Cyrl": "Фақат акушер ва кардиолог рухсатидан сўнг, белгиланган сезиладиган зўриқиш чегарасида машқ қилинг. Ҳомиладорликнинг 20 ҳафтасидан кейин чалқанча текис ётишдан сақланинг ва шахсий суюқлик режасига амал қилинг. Оғир аорта стенози, аорта кенгайиши билан Марфан синдроми ёки декомпенсацияланган юрак етишмовчилигида бошламанг; мутахассислар қайта баҳолаши керак."
+      }
+    },
+    {
+      "exercise_id": "CR_CHD_WALK_001",
+      "canonical_name": "Individualized Walking - ACHD",
+      "source_file": "app/services/registries/cardiac_registry.py",
+      "source_line": 6512,
+      "source_fields": [
+        "precautions",
+        "contraindications",
+        "equipment_needed",
+        "canonical_name"
+      ],
+      "clinical_representation": {
+        "procedure": "Walk at the pace and duration individually prescribed for your congenital heart anatomy and exercise assessment. If you have cyanosis, monitor oxygen saturation as instructed and respect the team's stop limits. Do not start this walking protocol with severe cyanosis or Eisenmenger syndrome without specialist reassessment and an appropriate individual plan.",
+        "patient_dose_policy": "Effort, duration, repetitions, frequency, load, device settings and clearance are individualized in the patient prescription; no registry default is a universal prescription.",
+        "source_precautions": [
+          "Highly individualized based on anatomy",
+          "CPET recommended",
+          "SpO2 monitoring if cyanotic"
+        ],
+        "source_contraindications": [
+          "severe_cyanosis",
+          "eisenmenger_syndrome"
+        ],
+        "source_policy": "Internal exact-ID procedural and safety facts transformed into patient instructions; historical generated plans not used."
+      },
+      "instructions": {
+        "en": "Walk at the pace and duration individually prescribed for your congenital heart anatomy and exercise assessment. If you have cyanosis, monitor oxygen saturation as instructed and respect the team's stop limits. Do not start this walking protocol with severe cyanosis or Eisenmenger syndrome without specialist reassessment and an appropriate individual plan.",
+        "ru": "Ходите с темпом и длительностью, индивидуально назначенными с учётом анатомии врождённого порока и оценки переносимости нагрузки. При цианозе контролируйте насыщение кислородом по инструкции и соблюдайте пороги остановки команды. Не начинайте этот протокол при выраженном цианозе или синдроме Эйзенменгера без повторной оценки специалиста и подходящего индивидуального плана.",
+        "uz-Latn": "Tug‘ma yurak tuzilishingiz va yuklama baholashingizga ko‘ra shaxsan belgilangan tezlik hamda davomiylikda yuring. Sianoz bo‘lsa kislorod to‘yinganligini ko‘rsatilganidek kuzating va jamoaning to‘xtash chegaralariga amal qiling. Kuchli sianoz yoki Eyzenmenger sindromida mutaxassis qayta baholab, mos shaxsiy reja tuzmaguncha bu yurish protokolini boshlamang.",
+        "uz-Cyrl": "Туғма юрак тузилишингиз ва юклама баҳолашингизга кўра шахсан белгиланган тезлик ҳамда давомийликда юринг. Цианоз бўлса кислород тўйинганлигини кўрсатилганидек кузатинг ва жамоанинг тўхташ чегараларига амал қилинг. Кучли цианоз ёки Эйзенменгер синдромида мутахассис қайта баҳолаб, мос шахсий режа тузмагунча бу юриш протоколини бошламанг."
+      }
+    },
+    {
+      "exercise_id": "CR_EXT_ECG_HOME_001",
+      "canonical_name": "Home ECG-Monitored Exercise",
+      "source_file": "app/services/registries/cardiac_registry.py",
+      "source_line": 10034,
+      "source_fields": [
+        "precautions",
+        "contraindications",
+        "equipment_needed",
+        "canonical_name"
+      ],
+      "clinical_representation": {
+        "procedure": "Apply the prescribed ECG patch or monitor as taught and check that it is recording and transmitting to the care team before exercise. Use the team's alert thresholds and written response plan during the prescribed session. Do not use this monitored-exercise protocol without a working device; transmission does not replace the emergency action plan.",
+        "patient_dose_policy": "Effort, duration, repetitions, frequency, load, device settings and clearance are individualized in the patient prescription; no registry default is a universal prescription.",
+        "source_precautions": [
+          "Single-lead or multi-lead patch",
+          "Data transmitted to care team",
+          "Alert thresholds set"
+        ],
+        "source_contraindications": [
+          "No ECG device available"
+        ],
+        "source_policy": "Internal exact-ID procedural and safety facts transformed into patient instructions; historical generated plans not used."
+      },
+      "instructions": {
+        "en": "Apply the prescribed ECG patch or monitor as taught and check that it is recording and transmitting to the care team before exercise. Use the team's alert thresholds and written response plan during the prescribed session. Do not use this monitored-exercise protocol without a working device; transmission does not replace the emergency action plan.",
+        "ru": "Наложите назначенный ЭКГ-пластырь или монитор так, как вас обучили, и перед занятием проверьте запись и передачу данных команде. Во время назначенного занятия соблюдайте заданные пороги предупреждений и письменный план реагирования. Не выполняйте этот протокол контролируемой нагрузки без работающего прибора; передача данных не заменяет план экстренных действий.",
+        "uz-Latn": "Belgilangan EKG plastiri yoki monitorni o‘rgatilganidek joylashtiring, mashqdan oldin yozib olayotgani va ma’lumotni jamoaga uzatayotganini tekshiring. Belgilangan mashg‘ulotda jamoa o‘rnatgan signal chegaralari va yozma javob rejasiga amal qiling. Ishlaydigan qurilmasiz bu kuzatuvli mashq protokolini bajarmang; ma’lumot uzatilishi shoshilinch harakat rejasini almashtirmaydi.",
+        "uz-Cyrl": "Белгиланган ЭКГ пластири ёки мониторни ўргатилганидек жойлаштиринг, машқдан олдин ёзиб олаётгани ва маълумотни жамоага узатаётганини текширинг. Белгиланган машғулотда жамоа ўрнатган сигнал чегаралари ва ёзма жавоб режасига амал қилинг. Ишлайдиган қурилмасиз бу кузатувли машқ протоколини бажарманг; маълумот узатилиши шошилинч ҳаракат режасини алмаштирмайди."
+      }
+    },
+    {
+      "exercise_id": "CR_EXT_NMES_001",
+      "canonical_name": "Neuromuscular Electrical Stimulation (Cardiac)",
+      "source_file": "app/services/registries/cardiac_registry.py",
+      "source_line": 8948,
+      "source_fields": [
+        "precautions",
+        "contraindications",
+        "equipment_needed",
+        "canonical_name"
+      ],
+      "clinical_representation": {
+        "procedure": "Have the clinician set up electrical stimulation for the prescribed quadriceps muscles and teach you the electrode positions and device use. Use only the prescribed settings at a tolerable intensity, combining it with exercise if directed. Do not apply over damaged skin or with acute deep-vein thrombosis. A pacemaker or defibrillator requires specific device-team clearance before stimulation.",
+        "patient_dose_policy": "Effort, duration, repetitions, frequency, load, device settings and clearance are individualized in the patient prescription; no registry default is a universal prescription.",
+        "source_precautions": [
+          "Quadriceps primarily",
+          "30-50 Hz",
+          "Tolerable intensity",
+          "Combined with exercise preferred"
+        ],
+        "source_contraindications": [
+          "Pacemaker/ICD (relative)",
+          "Skin lesion at site",
+          "DVT acute"
+        ],
+        "source_policy": "Internal exact-ID procedural and safety facts transformed into patient instructions; historical generated plans not used."
+      },
+      "instructions": {
+        "en": "Have the clinician set up electrical stimulation for the prescribed quadriceps muscles and teach you the electrode positions and device use. Use only the prescribed settings at a tolerable intensity, combining it with exercise if directed. Do not apply over damaged skin or with acute deep-vein thrombosis. A pacemaker or defibrillator requires specific device-team clearance before stimulation.",
+        "ru": "Попросите специалиста настроить электростимуляцию назначенных четырёхглавых мышц и обучить расположению электродов и работе с прибором. Используйте только назначенные настройки при переносимой интенсивности, сочетая с упражнениями по указанию. Не накладывайте электроды на повреждённую кожу и не выполняйте процедуру при остром тромбозе глубоких вен. При кардиостимуляторе или дефибрилляторе до стимуляции требуется специальное разрешение команды по устройству.",
+        "uz-Latn": "Mutaxassis belgilangan son oldidagi to‘rt boshli mushaklar uchun elektr stimulyatsiyasini sozlasin, elektrod joylashuvi va qurilmadan foydalanishni o‘rgatsin. Faqat belgilangan sozlamalarni ko‘tara oladigan kuchda ishlating, ko‘rsatma bo‘lsa mashq bilan birlashtiring. Shikastlangan teriga qo‘ymang va o‘tkir chuqur vena trombozida bajarmang. Kardiostimulyator yoki defibrillyator bo‘lsa stimulyatsiyadan oldin qurilma jamoasining alohida ruxsati kerak.",
+        "uz-Cyrl": "Мутахассис белгиланган сон олдидаги тўрт бошли мушаклар учун электр стимуляциясини созласин, электрод жойлашуви ва қурилмадан фойдаланишни ўргатсин. Фақат белгиланган созламаларни кўтара оладиган кучда ишлатинг, кўрсатма бўлса машқ билан бирлаштиринг. Шикастланган терига қўйманг ва ўткир чуқур вена тромбозида бажарманг. Кардиостимулятор ёки дефибриллятор бўлса стимуляциядан олдин қурилма жамоасининг алоҳида рухсати керак."
+      }
+    },
+    {
+      "exercise_id": "CR_HCM_WALK_001",
+      "canonical_name": "Moderate Walking - HCM",
+      "source_file": "app/services/registries/cardiac_registry.py",
+      "source_line": 6348,
+      "source_fields": [
+        "precautions",
+        "contraindications",
+        "equipment_needed",
+        "canonical_name"
+      ],
+      "clinical_representation": {
+        "procedure": "Walk at the moderate, non-competitive effort prescribed for your hypertrophic cardiomyopathy, staying below your assessed ventilatory threshold. Follow the agreed hydration plan and do not turn the walk into a race. Do not start with severe outflow obstruction or a history of malignant arrhythmia without specialist reassessment and clearance.",
+        "patient_dose_policy": "Effort, duration, repetitions, frequency, load, device settings and clearance are individualized in the patient prescription; no registry default is a universal prescription.",
+        "source_precautions": [
+          "Avoid competitive intensity",
+          "Stay below ventilatory threshold",
+          "Hydration essential"
+        ],
+        "source_contraindications": [
+          "severe_lvot_obstruction",
+          "malignant_arrhythmia_history"
+        ],
+        "source_policy": "Internal exact-ID procedural and safety facts transformed into patient instructions; historical generated plans not used."
+      },
+      "instructions": {
+        "en": "Walk at the moderate, non-competitive effort prescribed for your hypertrophic cardiomyopathy, staying below your assessed ventilatory threshold. Follow the agreed hydration plan and do not turn the walk into a race. Do not start with severe outflow obstruction or a history of malignant arrhythmia without specialist reassessment and clearance.",
+        "ru": "Ходите с назначенной для гипертрофической кардиомиопатии умеренной несоревновательной нагрузкой, ниже определённого при обследовании вентиляционного порога. Соблюдайте согласованный питьевой режим и не превращайте прогулку в соревнование. При тяжёлой обструкции выходного тракта или злокачественной аритмии в анамнезе не начинайте без повторной оценки и разрешения специалиста.",
+        "uz-Latn": "Gipertrofik kardiomiopatiyangiz uchun belgilangan o‘rtacha, musobaqasiz zo‘riqishda, tekshiruvda aniqlangan nafas chegarasidan past darajada yuring. Kelishilgan suyuqlik rejasiga amal qiling va yurishni poygaga aylantirmang. Chiqish yo‘lining og‘ir to‘silishi yoki avval xavfli aritmiya bo‘lganida mutaxassis qayta baholab ruxsat bermaguncha boshlamang.",
+        "uz-Cyrl": "Гипертрофик кардиомиопатиянгиз учун белгиланган ўртача, мусобақасиз зўриқишда, текширувда аниқланган нафас чегарасидан паст даражада юринг. Келишилган суюқлик режасига амал қилинг ва юришни пойгага айлантирманг. Чиқиш йўлининг оғир тўсилиши ёки аввал хавфли аритмия бўлганида мутахассис қайта баҳолаб рухсат бермагунча бошламанг."
+      }
+    },
+    {
+      "exercise_id": "CR_PACER_ARM_ROM_001",
+      "canonical_name": "Arm ROM - Post Pacemaker",
+      "source_file": "app/services/registries/cardiac_registry.py",
+      "source_line": 6051,
+      "source_fields": [
+        "precautions",
+        "contraindications",
+        "equipment_needed",
+        "canonical_name"
+      ],
+      "clinical_representation": {
+        "procedure": "Gently move the shoulder on the implant side through the range specifically allowed by your implant team to prevent stiffness. Use the pendulum movement only if it has been taught and cleared; avoid vigorous movement, pulling, pushing or reaching above the permitted height during healing. Follow your own discharge restrictions and review date rather than treating a standard week range as clearance.",
+        "patient_dose_policy": "Effort, duration, repetitions, frequency, load, device settings and clearance are individualized in the patient prescription; no registry default is a universal prescription.",
+        "source_precautions": [
+          "No overhead reaching first 4-6 weeks on implant side",
+          "Pendulum exercises OK early"
+        ],
+        "source_contraindications": [],
+        "source_safety_resolution": {
+          "resolution": "Institutional restrictions vary; individual implant discharge restrictions supersede a universal 4-6-week prohibition. Gentle movement retained.",
+          "sources": [
+            "https://www.northerncarealliance.nhs.uk/patient-information/patient-leaflets/cardiology-pacemaker-information-following-implantation",
+            "https://www.cuh.nhs.uk/patient-information/pacemaker/"
+          ]
+        },
+        "source_policy": "Internal exact-ID procedural and safety facts transformed into patient instructions; historical generated plans not used."
+      },
+      "instructions": {
+        "en": "Gently move the shoulder on the implant side through the range specifically allowed by your implant team to prevent stiffness. Use the pendulum movement only if it has been taught and cleared; avoid vigorous movement, pulling, pushing or reaching above the permitted height during healing. Follow your own discharge restrictions and review date rather than treating a standard week range as clearance.",
+        "ru": "Мягко двигайте плечом на стороне имплантации в диапазоне, специально разрешённом командой, чтобы избежать скованности. Маятниковое движение выполняйте только после обучения и разрешения; во время заживления избегайте резких движений, тяги, толкания и подъёма выше разрешённой высоты. Следуйте своим ограничениям при выписке и сроку осмотра, а не считайте стандартный диапазон недель разрешением.",
+        "uz-Latn": "Qotib qolishning oldini olish uchun implant tomonidagi yelkani implant jamoasi alohida ruxsat bergan oraliqda muloyim harakatlantiring. Mayatnik harakatini faqat o‘rgatilgan va ruxsat berilgan bo‘lsa bajaring; bitish davrida keskin harakat, tortish, itarish va ruxsat etilgan balandlikdan yuqoriga uzatishdan saqlaning. Odatdagi hafta oralig‘ini ruxsat deb hisoblamay, chiqarilishdagi shaxsiy cheklovlar va ko‘rik sanasiga amal qiling.",
+        "uz-Cyrl": "Қотиб қолишнинг олдини олиш учун имплант томонидаги елкани имплант жамоаси алоҳида рухсат берган оралиқда мулойим ҳаракатлантиринг. Маятник ҳаракатини фақат ўргатилган ва рухсат берилган бўлса бажаринг; битиш даврида кескин ҳаракат, тортиш, итариш ва рухсат этилган баландликдан юқорига узатишдан сақланинг. Одатдаги ҳафта оралиғини рухсат деб ҳисобламай, чиқарилишдаги шахсий чекловлар ва кўрик санасига амал қилинг."
+      }
+    },
+    {
+      "exercise_id": "CR_EXT_BED_MOB_EX_001",
+      "canonical_name": "Bed Mobility Exercises (Cardiac Phase I)",
+      "source_file": "app/services/registries/cardiac_registry.py",
+      "source_line": 9105,
+      "source_fields": [
+        "precautions",
+        "contraindications",
+        "equipment_needed",
+        "canonical_name"
+      ],
+      "clinical_representation": {
+        "procedure": "While lying in bed, gently move your ankles up and down, bend and straighten your knees, and lift your arms only through the range allowed by the ward team. Perform the prescribed sequence with heart-rate and rhythm monitoring as arranged. Stop and alert staff if symptoms occur; do not start with unstable circulation or active cardiac ischaemia.",
+        "patient_dose_policy": "Effort, duration, repetitions, frequency, load, device settings and clearance are individualized in the patient prescription; no registry default is a universal prescription.",
+        "source_precautions": [
+          "Ankle pumps, knee bends, arm lifts supine",
+          "Monitor HR/rhythm",
+          "Stop if symptomatic"
+        ],
+        "source_contraindications": [
+          "Hemodynamic instability",
+          "Active ischemia"
+        ],
+        "source_policy": "Internal exact-ID procedural and safety facts transformed into patient instructions; historical generated plans not used."
+      },
+      "instructions": {
+        "en": "While lying in bed, gently move your ankles up and down, bend and straighten your knees, and lift your arms only through the range allowed by the ward team. Perform the prescribed sequence with heart-rate and rhythm monitoring as arranged. Stop and alert staff if symptoms occur; do not start with unstable circulation or active cardiac ischaemia.",
+        "ru": "Лёжа в постели, мягко двигайте стопами вверх и вниз, сгибайте и разгибайте колени, поднимайте руки только в диапазоне, разрешённом командой отделения. Выполняйте назначенную последовательность с согласованным контролем пульса и ритма. При симптомах остановитесь и сообщите персоналу; не начинайте при нестабильном кровообращении или активной ишемии сердца.",
+        "uz-Latn": "Yotoqda yotib, panjalarni to‘piqdan asta yuqoriga va pastga harakatlantiring, tizzalarni bukib yozing, qo‘llarni faqat bo‘lim jamoasi ruxsat bergan oraliqda ko‘taring. Belgilangan ketma-ketlikni kelishilgan puls va ritm kuzatuvi bilan bajaring. Alomatlar paydo bo‘lsa to‘xtab xodimlarga xabar bering; beqaror qon aylanishi yoki yurakning faol ishemiyasida boshlamang.",
+        "uz-Cyrl": "Ётоқда ётиб, панжаларни тўпиқдан аста юқорига ва пастга ҳаракатлантиринг, тиззаларни букиб ёзинг, қўлларни фақат бўлим жамоаси рухсат берган оралиқда кўтаринг. Белгиланган кетма-кетликни келишилган пульс ва ритм кузатуви билан бажаринг. Аломатлар пайдо бўлса тўхтаб ходимларга хабар беринг; беқарор қон айланиши ёки юракнинг фаол ишемиясида бошламанг."
+      }
+    },
+    {
+      "exercise_id": "CR_EXT_GLYCEMIC_001",
+      "canonical_name": "Low-Glycemic Exercise Timing Protocol",
+      "source_file": "app/services/registries/cardiac_registry.py",
+      "source_line": 9334,
+      "source_fields": [
+        "precautions",
+        "contraindications",
+        "equipment_needed",
+        "canonical_name"
+      ],
+      "clinical_representation": {
+        "procedure": "Schedule exercise around meals and carbohydrate intake according to your diabetes and cardiac care plan. Check glucose before and after activity or use your prescribed continuous monitor, and follow the agreed low-glucose action limits. Avoid intense exercise while fasting. If you do not recognise low-glucose symptoms, do not start this protocol without a revised supervised plan.",
+        "patient_dose_policy": "Effort, duration, repetitions, frequency, load, device settings and clearance are individualized in the patient prescription; no registry default is a universal prescription.",
+        "source_precautions": [
+          "CGM or pre/post glucose checks",
+          "Carb intake timing",
+          "Avoid fasted intense exercise"
+        ],
+        "source_contraindications": [
+          "Hypoglycemia unawareness"
+        ],
+        "source_policy": "Internal exact-ID procedural and safety facts transformed into patient instructions; historical generated plans not used."
+      },
+      "instructions": {
+        "en": "Schedule exercise around meals and carbohydrate intake according to your diabetes and cardiac care plan. Check glucose before and after activity or use your prescribed continuous monitor, and follow the agreed low-glucose action limits. Avoid intense exercise while fasting. If you do not recognise low-glucose symptoms, do not start this protocol without a revised supervised plan.",
+        "ru": "Планируйте нагрузку относительно еды и приёма углеводов по плану диабетологической и кардиологической помощи. Проверяйте глюкозу до и после активности либо используйте назначенный непрерывный монитор и соблюдайте согласованные пороги действий при её снижении. Избегайте интенсивной нагрузки натощак. Если вы не распознаёте симптомы гипогликемии, не начинайте этот протокол без пересмотренного плана под наблюдением.",
+        "uz-Latn": "Mashqni ovqat va uglevod qabuliga nisbatan diabet hamda yurak davolash rejangiz bo‘yicha belgilang. Faollikdan oldin va keyin glyukozani tekshiring yoki buyurilgan uzluksiz monitordan foydalaning, glyukoza pasaygandagi kelishilgan harakat chegaralariga amal qiling. Och qoringa kuchli mashqdan saqlaning. Glyukoza pasayishi alomatlarini sezmasangiz, nazoratli reja qayta tuzilmaguncha bu protokolni boshlamang.",
+        "uz-Cyrl": "Машқни овқат ва углевод қабулига нисбатан диабет ҳамда юрак даволаш режангиз бўйича белгиланг. Фаолликдан олдин ва кейин глюкозани текширинг ёки буюрилган узлуксиз монитордан фойдаланинг, глюкоза пасайгандаги келишилган ҳаракат чегараларига амал қилинг. Оч қоринга кучли машқдан сақланинг. Глюкоза пасайиши аломатларини сезмасангиз, назоратли режа қайта тузилмагунча бу протоколни бошламанг."
+      }
+    },
+    {
+      "exercise_id": "CR_EXT_POSTPRAND_001",
+      "canonical_name": "Postprandial Walking Program",
+      "source_file": "app/services/registries/cardiac_registry.py",
+      "source_line": 9294,
+      "source_fields": [
+        "precautions",
+        "contraindications",
+        "equipment_needed",
+        "canonical_name"
+      ],
+      "clinical_representation": {
+        "procedure": "After meals, take the short, light-intensity walk specified in your plan. Keep the effort easy rather than turning it into a strenuous session. If you have diabetes, monitor glucose as prescribed and follow your meal, medicine and low-glucose action plan.",
+        "patient_dose_policy": "Effort, duration, repetitions, frequency, load, device settings and clearance are individualized in the patient prescription; no registry default is a universal prescription.",
+        "source_precautions": [
+          "Light intensity RPE 9-11",
+          "10-15 min after meals",
+          "Glycemic monitoring if diabetic"
+        ],
+        "source_contraindications": [
+          "None"
+        ],
+        "source_policy": "Internal exact-ID procedural and safety facts transformed into patient instructions; historical generated plans not used."
+      },
+      "instructions": {
+        "en": "After meals, take the short, light-intensity walk specified in your plan. Keep the effort easy rather than turning it into a strenuous session. If you have diabetes, monitor glucose as prescribed and follow your meal, medicine and low-glucose action plan.",
+        "ru": "После еды совершайте короткую прогулку лёгкой интенсивности, указанную в вашем плане. Сохраняйте лёгкую нагрузку, не превращая её в тяжёлую тренировку. При диабете контролируйте глюкозу по назначению и соблюдайте план питания, лекарств и действий при снижении глюкозы.",
+        "uz-Latn": "Ovqatdan keyin rejangizda ko‘rsatilgan qisqa, yengil yurishni bajaring. Uni kuchli mashg‘ulotga aylantirmay, zo‘riqishni yengil saqlang. Diabet bo‘lsa glyukozani buyurilganidek kuzating, ovqat, dori va glyukoza pasaygandagi harakat rejangizga amal qiling.",
+        "uz-Cyrl": "Овқатдан кейин режангизда кўрсатилган қисқа, енгил юришни бажаринг. Уни кучли машғулотга айлантирмай, зўриқишни енгил сақланг. Диабет бўлса глюкозани буюрилганидек кузатинг, овқат, дори ва глюкоза пасайгандаги ҳаракат режангизга амал қилинг."
+      }
+    },
+    {
+      "exercise_id": "CR_PAD_HOME_WALK_001",
+      "canonical_name": "PAD Home Walking Program",
+      "source_file": "app/services/registries/cardiac_registry.py",
+      "source_line": 5012,
+      "source_fields": [
+        "precautions",
+        "contraindications",
+        "equipment_needed",
+        "canonical_name"
+      ],
+      "clinical_representation": {
+        "procedure": "Walk until the prescribed mild-to-moderate leg discomfort develops, then rest until it settles before walking again. Repeat this stop-and-start pattern for the total walking time in your individual plan; distinguish the usual leg discomfort from chest pain or other new symptoms. Do not start with pain at rest or critical limb ischaemia; seek vascular assessment.",
+        "patient_dose_policy": "Effort, duration, repetitions, frequency, load, device settings and clearance are individualized in the patient prescription; no registry default is a universal prescription.",
+        "source_precautions": [
+          "Walk to mild-moderate pain",
+          "Less effective than supervised but still beneficial"
+        ],
+        "source_contraindications": [
+          "rest_pain",
+          "critical_limb_ischemia"
+        ],
+        "source_safety_resolution": {
+          "resolution": "Added rest-and-resume sequence; retains internal prescribed mild-moderate discomfort rather than importing maximal pain advice.",
+          "sources": [
+            "https://www.nhs.uk/conditions/peripheral-arterial-disease-pad/treatment/"
+          ]
+        },
+        "source_policy": "Internal exact-ID procedural and safety facts transformed into patient instructions; historical generated plans not used."
+      },
+      "instructions": {
+        "en": "Walk until the prescribed mild-to-moderate leg discomfort develops, then rest until it settles before walking again. Repeat this stop-and-start pattern for the total walking time in your individual plan; distinguish the usual leg discomfort from chest pain or other new symptoms. Do not start with pain at rest or critical limb ischaemia; seek vascular assessment.",
+        "ru": "Ходите до появления назначенного уровня лёгкой или умеренной боли в ногах, затем отдыхайте до её стихания и снова идите. Повторяйте ходьбу с остановками до общего времени, указанного в индивидуальном плане; отличайте привычную боль в ногах от боли в груди и других новых симптомов. Не начинайте при боли в покое или критической ишемии конечности; обратитесь для сосудистой оценки.",
+        "uz-Latn": "Oyoqda belgilangan yengil yoki o‘rtacha noqulaylik paydo bo‘lguncha yuring, so‘ng u bosilguncha dam olib, yana yuring. Bu yurish va to‘xtash tartibini shaxsiy rejangizdagi jami yurish vaqtigacha takrorlang; odatiy oyoq noqulayligini ko‘krak og‘rig‘i yoki boshqa yangi alomatlardan farqlang. Tinch holatda og‘riq yoki oyoqning kritik ishemiyasi bo‘lsa boshlamang; tomir mutaxassisiga baholating.",
+        "uz-Cyrl": "Оёқда белгиланган енгил ёки ўртача ноқулайлик пайдо бўлгунча юринг, сўнг у босилгунча дам олиб, яна юринг. Бу юриш ва тўхташ тартибини шахсий режангиздаги жами юриш вақтигача такрорланг; одатий оёқ ноқулайлигини кўкрак оғриғи ёки бошқа янги аломатлардан фарқланг. Тинч ҳолатда оғриқ ёки оёқнинг критик ишемияси бўлса бошламанг; томир мутахассисига баҳолатинг."
+      }
+    },
+    {
+      "exercise_id": "CR_EXT_BODY_COMP_001",
+      "canonical_name": "Body Composition Training Program",
+      "source_file": "app/services/registries/cardiac_registry.py",
+      "source_line": 9406,
+      "source_fields": [
+        "precautions",
+        "contraindications",
+        "equipment_needed",
+        "canonical_name"
+      ],
+      "clinical_representation": {
+        "procedure": "Follow the prescribed combination of aerobic and resistance activity, increasing workload gradually according to your plan. Pair exercise with the agreed nutrition and energy-intake guidance rather than adding strenuous sessions to compensate for meals. Do not start during decompensated heart failure.",
+        "patient_dose_policy": "Effort, duration, repetitions, frequency, load, device settings and clearance are individualized in the patient prescription; no registry default is a universal prescription.",
+        "source_precautions": [
+          "Combined aerobic + resistance",
+          "Caloric awareness education",
+          "Gradual progression"
+        ],
+        "source_contraindications": [
+          "Decompensated HF"
+        ],
+        "source_policy": "Internal exact-ID procedural and safety facts transformed into patient instructions; historical generated plans not used."
+      },
+      "instructions": {
+        "en": "Follow the prescribed combination of aerobic and resistance activity, increasing workload gradually according to your plan. Pair exercise with the agreed nutrition and energy-intake guidance rather than adding strenuous sessions to compensate for meals. Do not start during decompensated heart failure.",
+        "ru": "Выполняйте назначенное сочетание аэробной нагрузки и упражнений с сопротивлением, повышая объём работы постепенно по плану. Сочетайте занятия с согласованными рекомендациями по питанию и калорийности, а не добавляйте тяжёлые тренировки для компенсации еды. Не начинайте при декомпенсированной сердечной недостаточности.",
+        "uz-Latn": "Belgilangan aerob va qarshilik mashqlari majmuasiga amal qilib, yuklamani rejangiz bo‘yicha asta oshiring. Ovqatni qoplash uchun kuchli mashg‘ulot qo‘shish o‘rniga, mashqni kelishilgan ovqatlanish va energiya qabul qilish tavsiyalari bilan birga olib boring. Dekompensatsiyalangan yurak yetishmovchiligida boshlamang.",
+        "uz-Cyrl": "Белгиланган аэроб ва қаршилик машқлари мажмуасига амал қилиб, юкламани режангиз бўйича аста оширинг. Овқатни қоплаш учун кучли машғулот қўшиш ўрнига, машқни келишилган овқатланиш ва энергия қабул қилиш тавсиялари билан бирга олиб боринг. Декомпенсацияланган юрак етишмовчилигида бошламанг."
+      }
+    },
+    {
+      "exercise_id": "CR_EXT_HOME_RESIST_001",
+      "canonical_name": "Home Resistance Training (Cardiac)",
+      "source_file": "app/services/registries/cardiac_registry.py",
+      "source_line": 8746,
+      "source_fields": [
+        "precautions",
+        "contraindications",
+        "equipment_needed",
+        "canonical_name"
+      ],
+      "clinical_representation": {
+        "procedure": "Use your illustrated home programme to perform the taught band or bodyweight exercises with the prescribed resistance and repetitions. Keep breathing continuously and avoid breath-holding or straining; use the agreed perceived-effort limit. Do not increase resistance yourself or begin during decompensated heart failure.",
+        "patient_dose_policy": "Effort, duration, repetitions, frequency, load, device settings and clearance are individualized in the patient prescription; no registry default is a universal prescription.",
+        "source_precautions": [
+          "Written program with pictures",
+          "RPE guide",
+          "Avoid Valsalva",
+          "Start bands/bodyweight"
+        ],
+        "source_contraindications": [
+          "Decompensated HF"
+        ],
+        "source_policy": "Internal exact-ID procedural and safety facts transformed into patient instructions; historical generated plans not used."
+      },
+      "instructions": {
+        "en": "Use your illustrated home programme to perform the taught band or bodyweight exercises with the prescribed resistance and repetitions. Keep breathing continuously and avoid breath-holding or straining; use the agreed perceived-effort limit. Do not increase resistance yourself or begin during decompensated heart failure.",
+        "ru": "По иллюстрированной домашней программе выполняйте разученные упражнения с эластичной лентой или весом тела, соблюдая назначенные сопротивление и повторения. Дышите непрерывно, без задержки дыхания и натуживания; соблюдайте согласованный предел субъективной нагрузки. Самостоятельно не увеличивайте сопротивление и не начинайте при декомпенсированной сердечной недостаточности.",
+        "uz-Latn": "Rasmli uy dasturingiz bo‘yicha o‘rgatilgan elastik tasma yoki tana vazni mashqlarini belgilangan qarshilik va takrorlarda bajaring. Uzluksiz nafas oling, nafasni ushlash va kuchanishdan saqlaning; kelishilgan seziladigan zo‘riqish chegarasiga amal qiling. Qarshilikni o‘zingiz oshirmang va dekompensatsiyalangan yurak yetishmovchiligida boshlamang.",
+        "uz-Cyrl": "Расмли уй дастурингиз бўйича ўргатилган эластик тасма ёки тана вазни машқларини белгиланган қаршилик ва такрорларда бажаринг. Узлуксиз нафас олинг, нафасни ушлаш ва кучанишдан сақланинг; келишилган сезиладиган зўриқиш чегарасига амал қилинг. Қаршиликни ўзингиз оширманг ва декомпенсацияланган юрак етишмовчилигида бошламанг."
+      }
+    },
+    {
+      "exercise_id": "CR_EXT_PRESURG_RESP_001",
+      "canonical_name": "Pre-Surgical Respiratory Training",
+      "source_file": "app/services/registries/cardiac_registry.py",
+      "source_line": 10282,
+      "source_fields": [
+        "precautions",
+        "contraindications",
+        "equipment_needed",
+        "canonical_name"
+      ],
+      "clinical_representation": {
+        "procedure": "Before surgery, use the inspiratory trainer set by your physiotherapist: sit upright, seal your lips around the mouthpiece and breathe in against its resistance using the taught technique. Use only the prescribed resistance and breathing count, and practise the separate deep-breathing and cough technique taught by the team. Stop if dizzy; do not use the trainer with a pneumothorax.",
+        "patient_dose_policy": "Effort, duration, repetitions, frequency, load, device settings and clearance are individualized in the patient prescription; no registry default is a universal prescription.",
+        "source_precautions": [
+          "IMT at 30% MIP",
+          "Deep breathing + cough technique",
+          "2+ weeks before surgery ideal"
+        ],
+        "source_contraindications": [
+          "Pneumothorax"
+        ],
+        "source_safety_resolution": {
+          "resolution": "Added mouthpiece seal/upright device technique; settings remain clinician-controlled.",
+          "sources": [
+            "https://www.southtees.nhs.uk/resources/inspiratory-muscle-training-imt-using-powerbreathe-medic/",
+            "https://www.guysandstthomas.nhs.uk/health-information/heart-surgery-and-how-prepare/preparing-your-body"
+          ]
+        },
+        "source_policy": "Internal exact-ID procedural and safety facts transformed into patient instructions; historical generated plans not used."
+      },
+      "instructions": {
+        "en": "Before surgery, use the inspiratory trainer set by your physiotherapist: sit upright, seal your lips around the mouthpiece and breathe in against its resistance using the taught technique. Use only the prescribed resistance and breathing count, and practise the separate deep-breathing and cough technique taught by the team. Stop if dizzy; do not use the trainer with a pneumothorax.",
+        "ru": "До операции используйте дыхательный тренажёр, настроенный физиотерапевтом: сядьте прямо, плотно обхватите мундштук губами и вдыхайте против сопротивления по разученной технике. Соблюдайте только назначенные сопротивление и число вдохов, а отдельно отрабатывайте глубокое дыхание и кашель по обучению команды. При головокружении остановитесь; не используйте тренажёр при пневмотораксе.",
+        "uz-Latn": "Operatsiyadan oldin fizioterapevt sozlagan nafas olish trenajyoridan foydalaning: tik o‘tiring, mundshtukni lablar bilan zich qamrab, o‘rgatilgan usulda uning qarshiligiga qarshi nafas oling. Faqat belgilangan qarshilik va nafaslar soniga amal qiling, jamoa o‘rgatgan chuqur nafas hamda yo‘tal usulini alohida mashq qiling. Bosh aylansa to‘xtang; pnevmotoraksda trenajyordan foydalanmang.",
+        "uz-Cyrl": "Операциядан олдин физиотерапевт созлаган нафас олиш тренажёридан фойдаланинг: тик ўтиринг, мундштукни лаблар билан зич қамраб, ўргатилган усулда унинг қаршилигига қарши нафас олинг. Фақат белгиланган қаршилик ва нафаслар сонига амал қилинг, жамоа ўргатган чуқур нафас ҳамда йўтал усулини алоҳида машқ қилинг. Бош айланса тўхтанг; пневмотораксда тренажёрдан фойдаланманг."
+      }
+    },
+    {
+      "exercise_id": "CR_AEROBIC_HIIT_001",
+      "canonical_name": "High Intensity Interval Training",
+      "source_file": "app/services/registries/cardiac_registry.py",
+      "source_line": 1456,
+      "source_fields": [
+        "precautions",
+        "contraindications",
+        "equipment_needed",
+        "canonical_name"
+      ],
+      "clinical_representation": {
+        "procedure": "Begin only after exercise-test clearance and confirmation that you are stable and suitable for this higher-intensity programme. Under initial supervision, alternate the prescribed high-intensity intervals with the prescribed recovery periods; do not choose your own peak effort. Do not start with an unstable condition, a high-risk classification or severe heart failure with reduced ejection fraction.",
+        "patient_dose_policy": "Effort, duration, repetitions, frequency, load, device settings and clearance are individualized in the patient prescription; no registry default is a universal prescription.",
+        "source_precautions": [
+          "Only for stable low-risk patients",
+          "Supervision required initially",
+          "GXT cleared"
+        ],
+        "source_contraindications": [
+          "high_risk_patients",
+          "unstable_conditions",
+          "heart_failure_hfref_severe"
+        ],
+        "source_policy": "Internal exact-ID procedural and safety facts transformed into patient instructions; historical generated plans not used."
+      },
+      "instructions": {
+        "en": "Begin only after exercise-test clearance and confirmation that you are stable and suitable for this higher-intensity programme. Under initial supervision, alternate the prescribed high-intensity intervals with the prescribed recovery periods; do not choose your own peak effort. Do not start with an unstable condition, a high-risk classification or severe heart failure with reduced ejection fraction.",
+        "ru": "Начинайте только после допуска по нагрузочному тесту и подтверждения стабильного состояния и пригодности к этой более интенсивной программе. Первоначально под наблюдением чередуйте назначенные высокоинтенсивные интервалы с назначенными периодами восстановления; самостоятельно не выбирайте пиковую нагрузку. Не начинайте при нестабильном состоянии, высоком риске или тяжёлой сердечной недостаточности со сниженной фракцией выброса.",
+        "uz-Latn": "Faqat yuklama testi bo‘yicha ruxsat va holatingiz barqaror hamda bu kuchliroq dasturga mosligi tasdiqlangach boshlang. Dastlab nazorat ostida belgilangan yuqori zo‘riqish oraliqlarini belgilangan tiklanish davrlari bilan almashtiring; eng yuqori zo‘riqishni o‘zingiz tanlamang. Beqaror holat, yuqori xavf toifasi yoki chiqarish fraksiyasi pasaygan og‘ir yurak yetishmovchiligida boshlamang.",
+        "uz-Cyrl": "Фақат юклама тести бўйича рухсат ва ҳолатингиз барқарор ҳамда бу кучлироқ дастурга мослиги тасдиқлангач бошланг. Дастлаб назорат остида белгиланган юқори зўриқиш оралиқларини белгиланган тикланиш даврлари билан алмаштиринг; энг юқори зўриқишни ўзингиз танламанг. Беқарор ҳолат, юқори хавф тоифаси ёки чиқариш фракцияси пасайган оғир юрак етишмовчилигида бошламанг."
+      }
+    },
+    {
+      "exercise_id": "CR_WARMUP_TRUNK_ROTATION_001",
+      "canonical_name": "Seated Trunk Rotation",
+      "source_file": "app/services/registries/cardiac_registry.py",
+      "source_line": 308,
+      "source_fields": [
+        "precautions",
+        "contraindications",
+        "equipment_needed",
+        "canonical_name"
+      ],
+      "clinical_representation": {
+        "procedure": "Sit securely and gently turn your trunk to one side, return to the centre, then turn to the other side within the cleared range. After coronary bypass surgery, keep your arms crossed over your chest if instructed and use only a gentle rotation. Do not perform this in the early restricted period after bypass surgery; follow the surgical team's clearance rather than forcing the turn.",
+        "patient_dose_policy": "Effort, duration, repetitions, frequency, load, device settings and clearance are individualized in the patient prescription; no registry default is a universal prescription.",
+        "source_precautions": [
+          "Gentle rotation only post-sternotomy",
+          "Keep arms crossed on chest if post-CABG"
+        ],
+        "source_contraindications": [
+          "post_cabg_weeks_0_6"
+        ],
+        "source_policy": "Internal exact-ID procedural and safety facts transformed into patient instructions; historical generated plans not used."
+      },
+      "instructions": {
+        "en": "Sit securely and gently turn your trunk to one side, return to the centre, then turn to the other side within the cleared range. After coronary bypass surgery, keep your arms crossed over your chest if instructed and use only a gentle rotation. Do not perform this in the early restricted period after bypass surgery; follow the surgical team's clearance rather than forcing the turn.",
+        "ru": "Сядьте устойчиво и мягко поверните туловище в одну сторону, вернитесь в центр, затем повернитесь в другую в разрешённом диапазоне. После коронарного шунтирования при соответствующем указании держите руки скрещёнными на груди и поворачивайтесь только мягко. Не выполняйте в раннем периоде ограничений после шунтирования; следуйте разрешению хирургической команды, не форсируя поворот.",
+        "uz-Latn": "Mustahkam o‘tirib, gavdani ruxsat etilgan oraliqda bir tomonga muloyim buring, markazga qayting, keyin boshqa tomonga buring. Koronar shuntlashdan keyin ko‘rsatma bo‘lsa qo‘llarni ko‘krakda chalishtirib tuting va faqat yengil buring. Shuntlashdan keyingi dastlabki cheklov davrida bajarmang; burilishni zo‘rlamay, jarrohlik jamoasi ruxsatiga amal qiling.",
+        "uz-Cyrl": "Мустаҳкам ўтириб, гавдани рухсат этилган оралиқда бир томонга мулойим буринг, марказга қайтинг, кейин бошқа томонга буринг. Коронар шунтлашдан кейин кўрсатма бўлса қўлларни кўкракда чалиштириб тутинг ва фақат енгил буринг. Шунтлашдан кейинги дастлабки чеклов даврида бажарманг; бурилишни зўрламай, жарроҳлик жамоаси рухсатига амал қилинг."
+      }
+    },
+    {
+      "exercise_id": "CR_EXT_LIFESTYLE_001",
+      "canonical_name": "Lifestyle Physical Activity Program",
+      "source_file": "app/services/registries/cardiac_registry.py",
+      "source_line": 8651,
+      "source_fields": [
+        "precautions",
+        "contraindications",
+        "equipment_needed",
+        "canonical_name"
+      ],
+      "clinical_representation": {
+        "procedure": "Break up prolonged sitting with the brief, light activity agreed in your plan. Build these safe movement opportunities into daily routines and accumulate activity toward your individually prescribed weekly goal. Keep each activity within your cardiac limits rather than treating the general weekly target as an immediate requirement.",
+        "patient_dose_policy": "Effort, duration, repetitions, frequency, load, device settings and clearance are individualized in the patient prescription; no registry default is a universal prescription.",
+        "source_precautions": [
+          "Reduce sedentary time",
+          "Break up sitting every 30 min",
+          "Accumulate 150 min/week"
+        ],
+        "source_contraindications": [
+          "None"
+        ],
+        "source_policy": "Internal exact-ID procedural and safety facts transformed into patient instructions; historical generated plans not used."
+      },
+      "instructions": {
+        "en": "Break up prolonged sitting with the brief, light activity agreed in your plan. Build these safe movement opportunities into daily routines and accumulate activity toward your individually prescribed weekly goal. Keep each activity within your cardiac limits rather than treating the general weekly target as an immediate requirement.",
+        "ru": "Прерывайте длительное сидение короткой лёгкой активностью, согласованной в плане. Включайте такие безопасные движения в повседневные дела и набирайте активность до индивидуально назначенной недельной цели. Соблюдайте сердечные ограничения в каждой активности, а не воспринимайте общую недельную норму как немедленное требование.",
+        "uz-Latn": "Uzoq o‘tirishni rejangizda kelishilgan qisqa, yengil faollik bilan bo‘lib turing. Bu xavfsiz harakatlarni kundalik ishlaringizga kiriting va shaxsan belgilangan haftalik maqsad sari faollikni yig‘ing. Umumiy haftalik maqsadni darhol bajarish talabi deb qabul qilmay, har bir faollikni yurakka tegishli chegaralaringizda saqlang.",
+        "uz-Cyrl": "Узоқ ўтиришни режангизда келишилган қисқа, енгил фаоллик билан бўлиб туринг. Бу хавфсиз ҳаракатларни кундалик ишларингизга киритинг ва шахсан белгиланган ҳафталик мақсад сари фаолликни йиғинг. Умумий ҳафталик мақсадни дарҳол бажариш талаби деб қабул қилмай, ҳар бир фаолликни юракка тегишли чегараларингизда сақланг."
+      }
+    },
+    {
+      "exercise_id": "CR_EXT_ORTHO_ADAPT_001",
+      "canonical_name": "Orthostatic Adaptation Training",
+      "source_file": "app/services/registries/cardiac_registry.py",
+      "source_line": 9182,
+      "source_fields": [
+        "precautions",
+        "contraindications",
+        "equipment_needed",
+        "canonical_name"
+      ],
+      "clinical_representation": {
+        "procedure": "Start with the prescribed recumbent exercises, then move toward seated and upright activity only in the stages agreed with your team. Follow your individual fluid plan rather than increasing fluids without considering cardiac restrictions. If changing position causes dizziness or faintness, stop and follow the agreed response plan. Do not begin this protocol with severe aortic stenosis.",
+        "patient_dose_policy": "Effort, duration, repetitions, frequency, load, device settings and clearance are individualized in the patient prescription; no registry default is a universal prescription.",
+        "source_precautions": [
+          "Start recumbent exercises",
+          "Progress to upright over weeks",
+          "Hydration protocol"
+        ],
+        "source_contraindications": [
+          "Severe aortic stenosis"
+        ],
+        "source_policy": "Internal exact-ID procedural and safety facts transformed into patient instructions; historical generated plans not used."
+      },
+      "instructions": {
+        "en": "Start with the prescribed recumbent exercises, then move toward seated and upright activity only in the stages agreed with your team. Follow your individual fluid plan rather than increasing fluids without considering cardiac restrictions. If changing position causes dizziness or faintness, stop and follow the agreed response plan. Do not begin this protocol with severe aortic stenosis.",
+        "ru": "Начинайте с назначенных упражнений в полулежачем или лежачем положении, затем переходите к сидячей и вертикальной активности только по согласованным с командой этапам. Соблюдайте индивидуальный питьевой режим, а не увеличивайте жидкость без учёта сердечных ограничений. Если смена положения вызывает головокружение или предобморочное состояние, остановитесь и следуйте согласованному плану действий. Не начинайте этот протокол при тяжёлом аортальном стенозе.",
+        "uz-Latn": "Belgilangan yotgan yoki yarim yotgan holatdagi mashqlardan boshlang, keyin faqat jamoa bilan kelishilgan bosqichlarda o‘tirgan va tik holatdagi faollikka o‘ting. Yurakka tegishli cheklovlarni hisobga olmasdan suyuqlikni oshirmay, shaxsiy suyuqlik rejangizga amal qiling. Holat o‘zgartirish bosh aylanishi yoki hushdan ketgudek sezgiga sabab bo‘lsa, to‘xtab kelishilgan javob rejasiga amal qiling. Og‘ir aorta stenozida bu protokolni boshlamang.",
+        "uz-Cyrl": "Белгиланган ётган ёки ярим ётган ҳолатдаги машқлардан бошланг, кейин фақат жамоа билан келишилган босқичларда ўтирган ва тик ҳолатдаги фаолликка ўтинг. Юракка тегишли чекловларни ҳисобга олмасдан суюқликни оширмай, шахсий суюқлик режангизга амал қилинг. Ҳолат ўзгартириш бош айланиши ёки ҳушдан кетгудек сезгига сабаб бўлса, тўхтаб келишилган жавоб режасига амал қилинг. Оғир аорта стенозида бу протоколни бошламанг."
+      }
+    },
+    {
+      "exercise_id": "CR_PACER_WALK_001",
+      "canonical_name": "Progressive Walking - Pacemaker",
+      "source_file": "app/services/registries/cardiac_registry.py",
+      "source_line": 6017,
+      "source_fields": [
+        "precautions",
+        "contraindications",
+        "equipment_needed",
+        "canonical_name"
+      ],
+      "clinical_representation": {
+        "procedure": "Walk at the starting pace and duration cleared by your pacemaker team, increasing only according to your plan. Report dizziness, unusual fatigue or symptoms during walking so the team can assess the device response and settings; do not try to change settings yourself. Do not begin if there is concern about lead displacement until the implant team has assessed you.",
+        "patient_dose_policy": "Effort, duration, repetitions, frequency, load, device settings and clearance are individualized in the patient prescription; no registry default is a universal prescription.",
+        "source_precautions": [
+          "Rate responsive settings may need adjustment",
+          "Monitor for pacemaker syndrome"
+        ],
+        "source_contraindications": [
+          "lead_dislodgement_risk"
+        ],
+        "source_policy": "Internal exact-ID procedural and safety facts transformed into patient instructions; historical generated plans not used."
+      },
+      "instructions": {
+        "en": "Walk at the starting pace and duration cleared by your pacemaker team, increasing only according to your plan. Report dizziness, unusual fatigue or symptoms during walking so the team can assess the device response and settings; do not try to change settings yourself. Do not begin if there is concern about lead displacement until the implant team has assessed you.",
+        "ru": "Ходите с начальным темпом и длительностью, разрешёнными командой по кардиостимулятору, повышая нагрузку только по плану. Сообщайте о головокружении, необычной усталости или симптомах при ходьбе, чтобы команда оценила реакцию и настройки устройства; самостоятельно менять настройки не пытайтесь. При подозрении на смещение электрода не начинайте до оценки имплантационной командой.",
+        "uz-Latn": "Kardiostimulyator jamoasi ruxsat bergan boshlang‘ich tezlik va davomiylikda yuring, faqat rejangiz bo‘yicha oshiring. Yurishda bosh aylanishi, odatdagidan boshqa charchoq yoki alomatlar bo‘lsa xabar bering, jamoa qurilma javobi va sozlamalarini baholasin; sozlamalarni o‘zingiz o‘zgartirishga urinmang. Elektrod siljishi xavotiri bo‘lsa implant jamoasi baholamaguncha boshlamang.",
+        "uz-Cyrl": "Кардиостимулятор жамоаси рухсат берган бошланғич тезлик ва давомийликда юринг, фақат режангиз бўйича оширинг. Юришда бош айланиши, одатдагидан бошқа чарчоқ ёки аломатлар бўлса хабар беринг, жамоа қурилма жавоби ва созламаларини баҳоласин; созламаларни ўзингиз ўзгартиришга уринманг. Электрод силжиши хавотири бўлса имплант жамоаси баҳоламагунча бошламанг."
+      }
+    }
+  ]
+}

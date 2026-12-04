@@ -1,0 +1,45 @@
+meta {
+  name: Get Latest Vitals
+  type: http
+  seq: 25
+}
+
+get {
+  url: {{baseUrl}}/api/patient-vitals/{{patientId}}/latest
+  body: none
+  auth: bearer
+}
+
+params:path {
+  patient_id: {{patientId}}
+}
+
+auth:bearer {
+  token: {{patientAccessToken}}
+}
+
+docs {
+  # Get Latest Vitals
+
+  `GET /api/patient-vitals/{patient_id}/latest`
+
+  Get most recent vitals (same query as generation pipeline Fix #4).
+
+  | | |
+  |---|---|
+  | App | `patient` |
+  | Role required | `patient` |
+  | Auth | Bearer `{{patientAccessToken}}` |
+  | Route group | `patient_read` |
+  | Rollout | `shadow` - reviewed and mounted; the client may build against it. |
+
+  **Retry (safe_client_retry).** Safe to retry on timeout or 5xx with exponential backoff. Nothing changes server-side.
+
+  ## Responses
+  - `200` Successful Response
+  - `422` Validation Error
+
+  ## Variables
+  - `{{patientId}}` - filled in by `GET /api/patient/home`
+
+}

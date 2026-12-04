@@ -1,0 +1,1370 @@
+{
+  "schema_version": 1,
+  "generated_from": "src/js/*Api.js",
+  "paths": [
+    {
+      "source": "adminApi.js",
+      "path": "/admin/analytics/timeseries${qs}"
+    },
+    {
+      "source": "adminApi.js",
+      "path": "/admin/audit/events${suffix}"
+    },
+    {
+      "source": "adminApi.js",
+      "path": "/admin/clinic-admins"
+    },
+    {
+      "source": "adminApi.js",
+      "path": "/admin/clinic-admins"
+    },
+    {
+      "source": "adminApi.js",
+      "path": "/admin/clinics"
+    },
+    {
+      "source": "adminApi.js",
+      "path": "/admin/clinics"
+    },
+    {
+      "source": "adminApi.js",
+      "path": "/admin/dashboard"
+    },
+    {
+      "source": "adminApi.js",
+      "path": "/admin/doctors/pending${suffix}"
+    },
+    {
+      "source": "adminApi.js",
+      "path": "/admin/doctors/verified${suffix}"
+    },
+    {
+      "source": "adminApi.js",
+      "path": "/admin/doctors/verify"
+    },
+    {
+      "source": "adminApi.js",
+      "path": "/admin/panel/metrics"
+    },
+    {
+      "source": "adminApi.js",
+      "path": "/admin/stats"
+    },
+    {
+      "source": "adminApi.js",
+      "path": "/admin/users"
+    },
+    {
+      "source": "adminApi.js",
+      "path": "/admin/users/"
+    },
+    {
+      "source": "adminApi.js",
+      "path": "/admin/users/"
+    },
+    {
+      "source": "adminApi.js",
+      "path": "/admin/users/management"
+    },
+    {
+      "source": "adminApi.js",
+      "path": "/admin/users/management${suffix}"
+    },
+    {
+      "source": "caregiverApi.js",
+      "path": "/caregiver/notifications/${encodeURIComponent(notificationId)}/read"
+    },
+    {
+      "source": "caregiverApi.js",
+      "path": "/caregiver/notifications/read-all"
+    },
+    {
+      "source": "caregiverApi.js",
+      "path": "/caregiver/notifications${suffix}"
+    },
+    {
+      "source": "caregiverApi.js",
+      "path": "/caregivers/dashboard"
+    },
+    {
+      "source": "caregiverApi.js",
+      "path": "/caregivers/my-patients"
+    },
+    {
+      "source": "caregiverApi.js",
+      "path": "/caregivers/my/alerts/${id}/read"
+    },
+    {
+      "source": "caregiverApi.js",
+      "path": "/caregivers/my/alerts${suffix}"
+    },
+    {
+      "source": "caregiverApi.js",
+      "path": "/caregivers/patient/${id}/observations"
+    },
+    {
+      "source": "caregiverApi.js",
+      "path": "/caregivers/patient/${id}/observations"
+    },
+    {
+      "source": "caregiverApi.js",
+      "path": "/caregivers/patient/${id}/progress"
+    },
+    {
+      "source": "caregiverApi.js",
+      "path": "/caregivers/patient/${pid}/task/${tid}/log"
+    },
+    {
+      "source": "caregiverApi.js",
+      "path": "/caregivers/tasks/today"
+    },
+    {
+      "source": "clinicAdminApi.js",
+      "path": "/clinic/analytics/timeseries${qs}"
+    },
+    {
+      "source": "clinicAdminApi.js",
+      "path": "/clinic/doctors"
+    },
+    {
+      "source": "clinicAdminApi.js",
+      "path": "/clinic/info"
+    },
+    {
+      "source": "clinicAdminApi.js",
+      "path": "/clinic/join-requests"
+    },
+    {
+      "source": "clinicAdminApi.js",
+      "path": "/clinic/patients"
+    },
+    {
+      "source": "clinicAdminApi.js",
+      "path": "/clinic/patients/${encodeURIComponent(String(patientId))}/assign"
+    },
+    {
+      "source": "clinicAdminApi.js",
+      "path": "/clinic/patients/${encodeURIComponent(String(patientId))}/unassign"
+    },
+    {
+      "source": "clinicAdminApi.js",
+      "path": "/clinic/stats"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/alerts/"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/alerts/"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/alerts/${encodeURIComponent(alertId)}/acknowledge"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/alerts/${encodeURIComponent(alertId)}/resolve"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/alerts/my"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/alerts/unread-count"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/auth/me"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/caregivers/my/caregivers"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/caregivers/my/caregivers"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/checkin/daily"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/checkin/something-wrong"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/dashboard/window?days=${n}"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/doctor-patient/add-patient-with-plan"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/doctor-patient/import-referral"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/doctor-patient/my"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/doctor-patient/patient/${encodeURIComponent(patientId)}"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/doctor-patient/unassign/${encodeURIComponent(patientId)}"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/doctor-workload/"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/doctor/education/clinical-cases${q}"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/doctor/education/cme/events${q}"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/doctor/education/cme/fellowships${q}"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/doctor/education/journal-feed/${encodeURIComponent(feedId)}/read"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/doctor/education/journal-feed${q}"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/doctor/plan-workspace"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/doctor/rewards/audit"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/doctors/clinics"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/eb-feed/feed/${encodeURIComponent(evidenceId)}/read"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/eb-feed/feed${q}"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/evidence-ledger/patient/${encodeURIComponent(patientId)}"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/exercises/my"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/gamification/badges"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/gamification/stats"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/mdt/access-requests"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/mdt/access-requests/${encodeURIComponent(requestId)}/approve"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/mdt/access-requests/${encodeURIComponent(requestId)}/clarify"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/mdt/access-requests/${encodeURIComponent(requestId)}/reject"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/mdt/access-requests/approved"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/mdt/access-requests/pending"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/mdt/dashboard"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/mdt/eligible-doctors${qs ? "
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/mdt/invitations/${encodeURIComponent(invitationId)}/respond"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/mdt/notes"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/mdt/patients/search?${q}"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/mdt/sessions"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/mdt/sessions/${encodeURIComponent(sessionId)}"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/mdt/sessions/${encodeURIComponent(sessionId)}"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/mdt/sessions/${encodeURIComponent(sessionId)}/case-packet"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/mdt/sessions/${encodeURIComponent(sessionId)}/chat"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/mdt/sessions/${encodeURIComponent(sessionId)}/chat/upload"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/mdt/sessions/${encodeURIComponent(sessionId)}/close"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/mdt/sessions/${encodeURIComponent(sessionId)}/decisions"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/mdt/sessions/${encodeURIComponent(sessionId)}/decisions"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/mdt/sessions/${encodeURIComponent(sessionId)}/invite"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/mdt/sessions/${encodeURIComponent(sessionId)}/join"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/mdt/teams/patient/${encodeURIComponent(patientId)}"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/messages/conversations"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/messages/my"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/messages/my/doctors"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/messages/my/send"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/messages/patient/${encodeURIComponent(patientId)}"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/messages/send?${q}"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/notifications/"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/notifications/${encodeURIComponent(notificationId)}/read"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/notifications/preferences"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/notifications/preferences"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/outcomes/my/assessments?limit="
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/outcomes/my/progress-history"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/outcomes/my/summary"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/patient-medications/${encodeURIComponent(medId)}/skip?slot=${encodeURIComponent(slot)}"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/patient-medications/${encodeURIComponent(medId)}/take?slot=${encodeURIComponent(slot)}"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/patient-medications/${encodeURIComponent(patientId)}/reconcile-pending"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/patient-medications/my"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/patient-vitals/my"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/patient-vitals/my"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/patient/documents"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/patient/education"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/patient/education/"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/patient/learning/cards?limit="
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/patient/learning/cards/"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/patients/${encodeURIComponent(patientId)}"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/patients/me"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/patients/me"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/plan-approval/${encodeURIComponent(planId)}/approve"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/plan-approval/${encodeURIComponent(planId)}/reject"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/plans/${encodeURIComponent(planId)}/deliver"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/plans/${encodeURIComponent(planId)}/full"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/plans/${encodeURIComponent(planId)}/readiness-check"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/plans/jobs"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/plans/jobs/${encodeURIComponent(jobId)}"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/plans/jobs/${encodeURIComponent(jobId)}"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/plans/jobs/${encodeURIComponent(jobId)}"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/plans/jobs/${encodeURIComponent(jobId)}/approve"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/plans/jobs/${encodeURIComponent(jobId)}/edit"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/plans/jobs/${encodeURIComponent(jobId)}/reject"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/plans/jobs${q ? "
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/plans/my"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/plans/my/active"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/plans/patient/${encodeURIComponent(patientId)}"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/plans/today/feedback?plan_id=${encodeURIComponent(id)}"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/plans/upload-multiple"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/sessions/complete"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/sessions/today"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/tasks/${encodeURIComponent(taskId)}/complete"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/tasks/${encodeURIComponent(taskId)}/skip"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/tasks/${encodeURIComponent(taskId)}/start"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/tasks/today"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/teleconsult/book"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/teleconsult/my/sessions"
+    },
+    {
+      "source": "doctorTodayApi.js",
+      "path": "/doctor-workload/"
+    },
+    {
+      "source": "nurseApi.js",
+      "path": "/nurse-visits/${id}"
+    },
+    {
+      "source": "nurseApi.js",
+      "path": "/nurse-visits/${id}/complete"
+    },
+    {
+      "source": "nurseApi.js",
+      "path": "/nurse-visits/${id}/location"
+    },
+    {
+      "source": "nurseApi.js",
+      "path": "/nurse-visits/${id}/start"
+    },
+    {
+      "source": "nurseApi.js",
+      "path": "/nurse-visits/${id}/vitals"
+    },
+    {
+      "source": "nurseApi.js",
+      "path": "/nurse-visits/${suffix}"
+    },
+    {
+      "source": "nurseApi.js",
+      "path": "/nurse/patients"
+    }
+  ],
+  "requests": [
+    {
+      "source": "adminApi.js",
+      "path": "/admin/analytics/timeseries${qs}",
+      "method": "GET"
+    },
+    {
+      "source": "adminApi.js",
+      "path": "/admin/audit/events${suffix}",
+      "method": "GET"
+    },
+    {
+      "source": "adminApi.js",
+      "path": "/admin/clinic-admins",
+      "method": "GET"
+    },
+    {
+      "source": "adminApi.js",
+      "path": "/admin/clinic-admins",
+      "method": "POST"
+    },
+    {
+      "source": "adminApi.js",
+      "path": "/admin/clinics",
+      "method": "GET"
+    },
+    {
+      "source": "adminApi.js",
+      "path": "/admin/clinics",
+      "method": "POST"
+    },
+    {
+      "source": "adminApi.js",
+      "path": "/admin/dashboard",
+      "method": "GET"
+    },
+    {
+      "source": "adminApi.js",
+      "path": "/admin/doctors/pending${suffix}",
+      "method": "GET"
+    },
+    {
+      "source": "adminApi.js",
+      "path": "/admin/doctors/verified${suffix}",
+      "method": "GET"
+    },
+    {
+      "source": "adminApi.js",
+      "path": "/admin/doctors/verify",
+      "method": "POST"
+    },
+    {
+      "source": "adminApi.js",
+      "path": "/admin/panel/metrics",
+      "method": "GET"
+    },
+    {
+      "source": "adminApi.js",
+      "path": "/admin/stats",
+      "method": "GET"
+    },
+    {
+      "source": "adminApi.js",
+      "path": "/admin/users",
+      "method": "GET"
+    },
+    {
+      "source": "adminApi.js",
+      "path": "/admin/users/",
+      "method": "GET"
+    },
+    {
+      "source": "adminApi.js",
+      "path": "/admin/users/",
+      "method": "GET"
+    },
+    {
+      "source": "adminApi.js",
+      "path": "/admin/users/management",
+      "method": "POST"
+    },
+    {
+      "source": "adminApi.js",
+      "path": "/admin/users/management${suffix}",
+      "method": "GET"
+    },
+    {
+      "source": "caregiverApi.js",
+      "path": "/caregiver/notifications/${encodeURIComponent(notificationId)}/read",
+      "method": "POST"
+    },
+    {
+      "source": "caregiverApi.js",
+      "path": "/caregiver/notifications/read-all",
+      "method": "POST"
+    },
+    {
+      "source": "caregiverApi.js",
+      "path": "/caregiver/notifications${suffix}",
+      "method": "GET"
+    },
+    {
+      "source": "caregiverApi.js",
+      "path": "/caregivers/dashboard",
+      "method": "GET"
+    },
+    {
+      "source": "caregiverApi.js",
+      "path": "/caregivers/my-patients",
+      "method": "GET"
+    },
+    {
+      "source": "caregiverApi.js",
+      "path": "/caregivers/my/alerts/${id}/read",
+      "method": "POST"
+    },
+    {
+      "source": "caregiverApi.js",
+      "path": "/caregivers/my/alerts${suffix}",
+      "method": "GET"
+    },
+    {
+      "source": "caregiverApi.js",
+      "path": "/caregivers/patient/${id}/observations",
+      "method": "GET"
+    },
+    {
+      "source": "caregiverApi.js",
+      "path": "/caregivers/patient/${id}/observations",
+      "method": "POST"
+    },
+    {
+      "source": "caregiverApi.js",
+      "path": "/caregivers/patient/${id}/progress",
+      "method": "GET"
+    },
+    {
+      "source": "caregiverApi.js",
+      "path": "/caregivers/patient/${pid}/task/${tid}/log",
+      "method": "POST"
+    },
+    {
+      "source": "caregiverApi.js",
+      "path": "/caregivers/tasks/today",
+      "method": "GET"
+    },
+    {
+      "source": "clinicAdminApi.js",
+      "path": "/clinic/analytics/timeseries${qs}",
+      "method": "GET"
+    },
+    {
+      "source": "clinicAdminApi.js",
+      "path": "/clinic/doctors",
+      "method": "GET"
+    },
+    {
+      "source": "clinicAdminApi.js",
+      "path": "/clinic/info",
+      "method": "GET"
+    },
+    {
+      "source": "clinicAdminApi.js",
+      "path": "/clinic/join-requests",
+      "method": "GET"
+    },
+    {
+      "source": "clinicAdminApi.js",
+      "path": "/clinic/patients",
+      "method": "GET"
+    },
+    {
+      "source": "clinicAdminApi.js",
+      "path": "/clinic/patients/${encodeURIComponent(String(patientId))}/assign",
+      "method": "POST"
+    },
+    {
+      "source": "clinicAdminApi.js",
+      "path": "/clinic/patients/${encodeURIComponent(String(patientId))}/unassign",
+      "method": "POST"
+    },
+    {
+      "source": "clinicAdminApi.js",
+      "path": "/clinic/stats",
+      "method": "GET"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/alerts/",
+      "method": "GET"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/alerts/",
+      "method": "POST"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/alerts/${encodeURIComponent(alertId)}/acknowledge",
+      "method": "PUT"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/alerts/${encodeURIComponent(alertId)}/resolve",
+      "method": "PUT"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/alerts/my",
+      "method": "GET"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/alerts/unread-count",
+      "method": "GET"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/auth/me",
+      "method": "GET"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/caregivers/my/caregivers",
+      "method": "GET"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/caregivers/my/caregivers",
+      "method": "POST"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/checkin/daily",
+      "method": "POST"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/checkin/something-wrong",
+      "method": "POST"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/dashboard/window?days=${n}",
+      "method": "GET"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/doctor-patient/add-patient-with-plan",
+      "method": "POST"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/doctor-patient/import-referral",
+      "method": "POST"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/doctor-patient/my",
+      "method": "GET"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/doctor-patient/patient/${encodeURIComponent(patientId)}",
+      "method": "GET"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/doctor-patient/unassign/${encodeURIComponent(patientId)}",
+      "method": "DELETE"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/doctor-workload/",
+      "method": "GET"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/doctor/education/clinical-cases${q}",
+      "method": "GET"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/doctor/education/cme/events${q}",
+      "method": "GET"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/doctor/education/cme/fellowships${q}",
+      "method": "GET"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/doctor/education/journal-feed/${encodeURIComponent(feedId)}/read",
+      "method": "POST"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/doctor/education/journal-feed${q}",
+      "method": "GET"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/doctor/plan-workspace",
+      "method": "POST"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/doctor/rewards/audit",
+      "method": "GET"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/doctors/clinics",
+      "method": "GET"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/eb-feed/feed/${encodeURIComponent(evidenceId)}/read",
+      "method": "POST"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/eb-feed/feed${q}",
+      "method": "GET"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/evidence-ledger/patient/${encodeURIComponent(patientId)}",
+      "method": "GET"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/exercises/my",
+      "method": "GET"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/gamification/badges",
+      "method": "GET"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/gamification/stats",
+      "method": "GET"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/mdt/access-requests",
+      "method": "POST"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/mdt/access-requests/${encodeURIComponent(requestId)}/approve",
+      "method": "POST"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/mdt/access-requests/${encodeURIComponent(requestId)}/clarify",
+      "method": "POST"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/mdt/access-requests/${encodeURIComponent(requestId)}/reject",
+      "method": "POST"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/mdt/access-requests/approved",
+      "method": "GET"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/mdt/access-requests/pending",
+      "method": "GET"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/mdt/dashboard",
+      "method": "GET"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/mdt/eligible-doctors${qs ? ",
+      "method": "GET"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/mdt/invitations/${encodeURIComponent(invitationId)}/respond",
+      "method": "POST"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/mdt/notes",
+      "method": "POST"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/mdt/patients/search?${q}",
+      "method": "GET"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/mdt/sessions",
+      "method": "POST"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/mdt/sessions/${encodeURIComponent(sessionId)}",
+      "method": "GET"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/mdt/sessions/${encodeURIComponent(sessionId)}",
+      "method": "PATCH"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/mdt/sessions/${encodeURIComponent(sessionId)}/case-packet",
+      "method": "GET"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/mdt/sessions/${encodeURIComponent(sessionId)}/chat",
+      "method": "POST"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/mdt/sessions/${encodeURIComponent(sessionId)}/chat/upload",
+      "method": "POST"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/mdt/sessions/${encodeURIComponent(sessionId)}/close",
+      "method": "POST"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/mdt/sessions/${encodeURIComponent(sessionId)}/decisions",
+      "method": "GET"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/mdt/sessions/${encodeURIComponent(sessionId)}/decisions",
+      "method": "POST"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/mdt/sessions/${encodeURIComponent(sessionId)}/invite",
+      "method": "POST"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/mdt/sessions/${encodeURIComponent(sessionId)}/join",
+      "method": "POST"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/mdt/teams/patient/${encodeURIComponent(patientId)}",
+      "method": "GET"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/messages/conversations",
+      "method": "GET"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/messages/my",
+      "method": "GET"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/messages/my/doctors",
+      "method": "GET"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/messages/my/send",
+      "method": "POST"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/messages/patient/${encodeURIComponent(patientId)}",
+      "method": "GET"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/messages/send?${q}",
+      "method": "POST"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/notifications/",
+      "method": "GET"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/notifications/${encodeURIComponent(notificationId)}/read",
+      "method": "POST"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/notifications/preferences",
+      "method": "GET"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/notifications/preferences",
+      "method": "PUT"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/outcomes/my/assessments?limit=",
+      "method": "GET"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/outcomes/my/progress-history",
+      "method": "GET"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/outcomes/my/summary",
+      "method": "GET"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/patient-medications/${encodeURIComponent(medId)}/skip?slot=${encodeURIComponent(slot)}",
+      "method": "POST"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/patient-medications/${encodeURIComponent(medId)}/take?slot=${encodeURIComponent(slot)}",
+      "method": "POST"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/patient-medications/${encodeURIComponent(patientId)}/reconcile-pending",
+      "method": "POST"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/patient-medications/my",
+      "method": "GET"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/patient-vitals/my",
+      "method": "GET"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/patient-vitals/my",
+      "method": "POST"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/patient/documents",
+      "method": "GET"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/patient/education",
+      "method": "GET"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/patient/education/",
+      "method": "GET"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/patient/learning/cards?limit=",
+      "method": "GET"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/patient/learning/cards/",
+      "method": "GET"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/patients/${encodeURIComponent(patientId)}",
+      "method": "GET"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/patients/me",
+      "method": "GET"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/patients/me",
+      "method": "PATCH"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/plan-approval/${encodeURIComponent(planId)}/approve",
+      "method": "POST"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/plan-approval/${encodeURIComponent(planId)}/reject",
+      "method": "POST"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/plans/${encodeURIComponent(planId)}/deliver",
+      "method": "POST"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/plans/${encodeURIComponent(planId)}/full",
+      "method": "GET"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/plans/${encodeURIComponent(planId)}/readiness-check",
+      "method": "POST"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/plans/jobs/${encodeURIComponent(jobId)}",
+      "method": "GET"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/plans/jobs/${encodeURIComponent(jobId)}/approve",
+      "method": "POST"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/plans/jobs/${encodeURIComponent(jobId)}/edit",
+      "method": "POST"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/plans/jobs/${encodeURIComponent(jobId)}/reject",
+      "method": "POST"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/plans/jobs${q ? ",
+      "method": "GET"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/plans/my",
+      "method": "GET"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/plans/my/active",
+      "method": "GET"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/plans/patient/${encodeURIComponent(patientId)}",
+      "method": "GET"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/plans/today/feedback?plan_id=${encodeURIComponent(id)}",
+      "method": "POST"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/plans/upload-multiple",
+      "method": "POST"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/sessions/complete",
+      "method": "POST"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/sessions/today",
+      "method": "GET"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/tasks/${encodeURIComponent(taskId)}/complete",
+      "method": "POST"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/tasks/${encodeURIComponent(taskId)}/skip",
+      "method": "POST"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/tasks/${encodeURIComponent(taskId)}/start",
+      "method": "POST"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/tasks/today",
+      "method": "GET"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/teleconsult/book",
+      "method": "POST"
+    },
+    {
+      "source": "clinicalApi.js",
+      "path": "/teleconsult/my/sessions",
+      "method": "GET"
+    },
+    {
+      "source": "doctorTodayApi.js",
+      "path": "/doctor-workload/",
+      "method": "GET"
+    },
+    {
+      "source": "nurseApi.js",
+      "path": "/nurse-visits/${id}",
+      "method": "GET"
+    },
+    {
+      "source": "nurseApi.js",
+      "path": "/nurse-visits/${id}/complete",
+      "method": "POST"
+    },
+    {
+      "source": "nurseApi.js",
+      "path": "/nurse-visits/${id}/location",
+      "method": "POST"
+    },
+    {
+      "source": "nurseApi.js",
+      "path": "/nurse-visits/${id}/start",
+      "method": "POST"
+    },
+    {
+      "source": "nurseApi.js",
+      "path": "/nurse-visits/${id}/vitals",
+      "method": "POST"
+    },
+    {
+      "source": "nurseApi.js",
+      "path": "/nurse-visits/${suffix}",
+      "method": "GET"
+    },
+    {
+      "source": "nurseApi.js",
+      "path": "/nurse/patients",
+      "method": "GET"
+    }
+  ]
+}

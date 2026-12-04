@@ -1,0 +1,447 @@
+{
+  "attempt_count": 1,
+  "clinical_stages": [],
+  "completed_at": "2026-10-06T00:00:00+00:00",
+  "condition": {
+    "dispatch_recovery": {
+      "checkpoint_pending_calls": null,
+      "checkpoint_state": "not_recorded",
+      "in_flight_until": null,
+      "owner_action": "none",
+      "replay_authorized": false,
+      "scope": "retained_checkpoint_and_call_ledger",
+      "state": "none_observed"
+    },
+    "history_coverage": "retained_only",
+    "logical_stage_count": 0,
+    "observed_at": "2026-10-06T00:00:00+00:00",
+    "physical_budget": "within",
+    "physical_call_limit": 3,
+    "reasons": [],
+    "recorded_pending_calls": 0,
+    "remaining_calls": 3,
+    "reserved_calls": 0,
+    "scope": "retained_call_ledger",
+    "snapshot_state": "observed",
+    "stage_ownership": "recognized",
+    "version": 1
+  },
+  "configuration_hold": null,
+  "cost_is_partial": null,
+  "created_at": "2026-10-06T00:00:00+00:00",
+  "edit_count": 0,
+  "episode_status": null,
+  "error_code": null,
+  "error_detail": null,
+  "error_message": null,
+  "escalation_level": null,
+  "escalation_reasons": [],
+  "failure_class": null,
+  "fixture": {
+    "first_blocker": null,
+    "scenario": "process_state_source_preparation_unreviewed",
+    "via_route": true
+  },
+  "generation_completion": {
+    "contract_version": "generation-completion/1.0.0",
+    "draft_available": true,
+    "held_sentences": {},
+    "initial_generation_complete": true,
+    "locale_states": {
+      "en": "READY",
+      "ru": "READY",
+      "uz": "READY",
+      "uz-cyrl": "READY"
+    },
+    "master_revision": "5e052bff4e8931d642aec8acee8dacd1df73d9eb2537ed5c6c286c67f4f6acbb",
+    "plan_available": true,
+    "ready_languages": [
+      "en",
+      "ru",
+      "uz",
+      "uz-cyrl"
+    ],
+    "reasons": [],
+    "required_languages": [
+      "en",
+      "ru",
+      "uz",
+      "uz-cyrl"
+    ],
+    "state": "complete"
+  },
+  "generation_deadline_at": "2026-10-06T00:00:00+00:00",
+  "generation_strategy": "three_stage",
+  "has_original_result": false,
+  "heartbeat_age_seconds": null,
+  "is_actionable": null,
+  "job_id": "fixture-process_state_source_preparation_unreviewed",
+  "liveness": "terminal",
+  "outcome": "draft_incomplete",
+  "outcome_kind": null,
+  "output_language": "en",
+  "patient_id": null,
+  "phases": [
+    {
+      "completed_at": null,
+      "id": "understanding",
+      "started_at": null,
+      "state": "done"
+    },
+    {
+      "completed_at": null,
+      "id": "constructing",
+      "started_at": null,
+      "state": "done"
+    },
+    {
+      "completed_at": null,
+      "id": "verifying",
+      "started_at": null,
+      "state": "done"
+    }
+  ],
+  "plan_id": null,
+  "progress_step": "done",
+  "provider_selection": null,
+  "result": {
+    "__meta": {
+      "presentation": {
+        "attestation_pending": false,
+        "authority": "generated",
+        "available_languages": [
+          "en",
+          "ru",
+          "uz",
+          "uz-cyrl"
+        ],
+        "contract_version": "clinical_master/1",
+        "displayed_language": "en",
+        "editable": true,
+        "fallback": null,
+        "held_sentences": [],
+        "last_attestation": null,
+        "locale_states": {
+          "en": "READY",
+          "ru": "READY",
+          "uz": "READY",
+          "uz-cyrl": "READY"
+        },
+        "master_revision": "5e052bff4e8931d642aec8acee8dacd1df73d9eb2537ed5c6c286c67f4f6acbb",
+        "not_ready": null,
+        "plan_available": true,
+        "presentation_revision": "ed4577261d5602032dfea84679107b5a324afb37de17e4e48b2c66f0cf9a6782",
+        "refresh": {
+          "eligible": false,
+          "reason": "PRESENTATIONS_CURRENT"
+        },
+        "requested_language": "en",
+        "requested_state": "READY",
+        "requested_view_language": "en",
+        "scope": "plan_body",
+        "view_state": "READY"
+      },
+      "safety": {
+        "media_bindings": [],
+        "pipeline": "three-layer",
+        "source_preparation_notices": [
+          {
+            "code": "SOURCE_PREPARATION_REDACTION",
+            "detail": "For privacy, potentially identifying source text was withheld from AI processing, and the plan was prepared without it. This may include clinical words that overlap a known name. Check the original case text and add any clinical information the plan lacks.",
+            "detail_language": "en"
+          }
+        ]
+      }
+    },
+    "actions": {
+      "approve_button": "Approve",
+      "edit_button": "Edit",
+      "reject_button": "Reject"
+    },
+    "diet_plan": {
+      "additional_recommendations": [],
+      "foods_to_avoid": [],
+      "recommended_foods": [],
+      "supplements": [],
+      "tailored_for": []
+    },
+    "drug_interactions": [],
+    "medication_schedule": [],
+    "output_language": "en",
+    "phases": [
+      {
+        "duration": "Week 1-4",
+        "exercises": [
+          {
+            "days_per_week": 5,
+            "dose_applicability": {
+              "days_per_week": {
+                "state": "stated"
+              },
+              "duration_minutes": {
+                "reason": "repetition_based",
+                "state": "not_applicable"
+              },
+              "hold_seconds": {
+                "reason": "repetition_based",
+                "state": "not_applicable"
+              },
+              "intensity": {
+                "reason": "schema_optional",
+                "state": "not_stated_ok"
+              },
+              "progression": {
+                "reason": "schema_optional",
+                "state": "not_stated_ok"
+              },
+              "regression": {
+                "reason": "schema_optional",
+                "state": "not_stated_ok"
+              },
+              "reps": {
+                "state": "stated"
+              },
+              "rest_seconds": {
+                "reason": "schema_optional",
+                "state": "not_stated_ok"
+              },
+              "sets": {
+                "state": "stated"
+              }
+            },
+            "name": "Seated knee extension",
+            "reps": 12,
+            "sets": 3
+          }
+        ],
+        "goal": "Reduce pain",
+        "phase_name": "Early",
+        "phase_number": 1
+      }
+    ],
+    "plan_metadata": {
+      "diagnosis_short": "Knee osteoarthritis",
+      "patient_id": "1",
+      "patient_name": "",
+      "post_discharge_cap_weeks": 2,
+      "post_discharge_note": "Continue at home",
+      "start_date": "2026-09-21",
+      "total_duration_weeks": 4
+    },
+    "red_flags": [
+      "Sudden calf pain"
+    ],
+    "safety_alerts": [
+      {
+        "alert": "Stop if the knee swells",
+        "alert_severity": "none",
+        "detail": "New swelling ends the session.",
+        "finding_id": "cc8575c3e8cb"
+      }
+    ],
+    "verdict": "proceed"
+  },
+  "retryable": null,
+  "review": {
+    "contract_version": "plan-review/1.2.0",
+    "counts": {
+      "blocking": 0,
+      "by_gate": {
+        "editable_field": 0,
+        "record": 0,
+        "safety_decision": 0
+      },
+      "by_kind": {
+        "acute_review": 0,
+        "critical_interaction": 0,
+        "disclosure": 0,
+        "exercise_draft": 0,
+        "finding_group": 0,
+        "required_content": 0,
+        "safety_alert": 0,
+        "source_preparation": 0,
+        "start_date": 0,
+        "timeline": 0
+      },
+      "by_severity": {
+        "attention": 0,
+        "critical": 0,
+        "none": 0
+      },
+      "decided": 0,
+      "notes": 1,
+      "notes_by_gate": {
+        "editable_field": 0,
+        "record": 1
+      },
+      "total": 0
+    },
+    "decision_queue": [],
+    "exercises": [
+      {
+        "dose": {
+          "days_per_week": {
+            "reason": null,
+            "state": "stated",
+            "unit": "days_per_week",
+            "value": 5
+          },
+          "duration_minutes": {
+            "reason": "repetition_based",
+            "state": "not_applicable",
+            "unit": "minute",
+            "value": null
+          },
+          "hold_seconds": {
+            "reason": "repetition_based",
+            "state": "not_applicable",
+            "unit": "second",
+            "value": null
+          },
+          "intensity": {
+            "reason": "schema_optional",
+            "state": "not_stated_ok",
+            "unit": "text",
+            "value": null
+          },
+          "progression": {
+            "reason": "schema_optional",
+            "state": "not_stated_ok",
+            "unit": "text",
+            "value": null
+          },
+          "regression": {
+            "reason": "schema_optional",
+            "state": "not_stated_ok",
+            "unit": "text",
+            "value": null
+          },
+          "reps": {
+            "reason": null,
+            "state": "stated",
+            "unit": "count",
+            "value": 12
+          },
+          "rest_seconds": {
+            "reason": "schema_optional",
+            "state": "not_stated_ok",
+            "unit": "second",
+            "value": null
+          },
+          "sets": {
+            "reason": null,
+            "state": "stated",
+            "unit": "count",
+            "value": 3
+          }
+        },
+        "media": {
+          "accepted_without_video": false,
+          "candidate_url": null,
+          "delivery_reason": null,
+          "label": null,
+          "quarantine_reason": null,
+          "state": "unavailable",
+          "status": "none"
+        },
+        "path": "phases.0.exercises.0",
+        "registry_id": null
+      }
+    ],
+    "notes": [
+      {
+        "allowed_actions": [],
+        "blocking_reason": null,
+        "blocks_approval": false,
+        "code": "SOURCE_PREPARATION_UNREVIEWED",
+        "current_decision": null,
+        "details": {
+          "codes": [
+            "SOURCE_PREPARATION_REDACTION"
+          ]
+        },
+        "finding_ids": [],
+        "gate": "record",
+        "id": "source_preparation:SOURCE_PREPARATION_UNREVIEWED",
+        "kind": "source_preparation",
+        "outcome": null,
+        "revision": 0,
+        "severity": "none",
+        "targets": [
+          "__meta.safety.source_preparation_notices"
+        ]
+      }
+    ],
+    "plan_fields": [
+      {
+        "path": "plan_metadata.start_date",
+        "state": "stated",
+        "unit": "iso_date"
+      },
+      {
+        "path": "plan_metadata.post_discharge_cap_weeks",
+        "state": "stated",
+        "unit": "week"
+      },
+      {
+        "path": "plan_metadata.reward_day",
+        "state": "not_applicable",
+        "unit": "weekday"
+      }
+    ],
+    "readiness": {
+      "approvable": true,
+      "blockers": [],
+      "ready_for_decision": true,
+      "revision": 0
+    },
+    "revision": 0
+  },
+  "self_check": {
+    "consistent": true,
+    "contract_version": "job-self-check/2",
+    "violations": []
+  },
+  "self_report": null,
+  "server_time": "2026-10-06T00:00:00+00:00",
+  "stage_timeline": [],
+  "stage_usage": null,
+  "started_at": null,
+  "status": "succeeded",
+  "timing": {
+    "admitted_at": "2026-10-06T00:00:00+00:00",
+    "clock_origin": "durable_server_admission",
+    "contract_version": "generation-timing/1.0.0",
+    "current_attempt_elapsed_seconds": 139.0,
+    "current_attempt_run_seconds": 139.0,
+    "current_attempt_started_at": "2026-10-06T00:00:00+00:00",
+    "end_to_end_seconds": 140.0,
+    "episode_elapsed_seconds": 140.0,
+    "episode_first_dispatch_at": "2026-10-06T00:00:00+00:00",
+    "episode_queue_seconds": 1.0,
+    "episode_run_seconds": 139.0,
+    "episode_slo_exceeded": false,
+    "episode_started_at": "2026-10-06T00:00:00+00:00",
+    "episode_wait_seconds": 0.0,
+    "first_dispatch_at": "2026-10-06T00:00:00+00:00",
+    "four_language_completion_seconds": null,
+    "four_language_slo_met": null,
+    "generation_seconds": 139.0,
+    "intervals_known": true,
+    "machine_generation_complete": null,
+    "objective_met": null,
+    "observed_at": "2026-10-06T00:00:00+00:00",
+    "outcome": null,
+    "queue_seconds": 1.0,
+    "run_seconds": 139.0,
+    "slo_exceeded": false,
+    "slo_objective_seconds": 240.0,
+    "timing_issues": [],
+    "wait_seconds": 0.0
+  },
+  "unknown_usage_calls": null,
+  "verdict": "proceed",
+  "wait": null,
+  "watchdog": null,
+  "worker_id": null
+}

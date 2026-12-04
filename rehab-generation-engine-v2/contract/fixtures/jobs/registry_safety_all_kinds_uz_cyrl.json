@@ -1,0 +1,1096 @@
+{
+  "attempt_count": 1,
+  "clinical_stages": [],
+  "completed_at": "2026-10-06T00:00:00+00:00",
+  "condition": {
+    "dispatch_recovery": {
+      "checkpoint_pending_calls": null,
+      "checkpoint_state": "not_recorded",
+      "in_flight_until": null,
+      "owner_action": "none",
+      "replay_authorized": false,
+      "scope": "retained_checkpoint_and_call_ledger",
+      "state": "none_observed"
+    },
+    "history_coverage": "retained_only",
+    "logical_stage_count": 0,
+    "observed_at": "2026-10-06T00:00:00+00:00",
+    "physical_budget": "within",
+    "physical_call_limit": 3,
+    "reasons": [],
+    "recorded_pending_calls": 0,
+    "remaining_calls": 3,
+    "reserved_calls": 0,
+    "scope": "retained_call_ledger",
+    "snapshot_state": "observed",
+    "stage_ownership": "recognized",
+    "version": 1
+  },
+  "configuration_hold": null,
+  "cost_is_partial": null,
+  "created_at": "2026-10-06T00:00:00+00:00",
+  "edit_count": 0,
+  "episode_status": null,
+  "error_code": null,
+  "error_detail": null,
+  "error_message": null,
+  "escalation_level": "routine",
+  "escalation_reasons": [],
+  "failure_class": null,
+  "fixture": {
+    "first_blocker": null,
+    "scenario": "registry_safety_all_kinds_uz_cyrl",
+    "via_route": true
+  },
+  "generation_completion": {
+    "contract_version": "generation-completion/1.0.0",
+    "draft_available": true,
+    "held_sentences": {},
+    "initial_generation_complete": true,
+    "locale_states": {
+      "en": "READY",
+      "ru": "READY",
+      "uz": "READY",
+      "uz-cyrl": "READY"
+    },
+    "master_revision": "d4183611fab06d5da5adc1f0d5b4bb92725802d7d84e29255804d809336045b9",
+    "plan_available": true,
+    "ready_languages": [
+      "en",
+      "ru",
+      "uz",
+      "uz-cyrl"
+    ],
+    "reasons": [],
+    "required_languages": [
+      "en",
+      "ru",
+      "uz",
+      "uz-cyrl"
+    ],
+    "state": "complete"
+  },
+  "generation_deadline_at": "2026-10-06T00:00:00+00:00",
+  "generation_strategy": "three_stage",
+  "has_original_result": false,
+  "heartbeat_age_seconds": null,
+  "is_actionable": true,
+  "job_id": "fixture-registry_safety_all_kinds_uz_cyrl",
+  "liveness": "terminal",
+  "outcome": "draft_incomplete",
+  "outcome_kind": null,
+  "output_language": "uz-cyrl",
+  "patient_id": null,
+  "phases": [
+    {
+      "completed_at": null,
+      "id": "understanding",
+      "started_at": null,
+      "state": "done"
+    },
+    {
+      "completed_at": null,
+      "id": "constructing",
+      "started_at": null,
+      "state": "done"
+    },
+    {
+      "completed_at": null,
+      "id": "verifying",
+      "started_at": null,
+      "state": "done"
+    }
+  ],
+  "plan_id": null,
+  "progress_step": "done",
+  "provider_selection": null,
+  "result": {
+    "__meta": {
+      "ai_suggested_exercise_count": 0,
+      "drug_interactions": 0,
+      "escalation_level": "routine",
+      "escalation_reasons": [],
+      "evidence_ledger_id": null,
+      "exercise_provenance": [
+        {
+          "ai_suggested": false,
+          "evidence_level": null,
+          "evidence_pmids": [],
+          "evidence_source": null,
+          "exercise_id": "REG_SAFETY_BOTH",
+          "index": 0,
+          "name": "Машқ 1",
+          "need_id": null,
+          "origin": "registry",
+          "phase_number": 1,
+          "registry_gap_reason": null,
+          "registry_provenance": {
+            "catalogue_evidence_level": "B",
+            "catalogue_evidence_source": "synthetic standard",
+            "instructions": "registry_text",
+            "instructions_applicability": "not_declared",
+            "instructions_language": "uz-cyrl",
+            "registry_content_sha256": "ee91f74fa5117ce1373141e6a9176e1a8420bccab3831ed5fbb05fb343fc33ca",
+            "registry_id": "REG_SAFETY_BOTH",
+            "registry_version": null
+          }
+        },
+        {
+          "ai_suggested": false,
+          "evidence_level": null,
+          "evidence_pmids": [],
+          "evidence_source": null,
+          "exercise_id": "REG_SAFETY_CONTRA",
+          "index": 1,
+          "name": "Машқ 2",
+          "need_id": null,
+          "origin": "registry",
+          "phase_number": 1,
+          "registry_gap_reason": null,
+          "registry_provenance": {
+            "catalogue_evidence_level": "B",
+            "catalogue_evidence_source": "synthetic standard",
+            "instructions": "registry_text",
+            "instructions_applicability": "not_declared",
+            "instructions_language": "uz-cyrl",
+            "registry_content_sha256": "d90037634eb6e9ba68bb2752f31534611f7f17effe2a8c601915085f3c39339f",
+            "registry_id": "REG_SAFETY_CONTRA",
+            "registry_version": null
+          }
+        },
+        {
+          "ai_suggested": false,
+          "evidence_level": null,
+          "evidence_pmids": [],
+          "evidence_source": null,
+          "exercise_id": "REG_SAFETY_PREC",
+          "index": 2,
+          "name": "Машқ 3",
+          "need_id": null,
+          "origin": "registry",
+          "phase_number": 1,
+          "registry_gap_reason": null,
+          "registry_provenance": {
+            "catalogue_evidence_level": "B",
+            "catalogue_evidence_source": "synthetic standard",
+            "instructions": "registry_text",
+            "instructions_applicability": "not_declared",
+            "instructions_language": "uz-cyrl",
+            "registry_content_sha256": "a4c5c7ab5e2f10e01305b28a03f2b48d22e9dc3b46246e17693a2e214dd81df8",
+            "registry_id": "REG_SAFETY_PREC",
+            "registry_version": null
+          }
+        }
+      ],
+      "is_actionable": true,
+      "presentation": {
+        "attestation_pending": false,
+        "authority": "generated",
+        "available_languages": [
+          "en",
+          "ru",
+          "uz",
+          "uz-cyrl"
+        ],
+        "contract_version": "clinical_master/1",
+        "displayed_language": "uz-cyrl",
+        "editable": true,
+        "fallback": null,
+        "held_sentences": [],
+        "last_attestation": null,
+        "locale_states": {
+          "en": "READY",
+          "ru": "READY",
+          "uz": "READY",
+          "uz-cyrl": "READY"
+        },
+        "master_revision": "d4183611fab06d5da5adc1f0d5b4bb92725802d7d84e29255804d809336045b9",
+        "not_ready": null,
+        "plan_available": true,
+        "presentation_revision": "afbf635344e3e06c39605c35ddfbd5a018bea7c1fc1a116f9238f1a15fc237cb",
+        "refresh": {
+          "eligible": false,
+          "reason": "PRESENTATIONS_CURRENT"
+        },
+        "requested_language": "uz-cyrl",
+        "requested_state": "READY",
+        "requested_view_language": "uz-cyrl",
+        "scope": "plan_body",
+        "view_state": "READY"
+      },
+      "safety": {
+        "media_bindings": [
+          {
+            "claim_path": "phases.0.exercises.0",
+            "media_state": "DOCTOR_MAY_ADD",
+            "reason": "the registry holds no reviewed demonstration for this exercise",
+            "registry_content_sha256": "ee91f74fa5117ce1373141e6a9176e1a8420bccab3831ed5fbb05fb343fc33ca",
+            "registry_id": "REG_SAFETY_BOTH",
+            "registry_provenance": {
+              "catalogue_evidence_level": "B",
+              "catalogue_evidence_source": "synthetic standard",
+              "instructions": "registry_text",
+              "instructions_applicability": "not_declared",
+              "instructions_language": "uz-cyrl",
+              "registry_content_sha256": "ee91f74fa5117ce1373141e6a9176e1a8420bccab3831ed5fbb05fb343fc33ca",
+              "registry_id": "REG_SAFETY_BOTH",
+              "registry_version": null
+            },
+            "registry_version": null,
+            "safety_metadata_recording": {
+              "contraindications": "not_recorded",
+              "precautions": "not_recorded"
+            },
+            "video": null
+          },
+          {
+            "claim_path": "phases.0.exercises.1",
+            "media_state": "DOCTOR_MAY_ADD",
+            "reason": "the registry holds no reviewed demonstration for this exercise",
+            "registry_content_sha256": "d90037634eb6e9ba68bb2752f31534611f7f17effe2a8c601915085f3c39339f",
+            "registry_id": "REG_SAFETY_CONTRA",
+            "registry_provenance": {
+              "catalogue_evidence_level": "B",
+              "catalogue_evidence_source": "synthetic standard",
+              "instructions": "registry_text",
+              "instructions_applicability": "not_declared",
+              "instructions_language": "uz-cyrl",
+              "registry_content_sha256": "d90037634eb6e9ba68bb2752f31534611f7f17effe2a8c601915085f3c39339f",
+              "registry_id": "REG_SAFETY_CONTRA",
+              "registry_version": null
+            },
+            "registry_version": null,
+            "safety_metadata_recording": {
+              "contraindications": "not_recorded",
+              "precautions": "recorded"
+            },
+            "video": null
+          },
+          {
+            "claim_path": "phases.0.exercises.2",
+            "media_state": "DOCTOR_MAY_ADD",
+            "reason": "the registry holds no reviewed demonstration for this exercise",
+            "registry_content_sha256": "a4c5c7ab5e2f10e01305b28a03f2b48d22e9dc3b46246e17693a2e214dd81df8",
+            "registry_id": "REG_SAFETY_PREC",
+            "registry_provenance": {
+              "catalogue_evidence_level": "B",
+              "catalogue_evidence_source": "synthetic standard",
+              "instructions": "registry_text",
+              "instructions_applicability": "not_declared",
+              "instructions_language": "uz-cyrl",
+              "registry_content_sha256": "a4c5c7ab5e2f10e01305b28a03f2b48d22e9dc3b46246e17693a2e214dd81df8",
+              "registry_id": "REG_SAFETY_PREC",
+              "registry_version": null
+            },
+            "registry_version": null,
+            "safety_metadata_recording": {
+              "contraindications": "recorded",
+              "precautions": "not_recorded"
+            },
+            "video": null
+          }
+        ],
+        "pipeline": "three-layer"
+      },
+      "self_check": {
+        "awaiting_doctor": [],
+        "checked": [],
+        "ok": true,
+        "violations": []
+      },
+      "verdict": "proceed"
+    },
+    "abstention_reason": "",
+    "actions": {
+      "approve_button": "Approve",
+      "edit_button": "Edit",
+      "reject_button": "Reject"
+    },
+    "ai_disclosure": {
+      "ai_generated": true,
+      "code": "ai_generated_review_required",
+      "editable": true,
+      "requires_clinician_review": true
+    },
+    "case_facts": [],
+    "claim_provenance": [],
+    "decision": "proceed",
+    "diet_plan": {
+      "additional_recommendations": [],
+      "foods_to_avoid": [],
+      "recommended_foods": [],
+      "supplements": [],
+      "tailored_for": []
+    },
+    "drug_interactions": [],
+    "escalation_level": "routine",
+    "escalation_reasons": [],
+    "evidence_gaps": [],
+    "findings": [
+      {
+        "alert_severity": "none",
+        "claim_path": "phases.0.exercises.0",
+        "code": "REGISTRY_SAFETY_METADATA_NOT_RECORDED",
+        "concern": "code:REGISTRY_SAFETY_METADATA_NOT_RECORDED",
+        "detail": "Машқлар кутубхонасида ушбу машқ учун қарши кўрсатмалар ва эҳтиёт чоралари қайд этилмаган. Бу улар йўқ дегани эмас, балки номаълум дегани. Тасдиқлашдан олдин уларни ушбу бемор учун текширинг.",
+        "detail_language": "uz-cyrl",
+        "exercise": {
+          "delivered": null,
+          "occurrence_id": null,
+          "path": null
+        },
+        "exercise_occurrence": "",
+        "finding_id": "465aca2475fb",
+        "gate": "editable_field",
+        "message_key": "finding.REGISTRY_SAFETY_METADATA_NOT_RECORDED",
+        "outcome": "PROCEED",
+        "row": {
+          "delivered": null,
+          "occurrence_id": null,
+          "path": null
+        },
+        "subject": "[уз-цсрл фиктуре] Машқ 1",
+        "subject_language": "en",
+        "subject_source": "plan"
+      },
+      {
+        "alert_severity": "none",
+        "claim_path": "phases.0.exercises.1",
+        "code": "REGISTRY_CONTRAINDICATIONS_NOT_RECORDED",
+        "concern": "code:REGISTRY_CONTRAINDICATIONS_NOT_RECORDED",
+        "detail": "Машқлар кутубхонасида ушбу машқ учун қарши кўрсатмалар қайд этилмаган. Бу улар йўқ дегани эмас, балки номаълум дегани. Тасдиқлашдан олдин уларни ушбу бемор учун текширинг.",
+        "detail_language": "uz-cyrl",
+        "exercise": {
+          "delivered": null,
+          "occurrence_id": null,
+          "path": null
+        },
+        "exercise_occurrence": "",
+        "finding_id": "d337a61ab2e2",
+        "gate": "editable_field",
+        "message_key": "finding.REGISTRY_CONTRAINDICATIONS_NOT_RECORDED",
+        "outcome": "PROCEED",
+        "row": {
+          "delivered": null,
+          "occurrence_id": null,
+          "path": null
+        },
+        "subject": "[уз-цсрл фиктуре] Машқ 2",
+        "subject_language": "en",
+        "subject_source": "plan"
+      },
+      {
+        "alert_severity": "none",
+        "claim_path": "phases.0.exercises.2",
+        "code": "REGISTRY_PRECAUTIONS_NOT_RECORDED",
+        "concern": "code:REGISTRY_PRECAUTIONS_NOT_RECORDED",
+        "detail": "Машқлар кутубхонасида ушбу машқ учун эҳтиёт чоралари қайд этилмаган. Бу улар йўқ дегани эмас, балки номаълум дегани. Тасдиқлашдан олдин уларни ушбу бемор учун текширинг.",
+        "detail_language": "uz-cyrl",
+        "exercise": {
+          "delivered": null,
+          "occurrence_id": null,
+          "path": null
+        },
+        "exercise_occurrence": "",
+        "finding_id": "ef4a9974bdad",
+        "gate": "editable_field",
+        "message_key": "finding.REGISTRY_PRECAUTIONS_NOT_RECORDED",
+        "outcome": "PROCEED",
+        "row": {
+          "delivered": null,
+          "occurrence_id": null,
+          "path": null
+        },
+        "subject": "[уз-цсрл фиктуре] Машқ 3",
+        "subject_language": "en",
+        "subject_source": "plan"
+      }
+    ],
+    "goals": [],
+    "is_actionable": true,
+    "medication_schedule": [],
+    "omitted_sections": [],
+    "output_language": "uz-cyrl",
+    "phases": [
+      {
+        "duration": "[уз-цсрл фиктуре] Веек 1-4",
+        "duration_days": null,
+        "entry_criteria": "",
+        "exercises": [
+          {
+            "assistance_level": "",
+            "change_from_previous_phase": "",
+            "contraindications": "",
+            "days_per_week": 5,
+            "dose_applicability": {
+              "days_per_week": {
+                "state": "stated"
+              },
+              "duration_minutes": {
+                "reason": "repetition_based",
+                "state": "not_applicable"
+              },
+              "hold_seconds": {
+                "reason": "repetition_based",
+                "state": "not_applicable"
+              },
+              "intensity": {
+                "reason": "schema_optional",
+                "state": "not_stated_ok"
+              },
+              "progression": {
+                "reason": "schema_optional",
+                "state": "not_stated_ok"
+              },
+              "regression": {
+                "reason": "schema_optional",
+                "state": "not_stated_ok"
+              },
+              "reps": {
+                "state": "stated"
+              },
+              "rest_seconds": {
+                "reason": "schema_optional",
+                "state": "not_stated_ok"
+              },
+              "sets": {
+                "state": "stated"
+              }
+            },
+            "duration_minutes": null,
+            "evidence_level": "",
+            "evidence_pmids": [],
+            "evidence_source": "",
+            "frequency": "",
+            "has_video": false,
+            "hold_seconds": null,
+            "instructions": "[уз-цсрл фиктуре] Машқ 1ни секин бажаринг.",
+            "instructions_basis": null,
+            "intensity": "",
+            "laterality": "",
+            "media_state": "unavailable",
+            "monitoring": "",
+            "name": "[уз-цсрл фиктуре] Машқ 1",
+            "notes": "",
+            "origin": "registry",
+            "precautions": "",
+            "progression": "",
+            "registry_provenance": {
+              "catalogue_evidence_level": "B",
+              "catalogue_evidence_source": "synthetic standard",
+              "instructions": "registry_text",
+              "instructions_applicability": "not_declared",
+              "instructions_language": "uz-cyrl",
+              "registry_content_sha256": "ee91f74fa5117ce1373141e6a9176e1a8420bccab3831ed5fbb05fb343fc33ca",
+              "registry_id": "REG_SAFETY_BOTH",
+              "registry_version": null
+            },
+            "regression": "",
+            "reps": 10,
+            "rest_seconds": null,
+            "sets": 3,
+            "stop_if_pain_exceeds": null,
+            "video_url": "",
+            "weight_bearing": ""
+          },
+          {
+            "assistance_level": "",
+            "change_from_previous_phase": "",
+            "contraindications": "",
+            "days_per_week": 5,
+            "dose_applicability": {
+              "days_per_week": {
+                "state": "stated"
+              },
+              "duration_minutes": {
+                "reason": "repetition_based",
+                "state": "not_applicable"
+              },
+              "hold_seconds": {
+                "reason": "repetition_based",
+                "state": "not_applicable"
+              },
+              "intensity": {
+                "reason": "schema_optional",
+                "state": "not_stated_ok"
+              },
+              "progression": {
+                "reason": "schema_optional",
+                "state": "not_stated_ok"
+              },
+              "regression": {
+                "reason": "schema_optional",
+                "state": "not_stated_ok"
+              },
+              "reps": {
+                "state": "stated"
+              },
+              "rest_seconds": {
+                "reason": "schema_optional",
+                "state": "not_stated_ok"
+              },
+              "sets": {
+                "state": "stated"
+              }
+            },
+            "duration_minutes": null,
+            "evidence_level": "",
+            "evidence_pmids": [],
+            "evidence_source": "",
+            "frequency": "",
+            "has_video": false,
+            "hold_seconds": null,
+            "instructions": "[уз-цсрл фиктуре] Машқ 2ни секин бажаринг.",
+            "instructions_basis": null,
+            "intensity": "",
+            "laterality": "",
+            "media_state": "unavailable",
+            "monitoring": "",
+            "name": "[уз-цсрл фиктуре] Машқ 2",
+            "notes": "",
+            "origin": "registry",
+            "precautions": "",
+            "progression": "",
+            "registry_provenance": {
+              "catalogue_evidence_level": "B",
+              "catalogue_evidence_source": "synthetic standard",
+              "instructions": "registry_text",
+              "instructions_applicability": "not_declared",
+              "instructions_language": "uz-cyrl",
+              "registry_content_sha256": "d90037634eb6e9ba68bb2752f31534611f7f17effe2a8c601915085f3c39339f",
+              "registry_id": "REG_SAFETY_CONTRA",
+              "registry_version": null
+            },
+            "regression": "",
+            "reps": 10,
+            "rest_seconds": null,
+            "sets": 3,
+            "stop_if_pain_exceeds": null,
+            "video_url": "",
+            "weight_bearing": ""
+          },
+          {
+            "assistance_level": "",
+            "change_from_previous_phase": "",
+            "contraindications": "",
+            "days_per_week": 5,
+            "dose_applicability": {
+              "days_per_week": {
+                "state": "stated"
+              },
+              "duration_minutes": {
+                "reason": "repetition_based",
+                "state": "not_applicable"
+              },
+              "hold_seconds": {
+                "reason": "repetition_based",
+                "state": "not_applicable"
+              },
+              "intensity": {
+                "reason": "schema_optional",
+                "state": "not_stated_ok"
+              },
+              "progression": {
+                "reason": "schema_optional",
+                "state": "not_stated_ok"
+              },
+              "regression": {
+                "reason": "schema_optional",
+                "state": "not_stated_ok"
+              },
+              "reps": {
+                "state": "stated"
+              },
+              "rest_seconds": {
+                "reason": "schema_optional",
+                "state": "not_stated_ok"
+              },
+              "sets": {
+                "state": "stated"
+              }
+            },
+            "duration_minutes": null,
+            "evidence_level": "",
+            "evidence_pmids": [],
+            "evidence_source": "",
+            "frequency": "",
+            "has_video": false,
+            "hold_seconds": null,
+            "instructions": "[уз-цсрл фиктуре] Машқ 3ни секин бажаринг.",
+            "instructions_basis": null,
+            "intensity": "",
+            "laterality": "",
+            "media_state": "unavailable",
+            "monitoring": "",
+            "name": "[уз-цсрл фиктуре] Машқ 3",
+            "notes": "",
+            "origin": "registry",
+            "precautions": "",
+            "progression": "",
+            "registry_provenance": {
+              "catalogue_evidence_level": "B",
+              "catalogue_evidence_source": "synthetic standard",
+              "instructions": "registry_text",
+              "instructions_applicability": "not_declared",
+              "instructions_language": "uz-cyrl",
+              "registry_content_sha256": "a4c5c7ab5e2f10e01305b28a03f2b48d22e9dc3b46246e17693a2e214dd81df8",
+              "registry_id": "REG_SAFETY_PREC",
+              "registry_version": null
+            },
+            "regression": "",
+            "reps": 10,
+            "rest_seconds": null,
+            "sets": 3,
+            "stop_if_pain_exceeds": null,
+            "video_url": "",
+            "weight_bearing": ""
+          }
+        ],
+        "goal": "[уз-цсрл фиктуре] Редуце паин",
+        "phase_name": "[уз-цсрл фиктуре] Еарлс",
+        "phase_number": 1,
+        "progression_criteria": "",
+        "regression_criteria": ""
+      }
+    ],
+    "plan_metadata": {
+      "diagnosis_short": "[уз-цсрл фиктуре] Кнее остеоартхритис",
+      "patient_id": "1",
+      "patient_name": "",
+      "post_discharge_cap_weeks": 2,
+      "post_discharge_note": "[уз-цсрл фиктуре] Цонтинуе ат хоме",
+      "reward_day": "",
+      "start_date": "2026-09-21",
+      "total_duration_days": null,
+      "total_duration_weeks": 4
+    },
+    "reassessment": [],
+    "requires_doctor_review": true,
+    "safety_alerts": [
+      {
+        "alert": "[уз-цсрл фиктуре] Стоп иф тхе кнее свеллс",
+        "alert_severity": "none",
+        "detail": "[уз-цсрл фиктуре] Нев свеллинг ендс тхе сессион.",
+        "finding_id": "9912840ec214"
+      }
+    ],
+    "uncertainty": [],
+    "untranslated_terms": [],
+    "verdict": "proceed"
+  },
+  "retryable": null,
+  "review": {
+    "contract_version": "plan-review/1.2.0",
+    "counts": {
+      "blocking": 0,
+      "by_gate": {
+        "editable_field": 0,
+        "record": 0,
+        "safety_decision": 0
+      },
+      "by_kind": {
+        "acute_review": 0,
+        "critical_interaction": 0,
+        "disclosure": 0,
+        "exercise_draft": 0,
+        "finding_group": 0,
+        "required_content": 0,
+        "safety_alert": 0,
+        "source_preparation": 0,
+        "start_date": 0,
+        "timeline": 0
+      },
+      "by_severity": {
+        "attention": 0,
+        "critical": 0,
+        "none": 0
+      },
+      "decided": 0,
+      "notes": 3,
+      "notes_by_gate": {
+        "editable_field": 3,
+        "record": 0
+      },
+      "total": 0
+    },
+    "decision_queue": [],
+    "exercises": [
+      {
+        "dose": {
+          "days_per_week": {
+            "reason": null,
+            "state": "stated",
+            "unit": "days_per_week",
+            "value": 5
+          },
+          "duration_minutes": {
+            "reason": "repetition_based",
+            "state": "not_applicable",
+            "unit": "minute",
+            "value": null
+          },
+          "hold_seconds": {
+            "reason": "repetition_based",
+            "state": "not_applicable",
+            "unit": "second",
+            "value": null
+          },
+          "intensity": {
+            "reason": "schema_optional",
+            "state": "not_stated_ok",
+            "unit": "text",
+            "value": null
+          },
+          "progression": {
+            "reason": "schema_optional",
+            "state": "not_stated_ok",
+            "unit": "text",
+            "value": null
+          },
+          "regression": {
+            "reason": "schema_optional",
+            "state": "not_stated_ok",
+            "unit": "text",
+            "value": null
+          },
+          "reps": {
+            "reason": null,
+            "state": "stated",
+            "unit": "count",
+            "value": 10
+          },
+          "rest_seconds": {
+            "reason": "schema_optional",
+            "state": "not_stated_ok",
+            "unit": "second",
+            "value": null
+          },
+          "sets": {
+            "reason": null,
+            "state": "stated",
+            "unit": "count",
+            "value": 3
+          }
+        },
+        "media": {
+          "accepted_without_video": false,
+          "candidate_url": null,
+          "delivery_reason": null,
+          "label": "unavailable",
+          "quarantine_reason": null,
+          "state": "unavailable",
+          "status": "none"
+        },
+        "path": "phases.0.exercises.0",
+        "registry_id": "REG_SAFETY_BOTH"
+      },
+      {
+        "dose": {
+          "days_per_week": {
+            "reason": null,
+            "state": "stated",
+            "unit": "days_per_week",
+            "value": 5
+          },
+          "duration_minutes": {
+            "reason": "repetition_based",
+            "state": "not_applicable",
+            "unit": "minute",
+            "value": null
+          },
+          "hold_seconds": {
+            "reason": "repetition_based",
+            "state": "not_applicable",
+            "unit": "second",
+            "value": null
+          },
+          "intensity": {
+            "reason": "schema_optional",
+            "state": "not_stated_ok",
+            "unit": "text",
+            "value": null
+          },
+          "progression": {
+            "reason": "schema_optional",
+            "state": "not_stated_ok",
+            "unit": "text",
+            "value": null
+          },
+          "regression": {
+            "reason": "schema_optional",
+            "state": "not_stated_ok",
+            "unit": "text",
+            "value": null
+          },
+          "reps": {
+            "reason": null,
+            "state": "stated",
+            "unit": "count",
+            "value": 10
+          },
+          "rest_seconds": {
+            "reason": "schema_optional",
+            "state": "not_stated_ok",
+            "unit": "second",
+            "value": null
+          },
+          "sets": {
+            "reason": null,
+            "state": "stated",
+            "unit": "count",
+            "value": 3
+          }
+        },
+        "media": {
+          "accepted_without_video": false,
+          "candidate_url": null,
+          "delivery_reason": null,
+          "label": "unavailable",
+          "quarantine_reason": null,
+          "state": "unavailable",
+          "status": "none"
+        },
+        "path": "phases.0.exercises.1",
+        "registry_id": "REG_SAFETY_CONTRA"
+      },
+      {
+        "dose": {
+          "days_per_week": {
+            "reason": null,
+            "state": "stated",
+            "unit": "days_per_week",
+            "value": 5
+          },
+          "duration_minutes": {
+            "reason": "repetition_based",
+            "state": "not_applicable",
+            "unit": "minute",
+            "value": null
+          },
+          "hold_seconds": {
+            "reason": "repetition_based",
+            "state": "not_applicable",
+            "unit": "second",
+            "value": null
+          },
+          "intensity": {
+            "reason": "schema_optional",
+            "state": "not_stated_ok",
+            "unit": "text",
+            "value": null
+          },
+          "progression": {
+            "reason": "schema_optional",
+            "state": "not_stated_ok",
+            "unit": "text",
+            "value": null
+          },
+          "regression": {
+            "reason": "schema_optional",
+            "state": "not_stated_ok",
+            "unit": "text",
+            "value": null
+          },
+          "reps": {
+            "reason": null,
+            "state": "stated",
+            "unit": "count",
+            "value": 10
+          },
+          "rest_seconds": {
+            "reason": "schema_optional",
+            "state": "not_stated_ok",
+            "unit": "second",
+            "value": null
+          },
+          "sets": {
+            "reason": null,
+            "state": "stated",
+            "unit": "count",
+            "value": 3
+          }
+        },
+        "media": {
+          "accepted_without_video": false,
+          "candidate_url": null,
+          "delivery_reason": null,
+          "label": "unavailable",
+          "quarantine_reason": null,
+          "state": "unavailable",
+          "status": "none"
+        },
+        "path": "phases.0.exercises.2",
+        "registry_id": "REG_SAFETY_PREC"
+      }
+    ],
+    "notes": [
+      {
+        "allowed_actions": [
+          "edit"
+        ],
+        "blocking_reason": null,
+        "blocks_approval": false,
+        "code": "REGISTRY_SAFETY_METADATA_NOT_RECORDED",
+        "current_decision": null,
+        "details": {
+          "codes": [
+            "REGISTRY_SAFETY_METADATA_NOT_RECORDED"
+          ],
+          "concern": "code:REGISTRY_SAFETY_METADATA_NOT_RECORDED",
+          "finding_paths": [
+            "findings.0"
+          ],
+          "invalidated": [],
+          "related_items": []
+        },
+        "finding_ids": [
+          "465aca2475fb"
+        ],
+        "gate": "editable_field",
+        "id": "finding_group:REGISTRY_SAFETY_METADATA_NOT_RECORDED",
+        "kind": "finding_group",
+        "outcome": "PROCEED",
+        "revision": 0,
+        "severity": "none",
+        "targets": [
+          "phases.0.exercises.0"
+        ]
+      },
+      {
+        "allowed_actions": [
+          "edit"
+        ],
+        "blocking_reason": null,
+        "blocks_approval": false,
+        "code": "REGISTRY_CONTRAINDICATIONS_NOT_RECORDED",
+        "current_decision": null,
+        "details": {
+          "codes": [
+            "REGISTRY_CONTRAINDICATIONS_NOT_RECORDED"
+          ],
+          "concern": "code:REGISTRY_CONTRAINDICATIONS_NOT_RECORDED",
+          "finding_paths": [
+            "findings.1"
+          ],
+          "invalidated": [],
+          "related_items": []
+        },
+        "finding_ids": [
+          "d337a61ab2e2"
+        ],
+        "gate": "editable_field",
+        "id": "finding_group:REGISTRY_CONTRAINDICATIONS_NOT_RECORDED",
+        "kind": "finding_group",
+        "outcome": "PROCEED",
+        "revision": 0,
+        "severity": "none",
+        "targets": [
+          "phases.0.exercises.1"
+        ]
+      },
+      {
+        "allowed_actions": [
+          "edit"
+        ],
+        "blocking_reason": null,
+        "blocks_approval": false,
+        "code": "REGISTRY_PRECAUTIONS_NOT_RECORDED",
+        "current_decision": null,
+        "details": {
+          "codes": [
+            "REGISTRY_PRECAUTIONS_NOT_RECORDED"
+          ],
+          "concern": "code:REGISTRY_PRECAUTIONS_NOT_RECORDED",
+          "finding_paths": [
+            "findings.2"
+          ],
+          "invalidated": [],
+          "related_items": []
+        },
+        "finding_ids": [
+          "ef4a9974bdad"
+        ],
+        "gate": "editable_field",
+        "id": "finding_group:REGISTRY_PRECAUTIONS_NOT_RECORDED",
+        "kind": "finding_group",
+        "outcome": "PROCEED",
+        "revision": 0,
+        "severity": "none",
+        "targets": [
+          "phases.0.exercises.2"
+        ]
+      }
+    ],
+    "plan_fields": [
+      {
+        "path": "plan_metadata.start_date",
+        "state": "stated",
+        "unit": "iso_date"
+      },
+      {
+        "path": "plan_metadata.post_discharge_cap_weeks",
+        "state": "stated",
+        "unit": "week"
+      },
+      {
+        "path": "plan_metadata.reward_day",
+        "state": "not_applicable",
+        "unit": "weekday"
+      }
+    ],
+    "readiness": {
+      "approvable": true,
+      "blockers": [],
+      "ready_for_decision": true,
+      "revision": 0
+    },
+    "revision": 0
+  },
+  "self_check": {
+    "consistent": true,
+    "contract_version": "job-self-check/2",
+    "violations": []
+  },
+  "self_report": null,
+  "server_time": "2026-10-06T00:00:00+00:00",
+  "stage_timeline": [],
+  "stage_usage": null,
+  "started_at": null,
+  "status": "succeeded",
+  "timing": {
+    "admitted_at": "2026-10-06T00:00:00+00:00",
+    "clock_origin": "durable_server_admission",
+    "contract_version": "generation-timing/1.0.0",
+    "current_attempt_elapsed_seconds": 139.0,
+    "current_attempt_run_seconds": 139.0,
+    "current_attempt_started_at": "2026-10-06T00:00:00+00:00",
+    "end_to_end_seconds": 140.0,
+    "episode_elapsed_seconds": 140.0,
+    "episode_first_dispatch_at": "2026-10-06T00:00:00+00:00",
+    "episode_queue_seconds": 1.0,
+    "episode_run_seconds": 139.0,
+    "episode_slo_exceeded": false,
+    "episode_started_at": "2026-10-06T00:00:00+00:00",
+    "episode_wait_seconds": 0.0,
+    "first_dispatch_at": "2026-10-06T00:00:00+00:00",
+    "four_language_completion_seconds": null,
+    "four_language_slo_met": null,
+    "generation_seconds": 139.0,
+    "intervals_known": true,
+    "machine_generation_complete": null,
+    "objective_met": null,
+    "observed_at": "2026-10-06T00:00:00+00:00",
+    "outcome": null,
+    "queue_seconds": 1.0,
+    "run_seconds": 139.0,
+    "slo_exceeded": false,
+    "slo_objective_seconds": 240.0,
+    "timing_issues": [],
+    "wait_seconds": 0.0
+  },
+  "unknown_usage_calls": null,
+  "verdict": "proceed",
+  "wait": null,
+  "watchdog": null,
+  "worker_id": null
+}

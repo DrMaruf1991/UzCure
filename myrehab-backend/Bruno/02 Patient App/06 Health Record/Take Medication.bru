@@ -1,0 +1,61 @@
+meta {
+  name: Take Medication
+  type: http
+  seq: 12
+}
+
+post {
+  url: {{baseUrl}}/api/patient-medications/{{medId}}/take
+  body: none
+  auth: bearer
+}
+
+params:query {
+  ~slot: <string>
+}
+
+params:path {
+  med_id: {{medId}}
+}
+
+auth:bearer {
+  token: {{patientAccessToken}}
+}
+
+docs {
+  # Take Medication
+
+  `POST /api/patient-medications/{med_id}/take`
+
+  Patient logs a dose.
+
+  For a scheduled medication, validates:
+    - `slot` is among the medication's resolved dose_times
+    - current time ≥ slot − PRE_WINDOW_MIN (no pre-take)
+    - no existing intake for (med, today, slot) — DB uniq guards races
+
+  For an as-needed (PRN) medication there is no slot to name: the condition,
+  not the clock, is what triggers the dose. `slot` is omitted and the intake
+  is stamped with the minute it happened. That keeps one row per event under
+  the existing (medication, date, slot) uniqueness — several PRN doses a day
+  are expected, and the only collision left is a double-tap inside the same
+  minute, which is the one repeat worth rejecting.
+
+  | | |
+  |---|---|
+  | App | `patient` |
+  | Role required | `patient` |
+  | Auth | Bearer `{{patientAccessToken}}` |
+  | Route group | `patient_write` |
+  | Rollout | `disabled` - reviewed and mounted, but NOT cleared for client rollout. It answers if you call it -- confirm with the backend team before shipping a screen on it. |
+
+  **Retry (requires_idempotency_key).** Repeating the call can create a DUPLICATE row. The server does not de-duplicate these today, so never retry automatically -- surface the failure and let the person decide.
+
+  ## Responses
+  - `201` Successful Response
+  - `422` Validation Error
+
+  ## Variables
+  - `{{medId}}` - filled in by `GET /api/patient-medications/my`
+
+}

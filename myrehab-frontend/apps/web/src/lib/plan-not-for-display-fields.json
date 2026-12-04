@@ -1,0 +1,13 @@
+{
+  "ai_disclosure": "Structured restatement of a standing product fact. The workspace states AI-assisted, clinician-reviewed provenance in its own chrome; rendering the object as well would repeat it.",
+  "decision": "Duplicate of verdict, which is rendered. The backend derives decision FROM verdict.",
+  "is_actionable": "Consumed as behaviour, not shown: it gates whether the decision controls are offered.",
+  "requires_doctor_review": "Always true for a generated plan. A constant is not information.",
+  "escalation_level": "Binary summary of escalation_reasons, which is rendered in full. The reasons carry the detail.",
+  "actions": "Server-supplied button labels. The UI resolves its own labels through the locale files so all four languages stay consistent with the rest of the product.",
+  "__meta": "Engine telemetry. The server strips the commercial and operator keys (routes.py _META_OPERATOR_ONLY, _meta_for_doctor); the workspace reads only the review records it needs (safety gates, withheld paths, source-preparation notices, clamps, exercise provenance and confirmations, the artifact review records, the edit history), and \"Save a copy\" removes the block.",
+  "start_date_default": "Read projection (approval_use_case.READ_PROJECTION_KEYS): the approval date an undated plan will start on. Consumed as the start-date control default, not a plan section.",
+  "physical_call_accounting": "Held-result provenance the server spreads at the top level (api/routes._HELD_PROVENANCE), operator keys removed. Generation bookkeeping, not clinical content.",
+  "aborted_attempts": "Held-result provenance (api/routes._HELD_PROVENANCE): which generation attempts stopped. Generation bookkeeping, not clinical content.",
+  "routing": "Held-result provenance (api/routes._HELD_PROVENANCE): model routing record. Generation bookkeeping, not clinical content."
+}

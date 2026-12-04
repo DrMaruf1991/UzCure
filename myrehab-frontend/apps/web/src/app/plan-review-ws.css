@@ -1,0 +1,489 @@
+/* ===========================================================================
+   THE PLAN REVIEW WORKSTATION (2026-09-26)
+   Command header, plan at a glance, clinical context, goals, the one editing
+   pattern every section shares, medicines, history.
+
+   Tokens only (--rg-*, --uz-*): no colour, radius or shadow is invented here.
+   Type: the governed scale only (--type-*): clinical body 14 px, status 13 px.
+   Status is never colour alone: every tone carries a word and, where it
+   matters, a mark.
+   =========================================================================== */
+
+/* ---------------------------------------------------------------- header -- */
+.uz-app .prw-head {
+  display: grid;
+  gap: var(--rg-s2);
+  padding: var(--rg-s4) var(--rg-s5);
+  background: var(--rg-surface);
+  border: 1px solid var(--rg-line);
+  border-radius: var(--rg-r-panel);
+}
+.uz-app .prw-head-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--rg-s3) var(--rg-s4);
+}
+.uz-app .prw-head-who { flex: 1 1 28rem; min-width: 0; }
+.uz-app .prw-head-patient { margin: 0; font-size: var(--type-body-clinical-size); color: var(--rg-muted); }
+.uz-app .prw-head-patient b { color: var(--rg-ink); font-weight: 650; }
+/* Scoped under .prw-head: the theme's `:is(.dashboard-state, …) h2` rule
+   (uzcure-theme.css) is (0,2,1) and the plan screen sits inside
+   .dashboard-state, so a two-class selector lost to it (found with CDP
+   CSS.getMatchedStylesForNode). */
+.uz-app .prw-head .prw-head-dx {
+  margin: 2px 0 0;
+  font-size: var(--type-section-size);
+  line-height: var(--type-section-line);
+  font-weight: var(--type-section-weight);
+  letter-spacing: -0.01em;
+  color: var(--rg-ink);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.uz-app .prw-head-tools { display: flex; flex-wrap: wrap; gap: var(--rg-s2); }
+.uz-app .prw-head-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--rg-s1) var(--rg-s5);
+  margin: 0;
+  padding-top: var(--rg-s2);
+  border-top: 1px solid var(--rg-line);
+}
+.uz-app .prw-head-facts > div { display: flex; gap: 6px; align-items: baseline; min-width: 0; }
+.uz-app .prw-head-facts dt { font-size: var(--type-status-size); color: var(--rg-muted); }
+.uz-app .prw-head-facts dd { margin: 0; font-size: var(--type-body-clinical-size); color: var(--rg-ink); font-weight: 550; overflow-wrap: anywhere; }
+.uz-app .prw-head-notices { display: flex; flex-wrap: wrap; gap: var(--rg-s2); }
+.uz-app .prw-notice {
+  font: inherit;
+  font-size: var(--type-status-size);
+  font-weight: 600;
+  padding: 4px 10px;
+  min-height: 28px;
+  border-radius: var(--rg-r-control);
+  border: 1px solid hsl(var(--uz-warning) / 0.45);
+  background: hsl(var(--uz-warning-soft));
+  color: hsl(var(--uz-warning-soft-foreground));
+}
+.uz-app button.prw-notice { cursor: pointer; }
+.uz-app button.prw-notice:focus-visible { outline: none; box-shadow: var(--rg-focus); }
+
+.uz-app .prw-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 6px 12px;
+  min-height: 32px;
+  font-size: var(--type-body-clinical-size);
+  font-weight: 650;
+  border-radius: var(--rg-r-control);
+  border: 1px solid var(--rg-line-strong);
+  background: var(--rg-surface);
+  color: var(--rg-ink);
+  white-space: nowrap;
+}
+.uz-app .prw-state-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--rg-muted); flex: none; }
+.uz-app .prw-state.is-attention { border-color: hsl(var(--uz-warning) / 0.5); background: hsl(var(--uz-warning-soft)); color: hsl(var(--uz-warning-soft-foreground)); }
+.uz-app .prw-state.is-attention .prw-state-dot { background: hsl(var(--uz-warning)); }
+.uz-app .prw-state.is-ready .prw-state-dot { background: var(--rg-brand); }
+.uz-app .prw-state.is-approved { border-color: hsl(var(--uz-success) / 0.5); background: hsl(var(--uz-success-soft)); color: hsl(var(--uz-success-soft-foreground)); }
+.uz-app .prw-state.is-approved .prw-state-dot { background: hsl(var(--uz-success)); }
+.uz-app .prw-state.is-danger { border-color: hsl(var(--uz-danger) / 0.5); background: hsl(var(--uz-danger-soft)); color: hsl(var(--uz-danger-soft-foreground)); }
+.uz-app .prw-state.is-danger .prw-state-dot { background: hsl(var(--uz-danger)); }
+
+/* ---------------------------------------------------------------- glance -- */
+.uz-app .prw-glance {
+  margin-top: var(--rg-s3);
+  background: var(--rg-surface);
+  border: 1px solid var(--rg-line);
+  border-radius: var(--rg-r-panel);
+  padding: var(--rg-s1) var(--rg-s5);
+}
+.uz-app .prw-glance { container-type: inline-size; }
+.uz-app .prw-glance dl { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); column-gap: var(--rg-s7); }
+@container (min-width: 60rem) {
+  .uz-app .prw-glance dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.uz-app .prw-glance-row {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr);
+  gap: var(--rg-s3);
+  align-items: start;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--rg-line);
+}
+.uz-app .prw-glance dt { font-size: var(--type-status-size); font-weight: 600; color: var(--rg-muted); padding-top: 2px; }
+.uz-app .prw-glance dd { margin: 0; display: flex; align-items: flex-start; gap: var(--rg-s2); min-width: 0; }
+.uz-app .prw-glance-v {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--type-body-clinical-size);
+  line-height: 1.45;
+  color: var(--rg-ink);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.uz-app .prw-glance-row.is-danger dt { color: hsl(var(--uz-danger-soft-foreground)); }
+.uz-app .prw-glance-row.is-danger dt::before { content: "✕ "; }
+.uz-app .prw-glance-row.is-attention dt { color: hsl(var(--uz-warning-soft-foreground)); }
+.uz-app .prw-glance-row.is-attention dt::before { content: "! "; font-weight: 800; }
+.uz-app .prw-glance-go {
+  flex: none;
+  display: grid;
+  place-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--rg-r-control);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--rg-brand);
+  cursor: pointer;
+}
+.uz-app .prw-glance-go svg { width: 18px; height: 18px; }
+.uz-app .prw-glance-go:hover { background: var(--rg-surface-2); border-color: var(--rg-line); }
+.uz-app .prw-glance-go:focus-visible { outline: none; box-shadow: var(--rg-focus); }
+
+/* ------------------------------------------------ section header actions -- */
+.uz-app .prw-acc-head { display: flex; align-items: center; gap: var(--rg-s2); }
+.uz-app .prw-acc-head > .plan-acc-h { flex: 1; min-width: 0; margin: 0; }
+.uz-app .prw-acc-actions { flex: none; padding-right: var(--rg-s4); }
+
+/* ------------------------------------------------ the editing pattern -- */
+.uz-app .plan-edit-bar { display: flex; flex-wrap: wrap; gap: var(--rg-s2); justify-content: flex-end; }
+.uz-app .plan-edit-bar button svg { width: 16px; height: 16px; }
+.uz-app .prw-sub { margin-top: var(--rg-s4); }
+.uz-app .prw-sub:first-child { margin-top: 0; }
+.uz-app .prw-subhead { display: flex; align-items: center; justify-content: space-between; gap: var(--rg-s3); margin-bottom: var(--rg-s2); }
+.uz-app .prw-subhead > p { margin: 0; }
+.uz-app .plan-edit-list { list-style: none; margin: 0; padding: 0; }
+.uz-app .plan-edit-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--rg-s3);
+  align-items: start;
+  padding: 10px 0;
+  border-top: 1px solid var(--rg-line);
+}
+.uz-app .plan-edit-item:first-child { border-top: 0; padding-top: 2px; }
+.uz-app .plan-edit-item > .plan-edit-form { grid-column: 1 / -1; }
+.uz-app .plan-edit-view { min-width: 0; font-size: var(--type-body-clinical-size); line-height: 1.5; color: var(--rg-ink); overflow-wrap: anywhere; }
+.uz-app .plan-edit-item-actions { display: flex; gap: var(--rg-s2); }
+.uz-app .plan-edit-empty { margin: 0; font-size: var(--type-body-clinical-size); color: var(--rg-muted); }
+.uz-app .plan-edit-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--rg-s3);
+  margin: var(--rg-s2) 0;
+  padding: var(--rg-s4);
+  border: 1px solid var(--rg-line-strong);
+  border-radius: var(--rg-r-panel);
+  background: var(--rg-surface-2);
+}
+.uz-app .plan-edit-field { display: grid; gap: 6px; min-width: 0; }
+.uz-app .plan-edit-field.is-wide { grid-column: 1 / -1; }
+.uz-app .plan-edit-field > span { font-size: var(--type-status-size); font-weight: 600; color: var(--rg-ink); }
+.uz-app .plan-edit-field small { font-size: var(--type-status-size); color: var(--rg-muted); }
+.uz-app .plan-edit-field input,
+.uz-app .plan-edit-field select,
+.uz-app .plan-edit-field textarea {
+  font: inherit;
+  font-size: var(--type-body-clinical-size);
+  color: var(--rg-ink);
+  background: var(--rg-surface);
+  border: 1px solid var(--rg-line-input);
+  border-radius: var(--rg-r-control);
+  min-height: 40px;
+  padding: 8px 10px;
+  width: 100%;
+  min-width: 0;
+}
+.uz-app .plan-edit-field textarea { resize: vertical; line-height: 1.5; }
+.uz-app .plan-edit-field input:focus-visible,
+.uz-app .plan-edit-field select:focus-visible,
+.uz-app .plan-edit-field textarea:focus-visible { outline: none; border-color: var(--rg-brand); box-shadow: var(--rg-focus); }
+.uz-app .plan-edit-error { grid-column: 1 / -1; margin: 0; font-size: var(--type-body-clinical-size); font-weight: 600; color: hsl(var(--uz-danger-soft-foreground)); }
+.uz-app .plan-edit-actions { grid-column: 1 / -1; display: flex; justify-content: flex-end; gap: var(--rg-s2); }
+.uz-app .plan-edit { container-type: inline-size; }
+@container (max-width: 36rem) {
+  .uz-app .plan-edit-form { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---------------------------------------------------------- shared text -- */
+.uz-app .prw-lead { margin: 0 0 var(--rg-s3); font-size: var(--type-body-clinical-size); color: var(--rg-muted); max-width: 75ch; }
+.uz-app .prw-empty { margin: 0; font-size: var(--type-body-clinical-size); color: var(--rg-muted); }
+.uz-app .prw-count { margin-left: 6px; font-size: var(--type-status-size); font-weight: 600; color: var(--rg-muted); }
+.uz-app .prw-tag {
+  display: inline-block;
+  font-size: var(--type-status-size);
+  font-weight: 600;
+  color: var(--rg-brand-strong);
+  margin-right: var(--rg-s2);
+}
+.uz-app .prw-tag::after { content: " ·"; color: var(--rg-muted); font-weight: 400; }
+.uz-app .prw-more {
+  margin-top: 6px;
+  font: inherit;
+  font-size: var(--type-status-size);
+  font-weight: 600;
+  color: var(--rg-brand);
+  background: none;
+  border: 0;
+  padding: 4px 0;
+  min-height: 28px;
+  cursor: pointer;
+}
+.uz-app .prw-more:focus-visible { outline: none; box-shadow: var(--rg-focus); border-radius: 4px; }
+
+/* ----------------------------------------------------- clinical context -- */
+.uz-app .prw-context { container-type: inline-size; }
+.uz-app .prw-context-grid { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--rg-s4) var(--rg-s7); }
+@container (min-width: 40rem) {
+  .uz-app .prw-context-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.uz-app .prw-context-group dt { font-size: var(--type-body-clinical-size); font-weight: 650; color: var(--rg-ink); padding-bottom: 6px; border-bottom: 1px solid var(--rg-line); margin-bottom: 6px; }
+.uz-app .prw-context-group dd { margin: 0; }
+.uz-app .prw-context-group ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.uz-app .prw-context-group li { font-size: var(--type-body-clinical-size); line-height: 1.5; color: var(--rg-ink); overflow-wrap: anywhere; }
+.uz-app .prw-quote { quotes: none; }
+.uz-app .prw-qual { margin-left: 8px; font-size: var(--type-status-size); font-weight: 600; color: hsl(var(--uz-warning-soft-foreground)); }
+
+/* ------------------------------------------------------------------ goals -- */
+.uz-app .prw-goal { display: block; }
+.uz-app .prw-goal-text { font-weight: 550; }
+.uz-app .prw-goal-measure { display: block; margin-top: 2px; font-size: var(--type-body-clinical-size); color: var(--rg-muted); }
+.uz-app .prw-phase-goals { margin-top: var(--rg-s4); }
+.uz-app .prw-phase-goals ol { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--rg-s2); }
+.uz-app .prw-phase-goals li { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: var(--rg-s3); font-size: var(--type-body-clinical-size); line-height: 1.5; }
+.uz-app .prw-phase-goal-k { font-weight: 650; color: var(--rg-ink); overflow-wrap: anywhere; }
+@media (max-width: 1279px) {
+  .uz-app .prw-phase-goals li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+}
+.uz-app .prw-note { display: block; }
+
+/* --------------------------------------------------------------- medicines -- */
+.uz-app .prw-med-name { margin: 0; font-weight: 650; color: var(--rg-ink); }
+.uz-app .prw-med-facts { margin: 4px 0 0; display: flex; flex-wrap: wrap; gap: 4px var(--rg-s5); }
+.uz-app .prw-med-facts > div { display: flex; gap: 6px; align-items: baseline; }
+.uz-app .prw-med-facts dt { font-size: var(--type-status-size); color: var(--rg-muted); }
+.uz-app .prw-med-facts dd { margin: 0; font-size: var(--type-body-clinical-size); color: var(--rg-ink); }
+.uz-app .prw-med-instr { margin: 4px 0 0; font-size: var(--type-body-clinical-size); color: var(--rg-muted); }
+.uz-app .prw-consider {
+  margin: 6px 0 0;
+  padding: 6px 10px;
+  font-size: var(--type-body-clinical-size);
+  line-height: 1.5;
+  border-left: 3px solid var(--rg-brand);
+  background: var(--rg-surface-2);
+  border-radius: 0 var(--rg-r-control) var(--rg-r-control) 0;
+}
+.uz-app .prw-consider-k { font-weight: 650; color: var(--rg-brand-strong); }
+.uz-app .is-unset { color: hsl(var(--uz-warning-soft-foreground)); font-style: italic; }
+
+/* ------------------------------------------------------------ interactions -- */
+.uz-app .prw-ddi { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--rg-s3); align-items: start; }
+.uz-app .prw-sev {
+  font-size: var(--type-status-size);
+  font-weight: 650;
+  padding: 3px 8px;
+  border-radius: var(--rg-r-control);
+  border: 1px solid var(--rg-line-strong);
+  white-space: nowrap;
+}
+.uz-app .prw-sev.is-danger { color: hsl(var(--uz-danger-soft-foreground)); background: hsl(var(--uz-danger-soft)); border-color: hsl(var(--uz-danger) / 0.45); }
+.uz-app .prw-sev.is-danger::before { content: "✕ "; }
+.uz-app .prw-sev.is-warning { color: hsl(var(--uz-warning-soft-foreground)); background: hsl(var(--uz-warning-soft)); border-color: hsl(var(--uz-warning) / 0.45); }
+.uz-app .prw-sev.is-warning::before { content: "! "; }
+.uz-app .prw-ddi-t { margin: 0; font-weight: 650; }
+.uz-app .prw-ddi-d { margin: 2px 0 0; font-size: var(--type-body-clinical-size); color: var(--rg-ink); }
+
+/* ------------------------------------------------------ safety & diet rows -- */
+.uz-app .prw-food b, .uz-app .prw-supp b { font-weight: 650; }
+.uz-app .prw-food .plan-food-why, .uz-app .prw-supp .plan-food-why { display: block; font-size: var(--type-body-clinical-size); color: var(--rg-muted); }
+
+/* ----------------------------------------------------------------- history -- */
+.uz-app .prw-history { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--rg-s4); }
+.uz-app .prw-history-head { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; font-size: var(--type-body-clinical-size); font-weight: 650; color: var(--rg-ink); }
+.uz-app .prw-history-head svg { width: 16px; height: 16px; color: var(--rg-muted); }
+.uz-app .prw-history ul { list-style: none; margin: 0; padding: 0 0 0 24px; display: grid; gap: 4px; }
+.uz-app .prw-change { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: var(--type-body-clinical-size); line-height: 1.5; }
+.uz-app .prw-change-op { font-weight: 650; min-width: 5.5rem; }
+.uz-app .prw-change.is-add .prw-change-op { color: hsl(var(--uz-success-soft-foreground)); }
+.uz-app .prw-change.is-remove .prw-change-op { color: hsl(var(--uz-danger-soft-foreground)); }
+.uz-app .prw-change-where { color: var(--rg-muted); }
+.uz-app .prw-change-vals { display: inline-flex; flex-wrap: wrap; gap: 6px; min-width: 0; overflow-wrap: anywhere; }
+.uz-app .prw-change-vals del { color: var(--rg-muted); }
+.uz-app .prw-change-vals ins { text-decoration: none; font-weight: 600; }
+
+@media print {
+  .uz-app .plan-edit-bar, .uz-app .plan-edit-item-actions, .uz-app .prw-acc-actions, .uz-app .prw-head-tools, .uz-app .prw-glance-go { display: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .uz-app .prw-glance-go, .uz-app .prw-more { transition: none; }
+}
+
+/* ------------------------------------------------------------ top frame -- */
+.uz-app .prw-top { display: grid; gap: var(--rg-s3); }
+.uz-app .prw-top > .prw-glance { margin-top: 0; }
+
+/* ------------------------------------------------------ phase criteria -- */
+/* To begin, to move on, to step back: three full-width rows read as
+   sentences, not three 25-character columns (staging job bc8a5e4d). */
+.uz-app .plan-doc.plan-ws .pw-crit { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; container-type: inline-size; margin: var(--rg-s2) 0 var(--rg-s3); border-top: 1px solid var(--rg-line); }
+.uz-app .plan-doc.plan-ws .pw-crit .plan-phase-crit {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px;
+  margin: 0;
+  padding: 8px 0 8px 12px;
+  background: none;
+  border-radius: 0;
+  border-bottom: 1px solid var(--rg-line);
+  max-inline-size: none;
+  font-size: var(--type-body-clinical-size);
+  line-height: 1.5;
+}
+@container (min-width: 36rem) {
+  .uz-app .plan-doc.plan-ws .pw-crit .plan-phase-crit { grid-template-columns: 11rem minmax(0, 1fr); gap: var(--rg-s3); }
+}
+.uz-app .plan-doc.plan-ws .pw-crit .plan-phase-crit > b {
+  text-transform: none;
+  letter-spacing: normal;
+  font-size: var(--type-body-clinical-size);
+  font-weight: 650;
+  color: var(--rg-ink);
+  margin: 0;
+}
+
+/* ----------------------------------------------------- header clusters -- */
+.uz-app .prw-head-main { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; }
+.uz-app .prw-head-main > .prw-state { grid-column: 2; grid-row: 1; justify-self: end; }
+.uz-app .prw-head-main > .prw-head-tools { grid-column: 2; grid-row: 2; justify-content: flex-end; }
+.uz-app .prw-head-main > .prw-head-who { grid-column: 1; grid-row: 1 / span 2; }
+
+/* The facts line carries the tools at its end; the title line keeps its width
+   for the patient and the diagnosis, with only the state beside it. */
+.uz-app .prw-head-main { grid-template-columns: minmax(0, 1fr) auto; }
+.uz-app .prw-head-main > .prw-head-who { grid-row: 1; }
+.uz-app .prw-head-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--rg-s2) var(--rg-s4); padding-top: var(--rg-s2); border-top: 1px solid var(--rg-line); }
+.uz-app .prw-head-row > .prw-head-facts { flex: 1 1 24rem; padding-top: 0; border-top: 0; }
+.uz-app .prw-head-row > .prw-head-tools { margin-left: auto; }
+
+/* Guidance under a prescription: as many columns as keep a line readable. */
+.uz-app .plan-doc.plan-ws .plan-ex-guides { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: var(--rg-s2) var(--rg-s5); }
+
+/* ------------------------------------------ compact empty lists & safety -- */
+.uz-app .prw-subs { display: flex; flex-wrap: wrap; gap: var(--rg-s2); align-items: center; }
+.uz-app .prw-subs > .prw-sub, .uz-app .prw-subs > .prw-food-grid { flex: 1 1 100%; }
+.uz-app .prw-food-grid:not(:has(.prw-sub)) { display: contents; }
+.uz-app .prw-food-grid:has(.prw-add-chip) { display: flex; flex-wrap: wrap; gap: var(--rg-s2); }
+.uz-app .prw-food-grid:has(.prw-add-chip) > .prw-sub { flex: 1 1 100%; }
+.uz-app .prw-add-chip { color: var(--rg-brand); font-weight: 600; }
+.uz-app .prw-add-chip svg { width: 16px; height: 16px; }
+/* Safety reads top to bottom: before starting, stop if, what to do. Side by
+   side in a ~740 px column each list wrapped its heading and stacked its
+   buttons. */
+.uz-app .plan-doc.plan-ws .pw-safety { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--rg-s4); }
+
+/* ------------------------------------------------ exercise row actions -- */
+/* Reorder, remove and edit-dose belong to the row being worked on: shown when
+   the row is pointed at or holds keyboard focus, kept in place (no layout
+   shift), and always shown where there is no hover (touch) or when an
+   editor or confirmation is open in the row. */
+.uz-app .plan-doc.plan-ws .plan-ex-side { display: flex; flex-wrap: wrap; align-items: center; gap: 4px var(--rg-s2); }
+@media (hover: hover) and (pointer: fine) {
+  .uz-app .plan-doc.plan-ws .plan-ex .plan-ex-act { opacity: 0; transition: opacity var(--rg-t-control) var(--rg-ease); }
+  .uz-app .plan-doc.plan-ws .plan-ex:is(:hover, :focus-within) .plan-ex-act,
+  .uz-app .plan-doc.plan-ws .plan-ex:has(.plan-ex-confirm, .plan-ex-doseform) .plan-ex-act,
+  .uz-app .plan-doc.plan-ws .plan-ex .plan-ex-act:focus-visible { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .uz-app .plan-doc.plan-ws .plan-ex .plan-ex-act { transition: none; }
+}
+@media print {
+  .uz-app .plan-doc.plan-ws .plan-ex-act { display: none !important; }
+}
+
+/* Below the docking width the plan leads. The header states the review state
+   and the glance names what is left before approval (with a way to the
+   decision), so the rail's cards follow the plan instead of filling the first
+   screen at 1180x720 (2026-09-26). */
+@media (max-width: 1259px) {
+  .uz-app .plan-doc.plan-ws .pw-grid > .pw-main { order: 1; }
+  .uz-app .plan-doc.plan-ws .pw-rail > .pw-card { order: 2; }
+  .uz-app .plan-doc.plan-ws .pw-rail > .plan-decision-panel { order: 3; }
+}
+
+/* A verdict in the facts line: a word, a mark and a tone, never colour alone. */
+.uz-app .prw-fact { padding: 1px 8px; border-radius: var(--rg-r-control); border: 1px solid transparent; }
+.uz-app .prw-fact.is-ok { background: hsl(var(--uz-success-soft)); color: hsl(var(--uz-success-soft-foreground)); border-color: hsl(var(--uz-success) / 0.4); }
+.uz-app .prw-fact.is-ok::before { content: "✓ "; }
+.uz-app .prw-fact.is-attention { background: hsl(var(--uz-warning-soft)); color: hsl(var(--uz-warning-soft-foreground)); border-color: hsl(var(--uz-warning) / 0.45); }
+.uz-app .prw-fact.is-attention::before { content: "! "; font-weight: 800; }
+.uz-app .prw-fact.is-danger { background: hsl(var(--uz-danger-soft)); color: hsl(var(--uz-danger-soft-foreground)); border-color: hsl(var(--uz-danger) / 0.45); }
+.uz-app .prw-fact.is-danger::before { content: "✕ "; }
+.uz-app .prw-mon-trend { margin: 4px 0 0; font-size: var(--type-body-clinical-size); color: var(--rg-muted); }
+
+/* A narrow section (Chromebook, docked rail) keeps its title on one line and
+   puts its actions under it, instead of squeezing the title to three lines. */
+.uz-app .plan-acc { container-type: inline-size; }
+@container (max-width: 52rem) {
+  .uz-app .prw-acc-head { flex-wrap: wrap; }
+  .uz-app .prw-acc-head > .prw-acc-actions { flex-basis: 100%; padding: 0 var(--rg-s4) var(--rg-s3); }
+  .uz-app .prw-acc-actions .plan-edit-bar { justify-content: flex-start; }
+}
+
+/* ------------------------------------------------ patient view (preview) -- */
+.uz-app .prw-preview {
+  /* The app's reset zeroes a dialog's margin; a modal is centred again here. */
+  margin: auto;
+  inset: 0;
+  overflow: hidden;
+  width: min(46rem, calc(100vw - 2rem));
+  max-height: min(88dvh, 60rem);
+  padding: 0;
+  border: 1px solid var(--rg-line-strong);
+  border-radius: var(--rg-r-panel);
+  background: var(--rg-surface);
+  color: var(--rg-ink);
+  box-shadow: var(--rg-elev-2);
+}
+.uz-app .prw-preview::backdrop { background: hsl(var(--uz-foreground) / 0.4); }
+/* Open: a column whose header stays and whose body scrolls. No sticky surface:
+   the plan document allows none beyond its outline, rail and table heads. */
+.uz-app .prw-preview[open] { display: flex; flex-direction: column; }
+.uz-app .prw-preview-head { flex: none; display: flex; justify-content: space-between; align-items: flex-start; gap: var(--rg-s3); padding: var(--rg-s4) var(--rg-s5); border-bottom: 1px solid var(--rg-line); background: var(--rg-surface); }
+.uz-app .prw-preview-head h2 { margin: 2px 0 0; font-size: var(--type-subsection-size); line-height: var(--type-subsection-line); font-weight: var(--type-subsection-weight); }
+.uz-app .prw-preview-eyebrow { margin: 0; font-size: var(--type-status-size); font-weight: 650; color: var(--rg-brand-strong); }
+.uz-app .prw-preview-body { flex: 1 1 auto; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: var(--rg-s4) var(--rg-s5) var(--rg-s5); display: grid; gap: var(--rg-s4); align-content: start; }
+.uz-app .prw-preview-sec h3 { display: flex; align-items: center; gap: 6px; margin: 0 0 var(--rg-s2); font-size: var(--type-body-clinical-size); font-weight: 650; }
+.uz-app .prw-preview-sec h3 svg { width: 16px; height: 16px; }
+.uz-app .prw-preview-sec p, .uz-app .prw-preview-sec li { margin: 0; font-size: var(--type-body-clinical-size); line-height: var(--type-body-clinical-line); }
+.uz-app .prw-preview-sec ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 4px; }
+.uz-app .prw-preview-sec.is-doctor { padding: var(--rg-s3); border: 1px dashed var(--rg-line-strong); border-radius: var(--rg-r-control); }
+.uz-app .prw-preview-cards { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--rg-s2); }
+.uz-app .prw-preview-card { display: grid; gap: 4px; padding: var(--rg-s3); border: 1px solid var(--rg-line); border-radius: var(--rg-r-control); }
+.uz-app .prw-preview-card-t { font-weight: 650; }
+.uz-app .prw-preview-dose { color: var(--rg-ink); font-weight: 550; }
+.uz-app .prw-preview-video { display: inline-flex; align-items: center; gap: 6px; color: var(--rg-muted); }
+.uz-app .prw-preview-video svg { width: 16px; height: 16px; }
+.uz-app .prw-preview-video.is-on { color: var(--rg-brand-strong); }
+.uz-app .prw-preview-stop b { color: hsl(var(--uz-danger-soft-foreground)); }
+.uz-app .prw-muted { color: var(--rg-muted); }
+@media print { .uz-app .prw-preview { display: none !important; } }
+
+.uz-app .prw-trend-label { font-size: var(--type-status-size); color: var(--rg-muted); }
+
+/* --------------------------------------------------- attention items -- */
+.uz-app .pw-checklist .prw-attn { display: grid; gap: 2px; }
+.uz-app .prw-attn-state { font-size: var(--type-status-size); font-weight: 650; color: var(--rg-muted); }
+.uz-app .prw-attn-state.is-required { color: hsl(var(--uz-warning-soft-foreground)); }
+.uz-app .prw-attn-state.is-required::before { content: "! "; font-weight: 800; }
+.uz-app .prw-attn-problem { font-weight: 650; color: var(--rg-ink); text-decoration: none; }
+.uz-app .prw-attn-problem:hover { text-decoration: underline; }
+.uz-app .prw-attn-go { justify-self: start; margin-top: 2px; padding: 2px 0; min-height: 28px; font: inherit; font-size: var(--type-status-size); font-weight: 650; color: var(--rg-brand); background: none; border: 0; cursor: pointer; }
+.uz-app .prw-attn-go:hover { text-decoration: underline; }
+.uz-app .prw-attn-go:focus-visible, .uz-app .prw-attn-problem:focus-visible { outline: none; box-shadow: var(--rg-focus); border-radius: 4px; }

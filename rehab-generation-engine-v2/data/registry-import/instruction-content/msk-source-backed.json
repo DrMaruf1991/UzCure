@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "dose_policy": "Patient-specific repetitions, sets, hold time and frequency remain in the prescription; no fixed source dose is imposed on every patient.",
+  "records": [
+    {
+      "exercise_id": "HIP_BRIDGE_001",
+      "canonical_name": "Bridging (Glute Bridge)",
+      "source": {
+        "url": "https://www.southtees.nhs.uk/resources/functional-hip-strengthening-class/",
+        "section": "Bridging",
+        "accessed_on": "2026-09-27",
+        "internal_constraints": "exercise_library:HIP_BRIDGE_001 precautions; avoid hyperextension"
+      },
+      "clinical_representation": {
+        "starting_position": "supine; knees bent; feet supported",
+        "technique": ["tighten abdominal and gluteal muscles", "raise pelvis", "avoid lumbar hyperextension", "lower pelvis"],
+        "laterality": "bilateral",
+        "dose": "patient prescription",
+        "progression": "not automatically prescribed"
+      },
+      "instructions": {
+        "en": "Lie on your back with knees bent and feet supported. Tighten your stomach and buttock muscles, then lift your pelvis without over-arching your lower back. Lower your pelvis. Use the hold time and repetitions prescribed for you.",
+        "ru": "Лягте на спину, согните колени и поставьте стопы на опору. Напрягите мышцы живота и ягодиц, затем поднимите таз, не прогибая чрезмерно поясницу. Опустите таз. Соблюдайте назначенные вам время удержания и число повторений.",
+        "uz-Latn": "Chalqancha yoting, tizzalaringizni buking va oyoq kaftlaringizni tayanchga qo‘ying. Qorin va dumba mushaklarini taranglashtirib, belingizni ortiqcha qayirmasdan tosni ko‘taring. Tosni tushiring. Sizga belgilangan ushlab turish vaqti va takrorlar soniga amal qiling.",
+        "uz-Cyrl": "Чалқанча ётинг, тиззаларингизни букинг ва оёқ кафтларингизни таянчга қўйинг. Қорин ва думба мушакларини таранглаштириб, белингизни ортиқча қайирмасдан тосни кўтаринг. Тосни туширинг. Сизга белгиланган ушлаб туриш вақти ва такрорлар сонига амал қилинг."
+      },
+      "name_corrections": {"uz-Latn": "Ko‘prik mashqi", "uz": "Ko‘prik mashqi", "uz-Cyrl": "Кўприк машқи"}
+    },
+    {
+      "exercise_id": "TKA_HAMSTRING_STRETCH_001",
+      "canonical_name": "Hamstring Stretch",
+      "source": {
+        "url": "https://www.orthoinfo.org/recovery/knee-conditioning-program/",
+        "section": "Supine Hamstring Stretch",
+        "accessed_on": "2026-09-27",
+        "internal_constraints": "exercise_library:TKA_HAMSTRING_STRETCH_001 aliases identify the supine variation; no bouncing"
+      },
+      "clinical_representation": {
+        "starting_position": "supine; knees bent",
+        "technique": ["lift prescribed leg", "support behind thigh, not knee joint", "straighten knee gently until posterior-thigh stretch", "do not bounce"],
+        "laterality": "prescribed leg",
+        "dose": "patient prescription",
+        "modification": "towel behind thigh if unable to clasp hands"
+      },
+      "instructions": {
+        "en": "Lie on your back, knees bent. Lift the prescribed leg; support behind the thigh with your hands or a towel, not at the knee joint. Gently straighten the knee until the back of the thigh stretches. Do not bounce. Follow your prescribed hold and repetitions.",
+        "ru": "Лягте на спину, согнув колени. Поднимите назначенную ногу, поддерживая бедро сзади руками или полотенцем, а не за коленный сустав. Плавно выпрямите колено до растяжения сзади бедра. Не пружиньте. Соблюдайте назначенные время удержания и число повторений.",
+        "uz-Latn": "Chalqancha yotib, tizzalarni buking. Belgilangan oyoqni ko‘taring; tizza bo‘g‘imidan emas, sonning orqasidan qo‘llar yoki sochiq bilan ushlang. Son orqasida cho‘zilish sezilguncha tizzani asta to‘g‘rilang. Siltanmang. Belgilangan ushlab turish vaqti va takrorlar soniga amal qiling.",
+        "uz-Cyrl": "Чалқанча ётиб, тиззаларни букинг. Белгиланган оёқни кўтаринг; тизза бўғимидан эмас, соннинг орқасидан қўллар ёки сочиқ билан ушланг. Сон орқасида чўзилиш сезилгунча тиззани аста тўғриланг. Силтанманг. Белгиланган ушлаб туриш вақти ва такрорлар сонига амал қилинг."
+      }
+    }
+  ]
+}

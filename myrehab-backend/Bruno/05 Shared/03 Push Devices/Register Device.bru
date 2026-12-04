@@ -1,0 +1,45 @@
+meta {
+  name: Register Device
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/api/notifications/devices/
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "token": "<Token>",
+    "platform": "android"
+  }
+}
+
+docs {
+  # Register Device
+
+  `POST /api/notifications/devices/`
+
+  Store this handset's FCM token against the caller.
+
+  Called after login, on every app start, and whenever FCM rotates the
+  token — all three land here, and re-registering the same token is a no-op
+  beyond refreshing ownership.
+
+  | | |
+  |---|---|
+  | App | `shared` |
+  | Role required | `authenticated` |
+  | Auth | Bearer `{{accessToken}}` - whichever role signed in last |
+  | Route group | `device_sync` |
+  | Rollout | `disabled` - reviewed and mounted, but NOT cleared for client rollout. It answers if you call it -- confirm with the backend team before shipping a screen on it. |
+
+  **Retry (server_idempotent).** Repeating the call produces the same end state, so a retry is safe -- but it is a WRITE, so retry with backoff, not in a tight loop.
+
+  ## Responses
+  - `200` Successful Response
+  - `422` Validation Error
+
+}

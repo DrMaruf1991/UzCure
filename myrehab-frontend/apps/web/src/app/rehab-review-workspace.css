@@ -1,0 +1,171 @@
+/* Generated rehabilitation plan — clinical document, not a dashboard of cards.
+   Canonical colors/type remain --rg-* aliases from the shared UzCure theme.
+   This file owns review composition only; workflow steps and decision gate
+   remain shared owners. All disclosures retain real supplied content. */
+.uz-app .rehab-review-workspace { gap: 14px; min-width: 0; }
+.uz-app .rehab-review-workspace .review-plan-hero {
+  display: grid; gap: 14px; padding: 20px 22px 0;
+  border: 1px solid var(--rg-line); border-top: 3px solid var(--rg-brand);
+  border-radius: 8px; background: var(--rg-surface); box-shadow: none;
+}
+.uz-app .rehab-review-workspace .review-plan-hero > .rg-band {
+  display: grid; grid-template-columns: minmax(0,1fr) auto;
+  grid-template-rows: auto auto auto; align-items: start; gap: 3px 18px;
+  padding: 0; border: 0; border-radius: 0; background: transparent;
+}
+.uz-app .rehab-review-workspace .review-plan-hero :is(.rg-band-id,.rg-band-text) { display: contents; }
+.uz-app .rehab-review-workspace .review-plan-hero .rg-eyebrow { grid-column: 1; grid-row: 1; font-size: 12px; letter-spacing: .09em; color: var(--rg-brand); }
+.uz-app .rehab-review-workspace .review-plan-hero .rg-band-name { grid-column: 1; grid-row: 2; min-width: 0; font-size: 20px; line-height: 1.35; letter-spacing: -.025em; }
+.uz-app .rehab-review-workspace .review-plan-hero .rg-band-meta {
+  grid-column: 1 / -1; grid-row: 3; min-width: 0;
+  display: flex; flex-wrap: wrap; gap: 5px 14px; font-size: 13px; line-height: 1.45;
+}
+.uz-app .rehab-review-workspace .review-plan-hero .rg-band-meta > .rg-wrap {
+  flex-basis: 100%; font-size: 17px; font-weight: 600; line-height: 1.45;
+  letter-spacing: -.015em; color: var(--rg-ink); padding-block: 5px; max-width: none;
+}
+.uz-app .rehab-review-workspace .review-plan-hero > .rg-band > .rg-stage-actions {
+  grid-column: 2; grid-row: 1 / span 2; align-self: start; justify-content: flex-end; gap: 6px;
+}
+.uz-app .rehab-review-workspace .rg-stage-actions button { min-height: 34px; padding: 5px 10px; font-size: 13px; }
+.uz-app .rehab-review-workspace .rg-stage-actions svg { width: 16px; height: 16px; }
+/* One metric ledger. Borders divide actual facts rather than create cards. */
+.uz-app .rehab-review-workspace .review-plan-hero .rg-tiles {
+  display: flex; flex-wrap: wrap; gap: 0; margin-inline: -22px; padding-inline: 10px;
+  border: 0; border-top: 1px solid var(--rg-line); border-radius: 0 0 8px 8px;
+  background: hsl(var(--uz-primary-soft) / .35);
+}
+.uz-app .rehab-review-workspace .review-plan-hero .rg-tile {
+  display: flex; flex-direction: row; align-items: baseline; flex: 1 1 115px;
+  gap: 9px; padding: 11px 12px; background: transparent; border: 0;
+  border-radius: 0; box-shadow: none;
+}
+.uz-app .rehab-review-workspace .review-plan-hero .rg-tile-v { font-size: 22px; line-height: 1.2; font-variant-numeric: tabular-nums; font-weight: 650; }
+.uz-app .rehab-review-workspace .review-plan-hero .rg-tile-k { font-size: 12px; letter-spacing: .025em; line-height: 1.4; }
+/* Single review notice. Its labels name actual findings; detail stays one click away. */
+.uz-app .rehab-review-workspace .review-attention {
+  border: 1px solid color-mix(in srgb, hsl(var(--uz-warning)) 30%, var(--rg-line));
+  border-radius: 6px; background: var(--rg-surface);
+}
+.uz-app .rehab-review-workspace .review-attention-summary {
+  display: grid; grid-template-columns: 24px minmax(0,1fr) 10px;
+  align-items: center; gap: 12px; padding: 12px 16px; cursor: pointer; list-style: none;
+  font-size: 14px; line-height: 1.5;
+}
+.uz-app .rehab-review-workspace .review-attention-summary::-webkit-details-marker { display: none; }
+.uz-app .rehab-review-workspace .review-attention-summary::after { content: ''; width: 7px; height: 7px; border-right: 2px solid var(--rg-muted); border-bottom: 2px solid var(--rg-muted); transform: rotate(45deg); }
+.uz-app .rehab-review-workspace .review-attention[open] > summary::after { transform: rotate(225deg); }
+.uz-app .rehab-review-workspace .review-attention-marker { display: grid; place-content: center; width: 23px; height: 23px; border-radius: 50%; background: hsl(var(--uz-warning) / .12); color: hsl(var(--uz-warning)); font-weight: 800; }
+.uz-app .rehab-review-workspace .review-attention-links { display: flex; flex-wrap: wrap; gap: 3px 20px; margin-top: 3px; font-size: 13px; color: var(--rg-muted); }
+.uz-app .rehab-review-workspace .review-attention-links > span { display: inline-block; }
+.uz-app .rehab-review-workspace .review-attention > .rg-ov { padding: 12px 18px 18px; border: 0; border-top: 1px solid var(--rg-line); border-radius: 0; background: transparent; }
+.uz-app .rehab-review-workspace .review-attention .rg-ov > ul { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px 28px; }
+.uz-app .rehab-review-workspace .review-attention-detail { padding-block: 10px; border-top: 1px solid var(--rg-line); }
+.uz-app .rehab-review-workspace :is(.rg-ov p,.rg-ov li) { font-size: 14px; line-height: 1.55; }
+.uz-app .rehab-review-workspace :is(.review-attention-context,.review-prescription-detail,.review-prescription-evidence,.review-reassessment,.review-inline-details) > summary { cursor: pointer; font-size: 13px; line-height: 1.5; font-weight: 600; color: var(--rg-ink); padding-block: 5px; }
+.uz-app .rehab-review-workspace summary:focus-visible { outline: 2px solid var(--rg-brand); outline-offset: 3px; border-radius: 2px; }
+/* Document furniture: a narrow index and a broad prescription column. */
+.uz-app .rehab-review-workspace .rg-plan-grid { display: grid; grid-template-columns: minmax(0,1fr); gap: 14px; align-items: start; }
+.uz-app .rehab-review-workspace .rg-outline { padding: 6px 0; top: 0; gap: 0; z-index: var(--uz-z-sticky-local); }
+.uz-app .rehab-review-workspace .rg-outline nav { padding: 0; }
+.uz-app .rehab-review-workspace .rg-outline-link { border-radius: 4px; font-size: 13px; line-height: 1.4; padding: 9px 10px; }
+.uz-app .rehab-review-workspace .plan-body { min-width: 0; gap: 12px; grid-column: auto; }
+.uz-app .rehab-review-workspace .rg-overview { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0; border: 0; border-top: 1px solid var(--rg-line); border-radius: 0; background: transparent; }
+.uz-app .rehab-review-workspace .rg-overview > .rg-ov { padding: 14px 16px; border: 0; border-radius: 0; background: transparent; gap: 6px; }
+.uz-app .rehab-review-workspace .rg-overview > .is-danger { border-left: 3px solid hsl(var(--uz-danger)); }
+/* Section hierarchy: one document boundary, blue chapter rules, no nested cards. */
+.uz-app .rehab-review-workspace .plan-acc { border: 1px solid var(--rg-line); border-radius: 6px; box-shadow: none; overflow: visible; }
+.uz-app .rehab-review-workspace .plan-acc-h { padding: 0; margin: 0; }
+.uz-app .rehab-review-workspace .plan-acc-btn { padding: 12px 16px; min-height: 50px; }
+.uz-app .rehab-review-workspace .plan-acc-eyebrow { display: none; }
+.uz-app .rehab-review-workspace .plan-acc-title { font-size: 16px; font-weight: 650; }
+.uz-app .rehab-review-workspace .plan-acc-ic { width: 26px; height: 26px; border-radius: 5px; }
+.uz-app .rehab-review-workspace .plan-acc-body { padding: 14px 16px 18px; }
+.uz-app .rehab-review-workspace .review-schedule-link { color: var(--rg-brand); background: transparent; border: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; font: inherit; }
+.uz-app .rehab-review-workspace .review-schedule-link:focus-visible { outline: 2px solid var(--rg-brand); outline-offset: 3px; }
+.uz-app .rehab-review-workspace .plan-phase-body { padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+.uz-app .rehab-review-workspace .plan-phase-name { font-size: 18px; line-height: 1.4; font-weight: 650; letter-spacing: -.02em; }
+.uz-app .rehab-review-workspace .plan-phase-goal { font-size: 15px; line-height: 1.5; max-width: none; }
+.uz-app .rehab-review-workspace .plan-phase-crit { padding: 8px 12px; border: 0; border-left: 2px solid var(--rg-brand); border-radius: 0; background: hsl(var(--uz-primary-soft) / .25); }
+.uz-app .rehab-review-workspace .plan-phase-crit.is-up { border-color: hsl(var(--uz-success)); }
+.uz-app .rehab-review-workspace .plan-phase-crit.is-down { border-color: hsl(var(--uz-warning)); }
+.uz-app .rehab-review-workspace .review-phase-map { margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--rg-line); }
+.uz-app .rehab-review-workspace .review-phase-map > summary { cursor: pointer; font-size: 14px; font-weight: 600; color: var(--rg-brand); }
+.uz-app .rehab-review-workspace .review-phase-map .plan-viz { padding: 14px 0 0; margin: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+.uz-app .rehab-review-workspace .plan-viz-legend { gap: 10px 18px; }
+.uz-app .rehab-review-workspace .plan-viz-key b { font-size: 14px; line-height: 1.4; }
+.uz-app .rehab-review-workspace .plan-viz-note { font-size: 12px; }
+/* A readable frequency word and usable media controls have real minima.
+   On a narrow document the table scrolls locally; no clinical text is clipped. */
+.uz-app .rehab-review-workspace .plan-etbl { font-size: 14px; }
+.uz-app .rehab-review-workspace .plan-etbl th { font-size: 12px; letter-spacing: .045em; line-height: 1.4; padding: 10px 12px; overflow-wrap: normal; word-break: normal; }
+.uz-app .rehab-review-workspace .plan-etbl td { padding: 13px 12px; vertical-align: top; overflow-wrap: break-word; }
+.uz-app .rehab-review-workspace .plan-ex-name { font-size: 15px; font-weight: 650; line-height: 1.5; }
+.uz-app .rehab-review-workspace .plan-ex-dose { font-variant-numeric: tabular-nums; }
+.uz-app .rehab-review-workspace .plan-ex-guidance { background: hsl(var(--uz-primary-soft) / .22); }
+.uz-app .rehab-review-workspace .plan-ex-side { align-items: start; }
+.uz-app .rehab-review-workspace .review-prescription-detail > p { font-weight: 400; margin: 6px 0; }
+.uz-app .rehab-review-workspace .review-prescription-evidence { flex-basis: 100%; }
+/* Badges moved inside a native disclosure, so the old direct-child wrapping
+   rule no longer reaches them. Full citation text must remain in its cell. */
+.uz-app .rehab-review-workspace .review-prescription-evidence > span { display: block; max-width: 100%; white-space: normal; overflow-wrap: break-word; }
+.uz-app .rehab-review-workspace #plan-start-date { display: inline-block; margin: 6px 8px; min-height: 36px; border: 1px solid var(--rg-line-input); border-radius: 4px; padding-inline: 8px; font: inherit; background: var(--rg-surface); color: var(--rg-ink); }
+.uz-app .rehab-review-workspace .review-withheld-provenance { margin: 0; padding: 0; list-style: none; }
+.uz-app .rehab-review-workspace .review-withheld-provenance > li { display: grid; gap: 3px; border-top: 1px solid var(--rg-line); padding-block: 8px; }
+.uz-app .rehab-review-workspace .review-withheld-provenance b { font-weight: 600; }
+@media (min-width: 1180px) {
+  .uz-app .rehab-review-workspace .rg-plan-grid { grid-template-columns: 160px minmax(0,1fr); gap: 20px; }
+  .uz-app .rehab-review-workspace .rg-outline { grid-column: 1; grid-row: 1; display: block; position: sticky; top: 12px; padding: 0; background: transparent; }
+  .uz-app .rehab-review-workspace .rg-outline nav { display: flex; flex-direction: column; gap: 3px; overflow: visible; }
+  .uz-app .rehab-review-workspace .rg-outline-link { width: 100%; min-width: 0; flex: 0 1 auto; }
+  .uz-app .rehab-review-workspace .rg-outline-link[aria-current="true"] { box-shadow: inset 3px 0 var(--rg-brand); }
+  .uz-app .rehab-review-workspace .plan-body { grid-column: 2; grid-row: 1; }
+}
+/* Every table layout needs the same column minimum, including the 1024px
+   layout with a horizontal index. Below 1024px rows become stacked cards. */
+@media (min-width: 1024px) {
+  .uz-app .rehab-review-workspace .plan-twrap { overflow-x: auto; overscroll-behavior-x: contain; }
+  .uz-app .rehab-review-workspace #phases .plan-etbl { min-width: 780px; table-layout: fixed; }
+  .uz-app .rehab-review-workspace #phases .review-col-exercise { width: 24% !important; }
+  .uz-app .rehab-review-workspace #phases .review-col-dose { width: 24% !important; }
+  .uz-app .rehab-review-workspace #phases .review-col-frequency { width: 14% !important; }
+  .uz-app .rehab-review-workspace #phases .review-col-guidance { width: 22% !important; }
+  .uz-app .rehab-review-workspace #phases .review-col-media { width: 16% !important; }
+  .uz-app .rehab-review-workspace #phases th:nth-child(3) { white-space: nowrap; }
+}
+@media (max-width: 1179px) {
+  .uz-app .rehab-review-workspace .review-plan-hero { padding: 16px 16px 0; }
+  .uz-app .rehab-review-workspace .review-plan-hero .rg-tiles { margin-inline: -16px; }
+  .uz-app .rehab-review-workspace .review-attention .rg-ov > ul { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 800px) {
+  .uz-app .rehab-review-workspace .review-plan-hero > .rg-band { grid-template-columns: minmax(0,1fr); }
+  .uz-app .rehab-review-workspace .review-plan-hero > .rg-band > .rg-stage-actions { grid-column: 1; grid-row: 4; justify-content: flex-start; padding-top: 6px; }
+  .uz-app .rehab-review-workspace .rg-overview { grid-template-columns: minmax(0,1fr); }
+}
+@media print {
+  /* A clinical section may span several sheets. Keeping the whole accordion
+     together inserts empty sheets in Chromium; individual exercise cards
+     retain their existing keep-together rule. */
+  .uz-app .rehab-review-workspace .plan-acc { break-inside: auto; }
+  /* Screen-only clearance for the sticky decision bar must not create a
+     trailing blank sheet after that bar is removed from the printed plan. */
+  .uz-app .rehab-review-workspace { padding-block-end: 0; }
+  /* Clinical context now lives inside the attention disclosure. The legacy
+     print rule hides that container as if it held only decision controls. */
+  .uz-app .rehab-review-workspace #plan-attention { display: block !important; }
+  .uz-app .rehab-review-workspace #plan-attention > ul:not(.rg-ov-reasons) { display: none !important; }
+  /* A4 is narrower than the desktop preview: flex items could shrink below
+     their number + label width and overlap the next clinical count. */
+  .uz-app .rehab-review-workspace .review-plan-hero .rg-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .uz-app .rehab-review-workspace .review-plan-hero .rg-tile { min-width: 0; }
+  .uz-app .rehab-review-workspace .review-plan-hero .rg-tile-v { flex-shrink: 0; }
+  .uz-app .rehab-review-workspace .review-plan-hero .rg-tile-k { min-width: 0; overflow-wrap: anywhere; }
+  .uz-app .rehab-review-workspace details::details-content { display: block; content-visibility: visible; }
+  .uz-app .rehab-review-workspace details > :not(summary) { display: block !important; }
+  .uz-app .rehab-review-workspace .rg-plan-grid { display: block; }
+  .uz-app .rehab-review-workspace .rg-overview { display: block; }
+  .uz-app .rehab-review-workspace .plan-twrap { overflow: visible; }
+}
+
+.uz-app .rehab-review-workspace .review-patient-reference { display: inline-flex; flex-wrap: wrap; gap: 10px; margin-left: 14px; font-size: 12px; font-weight: 400; letter-spacing: 0; line-height: 1.4; color: var(--rg-muted); vertical-align: baseline; }

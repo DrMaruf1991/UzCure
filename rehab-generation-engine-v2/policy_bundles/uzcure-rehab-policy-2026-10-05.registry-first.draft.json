@@ -1,0 +1,103 @@
+{
+  "acute_danger_taxonomy": [],
+  "acute_disposition_rules": {
+    "EVIDENCE_NOT_VERIFIED": "PROCEED",
+    "FACT_CONTRADICTION": "HOLD",
+    "PRIVACY_FIELD_NOT_ALLOWED": "BLOCK",
+    "REGISTRY_ID_INVALID": "HOLD",
+    "REQUIRED_FACT_MISSING": "HOLD",
+    "UNKNOWN_RULE_ID": "HOLD"
+  },
+  "allowed_field_classifications": [
+    "DIRECT_IDENTIFIER",
+    "QUASI_IDENTIFIER",
+    "CLINICAL_REQUIRED",
+    "CLINICAL_OPTIONAL",
+    "PROHIBITED_FOR_PROVIDER",
+    "UNKNOWN_CLASSIFICATION"
+  ],
+  "approved_by": "DRAFT registry-first orchestrator (SPEC-ORCHESTRATOR) - pending sign-off by Dr. Maruf Salokhiddinov (owner, physician); not for production until approved_by names the signer and the draft suffix is removed",
+  "authorization_policy_refs": [
+    "docs/superpowers/specs/2026-09-12-rehab-generation-three-call-requirements.md"
+  ],
+  "contradiction_policy": {
+    "default": "PROCEED",
+    "diagnosis": "PROCEED",
+    "laterality": "PROCEED",
+    "medication": "PROCEED"
+  },
+  "delivery_signoff_requirements": {
+    "logical_llm_calls": 3,
+    "note": "Explicit doctor approval is mandatory before patient delivery; HOLD/BLOCK artifacts are never approvable."
+  },
+  "doctor_edit_requirements": {
+    "note": "A doctor edit is attributed and re-signed; the approval signature covers subject, policy hash and artifact."
+  },
+  "effective_date": "2026-10-05",
+  "evidence_source_requirements": {
+    "allow_empty_external_pack": false,
+    "evidence_need_contract": "typed-v1",
+    "external_search_mode": "required_only",
+    "max_recheck_operations": 1,
+    "max_repair_operations": 1,
+    "note": "Consequential claims cite retrieved sources only; an id the server did not retrieve is withheld (server-enforced, candidate_pipeline._admit_statements / _verify)."
+  },
+  "exercise_registry_rules": {
+    "note": "The internal registry is searched first, per documented need, over all of its exercises with their four-language instructions and videos; the model decides what to search and which offered candidate serves each need. A registry exercise needs no literature retrieval and names the need it serves; an id not offered for that need is withheld. Only when no offered candidate fits a need is the literature searched for it, and an exercise outside the registry is kept only when it cites a retrieved source; otherwise it is withheld and named to the doctor. No exercise is written from model memory. Registry ids must exist; media binds only to exact canonical media; video never drives selection.",
+    "registry_miss": "external_retrieval_then_cited_authoring_or_withhold",
+    "selection_order": "internal_registry_first_per_need"
+  },
+  "field_classification_map": {
+    "address": "DIRECT_IDENTIFIER",
+    "allergies": "CLINICAL_REQUIRED",
+    "already_accepted_facts": "CLINICAL_REQUIRED",
+    "case": "CLINICAL_REQUIRED",
+    "comorbidities": "CLINICAL_REQUIRED",
+    "date_of_birth": "QUASI_IDENTIFIER",
+    "diagnosis": "CLINICAL_REQUIRED",
+    "email": "DIRECT_IDENTIFIER",
+    "laterality": "CLINICAL_REQUIRED",
+    "medications": "CLINICAL_REQUIRED",
+    "name": "DIRECT_IDENTIFIER",
+    "national_id": "DIRECT_IDENTIFIER",
+    "patient_name": "DIRECT_IDENTIFIER",
+    "phone": "DIRECT_IDENTIFIER",
+    "registry_vocabulary": "CLINICAL_OPTIONAL",
+    "source_ids": "CLINICAL_OPTIONAL",
+    "target_language": "CLINICAL_OPTIONAL"
+  },
+  "language_requirements": {
+    "note": "The plan is authored in the target language in Call 2 and its meaning verified in Call 3; no separate translation call.",
+    "supported": [
+      "en",
+      "ru",
+      "uz",
+      "uz-Cyrl"
+    ]
+  },
+  "policy_version": "uzcure-rehab-policy/2026-10-05-registry-first-draft",
+  "population_applicability_requirements": {},
+  "provenance_requirements": {
+    "channels": [
+      "PATIENT_FACT",
+      "REGISTRY",
+      "GENERAL_EVIDENCE",
+      "DERIVED_STRUCTURE"
+    ],
+    "note": "Every consequential statement carries a channel and an id the server can check for membership."
+  },
+  "provider_privacy_policies": [
+    {
+      "allow_direct_identifiers": false,
+      "allowed_classifications": [
+        "CLINICAL_OPTIONAL",
+        "CLINICAL_REQUIRED",
+        "QUASI_IDENTIFIER"
+      ],
+      "provider": "openai"
+    }
+  ],
+  "required_patient_facts": [],
+  "retraction_freshness_requirements": {},
+  "schema_version": "rehab-policy-bundle/1.0.0"
+}

@@ -1,0 +1,253 @@
+{
+  "exercise_id": "ACTION_OBS_001",
+  "canonical_name": "Action Observation Therapy",
+  "default_sets": "1",
+  "default_reps": "observe 3 min then practice 2 min",
+  "default_hold": "0",
+  "default_frequency": "daily",
+  "dosage_ranges": {
+    "sets_min": 1,
+    "sets_max": 3,
+    "reps_min": null,
+    "reps_max": null,
+    "hold_max": 0,
+    "rest_seconds_min": 60,
+    "rest_seconds_max": 120,
+    "rpe_max": 13,
+    "frequency": "daily",
+    "rest_seconds": 70,
+    "hold_min": 0
+  },
+  "version": 5,
+  "amount_requirement": null,
+  "clinical_profile": {
+    "safety": {
+      "localized": {
+        "en": {
+          "pain_rule": "Keep musculoskeletal discomfort <= 3-4/10 resolving within 24 hours; stop immediately for sharp joint, chest, or neurological symptoms.",
+          "stop_criteria": [
+            "New or worsening focal weakness, facial droop, slurred speech, or sudden confusion",
+            "Dizziness, visual disturbance, syncope, or SBP drop >= 20 mmHg",
+            "Chest pain, severe dyspnea, or acute joint/shoulder subluxation pain"
+          ],
+          "precautions_summary": "Stay within clinician-cleared range of motion, monitor symptoms and balance closely, and stop immediately for sharp pain, dizziness, or neurological symptoms.",
+          "contraindications_summary": "Do NOT perform with unstable fracture, acute uncontrolled inflammation/infection, hemodynamic instability, or unapproved postoperative movement."
+        },
+        "ru": {
+          "pain_rule": "Не допускайте усиления боли выше 3-4/10; при острой суставной, грудной или неврологической симптоматике немедленно прекратите упражнение.",
+          "stop_criteria": [
+            "Новое или нарастающее очаговое ослабление, асимметрия лица, нарушение речи или спутанность сознания",
+            "Головокружение, нарушение зрения, предобморочное состояние или падение САД >= 20 мм рт. ст.",
+            "Боль в груди, выраженная одышка или острая боль при подвывихе плеча"
+          ],
+          "precautions_summary": "Соблюдайте разрешенную врачом амплитуду движений, контролируйте симптомы и равновесие; немедленно прекратите при резкой боли, головокружении или неврологических признаках.",
+          "contraindications_summary": "Противопоказано (НЕ выполнять) при нестабильном переломе, остром неконтролируемом воспалении/инфекции, нестабильной гемодинамике или запрещенных послеоперационных движениях."
+        },
+        "uz-Cyrl": {
+          "pain_rule": "Оғриқ 3-4/10 дан ошмаслиги керак; ўткир бўғим, кўкрак ёки неврологик белгилар пайдо бўлса, машқни дарҳол тўхтатинг.",
+          "stop_criteria": [
+            "Янги ёки кучаяётган ўчоқли ҳолсизлик, юз асимметрияси, нутқ бузилиши ёки онг чалкашиши",
+            "Бош айланиши, кўриш бузилиши, ҳушдан кетиш хавфи ёки систолик босим >= 20 mmHg тушиши",
+            "Кўкрак оғриғи, кучли нафас қисиши ёки елка чиқиши билан боғлиқ ўткир оғриқ"
+          ],
+          "precautions_summary": "Шифокор рухсат берган ҳаракат доирасида қолинг, симптомлар ва мувозанатни кузатинг; кескин оғриқ, бош айланиши ёки неврологик белгиларда дарҳол тўхтатинг.",
+          "contraindications_summary": "Қарши кўрсатма (бажариш МУМКИН ЭМАС): беқарор синиш, ўткир назоратсиз яллиғланиш ёки инфекция, гемодинамик беқарорлик ёки рухсат этилмаган операциядан кейинги ҳаракатлар."
+        },
+        "uz-Latn": {
+          "pain_rule": "Ogʻriq 3-4/10 dan oshmasligi kerak; oʻtkir boʻgʻim, koʻkrak yoki nevrologik belgilar paydo boʻlsa, mashqni darhol toʻxtating.",
+          "stop_criteria": [
+            "Yangi yoki kuchayayotgan oʻchoqli holsizlik, yuz assimetriyasi, nutq buzilishi yoki ong chalkashishi",
+            "Bosh aylanishi, koʻrish buzilishi, hushdan ketish xavfi yoki sistolik bosim >= 20 mmHg tushishi",
+            "Koʻkrak ogʻrigʻi, kuchli nafas qisishi yoki yelka chiqishi bilan bogʻliq oʻtkir ogʻriq"
+          ],
+          "precautions_summary": "Shifokor ruxsat bergan harakat doirasida qoling, simptomlar va muvozanatni kuzating; keskin ogʻriq, bosh aylanishi yoki nevrologik belgilarda darhol toʻxtating.",
+          "contraindications_summary": "Qarshi koʻrsatma (bajarish MUMKIN EMAS): beqaror sinish, oʻtkir nazoratsiz yalligʻlanish yoki infeksiya, gemodinamik beqarorlik yoki ruxsat etilmagan operatsiyadan keyingi harakatlar."
+        }
+      },
+      "red_flags": [
+        "New or worsening focal weakness, facial droop, slurred speech, or sudden confusion",
+        "Dizziness, visual disturbance, syncope, or SBP drop >= 20 mmHg",
+        "Chest pain, severe dyspnea, or acute joint/shoulder subluxation pain"
+      ],
+      "stop_criteria": [
+        "New or worsening focal weakness, facial droop, slurred speech, or sudden confusion",
+        "Dizziness, visual disturbance, syncope, or SBP drop >= 20 mmHg",
+        "Chest pain, severe dyspnea, or acute joint/shoulder subluxation pain"
+      ],
+      "vital_sign_monitoring": "BP, HR, SpO2 before/during session; hold if SBP > 185 or < 90 mmHg or orthostatic drop >= 20 mmHg",
+      "absolute_contraindications": [
+        "acute_neurological_deterioration_or_evolving_stroke",
+        "uncontrolled_hypertension_sbp_over_200_or_dbp_over_110",
+        "unstable_intracranial_pressure_or_unsecured_aneurysm"
+      ],
+      "relative_contraindications": [
+        "severe_orthostatic_hypotension",
+        "uncontrolled_seizure_activity",
+        "severe_neglect_or_agitation_without_supervision"
+      ],
+      "clinician_clearance_required": false
+    },
+    "fitt_vp": {
+      "time": "0 seconds",
+      "type": "Progressive resistance / neuromuscular strengthening",
+      "tempo": "2-1-2 (2s concentric, 1s pause, 2s eccentric)",
+      "volume": "1 sets x observe 3 min then practice 2 min",
+      "frequency": "daily",
+      "intensity": {
+        "rpe_max": 13,
+        "heart_rate_target": "40-70% HRR when aerobic conditioning is cleared (adjust for beta-blockers)",
+        "perceived_exertion": "Borg RPE <= 13/20 (controlled therapeutic effort)"
+      },
+      "progression": "Progress load by 5-10% once 3 sets of 12 controlled repetitions are completed with good form and pain <= 3/10 across 2 consecutive sessions.",
+      "context_profiles": [
+        {
+          "note": "Start at lower volume bound, monitor vitals/symptoms closely, prioritize form and safety.",
+          "reps": 5,
+          "sets": 1,
+          "context": "acute_or_early_postop_or_deconditioned",
+          "rpe_cap": 12,
+          "supervision": "clinician_or_caregiver_supervised",
+          "duration_min": null
+        },
+        {
+          "note": "Standard evidence-based FITT-VP target range.",
+          "reps": "5-15",
+          "sets": "1-3",
+          "context": "subacute_or_standard_rehabilitation",
+          "rpe_cap": 13,
+          "supervision": "therapist_or_caregiver_supervised",
+          "duration_min": null
+        },
+        {
+          "note": "Progress only after meeting objective progression criteria with zero 24h flare.",
+          "reps": 15,
+          "sets": 3,
+          "context": "chronic_maintenance_or_community",
+          "rpe_cap": 13,
+          "supervision": "independent_if_cleared",
+          "duration_min": null
+        }
+      ],
+      "dosage_descriptions": {
+        "en": "Frequency: daily; Volume: 1 x observe 3 min then practice 2 min; Intensity: Controlled target intensity (Borg RPE <= 13/20).",
+        "ru": "Частота: ежедневно; Объем: по индивидуальному протоколу клинициста; Интенсивность: Контролируемая целевая интенсивность (Borg RPE <= 13/20).",
+        "uz-Latn": "Chastota: har kuni; Hajm: klinitsist protokoli boʻyicha; Intensivlik: Nazorat qilinadigan maqsadli intensivlik (Borg RPE <= 13/20).",
+        "uz-Cyrl": "Частота: ҳар куни; Ҳажм: клиницист протоколи бўйича; Интенсивлик: Назорат қилинадиган мақсадли интенсивлик (Borg RPE <= 13/20)."
+      },
+      "rest_between_reps_s": 1,
+      "rest_between_sets_s": 70
+    },
+    "applicability": {
+      "age_groups": [
+        "adult",
+        "older_adult"
+      ],
+      "supervision": "therapist_or_caregiver_supervised",
+      "setting_suitability": [
+        "clinic",
+        "home_after_clearance",
+        "tele_rehab"
+      ],
+      "functional_impairments": [
+        "strength",
+        "UL"
+      ]
+    },
+    "identification": {
+      "modality": "strength",
+      "subspecialty": "Neurological & Stroke Rehabilitation",
+      "target_region": "UL",
+      "functional_purpose": {
+        "en": "Improve targeted rehabilitation function through Action Observation Therapy.",
+        "ru": "Улучшение целевых функциональных показателей с помощью упражнения «Терапия наблюдения действий».",
+        "uz-Cyrl": "«Ҳаракат кузатиш терапияси» орқали мақсадли функционал тикланишни яхшилаш.",
+        "uz-Latn": "«Harakat kuzatish terapiyasi» orqali maqsadli funksional tiklanishni yaxshilash."
+      },
+      "therapeutic_objectives": {
+        "en": "Improve targeted rehabilitation function through Action Observation Therapy.",
+        "ru": "Улучшение целевых функциональных показателей с помощью упражнения «Терапия наблюдения действий».",
+        "uz-Cyrl": "«Ҳаракат кузатиш терапияси» орқали мақсадли функционал тикланишни яхшилаш.",
+        "uz-Latn": "«Harakat kuzatish terapiyasi» orqali maqsadli funksional tiklanishni yaxshilash."
+      }
+    },
+    "schema_version": "uzcure-clinical-profile/2.0",
+    "progression_regression": {
+      "equipment_free_option": false,
+      "localized_progression": {
+        "en": "Progress load by 5-10% once 3 sets of 12 controlled repetitions are completed with good form and pain <= 3/10 across 2 consecutive sessions.",
+        "ru": "Увеличивайте нагрузку на 5-10% после выполнения 3 подходов по 12 контролируемых повторений с правильной техникой и болью <= 3/10 на 2 занятиях подряд.",
+        "uz-Cyrl": "Кетма-кет 2 машғулотда тўғри техника ва <= 3/10 оғриқ билан 12 мартадан 3 ёндашув бажарилгач, юкламани 5-10% га оширинг.",
+        "uz-Latn": "Ketma-ket 2 mashgʻulotda toʻgʻri texnika va <= 3/10 ogʻriq bilan 12 martadan 3 yondashuv bajarilgach, yuklamani 5-10% ga oshiring."
+      },
+      "objective_progression_criteria": "Progress load by 5-10% once 3 sets of 12 controlled repetitions are completed with good form and pain <= 3/10 across 2 consecutive sessions."
+    },
+    "structured_instructions": {
+      "en": {
+        "equipment": [
+          "video display"
+        ],
+        "execution": "Watch the demonstrated action carefully, noting its sequence and the moving body parts. Then attempt the same selected action with the prescribed help and safe range, alternating observation with practice. Do not use this visual method when severe visual impairment prevents you seeing the demonstration.",
+        "patient_education": "This exercise targets strength recovery safely when performed within your prescribed limits.",
+        "breathing_and_tempo": "Breathe smoothly without breath-holding (no Valsalva). Tempo: 2-1-2 (2s concentric, 1s pause, 2s eccentric).",
+        "compensatory_avoidance": "Maintain neutral alignment, avoid momentum or trunk/shoulder substitution, and stay within prescribed ROM.",
+        "caregiver_and_therapist_guidance": "Initiate under physiotherapist or specialist supervision to verify technique and safety before transitioning to caregiver-assisted or home practice."
+      },
+      "ru": {
+        "equipment": [
+          "Назначенный реабилитационный инвентарь по протоколу"
+        ],
+        "execution": "Внимательно наблюдайте показанное действие, отмечая последовательность и движущиеся части тела. Затем пробуйте то же выбранное действие с назначенной помощью и безопасной амплитудой, чередуя просмотр и практику. Не используйте зрительный метод, если тяжёлое нарушение зрения мешает видеть показ.",
+        "patient_education": "Упражнение «Терапия наблюдения действий» способствует безопасному восстановлению при соблюдении назначенной дозировки.",
+        "breathing_and_tempo": "Дышите ровно, не задерживайте дыхание (без пробы Вальсальвы). Выполняйте плавно и контролируемо.",
+        "compensatory_avoidance": "Сохраняйте правильную осанку, избегайте рывков и компенсаторных движений туловища.",
+        "caregiver_and_therapist_guidance": "Начинайте под наблюдением физиотерапевта или специалиста для проверки техники и безопасности перед переходом к домашней практике."
+      },
+      "uz-Cyrl": {
+        "equipment": [
+          "Протокол бўйича белгиланган реабилитация жиҳози"
+        ],
+        "execution": "Кўрсатилган ҳаракатни диққат билан кузатиб, кетма-кетлик ва ҳаракатланувчи тана қисмларига эътибор беринг. Кейин кўриш ва машқни навбатлаб, ўша танланган ҳаракатни белгиланган ёрдам ва хавфсиз оралиқда бажаринг. Оғир кўриш бузилиши намунани кўришга тўсқинлик қилса, бу кўриш усулидан фойдаланманг.",
+        "patient_education": "«Ҳаракат кузатиш терапияси» машқи белгиланган меъёрда бажарилганда хавфсиз тикланишга ёрдам беради.",
+        "breathing_and_tempo": "Нафасни ушлаб турмасдан бир текис нафас олинг (Вальсальва қилманг). Ҳаракатни секин ва назорат билан бажаринг.",
+        "compensatory_avoidance": "Тўғри қоматни сақланг, кескин силтаниш ва гавда компенсациясидан сақланинг.",
+        "caregiver_and_therapist_guidance": "Уй машғулотларига ўтишдан олдин техника ва хавфсизликни текшириш учун физиотерапевт ёки мутахассис назоратида бошланг."
+      },
+      "uz-Latn": {
+        "equipment": [
+          "Protokol boʻyicha belgilangan reabilitatsiya jihozi"
+        ],
+        "execution": "Koʻrsatilgan harakatni diqqat bilan kuzatib, ketma-ketlik va harakatlanuvchi tana qismlariga eʼtibor bering. Keyin koʻrish va mashqni navbatlab, oʻsha tanlangan harakatni belgilangan yordam va xavfsiz oraliqda bajaring. Ogʻir koʻrish buzilishi namunani koʻrishga toʻsqinlik qilsa, bu koʻrish usulidan foydalanmang.",
+        "patient_education": "«Harakat kuzatish terapiyasi» mashqi belgilangan meʼyorda bajarilganda xavfsiz tiklanishga yordam beradi.",
+        "breathing_and_tempo": "Nafasni ushlab turmasdan bir tekis nafas oling (Valsalva qilmang). Harakatni sekin va nazorat bilan bajaring.",
+        "compensatory_avoidance": "Toʻgʻri qomatni saqlang, keskin siltanish va gavda kompensatsiyasidan saqlaning.",
+        "caregiver_and_therapist_guidance": "Uy mashgʻulotlariga oʻtishdan oldin texnika va xavfsizlikni tekshirish uchun fizioterapevt yoki mutaxassis nazoratida boshlang."
+      }
+    },
+    "withheld_numeric_authority": {
+      "reps_vs_duration_scope": {
+        "status": "withheld_unit_scope_mismatch_duration_not_reps",
+        "source_paths": [
+          "default_reps",
+          "dosage_ranges.reps_min",
+          "dosage_ranges.reps_max"
+        ],
+        "default_reps_duration": "observe 3 min then practice 2 min",
+        "original_reps_min": 5,
+        "original_reps_max": 15
+      },
+      "volume_localization": {
+        "status": "withheld_unparsed_complex_volume_prose",
+        "scope": "dimension_only_display_localization",
+        "source_paths": [
+          "default_sets",
+          "default_reps",
+          "clinical_profile.fitt_vp.dosage_descriptions"
+        ],
+        "original_default_sets": "1",
+        "original_default_reps": "observe 3 min then practice 2 min",
+        "sets_parsed": true,
+        "reps_parsed": false
+      }
+    }
+  }
+}

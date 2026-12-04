@@ -1,0 +1,64 @@
+meta {
+  name: Get Education Content
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/patient/education
+  body: none
+  auth: bearer
+}
+
+params:query {
+  ~category: <string>
+  ~lang: {{lang}}
+  ~limit: 1
+  ~offset: 0
+}
+
+auth:bearer {
+  token: {{patientAccessToken}}
+}
+
+script:post-response {
+  const first = (v) => Array.isArray(v) ? v[0] : undefined;
+  const pick = (o, ...keys) => { for (const k of keys) { if (o && o[k] !== undefined && o[k] !== null) return o[k]; } };
+  const save = (name, value) => { if (value !== undefined && value !== null) bru.setEnvVar(name, String(value)); };
+
+  const b = res.getBody() || {};
+  const e = first(b.items) || first(b.education) || first(b.content) || first(b);
+  save("educationId", pick(e || {}, "id", "education_id"));
+}
+
+docs {
+  # Get Education Content
+
+  `GET /api/patient/education`
+
+  Get personalized education content for patient.
+  Filters by patient's condition (ICD-10), current plan phase, and cognitive level.
+
+  v4: Integrates retraction checking for evidence-based entries and adds
+  provenance footer fields. Entries linked to retracted sources are excluded.
+
+  Resilient behavior (2026-04-19 rev):
+  - If education_registry is empty → returns empty list (not 503).
+  - If DB ARRAY ops unsupported → falls back to Python filtering (not 503).
+  - Only raises 503 when the underlying table itself is unreachable.
+
+  | | |
+  |---|---|
+  | App | `patient` |
+  | Role required | `patient` |
+  | Auth | Bearer `{{patientAccessToken}}` |
+  | Route group | `patient_read` |
+  | Rollout | `shadow` - reviewed and mounted; the client may build against it. |
+
+  **Retry (safe_client_retry).** Safe to retry on timeout or 5xx with exponential backoff. Nothing changes server-side.
+
+  ## Responses
+  - `200` Successful Response
+  - `422` Validation Error
+
+}

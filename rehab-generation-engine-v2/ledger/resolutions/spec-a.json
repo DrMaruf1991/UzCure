@@ -1,0 +1,159 @@
+{
+ "area": "owner spec 2026-10-04: forbidden hardcoding (class iii) - language word lists, alphabet subsets, keyword routers, clinical examples in model-facing text, disease and domain tables",
+ "branch": "fix/spec-a-forbidden-hardcoding",
+ "base": "3c0ed50 (main at branch creation). Trial merge onto main f98c4a5 (2026-10-05): automatic, no conflict (entities.py auto-merged).",
+ "resolutions": [
+  {
+   "ids": [
+    "SPEC-X6"
+   ],
+   "status": "ELIMINATED",
+   "root": "app/features/plan_generation/domain/entities.py:375 Exercise.intensity description ('RPE 11-13', '40-60% 1RM', 'Borg RPE'), :617 RehabPhase.entry_criteria ('Pain <4/10 at rest and able to bear partial weight'), :636 RehabPhase.regression_criteria ('Effusion returns, or pain >6/10 persisting 48h'): clinical scales and thresholds handed to the author as examples in the Call 2 tool schema (GROUNDED_REHAB_PLAN_SCHEMA / plan_tool_schema are generated from the entity)",
+   "fix_commit": "42911a2",
+   "test": "tests/independence/test_no_language_lexicons_or_clinical_examples.py::test_model_facing_prompts_and_schemas_carry_no_clinical_example; tests/unit/test_one_plan_schema_one_table_one_cap.py (frozen delivered schema)",
+   "fail_before": "3c0ed50: guard D 16 findings on call2.schema and call2.schema.wire (threshold '<4/10' '>6/10', score '4/10' '6/10', percentage, acronym_range 'RPE 11-13', fused_unit '1RM' '48h')",
+   "pass_after": "42911a2: 0 call2.schema findings; frozen-schema test passes with exactly the three descriptions changed (fixture diff 3 lines)",
+   "note": "Shape-only descriptions: 'a measurable criterion cited to a record fact or a retrieved passage'; intensity 'a word or a measurable value with its scale, written as the record fact or retrieved passage it is cited to states it'. Every field, type, bound and required list unchanged. Request size: Call 2 schema +64 chars per call; replay 22 -> 22 plans, stage sequences unchanged, findings delta {}."
+  },
+  {
+   "ids": [
+    "SPEC-X7"
+   ],
+   "status": "ELIMINATED",
+   "root": "app/features/plan_generation/application/llm_functions.py:1397 AUTHOR_GROUNDED_REHABILITATION_PLAN_PROMPT named three clinical instruments (Berg Balance Scale, Timed Up and Go, 6-minute walk test) as the example of untranslatable proper names",
+   "fix_commit": "abe25b9",
+   "test": "tests/independence/test_no_language_lexicons_or_clinical_examples.py::test_model_facing_prompts_and_schemas_carry_no_clinical_example",
+   "fail_before": "3c0ed50 and 42911a2: guard D 3 findings on call2.system (named_instrument 'Berg Balance Scale', 'Timed Up and Go'; numbered_name '6-minute walk test')",
+   "pass_after": "abe25b9: 0 findings in every model-facing text (Call 1/2/3/repair system prompts, their schemas, policy block); 160 prompt-dependent tests pass",
+   "note": "Only that sentence changed: 'the published name of a standardized instrument exactly as its cited source spells it'. Call 2 system -2 chars per call."
+  },
+  {
+   "ids": [
+    "SPEC-X8"
+   ],
+   "status": "ELIMINATED",
+   "root": "app/domain/exercise_frequency.py:13 _DAILY_TOKENS, :34 _ALTERNATE_TOKENS, :44 _WEEKDAYS_TOKENS, :63 NUMERALS (en/ru/uz/uz-Cyrl), :55/:56 week/day unit regexes, :82 _INDEFINITE, and :108 `return 4  # every-other-day ~ 3-4/week`: a four-language reader of the free-text `frequency` label plus a dosing default. Readers: domain/dose_applicability.py:175 (review screen 'inherited 7 scheduler_daily_default' / 'frequency_label'), application/patient_projection.py:91 (persisted plan_exercises.days_per_week), services/exercise_schedule.resolve_days_per_week (label parse, then default 7) -> infrastructure/plan_writer.py:1629 runs_on at delivery",
+   "fix_commit": "01be063",
+   "test": "tests/unit/test_cadence_is_the_structured_integer_or_not_stated.py; tests/services/test_exercise_schedule.py; tests/unit/test_dose_applicability.py",
+   "fail_before": "abe25b9 (pre-fix code): 13 failed / 3 passed (review projection inherited 3/4/7 from labels, patient row derived 3/4/7, scheduler resolve(None, label) parsed or defaulted, module present); guard on 3c0ed50: A x4 (_DAILY_TOKENS, _ALTERNATE_TOKENS, _WEEKDAYS_TOKENS, NUMERALS) + C x3 (_WEEK_UNIT_RE, _DAY_UNIT_RE, _INDEFINITE)",
+   "pass_after": "01be063: 16 passed; tests/features/plan_generation + tests/services: 1649 passed, 249 skipped, 8 xfailed",
+   "note": "Structured days_per_week (Call 2 schema, 1-7, null when no source states it) is the only source; 81/81 exercises in the recorded staging corpus carry an integer. Absent -> review state 'missing' (not stated), patient row null, delivery refuses a phase-1 exercise without a stated cadence before writing any task (ValueError -> 409 PLAN_NOT_DELIVERABLE, the same path as a missing phase length). NUMERALS moved unchanged (AST literal compare: identical, 32 entries) into services/prescription_time.py for medication cadence; that module is guarded as NEW-prescription-time. PG-gated delivery tests (tests/features/plan_generation/api/test_approval.py and its importers) had frequency-only exercises; their fixtures now state days_per_week=7; they skip offline (no PostgreSQL), so the PostgreSQL run is not verified. Related, not changed: dose_applicability still reports sets 'inherited 1 single_set_default'."
+  },
+  {
+   "ids": [
+    "SPEC-X4"
+   ],
+   "status": "ELIMINATED",
+   "root": "app/features/plan_generation/infrastructure/language_check.py:696 looks_compliant with :21 _RUSSIAN_ONLY_CYR, :25 _UZBEK_LATIN_MARKERS, :27 _UZBEK_WORDS, :54 _ENGLISH_WORDS: a word-list/letter-set language detector with no runtime caller in app/ (only comments named it); tests kept it alive",
+   "fix_commit": "0f7ff65",
+   "test": "tests/features/plan_generation/infrastructure/test_language_check.py (incl. test_the_word_list_gate_is_gone); golden/test_multi_language.py; test_language_check_uz_enforcement.py; test_local_generation_fixture_answers.py; tests/migrations/test_v1156_registry_cyrillic_text_without_latin_prose.py; tests/unit/test_g2e_language_repair.py; tests/unit/test_script_check_controlled_vocabulary.py",
+   "fail_before": "3c0ed50: the five symbols present (AST of the base file); guard A x3 (_UZBEK_LATIN_MARKERS, _UZBEK_WORDS, _ENGLISH_WORDS) + B x1 (_RUSSIAN_ONLY_CYR)",
+   "pass_after": "0f7ff65: 102 passed across the eight rewritten test files; guard finds none of the X4 symbols",
+   "note": "Tests now pin the script-only checks that remain (observed_script, expected_script, script_mismatch_paths). Cases that asked the server to tell English from Uzbek inside Latin, or Russian from Uzbek inside Cyrillic, are dropped: the model's recognition. _UZBEK_ONLY_CYR kept (SPEC-X2). language_detect.py:3 docstring still mentions looks_compliant (file owned by wave B for X1)."
+  },
+  {
+   "ids": [
+    "SPEC-X9"
+   ],
+   "status": "ELIMINATED",
+   "root": "app/services/cached_evidence_store.py:515 CONDITIONS - 30 hardcoded (disease, intervention) pairs in bulk_ingest_common_conditions, which nothing calls",
+   "fix_commit": "dfa7491",
+   "test": "tests/unit/test_evidence_cache_seeds_no_disease_list.py; tests/independence/test_no_hardcoded_clinical_data.py::test_a_table_of_pairs_is_read_through_its_rows",
+   "fail_before": "pre-fix (01be063 tree): test_the_disease_list_and_its_seeder_are_gone failed; on 3c0ed50 guard A (each phrase handed to a call) and the flattened clinical guard (disease-keyed collection, 11 disease terms) flag it; the unflattened clinical guard did not",
+   "pass_after": "dfa7491: 1 passed; guards clean for cached_evidence_store.py",
+   "note": "Seeder and list deleted; module docstring no longer advertises a pre-cache of 'top 30 conditions'."
+  },
+  {
+   "ids": [
+    "SPEC-X10"
+   ],
+   "status": "ELIMINATED",
+   "root": "app/services/cached_evidence_store.py:230 _UNSCOPED_INTERVENTIONS + rehab_scope_for chose the PubMed rehabilitation scope per intervention for ingest_from_pubmed. The reader (infrastructure/evidence_retriever.py:1228 _search_pubmed) passes restrict_to_rehab=False for every question, so the table was both forbidden and wrong: every other intervention was written scoped onto a key the reader reads unscoped. Its other user: alembic v1101 via retire_wrong_scope_rows",
+   "fix_commit": "f498441",
+   "test": "tests/unit/test_evidence_cache_writer_has_no_scope_list.py; tests/migrations/test_v1101_retires_exactly_what_it_retired.py",
+   "fail_before": "pre-fix: 3 failed (list present; ingest_from_pubmed wrote 'exercise therapy' and 'rehabilitation' with restrict_to_rehab=True); guard A on 3c0ed50 (the tokens of a string looked up in it)",
+   "pass_after": "f498441: writer tests pass (default unscoped for every intervention, explicit bool still wins); v1101 tests 4 passed; evidence-cache test set 88 passed",
+   "note": "v1101 made self-contained: frozen four terms + the same rule in SQL, imports nothing from app/. Before deletion the new helper and the old ORM function were run on the same full evidence_cache table (12 rows): identical result dict (5 retired, same interventions) and identical is_active column for apply=False and apply=True. The in-process L1 clear the old function did is not repeated: the migration process holds no cache reads."
+  },
+  {
+   "ids": [
+    "SPEC-GUARDS"
+   ],
+   "status": "ELIMINATED",
+   "root": "tests/independence had no guard for language word lists, alphabet subsets, keyword routers or clinical examples in model-facing text; the clinical-data collection scan read only top-level string constants; and pytest.ini testpaths did not list tests/independence, so a default run collected 0 of its tests",
+   "fix_commit": "ea83c73, 92126d9",
+   "test": "tests/independence/test_no_language_lexicons_or_clinical_examples.py; tests/independence/test_no_hardcoded_clinical_data.py",
+   "fail_before": "3c0ed50: language guard 13 unexpected findings (X4, X8, X9, X10) + strict xfails for X1/X2/X3/X5; model-facing guard 19 findings (X6 x16, X7 x3); clinical guard flags CONDITIONS (X9). Default run collected 0 tests/independence tests (previous pytest.ini)",
+   "pass_after": "92126d9: tests/independence 53 passed, 1 skipped, 10 strict xfails; default run collects 64 tests/independence tests",
+   "note": "Structural only, no clinical or language vocabulary in the new guard. Strict xfails: SPEC-X1 (language_detect.py _EN_MARKERS/_UZ_MARKERS), SPEC-X2 (language_check.py _UZBEK_ONLY_CYR), SPEC-X3 (language_check.py _RUSSIAN_ONLY_LETTERS), SPEC-X5 (pipeline/verify_support.py:61 _SAFETY_NEED_LABEL) - wave B; NEW-* below - unassigned. Exemptions keyed by (file, symbol) with a reason each; a stale exemption fails."
+  },
+  {
+   "ids": [
+    "SPEC-X1",
+    "SPEC-X2",
+    "SPEC-X3"
+   ],
+   "status": "OPEN",
+   "root": "worker self-check path (jobs/worker.py:2765 language_mismatch_paths): domain/language_detect.py:16 _EN_MARKERS and :89 _UZ_MARKERS (is_probably_english); infrastructure/language_check.py:20 _UZBEK_ONLY_CYR and :341 _RUSSIAN_ONLY_LETTERS (_other_cyrillic_language)",
+   "fix_commit": "",
+   "test": "tests/independence/test_no_language_lexicons_or_clinical_examples.py::test_pending_item_is_gone[SPEC-X1|SPEC-X2|SPEC-X3] (strict xfail)",
+   "fail_before": "guard A (X1) and B (X2, X3) on 3c0ed50 and on this branch",
+   "pass_after": "",
+   "note": "Owned by wave B (worker.py is the deadline agent's file). Change: language_mismatch_paths returns script_mismatch_paths only (drop is_probably_english and _other_cyrillic_language); delete _EN_MARKERS, _UZ_MARKERS, is_probably_english, _UZBEK_ONLY_CYR, _RUSSIAN_ONLY_LETTERS, _other_cyrillic_language; remove the three xfail markers."
+  },
+  {
+   "ids": [
+    "SPEC-X5"
+   ],
+   "status": "OPEN",
+   "root": "application/pipeline/verify_support.py:61 _SAFETY_NEED_LABEL = (?:safety|stop) over the model's free-text evidence-query `domain`; Call 1's evidence-query schema (llm_functions.py:528 _EVIDENCE_QUERY_ITEM, additionalProperties false) has no need_kind field, so the regex is the only path that marks a safety question",
+   "fix_commit": "",
+   "test": "tests/independence/test_no_language_lexicons_or_clinical_examples.py::test_pending_item_is_gone[SPEC-X5] (strict xfail)",
+   "fail_before": "guard C on 3c0ed50 and on this branch",
+   "pass_after": "",
+   "note": "Owned by the never-fail agent's file. Change: add a required structured field to _EVIDENCE_QUERY_ITEM (e.g. \"safety_question\": {\"type\": \"boolean\"}, described by shape); safety_query_ids reads only that field; delete _SAFETY_NEED_LABEL and the dead need_kind branch. Changes the Call 1 schema, so recorded replay answers lack the field: the replay double needs a default or the corpus re-recorded."
+  },
+  {
+   "ids": [
+    "NEW-prescription-time",
+    "NEW-absence-predicate",
+    "NEW-orthography-english",
+    "NEW-eb-ingestion",
+    "NEW-specialty-domains"
+   ],
+   "status": "OPEN",
+   "root": "found by the new guards, not in the audit: services/prescription_time.py (_DAILY_COUNTS, _DAILY, _WEEKDAYS, _AS_NEEDED, inline cadence/open-course tables, NUMERALS, _LIST_SEPARATOR, _DOSE_QUALIFIER: a four-language medication-cadence reader); application/disclosure_localization.py:17 _ABSENCE_PREDICATE (English keyword regex over Call 1 text decides whether the server appends its predicate); core/uzbek_orthography.py:53 _ENGLISH (English contraction suffixes decide an apostrophe's reading in plan text; worker.py imports normalise_uzbek_latin_tree); services/eb_ingestion_service.py:30 SPECIALTY_QUERIES + _check_urgency urgent_keywords; services/specialty_domains.py:177 SPECIALTY_DOMAINS (specialty -> clinical-domain router, doctor evidence feed)",
+   "fix_commit": "",
+   "test": "strict xfails: test_no_language_lexicons_or_clinical_examples.py::test_pending_item_is_gone[NEW-*]; test_no_hardcoded_clinical_data.py::test_pending_file_carries_no_hardcoded_clinical_knowledge[*]",
+   "fail_before": "flagged on 3c0ed50 and on this branch",
+   "pass_after": "",
+   "note": "Unassigned; lead to assign. eb_ingestion_service.py and specialty_domains.py serve the doctor evidence feed, not plan generation."
+  },
+  {
+   "ids": [
+    "SPEC-POLICY-NOTE"
+   ],
+   "status": "OPEN",
+   "root": "policy_bundles/uzcure-rehab-policy-2026-10-03.staging.json field exercise_registry_rules.note: \"The registry is the only hardcoded clinical source and a subset: a miss falls through to authored, verified content; registry ids must exist; media binds only to exact canonical media; video never drives selection.\"",
+   "fix_commit": "",
+   "test": "",
+   "fail_before": "",
+   "pass_after": "",
+   "note": "Signed bundle not changed (instruction). The lead handles it in wave B with the exercise-from-memory root. The bundle's text is scanned by the model-facing guard (policy.block): no threshold or instrument shape in it."
+  },
+  {
+   "ids": [
+    "SPEC-X1",
+    "SPEC-X2",
+    "SPEC-X3"
+   ],
+   "status": "ELIMINATED",
+   "root": "language_check.py carried the last letter-set detector constant (SPEC-X1..X3: script/word-set language recognition in server code); the guard held them as pending markers",
+   "fix_commit": "68d8c64",
+   "test": "tests/independence/test_no_language_lexicons_or_clinical_examples.py::test_no_language_lexicon_letter_set_or_keyword_regex_in_the_engine",
+   "fail_before": "dea60cf (68d8c64^), HEAD guard file copied in: test_no_language_lexicon_letter_set_or_keyword_regex_in_the_engine FAILED (3 failed, 26 passed, 1 skipped in the file; the other two failures are later prompt checks)",
+   "pass_after": "HEAD a4c68f0: 29 passed, 1 skipped",
+   "note": "Recorded 2026-10-05: 68d8c64 removed the items and their guard markers but no resolution entry named it, so spec-a's OPEN entry stayed the latest status."
+  }
+ ]
+}

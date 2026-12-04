@@ -1,0 +1,2371 @@
+{
+ "fixture_version": 1,
+ "language": "en",
+ "provenance": {
+  "kind": "v2 live run (2026-10-04) replayed offline through the real engine code",
+  "engine_commit": "cc06a76598f62754a31b8cec32d45daa2a893b33",
+  "policy_version": "uzcure-rehab-policy/2026-10-03-minimum-evidence-staging-draft",
+  "recorded_job_status": "succeeded",
+  "projection": "app.features.plan_generation.api.routes.get_plan_job (job poll), job row and call ledger supplied from the live record",
+  "not_in_the_live_export": [
+   "clinical_stages and lifecycle events (plan_generation_events table): projected empty",
+   "current registry media content reviews: none (0 rows passed content review on 2026-10-04)"
+  ],
+  "sanitised": [
+   "job_id",
+   "patient_id",
+   "worker_id",
+   "plan_metadata.patient_name",
+   "plan_metadata.patient_id"
+  ],
+  "recorded_not_replayed": [
+   "result.__meta.safety.segment_seconds",
+   "result.__meta.safety.wall_seconds",
+   "result.__meta.safety.evidence_ncbi_http_requests",
+   "result.__meta.safety.evidence_ncbi_http_retries",
+   "result.__meta.safety.evidence_ncbi_http_429s",
+   "result.__meta.safety.evidence_ncbi_http_accounting_complete",
+   "result.__meta.safety.evidence_query_audit",
+   "result.__meta.safety.physical_call_accounting",
+   "result.__meta.safety.registry_targeting"
+  ]
+ },
+ "case": {
+  "text": "Male, 67, right total hip replacement five weeks ago for osteoarthritis. Walks 150 m with a rollator, pain 4/10 on stairs, hip flexion 90 degrees. Type 2 diabetes on metformin. Lives alone in a second-floor flat. Goal: walk to the shop 400 m away without an aid.",
+  "source_ids": [
+   "case_history"
+  ],
+  "word_count": 47
+ },
+ "progression": {
+  "time_base": "milliseconds since the live job was created (job.created_at)",
+  "total_ms": 65079,
+  "segment_seconds": {
+   "registry_retrieval": 0.073,
+   "evidence_retrieval": 1.201,
+   "llm:verify_complete_artifact": 24.641,
+   "deterministic_kernel": 0.022,
+   "llm:assess_patient_context": 9.657,
+   "llm:author_grounded_rehabilitation_plan": 28.654,
+   "unattributed": 0.462
+  },
+  "pipeline_wall_seconds": 64.71,
+  "timeline": [
+   {
+    "kind": "lifecycle",
+    "step": "queued",
+    "source": "worker",
+    "at_ms": 0,
+    "timing": "recorded:job.created_at",
+    "seq": 0
+   },
+   {
+    "kind": "lifecycle",
+    "step": "running",
+    "source": "worker",
+    "at_ms": 271,
+    "timing": "recorded:job.started_at",
+    "seq": 1
+   },
+   {
+    "kind": "step",
+    "step": "prepare_case",
+    "source": "pipeline",
+    "at_ms": 271,
+    "timing": "recorded:gap start (previous anchor)",
+    "seq": 2
+   },
+   {
+    "kind": "step",
+    "step": "assess_patient_context",
+    "source": "pipeline",
+    "at_ms": 478,
+    "timing": "recorded:call.created_at (reported immediately before the call)",
+    "seq": 3
+   },
+   {
+    "kind": "call_start",
+    "stage": "assess_patient_context",
+    "call_no": 1,
+    "at_ms": 478,
+    "timing": "recorded:call.created_at",
+    "seq": 4
+   },
+   {
+    "kind": "call_end",
+    "stage": "assess_patient_context",
+    "call_no": 1,
+    "at_ms": 10135,
+    "duration_ms": 9657,
+    "timing": "recorded:call.created_at+latency_ms",
+    "seq": 5
+   },
+   {
+    "kind": "step",
+    "step": "check_readiness",
+    "source": "pipeline",
+    "at_ms": 10135,
+    "timing": "recorded:gap start (previous anchor)",
+    "seq": 6
+   },
+   {
+    "kind": "step",
+    "step": "match_exercises",
+    "source": "pipeline",
+    "at_ms": 10362,
+    "timing": "recorded:segment_seconds.registry_retrieval=0.073",
+    "seq": 7
+   },
+   {
+    "kind": "step",
+    "step": "retrieve_evidence",
+    "source": "pipeline",
+    "at_ms": 10435,
+    "timing": "recorded:segment_seconds.evidence_retrieval=1.201",
+    "seq": 8
+   },
+   {
+    "kind": "step",
+    "step": "author_grounded_rehabilitation_plan",
+    "source": "pipeline",
+    "at_ms": 11636,
+    "timing": "recorded:call.created_at (reported immediately before the call)",
+    "seq": 9
+   },
+   {
+    "kind": "call_start",
+    "stage": "author_grounded_rehabilitation_plan",
+    "call_no": 2,
+    "at_ms": 11636,
+    "timing": "recorded:call.created_at",
+    "seq": 10
+   },
+   {
+    "kind": "call_end",
+    "stage": "author_grounded_rehabilitation_plan",
+    "call_no": 2,
+    "at_ms": 40290,
+    "duration_ms": 28654,
+    "timing": "recorded:call.created_at+latency_ms",
+    "seq": 11
+   },
+   {
+    "kind": "step",
+    "step": "validate_prescriptions",
+    "source": "pipeline",
+    "at_ms": 40290,
+    "timing": "recorded:gap start (previous anchor)",
+    "seq": 12
+   },
+   {
+    "kind": "step",
+    "step": "verify_complete_artifact",
+    "source": "pipeline",
+    "at_ms": 40399,
+    "timing": "recorded:call.created_at (reported immediately before the call)",
+    "seq": 13
+   },
+   {
+    "kind": "call_start",
+    "stage": "verify_complete_artifact",
+    "call_no": 3,
+    "at_ms": 40399,
+    "timing": "recorded:call.created_at",
+    "seq": 14
+   },
+   {
+    "kind": "call_end",
+    "stage": "verify_complete_artifact",
+    "call_no": 3,
+    "at_ms": 64953,
+    "duration_ms": 24554,
+    "timing": "recorded:call.created_at+latency_ms",
+    "seq": 15
+   },
+   {
+    "kind": "step",
+    "step": "bind_demonstrations",
+    "source": "pipeline",
+    "at_ms": 64953,
+    "timing": "recorded:gap start (previous anchor)",
+    "seq": 16
+   },
+   {
+    "kind": "lifecycle",
+    "step": "prepare_review",
+    "source": "worker",
+    "at_ms": 64981,
+    "timing": "derived:job.started_at+safety.wall_seconds",
+    "seq": 17
+   },
+   {
+    "kind": "lifecycle",
+    "step": "done",
+    "source": "worker",
+    "at_ms": 65079,
+    "timing": "recorded:job.completed_at",
+    "seq": 18
+   }
+  ]
+ },
+ "engine_steps": [
+  "prepare_case",
+  "assess_patient_context",
+  "check_readiness",
+  "match_exercises",
+  "retrieve_evidence",
+  "author_grounded_rehabilitation_plan",
+  "validate_prescriptions",
+  "verify_complete_artifact",
+  "bind_demonstrations"
+ ],
+ "accounting": {
+  "physical_calls": 3,
+  "logical_calls": 3,
+  "calls": [
+   {
+    "call_no": 1,
+    "stage": "assess_patient_context",
+    "attempt_no": 1,
+    "outcome": "completed",
+    "provider": "openai",
+    "model": "gpt-5.6-luna",
+    "routing_tier": "economy",
+    "reasoning_effort": "low",
+    "input_tokens": 11146,
+    "cached_tokens": 6271,
+    "output_tokens": 1642,
+    "reasoning_tokens": 130,
+    "latency_ms": 9657,
+    "estimated_cost_usd": 0.006629
+   },
+   {
+    "call_no": 2,
+    "stage": "author_grounded_rehabilitation_plan",
+    "attempt_no": 1,
+    "outcome": "completed",
+    "provider": "openai",
+    "model": "gpt-6-sol",
+    "routing_tier": "balanced",
+    "reasoning_effort": "medium",
+    "input_tokens": 23818,
+    "cached_tokens": 7623,
+    "output_tokens": 5259,
+    "reasoning_tokens": 234,
+    "latency_ms": 28654,
+    "estimated_cost_usd": 0.189201
+   },
+   {
+    "call_no": 3,
+    "stage": "verify_complete_artifact",
+    "attempt_no": 1,
+    "outcome": "completed",
+    "provider": "openai",
+    "model": "gpt-5.6-terra",
+    "routing_tier": "balanced",
+    "reasoning_effort": "medium",
+    "input_tokens": 18481,
+    "cached_tokens": 0,
+    "output_tokens": 5155,
+    "reasoning_tokens": 754,
+    "latency_ms": 24554,
+    "estimated_cost_usd": 0.216122
+   }
+  ],
+  "totals": {
+   "input_tokens": 53445,
+   "cached_tokens": 13894,
+   "output_tokens": 12056,
+   "reasoning_tokens": 1118,
+   "latency_ms": 62865,
+   "estimated_cost_usd": 0.411952,
+   "wall_ms": 65079
+  }
+ },
+ "replay_fidelity": {
+  "compared": "every top-level plan field except __meta (operator record) and the identity fields the worker binds from the patient table",
+  "identical": true,
+  "differences": [],
+  "doctor_view_differences": [],
+  "doctor_view_compared": "routes.get_plan_job(result) for the replayed result against the same projection of the result the live run stored"
+ },
+ "poll": {
+  "timing": {
+   "contract_version": "generation-timing/1.0.0",
+   "clock_origin": "durable_server_admission",
+   "observed_at": "2026-10-04T12:16:29.437851+00:00",
+   "admitted_at": "2026-10-04T12:15:24.358606+00:00",
+   "first_dispatch_at": null,
+   "current_attempt_started_at": null,
+   "current_attempt_run_seconds": null,
+   "current_attempt_elapsed_seconds": null,
+   "queue_seconds": null,
+   "run_seconds": null,
+   "end_to_end_seconds": 65.079245,
+   "episode_started_at": null,
+   "episode_first_dispatch_at": null,
+   "episode_queue_seconds": null,
+   "episode_run_seconds": null,
+   "episode_elapsed_seconds": null,
+   "slo_objective_seconds": 180.0,
+   "slo_exceeded": false,
+   "episode_slo_exceeded": null,
+   "intervals_known": false,
+   "timing_issues": [
+    "missing_dispatch_transition",
+    "missing_event_history"
+   ]
+  },
+  "job_id": "preview-en",
+  "status": "succeeded",
+  "progress_step": "done",
+  "episode_status": null,
+  "condition": {
+   "version": 1,
+   "scope": "retained_call_ledger",
+   "history_coverage": "retained_only",
+   "observed_at": "2026-10-04T12:16:29.437851+00:00",
+   "snapshot_state": "observed",
+   "reserved_calls": 3,
+   "physical_call_limit": 6,
+   "remaining_calls": 3,
+   "physical_budget": "within",
+   "stage_ownership": "recognized",
+   "logical_stage_count": 3,
+   "recorded_pending_calls": 0,
+   "dispatch_recovery": {
+    "scope": "retained_checkpoint_and_call_ledger",
+    "checkpoint_state": "not_recorded",
+    "checkpoint_pending_calls": null,
+    "state": "none_observed",
+    "owner_action": "none",
+    "in_flight_until": null,
+    "replay_authorized": false
+   },
+   "reasons": []
+  },
+  "escalation_level": "routine",
+  "escalation_reasons": [],
+  "verdict": "caution",
+  "is_actionable": true,
+  "liveness": "unknown",
+  "worker_id": null,
+  "heartbeat_age_seconds": null,
+  "attempt_count": 1,
+  "stage_usage": {
+   "assess_patient_context": {
+    "calls": 1.0,
+    "pending_calls": 0.0,
+    "latency_ms": 9657.0,
+    "physical_calls": 1.0,
+    "unknown_usage_calls": 0.0,
+    "cost_is_partial": false,
+    "ledger_snapshot_complete": true,
+    "aborted_calls": 0.0
+   },
+   "author_grounded_rehabilitation_plan": {
+    "calls": 1.0,
+    "pending_calls": 0.0,
+    "latency_ms": 28654.0,
+    "physical_calls": 1.0,
+    "unknown_usage_calls": 0.0,
+    "cost_is_partial": false,
+    "ledger_snapshot_complete": true,
+    "aborted_calls": 0.0
+   },
+   "verify_complete_artifact": {
+    "calls": 1.0,
+    "pending_calls": 0.0,
+    "latency_ms": 24554.0,
+    "physical_calls": 1.0,
+    "unknown_usage_calls": 0.0,
+    "cost_is_partial": false,
+    "ledger_snapshot_complete": true,
+    "aborted_calls": 0.0
+   }
+  },
+  "stage_timeline": [
+   {
+    "stage": "assess_patient_context",
+    "state": "complete",
+    "started_at": "2026-10-04T12:15:24.836366+00:00",
+    "ended_at": "2026-10-04T12:15:34.493366+00:00",
+    "seconds": 9.66,
+    "calls": 1
+   },
+   {
+    "stage": "author_grounded_rehabilitation_plan",
+    "state": "complete",
+    "started_at": "2026-10-04T12:15:35.994244+00:00",
+    "ended_at": "2026-10-04T12:16:04.648244+00:00",
+    "seconds": 28.65,
+    "calls": 1
+   },
+   {
+    "stage": "verify_complete_artifact",
+    "state": "complete",
+    "started_at": "2026-10-04T12:16:04.757534+00:00",
+    "ended_at": "2026-10-04T12:16:29.311534+00:00",
+    "seconds": 24.55,
+    "calls": 1
+   }
+  ],
+  "clinical_stages": [],
+  "cost_is_partial": false,
+  "unknown_usage_calls": 0,
+  "phases": [
+   {
+    "id": "understanding",
+    "state": "done",
+    "started_at": "2026-10-04T12:15:24.836366+00:00",
+    "completed_at": "2026-10-04T12:15:34.493366+00:00"
+   },
+   {
+    "id": "constructing",
+    "state": "done",
+    "started_at": "2026-10-04T12:15:35.994244+00:00",
+    "completed_at": "2026-10-04T12:16:04.648244+00:00"
+   },
+   {
+    "id": "verifying",
+    "state": "done",
+    "started_at": "2026-10-04T12:16:04.757534+00:00",
+    "completed_at": "2026-10-04T12:16:29.311534+00:00"
+   }
+  ],
+  "patient_id": null,
+  "output_language": "en",
+  "edit_count": 0,
+  "has_original_result": false,
+  "result": {
+   "plan_metadata": {
+    "patient_name": "",
+    "patient_id": null,
+    "diagnosis_short": "Right total hip replacement for osteoarthritis, approximately five weeks ago",
+    "start_date": null,
+    "total_duration_weeks": 3,
+    "total_duration_days": 21,
+    "reward_day": "",
+    "post_discharge_cap_weeks": 0,
+    "post_discharge_note": "No separate post-discharge scheduling limit is documented."
+   },
+   "verdict": "caution",
+   "decision": "caution",
+   "phases": [
+    {
+     "phase_number": 1,
+     "phase_name": "Conditional postoperative mobility and functional practice",
+     "duration": "Weeks 1–3",
+     "duration_days": 21,
+     "goal": "Practise walking with the prescribed aid and safe stair use while working toward the patient's stated walking goal. Advancement depends on reassessment, not the end of this proposed review period.",
+     "entry_criteria": "Begin only after the doctor confirms current weight-bearing and hip precautions, checks postoperative and wound status, and establishes the assistance needed for walking and stairs.",
+     "progression_criteria": "Reassess walking distance, aid and assistance used, stair performance, and pain during and after activity before increasing task difficulty. Do not remove the aid solely because a scheduled week has passed.",
+     "regression_criteria": "Hold or reduce practice if walking or stair performance becomes less safe, pain increases with practice, or a newly identified postoperative restriction conflicts with the task; seek clinical review before resuming progression.",
+     "exercises": [
+      {
+       "name": "Walking Practice After Total Hip Replacement",
+       "sets": null,
+       "reps": null,
+       "duration_minutes": 10,
+       "frequency": "3 times daily, subject to clinical clearance",
+       "days_per_week": 7,
+       "notes": "Right hip replacement. Continue with the rollator initially; the recorded baseline is 150 m with a rollator, but the amount of help provided during that walk is unknown. The therapist must confirm permitted loading and assistance before practice.",
+       "instructions": "Walk with assistive device per surgeon orders. Progress: walker -> cane -> independent. Focus on normal gait pattern.",
+       "intensity": "Comfortable, manageable walking",
+       "laterality": "right",
+       "assistance_level": "",
+       "weight_bearing": "",
+       "hold_seconds": null,
+       "stop_if_pain_exceeds": null,
+       "rest_seconds": null,
+       "monitoring": "Record distance, walking aid, assistance actually needed, gait safety, and pain during and after walking.",
+       "progression": "Increase distance or time gradually with the therapist only when the current walk is safe and tolerated; reduce the walking aid only after assessment and approval.",
+       "regression": "Return to a shorter, manageable walk with the prescribed aid if performance worsens, and request reassessment.",
+       "contraindications": "Do not undertake weight-bearing walking if the surgical team currently prohibits it.",
+       "precautions": "Use the prescribed aid and stay within the loading and hip restrictions confirmed by your surgical team. Stop if you cannot walk safely or develop concerning new symptoms, and contact your care team.",
+       "has_video": false,
+       "video_url": "",
+       "media_state": "unavailable",
+       "origin": "registry",
+       "evidence_source": "AAOS THA 2021, Cochrane 2020",
+       "evidence_level": "A",
+       "evidence_pmids": [],
+       "dose_applicability": {
+        "sets": {
+         "state": "not_applicable",
+         "reason": "time_based"
+        },
+        "reps": {
+         "state": "not_applicable",
+         "reason": "time_based"
+        },
+        "hold_seconds": {
+         "state": "not_applicable",
+         "reason": "time_based"
+        },
+        "duration_minutes": {
+         "state": "stated"
+        },
+        "rest_seconds": {
+         "state": "not_applicable",
+         "reason": "time_based"
+        },
+        "days_per_week": {
+         "state": "stated"
+        },
+        "intensity": {
+         "state": "stated"
+        },
+        "progression": {
+         "state": "stated"
+        },
+        "regression": {
+         "state": "stated"
+        }
+       }
+      },
+      {
+       "name": "Practising Stairs After Total Hip Replacement",
+       "sets": 2,
+       "reps": 5,
+       "duration_minutes": null,
+       "frequency": "Daily, subject to assessment and clearance",
+       "days_per_week": 7,
+       "notes": "Stairs matter because the patient lives in a second-floor flat and reports 4/10 pain on stairs. Stair independence and required assistance were not documented; assess these before prescribing unsupervised practice.",
+       "instructions": "Up: good leg first. Down: surgical leg first. Always use handrail. Progress to reciprocal.",
+       "intensity": "Controlled, within confirmed postoperative restrictions",
+       "laterality": "right",
+       "assistance_level": "",
+       "weight_bearing": "",
+       "hold_seconds": null,
+       "stop_if_pain_exceeds": null,
+       "rest_seconds": null,
+       "monitoring": "Record stair pain, use of the handrail, step pattern, and the assistance actually needed.",
+       "progression": "Consider a more demanding step pattern only when stair use is safe and tolerated and the therapist approves it.",
+       "regression": "Return to the assessed, supported step-by-step pattern or hold practice if stair safety deteriorates.",
+       "contraindications": "Do not practise stairs if confirmed weight-bearing restrictions or an unsafe stair assessment preclude them.",
+       "precautions": "Use a handrail. Do not practise alone until your care team has assessed whether you need assistance; stop if you cannot negotiate the steps safely.",
+       "has_video": false,
+       "video_url": "",
+       "media_state": "unavailable",
+       "origin": "registry",
+       "evidence_source": "AAOS THA 2021",
+       "evidence_level": "A",
+       "evidence_pmids": [],
+       "dose_applicability": {
+        "sets": {
+         "state": "stated"
+        },
+        "reps": {
+         "state": "stated"
+        },
+        "hold_seconds": {
+         "state": "not_applicable",
+         "reason": "repetition_based"
+        },
+        "duration_minutes": {
+         "state": "not_applicable",
+         "reason": "repetition_based"
+        },
+        "rest_seconds": {
+         "state": "missing"
+        },
+        "days_per_week": {
+         "state": "stated"
+        },
+        "intensity": {
+         "state": "stated"
+        },
+        "progression": {
+         "state": "stated"
+        },
+        "regression": {
+         "state": "stated"
+        }
+       }
+      },
+      {
+       "name": "Tightening the Buttock Muscles Without Moving the Hip After Total Hip Replacement",
+       "sets": 3,
+       "reps": 10,
+       "duration_minutes": null,
+       "frequency": "3 times daily, if permitted after review",
+       "days_per_week": 7,
+       "notes": "Gentle right-sided postoperative muscle activation without intentional hip movement. The doctor should confirm whether this exercise remains appropriate at the patient's current postoperative stage.",
+       "instructions": "Squeeze buttocks together. Hold 5s. Relax. No hip movement needed.",
+       "intensity": "Gentle contraction",
+       "laterality": "right",
+       "assistance_level": "",
+       "weight_bearing": "",
+       "hold_seconds": 5,
+       "stop_if_pain_exceeds": null,
+       "rest_seconds": null,
+       "monitoring": "Ask about discomfort during and after the contraction.",
+       "progression": "",
+       "regression": "Use a gentler contraction or hold the exercise and seek review if it is not tolerated.",
+       "contraindications": "Do not perform if the treating clinician identifies a restriction that prohibits it.",
+       "precautions": "Keep the contraction gentle and do not force hip movement. Stop if it causes concerning new discomfort.",
+       "has_video": false,
+       "video_url": "",
+       "media_state": "unavailable",
+       "origin": "registry",
+       "evidence_source": "AAOS THA 2021",
+       "evidence_level": "B",
+       "evidence_pmids": [],
+       "dose_applicability": {
+        "sets": {
+         "state": "stated"
+        },
+        "reps": {
+         "state": "stated"
+        },
+        "hold_seconds": {
+         "state": "stated"
+        },
+        "duration_minutes": {
+         "state": "not_applicable",
+         "reason": "repetition_based"
+        },
+        "rest_seconds": {
+         "state": "missing"
+        },
+        "days_per_week": {
+         "state": "stated"
+        },
+        "intensity": {
+         "state": "stated"
+        },
+        "progression": {
+         "state": "missing"
+        },
+        "regression": {
+         "state": "stated"
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "abstention_reason": "",
+   "output_language": "en",
+   "medication_schedule": [
+    {
+     "time": "Clock time not documented",
+     "medication": "metformin",
+     "dose": "Not documented",
+     "instructions": "",
+     "duration": "Not documented",
+     "frequency": "Not documented",
+     "dose_times": [],
+     "notes": "Listed as being taken for type 2 diabetes; confirm the current dose and schedule before creating medication reminders.",
+     "evidence_pmids": []
+    }
+   ],
+   "drug_interactions": [],
+   "diet_plan": {
+    "tailored_for": [
+     "Type 2 diabetes; current control and dietary needs have not been described"
+    ],
+    "recommended_foods": [],
+    "foods_to_avoid": [],
+    "supplements": [],
+    "additional_recommendations": []
+   },
+   "safety_alerts": [
+    {
+     "alert": "Confirm postoperative restrictions before activation",
+     "detail": "The right hip was replaced approximately five weeks ago, but the surgical approach, current hip precautions and permitted weight-bearing are not documented. The doctor must verify these before approving walking or stair practice.",
+     "finding_id": "ef5d65e1e8e3"
+    },
+    {
+     "alert": "Assess stair and walking assistance",
+     "detail": "The patient lives alone on the second floor, reports 4/10 pain on stairs and walks 150 m with a rollator. The record does not say whether either task was independent, supervised or physically assisted; assess both before unsupervised practice.",
+     "finding_id": "0e963260a500"
+    },
+    {
+     "alert": "Check current postoperative status",
+     "detail": "Current wound status and symptoms of a postoperative complication are not documented. Check these clinically before starting the proposed programme.",
+     "finding_id": "b943794f70fc"
+    },
+    {
+     "alert": "Clarify diabetes information relevant to activity",
+     "detail": "Type 2 diabetes and metformin use are documented, but current diabetes control, relevant glucose-monitoring information, and the metformin dose and schedule are not.",
+     "finding_id": "8393cdc0af55"
+    }
+   ],
+   "actions": {
+    "approve_button": "Approve after clinical review and required clarifications",
+    "edit_button": "Edit draft",
+    "reject_button": "Reject draft"
+   },
+   "claim_provenance": [
+    {
+     "claim_path": "phases.0.goal",
+     "claim_text": "Practise walking with the prescribed aid and safe stair use while working toward the patient's stated walking goal. Advancement depends on reassessment, not the end of this proposed review period.",
+     "grounding_source": "external_evidence",
+     "evidence_pmids": [
+      "32643252"
+     ],
+     "applicability": "applicable",
+     "conflict_status": "clear",
+     "freshness_status": "unknown"
+    },
+    {
+     "claim_path": "medication_schedule.0",
+     "claim_text": "{\"dose\": \"Not documented\", \"dose_times\": [], \"duration\": \"Not documented\", \"evidence_pmids\": [], \"frequency\": \"Not documented\", \"instructions\": \"\", \"medication\": \"metformin\", \"notes\": \"Listed as being taken for type 2 diabetes; confirm the current dose and schedule before creating medication reminders.\", \"time\": \"Clock time not documented\"}",
+     "grounding_source": "patient_context",
+     "evidence_pmids": [],
+     "applicability": "applicable",
+     "conflict_status": "unchecked",
+     "freshness_status": "unknown"
+    },
+    {
+     "claim_path": "medication_schedule.0.time",
+     "claim_text": "Clock time not documented",
+     "grounding_source": "patient_context",
+     "evidence_pmids": [],
+     "applicability": "applicable",
+     "conflict_status": "unchecked",
+     "freshness_status": "unknown"
+    },
+    {
+     "claim_path": "medication_schedule.0.medication",
+     "claim_text": "metformin",
+     "grounding_source": "patient_context",
+     "evidence_pmids": [],
+     "applicability": "applicable",
+     "conflict_status": "unchecked",
+     "freshness_status": "unknown"
+    },
+    {
+     "claim_path": "medication_schedule.0.dose",
+     "claim_text": "Not documented",
+     "grounding_source": "patient_context",
+     "evidence_pmids": [],
+     "applicability": "applicable",
+     "conflict_status": "unchecked",
+     "freshness_status": "unknown"
+    },
+    {
+     "claim_path": "medication_schedule.0.duration",
+     "claim_text": "Not documented",
+     "grounding_source": "patient_context",
+     "evidence_pmids": [],
+     "applicability": "applicable",
+     "conflict_status": "unchecked",
+     "freshness_status": "unknown"
+    },
+    {
+     "claim_path": "medication_schedule.0.frequency",
+     "claim_text": "Not documented",
+     "grounding_source": "patient_context",
+     "evidence_pmids": [],
+     "applicability": "applicable",
+     "conflict_status": "unchecked",
+     "freshness_status": "unknown"
+    },
+    {
+     "claim_path": "medication_schedule.0.notes",
+     "claim_text": "Listed as being taken for type 2 diabetes; confirm the current dose and schedule before creating medication reminders.",
+     "grounding_source": "patient_context",
+     "evidence_pmids": [],
+     "applicability": "applicable",
+     "conflict_status": "unchecked",
+     "freshness_status": "unknown"
+    },
+    {
+     "claim_path": "safety_alerts.0",
+     "claim_text": "{\"alert\": \"Confirm postoperative restrictions before activation\", \"detail\": \"The right hip was replaced approximately five weeks ago, but the surgical approach, current hip precautions and permitted weight-bearing are not documented. The doctor must verify these before approving walking or stair practice.\"}",
+     "grounding_source": "patient_context",
+     "evidence_pmids": [],
+     "applicability": "applicable",
+     "conflict_status": "unchecked",
+     "freshness_status": "unknown"
+    },
+    {
+     "claim_path": "safety_alerts.1",
+     "claim_text": "{\"alert\": \"Assess stair and walking assistance\", \"detail\": \"The patient lives alone on the second floor, reports 4/10 pain on stairs and walks 150 m with a rollator. The record does not say whether either task was independent, supervised or physically assisted; assess both before unsupervised practice.\"}",
+     "grounding_source": "patient_context",
+     "evidence_pmids": [],
+     "applicability": "applicable",
+     "conflict_status": "unchecked",
+     "freshness_status": "unknown"
+    },
+    {
+     "claim_path": "safety_alerts.2",
+     "claim_text": "{\"alert\": \"Check current postoperative status\", \"detail\": \"Current wound status and symptoms of a postoperative complication are not documented. Check these clinically before starting the proposed programme.\"}",
+     "grounding_source": "patient_context",
+     "evidence_pmids": [],
+     "applicability": "applicable",
+     "conflict_status": "unchecked",
+     "freshness_status": "unknown"
+    },
+    {
+     "claim_path": "safety_alerts.3",
+     "claim_text": "{\"alert\": \"Clarify diabetes information relevant to activity\", \"detail\": \"Type 2 diabetes and metformin use are documented, but current diabetes control, relevant glucose-monitoring information, and the metformin dose and schedule are not.\"}",
+     "grounding_source": "patient_context",
+     "evidence_pmids": [],
+     "applicability": "applicable",
+     "conflict_status": "unchecked",
+     "freshness_status": "unknown"
+    },
+    {
+     "claim_path": "reassessment.1",
+     "claim_text": "Record walking distance with the aid and level of assistance, stair performance and pain on the 0–10 scale; compare with the documented 150 m rollator walk and 4/10 stair pain.",
+     "grounding_source": "patient_context",
+     "evidence_pmids": [],
+     "applicability": "applicable",
+     "conflict_status": "unchecked",
+     "freshness_status": "unknown"
+    },
+    {
+     "claim_path": "reassessment.2",
+     "claim_text": "Review progress toward the patient's goal of reaching the shop 400 m away without an aid. Do not treat that goal as current ability or remove the aid without assessment.",
+     "grounding_source": "patient_context",
+     "evidence_pmids": [],
+     "applicability": "applicable",
+     "conflict_status": "unchecked",
+     "freshness_status": "unknown"
+    },
+    {
+     "claim_path": "goals.0",
+     "claim_text": "{\"kind\": \"primary\", \"measure\": \"Distance, aid used, and assistance needed during an assessed walk\", \"phase_number\": 1, \"text\": \"Work toward walking to the shop 400 m away without an aid, the patient's stated goal; retain the currently used aid until safe reduction has been assessed.\"}",
+     "grounding_source": "patient_context",
+     "evidence_pmids": [],
+     "applicability": "applicable",
+     "conflict_status": "unchecked",
+     "freshness_status": "unknown"
+    },
+    {
+     "claim_path": "goals.1",
+     "claim_text": "{\"kind\": \"functional\", \"measure\": \"Observed stair pattern, handrail use, assistance needed, and stair pain\", \"phase_number\": 1, \"text\": \"Establish a safe way to negotiate the stairs needed to access the second-floor home.\"}",
+     "grounding_source": "patient_context",
+     "evidence_pmids": [],
+     "applicability": "applicable",
+     "conflict_status": "unchecked",
+     "freshness_status": "unknown"
+    }
+   ],
+   "findings": [
+    {
+     "finding_id": "f07390cf57ee",
+     "code": "TIMELINE_AWAITING_DOCTOR",
+     "claim_path": "plan_metadata.total_duration_weeks",
+     "message_key": "finding.TIMELINE_AWAITING_DOCTOR",
+     "detail": "The programme duration was not independently verified. Review and confirm or edit it before approval.",
+     "subject": "3",
+     "subject_source": "plan",
+     "detail_language": "en"
+    },
+    {
+     "finding_id": "5f487d4a7fd3",
+     "code": "TIMELINE_AWAITING_DOCTOR",
+     "claim_path": "plan_metadata.total_duration_days",
+     "message_key": "finding.TIMELINE_AWAITING_DOCTOR",
+     "detail": "The programme duration was not independently verified. Review and confirm or edit it before approval.",
+     "subject": "",
+     "subject_source": "",
+     "detail_language": "en"
+    },
+    {
+     "finding_id": "cd28024085d9",
+     "code": "TIMELINE_AWAITING_DOCTOR",
+     "claim_path": "phases.0.duration",
+     "message_key": "finding.TIMELINE_AWAITING_DOCTOR",
+     "detail": "The programme duration was not independently verified. Review and confirm or edit it before approval.",
+     "subject": "",
+     "subject_source": "",
+     "detail_language": "en"
+    },
+    {
+     "finding_id": "853cc1e1dce5",
+     "code": "TIMELINE_AWAITING_DOCTOR",
+     "claim_path": "phases.0.duration_days",
+     "message_key": "finding.TIMELINE_AWAITING_DOCTOR",
+     "detail": "The programme duration was not independently verified. Review and confirm or edit it before approval.",
+     "subject": "",
+     "subject_source": "",
+     "detail_language": "en"
+    }
+   ],
+   "reassessment": [
+    "At the initial review, document permitted weight-bearing, hip precautions, wound and postoperative status, falls history, balance, and the assistance actually needed for walking and stairs.",
+    "Record walking distance with the aid and level of assistance, stair performance and pain on the 0–10 scale; compare with the documented 150 m rollator walk and 4/10 stair pain.",
+    "Review progress toward the patient's goal of reaching the shop 400 m away without an aid. Do not treat that goal as current ability or remove the aid without assessment.",
+    "At the end of the proposed review period, reassess function and decide with the patient whether to continue or revise rehabilitation."
+   ],
+   "untranslated_terms": [],
+   "uncertainty": [
+    "The three-week length is a proposed review period, not an evidenced recovery deadline. No supplied source establishes an applicable programme length starting approximately five weeks after this operation; the doctor must confirm or change it.",
+    "The exact operation date, surgical approach, current hip and weight-bearing restrictions, wound status, allergies, follow-up status, and any current pain medicine are not documented.",
+    "The observed 150 m walk used a rollator; the record does not establish whether another person helped. Stair pain is recorded, but stair independence and assistance are unknown.",
+    "No supplied passage establishes a numeric pain threshold for stopping these exercises. The recorded 4/10 is pain observed on stairs, not a prescribed exercise stop limit."
+   ],
+   "omitted_sections": [
+    {
+     "section": "Additional medication entries and drug interactions",
+     "reason": "No other current medicine, dose or schedule, or specific interaction is documented; the metformin entry leaves unknown attributes unspecified.",
+     "section_keys": [
+      "medication_schedule",
+      "drug_interactions"
+     ]
+    },
+    {
+     "section": "Food and supplement prescriptions",
+     "reason": "Type 2 diabetes is documented, but the record does not give an individualized dietary or supplement indication.",
+     "section_keys": [
+      "diet_plan"
+     ]
+    }
+   ],
+   "goals": [
+    {
+     "text": "Work toward walking to the shop 400 m away without an aid, the patient's stated goal; retain the currently used aid until safe reduction has been assessed.",
+     "kind": "primary",
+     "measure": "Distance, aid used, and assistance needed during an assessed walk",
+     "phase_number": 1
+    },
+    {
+     "text": "Establish a safe way to negotiate the stairs needed to access the second-floor home.",
+     "kind": "functional",
+     "measure": "Observed stair pattern, handrail use, assistance needed, and stair pain",
+     "phase_number": 1
+    }
+   ],
+   "case_facts": [
+    {
+     "category": "source_excerpt",
+     "source_quote": "Male, 67",
+     "presence": "",
+     "temporality": "",
+     "certainty": "",
+     "laterality": "",
+     "annotation_authority": "unverified",
+     "assessment_annotations": {
+      "category": "demographics",
+      "presence": "present",
+      "temporality": "current",
+      "certainty": "confirmed",
+      "laterality": "unknown"
+     }
+    },
+    {
+     "category": "source_excerpt",
+     "source_quote": "right total hip replacement five weeks ago for osteoarthritis",
+     "presence": "",
+     "temporality": "",
+     "certainty": "",
+     "laterality": "",
+     "annotation_authority": "unverified",
+     "assessment_annotations": {
+      "category": "index_condition",
+      "presence": "present",
+      "temporality": "current",
+      "certainty": "confirmed",
+      "laterality": "right"
+     }
+    },
+    {
+     "category": "source_excerpt",
+     "source_quote": "right total hip replacement five weeks ago",
+     "presence": "",
+     "temporality": "",
+     "certainty": "",
+     "laterality": "",
+     "annotation_authority": "unverified",
+     "assessment_annotations": {
+      "category": "procedure",
+      "presence": "present",
+      "temporality": "historical",
+      "certainty": "confirmed",
+      "laterality": "right"
+     }
+    },
+    {
+     "category": "source_excerpt",
+     "source_quote": "for osteoarthritis",
+     "presence": "",
+     "temporality": "",
+     "certainty": "",
+     "laterality": "",
+     "annotation_authority": "unverified",
+     "assessment_annotations": {
+      "category": "past_problem",
+      "presence": "present",
+      "temporality": "historical",
+      "certainty": "confirmed",
+      "laterality": "unknown"
+     }
+    },
+    {
+     "category": "source_excerpt",
+     "source_quote": "Walks 150 m with a rollator",
+     "presence": "",
+     "temporality": "",
+     "certainty": "",
+     "laterality": "",
+     "annotation_authority": "unverified",
+     "assessment_annotations": {
+      "category": "functional_status",
+      "presence": "present",
+      "temporality": "current",
+      "certainty": "confirmed",
+      "laterality": "unknown"
+     }
+    },
+    {
+     "category": "source_excerpt",
+     "source_quote": "pain 4/10 on stairs",
+     "presence": "",
+     "temporality": "",
+     "certainty": "",
+     "laterality": "",
+     "annotation_authority": "unverified",
+     "assessment_annotations": {
+      "category": "functional_status",
+      "presence": "present",
+      "temporality": "current",
+      "certainty": "confirmed",
+      "laterality": "unknown"
+     }
+    },
+    {
+     "category": "source_excerpt",
+     "source_quote": "hip flexion 90 degrees",
+     "presence": "",
+     "temporality": "",
+     "certainty": "",
+     "laterality": "",
+     "annotation_authority": "unverified",
+     "assessment_annotations": {
+      "category": "functional_status",
+      "presence": "present",
+      "temporality": "current",
+      "certainty": "confirmed",
+      "laterality": "unknown"
+     }
+    },
+    {
+     "category": "source_excerpt",
+     "source_quote": "Type 2 diabetes on metformin",
+     "presence": "",
+     "temporality": "",
+     "certainty": "",
+     "laterality": "",
+     "annotation_authority": "unverified",
+     "assessment_annotations": {
+      "category": "comorbidity",
+      "presence": "present",
+      "temporality": "current",
+      "certainty": "confirmed",
+      "laterality": "unknown"
+     }
+    },
+    {
+     "category": "source_excerpt",
+     "source_quote": "on metformin",
+     "presence": "",
+     "temporality": "",
+     "certainty": "",
+     "laterality": "",
+     "annotation_authority": "unverified",
+     "assessment_annotations": {
+      "category": "medication",
+      "presence": "present",
+      "temporality": "current",
+      "certainty": "confirmed",
+      "laterality": "unknown"
+     }
+    },
+    {
+     "category": "source_excerpt",
+     "source_quote": "Lives alone in a second-floor flat",
+     "presence": "",
+     "temporality": "",
+     "certainty": "",
+     "laterality": "",
+     "annotation_authority": "unverified",
+     "assessment_annotations": {
+      "category": "social_history",
+      "presence": "present",
+      "temporality": "current",
+      "certainty": "confirmed",
+      "laterality": "unknown"
+     }
+    },
+    {
+     "category": "source_excerpt",
+     "source_quote": "Goal: walk to the shop 400 m away without an aid",
+     "presence": "",
+     "temporality": "",
+     "certainty": "",
+     "laterality": "",
+     "annotation_authority": "unverified",
+     "assessment_annotations": {
+      "category": "patient_story",
+      "presence": "present",
+      "temporality": "current",
+      "certainty": "confirmed",
+      "laterality": "unknown"
+     }
+    }
+   ],
+   "requires_doctor_review": true,
+   "is_actionable": true,
+   "escalation_level": "routine",
+   "escalation_reasons": [],
+   "ai_disclosure": {
+    "ai_generated": true,
+    "requires_clinician_review": true,
+    "editable": true,
+    "code": "ai_generated_review_required"
+   },
+   "__meta": {
+    "ai_suggested_exercise_count": 0,
+    "deterministic_drug_interactions": 0,
+    "ai_extension_drug_interactions": 0,
+    "verdict": "caution",
+    "is_actionable": true,
+    "escalation_level": "routine",
+    "escalation_reasons": [],
+    "safety": {
+     "pipeline": "three-layer",
+     "logical_layers": [
+      "assess_patient_context",
+      "author_grounded_rehabilitation_plan",
+      "verify_complete_artifact"
+     ],
+     "physical_calls": 3,
+     "replayed_calls": 0,
+     "physical_call_accounting": {
+      "physical_calls": 3,
+      "per_stage": {
+       "assess_patient_context": 1,
+       "author_grounded_rehabilitation_plan": 1,
+       "verify_complete_artifact": 1
+      },
+      "unknown_usage_calls": 0,
+      "cost_is_partial": false,
+      "latency_ms": 62865
+     },
+     "aborted_attempts": [],
+     "physical_call_accounting_scope": "execution_attempt",
+     "whole_job_usage_source": "job.stage_usage",
+     "evidence_retrievals": 1,
+     "evidence_query_audit": [
+      {
+       "query": {
+        "condition": "Total hip arthroplasty",
+        "domain": "exercise safety",
+        "icd10_code": null,
+        "max_results": 10,
+        "drugs": [],
+        "query_id": "q1_exercise_safety_total_hip_replacement",
+        "intervention": "Therapeutic exercise",
+        "population": "Adults five weeks after total hip arthroplasty",
+        "rehabilitation_phase": "Early postoperative rehabilitation",
+        "status": "REQUIRED",
+        "reason": "The record documents right total hip replacement five weeks ago, hip flexion of 90 degrees, stair pain rated 4/10, walking with a rollator, and a goal of walking without an aid. Evidence is needed for precautions, pain limits, warning signs, and criteria for stopping or holding exercise in this postoperative context.",
+        "origin_ids": [
+         "case_history"
+        ],
+        "search_condition": "total hip arthroplasty",
+        "search_intervention": "therapeutic exercise"
+       },
+       "query_id": "q1_exercise_safety_total_hip_replacement",
+       "kind": "cache_lookup",
+       "source": "evidence_cache",
+       "lookup_key": "9bb1544f1b3b6245814166edd6e224a4",
+       "outcome": "miss",
+       "physical_request": false
+      },
+      {
+       "kind": "pubmed_exact_cache",
+       "physical_request": false,
+       "query": {
+        "condition": "Total hip arthroplasty",
+        "domain": "exercise safety",
+        "icd10_code": null,
+        "max_results": 10,
+        "drugs": [],
+        "query_id": "q1_exercise_safety_total_hip_replacement",
+        "intervention": "Therapeutic exercise",
+        "population": "Adults five weeks after total hip arthroplasty",
+        "rehabilitation_phase": "Early postoperative rehabilitation",
+        "status": "REQUIRED",
+        "reason": "The record documents right total hip replacement five weeks ago, hip flexion of 90 degrees, stair pain rated 4/10, walking with a rollator, and a goal of walking without an aid. Evidence is needed for precautions, pain limits, warning signs, and criteria for stopping or holding exercise in this postoperative context.",
+        "origin_ids": [
+         "case_history"
+        ],
+        "search_condition": "total hip arthroplasty",
+        "search_intervention": "therapeutic exercise"
+       },
+       "lookup_key": "0405f69de53ccce627a4ff2a9a0e7d8df69a4883b733d61ba4aa8f29b4bc56b0",
+       "outcome": "miss",
+       "duration_ms": 1.587
+      },
+      {
+       "kind": "pubmed_dispatch",
+       "physical_request": true,
+       "query": {
+        "condition": "Total hip arthroplasty",
+        "domain": "exercise safety",
+        "icd10_code": null,
+        "max_results": 10,
+        "drugs": [],
+        "query_id": "q1_exercise_safety_total_hip_replacement",
+        "intervention": "Therapeutic exercise",
+        "population": "Adults five weeks after total hip arthroplasty",
+        "rehabilitation_phase": "Early postoperative rehabilitation",
+        "status": "REQUIRED",
+        "reason": "The record documents right total hip replacement five weeks ago, hip flexion of 90 degrees, stair pain rated 4/10, walking with a rollator, and a goal of walking without an aid. Evidence is needed for precautions, pain limits, warning signs, and criteria for stopping or holding exercise in this postoperative context.",
+        "origin_ids": [
+         "case_history"
+        ],
+        "search_condition": "total hip arthroplasty",
+        "search_intervention": "therapeutic exercise"
+       },
+       "candidate_condition": "total hip arthroplasty",
+       "candidate_intervention": "(therapeutic exercise)",
+       "parameters": {
+        "max_results": 10,
+        "icd10_code": null,
+        "restrict_to_rehab": false,
+        "allow_widening": false
+       },
+       "outcome": "completed",
+       "http_requests": [
+        {
+         "request_id": "2541ddab0bb04de2bc9ab8359490b7cd",
+         "endpoint": "esearch.fcgi",
+         "attempt": 1,
+         "outcome": "completed",
+         "http_status": 200,
+         "duration_ms": 317.523
+        },
+        {
+         "request_id": "f3ad25910e8a4064953f0b4998b4f27d",
+         "endpoint": "esummary.fcgi",
+         "attempt": 1,
+         "outcome": "completed",
+         "http_status": 200,
+         "duration_ms": 202.998
+        },
+        {
+         "request_id": "8ac62948bf724446a0a7ce07beee97cc",
+         "endpoint": "efetch.fcgi",
+         "attempt": 1,
+         "outcome": "completed",
+         "http_status": 200,
+         "duration_ms": 600.728
+        }
+       ],
+       "duration_ms": 1137.981
+      },
+      {
+       "query": {
+        "condition": "Total hip arthroplasty",
+        "domain": "exercise safety",
+        "icd10_code": null,
+        "max_results": 10,
+        "drugs": [],
+        "query_id": "q1_exercise_safety_total_hip_replacement",
+        "intervention": "Therapeutic exercise",
+        "population": "Adults five weeks after total hip arthroplasty",
+        "rehabilitation_phase": "Early postoperative rehabilitation",
+        "status": "REQUIRED",
+        "reason": "The record documents right total hip replacement five weeks ago, hip flexion of 90 degrees, stair pain rated 4/10, walking with a rollator, and a goal of walking without an aid. Evidence is needed for precautions, pain limits, warning signs, and criteria for stopping or holding exercise in this postoperative context.",
+        "origin_ids": [
+         "case_history"
+        ],
+        "search_condition": "total hip arthroplasty",
+        "search_intervention": "therapeutic exercise"
+       },
+       "query_id": "q1_exercise_safety_total_hip_replacement",
+       "kind": "pubmed_search",
+       "memo_hit": false,
+       "physical_request": false,
+       "candidate_condition": "total hip arthroplasty",
+       "candidate_intervention": "(therapeutic exercise)",
+       "query_form": "assessor_search_terms",
+       "audit": {
+        "condition": "total hip arthroplasty",
+        "intervention": "(therapeutic exercise)",
+        "full_query_string": "(total hip arthroplasty) AND ((therapeutic exercise)) AND (systematic review[pt] OR randomized controlled trial[pt] OR meta-analysis[pt] OR practice guideline[pt] OR guideline[pt]) AND humans[MeSH] AND 2016:2026[dp]",
+        "pmids_returned": [
+         "32643252",
+         "35302954",
+         "33635329",
+         "37052919",
+         "33715964",
+         "39476341",
+         "38736563",
+         "37248880",
+         "29861260",
+         "27126617"
+        ],
+        "pmids_retracted_filtered": [],
+        "pmids_decayed": [],
+        "pmids_final": [
+         "32643252",
+         "35302954",
+         "33635329",
+         "37052919",
+         "33715964",
+         "39476341",
+         "38736563",
+         "37248880",
+         "29861260",
+         "27126617"
+        ],
+        "pmids_suppressed": [],
+        "pmids_population_filtered": [],
+        "population_mesh_applied": "",
+        "evidence_grade": {
+         "level": "A",
+         "confidence": "Strong",
+         "sr_count": 5,
+         "rct_count": 5,
+         "meta_analysis_count": 3,
+         "guideline_count": 1,
+         "unknown_type_count": 0,
+         "decayed_count": 0,
+         "suppressed_count": 0,
+         "grading_method": "pubtype_metadata"
+        },
+        "widening_applied": false,
+        "widening_reason": "",
+        "ncbi_query_translation": "(\"arthroplasty, replacement, hip\"[MeSH Terms] OR (\"arthroplasty\"[All Fields] AND \"replacement\"[All Fields] AND \"hip\"[All Fields]) OR \"hip replacement arthroplasty\"[All Fields] OR (\"total\"[All Fields] AND \"hip\"[All Fields] AND \"arthroplasty\"[All Fields]) OR \"total hip arthroplasty\"[All Fields]) AND (\"exercise therapy\"[MeSH Terms] OR (\"exercise\"[All Fields] AND \"therapy\"[All Fields]) OR \"exercise therapy\"[All Fields] OR (\"therapeutic\"[All Fields] AND \"exercise\"[All Fields]) OR \"therapeutic exercise\"[All Fields]) AND (\"systematic review\"[Publication Type] OR \"randomized controlled trial\"[Publication Type] OR \"meta-analysis\"[Publication Type] OR \"practice guideline\"[Publication Type] OR \"guideline\"[Publication Type]) AND \"humans\"[MeSH Terms] AND 2016/01/01:2026/12/31[Date - Publication]",
+        "ncbi_warnings": {},
+        "pmids_abstract_truncated": [],
+        "search_duration_ms": 1137.7,
+        "source": "pubmed_live",
+        "mesh_query_used": false,
+        "mesh_icd10_code": "",
+        "mesh_term_matched": "",
+        "service_version": "3.0.0"
+       }
+      },
+      {
+       "query": {
+        "condition": "Total hip arthroplasty",
+        "domain": "exercise safety",
+        "icd10_code": null,
+        "max_results": 10,
+        "drugs": [],
+        "query_id": "q1_exercise_safety_total_hip_replacement",
+        "intervention": "Therapeutic exercise",
+        "population": "Adults five weeks after total hip arthroplasty",
+        "rehabilitation_phase": "Early postoperative rehabilitation",
+        "status": "REQUIRED",
+        "reason": "The record documents right total hip replacement five weeks ago, hip flexion of 90 degrees, stair pain rated 4/10, walking with a rollator, and a goal of walking without an aid. Evidence is needed for precautions, pain limits, warning signs, and criteria for stopping or holding exercise in this postoperative context.",
+        "origin_ids": [
+         "case_history"
+        ],
+        "search_condition": "total hip arthroplasty",
+        "search_intervention": "therapeutic exercise"
+       },
+       "query_id": "q1_exercise_safety_total_hip_replacement",
+       "kind": "retraction_check",
+       "status": "not_listed_locally",
+       "pmids_excluded": [],
+       "checked_local_log": true
+      },
+      {
+       "query": {
+        "condition": "Total hip arthroplasty",
+        "domain": "exercise safety",
+        "icd10_code": null,
+        "max_results": 10,
+        "drugs": [],
+        "query_id": "q1_exercise_safety_total_hip_replacement",
+        "intervention": "Therapeutic exercise",
+        "population": "Adults five weeks after total hip arthroplasty",
+        "rehabilitation_phase": "Early postoperative rehabilitation",
+        "status": "REQUIRED",
+        "reason": "The record documents right total hip replacement five weeks ago, hip flexion of 90 degrees, stair pain rated 4/10, walking with a rollator, and a goal of walking without an aid. Evidence is needed for precautions, pain limits, warning signs, and criteria for stopping or holding exercise in this postoperative context.",
+        "origin_ids": [
+         "case_history"
+        ],
+        "search_condition": "total hip arthroplasty",
+        "search_intervention": "therapeutic exercise"
+       },
+       "query_id": "q1_exercise_safety_total_hip_replacement",
+       "kind": "retrieval_summary",
+       "outcome": "returned",
+       "memo_hit": false,
+       "duration_ms": 1157.304,
+       "pmids": [
+        "32643252",
+        "35302954",
+        "33635329",
+        "37052919",
+        "33715964",
+        "39476341",
+        "38736563",
+        "37248880",
+        "29861260",
+        "27126617"
+       ],
+       "evidence_source": "pubmed",
+       "forms_searched": [
+        {
+         "query_form": "assessor_search_terms",
+         "source": "pubmed_live",
+         "ncbi_returned": 10,
+         "service_kept": 10,
+         "service_dropped": {}
+        }
+       ],
+       "retrieved_count": 10,
+       "kept_count": 10,
+       "dropped_count": 0,
+       "dropped_by_reason": {},
+       "empty_reason": ""
+      }
+     ],
+     "evidence_need_routing": [
+      {
+       "query_id": "q1_exercise_safety_total_hip_replacement",
+       "declared_state": "CLINICAL_EVIDENCE_GAP",
+       "external_search": true,
+       "required": true,
+       "reason": "The record documents right total hip replacement five weeks ago, hip flexion of 90 degrees, stair pain rated 4/10, walking with a rollator, and a goal of walking without an aid. Evidence is needed for precautions, pain limits, warning signs, and criteria for stopping or holding exercise in this postoperative context.",
+       "origin_ids": [
+        "case_history"
+       ]
+      }
+     ],
+     "evidence_ncbi_http_requests": 3,
+     "evidence_ncbi_http_retries": 0,
+     "evidence_ncbi_http_429s": 0,
+     "evidence_ncbi_http_accounting_complete": true,
+     "evidence_ncbi_http_accounting_scope": "recorded_retrieval_audit_including_checkpoints",
+     "registry_offered": 40,
+     "registry_targeting": {
+      "specialties": [
+       "msk",
+       "geriatric"
+      ],
+      "condition_keywords": [
+       "total_hip_arthroplasty",
+       "tha_phase2",
+       "joint_replacement",
+       "stair_difficulty"
+      ],
+      "body_regions": [
+       "HIP",
+       "GAIT",
+       "FUNCTIONAL",
+       "ADL",
+       "LOWER_EXTREMITY"
+      ],
+      "functional_targets": [
+       "Stair Training (THA Functional)",
+       "Stair Training (TKA Functional)",
+       "Yoga for Arthritis",
+       "Yoga-Based Therapy (MSK)"
+      ],
+      "functional_target_observations": {
+       "state": "observed",
+       "scope": "active_registry_task_phrase_snapshot",
+       "clinical_fit_assessed": false,
+       "targets": [
+        {
+         "input_index": 0,
+         "status": "unmatched",
+         "canonical_names": [],
+         "matching_candidate_count": 0,
+         "offered_ids": []
+        },
+        {
+         "input_index": 1,
+         "status": "unmatched",
+         "canonical_names": [],
+         "matching_candidate_count": 0,
+         "offered_ids": []
+        },
+        {
+         "input_index": 2,
+         "status": "offered",
+         "canonical_names": [
+          "Stair Training (THA Functional)",
+          "Stair Training (TKA Functional)"
+         ],
+         "matching_candidate_count": 2,
+         "offered_ids": [
+          "HIP_THA_STAIR_TRAIN_001",
+          "KNEE_TKA_STAIR_TRAIN_001"
+         ]
+        },
+        {
+         "input_index": 3,
+         "status": "offered",
+         "canonical_names": [
+          "Yoga for Arthritis",
+          "Yoga-Based Therapy (MSK)"
+         ],
+         "matching_candidate_count": 2,
+         "offered_ids": [
+          "OA_YOGA_001",
+          "OA_YOGA_MSK_001"
+         ]
+        }
+       ],
+       "diagnostic_scope": "expanded_condition_keywords_in_request_order",
+       "diagnostic_targets": [
+        {
+         "input_index": 0,
+         "status": "offered",
+         "canonical_names": [],
+         "matching_candidate_count": 12,
+         "offered_ids": [
+          "HIP_ABD_SIDELYING_001",
+          "HIP_BRIDGE_001",
+          "HIP_CLAMSHELL_001",
+          "HIP_STANDING_ABD_001",
+          "HIP_STANDING_EXT_001",
+          "HIP_FLEXOR_STRETCH_001",
+          "TKA_GAIT_TRAINING_001",
+          "TKA_GLUT_SET_001",
+          "TKA_ANKLE_PUMP_001",
+          "TKA_SIT_TO_STAND_001",
+          "HIP_AQUATIC_001",
+          "ACL_SLR_ABD_001"
+         ]
+        },
+        {
+         "input_index": 1,
+         "status": "offered",
+         "canonical_names": [],
+         "matching_candidate_count": 8,
+         "offered_ids": [
+          "HIP_THA_STAIR_TRAIN_001",
+          "HIP_THA_SLR_001",
+          "HIP_THA_STANDING_ABD_001",
+          "HIP_THA_GLUT_SET_001",
+          "HIP_THA_PRONE_EXT_001",
+          "HIP_THA_ANKLE_PUMP_001",
+          "HIP_THA_GAIT_TRAIN_001",
+          "HIP_THA_HEEL_SLIDE_001"
+         ]
+        },
+        {
+         "input_index": 2,
+         "status": "offered",
+         "canonical_names": [],
+         "matching_candidate_count": 3,
+         "offered_ids": [
+          "HIP_THA_STAIR_TRAIN_001",
+          "HIP_THA_SLR_001",
+          "HIP_THA_STANDING_ABD_001"
+         ]
+        },
+        {
+         "input_index": 3,
+         "status": "offered",
+         "canonical_names": [],
+         "matching_candidate_count": 21,
+         "offered_ids": [
+          "ARTHR_BAL_RETRAIN_001",
+          "ARTHR_TRANSFER_001",
+          "MSKV3_033",
+          "OA_SWIM_001",
+          "MSK_SUSP_SQUAT_001",
+          "OA_CYCLING_001",
+          "OA_ELLIPTICAL_001",
+          "FX_GAIT_RETRAIN_001",
+          "MSK_ISOKINETIC_001",
+          "OA_STEP_CIRCUIT_001",
+          "MSK_BFR_001",
+          "MSK_COCONTRACT_001",
+          "MSK_END_RANGE_001",
+          "MSK_NMR_001",
+          "MSK_CAPSULAR_STRETCH_001",
+          "MSK_PROG_CIRCUIT_001"
+         ]
+        },
+        {
+         "input_index": 4,
+         "status": "offered",
+         "canonical_names": [],
+         "matching_candidate_count": 1,
+         "offered_ids": [
+          "GER_FALL_STAIR_TRAIN_001"
+         ]
+        }
+       ]
+      }
+     },
+     "registry_pool_ids": [
+      "HIP_ABD_SIDELYING_001",
+      "HIP_THA_STAIR_TRAIN_001",
+      "OA_YOGA_001",
+      "ARTHR_BAL_RETRAIN_001",
+      "GER_FALL_STAIR_TRAIN_001",
+      "HIP_BRIDGE_001",
+      "HIP_THA_SLR_001",
+      "KNEE_TKA_STAIR_TRAIN_001",
+      "HIP_THA_STANDING_ABD_001",
+      "OA_YOGA_MSK_001",
+      "ARTHR_TRANSFER_001",
+      "HIP_CLAMSHELL_001",
+      "HIP_THA_GLUT_SET_001",
+      "MSKV3_033",
+      "HIP_STANDING_ABD_001",
+      "HIP_THA_PRONE_EXT_001",
+      "OA_SWIM_001",
+      "HIP_STANDING_EXT_001",
+      "HIP_THA_ANKLE_PUMP_001",
+      "MSK_SUSP_SQUAT_001",
+      "HIP_FLEXOR_STRETCH_001",
+      "HIP_THA_GAIT_TRAIN_001",
+      "OA_CYCLING_001",
+      "TKA_GAIT_TRAINING_001",
+      "HIP_THA_HEEL_SLIDE_001",
+      "OA_ELLIPTICAL_001",
+      "TKA_GLUT_SET_001",
+      "FX_GAIT_RETRAIN_001",
+      "TKA_ANKLE_PUMP_001",
+      "MSK_ISOKINETIC_001",
+      "TKA_SIT_TO_STAND_001",
+      "OA_STEP_CIRCUIT_001",
+      "HIP_AQUATIC_001",
+      "MSK_BFR_001",
+      "ACL_SLR_ABD_001",
+      "MSK_COCONTRACT_001",
+      "MSK_END_RANGE_001",
+      "MSK_NMR_001",
+      "MSK_CAPSULAR_STRETCH_001",
+      "MSK_PROG_CIRCUIT_001"
+     ],
+     "privacy_quarantined": [],
+     "model_authored_exercises": [],
+     "withheld_paths": [],
+     "repaired_paths": [],
+     "repair_used": false,
+     "gates": [
+      {
+       "gate": "repair",
+       "decision": "skipped",
+       "reason": "1 claim(s) cannot be repaired (['plan_metadata.total_duration_weeks']); withheld",
+       "repairable": [],
+       "unrepairable": [
+        "plan_metadata.total_duration_weeks"
+       ],
+       "folded_sentences": []
+      },
+      {
+       "gate": "content_authority",
+       "decision": "applied",
+       "withheld_content_paths": [],
+       "withheld_statement_paths": []
+      }
+     ],
+     "finding_kinds": {
+      "timeline_awaiting_doctor": 1
+     },
+     "segment_seconds": {
+      "registry_retrieval": 0.073,
+      "evidence_retrieval": 1.201,
+      "llm:verify_complete_artifact": 24.641,
+      "deterministic_kernel": 0.022,
+      "llm:assess_patient_context": 9.657,
+      "llm:author_grounded_rehabilitation_plan": 28.654,
+      "unattributed": 0.462
+     },
+     "wall_seconds": 64.71,
+     "context_trim": {
+      "evidence_sent": 8,
+      "evidence_sent_uncited_safety": 7,
+      "evidence_withheld_uncited": 2,
+      "registry_sent": 3,
+      "registry_withheld_unused": 37
+     },
+     "registry_names_rebound": [
+      {
+       "exercise_id": "HIP_THA_GAIT_TRAIN_001",
+       "was": "Gait Training (THA Progressive)",
+       "now": "Walking Practice After Total Hip Replacement"
+      },
+      {
+       "exercise_id": "HIP_THA_STAIR_TRAIN_001",
+       "was": "Stair Training (THA Functional)",
+       "now": "Practising Stairs After Total Hip Replacement"
+      },
+      {
+       "exercise_id": "HIP_THA_GLUT_SET_001",
+       "was": "Gluteal Set (THA Phase 1)",
+       "now": "Tightening the Buttock Muscles Without Moving the Hip After Total Hip Replacement"
+      }
+     ],
+     "disclosed_absences": [
+      "The exact surgery date is not stated in the case.",
+      "The surgical approach and any current postoperative hip precautions or weight-bearing restrictions are not stated in the case.",
+      "Current wound status and symptoms suggesting infection or another postoperative complication are not stated in the case.",
+      "Current pain medicine and its dose and schedule, if used, are not stated in the case.",
+      "The metformin dose and schedule are not stated in the case.",
+      "Allergies and intolerances are not stated in the case.",
+      "Current diabetes control and relevant glucose-monitoring information are not stated in the case.",
+      "Falls history and current balance status are not stated in the case.",
+      "Whether stair mobility is independent, and the assistance or supervision required, are not stated in the case.",
+      "Whether the 150 m walk was independent, supervised or physically assisted is not stated in the case.",
+      "Current clinician or surgeon rehabilitation restrictions and follow-up status are not stated in the case."
+     ],
+     "disclosure_provenance": [
+      {
+       "disclosure_id": "absence_34cdc73384a941fad5447ca3d8ca9134_0",
+       "source_kind": "assessment_missing_fact",
+       "source_text": "Exact surgery date is not stated in the case.",
+       "text": "The exact surgery date is not stated in the case.",
+       "verification": "verified"
+      },
+      {
+       "disclosure_id": "absence_34cdc73384a941fad5447ca3d8ca9134_1",
+       "source_kind": "assessment_missing_fact",
+       "source_text": "Surgical approach and any current postoperative hip precautions or weight-bearing restrictions is not stated in the case.",
+       "text": "The surgical approach and any current postoperative hip precautions or weight-bearing restrictions are not stated in the case.",
+       "verification": "verified"
+      },
+      {
+       "disclosure_id": "absence_34cdc73384a941fad5447ca3d8ca9134_2",
+       "source_kind": "assessment_missing_fact",
+       "source_text": "Current wound status and symptoms suggesting infection or other postoperative complication is not stated in the case.",
+       "text": "Current wound status and symptoms suggesting infection or another postoperative complication are not stated in the case.",
+       "verification": "verified"
+      },
+      {
+       "disclosure_id": "absence_34cdc73384a941fad5447ca3d8ca9134_3",
+       "source_kind": "assessment_missing_fact",
+       "source_text": "Current pain medication and its dose/schedule, if used is not stated in the case.",
+       "text": "Current pain medicine and its dose and schedule, if used, are not stated in the case.",
+       "verification": "verified"
+      },
+      {
+       "disclosure_id": "absence_34cdc73384a941fad5447ca3d8ca9134_4",
+       "source_kind": "assessment_missing_fact",
+       "source_text": "Metformin dose and schedule is not stated in the case.",
+       "text": "The metformin dose and schedule are not stated in the case.",
+       "verification": "verified"
+      },
+      {
+       "disclosure_id": "absence_34cdc73384a941fad5447ca3d8ca9134_5",
+       "source_kind": "assessment_missing_fact",
+       "source_text": "Allergies and intolerances is not stated in the case.",
+       "text": "Allergies and intolerances are not stated in the case.",
+       "verification": "verified"
+      },
+      {
+       "disclosure_id": "absence_34cdc73384a941fad5447ca3d8ca9134_6",
+       "source_kind": "assessment_missing_fact",
+       "source_text": "Current diabetes control and relevant glucose-monitoring information is not stated in the case.",
+       "text": "Current diabetes control and relevant glucose-monitoring information are not stated in the case.",
+       "verification": "verified"
+      },
+      {
+       "disclosure_id": "absence_34cdc73384a941fad5447ca3d8ca9134_7",
+       "source_kind": "assessment_missing_fact",
+       "source_text": "Falls history and current balance status is not stated in the case.",
+       "text": "Falls history and current balance status are not stated in the case.",
+       "verification": "verified"
+      },
+      {
+       "disclosure_id": "absence_34cdc73384a941fad5447ca3d8ca9134_8",
+       "source_kind": "assessment_missing_fact",
+       "source_text": "Whether stair mobility is independent and the assistance or supervision required is not stated in the case.",
+       "text": "Whether stair mobility is independent, and the assistance or supervision required, are not stated in the case.",
+       "verification": "verified"
+      },
+      {
+       "disclosure_id": "absence_34cdc73384a941fad5447ca3d8ca9134_9",
+       "source_kind": "assessment_missing_fact",
+       "source_text": "Whether the 150 m walk was independent, supervised or physically assisted is not stated in the case.",
+       "text": "Whether the 150 m walk was independent, supervised or physically assisted is not stated in the case.",
+       "verification": "verified"
+      },
+      {
+       "disclosure_id": "absence_34cdc73384a941fad5447ca3d8ca9134_10",
+       "source_kind": "assessment_missing_fact",
+       "source_text": "Current clinician or surgeon rehabilitation restrictions and follow-up status is not stated in the case.",
+       "text": "Current clinician or surgeon rehabilitation restrictions and follow-up status are not stated in the case.",
+       "verification": "verified"
+      },
+      {
+       "disclosure_id": "absence_34cdc73384a941fad5447ca3d8ca9134_11",
+       "source_kind": "assessment_safety_review",
+       "source_path": "reason",
+       "source_text": "No current unresolved acute condition is described in case_history. Postoperative precautions, wound status, allergies, and some medication and functional details remain unknown, but the available record supports conservative planning while these uncertainties are disclosed for clinician review.",
+       "text": "No current unresolved acute condition is described in the case history. Postoperative precautions, wound status, allergies, and some medication and functional details remain unknown, but the available record supports conservative planning while these uncertainties are disclosed for clinician review.",
+       "verification": "verified"
+      }
+     ],
+     "availability_notices": [],
+     "source_preparation_notices": [],
+     "source_preparation_attested_lines": 0,
+     "media_bindings": [
+      {
+       "claim_path": "phases.0.exercises.0",
+       "registry_id": "HIP_THA_GAIT_TRAIN_001",
+       "registry_version": 4,
+       "registry_content_sha256": "36565f536bcfa43fa6c18a60fb50226beb3e769c7a2c64a8a761b2d15daee759",
+       "media_state": "DOCTOR_MAY_ADD",
+       "video": null,
+       "reason": "registry video state 'verified'",
+       "preview_candidate_url": "https://staging.uzcure.com/media/exercise-videos/0144_HIP_THA_GAIT_TRAIN_001/0144_HIP_THA_GAIT_TRAIN_001.mp4",
+       "reason_code": "REGISTRY_MEDIA_CONTENT_REVIEW_REQUIRED"
+      },
+      {
+       "claim_path": "phases.0.exercises.1",
+       "registry_id": "HIP_THA_STAIR_TRAIN_001",
+       "registry_version": 4,
+       "registry_content_sha256": "24fba4840ec63b66fb7e05c425aa5fb562eb2aa369ffaba7e36a36b64e6f9bba",
+       "media_state": "DOCTOR_MAY_ADD",
+       "video": null,
+       "reason": "registry video state 'verified'",
+       "preview_candidate_url": "https://staging.uzcure.com/media/exercise-videos/0149_HIP_THA_STAIR_TRAIN_001/0149_HIP_THA_STAIR_TRAIN_001.mp4",
+       "reason_code": "REGISTRY_MEDIA_CONTENT_REVIEW_REQUIRED"
+      },
+      {
+       "claim_path": "phases.0.exercises.2",
+       "registry_id": "HIP_THA_GLUT_SET_001",
+       "registry_version": 4,
+       "registry_content_sha256": "02a9b96a3949e338c392b9122c810539669b2241f62d492decfcddc3235cd8e4",
+       "media_state": "DOCTOR_MAY_ADD",
+       "video": null,
+       "reason": "registry video state 'verified'",
+       "preview_candidate_url": "https://staging.uzcure.com/media/exercise-videos/0145_HIP_THA_GLUT_SET_001/0145_HIP_THA_GLUT_SET_001.mp4",
+       "reason_code": "REGISTRY_MEDIA_CONTENT_REVIEW_REQUIRED"
+      }
+     ],
+     "artifact_signature": "5ccc4a432bfdc5fa4518f0460336078c642f353e97276ca09f352b2d7e6aa6a3",
+     "policy_version": "uzcure-rehab-policy/2026-10-03-minimum-evidence-staging-draft",
+     "policy_hash": "9a6f509c9b1e6494318eef8beaee90c8e092510b939817497bd05e1fbbcd22c3",
+     "progress_phases": [
+      {
+       "id": "assess_patient_context",
+       "index": 0,
+       "label_key": "generation.phase.assess_patient_context",
+       "label_default": "assess patient context",
+       "state": "done",
+       "physical_calls": 1,
+       "replayed_calls": 0
+      },
+      {
+       "id": "author_grounded_rehabilitation_plan",
+       "index": 1,
+       "label_key": "generation.phase.author_grounded_rehabilitation_plan",
+       "label_default": "author grounded rehabilitation plan",
+       "state": "done",
+       "physical_calls": 1,
+       "replayed_calls": 0
+      },
+      {
+       "id": "verify_complete_artifact",
+       "index": 2,
+       "label_key": "generation.phase.verify_complete_artifact",
+       "label_default": "verify complete artifact",
+       "state": "done",
+       "physical_calls": 1,
+       "replayed_calls": 0
+      }
+     ],
+     "clinical_gap_disclosures": []
+    },
+    "evidence_ledger_id": null,
+    "exercise_provenance": [
+     {
+      "phase_number": 1,
+      "index": 0,
+      "name": "Walking Practice After Total Hip Replacement",
+      "exercise_id": "HIP_THA_GAIT_TRAIN_001",
+      "origin": "registry",
+      "ai_suggested": false,
+      "registry_gap_reason": null,
+      "evidence_pmids": [],
+      "evidence_source": "AAOS THA 2021, Cochrane 2020",
+      "evidence_level": "A"
+     },
+     {
+      "phase_number": 1,
+      "index": 1,
+      "name": "Practising Stairs After Total Hip Replacement",
+      "exercise_id": "HIP_THA_STAIR_TRAIN_001",
+      "origin": "registry",
+      "ai_suggested": false,
+      "registry_gap_reason": null,
+      "evidence_pmids": [],
+      "evidence_source": "AAOS THA 2021",
+      "evidence_level": "A"
+     },
+     {
+      "phase_number": 1,
+      "index": 2,
+      "name": "Tightening the Buttock Muscles Without Moving the Hip After Total Hip Replacement",
+      "exercise_id": "HIP_THA_GLUT_SET_001",
+      "origin": "registry",
+      "ai_suggested": false,
+      "registry_gap_reason": null,
+      "evidence_pmids": [],
+      "evidence_source": "AAOS THA 2021",
+      "evidence_level": "B"
+     }
+    ],
+    "language": {
+     "requested": "en",
+     "source": "request",
+     "resolved": "en",
+     "stamped": "en",
+     "expected_script": "latin",
+     "observed_script": "latin",
+     "foreign_prose_words": [],
+     "mixed_script_words": [],
+     "field_script_mismatches": [],
+     "field_language_mismatches": [],
+     "consistent": true,
+     "mismatches": []
+    },
+    "artifact": {
+     "timeline": {
+      "claim_path": "plan_metadata.total_duration_weeks",
+      "paths": [
+       "plan_metadata.total_duration_weeks",
+       "plan_metadata.total_duration_days",
+       "phases.0.duration",
+       "phases.0.duration_days"
+      ],
+      "derived": {
+       "phases.0.duration_days": "server:single-phase-days-from-total",
+       "plan_metadata.total_duration_days": "server:total-days-from-weeks"
+      },
+      "problems": [],
+      "reasons": {
+       "plan_metadata.total_duration_weeks": "admission:AUTHOR_WITHHELD"
+      },
+      "state": "AWAITING_DOCTOR"
+     },
+     "exercise_drafts": {},
+     "safety_awaiting_doctor": {},
+     "disclosure_provenance": [
+      {
+       "disclosure_id": "absence_34cdc73384a941fad5447ca3d8ca9134_0",
+       "source_kind": "assessment_missing_fact",
+       "source_text": "Exact surgery date is not stated in the case.",
+       "text": "The exact surgery date is not stated in the case.",
+       "verification": "verified"
+      },
+      {
+       "disclosure_id": "absence_34cdc73384a941fad5447ca3d8ca9134_1",
+       "source_kind": "assessment_missing_fact",
+       "source_text": "Surgical approach and any current postoperative hip precautions or weight-bearing restrictions is not stated in the case.",
+       "text": "The surgical approach and any current postoperative hip precautions or weight-bearing restrictions are not stated in the case.",
+       "verification": "verified"
+      },
+      {
+       "disclosure_id": "absence_34cdc73384a941fad5447ca3d8ca9134_2",
+       "source_kind": "assessment_missing_fact",
+       "source_text": "Current wound status and symptoms suggesting infection or other postoperative complication is not stated in the case.",
+       "text": "Current wound status and symptoms suggesting infection or another postoperative complication are not stated in the case.",
+       "verification": "verified"
+      },
+      {
+       "disclosure_id": "absence_34cdc73384a941fad5447ca3d8ca9134_3",
+       "source_kind": "assessment_missing_fact",
+       "source_text": "Current pain medication and its dose/schedule, if used is not stated in the case.",
+       "text": "Current pain medicine and its dose and schedule, if used, are not stated in the case.",
+       "verification": "verified"
+      },
+      {
+       "disclosure_id": "absence_34cdc73384a941fad5447ca3d8ca9134_4",
+       "source_kind": "assessment_missing_fact",
+       "source_text": "Metformin dose and schedule is not stated in the case.",
+       "text": "The metformin dose and schedule are not stated in the case.",
+       "verification": "verified"
+      },
+      {
+       "disclosure_id": "absence_34cdc73384a941fad5447ca3d8ca9134_5",
+       "source_kind": "assessment_missing_fact",
+       "source_text": "Allergies and intolerances is not stated in the case.",
+       "text": "Allergies and intolerances are not stated in the case.",
+       "verification": "verified"
+      },
+      {
+       "disclosure_id": "absence_34cdc73384a941fad5447ca3d8ca9134_6",
+       "source_kind": "assessment_missing_fact",
+       "source_text": "Current diabetes control and relevant glucose-monitoring information is not stated in the case.",
+       "text": "Current diabetes control and relevant glucose-monitoring information are not stated in the case.",
+       "verification": "verified"
+      },
+      {
+       "disclosure_id": "absence_34cdc73384a941fad5447ca3d8ca9134_7",
+       "source_kind": "assessment_missing_fact",
+       "source_text": "Falls history and current balance status is not stated in the case.",
+       "text": "Falls history and current balance status are not stated in the case.",
+       "verification": "verified"
+      },
+      {
+       "disclosure_id": "absence_34cdc73384a941fad5447ca3d8ca9134_8",
+       "source_kind": "assessment_missing_fact",
+       "source_text": "Whether stair mobility is independent and the assistance or supervision required is not stated in the case.",
+       "text": "Whether stair mobility is independent, and the assistance or supervision required, are not stated in the case.",
+       "verification": "verified"
+      },
+      {
+       "disclosure_id": "absence_34cdc73384a941fad5447ca3d8ca9134_9",
+       "source_kind": "assessment_missing_fact",
+       "source_text": "Whether the 150 m walk was independent, supervised or physically assisted is not stated in the case.",
+       "text": "Whether the 150 m walk was independent, supervised or physically assisted is not stated in the case.",
+       "verification": "verified"
+      },
+      {
+       "disclosure_id": "absence_34cdc73384a941fad5447ca3d8ca9134_10",
+       "source_kind": "assessment_missing_fact",
+       "source_text": "Current clinician or surgeon rehabilitation restrictions and follow-up status is not stated in the case.",
+       "text": "Current clinician or surgeon rehabilitation restrictions and follow-up status are not stated in the case.",
+       "verification": "verified"
+      },
+      {
+       "disclosure_id": "absence_34cdc73384a941fad5447ca3d8ca9134_11",
+       "source_kind": "assessment_safety_review",
+       "source_path": "reason",
+       "source_text": "No current unresolved acute condition is described in case_history. Postoperative precautions, wound status, allergies, and some medication and functional details remain unknown, but the available record supports conservative planning while these uncertainties are disclosed for clinician review.",
+       "text": "No current unresolved acute condition is described in the case history. Postoperative precautions, wound status, allergies, and some medication and functional details remain unknown, but the available record supports conservative planning while these uncertainties are disclosed for clinician review.",
+       "verification": "verified"
+      }
+     ],
+     "safety_review": {
+      "state": "NORMAL",
+      "activation_review_required": false,
+      "current_acute_status": "NONE",
+      "integrity_codes": [],
+      "gate_disposition": "PROCEED",
+      "proposed_disposition": "PROCEED",
+      "reason": "No current unresolved acute condition is described in the case history. Postoperative precautions, wound status, allergies, and some medication and functional details remain unknown, but the available record supports conservative planning while these uncertainties are disclosed for clinician review.",
+      "concerns": [],
+      "blocking_missing_facts": [],
+      "contradictions": [],
+      "script_converted": false,
+      "localization": {
+       "target_language": "en",
+       "verification": "verified",
+       "unverified_paths": []
+      }
+     },
+     "doctor_review_proposals": {},
+     "requires_verification_findings_review": false
+    }
+   }
+  },
+  "error_code": null,
+  "failure_class": null,
+  "outcome_kind": null,
+  "retryable": null,
+  "server_time": "2026-10-04T12:16:29.437851+00:00",
+  "error_detail": null,
+  "error_message": null,
+  "self_report": null,
+  "created_at": "2026-10-04T12:15:24.358606+00:00",
+  "started_at": "2026-10-04T12:15:24.629900+00:00",
+  "completed_at": "2026-10-04T12:16:29.437851+00:00"
+ },
+ "patient_preview": {
+  "phase": {
+   "phase_number": 1,
+   "phase_name": "Conditional postoperative mobility and functional practice",
+   "is_current": true,
+   "expected_duration_days": 21,
+   "goal": "Practise walking with the prescribed aid and safe stair use while working toward the patient's stated walking goal. Advancement depends on reassessment, not the end of this proposed review period.",
+   "entry_criteria": "Begin only after the doctor confirms current weight-bearing and hip precautions, checks postoperative and wound status, and establishes the assistance needed for walking and stairs.",
+   "exit_criteria": "Reassess walking distance, aid and assistance used, stair performance, and pain during and after activity before increasing task difficulty. Do not remove the aid solely because a scheduled week has passed.",
+   "regression_criteria": "Hold or reduce practice if walking or stair performance becomes less safe, pain increases with practice, or a newly identified postoperative restriction conflicts with the task; seek clinical review before resuming progression."
+  },
+  "later_phases": 0,
+  "exercises": [
+   {
+    "phase_number": 1,
+    "exercise_name": "Walking Practice After Total Hip Replacement",
+    "video_source": null,
+    "exercise_id": "HIP_THA_GAIT_TRAIN_001",
+    "sets": null,
+    "reps": null,
+    "duration_minutes": 10,
+    "hold_seconds": null,
+    "stop_if_pain_exceeds": null,
+    "frequency": "3 times daily, subject to clinical clearance",
+    "days_per_week": 7,
+    "precautions": "Use the prescribed aid and stay within the loading and hip restrictions confirmed by your surgical team. Stop if you cannot walk safely or develop concerning new symptoms, and contact your care team.",
+    "contraindications": "Do not undertake weight-bearing walking if the surgical team currently prohibits it.",
+    "exercise_description": "Walk with assistive device per surgeon orders. Progress: walker -> cane -> independent. Focus on normal gait pattern.",
+    "evidence_source": "AAOS THA 2021, Cochrane 2020",
+    "evidence_level": "A",
+    "video_url": null,
+    "thumbnail_url": null,
+    "sort_order": 100
+   },
+   {
+    "phase_number": 1,
+    "exercise_name": "Practising Stairs After Total Hip Replacement",
+    "video_source": null,
+    "exercise_id": "HIP_THA_STAIR_TRAIN_001",
+    "sets": 2,
+    "reps": 5,
+    "duration_minutes": null,
+    "hold_seconds": null,
+    "stop_if_pain_exceeds": null,
+    "frequency": "Daily, subject to assessment and clearance",
+    "days_per_week": 7,
+    "precautions": "Use a handrail. Do not practise alone until your care team has assessed whether you need assistance; stop if you cannot negotiate the steps safely.",
+    "contraindications": "Do not practise stairs if confirmed weight-bearing restrictions or an unsafe stair assessment preclude them.",
+    "exercise_description": "Up: good leg first. Down: surgical leg first. Always use handrail. Progress to reciprocal.",
+    "evidence_source": "AAOS THA 2021",
+    "evidence_level": "A",
+    "video_url": null,
+    "thumbnail_url": null,
+    "sort_order": 101
+   },
+   {
+    "phase_number": 1,
+    "exercise_name": "Tightening the Buttock Muscles Without Moving the Hip After Total Hip Replacement",
+    "video_source": null,
+    "exercise_id": "HIP_THA_GLUT_SET_001",
+    "sets": 3,
+    "reps": 10,
+    "duration_minutes": null,
+    "hold_seconds": 5,
+    "stop_if_pain_exceeds": null,
+    "frequency": "3 times daily, if permitted after review",
+    "days_per_week": 7,
+    "precautions": "Keep the contraction gentle and do not force hip movement. Stop if it causes concerning new discomfort.",
+    "contraindications": "Do not perform if the treating clinician identifies a restriction that prohibits it.",
+    "exercise_description": "Squeeze buttocks together. Hold 5s. Relax. No hip movement needed.",
+    "evidence_source": "AAOS THA 2021",
+    "evidence_level": "B",
+    "video_url": null,
+    "thumbnail_url": null,
+    "sort_order": 102
+   }
+  ],
+  "short_term_goals": [
+   "Practise walking with the prescribed aid and safe stair use while working toward the patient's stated walking goal. Advancement depends on reassessment, not the end of this proposed review period."
+  ],
+  "long_term_goals": [
+   "Work toward walking to the shop 400 m away without an aid, the patient's stated goal; retain the currently used aid until safe reduction has been assessed. (Distance, aid used, and assistance needed during an assessed walk)",
+   "Establish a safe way to negotiate the stairs needed to access the second-floor home. (Observed stair pattern, handrail use, assistance needed, and stair pain)"
+  ],
+  "diet": {
+   "tailored_for": [
+    "Type 2 diabetes; current control and dietary needs have not been described"
+   ],
+   "recommended_foods": [],
+   "foods_to_avoid": [],
+   "supplements": [],
+   "additional_recommendations": []
+  },
+  "medications": [
+   {
+    "medication": "metformin",
+    "dose": "Not documented",
+    "state": "pending_reconciliation"
+   }
+  ],
+  "medications_shown_to_patient": false
+ },
+ "evidence_pack": {
+  "source": "live author request `evidence` (the pack the plan was written from)",
+  "cited_pmids": [
+   "32643252"
+  ],
+  "articles": [
+   {
+    "pmid": "32643252",
+    "title": "A clinical practice guideline for physical therapy in patients with hip or knee osteoarthritis.",
+    "year": "2020",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32643252/",
+    "source": "pubmed",
+    "domain": "exercise safety",
+    "publication_types": [
+     "Research Support, Non-U.S. Gov't",
+     "Practice Guideline",
+     "Systematic Review",
+     "Journal Article"
+    ],
+    "is_guideline": true,
+    "is_systematic_review": true,
+    "is_meta_analysis": false,
+    "is_rct": false,
+    "retraction_status": "not_listed_locally",
+    "cited_by_plan": true
+   },
+   {
+    "pmid": "27126617",
+    "title": "Randomised controlled trial to evaluate a physiotherapy-led functional exercise programme after total hip replacement.",
+    "year": "2017",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/27126617/",
+    "source": "pubmed",
+    "domain": "exercise safety",
+    "publication_types": [
+     "Randomized Controlled Trial",
+     "Journal Article"
+    ],
+    "is_guideline": false,
+    "is_systematic_review": false,
+    "is_meta_analysis": false,
+    "is_rct": true,
+    "retraction_status": "not_listed_locally",
+    "cited_by_plan": false
+   },
+   {
+    "pmid": "29861260",
+    "title": "Strength and mobilization training within the first week following total hip arthroplasty.",
+    "year": "2018",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/29861260/",
+    "source": "pubmed",
+    "domain": "exercise safety",
+    "publication_types": [
+     "Randomized Controlled Trial",
+     "Journal Article"
+    ],
+    "is_guideline": false,
+    "is_systematic_review": false,
+    "is_meta_analysis": false,
+    "is_rct": true,
+    "retraction_status": "not_listed_locally",
+    "cited_by_plan": false
+   },
+   {
+    "pmid": "33635329",
+    "title": "Evaluation of Exercise Interventions and Outcomes After Hip Arthroplasty: A Systematic Review and Meta-analysis.",
+    "year": "2021",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/33635329/",
+    "source": "pubmed",
+    "domain": "exercise safety",
+    "publication_types": [
+     "Research Support, Non-U.S. Gov't",
+     "Meta-Analysis",
+     "Systematic Review",
+     "Journal Article"
+    ],
+    "is_guideline": false,
+    "is_systematic_review": true,
+    "is_meta_analysis": true,
+    "is_rct": false,
+    "retraction_status": "not_listed_locally",
+    "cited_by_plan": false
+   },
+   {
+    "pmid": "33715964",
+    "title": "Effects of progressive resistance training for early postoperative fast-track total hip or knee arthroplasty: A systematic review and meta-analysis.",
+    "year": "2021",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/33715964/",
+    "source": "pubmed",
+    "domain": "exercise safety",
+    "publication_types": [
+     "Meta-Analysis",
+     "Systematic Review",
+     "Journal Article"
+    ],
+    "is_guideline": false,
+    "is_systematic_review": true,
+    "is_meta_analysis": true,
+    "is_rct": false,
+    "retraction_status": "not_listed_locally",
+    "cited_by_plan": false
+   },
+   {
+    "pmid": "35302954",
+    "title": "Prehabilitation for Total Knee or Total Hip Arthroplasty: A Systematic Review.",
+    "year": "2023",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/35302954/",
+    "source": "pubmed",
+    "domain": "exercise safety",
+    "publication_types": [
+     "Research Support, U.S. Gov't, P.H.S.",
+     "Systematic Review",
+     "Journal Article"
+    ],
+    "is_guideline": false,
+    "is_systematic_review": true,
+    "is_meta_analysis": false,
+    "is_rct": false,
+    "retraction_status": "not_listed_locally",
+    "cited_by_plan": false
+   },
+   {
+    "pmid": "37052919",
+    "title": "Prehabilitation for Patients Undergoing Orthopedic Surgery: A Systematic Review and Meta-analysis.",
+    "year": "2023",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37052919/",
+    "source": "pubmed",
+    "domain": "exercise safety",
+    "publication_types": [
+     "Research Support, Non-U.S. Gov't",
+     "Meta-Analysis",
+     "Systematic Review",
+     "Journal Article"
+    ],
+    "is_guideline": false,
+    "is_systematic_review": true,
+    "is_meta_analysis": true,
+    "is_rct": false,
+    "retraction_status": "not_listed_locally",
+    "cited_by_plan": false
+   },
+   {
+    "pmid": "37248880",
+    "title": "Randomized controlled trial to compare conventional physiotherapy with task-oriented exercises after total hip replacement.",
+    "year": "2023",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37248880/",
+    "source": "pubmed",
+    "domain": "exercise safety",
+    "publication_types": [
+     "Randomized Controlled Trial",
+     "Journal Article"
+    ],
+    "is_guideline": false,
+    "is_systematic_review": false,
+    "is_meta_analysis": false,
+    "is_rct": true,
+    "retraction_status": "not_listed_locally",
+    "cited_by_plan": false
+   },
+   {
+    "pmid": "38736563",
+    "title": "A Prospective Randomized Controlled Trial Assessing the Impact of Preoperative Combined with Postoperative Progressive Resistance Training on Muscle Strength, Gait, Balance and Function in Patients Undergoing Total Hip Arthroplasty.",
+    "year": "2024",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38736563/",
+    "source": "pubmed",
+    "domain": "exercise safety",
+    "publication_types": [
+     "Randomized Controlled Trial",
+     "Journal Article"
+    ],
+    "is_guideline": false,
+    "is_systematic_review": false,
+    "is_meta_analysis": false,
+    "is_rct": true,
+    "retraction_status": "not_listed_locally",
+    "cited_by_plan": false
+   },
+   {
+    "pmid": "39476341",
+    "title": "Total Hip Replacement or Resistance Training for Severe Hip Osteoarthritis.",
+    "year": "2024",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/39476341/",
+    "source": "pubmed",
+    "domain": "exercise safety",
+    "publication_types": [
+     "Comparative Study",
+     "Randomized Controlled Trial",
+     "Multicenter Study",
+     "Journal Article"
+    ],
+    "is_guideline": false,
+    "is_systematic_review": false,
+    "is_meta_analysis": false,
+    "is_rct": true,
+    "retraction_status": "not_listed_locally",
+    "cited_by_plan": false
+   }
+  ],
+  "named_without_record": []
+ }
+}

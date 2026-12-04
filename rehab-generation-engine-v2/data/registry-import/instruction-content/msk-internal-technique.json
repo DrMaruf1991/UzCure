@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "source_file": "app/services/registries/msk_registry.py",
+  "source_fields": ["precautions", "contraindications", "canonical_name"],
+  "dose_policy": "Patient-specific load, repetitions, sets and frequency remain separate from the exercise definition.",
+  "records": [
+    {
+      "exercise_id": "HIP_THRUST_001",
+      "canonical_name": "Hip Thrusts (Rehab Progression)",
+      "source_line": 10451,
+      "name_corrections": {
+        "en": "Hip Thrust with the Back Supported on a Bench",
+        "ru": "Подъём таза с опорой спиной на скамью",
+        "uz-Latn": "Orqani skameykaga tirab tosni ko‘tarish",
+        "uz-Cyrl": "Орқани скамейкага тираб тосни кўтариш"
+      },
+      "instructions": {
+        "en": "Support your back on a bench and place your feet flat on the floor. Push through your heels to raise your pelvis, tightening your buttock muscles at the top until your hips are extended. Progress from body weight to a barbell only as prescribed. Do not perform this exercise with an acute hip fracture or while hip-replacement precautions remain active.",
+        "ru": "Обопритесь спиной на скамью и поставьте стопы на пол. Отталкиваясь пятками, поднимите таз до разгибания тазобедренных суставов, напрягая ягодицы в верхней точке. Переходите от веса собственного тела к штанге только по назначению. Не выполняйте упражнение при остром переломе бедра или пока действуют ограничения после эндопротезирования тазобедренного сустава.",
+        "uz-Latn": "Orqangizni skameykaga tirang va oyoq kaftlarini polga qo‘ying. Tovonlarga tayanib tosni ko‘taring; yuqori holatda dumba mushaklarini taranglashtirib, son bo‘g‘imlarini yozing. Tana vazni bilan bajarishdan shtangaga faqat belgilangan tartibda o‘ting. Son suyagining yangi sinishida yoki son bo‘g‘imi protezlangandan keyingi cheklovlar amal qilayotganida mashqni bajarmang.",
+        "uz-Cyrl": "Орқангизни скамейкага тиранг ва оёқ кафтларини полга қўйинг. Товонларга таяниб тосни кўтаринг; юқори ҳолатда думба мушакларини таранглаштириб, сон бўғимларини ёзинг. Тана вазни билан бажаришдан штангага фақат белгиланган тартибда ўтинг. Сон суягининг янги синишида ёки сон бўғими протезлангандан кейинги чекловлар амал қилаётганида машқни бажарманг."
+      }
+    },
+    {
+      "exercise_id": "HIP_LAT_BAND_001",
+      "canonical_name": "Lateral Band Walks",
+      "source_line": 10519,
+      "name_corrections": {
+        "en": "Sideways Walking with an Exercise Band",
+        "ru": "Ходьба боком с эластичной лентой",
+        "uz-Latn": "Elastik lenta bilan yonlama yurish",
+        "uz-Cyrl": "Эластик лента билан ёнлама юриш"
+      },
+      "instructions": {
+        "en": "Place the exercise band around your ankles or above your knees as prescribed. Keep a shallow squat while taking sideways steps in each direction. Keep your trunk upright rather than leaning sideways. Follow the prescribed number of steps and band resistance.",
+        "ru": "Расположите эластичную ленту вокруг лодыжек или выше коленей, как назначено. Сохраняя неглубокий присед, делайте приставные шаги в каждую сторону. Держите туловище прямо, не наклоняя его вбок. Соблюдайте назначенные число шагов и сопротивление ленты.",
+        "uz-Latn": "Elastik lentani belgilanganidek to‘piqlar atrofiga yoki tizzalardan yuqoriga joylashtiring. Yengil cho‘qqaygan holatni saqlab, har ikki tomonga yonlama qadam tashlang. Gavdani yon tomonga og‘dirmay, tik tuting. Belgilangan qadamlar soni va lenta qarshiligiga amal qiling.",
+        "uz-Cyrl": "Эластик лентани белгиланганидек тўпиқлар атрофига ёки тиззалардан юқорига жойлаштиринг. Енгил чўққайган ҳолатни сақлаб, ҳар икки томонга ёнлама қадам ташланг. Гавдани ён томонга оғдирмай, тик тутинг. Белгиланган қадамлар сони ва лента қаршилигига амал қилинг."
+      }
+    },
+    {
+      "exercise_id": "HIP_CABLE_EXT_001",
+      "canonical_name": "Hip Extension Cable/Band",
+      "source_line": 13574,
+      "instructions": {
+        "en": "Stand with the prescribed cable or exercise band attached at your ankle. Move the leg backwards from the hip against the resistance. Keep your trunk upright and do not arch your lower back to increase the movement. Use your prescribed resistance and repetitions. Do not perform this exercise during an acute hip condition.",
+        "ru": "Встаньте, закрепив назначенный трос или эластичную ленту у лодыжки. Отводите ногу назад в тазобедренном суставе, преодолевая сопротивление. Держите туловище прямо; не увеличивайте движение за счёт прогиба в пояснице. Используйте назначенные сопротивление и число повторений. Не выполняйте упражнение при остром заболевании или повреждении тазобедренного сустава.",
+        "uz-Latn": "Belgilangan tros yoki elastik lentani to‘piqqa biriktirib, tik turing. Qarshilikni yengib, oyoqni son bo‘g‘imidan orqaga olib boring. Gavdani tik tuting; harakatni oshirish uchun belni qayirmang. Belgilangan qarshilik va takrorlar soniga amal qiling. Son bo‘g‘imining o‘tkir kasalligi yoki shikastlanishida mashqni bajarmang.",
+        "uz-Cyrl": "Белгиланган трос ёки эластик лентани тўпиққа бириктириб, тик туринг. Қаршиликни енгиб, оёқни сон бўғимидан орқага олиб боринг. Гавдани тик тутинг; ҳаракатни ошириш учун белни қайирманг. Белгиланган қаршилик ва такрорлар сонига амал қилинг. Сон бўғимининг ўткир касаллиги ёки шикастланишида машқни бажарманг."
+      }
+    },
+    {
+      "exercise_id": "HIP_FIG4_ACTIV_001",
+      "canonical_name": "Figure-4 Activation Drill",
+      "source_line": 13739,
+      "instructions": {
+        "en": "Lie on your back in the prescribed figure-4 position. Press your knee outwards against your hand without allowing movement: this is an isometric contraction. Follow your prescribed hold time and repetitions. Add band resistance only when prescribed. Do not perform this exercise with an acute hip labral tear.",
+        "ru": "Лягте на спину в назначенном положении «цифра 4». Давите коленом наружу на свою ладонь, не допуская движения: это изометрическое сокращение. Соблюдайте назначенные время удержания и число повторений. Добавляйте сопротивление ленты только по назначению. Не выполняйте упражнение при остром разрыве суставной губы тазобедренного сустава.",
+        "uz-Latn": "Chalqancha yotib, belgilangan «4» shaklidagi holatni egallang. Tizzani tashqariga, qo‘lingizga qarshi bosing, lekin harakatga yo‘l qo‘ymang: bu izometrik qisqarishdir. Belgilangan ushlab turish vaqti va takrorlar soniga amal qiling. Lenta qarshiligini faqat belgilanganida qo‘shing. Son bo‘g‘imi labrumining yangi yirtilishida mashqni bajarmang.",
+        "uz-Cyrl": "Чалқанча ётиб, белгиланган «4» шаклидаги ҳолатни эгалланг. Тиззани ташқарига, қўлингизга қарши босинг, лекин ҳаракатга йўл қўйманг: бу изометрик қисқаришдир. Белгиланган ушлаб туриш вақти ва такрорлар сонига амал қилинг. Лента қаршилигини фақат белгиланганида қўшинг. Сон бўғими лабрумининг янги йиртилишида машқни бажарманг."
+      }
+    },
+    {
+      "exercise_id": "HIP_SEATED_ERIR_001",
+      "canonical_name": "Seated Hip ER/IR Strengthening",
+      "source_line": 13777,
+      "instructions": {
+        "en": "Sit with hips and knees bent to 90 degrees and the prescribed band at your ankle. Rotate the thigh inwards and outwards at the hip against the band, keeping your pelvis stable. Train both directions equally using the prescribed resistance and repetitions. Do not perform this exercise with an acute hip labral tear.",
+        "ru": "Сядьте, согнув тазобедренные и коленные суставы под углом 90 градусов, с назначенной лентой у лодыжки. Поворачивайте бедро внутрь и наружу в тазобедренном суставе против сопротивления ленты, сохраняя таз неподвижным. Тренируйте оба направления одинаково, соблюдая назначенные сопротивление и число повторений. Не выполняйте упражнение при остром разрыве суставной губы тазобедренного сустава.",
+        "uz-Latn": "Son va tizza bo‘g‘imlarini 90 daraja bukib o‘tiring, belgilangan lenta to‘piqda bo‘lsin. Tosni barqaror tutib, lenta qarshiligiga qarshi sonni son bo‘g‘imidan ichkariga va tashqariga buring. Belgilangan qarshilik va takrorlar soni bilan ikkala yo‘nalishni teng mashq qiling. Son bo‘g‘imi labrumining yangi yirtilishida mashqni bajarmang.",
+        "uz-Cyrl": "Сон ва тизза бўғимларини 90 даража букиб ўтиринг, белгиланган лента тўпиқда бўлсин. Тосни барқарор тутиб, лента қаршилигига қарши сонни сон бўғимидан ичкарига ва ташқарига буринг. Белгиланган қаршилик ва такрорлар сони билан иккала йўналишни тенг машқ қилинг. Сон бўғими лабрумининг янги йиртилишида машқни бажарманг."
+      }
+    }
+  ]
+}

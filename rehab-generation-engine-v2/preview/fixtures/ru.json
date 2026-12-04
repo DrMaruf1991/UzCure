@@ -1,0 +1,2155 @@
+{
+ "fixture_version": 1,
+ "language": "ru",
+ "provenance": {
+  "kind": "v2 live run (2026-10-04) replayed offline through the real engine code",
+  "engine_commit": "cc06a76598f62754a31b8cec32d45daa2a893b33",
+  "policy_version": "uzcure-rehab-policy/2026-10-03-minimum-evidence-staging-draft",
+  "recorded_job_status": "succeeded",
+  "projection": "app.features.plan_generation.api.routes.get_plan_job (job poll), job row and call ledger supplied from the live record",
+  "not_in_the_live_export": [
+   "clinical_stages and lifecycle events (plan_generation_events table): projected empty",
+   "current registry media content reviews: none (0 rows passed content review on 2026-10-04)"
+  ],
+  "sanitised": [
+   "job_id",
+   "patient_id",
+   "worker_id",
+   "plan_metadata.patient_name",
+   "plan_metadata.patient_id"
+  ],
+  "recorded_not_replayed": [
+   "result.__meta.safety.segment_seconds",
+   "result.__meta.safety.wall_seconds",
+   "result.__meta.safety.evidence_ncbi_http_requests",
+   "result.__meta.safety.evidence_ncbi_http_retries",
+   "result.__meta.safety.evidence_ncbi_http_429s",
+   "result.__meta.safety.evidence_ncbi_http_accounting_complete",
+   "result.__meta.safety.evidence_query_audit",
+   "result.__meta.safety.physical_call_accounting",
+   "result.__meta.safety.registry_targeting"
+  ]
+ },
+ "case": {
+  "text": "Женщина 58 лет, ишемический инсульт в бассейне левой средней мозговой артерии четыре недели назад. Правосторонний гемипарез, сила в правой руке 3 балла, в ноге 4 балла. Ходит с четырёхопорной тростью 50 метров. Артериальная гипертензия, принимает амлодипин и аспирин. Цель: самостоятельно одеваться и готовить еду дома.",
+  "source_ids": [
+   "case_history"
+  ],
+  "word_count": 45
+ },
+ "progression": {
+  "time_base": "milliseconds since the live job was created (job.created_at)",
+  "total_ms": 64801,
+  "segment_seconds": {
+   "registry_retrieval": 0.086,
+   "evidence_retrieval": 0.048,
+   "llm:verify_complete_artifact": 20.76,
+   "deterministic_kernel": 0.015,
+   "llm:assess_patient_context": 10.284,
+   "llm:author_grounded_rehabilitation_plan": 32.724,
+   "unattributed": 0.688
+  },
+  "pipeline_wall_seconds": 64.605,
+  "timeline": [
+   {
+    "kind": "lifecycle",
+    "step": "queued",
+    "source": "worker",
+    "at_ms": 0,
+    "timing": "recorded:job.created_at",
+    "seq": 0
+   },
+   {
+    "kind": "lifecycle",
+    "step": "running",
+    "source": "worker",
+    "at_ms": 78,
+    "timing": "recorded:job.started_at",
+    "seq": 1
+   },
+   {
+    "kind": "step",
+    "step": "prepare_case",
+    "source": "pipeline",
+    "at_ms": 78,
+    "timing": "recorded:gap start (previous anchor)",
+    "seq": 2
+   },
+   {
+    "kind": "step",
+    "step": "assess_patient_context",
+    "source": "pipeline",
+    "at_ms": 558,
+    "timing": "recorded:call.created_at (reported immediately before the call)",
+    "seq": 3
+   },
+   {
+    "kind": "call_start",
+    "stage": "assess_patient_context",
+    "call_no": 1,
+    "at_ms": 558,
+    "timing": "recorded:call.created_at",
+    "seq": 4
+   },
+   {
+    "kind": "call_end",
+    "stage": "assess_patient_context",
+    "call_no": 1,
+    "at_ms": 10842,
+    "duration_ms": 10284,
+    "timing": "recorded:call.created_at+latency_ms",
+    "seq": 5
+   },
+   {
+    "kind": "step",
+    "step": "check_readiness",
+    "source": "pipeline",
+    "at_ms": 10842,
+    "timing": "recorded:gap start (previous anchor)",
+    "seq": 6
+   },
+   {
+    "kind": "step",
+    "step": "match_exercises",
+    "source": "pipeline",
+    "at_ms": 11012,
+    "timing": "recorded:segment_seconds.registry_retrieval=0.086",
+    "seq": 7
+   },
+   {
+    "kind": "step",
+    "step": "retrieve_evidence",
+    "source": "pipeline",
+    "at_ms": 11098,
+    "timing": "recorded:segment_seconds.evidence_retrieval=0.048",
+    "seq": 8
+   },
+   {
+    "kind": "step",
+    "step": "author_grounded_rehabilitation_plan",
+    "source": "pipeline",
+    "at_ms": 11146,
+    "timing": "recorded:call.created_at (reported immediately before the call)",
+    "seq": 9
+   },
+   {
+    "kind": "call_start",
+    "stage": "author_grounded_rehabilitation_plan",
+    "call_no": 2,
+    "at_ms": 11146,
+    "timing": "recorded:call.created_at",
+    "seq": 10
+   },
+   {
+    "kind": "call_end",
+    "stage": "author_grounded_rehabilitation_plan",
+    "call_no": 2,
+    "at_ms": 43870,
+    "duration_ms": 32724,
+    "timing": "recorded:call.created_at+latency_ms",
+    "seq": 11
+   },
+   {
+    "kind": "step",
+    "step": "validate_prescriptions",
+    "source": "pipeline",
+    "at_ms": 43870,
+    "timing": "recorded:gap start (previous anchor)",
+    "seq": 12
+   },
+   {
+    "kind": "step",
+    "step": "verify_complete_artifact",
+    "source": "pipeline",
+    "at_ms": 44018,
+    "timing": "recorded:call.created_at (reported immediately before the call)",
+    "seq": 13
+   },
+   {
+    "kind": "call_start",
+    "stage": "verify_complete_artifact",
+    "call_no": 3,
+    "at_ms": 44018,
+    "timing": "recorded:call.created_at",
+    "seq": 14
+   },
+   {
+    "kind": "call_end",
+    "stage": "verify_complete_artifact",
+    "call_no": 3,
+    "at_ms": 64659,
+    "duration_ms": 20641,
+    "timing": "recorded:call.created_at+latency_ms",
+    "seq": 15
+   },
+   {
+    "kind": "step",
+    "step": "bind_demonstrations",
+    "source": "pipeline",
+    "at_ms": 64659,
+    "timing": "recorded:gap start (previous anchor)",
+    "seq": 16
+   },
+   {
+    "kind": "lifecycle",
+    "step": "prepare_review",
+    "source": "worker",
+    "at_ms": 64683,
+    "timing": "derived:job.started_at+safety.wall_seconds",
+    "seq": 17
+   },
+   {
+    "kind": "lifecycle",
+    "step": "done",
+    "source": "worker",
+    "at_ms": 64801,
+    "timing": "recorded:job.completed_at",
+    "seq": 18
+   }
+  ]
+ },
+ "engine_steps": [
+  "prepare_case",
+  "assess_patient_context",
+  "check_readiness",
+  "match_exercises",
+  "retrieve_evidence",
+  "author_grounded_rehabilitation_plan",
+  "validate_prescriptions",
+  "verify_complete_artifact",
+  "bind_demonstrations"
+ ],
+ "accounting": {
+  "physical_calls": 3,
+  "logical_calls": 3,
+  "calls": [
+   {
+    "call_no": 1,
+    "stage": "assess_patient_context",
+    "attempt_no": 1,
+    "outcome": "completed",
+    "provider": "openai",
+    "model": "gpt-5.6-luna",
+    "routing_tier": "economy",
+    "reasoning_effort": "low",
+    "input_tokens": 11179,
+    "cached_tokens": 0,
+    "output_tokens": 1977,
+    "reasoning_tokens": 220,
+    "latency_ms": 10284,
+    "estimated_cost_usd": 0.010334
+   },
+   {
+    "call_no": 2,
+    "stage": "author_grounded_rehabilitation_plan",
+    "attempt_no": 1,
+    "outcome": "completed",
+    "provider": "openai",
+    "model": "gpt-6-sol",
+    "routing_tier": "balanced",
+    "reasoning_effort": "medium",
+    "input_tokens": 25596,
+    "cached_tokens": 0,
+    "output_tokens": 5953,
+    "reasoning_tokens": 687,
+    "latency_ms": 32724,
+    "estimated_cost_usd": 0.247037
+   },
+   {
+    "call_no": 3,
+    "stage": "verify_complete_artifact",
+    "attempt_no": 1,
+    "outcome": "completed",
+    "provider": "openai",
+    "model": "gpt-5.6-terra",
+    "routing_tier": "balanced",
+    "reasoning_effort": "medium",
+    "input_tokens": 18721,
+    "cached_tokens": 0,
+    "output_tokens": 4570,
+    "reasoning_tokens": 878,
+    "latency_ms": 20641,
+    "estimated_cost_usd": 0.203282
+   }
+  ],
+  "totals": {
+   "input_tokens": 55496,
+   "cached_tokens": 0,
+   "output_tokens": 12500,
+   "reasoning_tokens": 1785,
+   "latency_ms": 63649,
+   "estimated_cost_usd": 0.460653,
+   "wall_ms": 64801
+  }
+ },
+ "replay_fidelity": {
+  "compared": "every top-level plan field except __meta (operator record) and the identity fields the worker binds from the patient table",
+  "identical": true,
+  "differences": [],
+  "doctor_view_differences": [],
+  "doctor_view_compared": "routes.get_plan_job(result) for the replayed result against the same projection of the result the live run stored"
+ },
+ "poll": {
+  "timing": {
+   "contract_version": "generation-timing/1.0.0",
+   "clock_origin": "durable_server_admission",
+   "observed_at": "2026-10-04T12:16:29.444332+00:00",
+   "admitted_at": "2026-10-04T12:15:24.643086+00:00",
+   "first_dispatch_at": null,
+   "current_attempt_started_at": null,
+   "current_attempt_run_seconds": null,
+   "current_attempt_elapsed_seconds": null,
+   "queue_seconds": null,
+   "run_seconds": null,
+   "end_to_end_seconds": 64.801246,
+   "episode_started_at": null,
+   "episode_first_dispatch_at": null,
+   "episode_queue_seconds": null,
+   "episode_run_seconds": null,
+   "episode_elapsed_seconds": null,
+   "slo_objective_seconds": 180.0,
+   "slo_exceeded": false,
+   "episode_slo_exceeded": null,
+   "intervals_known": false,
+   "timing_issues": [
+    "missing_dispatch_transition",
+    "missing_event_history"
+   ]
+  },
+  "job_id": "preview-ru",
+  "status": "succeeded",
+  "progress_step": "done",
+  "episode_status": null,
+  "condition": {
+   "version": 1,
+   "scope": "retained_call_ledger",
+   "history_coverage": "retained_only",
+   "observed_at": "2026-10-04T12:16:29.444332+00:00",
+   "snapshot_state": "observed",
+   "reserved_calls": 3,
+   "physical_call_limit": 6,
+   "remaining_calls": 3,
+   "physical_budget": "within",
+   "stage_ownership": "recognized",
+   "logical_stage_count": 3,
+   "recorded_pending_calls": 0,
+   "dispatch_recovery": {
+    "scope": "retained_checkpoint_and_call_ledger",
+    "checkpoint_state": "not_recorded",
+    "checkpoint_pending_calls": null,
+    "state": "none_observed",
+    "owner_action": "none",
+    "in_flight_until": null,
+    "replay_authorized": false
+   },
+   "reasons": []
+  },
+  "escalation_level": "routine",
+  "escalation_reasons": [],
+  "verdict": "caution",
+  "is_actionable": true,
+  "liveness": "unknown",
+  "worker_id": null,
+  "heartbeat_age_seconds": null,
+  "attempt_count": 1,
+  "stage_usage": {
+   "assess_patient_context": {
+    "calls": 1.0,
+    "pending_calls": 0.0,
+    "latency_ms": 10284.0,
+    "physical_calls": 1.0,
+    "unknown_usage_calls": 0.0,
+    "cost_is_partial": false,
+    "ledger_snapshot_complete": true,
+    "aborted_calls": 0.0
+   },
+   "author_grounded_rehabilitation_plan": {
+    "calls": 1.0,
+    "pending_calls": 0.0,
+    "latency_ms": 32724.0,
+    "physical_calls": 1.0,
+    "unknown_usage_calls": 0.0,
+    "cost_is_partial": false,
+    "ledger_snapshot_complete": true,
+    "aborted_calls": 0.0
+   },
+   "verify_complete_artifact": {
+    "calls": 1.0,
+    "pending_calls": 0.0,
+    "latency_ms": 20641.0,
+    "physical_calls": 1.0,
+    "unknown_usage_calls": 0.0,
+    "cost_is_partial": false,
+    "ledger_snapshot_complete": true,
+    "aborted_calls": 0.0
+   }
+  },
+  "stage_timeline": [
+   {
+    "stage": "assess_patient_context",
+    "state": "complete",
+    "started_at": "2026-10-04T12:15:25.201235+00:00",
+    "ended_at": "2026-10-04T12:15:35.485235+00:00",
+    "seconds": 10.28,
+    "calls": 1
+   },
+   {
+    "stage": "author_grounded_rehabilitation_plan",
+    "state": "complete",
+    "started_at": "2026-10-04T12:15:35.789415+00:00",
+    "ended_at": "2026-10-04T12:16:08.513415+00:00",
+    "seconds": 32.72,
+    "calls": 1
+   },
+   {
+    "stage": "verify_complete_artifact",
+    "state": "complete",
+    "started_at": "2026-10-04T12:16:08.660647+00:00",
+    "ended_at": "2026-10-04T12:16:29.301647+00:00",
+    "seconds": 20.64,
+    "calls": 1
+   }
+  ],
+  "clinical_stages": [],
+  "cost_is_partial": false,
+  "unknown_usage_calls": 0,
+  "phases": [
+   {
+    "id": "understanding",
+    "state": "done",
+    "started_at": "2026-10-04T12:15:25.201235+00:00",
+    "completed_at": "2026-10-04T12:15:35.485235+00:00"
+   },
+   {
+    "id": "constructing",
+    "state": "done",
+    "started_at": "2026-10-04T12:15:35.789415+00:00",
+    "completed_at": "2026-10-04T12:16:08.513415+00:00"
+   },
+   {
+    "id": "verifying",
+    "state": "done",
+    "started_at": "2026-10-04T12:16:08.660647+00:00",
+    "completed_at": "2026-10-04T12:16:29.301647+00:00"
+   }
+  ],
+  "patient_id": null,
+  "output_language": "ru",
+  "edit_count": 0,
+  "has_original_result": false,
+  "result": {
+   "plan_metadata": {
+    "patient_name": "",
+    "patient_id": null,
+    "diagnosis_short": "Ишемический инсульт в бассейне левой средней мозговой артерии; правосторонний гемипарез",
+    "start_date": null,
+    "total_duration_weeks": 9,
+    "total_duration_days": 63,
+    "reward_day": "",
+    "post_discharge_cap_weeks": 0,
+    "post_discharge_note": "Дата выписки и отдельный срок занятий после выписки не указаны. Дату начала устанавливает врач."
+   },
+   "verdict": "caution",
+   "decision": "caution",
+   "phases": [
+    {
+     "phase_number": 1,
+     "phase_name": "Практика ходьбы и повседневных действий после инсульта",
+     "duration": "Недели 1–9",
+     "duration_days": 63,
+     "goal": "Практиковать безопасную ходьбу с четырёхопорной тростью, одевание и кухонные действия с учётом слабости справа; переход к самостоятельному выполнению зависит от оценки безопасности.",
+     "entry_criteria": "До начала занятий врач и реабилитационная команда уточняют жизненные показатели, симптомы, ограничения нагрузки и необходимую помощь; безопасные условия каждого задания определяются при очной оценке.",
+     "progression_criteria": "Усложнять отдельное задание только после подтверждения специалистом, что пациентка выполняет его с назначенной опорой без ухудшения контроля движения или равновесия. Самостоятельное приготовление пищи требует отдельной оценки безопасности.",
+     "regression_criteria": "При ухудшении контроля шага или равновесия, боли, головокружении либо выраженной усталости остановить задание и вернуться к более простому варианту; новые симптомы обсудить с врачом.",
+     "exercises": [
+      {
+       "name": "Тренировка одевания",
+       "sets": 1,
+       "reps": null,
+       "duration_minutes": null,
+       "frequency": "Ежедневно в ходе обычного одевания после оценки необходимой помощи",
+       "days_per_week": 7,
+       "notes": "Правая сторона поражена. Специалист определяет устойчивое положение, приспособления и помощь; самостоятельность при одевании пока не установлена.",
+       "instructions": "Используйте устойчивое положение сидя и приспособления, показанные терапевтом. При одевании сначала проденьте поражённую руку или ногу, затем здоровую; при раздевании сначала освободите здоровую сторону, а поражённую — последней. Не тяните слабое плечо и используйте назначенную помощь для равновесия или застёжек.",
+       "intensity": "Посильная практика",
+       "laterality": "right",
+       "assistance_level": "",
+       "weight_bearing": "",
+       "hold_seconds": null,
+       "stop_if_pain_exceeds": null,
+       "rest_seconds": null,
+       "monitoring": "Следить за устойчивостью, утомлением и безопасностью правого плеча.",
+       "progression": "После оценки специалистом постепенно выполнять больше этапов одевания самостоятельно, сохраняя безопасность.",
+       "regression": "При утрате устойчивости вернуться к положению сидя и ранее определённому уровню помощи.",
+       "contraindications": "",
+       "precautions": "Не тяните слабую правую руку за плечо. Если теряете равновесие или появляется боль, остановитесь и обратитесь за помощью.",
+       "has_video": false,
+       "video_url": "",
+       "media_state": "unavailable",
+       "origin": "registry",
+       "evidence_source": "OT Guidelines",
+       "evidence_level": "A",
+       "evidence_pmids": [],
+       "dose_applicability": {
+        "sets": {
+         "state": "stated"
+        },
+        "reps": {
+         "state": "missing"
+        },
+        "hold_seconds": {
+         "state": "not_applicable",
+         "reason": "no_dose_stated"
+        },
+        "duration_minutes": {
+         "state": "missing"
+        },
+        "rest_seconds": {
+         "state": "not_applicable",
+         "reason": "single_set"
+        },
+        "days_per_week": {
+         "state": "stated"
+        },
+        "intensity": {
+         "state": "stated"
+        },
+        "progression": {
+         "state": "stated"
+        },
+        "regression": {
+         "state": "stated"
+        }
+       }
+      },
+      {
+       "name": "Тренировка кухонных задач",
+       "sets": null,
+       "reps": null,
+       "duration_minutes": 20,
+       "frequency": "3 дня в неделю после оценки безопасности",
+       "days_per_week": 3,
+       "notes": "Начать с холодных или пустых предметов. Слабость правой руки учитывается при размещении и удержании предметов; безопасность приготовления еды дома ещё не оценена.",
+       "instructions": "С эрготерапевтом отработайте знакомое кухонное действие, используя пустые ёмкости или ёмкости с холодным содержимым на устойчивой поверхности. Разместите предметы в безопасной досягаемости и потренируйте последовательность: взять, расположить и использовать принадлежности. При необходимости используйте подобранный нескользящий коврик или адаптированные ручки. Если стоять небезопасно, работайте сидя. Переходите к горячим жидкостям, острым инструментам или приготовлению пищи только после оценки движений, внимания и безопасности специалистом; отдыхайте при усталости.",
+       "intensity": "Посильная практика без спешки",
+       "laterality": "right",
+       "assistance_level": "",
+       "weight_bearing": "",
+       "hold_seconds": null,
+       "stop_if_pain_exceeds": null,
+       "rest_seconds": null,
+       "monitoring": "Следить за контролем правой руки, устойчивостью и усталостью.",
+       "progression": "Переходить к более сложным кухонным действиям только после оценки движений, внимания и безопасности специалистом.",
+       "regression": "При усталости или ухудшении контроля вернуться к простому действию сидя с пустыми предметами.",
+       "contraindications": "Не переходить к горячим жидкостям и острым инструментам до оценки безопасности специалистом.",
+       "precautions": "Если стоять небезопасно, выполняйте задание сидя. При головокружении, потере равновесия или ухудшении контроля правой руки остановитесь; не используйте горячие жидкости и острые инструменты без оценки специалиста.",
+       "has_video": false,
+       "video_url": "",
+       "media_state": "unavailable",
+       "origin": "registry",
+       "evidence_source": "Gillen (2013) Stroke Rehab",
+       "evidence_level": "B",
+       "evidence_pmids": [],
+       "dose_applicability": {
+        "sets": {
+         "state": "not_applicable",
+         "reason": "time_based"
+        },
+        "reps": {
+         "state": "not_applicable",
+         "reason": "time_based"
+        },
+        "hold_seconds": {
+         "state": "not_applicable",
+         "reason": "time_based"
+        },
+        "duration_minutes": {
+         "state": "stated"
+        },
+        "rest_seconds": {
+         "state": "not_applicable",
+         "reason": "time_based"
+        },
+        "days_per_week": {
+         "state": "stated"
+        },
+        "intensity": {
+         "state": "stated"
+        },
+        "progression": {
+         "state": "stated"
+        },
+        "regression": {
+         "state": "stated"
+        }
+       }
+      },
+      {
+       "name": "Тренировка ходьбы по ровной поверхности",
+       "sets": 1,
+       "reps": null,
+       "duration_minutes": 20,
+       "frequency": "Ежедневно после определения необходимой страховки; занятие допускает паузы",
+       "days_per_week": 7,
+       "notes": "При наблюдении пациентка проходит 50 м с четырёхопорной тростью; необходимость наблюдения или физической помощи неизвестна. Использовать четырёхопорную трость, пока специалист не определит иной способ. Назначенные 20 минут относятся к занятию с паузами, а не к непрерывной ходьбе или подтверждённой сейчас переносимости.",
+       "instructions": "Идите по согласованному свободному маршруту с назначенным средством опоры и страховкой терапевта или обученного помощника. Следуйте словесным или тактильным подсказкам для рисунка шага и обращайте внимание на контроль движений, а не только расстояние. Уменьшайте помощь только после подтверждения безопасности терапевтом. Не выполняйте, пока опора на конечность запрещена.",
+       "intensity": "Посильный темп, без ускорения",
+       "laterality": "right",
+       "assistance_level": "",
+       "weight_bearing": "",
+       "hold_seconds": null,
+       "stop_if_pain_exceeds": null,
+       "rest_seconds": null,
+       "monitoring": "Следить за качеством шага, равновесием, усталостью и симптомами во время ходьбы.",
+       "progression": "Увеличивать выполняемую часть занятия без паузы или уменьшать помощь только после подтверждения безопасности специалистом.",
+       "regression": "При ухудшении шага сократить участок ходьбы, сделать паузу и вернуться к ранее определённой страховке.",
+       "contraindications": "Не выполнять при запрете опоры на ноги.",
+       "precautions": "Ходите только по свободному ровному маршруту с опорой и помощью, которые определит специалист. Остановитесь при потере равновесия, ухудшении шага, головокружении или необычных симптомах.",
+       "has_video": false,
+       "video_url": "",
+       "media_state": "unavailable",
+       "origin": "registry",
+       "evidence_source": "EBRSR 2023, AHA/ASA 2019, Cochrane 2020",
+       "evidence_level": "A",
+       "evidence_pmids": [],
+       "dose_applicability": {
+        "sets": {
+         "state": "stated"
+        },
+        "reps": {
+         "state": "not_applicable",
+         "reason": "time_based"
+        },
+        "hold_seconds": {
+         "state": "not_applicable",
+         "reason": "time_based"
+        },
+        "duration_minutes": {
+         "state": "stated"
+        },
+        "rest_seconds": {
+         "state": "not_applicable",
+         "reason": "time_based"
+        },
+        "days_per_week": {
+         "state": "stated"
+        },
+        "intensity": {
+         "state": "stated"
+        },
+        "progression": {
+         "state": "stated"
+        },
+        "regression": {
+         "state": "stated"
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "abstention_reason": "",
+   "output_language": "ru",
+   "medication_schedule": [],
+   "drug_interactions": [],
+   "diet_plan": {
+    "tailored_for": [],
+    "recommended_foods": [],
+    "foods_to_avoid": [],
+    "supplements": [],
+    "additional_recommendations": []
+   },
+   "safety_alerts": [
+    {
+     "alert": "Артериальная гипертензия: проверить показатели перед назначением нагрузки",
+     "detail": "Артериальная гипертензия указана, но текущие показатели давления и другие жизненные показатели неизвестны. Врачу необходимо оценить их и определить допустимость и условия занятий; числовой предел давления в записи не установлен.",
+     "finding_id": "94a69b5e4be0"
+    },
+    {
+     "alert": "Неуточнённая безопасность ходьбы",
+     "detail": "Пациентка проходит 50 м с четырёхопорной тростью, но условия наблюдения, необходимость помощи и равновесие не указаны. До очной оценки не считать эту дистанцию доказательством безопасной самостоятельной ходьбы.",
+     "finding_id": "05bdb04e8eda"
+    },
+    {
+     "alert": "Слабость правой руки при работе на кухне",
+     "detail": "Сила правой руки указана как 3 балла. До оценки контроля движений и безопасности не переходить от имитации кухонных действий к обращению с горячими жидкостями или острыми инструментами.",
+     "finding_id": "e32f6856e82c"
+    },
+    {
+     "alert": "Проверить лекарства перед согласованием плана",
+     "detail": "Сообщается о приёме амлодипина и аспирина, но их дозы, режимы и способы введения не указаны. Врачу нужно сверить назначения и учесть их при оценке переносимости занятий; этот проект не меняет лечение.",
+     "finding_id": "1fc4651a7159"
+    }
+   ],
+   "actions": {
+    "approve_button": "Утвердить после проверки",
+    "edit_button": "Изменить проект",
+    "reject_button": "Отклонить проект"
+   },
+   "claim_provenance": [
+    {
+     "claim_path": "phases.0.goal",
+     "claim_text": "Практиковать безопасную ходьбу с четырёхопорной тростью, одевание и кухонные действия с учётом слабости справа; переход к самостоятельному выполнению зависит от оценки безопасности.",
+     "grounding_source": "patient_context",
+     "evidence_pmids": [],
+     "applicability": "applicable",
+     "conflict_status": "unchecked",
+     "freshness_status": "unknown"
+    },
+    {
+     "claim_path": "plan_metadata.total_duration_weeks",
+     "claim_text": "9",
+     "grounding_source": "external_evidence",
+     "evidence_pmids": [
+      "41105410"
+     ],
+     "applicability": "applicable",
+     "conflict_status": "clear",
+     "freshness_status": "unknown"
+    },
+    {
+     "claim_path": "safety_alerts.0",
+     "claim_text": "{\"alert\": \"Артериальная гипертензия: проверить показатели перед назначением нагрузки\", \"detail\": \"Артериальная гипертензия указана, но текущие показатели давления и другие жизненные показатели неизвестны. Врачу необходимо оценить их и определить допустимость и условия занятий; числовой предел давления в записи не установлен.\"}",
+     "grounding_source": "patient_context",
+     "evidence_pmids": [],
+     "applicability": "applicable",
+     "conflict_status": "unchecked",
+     "freshness_status": "unknown"
+    },
+    {
+     "claim_path": "safety_alerts.1",
+     "claim_text": "{\"alert\": \"Неуточнённая безопасность ходьбы\", \"detail\": \"Пациентка проходит 50 м с четырёхопорной тростью, но условия наблюдения, необходимость помощи и равновесие не указаны. До очной оценки не считать эту дистанцию доказательством безопасной самостоятельной ходьбы.\"}",
+     "grounding_source": "patient_context",
+     "evidence_pmids": [],
+     "applicability": "applicable",
+     "conflict_status": "unchecked",
+     "freshness_status": "unknown"
+    },
+    {
+     "claim_path": "safety_alerts.2",
+     "claim_text": "{\"alert\": \"Слабость правой руки при работе на кухне\", \"detail\": \"Сила правой руки указана как 3 балла. До оценки контроля движений и безопасности не переходить от имитации кухонных действий к обращению с горячими жидкостями или острыми инструментами.\"}",
+     "grounding_source": "patient_context",
+     "evidence_pmids": [],
+     "applicability": "applicable",
+     "conflict_status": "unchecked",
+     "freshness_status": "unknown"
+    },
+    {
+     "claim_path": "safety_alerts.3",
+     "claim_text": "{\"alert\": \"Проверить лекарства перед согласованием плана\", \"detail\": \"Сообщается о приёме амлодипина и аспирина, но их дозы, режимы и способы введения не указаны. Врачу нужно сверить назначения и учесть их при оценке переносимости занятий; этот проект не меняет лечение.\"}",
+     "grounding_source": "patient_context",
+     "evidence_pmids": [],
+     "applicability": "applicable",
+     "conflict_status": "unchecked",
+     "freshness_status": "unknown"
+    },
+    {
+     "claim_path": "goals.0",
+     "claim_text": "{\"kind\": \"functional\", \"measure\": \"Выполненные этапы одевания и необходимый уровень помощи.\", \"phase_number\": 1, \"text\": \"Стремиться самостоятельно одеваться дома после оценки безопасного способа выполнения.\"}",
+     "grounding_source": "patient_context",
+     "evidence_pmids": [],
+     "applicability": "applicable",
+     "conflict_status": "unchecked",
+     "freshness_status": "unknown"
+    },
+    {
+     "claim_path": "goals.1",
+     "claim_text": "{\"kind\": \"functional\", \"measure\": \"Выполненные кухонные действия и необходимый уровень помощи.\", \"phase_number\": 1, \"text\": \"Стремиться самостоятельно готовить еду дома; сначала оценить безопасность кухонных действий.\"}",
+     "grounding_source": "patient_context",
+     "evidence_pmids": [],
+     "applicability": "applicable",
+     "conflict_status": "unchecked",
+     "freshness_status": "unknown"
+    }
+   ],
+   "findings": [],
+   "reassessment": [
+    "При исходной оценке и повторно в ходе программы уточнить условия и уровень помощи при ходьбе с четырёхопорной тростью, пройденное расстояние и качество шага.",
+    "Оценить выполнение этапов одевания и имитации кухонных действий, необходимую помощь и безопасность; отдельно решить, возможен ли переход к приготовлению пищи дома.",
+    "Повторно оценивать силу правых конечностей, равновесие, симптомы и переносимость нагрузки; дату промежуточной оценки определяет врач."
+   ],
+   "untranslated_terms": [],
+   "uncertainty": [
+    "Девять недель — предлагаемый срок практики и пересмотра плана, а не обещанный срок восстановления. Поддерживавшее этот срок исследование включало занятия после инсульта, но начало занятий и тяжесть нарушений у его участников могут отличаться от ситуации пациентки; врач должен подтвердить срок.",
+    "Инсульт датирован только словами «четыре недели назад»; календарные даты инсульта и начала программы не установлены.",
+    "До начала занятий нужно уточнить давление, другие жизненные показатели, симптомы, переносимость нагрузки и возможные ограничения.",
+    "Не установлены когнитивный, речевой, зрительный и глотательный статус, чувствительность, тонус, координация, равновесие и наличие боли.",
+    "Неизвестно, сколько помощи пациентке требуется при одевании, приготовлении еды, переходах и ходьбе; наблюдение о ходьбе на 50 м не устанавливает самостоятельность.",
+    "Для конкретных упражнений не указан числовой болевой предел. Врач должен определить индивидуальные правила прекращения нагрузки после оценки симптомов.",
+    "Дозы, режимы, время и способы введения амлодипина и аспирина, а также аллергии и непереносимость не указаны."
+   ],
+   "omitted_sections": [
+    {
+     "section": "Расписание приёма лекарств",
+     "reason": "Приём амлодипина и аспирина указан, но дозы, режимы и время приёма неизвестны; составлять расписание без сверки назначений нельзя.",
+     "section_keys": [
+      "medication_schedule"
+     ]
+    },
+    {
+     "section": "Взаимодействия лекарств",
+     "reason": "Представленных сведений недостаточно для индивидуального заключения о взаимодействиях; назначения должен сверить врач.",
+     "section_keys": [
+      "drug_interactions"
+     ]
+    },
+    {
+     "section": "Питание и добавки",
+     "reason": "Индивидуальные потребности в питании или добавках не описаны; глотательный статус также неизвестен. Рекомендации не добавлены.",
+     "section_keys": [
+      "diet_plan"
+     ]
+    }
+   ],
+   "goals": [
+    {
+     "text": "Стремиться самостоятельно одеваться дома после оценки безопасного способа выполнения.",
+     "kind": "functional",
+     "measure": "Выполненные этапы одевания и необходимый уровень помощи.",
+     "phase_number": 1
+    },
+    {
+     "text": "Стремиться самостоятельно готовить еду дома; сначала оценить безопасность кухонных действий.",
+     "kind": "functional",
+     "measure": "Выполненные кухонные действия и необходимый уровень помощи.",
+     "phase_number": 1
+    }
+   ],
+   "case_facts": [
+    {
+     "category": "source_excerpt",
+     "source_quote": "Женщина 58 лет",
+     "presence": "",
+     "temporality": "",
+     "certainty": "",
+     "laterality": "",
+     "annotation_authority": "unverified",
+     "assessment_annotations": {
+      "category": "demographics",
+      "presence": "present",
+      "temporality": "current",
+      "certainty": "confirmed",
+      "laterality": "unknown"
+     }
+    },
+    {
+     "category": "source_excerpt",
+     "source_quote": "Женщина 58 лет",
+     "presence": "",
+     "temporality": "",
+     "certainty": "",
+     "laterality": "",
+     "annotation_authority": "unverified",
+     "assessment_annotations": {
+      "category": "demographics",
+      "presence": "present",
+      "temporality": "current",
+      "certainty": "confirmed",
+      "laterality": "unknown"
+     }
+    },
+    {
+     "category": "source_excerpt",
+     "source_quote": "ишемический инсульт в бассейне левой средней мозговой артерии четыре недели назад",
+     "presence": "",
+     "temporality": "",
+     "certainty": "",
+     "laterality": "",
+     "annotation_authority": "unverified",
+     "assessment_annotations": {
+      "category": "index_condition",
+      "presence": "present",
+      "temporality": "historical",
+      "certainty": "confirmed",
+      "laterality": "left"
+     }
+    },
+    {
+     "category": "source_excerpt",
+     "source_quote": "ишемический инсульт в бассейне левой средней мозговой артерии четыре недели назад",
+     "presence": "",
+     "temporality": "",
+     "certainty": "",
+     "laterality": "",
+     "annotation_authority": "unverified",
+     "assessment_annotations": {
+      "category": "index_condition",
+      "presence": "present",
+      "temporality": "historical",
+      "certainty": "confirmed",
+      "laterality": "unknown"
+     }
+    },
+    {
+     "category": "source_excerpt",
+     "source_quote": "Правосторонний гемипарез",
+     "presence": "",
+     "temporality": "",
+     "certainty": "",
+     "laterality": "",
+     "annotation_authority": "unverified",
+     "assessment_annotations": {
+      "category": "functional_status",
+      "presence": "present",
+      "temporality": "current",
+      "certainty": "confirmed",
+      "laterality": "right"
+     }
+    },
+    {
+     "category": "source_excerpt",
+     "source_quote": "сила в правой руке 3 балла",
+     "presence": "",
+     "temporality": "",
+     "certainty": "",
+     "laterality": "",
+     "annotation_authority": "unverified",
+     "assessment_annotations": {
+      "category": "functional_status",
+      "presence": "present",
+      "temporality": "current",
+      "certainty": "confirmed",
+      "laterality": "right"
+     }
+    },
+    {
+     "category": "source_excerpt",
+     "source_quote": "в ноге 4 балла",
+     "presence": "",
+     "temporality": "",
+     "certainty": "",
+     "laterality": "",
+     "annotation_authority": "unverified",
+     "assessment_annotations": {
+      "category": "functional_status",
+      "presence": "present",
+      "temporality": "current",
+      "certainty": "confirmed",
+      "laterality": "right"
+     }
+    },
+    {
+     "category": "source_excerpt",
+     "source_quote": "Ходит с четырёхопорной тростью 50 метров",
+     "presence": "",
+     "temporality": "",
+     "certainty": "",
+     "laterality": "",
+     "annotation_authority": "unverified",
+     "assessment_annotations": {
+      "category": "functional_status",
+      "presence": "present",
+      "temporality": "current",
+      "certainty": "confirmed",
+      "laterality": "unknown"
+     }
+    },
+    {
+     "category": "source_excerpt",
+     "source_quote": "Ходит с четырёхопорной тростью 50 метров",
+     "presence": "",
+     "temporality": "",
+     "certainty": "",
+     "laterality": "",
+     "annotation_authority": "unverified",
+     "assessment_annotations": {
+      "category": "medical_device",
+      "presence": "present",
+      "temporality": "current",
+      "certainty": "confirmed",
+      "laterality": "unknown"
+     }
+    },
+    {
+     "category": "source_excerpt",
+     "source_quote": "Артериальная гипертензия",
+     "presence": "",
+     "temporality": "",
+     "certainty": "",
+     "laterality": "",
+     "annotation_authority": "unverified",
+     "assessment_annotations": {
+      "category": "comorbidity",
+      "presence": "present",
+      "temporality": "current",
+      "certainty": "confirmed",
+      "laterality": "unknown"
+     }
+    },
+    {
+     "category": "source_excerpt",
+     "source_quote": "принимает амлодипин",
+     "presence": "",
+     "temporality": "",
+     "certainty": "",
+     "laterality": "",
+     "annotation_authority": "unverified",
+     "assessment_annotations": {
+      "category": "medication",
+      "presence": "present",
+      "temporality": "current",
+      "certainty": "confirmed",
+      "laterality": "unknown"
+     }
+    },
+    {
+     "category": "source_excerpt",
+     "source_quote": "и аспирин",
+     "presence": "",
+     "temporality": "",
+     "certainty": "",
+     "laterality": "",
+     "annotation_authority": "unverified",
+     "assessment_annotations": {
+      "category": "medication",
+      "presence": "present",
+      "temporality": "current",
+      "certainty": "confirmed",
+      "laterality": "unknown"
+     }
+    },
+    {
+     "category": "source_excerpt",
+     "source_quote": "Цель: самостоятельно одеваться и готовить еду дома.",
+     "presence": "",
+     "temporality": "",
+     "certainty": "",
+     "laterality": "",
+     "annotation_authority": "unverified",
+     "assessment_annotations": {
+      "category": "patient_story",
+      "presence": "present",
+      "temporality": "current",
+      "certainty": "confirmed",
+      "laterality": "unknown"
+     }
+    },
+    {
+     "category": "source_excerpt",
+     "source_quote": "готовить еду дома",
+     "presence": "",
+     "temporality": "",
+     "certainty": "",
+     "laterality": "",
+     "annotation_authority": "unverified",
+     "assessment_annotations": {
+      "category": "patient_story",
+      "presence": "present",
+      "temporality": "current",
+      "certainty": "confirmed",
+      "laterality": "unknown"
+     }
+    }
+   ],
+   "requires_doctor_review": true,
+   "is_actionable": true,
+   "escalation_level": "routine",
+   "escalation_reasons": [],
+   "ai_disclosure": {
+    "ai_generated": true,
+    "requires_clinician_review": true,
+    "editable": true,
+    "code": "ai_generated_review_required"
+   },
+   "__meta": {
+    "ai_suggested_exercise_count": 0,
+    "deterministic_drug_interactions": 0,
+    "ai_extension_drug_interactions": 0,
+    "verdict": "caution",
+    "is_actionable": true,
+    "escalation_level": "routine",
+    "escalation_reasons": [],
+    "safety": {
+     "pipeline": "three-layer",
+     "logical_layers": [
+      "assess_patient_context",
+      "author_grounded_rehabilitation_plan",
+      "verify_complete_artifact"
+     ],
+     "physical_calls": 3,
+     "replayed_calls": 0,
+     "physical_call_accounting": {
+      "physical_calls": 3,
+      "per_stage": {
+       "assess_patient_context": 1,
+       "author_grounded_rehabilitation_plan": 1,
+       "verify_complete_artifact": 1
+      },
+      "unknown_usage_calls": 0,
+      "cost_is_partial": false,
+      "latency_ms": 63649
+     },
+     "aborted_attempts": [],
+     "physical_call_accounting_scope": "execution_attempt",
+     "whole_job_usage_source": "job.stage_usage",
+     "evidence_retrievals": 1,
+     "evidence_query_audit": [
+      {
+       "query": {
+        "condition": "ischemic stroke",
+        "domain": "exercise safety",
+        "icd10_code": null,
+        "max_results": 10,
+        "drugs": [],
+        "query_id": "stroke_exercise_safety_q1",
+        "intervention": "therapeutic exercise",
+        "population": "adults after stroke",
+        "rehabilitation_phase": "subacute recovery",
+        "status": "REQUIRED",
+        "reason": "Нужно определить специфические для пациентки меры предосторожности, допустимые болевые пределы и признаки прекращения или удержания нагрузки после ишемического инсульта с правосторонним гемипарезом, сниженной силой и ходьбой с четырёхопорной тростью.",
+        "origin_ids": [
+         "case_history"
+        ],
+        "search_condition": "ischemic stroke",
+        "search_intervention": "therapeutic exercise"
+       },
+       "query_id": "stroke_exercise_safety_q1",
+       "kind": "cache_lookup",
+       "source": "evidence_cache",
+       "lookup_key": "8f9c3590c9e5d23fe549828cd1596bbd",
+       "outcome": "miss",
+       "physical_request": false
+      },
+      {
+       "kind": "pubmed_exact_cache",
+       "physical_request": false,
+       "query": {
+        "condition": "ischemic stroke",
+        "domain": "exercise safety",
+        "icd10_code": null,
+        "max_results": 10,
+        "drugs": [],
+        "query_id": "stroke_exercise_safety_q1",
+        "intervention": "therapeutic exercise",
+        "population": "adults after stroke",
+        "rehabilitation_phase": "subacute recovery",
+        "status": "REQUIRED",
+        "reason": "Нужно определить специфические для пациентки меры предосторожности, допустимые болевые пределы и признаки прекращения или удержания нагрузки после ишемического инсульта с правосторонним гемипарезом, сниженной силой и ходьбой с четырёхопорной тростью.",
+        "origin_ids": [
+         "case_history"
+        ],
+        "search_condition": "ischemic stroke",
+        "search_intervention": "therapeutic exercise"
+       },
+       "lookup_key": "f6dca2d8d3c2efd1c2c4a8420fe4c227010d0f00117a10d453d49fd64c957f1b",
+       "outcome": "hit",
+       "duration_ms": 3.31
+      },
+      {
+       "query": {
+        "condition": "ischemic stroke",
+        "domain": "exercise safety",
+        "icd10_code": null,
+        "max_results": 10,
+        "drugs": [],
+        "query_id": "stroke_exercise_safety_q1",
+        "intervention": "therapeutic exercise",
+        "population": "adults after stroke",
+        "rehabilitation_phase": "subacute recovery",
+        "status": "REQUIRED",
+        "reason": "Нужно определить специфические для пациентки меры предосторожности, допустимые болевые пределы и признаки прекращения или удержания нагрузки после ишемического инсульта с правосторонним гемипарезом, сниженной силой и ходьбой с четырёхопорной тростью.",
+        "origin_ids": [
+         "case_history"
+        ],
+        "search_condition": "ischemic stroke",
+        "search_intervention": "therapeutic exercise"
+       },
+       "query_id": "stroke_exercise_safety_q1",
+       "kind": "pubmed_search",
+       "memo_hit": false,
+       "physical_request": false,
+       "candidate_condition": "ischemic stroke",
+       "candidate_intervention": "(therapeutic exercise)",
+       "query_form": "assessor_search_terms",
+       "audit": {
+        "condition": "ischemic stroke",
+        "intervention": "(therapeutic exercise)",
+        "full_query_string": "(ischemic stroke) AND ((therapeutic exercise)) AND (systematic review[pt] OR randomized controlled trial[pt] OR meta-analysis[pt] OR practice guideline[pt] OR guideline[pt]) AND humans[MeSH] AND 2016:2026[dp]",
+        "pmids_returned": [
+         "38970291",
+         "33634751",
+         "41105410",
+         "33222923",
+         "31348727",
+         "41159517",
+         "41843778",
+         "36730024",
+         "28449828",
+         "28033254"
+        ],
+        "pmids_retracted_filtered": [],
+        "pmids_decayed": [
+         "33634751",
+         "28449828",
+         "28033254"
+        ],
+        "pmids_final": [
+         "38970291",
+         "33634751",
+         "41105410",
+         "33222923",
+         "31348727",
+         "41159517",
+         "41843778",
+         "36730024",
+         "28033254"
+        ],
+        "pmids_suppressed": [],
+        "pmids_population_filtered": [],
+        "population_mesh_applied": "",
+        "evidence_grade": {
+         "level": "B",
+         "confidence": "Moderate",
+         "sr_count": 0,
+         "rct_count": 8,
+         "meta_analysis_count": 0,
+         "guideline_count": 1,
+         "unknown_type_count": 0,
+         "decayed_count": 2,
+         "suppressed_count": 0,
+         "grading_method": "pubtype_metadata"
+        },
+        "widening_applied": false,
+        "widening_reason": "",
+        "ncbi_query_translation": "",
+        "ncbi_warnings": {},
+        "pmids_abstract_truncated": [],
+        "search_duration_ms": 0.0,
+        "source": "pubmed_exact_cache",
+        "mesh_query_used": false,
+        "mesh_icd10_code": "",
+        "mesh_term_matched": "",
+        "service_version": "3.0.0"
+       }
+      },
+      {
+       "query": {
+        "condition": "ischemic stroke",
+        "domain": "exercise safety",
+        "icd10_code": null,
+        "max_results": 10,
+        "drugs": [],
+        "query_id": "stroke_exercise_safety_q1",
+        "intervention": "therapeutic exercise",
+        "population": "adults after stroke",
+        "rehabilitation_phase": "subacute recovery",
+        "status": "REQUIRED",
+        "reason": "Нужно определить специфические для пациентки меры предосторожности, допустимые болевые пределы и признаки прекращения или удержания нагрузки после ишемического инсульта с правосторонним гемипарезом, сниженной силой и ходьбой с четырёхопорной тростью.",
+        "origin_ids": [
+         "case_history"
+        ],
+        "search_condition": "ischemic stroke",
+        "search_intervention": "therapeutic exercise"
+       },
+       "query_id": "stroke_exercise_safety_q1",
+       "kind": "retraction_check",
+       "status": "not_listed_locally",
+       "pmids_excluded": [],
+       "checked_local_log": true
+      },
+      {
+       "query": {
+        "condition": "ischemic stroke",
+        "domain": "exercise safety",
+        "icd10_code": null,
+        "max_results": 10,
+        "drugs": [],
+        "query_id": "stroke_exercise_safety_q1",
+        "intervention": "therapeutic exercise",
+        "population": "adults after stroke",
+        "rehabilitation_phase": "subacute recovery",
+        "status": "REQUIRED",
+        "reason": "Нужно определить специфические для пациентки меры предосторожности, допустимые болевые пределы и признаки прекращения или удержания нагрузки после ишемического инсульта с правосторонним гемипарезом, сниженной силой и ходьбой с четырёхопорной тростью.",
+        "origin_ids": [
+         "case_history"
+        ],
+        "search_condition": "ischemic stroke",
+        "search_intervention": "therapeutic exercise"
+       },
+       "query_id": "stroke_exercise_safety_q1",
+       "kind": "retrieval_summary",
+       "outcome": "returned",
+       "memo_hit": false,
+       "duration_ms": 14.76,
+       "pmids": [
+        "38970291",
+        "33634751",
+        "41105410",
+        "33222923",
+        "31348727",
+        "41159517",
+        "41843778",
+        "36730024",
+        "28033254"
+       ],
+       "evidence_source": "pubmed",
+       "forms_searched": [
+        {
+         "query_form": "assessor_search_terms",
+         "source": "pubmed_exact_cache",
+         "ncbi_returned": 10,
+         "service_kept": 9,
+         "service_dropped": {
+          "decay_excluded": 3
+         }
+        }
+       ],
+       "retrieved_count": 9,
+       "kept_count": 9,
+       "dropped_count": 0,
+       "dropped_by_reason": {},
+       "empty_reason": ""
+      }
+     ],
+     "evidence_need_routing": [
+      {
+       "query_id": "stroke_exercise_safety_q1",
+       "declared_state": "CLINICAL_EVIDENCE_GAP",
+       "external_search": true,
+       "required": true,
+       "reason": "Нужно определить специфические для пациентки меры предосторожности, допустимые болевые пределы и признаки прекращения или удержания нагрузки после ишемического инсульта с правосторонним гемипарезом, сниженной силой и ходьбой с четырёхопорной тростью.",
+       "origin_ids": [
+        "case_history"
+       ]
+      }
+     ],
+     "evidence_ncbi_http_requests": 0,
+     "evidence_ncbi_http_retries": 0,
+     "evidence_ncbi_http_429s": 0,
+     "evidence_ncbi_http_accounting_complete": true,
+     "evidence_ncbi_http_accounting_scope": "recorded_retrieval_audit_including_checkpoints",
+     "registry_offered": 40,
+     "registry_targeting": {
+      "specialties": [
+       "neuro",
+       "occupational"
+      ],
+      "condition_keywords": [
+       "stroke_ischemic",
+       "stroke_recovery",
+       "adl_deficit"
+      ],
+      "body_regions": [
+       "BRAIN",
+       "MOTOR",
+       "UPPER_EXTREMITY",
+       "LOWER_EXTREMITY",
+       "GAIT",
+       "ADL",
+       "FUNCTIONAL"
+      ],
+      "functional_targets": [
+       "Aquatic Gait Training",
+       "Walking with Verbal Fluency",
+       "Dressing Training",
+       "Dressing Practice - Buttons and Zippers",
+       "Meal Preparation Training (Stroke)",
+       "Meal Preparation Task Training",
+       "Sustained Positioning (Anti-Spasticity)",
+       "Ultrasound Therapy - Adjunct (Stroke)"
+      ],
+      "functional_target_observations": {
+       "state": "observed",
+       "scope": "active_registry_task_phrase_snapshot",
+       "clinical_fit_assessed": false,
+       "targets": [
+        {
+         "input_index": 0,
+         "status": "offered",
+         "canonical_names": [
+          "Aquatic Gait Training",
+          "Walking with Verbal Fluency"
+         ],
+         "matching_candidate_count": 2,
+         "offered_ids": [
+          "AQUA_GAIT_001",
+          "COG_DUAL_WALK_FLUENCY_001"
+         ]
+        },
+        {
+         "input_index": 1,
+         "status": "offered",
+         "canonical_names": [
+          "Dressing Training",
+          "Dressing Practice - Buttons and Zippers"
+         ],
+         "matching_candidate_count": 2,
+         "offered_ids": [
+          "ADL_DRESSING_001",
+          "OCC_DRESSING_008"
+         ]
+        },
+        {
+         "input_index": 2,
+         "status": "offered",
+         "canonical_names": [
+          "Meal Preparation Training (Stroke)",
+          "Meal Preparation Task Training"
+         ],
+         "matching_candidate_count": 2,
+         "offered_ids": [
+          "STROKE_MEAL_PREP_001",
+          "OTV3_007"
+         ]
+        },
+        {
+         "input_index": 3,
+         "status": "offered",
+         "canonical_names": [
+          "Sustained Positioning (Anti-Spasticity)",
+          "Ultrasound Therapy - Adjunct (Stroke)"
+         ],
+         "matching_candidate_count": 2,
+         "offered_ids": [
+          "NEURO_SUSTAINED_POS_001",
+          "STROKE_ULTRASOUND_001"
+         ]
+        }
+       ],
+       "diagnostic_scope": "expanded_condition_keywords_in_request_order",
+       "diagnostic_targets": [
+        {
+         "input_index": 0,
+         "status": "offered",
+         "canonical_names": [],
+         "matching_candidate_count": 327,
+         "offered_ids": [
+          "ADL_DRESSING_001",
+          "AQUA_GAIT_001",
+          "STROKE_MEAL_PREP_001",
+          "NEURO_BRAIN_GAIT_ENDUR_001",
+          "NEURO_BRAIN_GAIT_OUTDOOR_001",
+          "NEURO_BRAIN_GAIT_OVER_001",
+          "NEURO_BRAIN_GAIT_SPEED_001",
+          "NEURO_BRAIN_GAIT_TASK_001",
+          "NEURO_BRAIN_GAIT_TREAD_001",
+          "NEURO_BWS_OVERGROUND_001",
+          "NEURO_GAIT_SYMMETRY_001",
+          "NEURO_OVERGROUND_GAIT_001",
+          "NEURO_TASK_WALK_001",
+          "STROKE_COMMUNITY_WALK_001",
+          "STROKE_DIRECTION_CHANGE_001",
+          "STROKE_HIGH_INTENSITY_GAIT_001",
+          "STROKE_OBSTACLE_WALK_001",
+          "STROKE_SPEED_GAIT_001",
+          "STROKE_UNEVEN_SURF_001",
+          "STROKE_WALKER_001",
+          "NEURO_SUSTAINED_POS_001",
+          "ADL_FEEDING_001",
+          "NEURO_BAD_RAGAZ_001",
+          "NEURO_RELAPSE_PREV_001",
+          "NEURO_GRADED_ACT_001",
+          "NEURO_ISOMETRIC_001",
+          "STROKE_AEROBIC_001",
+          "ADL_BATHING_001",
+          "AQUA_GENERAL_001",
+          "NEURO_ARM_ABILITY_001",
+          "NEURO_DVT_PREV_001",
+          "STROKE_ULTRASOUND_001",
+          "COG_DUAL_WALK_FLUENCY_001"
+         ]
+        },
+        {
+         "input_index": 1,
+         "status": "offered",
+         "canonical_names": [],
+         "matching_candidate_count": 6,
+         "offered_ids": [
+          "OCC_KITCHEN_007",
+          "OCC_DRESSING_008",
+          "OCC_DUAL_TASK_010",
+          "OCC_GRIP_006",
+          "OCC_VISUAL_SCAN_013",
+          "OCC_HANDWRITING_011"
+         ]
+        },
+        {
+         "input_index": 2,
+         "status": "offered",
+         "canonical_names": [],
+         "matching_candidate_count": 1,
+         "offered_ids": [
+          "OCC_KITCHEN_007"
+         ]
+        }
+       ]
+      }
+     },
+     "registry_pool_ids": [
+      "AQUA_GAIT_001",
+      "ADL_DRESSING_001",
+      "OCC_KITCHEN_007",
+      "STROKE_MEAL_PREP_001",
+      "NEURO_SUSTAINED_POS_001",
+      "COG_DUAL_WALK_FLUENCY_001",
+      "NEURO_BRAIN_GAIT_ENDUR_001",
+      "OCC_DRESSING_008",
+      "OCC_DUAL_TASK_010",
+      "OTV3_007",
+      "STROKE_ULTRASOUND_001",
+      "NEURO_BRAIN_GAIT_OUTDOOR_001",
+      "OCC_GRIP_006",
+      "NEURO_BRAIN_GAIT_OVER_001",
+      "OCC_VISUAL_SCAN_013",
+      "NEURO_BRAIN_GAIT_SPEED_001",
+      "OCC_HANDWRITING_011",
+      "NEURO_BRAIN_GAIT_TASK_001",
+      "NEURO_BRAIN_GAIT_TREAD_001",
+      "NEURO_BWS_OVERGROUND_001",
+      "NEURO_GAIT_SYMMETRY_001",
+      "NEURO_OVERGROUND_GAIT_001",
+      "NEURO_TASK_WALK_001",
+      "STROKE_COMMUNITY_WALK_001",
+      "STROKE_DIRECTION_CHANGE_001",
+      "STROKE_HIGH_INTENSITY_GAIT_001",
+      "STROKE_OBSTACLE_WALK_001",
+      "STROKE_SPEED_GAIT_001",
+      "STROKE_UNEVEN_SURF_001",
+      "STROKE_WALKER_001",
+      "ADL_FEEDING_001",
+      "NEURO_BAD_RAGAZ_001",
+      "NEURO_RELAPSE_PREV_001",
+      "NEURO_GRADED_ACT_001",
+      "NEURO_ISOMETRIC_001",
+      "STROKE_AEROBIC_001",
+      "ADL_BATHING_001",
+      "AQUA_GENERAL_001",
+      "NEURO_ARM_ABILITY_001",
+      "NEURO_DVT_PREV_001"
+     ],
+     "privacy_quarantined": [],
+     "model_authored_exercises": [],
+     "withheld_paths": [],
+     "repaired_paths": [],
+     "repair_used": false,
+     "gates": [
+      {
+       "gate": "repair",
+       "decision": "skipped",
+       "reason": "every claim was supported",
+       "repairable": [],
+       "unrepairable": [],
+       "folded_sentences": []
+      },
+      {
+       "gate": "content_authority",
+       "decision": "applied",
+       "withheld_content_paths": [],
+       "withheld_statement_paths": []
+      }
+     ],
+     "finding_kinds": {},
+     "segment_seconds": {
+      "registry_retrieval": 0.086,
+      "evidence_retrieval": 0.048,
+      "llm:verify_complete_artifact": 20.76,
+      "deterministic_kernel": 0.015,
+      "llm:assess_patient_context": 10.284,
+      "llm:author_grounded_rehabilitation_plan": 32.724,
+      "unattributed": 0.688
+     },
+     "wall_seconds": 64.605,
+     "context_trim": {
+      "evidence_sent": 8,
+      "evidence_sent_uncited_safety": 7,
+      "evidence_withheld_uncited": 1,
+      "registry_sent": 3,
+      "registry_withheld_unused": 37
+     },
+     "registry_names_rebound": [
+      {
+       "exercise_id": "OCC_KITCHEN_007",
+       "was": "Имитация кухонных действий",
+       "now": "Тренировка кухонных задач"
+      }
+     ],
+     "disclosed_absences": [
+      "Текущие показатели артериального давления и другие жизненные показатели не указаны в описании случая.",
+      "Когнитивный, речевой, зрительный и глотательный статус не указаны в описании случая.",
+      "Чувствительность, тонус, координация, равновесие и наличие боли не указаны в описании случая.",
+      "Уровень помощи и безопасность при одевании, приготовлении еды, переходах и ходьбе не указаны в описании случая.",
+      "Противопоказания, ограничения или предупреждающие симптомы для физической нагрузки не указаны в описании случая.",
+      "Дозы и режимы приёма амлодипина и аспирина не указаны в описании случая.",
+      "Аллергии и непереносимость не указаны в описании случая.",
+      "Условия оценки ходьбы на 50 метров и необходимость наблюдения или физической помощи не указаны в описании случая."
+     ],
+     "disclosure_provenance": [
+      {
+       "disclosure_id": "absence_56dbddde44f178c7e03b3d099da52643_0",
+       "source_kind": "assessment_missing_fact",
+       "source_text": "Не указаны текущие показатели артериального давления и другие жизненные показатели is not stated in the case.",
+       "text": "Текущие показатели артериального давления и другие жизненные показатели не указаны в описании случая.",
+       "verification": "verified"
+      },
+      {
+       "disclosure_id": "absence_56dbddde44f178c7e03b3d099da52643_1",
+       "source_kind": "assessment_missing_fact",
+       "source_text": "Не указаны когнитивный, речевой, зрительный и глотательный статус is not stated in the case.",
+       "text": "Когнитивный, речевой, зрительный и глотательный статус не указаны в описании случая.",
+       "verification": "verified"
+      },
+      {
+       "disclosure_id": "absence_56dbddde44f178c7e03b3d099da52643_2",
+       "source_kind": "assessment_missing_fact",
+       "source_text": "Не указаны чувствительность, тонус, координация, равновесие и наличие боли is not stated in the case.",
+       "text": "Чувствительность, тонус, координация, равновесие и наличие боли не указаны в описании случая.",
+       "verification": "verified"
+      },
+      {
+       "disclosure_id": "absence_56dbddde44f178c7e03b3d099da52643_3",
+       "source_kind": "assessment_missing_fact",
+       "source_text": "Не указаны уровень помощи и безопасность при одевании, приготовлении еды, переходах и ходьбе is not stated in the case.",
+       "text": "Уровень помощи и безопасность при одевании, приготовлении еды, переходах и ходьбе не указаны в описании случая.",
+       "verification": "verified"
+      },
+      {
+       "disclosure_id": "absence_56dbddde44f178c7e03b3d099da52643_4",
+       "source_kind": "assessment_missing_fact",
+       "source_text": "Не указаны противопоказания, ограничения или предупреждающие симптомы для физической нагрузки is not stated in the case.",
+       "text": "Противопоказания, ограничения или предупреждающие симптомы для физической нагрузки не указаны в описании случая.",
+       "verification": "verified"
+      },
+      {
+       "disclosure_id": "absence_56dbddde44f178c7e03b3d099da52643_5",
+       "source_kind": "assessment_missing_fact",
+       "source_text": "Не указаны дозы и режимы приёма амлодипина и аспирина is not stated in the case.",
+       "text": "Дозы и режимы приёма амлодипина и аспирина не указаны в описании случая.",
+       "verification": "verified"
+      },
+      {
+       "disclosure_id": "absence_56dbddde44f178c7e03b3d099da52643_6",
+       "source_kind": "assessment_missing_fact",
+       "source_text": "Аллергии и непереносимость не указаны is not stated in the case.",
+       "text": "Аллергии и непереносимость не указаны в описании случая.",
+       "verification": "verified"
+      },
+      {
+       "disclosure_id": "absence_56dbddde44f178c7e03b3d099da52643_7",
+       "source_kind": "assessment_missing_fact",
+       "source_text": "Не указаны условия оценки ходьбы на 50 метров и необходимость наблюдения или физической помощи is not stated in the case.",
+       "text": "Условия оценки ходьбы на 50 метров и необходимость наблюдения или физической помощи не указаны в описании случая.",
+       "verification": "verified"
+      },
+      {
+       "disclosure_id": "absence_56dbddde44f178c7e03b3d099da52643_8",
+       "source_kind": "assessment_safety_review",
+       "source_path": "reason",
+       "source_text": "В представленных данных нет текущего неразрешённого острого состояния или противопоказания, требующего остановки начала реабилитации. Недостающие сведения о жизненных показателях, симптомах и переносимости нагрузки следует раскрыть врачу и учитывать консервативно; они не препятствуют составлению проекта плана.",
+       "text": "В представленных данных нет текущего неразрешённого острого состояния или противопоказания, требующего остановки начала реабилитации. Недостающие сведения о жизненных показателях, симптомах и переносимости нагрузки следует раскрыть врачу и учитывать консервативно; они не препятствуют составлению проекта плана.",
+       "verification": "verified"
+      }
+     ],
+     "availability_notices": [],
+     "source_preparation_notices": [],
+     "source_preparation_attested_lines": 0,
+     "media_bindings": [
+      {
+       "claim_path": "phases.0.exercises.0",
+       "registry_id": "ADL_DRESSING_001",
+       "registry_version": 2,
+       "registry_content_sha256": "df09473f104b673c500f97e685a5645951c3249e63157e8ab0beedb97a90a645",
+       "media_state": "DOCTOR_MAY_ADD",
+       "video": null,
+       "reason": "registry video state 'unavailable'"
+      },
+      {
+       "claim_path": "phases.0.exercises.1",
+       "registry_id": "OCC_KITCHEN_007",
+       "registry_version": 2,
+       "registry_content_sha256": "b0b73a237c3b03e4d4cd23846cc1fc8cfd7fd02c90b86691430c6a5c95d24321",
+       "media_state": "DOCTOR_MAY_ADD",
+       "video": null,
+       "reason": "registry video state 'unavailable'"
+      },
+      {
+       "claim_path": "phases.0.exercises.2",
+       "registry_id": "NEURO_OVERGROUND_GAIT_001",
+       "registry_version": 4,
+       "registry_content_sha256": "936589e1678ac4e2fac61253a378fd5c854661533c6079a32ea8ea6807dbd363",
+       "media_state": "DOCTOR_MAY_ADD",
+       "video": null,
+       "reason": "registry video state 'verified'",
+       "preview_candidate_url": "https://staging.uzcure.com/media/exercise-videos/0531_NEURO_OVERGROUND_GAIT_001/0531_NEURO_OVERGROUND_GAIT_001.mp4",
+       "reason_code": "REGISTRY_MEDIA_CONTENT_REVIEW_REQUIRED"
+      }
+     ],
+     "artifact_signature": "8305de2346bc7a7de092c155af2d3970551ffd5175c6fc8b55e544b9ae141b4e",
+     "policy_version": "uzcure-rehab-policy/2026-10-03-minimum-evidence-staging-draft",
+     "policy_hash": "9a6f509c9b1e6494318eef8beaee90c8e092510b939817497bd05e1fbbcd22c3",
+     "progress_phases": [
+      {
+       "id": "assess_patient_context",
+       "index": 0,
+       "label_key": "generation.phase.assess_patient_context",
+       "label_default": "assess patient context",
+       "state": "done",
+       "physical_calls": 1,
+       "replayed_calls": 0
+      },
+      {
+       "id": "author_grounded_rehabilitation_plan",
+       "index": 1,
+       "label_key": "generation.phase.author_grounded_rehabilitation_plan",
+       "label_default": "author grounded rehabilitation plan",
+       "state": "done",
+       "physical_calls": 1,
+       "replayed_calls": 0
+      },
+      {
+       "id": "verify_complete_artifact",
+       "index": 2,
+       "label_key": "generation.phase.verify_complete_artifact",
+       "label_default": "verify complete artifact",
+       "state": "done",
+       "physical_calls": 1,
+       "replayed_calls": 0
+      }
+     ],
+     "clinical_gap_disclosures": []
+    },
+    "evidence_ledger_id": null,
+    "exercise_provenance": [
+     {
+      "phase_number": 1,
+      "index": 0,
+      "name": "Тренировка одевания",
+      "exercise_id": "ADL_DRESSING_001",
+      "origin": "registry",
+      "ai_suggested": false,
+      "registry_gap_reason": null,
+      "evidence_pmids": [],
+      "evidence_source": "OT Guidelines",
+      "evidence_level": "A"
+     },
+     {
+      "phase_number": 1,
+      "index": 1,
+      "name": "Тренировка кухонных задач",
+      "exercise_id": "OCC_KITCHEN_007",
+      "origin": "registry",
+      "ai_suggested": false,
+      "registry_gap_reason": null,
+      "evidence_pmids": [],
+      "evidence_source": "Gillen (2013) Stroke Rehab",
+      "evidence_level": "B"
+     },
+     {
+      "phase_number": 1,
+      "index": 2,
+      "name": "Тренировка ходьбы по ровной поверхности",
+      "exercise_id": "NEURO_OVERGROUND_GAIT_001",
+      "origin": "registry",
+      "ai_suggested": false,
+      "registry_gap_reason": null,
+      "evidence_pmids": [],
+      "evidence_source": "EBRSR 2023, AHA/ASA 2019, Cochrane 2020",
+      "evidence_level": "A"
+     }
+    ],
+    "language": {
+     "requested": "ru",
+     "source": "request",
+     "resolved": "ru",
+     "stamped": "ru",
+     "expected_script": "cyrillic",
+     "observed_script": "cyrillic",
+     "foreign_prose_words": [],
+     "mixed_script_words": [],
+     "field_script_mismatches": [],
+     "field_language_mismatches": [],
+     "consistent": true,
+     "mismatches": []
+    },
+    "artifact": {
+     "timeline": {
+      "claim_path": "plan_metadata.total_duration_weeks",
+      "paths": [
+       "plan_metadata.total_duration_weeks",
+       "plan_metadata.total_duration_days",
+       "phases.0.duration",
+       "phases.0.duration_days"
+      ],
+      "derived": {
+       "phases.0.duration_days": "server:single-phase-days-from-total",
+       "plan_metadata.total_duration_days": "server:total-days-from-weeks"
+      },
+      "problems": [],
+      "reasons": {},
+      "state": "VERIFIED"
+     },
+     "exercise_drafts": {},
+     "safety_awaiting_doctor": {},
+     "disclosure_provenance": [
+      {
+       "disclosure_id": "absence_56dbddde44f178c7e03b3d099da52643_0",
+       "source_kind": "assessment_missing_fact",
+       "source_text": "Не указаны текущие показатели артериального давления и другие жизненные показатели is not stated in the case.",
+       "text": "Текущие показатели артериального давления и другие жизненные показатели не указаны в описании случая.",
+       "verification": "verified"
+      },
+      {
+       "disclosure_id": "absence_56dbddde44f178c7e03b3d099da52643_1",
+       "source_kind": "assessment_missing_fact",
+       "source_text": "Не указаны когнитивный, речевой, зрительный и глотательный статус is not stated in the case.",
+       "text": "Когнитивный, речевой, зрительный и глотательный статус не указаны в описании случая.",
+       "verification": "verified"
+      },
+      {
+       "disclosure_id": "absence_56dbddde44f178c7e03b3d099da52643_2",
+       "source_kind": "assessment_missing_fact",
+       "source_text": "Не указаны чувствительность, тонус, координация, равновесие и наличие боли is not stated in the case.",
+       "text": "Чувствительность, тонус, координация, равновесие и наличие боли не указаны в описании случая.",
+       "verification": "verified"
+      },
+      {
+       "disclosure_id": "absence_56dbddde44f178c7e03b3d099da52643_3",
+       "source_kind": "assessment_missing_fact",
+       "source_text": "Не указаны уровень помощи и безопасность при одевании, приготовлении еды, переходах и ходьбе is not stated in the case.",
+       "text": "Уровень помощи и безопасность при одевании, приготовлении еды, переходах и ходьбе не указаны в описании случая.",
+       "verification": "verified"
+      },
+      {
+       "disclosure_id": "absence_56dbddde44f178c7e03b3d099da52643_4",
+       "source_kind": "assessment_missing_fact",
+       "source_text": "Не указаны противопоказания, ограничения или предупреждающие симптомы для физической нагрузки is not stated in the case.",
+       "text": "Противопоказания, ограничения или предупреждающие симптомы для физической нагрузки не указаны в описании случая.",
+       "verification": "verified"
+      },
+      {
+       "disclosure_id": "absence_56dbddde44f178c7e03b3d099da52643_5",
+       "source_kind": "assessment_missing_fact",
+       "source_text": "Не указаны дозы и режимы приёма амлодипина и аспирина is not stated in the case.",
+       "text": "Дозы и режимы приёма амлодипина и аспирина не указаны в описании случая.",
+       "verification": "verified"
+      },
+      {
+       "disclosure_id": "absence_56dbddde44f178c7e03b3d099da52643_6",
+       "source_kind": "assessment_missing_fact",
+       "source_text": "Аллергии и непереносимость не указаны is not stated in the case.",
+       "text": "Аллергии и непереносимость не указаны в описании случая.",
+       "verification": "verified"
+      },
+      {
+       "disclosure_id": "absence_56dbddde44f178c7e03b3d099da52643_7",
+       "source_kind": "assessment_missing_fact",
+       "source_text": "Не указаны условия оценки ходьбы на 50 метров и необходимость наблюдения или физической помощи is not stated in the case.",
+       "text": "Условия оценки ходьбы на 50 метров и необходимость наблюдения или физической помощи не указаны в описании случая.",
+       "verification": "verified"
+      },
+      {
+       "disclosure_id": "absence_56dbddde44f178c7e03b3d099da52643_8",
+       "source_kind": "assessment_safety_review",
+       "source_path": "reason",
+       "source_text": "В представленных данных нет текущего неразрешённого острого состояния или противопоказания, требующего остановки начала реабилитации. Недостающие сведения о жизненных показателях, симптомах и переносимости нагрузки следует раскрыть врачу и учитывать консервативно; они не препятствуют составлению проекта плана.",
+       "text": "В представленных данных нет текущего неразрешённого острого состояния или противопоказания, требующего остановки начала реабилитации. Недостающие сведения о жизненных показателях, симптомах и переносимости нагрузки следует раскрыть врачу и учитывать консервативно; они не препятствуют составлению проекта плана.",
+       "verification": "verified"
+      }
+     ],
+     "safety_review": {
+      "state": "NORMAL",
+      "activation_review_required": false,
+      "current_acute_status": "NONE",
+      "integrity_codes": [],
+      "gate_disposition": "PROCEED",
+      "proposed_disposition": "PROCEED",
+      "reason": "В представленных данных нет текущего неразрешённого острого состояния или противопоказания, требующего остановки начала реабилитации. Недостающие сведения о жизненных показателях, симптомах и переносимости нагрузки следует раскрыть врачу и учитывать консервативно; они не препятствуют составлению проекта плана.",
+      "concerns": [],
+      "blocking_missing_facts": [],
+      "contradictions": [],
+      "script_converted": false,
+      "localization": {
+       "target_language": "ru",
+       "verification": "verified",
+       "unverified_paths": []
+      }
+     },
+     "doctor_review_proposals": {},
+     "requires_verification_findings_review": false
+    }
+   }
+  },
+  "error_code": null,
+  "failure_class": null,
+  "outcome_kind": null,
+  "retryable": null,
+  "server_time": "2026-10-04T12:16:29.444332+00:00",
+  "error_detail": null,
+  "error_message": null,
+  "self_report": null,
+  "created_at": "2026-10-04T12:15:24.643086+00:00",
+  "started_at": "2026-10-04T12:15:24.720694+00:00",
+  "completed_at": "2026-10-04T12:16:29.444332+00:00"
+ },
+ "patient_preview": {
+  "phase": {
+   "phase_number": 1,
+   "phase_name": "Практика ходьбы и повседневных действий после инсульта",
+   "is_current": true,
+   "expected_duration_days": 63,
+   "goal": "Практиковать безопасную ходьбу с четырёхопорной тростью, одевание и кухонные действия с учётом слабости справа; переход к самостоятельному выполнению зависит от оценки безопасности.",
+   "entry_criteria": "До начала занятий врач и реабилитационная команда уточняют жизненные показатели, симптомы, ограничения нагрузки и необходимую помощь; безопасные условия каждого задания определяются при очной оценке.",
+   "exit_criteria": "Усложнять отдельное задание только после подтверждения специалистом, что пациентка выполняет его с назначенной опорой без ухудшения контроля движения или равновесия. Самостоятельное приготовление пищи требует отдельной оценки безопасности.",
+   "regression_criteria": "При ухудшении контроля шага или равновесия, боли, головокружении либо выраженной усталости остановить задание и вернуться к более простому варианту; новые симптомы обсудить с врачом."
+  },
+  "later_phases": 0,
+  "exercises": [
+   {
+    "phase_number": 1,
+    "exercise_name": "Тренировка одевания",
+    "video_source": null,
+    "exercise_id": "ADL_DRESSING_001",
+    "sets": 1,
+    "reps": null,
+    "duration_minutes": null,
+    "hold_seconds": null,
+    "stop_if_pain_exceeds": null,
+    "frequency": "Ежедневно в ходе обычного одевания после оценки необходимой помощи",
+    "days_per_week": 7,
+    "precautions": "Не тяните слабую правую руку за плечо. Если теряете равновесие или появляется боль, остановитесь и обратитесь за помощью.",
+    "contraindications": null,
+    "exercise_description": "Используйте устойчивое положение сидя и приспособления, показанные терапевтом. При одевании сначала проденьте поражённую руку или ногу, затем здоровую; при раздевании сначала освободите здоровую сторону, а поражённую — последней. Не тяните слабое плечо и используйте назначенную помощь для равновесия или застёжек.",
+    "evidence_source": "OT Guidelines",
+    "evidence_level": "A",
+    "video_url": null,
+    "thumbnail_url": null,
+    "sort_order": 100
+   },
+   {
+    "phase_number": 1,
+    "exercise_name": "Тренировка кухонных задач",
+    "video_source": null,
+    "exercise_id": "OCC_KITCHEN_007",
+    "sets": null,
+    "reps": null,
+    "duration_minutes": 20,
+    "hold_seconds": null,
+    "stop_if_pain_exceeds": null,
+    "frequency": "3 дня в неделю после оценки безопасности",
+    "days_per_week": 3,
+    "precautions": "Если стоять небезопасно, выполняйте задание сидя. При головокружении, потере равновесия или ухудшении контроля правой руки остановитесь; не используйте горячие жидкости и острые инструменты без оценки специалиста.",
+    "contraindications": "Не переходить к горячим жидкостям и острым инструментам до оценки безопасности специалистом.",
+    "exercise_description": "С эрготерапевтом отработайте знакомое кухонное действие, используя пустые ёмкости или ёмкости с холодным содержимым на устойчивой поверхности. Разместите предметы в безопасной досягаемости и потренируйте последовательность: взять, расположить и использовать принадлежности. При необходимости используйте подобранный нескользящий коврик или адаптированные ручки. Если стоять небезопасно, работайте сидя. Переходите к горячим жидкостям, острым инструментам или приготовлению пищи только после оценки движений, внимания и безопасности специалистом; отдыхайте при усталости.",
+    "evidence_source": "Gillen (2013) Stroke Rehab",
+    "evidence_level": "B",
+    "video_url": null,
+    "thumbnail_url": null,
+    "sort_order": 101
+   },
+   {
+    "phase_number": 1,
+    "exercise_name": "Тренировка ходьбы по ровной поверхности",
+    "video_source": null,
+    "exercise_id": "NEURO_OVERGROUND_GAIT_001",
+    "sets": 1,
+    "reps": null,
+    "duration_minutes": 20,
+    "hold_seconds": null,
+    "stop_if_pain_exceeds": null,
+    "frequency": "Ежедневно после определения необходимой страховки; занятие допускает паузы",
+    "days_per_week": 7,
+    "precautions": "Ходите только по свободному ровному маршруту с опорой и помощью, которые определит специалист. Остановитесь при потере равновесия, ухудшении шага, головокружении или необычных симптомах.",
+    "contraindications": "Не выполнять при запрете опоры на ноги.",
+    "exercise_description": "Идите по согласованному свободному маршруту с назначенным средством опоры и страховкой терапевта или обученного помощника. Следуйте словесным или тактильным подсказкам для рисунка шага и обращайте внимание на контроль движений, а не только расстояние. Уменьшайте помощь только после подтверждения безопасности терапевтом. Не выполняйте, пока опора на конечность запрещена.",
+    "evidence_source": "EBRSR 2023, AHA/ASA 2019, Cochrane 2020",
+    "evidence_level": "A",
+    "video_url": null,
+    "thumbnail_url": null,
+    "sort_order": 102
+   }
+  ],
+  "short_term_goals": [
+   "Практиковать безопасную ходьбу с четырёхопорной тростью, одевание и кухонные действия с учётом слабости справа; переход к самостоятельному выполнению зависит от оценки безопасности."
+  ],
+  "long_term_goals": [
+   "Стремиться самостоятельно одеваться дома после оценки безопасного способа выполнения. (Выполненные этапы одевания и необходимый уровень помощи.)",
+   "Стремиться самостоятельно готовить еду дома; сначала оценить безопасность кухонных действий. (Выполненные кухонные действия и необходимый уровень помощи.)"
+  ],
+  "diet": {
+   "tailored_for": [],
+   "recommended_foods": [],
+   "foods_to_avoid": [],
+   "supplements": [],
+   "additional_recommendations": []
+  },
+  "medications": [],
+  "medications_shown_to_patient": false
+ },
+ "evidence_pack": {
+  "source": "live author request `evidence` (the pack the plan was written from)",
+  "cited_pmids": [
+   "41105410"
+  ],
+  "articles": [
+   {
+    "pmid": "41105410",
+    "title": "Electromagnetic Stimulation to Reduce Disability After Ischemic Stroke: The EMAGINE Randomized Clinical Trial.",
+    "year": "2025",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41105410/",
+    "source": "pubmed",
+    "domain": "exercise safety",
+    "publication_types": [
+     "Research Support, Non-U.S. Gov't",
+     "Randomized Controlled Trial",
+     "Journal Article",
+     "Multicenter Study"
+    ],
+    "is_guideline": false,
+    "is_systematic_review": false,
+    "is_meta_analysis": false,
+    "is_rct": true,
+    "retraction_status": "not_listed_locally",
+    "cited_by_plan": true
+   },
+   {
+    "pmid": "28033254",
+    "title": "Efficacy of an early home-based cardiac rehabilitation program for patients after acute myocardial infarction: A three-dimensional speckle tracking echocardiography randomized trial.",
+    "year": "2016",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/28033254/",
+    "source": "pubmed",
+    "domain": "exercise safety",
+    "publication_types": [
+     "Randomized Controlled Trial",
+     "Journal Article"
+    ],
+    "is_guideline": false,
+    "is_systematic_review": false,
+    "is_meta_analysis": false,
+    "is_rct": true,
+    "retraction_status": "not_listed_locally",
+    "cited_by_plan": false
+   },
+   {
+    "pmid": "31348727",
+    "title": "Improving balance with wobble board exercises in stroke patients: single-blind, randomized clinical trial.",
+    "year": "2019",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31348727/",
+    "source": "pubmed",
+    "domain": "exercise safety",
+    "publication_types": [
+     "Randomized Controlled Trial",
+     "Journal Article"
+    ],
+    "is_guideline": false,
+    "is_systematic_review": false,
+    "is_meta_analysis": false,
+    "is_rct": true,
+    "retraction_status": "not_listed_locally",
+    "cited_by_plan": false
+   },
+   {
+    "pmid": "33222923",
+    "title": "Does overground robotic gait training improve non-motor outcomes in patients with chronic stroke? Findings from a pilot study.",
+    "year": "2020",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/33222923/",
+    "source": "pubmed",
+    "domain": "exercise safety",
+    "publication_types": [
+     "Randomized Controlled Trial",
+     "Journal Article"
+    ],
+    "is_guideline": false,
+    "is_systematic_review": false,
+    "is_meta_analysis": false,
+    "is_rct": true,
+    "retraction_status": "not_listed_locally",
+    "cited_by_plan": false
+   },
+   {
+    "pmid": "33634751",
+    "title": "Guidelines for the use and interpretation of assays for monitoring autophagy (4th edition)(1).",
+    "year": "2021",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/33634751/",
+    "source": "pubmed",
+    "domain": "exercise safety",
+    "publication_types": [
+     "Research Support, Non-U.S. Gov't",
+     "Guideline",
+     "Research Support, N.I.H., Extramural",
+     "Journal Article",
+     "Research Support, U.S. Gov't, Non-P.H.S."
+    ],
+    "is_guideline": true,
+    "is_systematic_review": false,
+    "is_meta_analysis": false,
+    "is_rct": false,
+    "retraction_status": "not_listed_locally",
+    "cited_by_plan": false
+   },
+   {
+    "pmid": "36730024",
+    "title": "Effects of 2-Year-Long Maintenance Training and Detraining on 558 Subacute Ischemic Stroke Patients' Clinical-Motor Symptoms.",
+    "year": "2023",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/36730024/",
+    "source": "pubmed",
+    "domain": "exercise safety",
+    "publication_types": [
+     "Randomized Controlled Trial",
+     "Journal Article",
+     "Research Support, Non-U.S. Gov't"
+    ],
+    "is_guideline": false,
+    "is_systematic_review": false,
+    "is_meta_analysis": false,
+    "is_rct": true,
+    "retraction_status": "not_listed_locally",
+    "cited_by_plan": false
+   },
+   {
+    "pmid": "38970291",
+    "title": "The impact of physical therapy intervention of dysphagia on preventing pneumonia in acute stroke patients: A randomized controlled trial.",
+    "year": "2024",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38970291/",
+    "source": "pubmed",
+    "domain": "exercise safety",
+    "publication_types": [
+     "Randomized Controlled Trial",
+     "Journal Article"
+    ],
+    "is_guideline": false,
+    "is_systematic_review": false,
+    "is_meta_analysis": false,
+    "is_rct": true,
+    "retraction_status": "not_listed_locally",
+    "cited_by_plan": false
+   },
+   {
+    "pmid": "41159517",
+    "title": "Effects of transcranial direct current stimulation combined with gait-oriented motor training on disability, quality of life, and motor function in individuals with subacute stroke: a randomized controlled trial.",
+    "year": "2025",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41159517/",
+    "source": "pubmed",
+    "domain": "exercise safety",
+    "publication_types": [
+     "Randomized Controlled Trial",
+     "Journal Article"
+    ],
+    "is_guideline": false,
+    "is_systematic_review": false,
+    "is_meta_analysis": false,
+    "is_rct": true,
+    "retraction_status": "not_listed_locally",
+    "cited_by_plan": false
+   },
+   {
+    "pmid": "41843778",
+    "title": "Adherence to and Engagement With an mHealth Physical Activity Intervention After Mild Stroke or Transient Ischemic Attack: Secondary Analysis of a Feasibility Randomized Controlled Trial.",
+    "year": "2026",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41843778/",
+    "source": "pubmed",
+    "domain": "exercise safety",
+    "publication_types": [
+     "Randomized Controlled Trial",
+     "Journal Article",
+     "Research Support, Non-U.S. Gov't"
+    ],
+    "is_guideline": false,
+    "is_systematic_review": false,
+    "is_meta_analysis": false,
+    "is_rct": true,
+    "retraction_status": "not_listed_locally",
+    "cited_by_plan": false
+   }
+  ],
+  "named_without_record": []
+ }
+}

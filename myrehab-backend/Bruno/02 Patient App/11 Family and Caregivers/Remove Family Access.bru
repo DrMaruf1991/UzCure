@@ -1,0 +1,51 @@
+meta {
+  name: Remove Family Access
+  type: http
+  seq: 4
+}
+
+delete {
+  url: {{baseUrl}}/api/patient/family-access/{{linkId}}
+  body: none
+  auth: bearer
+}
+
+params:path {
+  link_id: {{linkId}}
+}
+
+auth:bearer {
+  token: {{patientAccessToken}}
+}
+
+docs {
+  # Remove Family Access
+
+  `DELETE /api/patient/family-access/{link_id}`
+
+  Backs the "Remove Kamola's access" button.
+
+  Soft delete, matching the web path: `is_active = False` revokes every read
+  immediately (`active_caregiver_link_filter` is the single definition of
+  "currently has access"), while the row survives so the alerts already
+  delivered keep their provenance and the notice below has something to hang
+  on.
+
+  | | |
+  |---|---|
+  | App | `patient` |
+  | Role required | `patient` |
+  | Auth | Bearer `{{patientAccessToken}}` |
+  | Route group | `patient_write` |
+  | Rollout | `shadow` - reviewed and mounted; the client may build against it. |
+
+  **Retry (server_idempotent).** Repeating the call produces the same end state, so a retry is safe -- but it is a WRITE, so retry with backoff, not in a tight loop.
+
+  ## Responses
+  - `200` Successful Response
+  - `422` Validation Error
+
+  ## Variables
+  - `{{linkId}}` - filled in by `GET /api/patient/family-access`
+
+}

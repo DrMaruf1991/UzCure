@@ -1,0 +1,97 @@
+{
+  "job_id": "271c947510af4dd7a74fad496b34f129",
+  "patient_id": 3,
+  "status": "failed",
+  "progress_step": "repair_rejected_artifact_paths",
+  "phases": [
+    {
+      "id": "understanding",
+      "state": "done",
+      "started_at": "2026-09-21T12:18:18.287388+00:00",
+      "completed_at": "2026-09-21T12:19:04.758732+00:00"
+    },
+    {
+      "id": "constructing",
+      "state": "done",
+      "started_at": "2026-09-21T12:19:51.037450+00:00",
+      "completed_at": "2026-09-21T12:23:39.539687+00:00"
+    },
+    {
+      "id": "verifying",
+      "state": "failed",
+      "started_at": "2026-09-21T12:23:39.712106+00:00",
+      "completed_at": null
+    }
+  ],
+  "clinical_stages": [
+    {
+      "id": "prepare_case",
+      "state": "done",
+      "started_at": "2026-09-21T12:18:18.264652Z",
+      "completed_at": "2026-09-21T12:18:18.268123Z"
+    },
+    {
+      "id": "assess_patient_context",
+      "state": "done",
+      "started_at": "2026-09-21T12:18:18.268125Z",
+      "completed_at": "2026-09-21T12:19:04.775875Z"
+    },
+    {
+      "id": "check_readiness",
+      "state": "done",
+      "started_at": "2026-09-21T12:19:04.775876Z",
+      "completed_at": "2026-09-21T12:19:04.948384Z"
+    },
+    {
+      "id": "retrieve_evidence",
+      "state": "done",
+      "started_at": "2026-09-21T12:19:04.948385Z",
+      "completed_at": "2026-09-21T12:19:50.894224Z"
+    },
+    {
+      "id": "match_exercises",
+      "state": "done",
+      "started_at": "2026-09-21T12:19:50.894234Z",
+      "completed_at": "2026-09-21T12:19:50.973779Z"
+    },
+    {
+      "id": "author_grounded_rehabilitation_plan",
+      "state": "done",
+      "started_at": "2026-09-21T12:19:50.973789Z",
+      "completed_at": "2026-09-21T12:23:39.638122Z"
+    },
+    {
+      "id": "validate_prescriptions",
+      "state": "done",
+      "started_at": "2026-09-21T12:23:39.638126Z",
+      "completed_at": "2026-09-21T12:23:39.650257Z"
+    },
+    {
+      "id": "verify_complete_artifact",
+      "state": "failed",
+      "started_at": "2026-09-21T12:23:39.650264Z",
+      "completed_at": null
+    },
+    {
+      "id": "bind_demonstrations",
+      "state": "pending",
+      "started_at": null,
+      "completed_at": null
+    },
+    {
+      "id": "prepare_review",
+      "state": "pending",
+      "started_at": null,
+      "completed_at": null
+    }
+  ],
+  "error_code": "PHYSICAL_CALL_CAP_REACHED",
+  "error_message": "The generation reached its cap of 3 provider requests; no further request was sent. This generation cannot make additional requests; review the cause before starting a new generation. Reasons: REVIEW_FINDING [finding 1] | technical_recovery_exhausted [finding 2]",
+  "failure_class": "validation",
+  "outcome_kind": "technical",
+  "retryable": false,
+  "attempt_count": 1,
+  "created_at": "2026-09-21T12:18:18.141257+00:00",
+  "started_at": "2026-09-21T12:18:18.242994+00:00",
+  "completed_at": "2026-09-21T12:25:31.571085+00:00"
+}

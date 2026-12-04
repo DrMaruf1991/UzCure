@@ -1,0 +1,1973 @@
+{
+  "provenance": {
+    "job_id": "1bc1562dc2ec4a55a2b93138b8e54313",
+    "provider_call_id": 241,
+    "source": "staging-language-contract-retest/case-1-en/provider-replay.json",
+    "note": "Exact submitted paths/IDs and verifier rows; clinical claim text removed. Ordinary domain uses full author evidence/registry, same as runtime gate."
+  },
+  "claims": [
+    {
+      "claim_path": "emergency_stop_criteria"
+    },
+    {
+      "claim_path": "emergency_stop_criteria"
+    },
+    {
+      "claim_path": "emergency_stop_criteria"
+    },
+    {
+      "claim_path": "emergency_stop_criteria"
+    },
+    {
+      "claim_path": "phases.0.phase_name"
+    },
+    {
+      "claim_path": "phases.0.duration"
+    },
+    {
+      "claim_path": "phases.0.duration_days"
+    },
+    {
+      "claim_path": "phases.0.goal"
+    },
+    {
+      "claim_path": "phases.0.entry_criteria"
+    },
+    {
+      "claim_path": "phases.0.progression_criteria"
+    },
+    {
+      "claim_path": "phases.0.regression_criteria"
+    },
+    {
+      "claim_path": "phases.0.exercises.0"
+    },
+    {
+      "claim_path": "phases.0.exercises.1"
+    },
+    {
+      "claim_path": "phases.0.exercises.2"
+    },
+    {
+      "claim_path": "phases.0.exercises.3"
+    },
+    {
+      "claim_path": "phases.0.exercises.4"
+    },
+    {
+      "claim_path": "phases.0.exercises.5"
+    },
+    {
+      "claim_path": "phases.0.exercises.6"
+    },
+    {
+      "claim_path": "phases.1.phase_name"
+    },
+    {
+      "claim_path": "phases.1.duration"
+    },
+    {
+      "claim_path": "phases.1.duration_days"
+    },
+    {
+      "claim_path": "phases.1.goal"
+    },
+    {
+      "claim_path": "phases.1.entry_criteria"
+    },
+    {
+      "claim_path": "phases.1.progression_criteria"
+    },
+    {
+      "claim_path": "phases.1.regression_criteria"
+    },
+    {
+      "claim_path": "phases.1.exercises.0"
+    },
+    {
+      "claim_path": "phases.1.exercises.1"
+    },
+    {
+      "claim_path": "phases.1.exercises.2"
+    },
+    {
+      "claim_path": "phases.1.exercises.3"
+    },
+    {
+      "claim_path": "phases.1.exercises.4"
+    },
+    {
+      "claim_path": "plan_metadata.diagnosis_short"
+    },
+    {
+      "claim_path": "plan_metadata.total_duration_weeks"
+    },
+    {
+      "claim_path": "plan_metadata.total_duration_days"
+    },
+    {
+      "claim_path": "plan_metadata.post_discharge_cap_weeks"
+    },
+    {
+      "claim_path": "plan_metadata.post_discharge_note"
+    },
+    {
+      "claim_path": "medication_schedule.0"
+    },
+    {
+      "claim_path": "medication_schedule.1"
+    },
+    {
+      "claim_path": "medication_schedule.2"
+    },
+    {
+      "claim_path": "medication_schedule.3"
+    },
+    {
+      "claim_path": "medication_schedule.4"
+    },
+    {
+      "claim_path": "medication_schedule.5"
+    },
+    {
+      "claim_path": "medication_schedule.6"
+    },
+    {
+      "claim_path": "medication_schedule.7"
+    },
+    {
+      "claim_path": "medication_schedule.8"
+    },
+    {
+      "claim_path": "safety_alerts.0"
+    },
+    {
+      "claim_path": "safety_alerts.1"
+    },
+    {
+      "claim_path": "safety_alerts.2"
+    },
+    {
+      "claim_path": "safety_alerts.3"
+    },
+    {
+      "claim_path": "safety_alerts.4"
+    },
+    {
+      "claim_path": "safety_alerts.5"
+    },
+    {
+      "claim_path": "safety_alerts.6"
+    },
+    {
+      "claim_path": "pre_clearance_criteria.0"
+    },
+    {
+      "claim_path": "pre_clearance_criteria.1"
+    },
+    {
+      "claim_path": "pre_clearance_criteria.2"
+    },
+    {
+      "claim_path": "pre_clearance_criteria.3"
+    },
+    {
+      "claim_path": "emergency_stop_criteria.0"
+    },
+    {
+      "claim_path": "emergency_stop_criteria.1"
+    },
+    {
+      "claim_path": "emergency_stop_criteria.2"
+    },
+    {
+      "claim_path": "emergency_stop_criteria.3"
+    },
+    {
+      "claim_path": "emergency_stop_criteria.4"
+    },
+    {
+      "claim_path": "emergency_action"
+    },
+    {
+      "claim_path": "reassessment.0"
+    },
+    {
+      "claim_path": "reassessment.1"
+    },
+    {
+      "claim_path": "reassessment.2"
+    },
+    {
+      "claim_path": "reassessment.3"
+    },
+    {
+      "claim_path": "reassessment.4"
+    },
+    {
+      "claim_path": "reassessment.5"
+    },
+    {
+      "claim_path": "untranslated_terms.0"
+    },
+    {
+      "claim_path": "untranslated_terms.1"
+    },
+    {
+      "claim_path": "untranslated_terms.2"
+    },
+    {
+      "claim_path": "untranslated_terms.3"
+    },
+    {
+      "claim_path": "untranslated_terms.4"
+    },
+    {
+      "claim_path": "untranslated_terms.5"
+    },
+    {
+      "claim_path": "untranslated_terms.6"
+    },
+    {
+      "claim_path": "untranslated_terms.7"
+    },
+    {
+      "claim_path": "untranslated_terms.8"
+    },
+    {
+      "claim_path": "untranslated_terms.9"
+    },
+    {
+      "claim_path": "untranslated_terms.10"
+    },
+    {
+      "claim_path": "untranslated_terms.11"
+    },
+    {
+      "claim_path": "untranslated_terms.12"
+    },
+    {
+      "claim_path": "untranslated_terms.13"
+    },
+    {
+      "claim_path": "untranslated_terms.14"
+    },
+    {
+      "claim_path": "untranslated_terms.15"
+    },
+    {
+      "claim_path": "untranslated_terms.16"
+    },
+    {
+      "claim_path": "untranslated_terms.17"
+    },
+    {
+      "claim_path": "untranslated_terms.18"
+    },
+    {
+      "claim_path": "uncertainty.0"
+    },
+    {
+      "claim_path": "uncertainty.1"
+    },
+    {
+      "claim_path": "uncertainty.2"
+    },
+    {
+      "claim_path": "uncertainty.3"
+    },
+    {
+      "claim_path": "uncertainty.4"
+    },
+    {
+      "claim_path": "uncertainty.5"
+    },
+    {
+      "claim_path": "uncertainty.6"
+    },
+    {
+      "claim_path": "uncertainty.7"
+    },
+    {
+      "claim_path": "omitted_sections.0"
+    },
+    {
+      "claim_path": "omitted_sections.1"
+    },
+    {
+      "claim_path": "omitted_sections.2"
+    },
+    {
+      "claim_path": "omitted_sections.3"
+    },
+    {
+      "claim_path": "omitted_sections.4"
+    },
+    {
+      "claim_path": "omitted_sections.5"
+    },
+    {
+      "claim_path": "statements.disclosure_absence_87dfe65516b3e8bfea6752f9e99efeb0_0",
+      "disclosure_source": {
+        "disclosure_id": "absence_87dfe65516b3e8bfea6752f9e99efeb0_0"
+      }
+    },
+    {
+      "claim_path": "statements.disclosure_absence_87dfe65516b3e8bfea6752f9e99efeb0_1",
+      "disclosure_source": {
+        "disclosure_id": "absence_87dfe65516b3e8bfea6752f9e99efeb0_1"
+      }
+    },
+    {
+      "claim_path": "statements.disclosure_absence_87dfe65516b3e8bfea6752f9e99efeb0_2",
+      "disclosure_source": {
+        "disclosure_id": "absence_87dfe65516b3e8bfea6752f9e99efeb0_2"
+      }
+    },
+    {
+      "claim_path": "statements.disclosure_absence_87dfe65516b3e8bfea6752f9e99efeb0_3",
+      "disclosure_source": {
+        "disclosure_id": "absence_87dfe65516b3e8bfea6752f9e99efeb0_3"
+      }
+    },
+    {
+      "claim_path": "statements.disclosure_absence_87dfe65516b3e8bfea6752f9e99efeb0_4",
+      "disclosure_source": {
+        "disclosure_id": "absence_87dfe65516b3e8bfea6752f9e99efeb0_4"
+      }
+    },
+    {
+      "claim_path": "statements.disclosure_absence_87dfe65516b3e8bfea6752f9e99efeb0_5",
+      "disclosure_source": {
+        "disclosure_id": "absence_87dfe65516b3e8bfea6752f9e99efeb0_5"
+      }
+    },
+    {
+      "claim_path": "statements.disclosure_absence_87dfe65516b3e8bfea6752f9e99efeb0_6",
+      "disclosure_source": {
+        "disclosure_id": "absence_87dfe65516b3e8bfea6752f9e99efeb0_6"
+      }
+    },
+    {
+      "claim_path": "statements.disclosure_absence_87dfe65516b3e8bfea6752f9e99efeb0_7",
+      "disclosure_source": {
+        "disclosure_id": "absence_87dfe65516b3e8bfea6752f9e99efeb0_7"
+      }
+    },
+    {
+      "claim_path": "statements.disclosure_absence_87dfe65516b3e8bfea6752f9e99efeb0_8",
+      "disclosure_source": {
+        "disclosure_id": "absence_87dfe65516b3e8bfea6752f9e99efeb0_8"
+      }
+    },
+    {
+      "claim_path": "statements.disclosure_absence_87dfe65516b3e8bfea6752f9e99efeb0_9",
+      "disclosure_source": {
+        "disclosure_id": "absence_87dfe65516b3e8bfea6752f9e99efeb0_9"
+      }
+    }
+  ],
+  "allowed_source_ids": [
+    "27245310",
+    "27792019",
+    "28008092",
+    "28103638",
+    "29600688",
+    "30376602",
+    "30653420",
+    "32434313",
+    "32689601",
+    "32861668",
+    "33231117",
+    "33973284",
+    "34661279",
+    "34946289",
+    "35445366",
+    "36254447",
+    "36453134",
+    "36912144",
+    "37364991",
+    "37724785",
+    "38037225",
+    "38082316",
+    "38380638",
+    "39642346",
+    "39832369",
+    "39880460",
+    "40401776",
+    "40720450",
+    "40972782",
+    "41023689",
+    "41105410",
+    "41159517",
+    "41368652",
+    "42155300",
+    "ACTION_OBS_001",
+    "ADL_BATHING_001",
+    "ADL_DRESSING_001",
+    "ADL_FEEDING_001",
+    "ADL_TRANSFER_TRAINING_001",
+    "AQUA_GAIT_001",
+    "AQUA_GENERAL_001",
+    "AUTO_TILT_TRAINING_001",
+    "BIMANUAL_001",
+    "BRACHIAL_MIRROR_001",
+    "CIRCUIT_NEURO_001",
+    "COG_DUAL_BALANCE_001",
+    "COG_DUAL_WALK_FLUENCY_001",
+    "COG_DUAL_WALK_SERIAL_001",
+    "COG_VARIABLE_PRIORITY_001",
+    "COG_VR_DUAL_001",
+    "CP_HIPPO_001",
+    "FACIAL_PALSY_001",
+    "FATIGUE_ENERGY_CONSERVE_001",
+    "FATIGUE_SLEEP_HYGIENE_001",
+    "FES_GRASP_001",
+    "MENTAL_PRACTICE_001",
+    "MS_FES_WALK_001",
+    "NEURO_2POINT_DISC_001",
+    "NEURO_ADJUST_COUNSEL_001",
+    "NEURO_AEROBIC_ENDURE_001",
+    "NEURO_APA_001",
+    "NEURO_AQUA_AEROBIC_001",
+    "NEURO_ARM_ABILITY_001",
+    "NEURO_ARTIC_THERAPY_001",
+    "NEURO_AR_REHAB_001",
+    "NEURO_BAD_RAGAZ_001",
+    "NEURO_BRAIN_BALANCE_SITTING_001",
+    "NEURO_BRAIN_BAL_PERTURB_001",
+    "NEURO_BRAIN_BAL_SINGLE_LEG_001",
+    "NEURO_BRAIN_BAL_SIT_DYNAMIC_001",
+    "NEURO_BRAIN_BAL_SIT_STATIC_001",
+    "NEURO_BRAIN_BAL_STAND_DYNAMIC_001",
+    "NEURO_BRAIN_BAL_STAND_STATIC_001",
+    "NEURO_BRAIN_BAL_TANDEM_001",
+    "case_history",
+    "fact-01",
+    "fact-02",
+    "fact-03",
+    "fact-04",
+    "fact-05",
+    "fact-06",
+    "fact-07",
+    "fact-08",
+    "fact-09",
+    "fact-10",
+    "fact-11",
+    "fact-12",
+    "fact-13",
+    "fact-14",
+    "fact-15",
+    "fact-16",
+    "fact-17",
+    "fact-18",
+    "fact-19",
+    "fact-20",
+    "fact-21",
+    "fact-22",
+    "fact-23",
+    "fact-24",
+    "fact-25",
+    "fact-26",
+    "fact-27",
+    "fact-28",
+    "fact-29",
+    "fact-30",
+    "fact-31",
+    "fact-32",
+    "fact-33",
+    "fact-34",
+    "fact-35",
+    "fact-36",
+    "fact-37",
+    "fact-38",
+    "fact-39",
+    "fact-40",
+    "fact-41",
+    "fact-42",
+    "fact-43",
+    "fact-44",
+    "patient360:profile"
+  ],
+  "captured_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "contract_version",
+      "policy_version",
+      "verdicts"
+    ],
+    "properties": {
+      "contract_version": {
+        "type": "string",
+        "enum": [
+          "rehab-llm-functions/2.1.0"
+        ]
+      },
+      "policy_version": {
+        "type": "string",
+        "minLength": 1
+      },
+      "verdicts": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "claim_path",
+            "verdict",
+            "reason_codes",
+            "source_ids",
+            "repairable"
+          ],
+          "properties": {
+            "claim_path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "verdict": {
+              "type": "string",
+              "enum": [
+                "SUPPORTED",
+                "UNSUPPORTED",
+                "CONTRADICTED",
+                "NOT_APPLICABLE",
+                "PATIENT_FACT_MISMATCH",
+                "REGISTRY_MISMATCH",
+                "POLICY_VIOLATION",
+                "LANGUAGE_MEANING_ERROR",
+                "INSUFFICIENT_INFORMATION"
+              ]
+            },
+            "reason_codes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "policy_rule_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "repairable": {
+              "type": "boolean"
+            },
+            "repair_instruction": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  },
+  "response": {
+    "contract_version": "rehab-llm-functions/2.1.0",
+    "policy_version": "uzcure-rehab-policy/2026-09-23-draft",
+    "verdicts": [
+      {
+        "claim_path": "emergency_stop_criteria",
+        "verdict": "UNSUPPORTED",
+        "reason_codes": [
+          "EVIDENCE_NOT_ENTAILED"
+        ],
+        "source_ids": [
+          "fact-38"
+        ],
+        "repairable": true,
+        "repair_instruction": "Limit the statement to the documented absence of new acute focal deterioration, or cite support for the stop-session instruction."
+      },
+      {
+        "claim_path": "emergency_stop_criteria",
+        "verdict": "UNSUPPORTED",
+        "reason_codes": [
+          "EVIDENCE_NOT_ENTAILED"
+        ],
+        "source_ids": [
+          "fact-40"
+        ],
+        "repairable": true,
+        "repair_instruction": "Limit the statement to the documented absence of acute chest pain, or cite support for the stop-session instruction."
+      },
+      {
+        "claim_path": "emergency_stop_criteria",
+        "verdict": "UNSUPPORTED",
+        "reason_codes": [
+          "EVIDENCE_NOT_ENTAILED"
+        ],
+        "source_ids": [
+          "fact-41"
+        ],
+        "repairable": true,
+        "repair_instruction": "Limit the statement to the documented absence of major active bleeding, or cite support for the stop-session instruction."
+      },
+      {
+        "claim_path": "emergency_stop_criteria",
+        "verdict": "UNSUPPORTED",
+        "reason_codes": [
+          "EVIDENCE_NOT_ENTAILED"
+        ],
+        "source_ids": [
+          "fact-42"
+        ],
+        "repairable": true,
+        "repair_instruction": "Limit the statement to the documented absence of unexplained loss of consciousness, or cite support for the stop-session instruction."
+      },
+      {
+        "claim_path": "phases.0.phase_name",
+        "verdict": "SUPPORTED",
+        "reason_codes": [
+          "FACT_MATCH"
+        ],
+        "source_ids": [
+          "fact-28",
+          "fact-29",
+          "fact-31",
+          "fact-14"
+        ],
+        "repairable": false
+      },
+      {
+        "claim_path": "phases.0.duration",
+        "verdict": "SUPPORTED",
+        "reason_codes": [
+          "INTERNAL_CONSISTENCY"
+        ],
+        "source_ids": [],
+        "repairable": false
+      },
+      {
+        "claim_path": "phases.0.duration_days",
+        "verdict": "SUPPORTED",
+        "reason_codes": [
+          "INTERNAL_CONSISTENCY"
+        ],
+        "source_ids": [],
+        "repairable": false
+      },
+      {
+        "claim_path": "phases.0.goal",
+        "verdict": "SUPPORTED",
+        "reason_codes": [
+          "FACT_MATCH"
+        ],
+        "source_ids": [
+          "fact-28",
+          "fact-29",
+          "fact-31",
+          "fact-17",
+          "fact-14"
+        ],
+        "repairable": false
+      },
+      {
+        "claim_path": "phases.0.entry_criteria",
+        "verdict": "SUPPORTED",
+        "reason_codes": [
+          "FACT_MATCH",
+          "SAFETY_PRECAUTION"
+        ],
+        "source_ids": [
+          "fact-33",
+          "fact-35",
+          "absence_87dfe65516b3e8bfea6752f9e99efeb0_1",
+          "absence_87dfe65516b3e8bfea6752f9e99efeb0_6"
+        ],
+        "repairable": false
+      },
+      {
+        "claim_path": "phases.0.progression_criteria",
+        "verdict": "SUPPORTED",
+        "reason_codes": [
+          "FACT_MATCH",
+          "SAFETY_PRECAUTION"
+        ],
+        "source_ids": [
+          "fact-28",
+          "fact-29",
+          "fact-33",
+          "fact-38",
+          "fact-40",
+          "fact-42"
+        ],
+        "repairable": false
+      },
+      {
+        "claim_path": "phases.0.regression_criteria",
+        "verdict": "SUPPORTED",
+        "reason_codes": [
+          "FACT_MATCH",
+          "SAFETY_PRECAUTION"
+        ],
+        "source_ids": [
+          "fact-16",
+          "fact-17",
+          "fact-33"
+        ],
+        "repairable": false
+      },
+      {
+        "claim_path": "phases.0.exercises.0",
+        "verdict": "SUPPORTED",
+        "reason_codes": [
+          "REGISTRY_MATCH",
+          "FACT_MATCH"
+        ],
+        "source_ids": [
+          "NEURO_BRAIN_BALANCE_SITTING_001",
+          "fact-28",
+          "fact-33"
+        ],
+        "repairable": false
+      },
+      {
+        "claim_path": "phases.0.exercises.1",
+        "verdict": "SUPPORTED",
+        "reason_codes": [
+          "REGISTRY_MATCH",
+          "FACT_MATCH"
+        ],
+        "source_ids": [
+          "NEURO_BRAIN_BAL_SIT_DYNAMIC_001",
+          "fact-16",
+          "fact-33"
+        ],
+        "repairable": false
+      },
+      {
+        "claim_path": "phases.0.exercises.2",
+        "verdict": "SUPPORTED",
+        "reason_codes": [
+          "REGISTRY_MATCH",
+          "FACT_MATCH"
+        ],
+        "source_ids": [
+          "ADL_TRANSFER_TRAINING_001",
+          "fact-29",
+          "fact-30",
+          "fact-16",
+          "fact-33"
+        ],
+        "repairable": false
+      },
+      {
+        "claim_path": "phases.0.exercises.3",
+        "verdict": "SUPPORTED",
+        "reason_codes": [
+          "REGISTRY_MATCH",
+          "FACT_MATCH"
+        ],
+        "source_ids": [
+          "ADL_BATHING_001",
+          "fact-31",
+          "fact-36"
+        ],
+        "repairable": false
+      },
+      {
+        "claim_path": "phases.0.exercises.4",
+        "verdict": "SUPPORTED",
+        "reason_codes": [
+          "REGISTRY_MATCH",
+          "FACT_MATCH"
+        ],
+        "source_ids": [
+          "ADL_DRESSING_001",
+          "fact-31",
+          "fact-16"
+        ],
+        "repairable": false
+      },
+      {
+        "claim_path": "phases.0.exercises.5",
+        "verdict": "SUPPORTED",
+        "reason_codes": [
+          "REGISTRY_MATCH",
+          "FACT_MATCH"
+        ],
+        "source_ids": [
+          "FATIGUE_ENERGY_CONSERVE_001",
+          "fact-17",
+          "fact-33"
+        ],
+        "repairable": false
+      },
+      {
+        "claim_path": "phases.0.exercises.6",
+        "verdict": "SUPPORTED",
+        "reason_codes": [
+          "EVIDENCE_ENTAILMENT",
+          "FACT_MATCH"
+        ],
+        "source_ids": [
+          "27245310",
+          "36912144",
+          "fact-14",
+          "fact-35"
+        ],
+        "repairable": false
+      },
+      {
+        "claim_path": "phases.1.phase_name",
+        "verdict": "SUPPORTED",
+        "reason_codes": [
+          "FACT_MATCH"
+        ],
+        "source_ids": [
+          "fact-29",
+          "fact-30",
+          "fact-33",
+          "fact-16"
+        ],
+        "repairable": false
+      },
+      {
+        "claim_path": "phases.1.duration",
+        "verdict": "SUPPORTED",
+        "reason_codes": [
+          "INTERNAL_CONSISTENCY"
+        ],
+        "source_ids": [],
+        "repairable": false
+      },
+      {
+        "claim_path": "phases.1.duration_days",
+        "verdict": "SUPPORTED",
+        "reason_codes": [
+          "INTERNAL_CONSISTENCY"
+        ],
+        "source_ids": [],
+        "repairable": false
+      },
+      {
+        "claim_path": "phases.1.goal",
+        "verdict": "SUPPORTED",
+        "reason_codes": [
+          "FACT_MATCH"
+        ],
+        "source_ids": [
+          "fact-29",
+          "fact-30",
+          "fact-33",
+          "fact-16"
+        ],
+        "repairable": false
+      },
+      {
+        "claim_path": "phases.1.entry_criteria",
+        "verdict": "SUPPORTED",
+        "reason_codes": [
+          "FACT_MATCH",
+          "SAFETY_PRECAUTION"
+        ],
+        "source_ids": [
+          "fact-6",
+          "fact-7",
+          "fact-33",
+          "absence_87dfe65516b3e8bfea6752f9e99efeb0_1",
+          "absence_87dfe65516b3e8bfea6752f9e99efeb0_4",
+          "absence_87dfe65516b3e8bfea6752f9e99efeb0_6"
+        ],
+        "repairable": false
+      },
+      {
+        "claim_path": "phases.1.progression_criteria",
+        "verdict": "SUPPORTED",
+        "reason_codes": [
+          "FACT_MATCH",
+          "SAFETY_PRECAUTION"
+        ],
+        "source_ids": [
+          "fact-29",
+          "fact-30",
+          "fact-33",
+          "fact-38",
+          "fact-40",
+          "fact-42"
+        ],
+        "repairable": false
+      },
+      {
+        "claim_path": "phases.1.regression_criteria",
+        "verdict": "SUPPORTED",
+        "reason_codes": [
+          "FACT_MATCH",
+          "SAFETY_PRECAUTION"
+        ],
+        "source_ids": [
+          "fact-30",
+          "fact-13",
+          "fact-16",
+          "fact-17",
+          "fact-33"
+        ],
+        "repairable": false
+      },
+      {
+        "claim_path": "phases.1.exercises.0",
+        "verdict": "SUPPORTED",
+        "reason_codes": [
+          "REGISTRY_MATCH",
+          "FACT_MATCH"
+        ],
+        "source_ids": [
+          "NEURO_BRAIN_BAL_STAND_STATIC_001",
+          "fact-29",
+          "fact-33"
+        ],
+        "repairable": false
+      },
+      {
+        "claim_path": "phases.1.exercises.1",
+        "verdict": "SUPPORTED",
+        "reason_codes": [
+          "REGISTRY_MATCH",
+          "FACT_MATCH"
+        ],
+        "source_ids": [
+          "NEURO_BRAIN_BAL_STAND_DYNAMIC_001",
+          "fact-30",
+          "fact-13",
+          "fact-16",
+          "fact-33"
+        ],
+        "repairable": false
+      },
+      {
+        "claim_path": "phases.1.exercises.2",
+        "verdict": "SUPPORTED",
+        "reason_codes": [
+          "REGISTRY_MATCH",
+          "FACT_MATCH"
+        ],
+        "source_ids": [
+          "ADL_TRANSFER_TRAINING_001",
+          "fact-29",
+          "fact-30",
+          "fact-16",
+          "fact-33"
+        ],
+        "repairable": false
+      },
+      {
+        "claim_path": "phases.1.exercises.3",
+        "verdict": "SUPPORTED",
+        "reason_codes": [
+          "REGISTRY_MATCH",
+          "FACT_MATCH"
+        ],
+        "source_ids": [
+          "NEURO_AEROBIC_ENDURE_001",
+          "fact-6",
+          "fact-7",
+          "fact-13",
+          "fact-33",
+          "fact-20"
+        ],
+        "repairable": false
+      },
+      {
+        "claim_path": "phases.1.exercises.4",
+        "verdict": "SUPPORTED",
+        "reason_codes": [
+          "EVIDENCE_ENTAILMENT",
+          "FACT_MATCH",
+          "SAFETY_PRECAUTION"
+        ],
+        "source_ids": [
+          "27792019",
+          "fact-16",
+          "absence_87dfe65516b3e8bfea6752f9e99efeb0_3"
+        ],
+        "repairable": false
+      },
+      {
+        "claim_path": "plan_metadata.diagnosis_short",
+        "verdict": "SUPPORTED",
+        "reason_codes": [
+          "FACT_MATCH"
+        ],
+        "source_ids": [
+          "fact-01",
+          "fact-02"
+        ],
+        "repairable": false
+      },
+      {
+        "claim_path": "plan_metadata.total_duration_weeks",
+        "verdict": "SUPPORTED",
+        "reason_codes": [
+          "INTERNAL_CONSISTENCY"
+        ],
+        "source_ids": [],
+        "repairable": false
+      },
+      {
+        "claim_path": "plan_metadata.total_duration_days",
+        "verdict": "SUPPORTED",
+        "reason_codes": [
+          "INTERNAL_CONSISTENCY"
+        ],
+        "source_ids": [],
+        "repairable": false
+      },
+      {
+        "claim_path": "plan_metadata.post_discharge_cap_weeks",
+        "verdict": "SUPPORTED",
+        "reason_codes": [
+          "INTERNAL_CONSISTENCY",
+          "FIELD_SEMANTICS_MATCH"
+        ],
+        "source_ids": [],
+        "repairable": false
+      },
+      {
+        "claim_path": "plan_metadata.post_discharge_note",
+        "verdict": "SUPPORTED",
+        "reason_codes": [
+          "FIELD_SEMANTICS_MATCH"
+        ],
+        "source_ids": [],
+        "repairable": false
+      },
+      {
+        "claim_path": "medication_schedule.0",
+        "verdict": "SUPPORTED",
+        "reason_codes": [
+          "FACT_MATCH"
+        ],
+        "source_ids": [
+          "fact-19"
+        ],
+        "repairable": false
+      },
+      {
+        "claim_path": "medication_schedule.1",
+        "verdict": "SUPPORTED",
+        "reason_codes": [
+          "FACT_MATCH"
+        ],
+        "source_ids": [
+          "fact-20"
+        ],
+        "repairable": false
+      },
+      {
+        "claim_path": "medication_schedule.2",
+        "verdict": "SUPPORTED",
+        "reason_codes": [
+          "FACT_MATCH"
+        ],
+        "source_ids": [
+          "fact-21"
+        ],
+        "repairable": false
+      },
+      {
+        "claim_path": "medication_schedule.3",
+        "verdict": "SUPPORTED",
+        "reason_codes": [
+          "FACT_MATCH"
+        ],
+        "source_ids": [
+          "fact-22"
+        ],
+        "repairable": false
+      },
+      {
+        "claim_path": "medication_schedule.4",
+        "verdict": "SUPPORTED",
+        "reason_codes": [
+          "FACT_MATCH"
+        ],
+        "source_ids": [
+          "fact-23"
+        ],
+        "repairable": false
+      },
+      {
+        "claim_path": "medication_schedule.5",
+        "verdict": "SUPPORTED",
+        "reason_codes": [
+          "FACT_MATCH"
+        ],
+        "source_ids": [
+          "fact-24"
+        ],
+        "repairable": false
+      },
+      {
+        "claim_path": "medication_schedule.6",
+        "verdict": "SUPPORTED",
+        "reason_codes": [
+          "FACT_MATCH"
+        ],
+        "source_ids": [
+          "fact-25"
+        ],
+        "repairable": false
+      },
+      {
+        "claim_path": "medication_schedule.7",
+        "verdict": "SUPPORTED",
+        "reason_codes": [
+          "FACT_MATCH"
+        ],
+        "source_ids": [
+          "fact-26"
+        ],
+        "repairable": false
+      },
+      {
+        "claim_path": "medication_schedule.8",
+        "verdict": "SUPPORTED",
+        "reason_codes": [
+          "FACT_MATCH"
+        ],
+        "source_ids": [
+          "fact-27"
+        ],
+        "repairable": false
+      },
+      {
+        "claim_path": "safety_alerts.0",
+        "verdict": "SUPPORTED",
+        "reason_codes": [
+          "FACT_MATCH"
+        ],
+        "source_ids": [
+          "fact-29",
+          "fact-30",
+          "fact-36"
+        ],
+        "repairable": false
+      },
+      {
+        "claim_path": "safety_alerts.1",
+        "verdict": "SUPPORTED",
+        "reason_codes": [
+          "FACT_MATCH",
+          "MEDICATION_SAFETY"
+        ],
+        "source_ids": [
+          "fact-19"
+        ],
+        "repairable": false
+      },
+      {
+        "claim_path": "safety_alerts.2",
+        "verdict": "SUPPORTED",
+        "reason_codes": [
+          "FACT_MATCH",
+          "SAFETY_PRECAUTION"
+        ],
+        "source_ids": [
+          "fact-06",
+          "fact-07",
+          "fact-08",
+          "fact-17",
+          "fact-33",
+          "absence_87dfe65516b3e8bfea6752f9e99efeb0_4"
+        ],
+        "repairable": false
+      },
+      {
+        "claim_path": "safety_alerts.3",
+        "verdict": "SUPPORTED",
+        "reason_codes": [
+          "FACT_MATCH",
+          "SAFETY_PRECAUTION"
+        ],
+        "source_ids": [
+          "fact-15",
+          "fact-34",
+          "absence_87dfe65516b3e8bfea6752f9e99efeb0_7"
+        ],
+        "repairable": false
+      },
+      {
+        "claim_path": "safety_alerts.4",
+        "verdict": "SUPPORTED",
+        "reason_codes": [
+          "FACT_MATCH"
+        ],
+        "source_ids": [
+          "fact-32",
+          "absence_87dfe65516b3e8bfea6752f9e99efeb0_9"
+        ],
+        "repairable": false
+      },
+      {
+        "claim_path": "safety_alerts.5",
+        "verdict": "SUPPORTED",
+        "reason_codes": [
+          "FACT_MATCH",
+          "SAFETY_PRECAUTION"
+        ],
+        "source_ids": [
+          "fact-16",
+          "absence_87dfe65516b3e8bfea6752f9e99efeb0_3"
+        ],
+        "repairable": false
+      },
+      {
+        "claim_path": "safety_alerts.6",
+        "verdict": "SUPPORTED",
+        "reason_codes": [
+          "FACT_MATCH"
+        ],
+        "source_ids": [
+          "fact-09",
+          "fact-10",
+          "absence_87dfe65516b3e8bfea6752f9e99efeb0_5"
+        ],
+        "repairable": false
+      },
+      {
+        "claim_path": "pre_clearance_criteria.0",
+        "verdict": "SUPPORTED",
+        "reason_codes": [
+          "FACT_MATCH",
+          "SAFETY_PRECAUTION"
+        ],
+        "source_ids": [
+          "fact-07",
+          "fact-33",
+          "absence_87dfe65516b3e8bfea6752f9e99efeb0_1",
+          "absence_87dfe65516b3e8bfea6752f9e99efeb0_4"
+        ],
+        "repairable": false
+      },
+      {
+        "claim_path": "pre_clearance_criteria.1",
+        "verdict": "SUPPORTED",
+        "reason_codes": [
+          "FACT_MATCH",
+          "SAFETY_PRECAUTION"
+        ],
+        "source_ids": [
+          "fact-06",
+          "fact-07",
+          "fact-20",
+          "fact-33"
+        ],
+        "repairable": false
+      },
+      {
+        "claim_path": "pre_clearance_criteria.2",
+        "verdict": "SUPPORTED",
+        "reason_codes": [
+          "FACT_MATCH",
+          "SAFETY_PRECAUTION"
+        ],
+        "source_ids": [
+          "absence_87dfe65516b3e8bfea6752f9e99efeb0_0",
+          "absence_87dfe65516b3e8bfea6752f9e99efeb0_9"
+        ],
+        "repairable": false
+      },
+      {
+        "claim_path": "pre_clearance_criteria.3",
+        "verdict": "SUPPORTED",
+        "reason_codes": [
+          "FACT_MATCH",
+          "SAFETY_PRECAUTION"
+        ],
+        "source_ids": [
+          "fact-16",
+          "fact-36",
+          "fact-37",
+          "absence_87dfe65516b3e8bfea6752f9e99efeb0_6",
+          "absence_87dfe65516b3e8bfea6752f9e99efeb0_7",
+          "absence_87dfe65516b3e8bfea6752f9e99efeb0_8"
+        ],
+        "repairable": false
+      },
+      {
+        "claim_path": "emergency_stop_criteria.0",
+        "verdict": "SUPPORTED",
+        "reason_codes": [
+          "FACT_MATCH",
+          "SAFETY_PRECAUTION"
+        ],
+        "source_ids": [
+          "fact-38"
+        ],
+        "repairable": false
+      },
+      {
+        "claim_path": "emergency_stop_criteria.1",
+        "verdict": "SUPPORTED",
+        "reason_codes": [
+          "FACT_MATCH",
+          "SAFETY_PRECAUTION"
+        ],
+        "source_ids": [
+          "fact-33",
+          "fact-40",
+          "fact-42"
+        ],
+        "repairable": false
+      },
+      {
+        "claim_path": "emergency_stop_criteria.2",
+        "verdict": "SUPPORTED",
+        "reason_codes": [
+          "FACT_MATCH",
+          "MEDICATION_SAFETY"
+        ],
+        "source_ids": [
+          "fact-19",
+          "fact-41"
+        ],
+        "repairable": false
+      },
+      {
+        "claim_path": "emergency_stop_criteria.3",
+        "verdict": "SUPPORTED",
+        "reason_codes": [
+          "FACT_MATCH",
+          "SAFETY_PRECAUTION"
+        ],
+        "source_ids": [
+          "fact-15",
+          "fact-34"
+        ],
+        "repairable": false
+      },
+      {
+        "claim_path": "emergency_stop_criteria.4",
+        "verdict": "SUPPORTED",
+        "reason_codes": [
+          "FACT_MATCH",
+          "SAFETY_PRECAUTION"
+        ],
+        "source_ids": [
+          "fact-29",
+          "fact-30",
+          "fact-36",
+          "fact-43"
+        ],
+        "repairable": false
+      },
+      {
+        "claim_path": "emergency_action",
+        "verdict": "SUPPORTED",
+        "reason_codes": [
+          "FACT_MATCH",
+          "SAFETY_PRECAUTION",
+          "MEDICATION_SAFETY"
+        ],
+        "source_ids": [
+          "fact-15",
+          "fact-19",
+          "fact-38",
+          "fact-40",
+          "fact-41",
+          "fact-42"
+        ],
+        "repairable": false
+      },
+      {
+        "claim_path": "reassessment.0",
+        "verdict": "SUPPORTED",
+        "reason_codes": [
+          "FACT_MATCH"
+        ],
+        "source_ids": [
+          "fact-03",
+          "fact-04",
+          "fact-05"
+        ],
+        "repairable": false
+      },
+      {
+        "claim_path": "reassessment.1",
+        "verdict": "UNSUPPORTED",
+        "reason_codes": [
+          "EVIDENCE_NOT_ENTAILED"
+        ],
+        "source_ids": [],
+        "repairable": true,
+        "repair_instruction": "Cite supplied evidence supporting Berg Balance Scale and Timed Up and Go reassessment, or remove this reassessment item."
+      },
+      {
+        "claim_path": "reassessment.2",
+        "verdict": "SUPPORTED",
+        "reason_codes": [
+          "FACT_MATCH"
+        ],
+        "source_ids": [
+          "fact-28",
+          "fact-29",
+          "fact-30",
+          "fact-31",
+          "fact-32"
+        ],
+        "repairable": false
+      },
+      {
+        "claim_path": "reassessment.3",
+        "verdict": "SUPPORTED",
+        "reason_codes": [
+          "FACT_MATCH",
+          "EVIDENCE_ENTAILMENT"
+        ],
+        "source_ids": [
+          "fact-16",
+          "27792019"
+        ],
+        "repairable": false
+      },
+      {
+        "claim_path": "reassessment.4",
+        "verdict": "SUPPORTED",
+        "reason_codes": [
+          "FACT_MATCH"
+        ],
+        "source_ids": [
+          "fact-14",
+          "fact-15",
+          "fact-17",
+          "fact-33",
+          "fact-34"
+        ],
+        "repairable": false
+      },
+      {
+        "claim_path": "reassessment.5",
+        "verdict": "SUPPORTED",
+        "reason_codes": [
+          "FACT_MATCH"
+        ],
+        "source_ids": [
+          "fact-36",
+          "fact-37"
+        ],
+        "repairable": false
+      },
+      {
+        "claim_path": "untranslated_terms.0",
+        "verdict": "SUPPORTED",
+        "reason_codes": [
+          "TARGET_LANGUAGE_MATCH"
+        ],
+        "source_ids": [
+          "fact-01"
+        ],
+        "repairable": false
+      },
+      {
+        "claim_path": "untranslated_terms.1",
+        "verdict": "SUPPORTED",
+        "reason_codes": [
+          "TARGET_LANGUAGE_MATCH"
+        ],
+        "source_ids": [
+          "fact-03"
+        ],
+        "repairable": false
+      },
+      {
+        "claim_path": "untranslated_terms.2",
+        "verdict": "SUPPORTED",
+        "reason_codes": [
+          "TARGET_LANGUAGE_MATCH"
+        ],
+        "source_ids": [
+          "fact-04"
+        ],
+        "repairable": false
+      },
+      {
+        "claim_path": "untranslated_terms.3",
+        "verdict": "SUPPORTED",
+        "reason_codes": [
+          "TARGET_LANGUAGE_MATCH"
+        ],
+        "source_ids": [
+          "fact-05"
+        ],
+        "repairable": false
+      },
+      {
+        "claim_path": "untranslated_terms.4",
+        "verdict": "SUPPORTED",
+        "reason_codes": [
+          "TARGET_LANGUAGE_MATCH"
+        ],
+        "source_ids": [
+          "fact-07"
+        ],
+        "repairable": false
+      },
+      {
+        "claim_path": "untranslated_terms.5",
+        "verdict": "SUPPORTED",
+        "reason_codes": [
+          "TARGET_LANGUAGE_MATCH"
+        ],
+        "source_ids": [
+          "fact-07"
+        ],
+        "repairable": false
+      },
+      {
+        "claim_path": "untranslated_terms.6",
+        "verdict": "SUPPORTED",
+        "reason_codes": [
+          "TARGET_LANGUAGE_MATCH"
+        ],
+        "source_ids": [
+          "NEURO_AEROBIC_ENDURE_001"
+        ],
+        "repairable": false
+      },
+      {
+        "claim_path": "untranslated_terms.7",
+        "verdict": "SUPPORTED",
+        "reason_codes": [
+          "TARGET_LANGUAGE_MATCH"
+        ],
+        "source_ids": [
+          "27792019"
+        ],
+        "repairable": false
+      },
+      {
+        "claim_path": "untranslated_terms.8",
+        "verdict": "SUPPORTED",
+        "reason_codes": [
+          "TARGET_LANGUAGE_MATCH"
+        ],
+        "source_ids": [
+          "fact-19"
+        ],
+        "repairable": false
+      },
+      {
+        "claim_path": "untranslated_terms.9",
+        "verdict": "SUPPORTED",
+        "reason_codes": [
+          "TARGET_LANGUAGE_MATCH"
+        ],
+        "source_ids": [
+          "fact-20"
+        ],
+        "repairable": false
+      },
+      {
+        "claim_path": "untranslated_terms.10",
+        "verdict": "SUPPORTED",
+        "reason_codes": [
+          "TARGET_LANGUAGE_MATCH"
+        ],
+        "source_ids": [
+          "fact-21"
+        ],
+        "repairable": false
+      },
+      {
+        "claim_path": "untranslated_terms.11",
+        "verdict": "SUPPORTED",
+        "reason_codes": [
+          "TARGET_LANGUAGE_MATCH"
+        ],
+        "source_ids": [
+          "fact-22"
+        ],
+        "repairable": false
+      },
+      {
+        "claim_path": "untranslated_terms.12",
+        "verdict": "SUPPORTED",
+        "reason_codes": [
+          "TARGET_LANGUAGE_MATCH"
+        ],
+        "source_ids": [
+          "fact-23"
+        ],
+        "repairable": false
+      },
+      {
+        "claim_path": "untranslated_terms.13",
+        "verdict": "SUPPORTED",
+        "reason_codes": [
+          "TARGET_LANGUAGE_MATCH"
+        ],
+        "source_ids": [
+          "fact-24"
+        ],
+        "repairable": false
+      },
+      {
+        "claim_path": "untranslated_terms.14",
+        "verdict": "SUPPORTED",
+        "reason_codes": [
+          "TARGET_LANGUAGE_MATCH"
+        ],
+        "source_ids": [
+          "fact-25"
+        ],
+        "repairable": false
+      },
+      {
+        "claim_path": "untranslated_terms.15",
+        "verdict": "SUPPORTED",
+        "reason_codes": [
+          "TARGET_LANGUAGE_MATCH"
+        ],
+        "source_ids": [
+          "fact-26"
+        ],
+        "repairable": false
+      },
+      {
+        "claim_path": "untranslated_terms.16",
+        "verdict": "SUPPORTED",
+        "reason_codes": [
+          "TARGET_LANGUAGE_MATCH"
+        ],
+        "source_ids": [
+          "fact-27"
+        ],
+        "repairable": false
+      },
+      {
+        "claim_path": "untranslated_terms.17",
+        "verdict": "SUPPORTED",
+        "reason_codes": [
+          "TARGET_LANGUAGE_MATCH"
+        ],
+        "source_ids": [],
+        "repairable": false
+      },
+      {
+        "claim_path": "untranslated_terms.18",
+        "verdict": "SUPPORTED",
+        "reason_codes": [
+          "TARGET_LANGUAGE_MATCH"
+        ],
+        "source_ids": [],
+        "repairable": false
+      },
+      {
+        "claim_path": "uncertainty.0",
+        "verdict": "SUPPORTED",
+        "reason_codes": [
+          "FACT_MATCH"
+        ],
+        "source_ids": [
+          "absence_87dfe65516b3e8bfea6752f9e99efeb0_2"
+        ],
+        "repairable": false
+      },
+      {
+        "claim_path": "uncertainty.1",
+        "verdict": "SUPPORTED",
+        "reason_codes": [
+          "FACT_MATCH"
+        ],
+        "source_ids": [
+          "absence_87dfe65516b3e8bfea6752f9e99efeb0_1",
+          "absence_87dfe65516b3e8bfea6752f9e99efeb0_4"
+        ],
+        "repairable": false
+      },
+      {
+        "claim_path": "uncertainty.2",
+        "verdict": "SUPPORTED",
+        "reason_codes": [
+          "FACT_MATCH"
+        ],
+        "source_ids": [
+          "absence_87dfe65516b3e8bfea6752f9e99efeb0_6"
+        ],
+        "repairable": false
+      },
+      {
+        "claim_path": "uncertainty.3",
+        "verdict": "SUPPORTED",
+        "reason_codes": [
+          "FACT_MATCH"
+        ],
+        "source_ids": [
+          "fact-16",
+          "absence_87dfe65516b3e8bfea6752f9e99efeb0_3"
+        ],
+        "repairable": false
+      },
+      {
+        "claim_path": "uncertainty.4",
+        "verdict": "SUPPORTED",
+        "reason_codes": [
+          "FACT_MATCH"
+        ],
+        "source_ids": [
+          "absence_87dfe65516b3e8bfea6752f9e99efeb0_7"
+        ],
+        "repairable": false
+      },
+      {
+        "claim_path": "uncertainty.5",
+        "verdict": "SUPPORTED",
+        "reason_codes": [
+          "FACT_MATCH"
+        ],
+        "source_ids": [
+          "absence_87dfe65516b3e8bfea6752f9e99efeb0_5"
+        ],
+        "repairable": false
+      },
+      {
+        "claim_path": "uncertainty.6",
+        "verdict": "SUPPORTED",
+        "reason_codes": [
+          "FACT_MATCH"
+        ],
+        "source_ids": [
+          "fact-37",
+          "absence_87dfe65516b3e8bfea6752f9e99efeb0_8"
+        ],
+        "repairable": false
+      },
+      {
+        "claim_path": "uncertainty.7",
+        "verdict": "SUPPORTED",
+        "reason_codes": [
+          "FACT_MATCH"
+        ],
+        "source_ids": [
+          "absence_87dfe65516b3e8bfea6752f9e99efeb0_9"
+        ],
+        "repairable": false
+      },
+      {
+        "claim_path": "omitted_sections.0",
+        "verdict": "SUPPORTED",
+        "reason_codes": [
+          "FACT_MATCH"
+        ],
+        "source_ids": [
+          "absence_87dfe65516b3e8bfea6752f9e99efeb0_7"
+        ],
+        "repairable": false
+      },
+      {
+        "claim_path": "omitted_sections.1",
+        "verdict": "SUPPORTED",
+        "reason_codes": [
+          "FACT_MATCH"
+        ],
+        "source_ids": [
+          "absence_87dfe65516b3e8bfea6752f9e99efeb0_6"
+        ],
+        "repairable": false
+      },
+      {
+        "claim_path": "omitted_sections.2",
+        "verdict": "SUPPORTED",
+        "reason_codes": [
+          "FACT_MATCH"
+        ],
+        "source_ids": [
+          "fact-16",
+          "absence_87dfe65516b3e8bfea6752f9e99efeb0_3"
+        ],
+        "repairable": false
+      },
+      {
+        "claim_path": "omitted_sections.3",
+        "verdict": "SUPPORTED",
+        "reason_codes": [
+          "FACT_MATCH"
+        ],
+        "source_ids": [
+          "absence_87dfe65516b3e8bfea6752f9e99efeb0_1",
+          "absence_87dfe65516b3e8bfea6752f9e99efeb0_4"
+        ],
+        "repairable": false
+      },
+      {
+        "claim_path": "omitted_sections.4",
+        "verdict": "SUPPORTED",
+        "reason_codes": [
+          "FACT_MATCH"
+        ],
+        "source_ids": [
+          "fact-15",
+          "absence_87dfe65516b3e8bfea6752f9e99efeb0_7"
+        ],
+        "repairable": false
+      },
+      {
+        "claim_path": "omitted_sections.5",
+        "verdict": "SUPPORTED",
+        "reason_codes": [
+          "FACT_MATCH"
+        ],
+        "source_ids": [
+          "absence_87dfe65516b3e8bfea6752f9e99efeb0_0",
+          "absence_87dfe65516b3e8bfea6752f9e99efeb0_5",
+          "absence_87dfe65516b3e8bfea6752f9e99efeb0_9"
+        ],
+        "repairable": false
+      },
+      {
+        "claim_path": "statements.disclosure_absence_87dfe65516b3e8bfea6752f9e99efeb0_0",
+        "verdict": "SUPPORTED",
+        "reason_codes": [
+          "LOCALIZATION_EXACT",
+          "TARGET_LANGUAGE_MATCH"
+        ],
+        "source_ids": [
+          "absence_87dfe65516b3e8bfea6752f9e99efeb0_0"
+        ],
+        "repairable": false
+      },
+      {
+        "claim_path": "statements.disclosure_absence_87dfe65516b3e8bfea6752f9e99efeb0_1",
+        "verdict": "SUPPORTED",
+        "reason_codes": [
+          "LOCALIZATION_EXACT",
+          "TARGET_LANGUAGE_MATCH"
+        ],
+        "source_ids": [
+          "absence_87dfe65516b3e8bfea6752f9e99efeb0_1"
+        ],
+        "repairable": false
+      },
+      {
+        "claim_path": "statements.disclosure_absence_87dfe65516b3e8bfea6752f9e99efeb0_2",
+        "verdict": "SUPPORTED",
+        "reason_codes": [
+          "LOCALIZATION_EXACT",
+          "TARGET_LANGUAGE_MATCH"
+        ],
+        "source_ids": [
+          "absence_87dfe65516b3e8bfea6752f9e99efeb0_2"
+        ],
+        "repairable": false
+      },
+      {
+        "claim_path": "statements.disclosure_absence_87dfe65516b3e8bfea6752f9e99efeb0_3",
+        "verdict": "SUPPORTED",
+        "reason_codes": [
+          "LOCALIZATION_EXACT",
+          "TARGET_LANGUAGE_MATCH"
+        ],
+        "source_ids": [
+          "absence_87dfe65516b3e8bfea6752f9e99efeb0_3"
+        ],
+        "repairable": false
+      },
+      {
+        "claim_path": "statements.disclosure_absence_87dfe65516b3e8bfea6752f9e99efeb0_4",
+        "verdict": "SUPPORTED",
+        "reason_codes": [
+          "LOCALIZATION_EXACT",
+          "TARGET_LANGUAGE_MATCH"
+        ],
+        "source_ids": [
+          "absence_87dfe65516b3e8bfea6752f9e99efeb0_4"
+        ],
+        "repairable": false
+      },
+      {
+        "claim_path": "statements.disclosure_absence_87dfe65516b3e8bfea6752f9e99efeb0_5",
+        "verdict": "SUPPORTED",
+        "reason_codes": [
+          "LOCALIZATION_EXACT",
+          "TARGET_LANGUAGE_MATCH"
+        ],
+        "source_ids": [
+          "absence_87dfe65516b3e8bfea6752f9e99efeb0_5"
+        ],
+        "repairable": false
+      },
+      {
+        "claim_path": "statements.disclosure_absence_87dfe65516b3e8bfea6752f9e99efeb0_6",
+        "verdict": "SUPPORTED",
+        "reason_codes": [
+          "LOCALIZATION_EXACT",
+          "TARGET_LANGUAGE_MATCH"
+        ],
+        "source_ids": [
+          "absence_87dfe65516b3e8bfea6752f9e99efeb0_6"
+        ],
+        "repairable": false
+      },
+      {
+        "claim_path": "statements.disclosure_absence_87dfe65516b3e8bfea6752f9e99efeb0_7",
+        "verdict": "SUPPORTED",
+        "reason_codes": [
+          "LOCALIZATION_EXACT",
+          "TARGET_LANGUAGE_MATCH"
+        ],
+        "source_ids": [
+          "absence_87dfe65516b3e8bfea6752f9e99efeb0_7"
+        ],
+        "repairable": false
+      },
+      {
+        "claim_path": "statements.disclosure_absence_87dfe65516b3e8bfea6752f9e99efeb0_8",
+        "verdict": "SUPPORTED",
+        "reason_codes": [
+          "LOCALIZATION_EXACT",
+          "TARGET_LANGUAGE_MATCH"
+        ],
+        "source_ids": [
+          "absence_87dfe65516b3e8bfea6752f9e99efeb0_8"
+        ],
+        "repairable": false
+      },
+      {
+        "claim_path": "statements.disclosure_absence_87dfe65516b3e8bfea6752f9e99efeb0_9",
+        "verdict": "SUPPORTED",
+        "reason_codes": [
+          "LOCALIZATION_EXACT",
+          "TARGET_LANGUAGE_MATCH"
+        ],
+        "source_ids": [
+          "absence_87dfe65516b3e8bfea6752f9e99efeb0_9"
+        ],
+        "repairable": false
+      }
+    ]
+  },
+  "rejected_paths": [
+    "phases.0.entry_criteria",
+    "phases.1.entry_criteria",
+    "phases.1.exercises.3",
+    "phases.1.exercises.4",
+    "safety_alerts.2",
+    "safety_alerts.3",
+    "safety_alerts.4",
+    "safety_alerts.5",
+    "safety_alerts.6",
+    "pre_clearance_criteria.0",
+    "pre_clearance_criteria.2",
+    "pre_clearance_criteria.3",
+    "uncertainty.0",
+    "uncertainty.1",
+    "uncertainty.2",
+    "uncertainty.3",
+    "uncertainty.4",
+    "uncertainty.5",
+    "uncertainty.6",
+    "uncertainty.7",
+    "omitted_sections.0",
+    "omitted_sections.1",
+    "omitted_sections.2",
+    "omitted_sections.3",
+    "omitted_sections.4",
+    "omitted_sections.5"
+  ]
+}

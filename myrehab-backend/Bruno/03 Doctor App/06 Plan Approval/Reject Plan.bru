@@ -1,0 +1,53 @@
+meta {
+  name: Reject Plan
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/api/plan-approval/{{planId}}/reject
+  body: json
+  auth: bearer
+}
+
+params:path {
+  plan_id: {{planId}}
+}
+
+auth:bearer {
+  token: {{doctorAccessToken}}
+}
+
+body:json {
+  {
+    "reason": "<Reason>",
+    "clinical_notes": "<string>"
+  }
+}
+
+docs {
+  # Reject Plan
+
+  `POST /api/plan-approval/{plan_id}/reject`
+
+  Reject a plan with a reason.
+  Requires verified-doctor (or admin) — enforced by dependency.
+
+  | | |
+  |---|---|
+  | App | `doctor` |
+  | Role required | `doctor` |
+  | Auth | Bearer `{{doctorAccessToken}}` |
+  | Route group | `doctor_write` |
+  | Rollout | `disabled` - reviewed and mounted, but NOT cleared for client rollout. It answers if you call it -- confirm with the backend team before shipping a screen on it. |
+
+  **Retry (server_idempotent).** Repeating the call produces the same end state, so a retry is safe -- but it is a WRITE, so retry with backoff, not in a tight loop.
+
+  ## Responses
+  - `200` Successful Response
+  - `422` Validation Error
+
+  ## Variables
+  - `{{planId}}` - filled in by `GET /api/dashboard/daily-plan`
+
+}

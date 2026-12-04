@@ -1,0 +1,43 @@
+meta {
+  name: List Conversations
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/messages/conversations
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{doctorAccessToken}}
+}
+
+docs {
+  # List Conversations
+
+  `GET /api/messages/conversations`
+
+  List all patient conversations for doctor.
+
+  N+1 FIX (DB-002): Batch-fetch unread counts and last messages for all
+  conversations in two queries instead of 2*N inner-loop queries.
+  DoctorPatient already has lazy='joined' for patient/doctor so those
+  are loaded with the initial query.
+
+  | | |
+  |---|---|
+  | App | `doctor` |
+  | Role required | `doctor` |
+  | Auth | Bearer `{{doctorAccessToken}}` |
+  | Route group | `doctor_read` |
+  | Rollout | `shadow` - reviewed and mounted; the client may build against it. |
+
+  **Retry (safe_client_retry).** Safe to retry on timeout or 5xx with exponential backoff. Nothing changes server-side.
+
+  ## Responses
+  - `200` Successful Response
+  - `422` Validation Error
+
+}

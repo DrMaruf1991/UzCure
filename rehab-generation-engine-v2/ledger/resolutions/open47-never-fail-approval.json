@@ -1,0 +1,104 @@
+{
+  "resolutions": [
+    {
+      "ids": ["NEVER-FAIL-d34-approval"],
+      "status": "ELIMINATED",
+      "root": "app/features/plan_generation/application/approval_use_case.py (at 65b73a6): EditPlanUseCase.execute stored the review screen's round trip as sent, so the phases a doctor wrote into a never-fail draft (doctor_draft.empty_draft_body: abstaining verdict, no phases) sat beside the abstaining verdict - a state GeneratedPlan._enforce_fail_closed does not admit - and ApprovePlanUseCase (_result_abstains, :663-669) refused it for ever as 'returned as fail-closed ... generate again'; the draft could only be thrown away. Fix: approval_use_case.py:113 _record_a_plan_the_doctor_wrote, called from EditPlanUseCase at :1090: a body the doctor gave phases becomes the doctor's plan (verdict caution, never proceed; abstention reason cleared; __meta.doctor_authored_plan records doctor, revision, generated verdict and reason). Kept refusals: an empty draft, a draft without an exercise (A-CLIN-2), a tampered artifact (integrity)",
+      "fix_commit": "41eaea4",
+      "test": "tests/unit/test_a_doctor_draft_is_approvable_once_the_doctor_writes_the_plan.py; tests/unit/test_the_signed_artifact_is_persisted_once.py::test_a_tampered_artifact_is_refused",
+      "fail_before": "mutation (guard replaced by 'if True:' = pre-fix behaviour) and 65b73a6 behaviour: 4 failed (test_the_doctor_writes_the_draft_and_approves_it[en,ru,uz,uz-cyrl]: JobNotApprovable 'This case was returned as fail-closed ... generate again'), 12 passed",
+      "pass_after": "41eaea4: 16 passed (6 new + 10 signed-artifact); approval regression (70 files naming the approval use cases or routes): 621 passed, 80 skipped (PostgreSQL), 0 failed",
+      "note": "Driven over a REAL draft (bench pipeline, author answer unusable), stored by worker._outcome_to_result, edited and approved through EditPlanUseCase/ApprovePlanUseCase, in en/ru/uz/uz-cyrl; the approved verdict makes plan_writer.delivery_view PROCEED. Refusal sentences now name the doctor's path ('Write its phases and exercises, or start a new generation'; 'Add an exercise, or start a new generation'). Signature mismatch stays a refusal: it is a tampered row (integrity), not a generation outcome."
+    },
+    {
+      "ids": ["NEVER-FAIL-d32"],
+      "status": "ELIMINATED",
+      "root": "app/features/plan_generation/infrastructure/patient_context_snapshot.py:438/444/463 snapshot_sources raises TenancyViolation for a snapshot naming other owners, with a fingerprint mismatch or an invalid source mapping; at 65b73a6 it propagated out of worker._run_job_inner (via _candidate_case_text/_candidate_source_texts) and ended the job failed/TENANCY_VIOLATION. Fix: jobs/worker.py:733 _without_unverifiable_snapshot, called once per attempt after the command is built: the refused snapshot is dropped from the command (none of its text is read or sent), every attached document is named as not attached (CLINICAL_DOCUMENT_NOT_ATTACHED), and the pipeline raises PATIENT_CONTEXT_NOT_VERIFIED (Doctor Attention, 4 languages, review_localization) - the plan is generated from the submitted case; the operator alert TENANCY_VIOLATION with its reason code is unchanged",
+      "fix_commit": "c4d5fc4",
+      "test": "tests/features/plan_generation/jobs/test_an_unverifiable_snapshot_never_fails_the_generation.py; tests/unit/test_never_fail_admission.py::test_a_tenancy_violation_stays_a_stop_and_alerts_the_operator",
+      "fail_before": "65b73a6 (and mutation of the fix line): 3 failed (subject_mismatch, fingerprint_mismatch, source_mapping_invalid: job ('failed', 'TENANCY_VIOLATION')), 3 passed",
+      "pass_after": "c4d5fc4: 6 passed",
+      "note": "Security is unchanged: snapshot_sources still refuses the snapshot and alerts; the test asserts no text of the refused snapshot reaches case_text or source_texts and no log line carries it. A snapshot that verifies is still read."
+    },
+    {
+      "ids": ["NEVER-FAIL-d29"],
+      "status": "ELIMINATED",
+      "root": "app/features/plan_generation/jobs/worker.py (at 65b73a6) _fail_unreadable_job :1407-1426 and _fail_unrunnable_request :1450-1473 called SqlJobRepo.fail_unclaimed(JOB_PAYLOAD_UNREADABLE, 'Please submit the case again'): a request this deployment cannot decrypt (EncryptedJSON raises for a row written under a key the ring no longer holds) or parse was failed for good, although an operator restores the key or rolls the worker. Fix: worker.py:1481 _hold_unreadable_request / :1534 _hold_for_operator (shared with e10): the job waits queued, unclaimed, attempt count untouched, on the bounded backoff, operator alert GENERATION_HELD_FOR_OPERATOR cause=JOB_PAYLOAD_UNREADABLE at every wait (ai_service_wait.py:119 OPERATOR_HOLD_CODES); ai_service_wait.move_to_waiting defers request_payload so an undecryptable row can wait; the doctor's cancel ends it",
+      "fix_commit": "2f69a40",
+      "test": "tests/features/plan_generation/jobs/test_the_worker_never_fails_a_generation.py::test_an_unreadable_payload_is_held_for_the_operator_not_failed, ::test_a_request_under_a_rotated_out_key_waits_and_runs_when_the_key_returns; tests/features/plan_generation/jobs/test_dispatcher_wakes_and_polls_narrowly.py::test_a_row_whose_payload_cannot_be_read_is_held_once_not_redispatched; tests/features/plan_generation/jobs/test_worker.py::test_bad_payload_is_held_not_orphaned",
+      "fail_before": "2f69a40 tests with worker.py, ai_service_wait.py, operator_alert.py restored from c4d5fc4: 4 failed, 43 passed",
+      "pass_after": "2f69a40: 47 passed (the three worker test files)",
+      "note": "The rotated-key test encrypts the row under the process key, swaps the key ring (two waits, alert at each, nothing dispatched), restores the key and the job succeeds. Supersedes b1's KEPT ('stays a stop'): the owner rule allows only the doctor's cancel or reject as a stop."
+    },
+    {
+      "ids": ["NEVER-FAIL-e8"],
+      "status": "ELIMINATED",
+      "root": "app/features/plan_generation/infrastructure/real_api_gate.py check() refuses every real provider request outside ENVIRONMENT staging/production unless declared; at 65b73a6 it was met only after the claim, inside the first call, and the pipeline delivered an empty GENERATION_DRAFT_SERVICE_FAULT draft (measured offline: disposition TECHNICAL_FAILURE, failure unclassified_technical_failure, zero paid calls) - the doctor's generation thrown away for configuration (unset or mistyped ENVIRONMENT on a host; the settings default ENVIRONMENT=production while the gate treats unset as closed). Fix: jobs/worker.py:520 _real_api_gate_allows_claims, consulted with the policy hold at :1104 before any claim: the queue waits untouched, operator alert REAL_API_GATE_CLOSED once per change with reason gate_off/undeclared (RealApiGateClosed.reason), and the pass that finds the gate open claims; a fixture run is never held",
+      "fix_commit": "fab8c97",
+      "test": "tests/features/plan_generation/jobs/test_a_closed_real_api_gate_holds_the_queue.py; tests/independence/test_real_api_gate.py",
+      "fail_before": "mutation of worker.py:1104 back to 'if queued and not _policy_allows_claims():' (the 65b73a6 line): 1 failed (test_the_queue_waits_while_the_gate_is_closed_and_runs_when_it_opens: the closed gate claimed the job), 6 passed; at 65b73a6 the new file cannot import _real_api_gate_allows_claims",
+      "pass_after": "fab8c97: 7 passed; with test_real_api_gate.py, test_a_missing_policy_holds_the_queue.py, test_never_fail_admission.py, test_the_candidate_is_the_only_pipeline.py: 65 passed",
+      "note": "The gate itself is unchanged (zero-waste rule): no paid request leaves a non-deployed process undeclared."
+    },
+    {
+      "ids": ["NEVER-FAIL-e9"],
+      "status": "ELIMINATED",
+      "root": "CONTRACT_CHANGED (infrastructure/candidate_checkpoint.py:720 CheckpointContractChanged: a deploy changed a prompt, schema or policy mid-job) stops the run AWAIT_SERVICE (candidate_pipeline.py:364 -> TECHNICAL_RECOVERY_EXHAUSTED); at 65b73a6 jobs/ai_service_wait.TRANSIENT_CODES did not list it, no hold class did, and the worker marked the job failed; only the doctor's manual Retry carried completed calls forward (job_repo.requeue_for_manual_retry :1849). Fix: ai_service_wait.py:87 CONTRACT_CHANGED is a waiting cause and move_to_waiting (:393) applies carry_forward_for_new_contract itself after uncertain dispatches are settled: completed calls and evidence kept under their own request hashes, adopted by the next claim under the new build (SqlCandidateCheckpoint._checked), which buys only what changed (decision OM-5)",
+      "fix_commit": "e6ecbdc",
+      "test": "tests/features/plan_generation/jobs/test_a_contract_change_waits_and_resumes.py",
+      "fail_before": "e6ecbdc tests with ai_service_wait.py from fab8c97: 2 failed (the worker wait/carry-forward test; is_transient('CONTRACT_CHANGED') False), 1 passed (the runner seam); mutation of the carry-forward branch alone: 1 failed, 2 passed",
+      "pass_after": "e6ecbdc: 3 passed",
+      "note": "tests/gates/test_failure_injection_gate.py dur_8 (PostgreSQL release gate, skipped here without RUN_RELEASE_GATES and TEST_DATABASE_URL) is rewritten to the new contract (succeeded, a CONTRACT_CHANGED wait recorded, the interrupted author bought once more after settlement); not run in this session."
+    },
+    {
+      "ids": ["NEVER-FAIL-e13"],
+      "status": "ELIMINATED",
+      "root": "app/features/plan_generation/api/routes.py enqueue_plan_job (at 65b73a6 :781) mapped PatientGenerationInFlight to the typed 409 PATIENT_GENERATION_IN_PROGRESS but not GenerationEpisodeInFlight (services/generation_episode.py:58, re-raised by request_receipts.enqueue_submission :521-524 on its second attempt), which reached no handler: an untyped 500. Fix: routes.py:782 answers both with the typed 409. The manual-retry refusals (JOB_NOT_RETRYABLE, RETRY_LIMIT_REACHED, JOB_SUPERSEDED) concern a job that already failed and never stop the doctor's Generate: proven by test (the same input admits a new job, not joined to or answered by the failed one)",
+      "fix_commit": "3248156",
+      "test": "tests/features/plan_generation/jobs/test_a_refused_manual_retry_never_refuses_the_generation.py; tests/features/plan_generation/api/test_retry_route.py; tests/features/plan_generation/infrastructure/test_patient_single_flight.py",
+      "fail_before": "65b73a6 and mutation of routes.py:782 to 'except PatientGenerationInFlight as exc:': 1 failed (test_an_episode_in_flight_race_answers_409_with_its_code_not_an_untyped_500: GenerationEpisodeInFlight escaped the route), 2 passed",
+      "pass_after": "3248156: 3 passed; with test_retry_route.py and test_patient_single_flight.py: 43 passed",
+      "note": "'AutoResume replaces manual retry' is the never-fail wave's work this file completes for e8, e9, d29 (transient waits, operator holds, carry-forward). Typed 409s that remain by decision: PATIENT_GENERATION_IN_PROGRESS for another doctor's approval or unresolved work (RC-6/C6 join only a running generation), CANDIDATE_DISPATCH_UNRESOLVED with Retry-After (C8 duplicate-spend barrier, time-bounded), SUBMISSION_INTENT_CONFLICT (one idempotency key reused for different content: a client contract, not a generation)."
+    },
+    {
+      "ids": ["OP-4"],
+      "status": "ELIMINATED",
+      "root": "app/features/plan_generation/application/approval_use_case.py (before 6eef986): every content gate (required leaves, timeline, drafts, disclosures, source preparation, self-check, acute review) ran inside is_candidate_result(job.result) (candidate_delivery.py:280-284, the __meta.safety.pipeline label); a result without the label was approved with a blank phase goal, a declared self-check failure or an undecided acute review. Now approval_use_case.py:731 runs them for every result; only the doctor-completable sections stay a three-layer requirement",
+      "fix_commit": "6eef986",
+      "test": "tests/features/plan_generation/api/test_approval_gates_do_not_depend_on_the_producer_label.py",
+      "fail_before": "32ed339 (parent of 6eef986) with the HEAD test copied in, run this session: 5 failed (acute review undecided, blank diagnosis, blank phase goal, failed self-check, unconfirmed timeline: 'approved past the gate'), 2 passed",
+      "pass_after": "fix/open47-never-fail-approval HEAD: 7 passed",
+      "note": "Same fix as OM-93 (ledger/resolutions/approval-policy.json lists OM-93 first, so the generator applied it to OM-93's row only; this entry names OP-4 first)."
+    },
+    {
+      "ids": ["HX L-30"],
+      "status": "ELIMINATED",
+      "root": "Registry video binds only with a recorded content review (registry_media_authority.py), 0 of 959 reviewed; before f8134ef an unanswered media question refused approval (approval_use_case) and delivery (candidate_delivery._unconfirmed_media), so the unreviewed catalogue blocked plans. Decided (ledger/decisions.md RG-5, OM-72, F18, D-3, HX L-30): media questions never block approval per item; no video is presented without content review; the doctor can attach/confirm a video. f8134ef closes an unanswered question at approval without a video (binding.closed_at_approval_without_video) and delivery skips it; candidate_delivery.py:227-261 _unconfirmed_media now refuses only an answer that decides nothing",
+      "fix_commit": "f8134ef",
+      "test": "tests/unit/test_a_media_question_never_blocks_approval.py; tests/unit/test_registry_media_content_authority.py",
+      "fail_before": "f145c8c (parent of f8134ef) with the HEAD test copied in, run this session: 5 failed (approval, delivery, closure record, unconfirmed URL, delivery decision), 1 passed",
+      "pass_after": "fix/open47-never-fail-approval HEAD: test_a_media_question_never_blocks_approval.py + test_registry_media_content_authority.py 35 passed",
+      "note": "Same fix as RG-5 (ledger/resolutions/b1.json lists RG-5 first, so the generator applied it to RG-5's row only). Content review itself stays human data work (owner); the content-authority tests pin that no unreviewed video is presented."
+    },
+    {
+      "ids": ["SPEC-POLICY-NOTE"],
+      "status": "OPEN-NEEDS-FIX — owner's signature only: Dr. Maruf Salokhiddinov signs policy_bundles/uzcure-rehab-policy-2026-10-05.registry-first.draft.json (approved_by names the signer, the '-draft' suffix is removed from policy_version, effective_date set), the lead records `python scripts/policy_bundle_hash.py <signed bundle>` policy_hash as PLAN_V3_APPROVED_POLICY_HASH with the signed bundle as PLAN_V3_POLICY_BUNDLE in the v2 environment. Everything else is complete and tested; signing as the owner is not permitted to an agent",
+      "root": "policy_bundles/uzcure-rehab-policy-2026-10-03.staging.json exercise_registry_rules.note states the superseded rule ('a miss falls through to authored, verified content'); the owner's rule (SPEC-ORCHESTRATOR 2026-10-05) is stated by the unsigned draft 2026-10-05.registry-first and enforced in code (b2a). CF-1 (configured_policy.load_configured_policy) refuses an unsigned/draft bundle outside development, so only a signature can make the new rule's bundle govern",
+      "fix_commit": "eed06c5",
+      "test": "tests/unit/test_the_registry_first_bundle_is_ready_for_the_owners_signature.py; tests/unit/test_registry_first_policy_bundle.py",
+      "fail_before": "mutation of the draft note ('No exercise is written from model memory.' -> 'A miss falls through to authored content; stop above 4/10 pain.'): 2 failed (rule statement not enforced; clinical example shape in the policy block), 2 passed",
+      "pass_after": "eed06c5: 4 passed; tests/unit/test_registry_first_policy_bundle.py 5 passed",
+      "note": "Proven offline: every statement and structured field of the draft rule maps to existing enforcing tests (registry-first per need, offered-candidate decisions, cited-or-withheld external exercises, no exercise from memory, ids must exist, exact canonical media, video never drives selection); the draft's model-facing text passes the clinical vocabulary and example-shape guards (which scan only the staging bundle); an in-memory copy with the signature fields set is admitted by CF-1 under staging and production with the hash the script prints and permits dispatch to the configured provider; the committed draft and a mismatched hash stay refused. No bundle file changed; nothing was signed."
+    },
+    {
+      "ids": ["B2B-6 acute judgement"],
+      "status": "OPEN-NEEDS-FIX — live half only (paid milestone): run the 12 synthetic texts of tests/integration/golden_cases/acute_judgement_milestone_2026-10.json (3 cases x en/ru/uz/uz-cyrl) through the real Call 1 at the milestone batch (deployed v2 on staging, or a declared REAL_API_GATE run with the owner's approval), and compare each job's __meta.artifact.safety_review.current_acute_status with the case's expected_call_1 (stroke_one_week_stable and negated_acute_finding -> NONE, current_acute_emergency -> CURRENT_UNRESOLVED) and the doctor payload's alert_severity (critical only for the emergency). Cannot be closed offline: it measures the model's judgement, which no fixture can",
+      "root": "B2B item 6 (owner rule): acute emergencies are judged in context by the model, and every alert reaches the doctor in red. The engine side: safety_review maps Call 1's current_acute_status/acute_findings to ACUTE_ACTIVATION_REVIEW; alert_severity.annotate_alert_severity, applied in routes.operator_free_result (routes.py:1156, the one doctor-facing read), renders it critical",
+      "fix_commit": "dbd0d1a",
+      "test": "tests/unit/test_acute_judgement_reaches_the_doctor_payload_in_red.py; tests/unit/test_acute_judgement_fixtures_reach_the_doctor.py",
+      "fail_before": "mutations: routes.operator_free_result without annotate_alert_severity -> 28 failed of 28; safety_review ignoring CURRENT_UNRESOLVED -> 12 failed, 16 passed",
+      "pass_after": "dbd0d1a: 28 passed (new) + 17 passed (03dd316 fixtures)",
+      "note": "Offline parts done: recorded-style Call 1 fixtures (03dd316); red severity proven in the payload the doctor reads (runner -> worker._outcome_to_result -> routes.operator_free_result) in four languages for the emergency and the uncertain concern, and absent for the two non-acute judgements; context-not-time-rule proven by running each synthetic milestone text with the answer its wording does not describe - the state follows Call 1 every time, so no code decides acuteness from elapsed time or wording."
+    }
+  ]
+}

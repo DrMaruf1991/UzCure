@@ -1,0 +1,479 @@
+/* Generated rehabilitation plan — the physician's review workstation.
+
+   Composition: two columns. The reading column holds the identity hero (who,
+   what, where the review stands), the plan at a glance, the phase timeline,
+   a pinned chapter strip and the rehabilitation content. The review column
+   holds the doctor's workspace — status, what still needs a decision, the
+   recorded checks, and the decision itself — pinned while the plan scrolls.
+
+   NOTHING IS HARD-CODED. Type is the governed --type-* scale, spacing the
+   --rg-s* scale, radii the --rg-r-* / --radius-* tokens, colour the --rg-* /
+   --uz-* palette (dark mode is the tokens' dark mode), layers the --uz-z-*
+   stack, motion --rg-t-control / --rg-ease (zeroed under reduced motion by
+   the design system). The few geometries this screen owns are named once
+   below, derived from those scales, and referenced by name everywhere else.
+
+   The one literal CSS cannot avoid is the docking breakpoint: custom
+   properties are not allowed in @media conditions. It is stated once, in the
+   --pw-dock note below, and used in exactly two queries. */
+
+.uz-app .plan-doc.plan-ws {
+  /* hairlines: the one physical unit, and its multiples */
+  --pw-hair: 1px;
+  --pw-ring: calc(var(--pw-hair) * 2);
+  --pw-accent: calc(var(--pw-hair) * 3);
+  /* the radius scale's two shape roles (uzcure-theme.css, THE RADIUS SCALE):
+     999px is the pill, 50% the circle. --radius-full is the public landing's
+     token and is not defined inside the workspace. */
+  --pw-pill: 999px;
+  --pw-circle: 50%;
+  /* geometry owned by this screen, derived from the spacing scale */
+  --pw-rail-w: clamp(calc(var(--rg-s9) * 5.75), 21vw, calc(var(--rg-s9) * 7));
+  --pw-chapters-h: calc(var(--rg-s9) + var(--rg-s1));
+  --pw-control-h: var(--rg-s7);
+  --pw-node: var(--rg-s7);
+  --pw-badge: var(--rg-s5);
+  --pw-dot: var(--rg-s2);
+  /* WCAG 2.2 SC 2.5.8: every pointer target at least 24 × 24 CSS px. */
+  --pw-target: calc(var(--rg-s5) + var(--rg-s1));
+  --pw-cell-min: calc(var(--rg-s9) * 3.5);
+  --pw-col-min: calc(var(--rg-s9) * 5);
+  --pw-crit-min: calc(var(--rg-s9) * 4.5);
+  --pw-sev-min: calc(var(--rg-s9) * 2);
+  --pw-med-min: calc(var(--rg-s9) * 3.5);
+  --pw-input-w: calc(var(--rg-s9) * 2.25);
+  --pw-note-h: calc(var(--rg-s9) * 1.5);
+  --pw-measure-title: 52ch;
+  --pw-measure-text: 90ch;
+  --pw-glance-lines: 2;
+  /* prescription table shares: exercise | dose | frequency | progression | media */
+  /* Four columns: intensity and progression read in the band under each row. */
+  --pw-col-exercise: 34%;
+  --pw-col-dose: 30%;
+  --pw-col-frequency: 17%;
+  --pw-col-guidance: 0%;
+  --pw-col-media: 19%;
+  /* --pw-dock: 1260px — the viewport at which the reading column still holds
+     the prescription table beside the rail and the app sidebar (1280 − 252
+     sidebar − gutters ≈ 980px). Stated here; used in the two @media below. */
+  --pw-gap: var(--rg-s5);
+
+  max-width: calc(var(--uz-max-content-width) + var(--rg-s9) * 6);
+  padding: var(--rg-s4) var(--rg-s6) var(--rg-s8);
+  font-size: var(--type-body-clinical-size);
+  line-height: var(--type-body-clinical-line);
+}
+.uz-app .plan-doc.plan-ws .tabular { font-variant-numeric: tabular-nums; }
+.uz-app .plan-doc.plan-ws :is(h2, h3, h4) { text-wrap: balance; }
+
+/* Every disclosure and text-styled control is a full-size pointer target
+   (WCAG 2.2 SC 2.5.8), however dense the type around it. */
+.uz-app .plan-doc.plan-ws :is(summary, .pw-link, .review-schedule-link) { display: inline-flex; align-items: center; min-block-size: var(--pw-target); }
+.uz-app .plan-doc.plan-ws details > summary { display: flex; }
+
+/* Shared role: the small uppercase label (dt, eyebrow, column head). */
+.uz-app .plan-doc.plan-ws :is(.pw-identity-top .rg-eyebrow, .pw-facts dt, .pw-glance-cell .rg-eyebrow, .plan-acc-eyebrow, .plan-sub, .pw-kv dt, .pw-extools-k, .pw-goal-k, .pw-crit .plan-phase-crit > b, .plan-etbl thead th, .pw-table thead th, .pw-mon-actions dt, .plan-ebanner-t, .pw-card-h) {
+  font-size: var(--type-label-size);
+  line-height: var(--type-label-line);
+  font-weight: var(--type-label-weight);
+  letter-spacing: var(--type-label-tracking);
+  text-transform: uppercase;
+}
+
+/* ================================================================== HERO == */
+.uz-app .plan-doc.plan-ws .pw-hero {
+  margin: 0 0 var(--rg-s3);
+  padding: var(--rg-s5) var(--rg-s6);
+  background: var(--rg-surface);
+  border: var(--pw-hair) solid var(--rg-line);
+  border-top: var(--pw-accent) solid var(--rg-brand);
+  border-radius: var(--rg-r-panel);
+  box-shadow: var(--rg-elev-1);
+}
+.uz-app .plan-doc.plan-ws .pw-identity { display: block; padding: 0; margin: 0; border: 0; background: transparent; box-shadow: none; }
+.uz-app .plan-doc.plan-ws .pw-identity-top { display: flex; flex-wrap: wrap; align-items: center; gap: var(--rg-s2) var(--rg-s3); }
+.uz-app .plan-doc.plan-ws .pw-identity-top .rg-eyebrow { margin: 0; color: var(--rg-brand-strong); }
+.uz-app .plan-doc.plan-ws .pw-status { display: flex; flex-wrap: wrap; gap: var(--rg-s1); }
+.uz-app .plan-doc.plan-ws .pw-status .rg-pill { font-size: var(--type-status-size); font-weight: var(--type-status-weight); }
+.uz-app .plan-doc.plan-ws .pw-status button.rg-pill { border: 0; cursor: pointer; font-family: inherit; }
+.uz-app .plan-doc.plan-ws .pw-tools { display: flex; flex-wrap: wrap; gap: var(--rg-s2); margin: 0 0 0 auto; }
+.uz-app .plan-doc.plan-ws .pw-tools button { min-height: var(--pw-control-h); }
+.uz-app .plan-doc.plan-ws .pw-identity .rg-band-name {
+  display: block;
+  max-width: var(--pw-measure-title);
+  margin: var(--rg-s3) 0 0;
+  font-family: var(--font-inter), "Segoe UI", sans-serif;
+  font-size: var(--type-page-title-size);
+  line-height: var(--type-page-title-line);
+  font-weight: var(--type-page-title-weight);
+  letter-spacing: var(--type-page-title-tracking);
+  color: var(--rg-ink);
+}
+.uz-app .plan-doc.plan-ws .pw-facts { display: flex; flex-wrap: wrap; gap: var(--rg-s2) var(--rg-s6); margin: var(--rg-s3) 0 0; padding: 0; }
+.uz-app .plan-doc.plan-ws .pw-facts > div { display: flex; flex-direction: column; gap: var(--pw-hair); min-width: 0; }
+.uz-app .plan-doc.plan-ws .pw-facts dt { color: var(--rg-muted); }
+.uz-app .plan-doc.plan-ws .pw-facts dd { margin: 0; color: var(--rg-ink); font-size: var(--type-body-clinical-size); font-weight: var(--type-status-weight); overflow-wrap: anywhere; }
+.uz-app .plan-doc.plan-ws .pw-facts dd b { font-weight: var(--type-th-weight); }
+.uz-app .plan-doc.plan-ws .pw-facts .review-ai-disclosure { justify-content: flex-end; }
+.uz-app .plan-doc.plan-ws .pw-facts .review-ai-disclosure dd { padding: 0 var(--rg-s2); border-radius: var(--rg-r-control); background: hsl(var(--uz-warning-soft)); color: hsl(var(--uz-warning-soft-foreground)); font-size: var(--type-status-size); }
+
+/* ------------------------------------------------------ plan at a glance -- */
+.uz-app .plan-doc.plan-ws .pw-glance {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--pw-cell-min)), 1fr));
+  gap: 0;
+  margin: var(--rg-s4) 0 0;
+  border: var(--pw-hair) solid var(--rg-line);
+  border-radius: var(--rg-r-panel);
+  overflow: hidden;
+  background: var(--rg-surface-2);
+}
+/* Each cell draws its own right and bottom rule and overlaps the next by one
+   hairline, so the outer border hides the last row's and column's rules. */
+.uz-app .plan-doc.plan-ws .pw-glance-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  align-self: stretch;
+  gap: var(--rg-s1);
+  min-width: 0;
+  height: 100%;
+  margin: 0 calc(var(--pw-hair) * -1) calc(var(--pw-hair) * -1) 0;
+  padding: var(--rg-s3) var(--rg-s4);
+  border: 0;
+  border-inline-end: var(--pw-hair) solid var(--rg-line);
+  border-bottom: var(--pw-hair) solid var(--rg-line);
+  border-radius: 0;
+  background: var(--rg-surface-2);
+  color: var(--rg-ink);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition: background-color var(--rg-t-control) var(--rg-ease);
+}
+.uz-app .plan-doc.plan-ws .pw-glance-cell:hover { background: var(--rg-surface); }
+.uz-app .plan-doc.plan-ws .pw-glance-cell:focus-visible { outline: var(--pw-ring) solid hsl(var(--uz-ring)); outline-offset: calc(var(--pw-ring) * -1); }
+.uz-app .plan-doc.plan-ws .pw-glance-cell .rg-eyebrow { margin: 0; color: var(--rg-muted); }
+.uz-app .plan-doc.plan-ws .pw-glance-cell.is-danger .rg-eyebrow { color: hsl(var(--uz-danger-soft-foreground)); }
+.uz-app .plan-doc.plan-ws .pw-glance-cell b { font-size: var(--type-body-clinical-size); line-height: var(--type-status-line); font-weight: var(--type-th-weight); }
+.uz-app .plan-doc.plan-ws .pw-glance-text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--pw-glance-lines);
+  overflow: hidden;
+  font-size: var(--type-td-size);
+  line-height: var(--type-td-line);
+}
+.uz-app .plan-doc.plan-ws .pw-glance-cell .rg-ov-detail { color: var(--rg-muted); font-size: var(--type-meta-size); }
+.uz-app .plan-doc.plan-ws .rg-ov-detail.is-attention { color: hsl(var(--uz-warning-soft-foreground)); font-weight: var(--type-status-weight); }
+
+/* --------------------------------------------------------- phase timeline -- */
+.uz-app .plan-doc.plan-ws .pw-timeline { margin: var(--rg-s4) 0 0; padding: 0; }
+.uz-app .plan-doc.plan-ws .pw-timeline .plan-viz-head { margin-bottom: var(--rg-s2); }
+.uz-app .plan-doc.plan-ws .pw-timeline .plan-viz-title { font-size: var(--type-td-size); font-weight: var(--type-th-weight); }
+.uz-app .plan-doc.plan-ws .pw-timeline .plan-viz-note { margin: 0; font-size: var(--type-meta-size); }
+.uz-app .plan-doc.plan-ws .pw-timeline .plan-viz-tl { display: flex; gap: var(--rg-s1); height: auto; }
+.uz-app .plan-doc.plan-ws .pw-seg {
+  display: grid;
+  place-items: center;
+  min-width: var(--pw-node);
+  height: var(--pw-control-h);
+  padding: 0;
+  border: 0;
+  border-radius: var(--rg-r-control);
+  color: var(--rg-on-phase);
+  font-family: var(--font-inter), sans-serif;
+  font-size: var(--type-status-size);
+  font-weight: var(--type-page-title-weight);
+  line-height: var(--type-status-line);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: box-shadow var(--rg-t-control) var(--rg-ease);
+}
+.uz-app .plan-doc.plan-ws .pw-seg[aria-current="step"] { box-shadow: 0 0 0 var(--pw-ring) var(--rg-surface), 0 0 0 calc(var(--pw-ring) + var(--pw-ring)) var(--rg-brand-strong); }
+.uz-app .plan-doc.plan-ws .pw-seg:hover { box-shadow: 0 0 0 var(--pw-ring) var(--rg-surface), 0 0 0 calc(var(--pw-ring) + var(--pw-hair)) var(--rg-line-strong); }
+.uz-app .plan-doc.plan-ws .pw-seg:focus-visible { outline: var(--pw-ring) solid hsl(var(--uz-ring)); outline-offset: var(--rg-s1); }
+.uz-app .plan-doc.plan-ws .pw-timeline .plan-viz-axis { margin-top: var(--rg-s1); font-size: var(--type-meta-size); }
+.uz-app .plan-doc.plan-ws .pw-timeline .plan-viz-legend { margin-top: var(--rg-s3); gap: var(--rg-s2) var(--rg-s5); }
+.uz-app .plan-doc.plan-ws .plan-viz-key b { font-size: var(--type-td-size); }
+.uz-app .plan-doc.plan-ws .plan-viz-key.is-current b { color: var(--rg-brand-strong); }
+
+/* ================================================================= GRID == */
+.uz-app .plan-doc.plan-ws .pw-grid { gap: var(--pw-gap); margin: 0; }
+/* The reading column is its own size container: the compact rules below
+   answer to how wide the plan is, not how wide the window is. */
+.uz-app .plan-doc.plan-ws .pw-main { container: pw-main / inline-size; }
+
+/* ------------------------------------------------------------- chapters -- */
+.uz-app .plan-doc.plan-ws .pw-chapters {
+  position: sticky;
+  top: 0;
+  z-index: var(--uz-z-sticky-content);
+  display: flex;
+  align-items: center;
+  min-height: var(--pw-chapters-h);
+  margin: 0;
+  padding: var(--rg-s1) var(--rg-s2);
+  background: var(--rg-surface);
+  border: var(--pw-hair) solid var(--rg-line);
+  border-radius: var(--rg-r-panel);
+  box-shadow: var(--rg-elev-1);
+}
+.uz-app .plan-doc.plan-ws .pw-chapters nav { flex: 1 1 auto; min-width: 0; padding: 0; gap: var(--pw-ring); scrollbar-width: none; }
+.uz-app .plan-doc.plan-ws .pw-chapters nav::-webkit-scrollbar { display: none; }
+.uz-app .plan-doc.plan-ws .pw-chapters .rg-outline-link { min-height: var(--pw-control-h); padding: 0 var(--rg-s3); gap: var(--rg-s1); border-radius: var(--rg-r-control); font-size: var(--type-td-size); font-weight: var(--type-status-weight); }
+.uz-app .plan-doc.plan-ws .pw-chapters .rg-outline-link .rg-count { min-width: var(--pw-badge); padding: 0 var(--rg-s1); border-radius: var(--pw-pill); background: var(--rg-surface-2); color: var(--rg-muted); text-align: center; font-size: var(--type-caption-size); font-weight: var(--type-th-weight); }
+.uz-app .plan-doc.plan-ws .pw-chapters .rg-outline-link.is-danger { color: var(--rg-ink); }
+.uz-app .plan-doc.plan-ws .pw-chapters .rg-outline-link.is-decision { margin-inline-start: auto; border: var(--pw-hair) solid var(--rg-brand); color: var(--rg-brand-strong); }
+
+.uz-app .plan-doc.plan-ws .plan-body { display: flex; flex-direction: column; gap: var(--rg-s3); margin-top: var(--rg-s3); }
+
+/* ------------------------------------------------------------- sections -- */
+.uz-app .plan-doc.plan-ws .plan-acc { scroll-margin-top: calc(var(--pw-chapters-h) + var(--rg-s4)); box-shadow: var(--rg-elev-1); }
+.uz-app .plan-doc.plan-ws .plan-acc-btn { padding: var(--rg-s3) var(--rg-s5); gap: var(--rg-s3); }
+.uz-app .plan-doc.plan-ws .plan-acc-ic { width: var(--pw-node); height: var(--pw-node); border-radius: var(--rg-r-control); }
+.uz-app .plan-doc.plan-ws .plan-acc-eyebrow { color: var(--rg-brand-strong); }
+.uz-app .plan-doc.plan-ws .plan-acc-title { font-size: var(--type-subsection-size); line-height: var(--type-subsection-line); font-weight: var(--type-th-weight); letter-spacing: var(--type-subsection-tracking); }
+.uz-app .plan-doc.plan-ws .plan-acc-count { padding: 0 var(--rg-s2); border-radius: var(--pw-pill); background: var(--rg-surface-2); color: var(--rg-muted); font-size: var(--type-caption-size); font-weight: var(--type-status-weight); line-height: var(--type-status-line); white-space: nowrap; }
+.uz-app .plan-doc.plan-ws .plan-acc-body { padding: var(--rg-s4) var(--rg-s5) var(--rg-s5); }
+.uz-app .plan-doc.plan-ws .plan-sub { margin: 0 0 var(--rg-s2); color: var(--rg-muted); }
+.uz-app .plan-doc.plan-ws .plan-sub.is-danger { color: hsl(var(--uz-danger-soft-foreground)); }
+.uz-app .plan-doc.plan-ws .plan-sub.is-attention { color: hsl(var(--uz-warning-soft-foreground)); }
+
+/* -------------------------------------------------------------- overview -- */
+.uz-app .plan-doc.plan-ws .pw-kv { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--pw-col-min)), 1fr)); gap: 0; margin: 0; border: var(--pw-hair) solid var(--rg-line); border-radius: var(--rg-r-panel); overflow: hidden; background: var(--rg-surface); }
+.uz-app .plan-doc.plan-ws .pw-kv > .plan-kv { margin: 0 calc(var(--pw-hair) * -1) calc(var(--pw-hair) * -1) 0; padding: var(--rg-s3) var(--rg-s4); border-inline-end: var(--pw-hair) solid var(--rg-line); border-bottom: var(--pw-hair) solid var(--rg-line); }
+.uz-app .plan-doc.plan-ws .pw-kv dt { color: var(--rg-muted); }
+.uz-app .plan-doc.plan-ws .pw-kv dd { margin: var(--rg-s1) 0 0; font-size: var(--type-body-clinical-size); }
+.uz-app .plan-doc.plan-ws .pw-start { display: flex; flex-wrap: wrap; align-items: center; gap: var(--rg-s2); }
+.uz-app .plan-doc.plan-ws .pw-start input { min-height: var(--pw-control-h); padding: 0 var(--rg-s2); border: var(--pw-hair) solid var(--rg-line-input); border-radius: var(--rg-r-control); background: var(--rg-surface); color: var(--rg-ink); font: inherit; font-variant-numeric: tabular-nums; }
+.uz-app .plan-doc.plan-ws .pw-kv-note { display: block; margin-top: var(--rg-s1); color: hsl(var(--uz-warning-soft-foreground)); font-size: var(--type-meta-size); }
+.uz-app .plan-doc.plan-ws .pw-reassess { margin-top: var(--rg-s4); }
+.uz-app .plan-doc.plan-ws .pw-reassess ul { margin: 0; padding-inline-start: var(--rg-s5); }
+.uz-app .plan-doc.plan-ws .pw-reassess li { margin: var(--rg-s1) 0; }
+
+/* ---------------------------------------------------- exercise toolbar -- */
+.uz-app .plan-doc.plan-ws .pw-extools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--rg-s2) var(--rg-s4); margin: 0 0 var(--rg-s4); padding: var(--rg-s2) var(--rg-s3); background: var(--rg-surface-2); border: var(--pw-hair) solid var(--rg-line); border-radius: var(--rg-r-panel); }
+.uz-app .plan-doc.plan-ws .pw-extools-k { color: var(--rg-muted); }
+.uz-app .plan-doc.plan-ws .pw-seg-control { display: flex; flex-wrap: wrap; align-items: center; gap: var(--rg-s1); min-width: 0; margin: 0; padding: 0; border: 0; }
+.uz-app .plan-doc.plan-ws .pw-seg-control legend { float: left; margin-inline-end: var(--rg-s2); padding: 0; }
+.uz-app .plan-doc.plan-ws .pw-seg-control label { position: relative; display: inline-flex; align-items: center; min-height: var(--pw-control-h); padding: 0 var(--rg-s3); border: var(--pw-hair) solid var(--rg-line); border-radius: var(--pw-pill); background: var(--rg-surface); font-size: var(--type-td-size); font-weight: var(--type-status-weight); cursor: pointer; }
+.uz-app .plan-doc.plan-ws .pw-seg-control input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.uz-app .plan-doc.plan-ws .pw-seg-control label:has(input:checked) { background: hsl(var(--uz-primary-soft)); color: hsl(var(--uz-primary-soft-foreground)); border-color: var(--rg-brand); }
+.uz-app .plan-doc.plan-ws .pw-seg-control label:has(input:focus-visible) { outline: var(--pw-ring) solid hsl(var(--uz-ring)); outline-offset: var(--pw-ring); }
+.uz-app .plan-doc.plan-ws .pw-order { display: inline-flex; align-items: center; gap: var(--rg-s2); }
+.uz-app .plan-doc.plan-ws .pw-order select { min-height: var(--pw-control-h); padding: 0 var(--rg-s2); border: var(--pw-hair) solid var(--rg-line-input); border-radius: var(--rg-r-control); background: var(--rg-surface); color: var(--rg-ink); font: inherit; font-size: var(--type-td-size); }
+.uz-app .plan-doc.plan-ws .pw-filter-empty { margin: 0; padding: var(--rg-s3); color: var(--rg-muted); font-size: var(--type-td-size); }
+
+/* --------------------------------------------------------------- phases -- */
+.uz-app .plan-doc.plan-ws .plan-timeline { display: flex; flex-direction: column; gap: var(--rg-s5); }
+.uz-app .plan-doc.plan-ws .plan-phase { grid-template-columns: var(--pw-node) minmax(0, 1fr); gap: var(--rg-s3); scroll-margin-top: calc(var(--pw-chapters-h) + var(--rg-s4)); }
+.uz-app .plan-doc.plan-ws .plan-phase-node { width: var(--pw-node); height: var(--pw-node); border-radius: var(--rg-r-control); font-size: var(--type-td-size); }
+.uz-app .plan-doc.plan-ws .plan-phase.is-current .plan-phase-node { box-shadow: 0 0 0 var(--pw-accent) hsl(var(--uz-primary-soft)); }
+.uz-app .plan-doc.plan-ws .plan-phase-body { padding: var(--rg-s4); background: var(--rg-surface); border: var(--pw-hair) solid var(--rg-line); border-radius: var(--rg-r-panel); }
+.uz-app .plan-doc.plan-ws .plan-phase-h { align-items: center; gap: var(--rg-s2) var(--rg-s3); padding-bottom: var(--rg-s3); }
+.uz-app .plan-doc.plan-ws .plan-phase-name { font-size: var(--type-subsection-size); line-height: var(--type-subsection-line); font-weight: var(--type-page-title-weight); letter-spacing: var(--type-subsection-tracking); }
+.uz-app .plan-doc.plan-ws .plan-phase-dur { padding: 0 var(--rg-s3); border-radius: var(--pw-pill); background: hsl(var(--uz-primary-soft)); color: hsl(var(--uz-primary-soft-foreground)); font-size: var(--type-status-size); font-weight: var(--type-status-weight); line-height: var(--type-subsection-line); }
+.uz-app .plan-doc.plan-ws .plan-phase-count { color: var(--rg-muted); font-size: var(--type-meta-size); }
+.uz-app .plan-doc.plan-ws .plan-phase-goal { max-width: var(--pw-measure-text); margin: var(--rg-s3) 0; font-size: var(--type-body-clinical-size); line-height: var(--type-body-clinical-line); }
+.uz-app .plan-doc.plan-ws .pw-goal-k { display: block; margin-bottom: var(--rg-s1); color: var(--rg-muted); }
+.uz-app .plan-doc.plan-ws .pw-crit { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--pw-crit-min)), 1fr)); gap: var(--rg-s2); margin: 0 0 var(--rg-s2); }
+.uz-app .plan-doc.plan-ws .pw-crit .plan-phase-crit { margin: 0; padding: var(--rg-s2) var(--rg-s3); border-radius: 0 var(--rg-r-control) var(--rg-r-control) 0; font-size: var(--type-td-size); line-height: var(--type-td-line); }
+.uz-app .plan-doc.plan-ws .pw-crit .plan-phase-crit > b { color: var(--rg-muted); }
+
+/* ------------------------------------------------------ exercise table -- */
+.uz-app .plan-doc.plan-ws .plan-twrap { overflow: visible; margin-top: var(--rg-s3); border: var(--pw-hair) solid var(--rg-line); border-radius: var(--rg-r-panel); }
+.uz-app .plan-doc.plan-ws .plan-etbl { width: 100%; min-width: 0; margin: 0; table-layout: fixed; border-collapse: separate; border-spacing: 0; }
+.uz-app .plan-doc.plan-ws .plan-etbl thead th {
+  position: sticky;
+  top: var(--pw-chapters-h);
+  z-index: var(--uz-z-raised);
+  padding: var(--rg-s2) var(--rg-s3);
+  background: var(--rg-surface-2);
+  border-bottom: var(--pw-hair) solid var(--rg-line);
+  color: var(--rg-muted);
+  white-space: normal;
+}
+.uz-app .plan-doc.plan-ws .plan-etbl thead th:first-child { border-start-start-radius: var(--rg-r-panel); }
+.uz-app .plan-doc.plan-ws .plan-etbl thead th:last-child { border-start-end-radius: var(--rg-r-panel); }
+.uz-app .plan-doc.plan-ws .plan-etbl td { padding: var(--rg-s3); font-size: var(--type-td-size); line-height: var(--type-td-line); border-bottom: 0; }
+.uz-app .plan-doc.plan-ws .plan-etbl tr.plan-ex td { border-top: var(--pw-hair) solid var(--rg-line); }
+.uz-app .plan-doc.plan-ws .plan-etbl tbody tr.plan-ex:first-child td { border-top: 0; }
+.uz-app .plan-doc.plan-ws .plan-etbl tr.plan-ex-band td { padding-top: 0; }
+.uz-app .plan-doc.plan-ws .plan-etbl tr.plan-ex:hover td,
+.uz-app .plan-doc.plan-ws .plan-etbl tr.plan-ex:hover + tr.plan-ex-band td { background: var(--rg-surface-2); }
+.uz-app .plan-doc.plan-ws .review-col-exercise { width: var(--pw-col-exercise); }
+.uz-app .plan-doc.plan-ws .review-col-dose { width: var(--pw-col-dose); }
+.uz-app .plan-doc.plan-ws .review-col-frequency { width: var(--pw-col-frequency); }
+.uz-app .plan-doc.plan-ws .review-col-guidance { width: var(--pw-col-guidance); }
+.uz-app .plan-doc.plan-ws .review-col-media { width: var(--pw-col-media); }
+.uz-app .plan-doc.plan-ws .pw-ex-title { display: flex; align-items: flex-start; gap: var(--rg-s2); font-size: var(--type-body-clinical-size); line-height: var(--type-status-line); font-weight: var(--type-th-weight); }
+.uz-app .plan-doc.plan-ws .pw-ex-num { flex: 0 0 auto; display: grid; place-items: center; min-width: var(--pw-badge); height: var(--pw-badge); padding: 0 var(--rg-s1); border-radius: var(--rg-r-control); background: var(--rg-surface-2); color: var(--rg-muted); font-size: var(--type-caption-size); font-weight: var(--type-page-title-weight); font-variant-numeric: tabular-nums; }
+.uz-app .plan-doc.plan-ws .pw-ex-num::before { content: attr(data-n) / ""; }
+.uz-app .plan-doc.plan-ws .plan-ex-dose { font-weight: var(--type-status-weight); font-variant-numeric: tabular-nums; }
+.uz-app .plan-doc.plan-ws .plan-ex-dose :is(dl, ul, details, form) { font-weight: var(--type-td-weight); }
+
+/* --------------------------------------------------------------- tables -- */
+.uz-app .plan-doc.plan-ws .pw-table-wrap { border: var(--pw-hair) solid var(--rg-line); border-radius: var(--rg-r-panel); overflow: hidden; }
+.uz-app .plan-doc.plan-ws .pw-table { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: auto; font-size: var(--type-td-size); line-height: var(--type-td-line); }
+.uz-app .plan-doc.plan-ws .pw-table thead th { padding: var(--rg-s2) var(--rg-s3); background: var(--rg-surface-2); border-bottom: var(--pw-hair) solid var(--rg-line); color: var(--rg-muted); text-align: start; white-space: normal; }
+.uz-app .plan-doc.plan-ws .pw-table :is(tbody th, td) { padding: var(--rg-s3); border-top: var(--pw-hair) solid var(--rg-line); text-align: start; vertical-align: top; font-weight: var(--type-td-weight); }
+.uz-app .plan-doc.plan-ws .pw-table > tbody > tr:first-child :is(th, td) { border-top: 0; }
+.uz-app .plan-doc.plan-ws .pw-table .is-unset { color: var(--rg-muted); font-style: italic; }
+.uz-app .plan-doc.plan-ws .pw-medtbl tbody th { min-width: var(--pw-med-min); }
+.uz-app .plan-doc.plan-ws .pw-medtbl .pr-med-name { display: block; font-size: var(--type-body-clinical-size); font-weight: var(--type-th-weight); }
+.uz-app .plan-doc.plan-ws .pw-medtbl .pr-med-instr { display: block; margin: var(--rg-s1) 0 0; color: var(--rg-muted); font-size: var(--type-meta-size); }
+.uz-app .plan-doc.plan-ws .pw-medtbl .pr-note { margin-top: var(--rg-s1); padding-top: 0; border: 0; }
+.uz-app .plan-doc.plan-ws .pw-medtbl .pr-dose-p { font-variant-numeric: tabular-nums; }
+.uz-app .plan-doc.plan-ws .pw-medtbl .plan-med-day { min-width: var(--pw-med-min); }
+
+.uz-app .plan-doc.plan-ws .pw-montbl .pw-mon > tr:first-child > :is(th, td) { border-top: var(--pw-hair) solid var(--rg-line); }
+.uz-app .plan-doc.plan-ws .pw-montbl thead + .pw-mon > tr:first-child > :is(th, td) { border-top: 0; }
+.uz-app .plan-doc.plan-ws .pw-montbl .pw-mon.is-config > tr:first-child > th { box-shadow: inset var(--pw-accent) 0 hsl(var(--uz-warning)); }
+.uz-app .plan-doc.plan-ws .pw-montbl .plan-card-title { display: block; margin: 0; font-size: var(--type-body-clinical-size); font-weight: var(--type-th-weight); }
+.uz-app .plan-doc.plan-ws .pw-montbl .plan-card-unit { display: inline-block; margin-top: var(--rg-s1); color: var(--rg-muted); font-size: var(--type-caption-size); }
+.uz-app .plan-doc.plan-ws .pw-mon-detail > td { padding-top: 0; border-top: 0; color: var(--rg-ink); }
+.uz-app .plan-doc.plan-ws .pw-mon-detail .plan-card-body { margin: 0 0 var(--rg-s1); color: var(--rg-muted); font-size: var(--type-td-size); }
+.uz-app .plan-doc.plan-ws .pw-mon-actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--pw-crit-min)), 1fr)); gap: var(--rg-s2) var(--rg-s4); margin-top: var(--rg-s2); }
+.uz-app .plan-doc.plan-ws .pw-mon-actions dt { color: var(--rg-muted); }
+.uz-app .plan-doc.plan-ws .pw-mon-actions dd { margin: var(--rg-s1) 0 0; font-size: var(--type-td-size); }
+.uz-app .plan-doc.plan-ws .pw-montbl .plan-config-needed { margin-top: var(--rg-s2); padding: var(--rg-s3); border-radius: var(--rg-r-control); background: hsl(var(--uz-warning-soft)); color: hsl(var(--uz-warning-soft-foreground)); font-size: var(--type-td-size); }
+.uz-app .plan-doc.plan-ws .plan-threshold-form { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--rg-s2) var(--rg-s3); margin-top: var(--rg-s2); }
+.uz-app .plan-doc.plan-ws .plan-threshold-form label { display: grid; gap: var(--rg-s1); color: var(--rg-ink); font-size: var(--type-label-size); }
+.uz-app .plan-doc.plan-ws .plan-threshold-form input { width: var(--pw-input-w); min-height: var(--pw-control-h); padding: 0 var(--rg-s2); border: var(--pw-hair) solid var(--rg-line-input); border-radius: var(--rg-r-control); background: var(--rg-surface); color: var(--rg-ink); font: inherit; font-variant-numeric: tabular-nums; }
+.uz-app .plan-doc.plan-ws .pw-state { display: inline-flex; align-items: center; min-height: var(--pw-badge); padding: 0 var(--rg-s2); border-radius: var(--pw-pill); font-size: var(--type-status-size); font-weight: var(--type-status-weight); line-height: var(--type-status-line); }
+.uz-app .plan-doc.plan-ws .pw-state.is-ok { background: hsl(var(--uz-success-soft)); color: hsl(var(--uz-success-soft-foreground)); }
+.uz-app .plan-doc.plan-ws .pw-state.is-attention { background: hsl(var(--uz-warning-soft)); color: hsl(var(--uz-warning-soft-foreground)); }
+.uz-app .plan-doc.plan-ws .plan-revise-thresholds { margin-top: var(--rg-s1); }
+
+/* --------------------------------------------------------- interactions -- */
+.uz-app .plan-doc.plan-ws .pr-ddi-list { gap: var(--rg-s2); }
+.uz-app .plan-doc.plan-ws .pr-ddi { display: grid; grid-template-columns: minmax(var(--pw-sev-min), max-content) minmax(0, 1fr); align-items: start; gap: var(--rg-s3); padding: var(--rg-s3) var(--rg-s4); }
+.uz-app .plan-doc.plan-ws .pr-ddi .pr-sev { justify-self: start; font-weight: var(--type-th-weight); }
+.uz-app .plan-doc.plan-ws .pr-ddi-t { margin: 0 0 var(--rg-s1); font-size: var(--type-body-clinical-size); }
+.uz-app .plan-doc.plan-ws .pr-ddi-d { margin: 0; font-size: var(--type-td-size); }
+.uz-app .plan-doc.plan-ws .pr-ddi-src { margin: var(--rg-s1) 0 0; color: var(--rg-muted); font-size: var(--type-meta-size); }
+
+/* --------------------------------------------------------------- safety -- */
+/* No red page: the section is neutral and colour marks only what it means. */
+.uz-app .plan-doc.plan-ws .pw-safety { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--pw-col-min)), 1fr)); gap: var(--rg-s3); }
+.uz-app .plan-doc.plan-ws .pw-safety-group { min-width: 0; padding: var(--rg-s3) var(--rg-s4); border: var(--pw-hair) solid var(--rg-line); border-radius: var(--rg-r-panel); background: var(--rg-surface); }
+.uz-app .plan-doc.plan-ws .pw-safety + .pw-safety-group,
+.uz-app .plan-doc.plan-ws .pw-safety-group + .pw-safety-group { margin-top: var(--rg-s3); }
+.uz-app .plan-doc.plan-ws .pw-safety > .pw-safety-group + .pw-safety-group { margin-top: 0; }
+.uz-app .plan-doc.plan-ws .pw-safety-group.is-attention { box-shadow: inset var(--pw-accent) 0 hsl(var(--uz-warning)); }
+.uz-app .plan-doc.plan-ws .pw-safety-group .plan-clist { display: flex; flex-direction: column; gap: var(--rg-s2); margin: 0; padding: 0; list-style: none; columns: auto; }
+.uz-app .plan-doc.plan-ws .pw-safety-group .plan-clist > li { display: grid; grid-template-columns: var(--pw-badge) minmax(0, 1fr); align-items: start; gap: var(--rg-s2); font-size: var(--type-td-size); }
+.uz-app .plan-doc.plan-ws .pw-safety-group .plan-clist.is-findings > li { grid-template-columns: minmax(0, 1fr); }
+.uz-app .plan-doc.plan-ws .plan-xk.is-attention { background: hsl(var(--uz-warning)); color: hsl(var(--uz-on-solid)); }
+
+/* ============================================================ REVIEW RAIL = */
+.uz-app .plan-doc.plan-ws .pw-rail { display: flex; flex-direction: column; gap: var(--rg-s3); min-width: 0; }
+.uz-app .plan-doc.plan-ws .pw-card { margin: 0; padding: var(--rg-s4); background: var(--rg-surface); border: var(--pw-hair) solid var(--rg-line); border-radius: var(--rg-r-panel); box-shadow: var(--rg-elev-1); }
+.uz-app .plan-doc.plan-ws .pw-card-h { display: flex; align-items: center; justify-content: space-between; gap: var(--rg-s2); margin: 0 0 var(--rg-s2); color: var(--rg-muted); }
+.uz-app .plan-doc.plan-ws .pw-card-note { margin: 0; color: var(--rg-ink); font-size: var(--type-td-size); line-height: var(--type-td-line); }
+.uz-app .plan-doc.plan-ws .pw-card-note + .pw-card-note { margin-top: var(--rg-s1); color: var(--rg-muted); }
+.uz-app .plan-doc.plan-ws .pw-lifecycle { display: flex; align-items: center; gap: var(--rg-s2); margin: 0 0 var(--rg-s1); font-size: var(--type-body-clinical-size); font-weight: var(--type-th-weight); }
+.uz-app .plan-doc.plan-ws .pw-dot { flex: 0 0 auto; width: var(--pw-dot); height: var(--pw-dot); border-radius: var(--pw-circle); background: var(--rg-line-strong); }
+.uz-app .plan-doc.plan-ws .pw-dot.is-ok { background: hsl(var(--uz-success)); }
+.uz-app .plan-doc.plan-ws .pw-dot.is-attention { background: hsl(var(--uz-warning)); }
+.uz-app .plan-doc.plan-ws .pw-dot.is-danger { background: hsl(var(--uz-danger)); }
+.uz-app .plan-doc.plan-ws .pw-count { min-width: var(--pw-badge); padding: 0 var(--rg-s1); border-radius: var(--pw-pill); background: var(--rg-surface-2); color: var(--rg-ink); text-align: center; letter-spacing: normal; }
+.uz-app .plan-doc.plan-ws .pw-count.is-attention { background: hsl(var(--uz-warning-soft)); color: hsl(var(--uz-warning-soft-foreground)); }
+.uz-app .plan-doc.plan-ws .pw-attention.is-attention { border-color: hsl(var(--uz-warning)); box-shadow: inset 0 var(--pw-accent) hsl(var(--uz-warning)), var(--rg-elev-1); }
+.uz-app .plan-doc.plan-ws .pw-checklist { display: flex; flex-direction: column; margin: var(--rg-s3) 0 0; padding: 0; list-style: none; }
+.uz-app .plan-doc.plan-ws #plan-attention .pw-checklist > li { position: relative; display: flex; flex-direction: column; gap: var(--pw-ring); padding: var(--rg-s2) 0 var(--rg-s2) var(--rg-s4); border-inline-start: 0; border-top: var(--pw-hair) solid var(--rg-line); }
+.uz-app .plan-doc.plan-ws .pw-checklist > li::before { content: ""; position: absolute; inset-inline-start: var(--pw-ring); top: calc(var(--rg-s2) + var(--rg-s1) + var(--pw-ring)); width: var(--pw-dot); height: var(--pw-dot); border-radius: var(--pw-circle); background: hsl(var(--uz-primary)); }
+.uz-app .plan-doc.plan-ws .pw-checklist > li[data-urgent="true"]::before { background: hsl(var(--uz-warning)); box-shadow: 0 0 0 var(--pw-accent) hsl(var(--uz-warning-soft)); }
+.uz-app .plan-doc.plan-ws .pw-checklist a { color: var(--rg-ink); font-size: var(--type-td-size); line-height: var(--type-status-line); font-weight: var(--type-th-weight); text-decoration: none; }
+.uz-app .plan-doc.plan-ws .pw-checklist a:hover { color: var(--rg-brand-strong); text-decoration: underline; }
+.uz-app .plan-doc.plan-ws .pw-checklist .rg-ov-detail { color: var(--rg-muted); font-size: var(--type-meta-size); line-height: var(--type-meta-line); }
+.uz-app .plan-doc.plan-ws .pw-attention .review-attention-context { margin-top: var(--rg-s3); padding-top: var(--rg-s2); border-top: var(--pw-hair) solid var(--rg-line); font-size: var(--type-td-size); }
+.uz-app .plan-doc.plan-ws .pw-attention .review-attention-context > summary { color: var(--rg-brand-strong); font-weight: var(--type-status-weight); }
+.uz-app .plan-doc.plan-ws .pw-facts-list { display: flex; flex-direction: column; gap: var(--rg-s2); margin: 0; }
+.uz-app .plan-doc.plan-ws .pw-facts-list .pchip { display: flex; flex-direction: column; gap: var(--pw-hair); font-size: var(--type-td-size); }
+.uz-app .plan-doc.plan-ws .pw-facts-list dt { color: var(--rg-muted); font-size: var(--type-caption-size); }
+.uz-app .plan-doc.plan-ws .pw-facts-list dd { margin: 0; color: var(--rg-ink); font-weight: var(--type-status-weight); }
+.uz-app .plan-doc.plan-ws .pw-facts-list .pchip.is-attention dd { color: hsl(var(--uz-warning-soft-foreground)); }
+.uz-app .plan-doc.plan-ws .pw-link { margin-top: var(--rg-s3); padding: 0; border: 0; background: none; color: var(--rg-brand-strong); font: inherit; font-size: var(--type-td-size); font-weight: var(--type-status-weight); cursor: pointer; }
+.uz-app .plan-doc.plan-ws .pw-link:hover { text-decoration: underline; }
+.uz-app .plan-doc.plan-ws .pw-go-decision { margin-top: var(--rg-s2); }
+.uz-app .plan-doc.plan-ws .prov { margin: 0; padding: var(--rg-s4); border-top: var(--pw-hair) solid var(--rg-line); }
+
+/* The decision, as a rail card: one column, the approve action full width. */
+.uz-app .plan-doc.plan-ws .pw-rail .plan-decision-panel { width: auto; max-width: none; margin: 0; padding: var(--rg-s4); border: var(--pw-hair) solid var(--rg-brand); border-radius: var(--rg-r-panel); background: var(--rg-surface); box-shadow: var(--rg-elev-2); scroll-margin-top: var(--rg-s4); }
+.uz-app .plan-doc.plan-ws .pw-rail .plan-decision-head h2 { margin: 0; font-size: var(--type-subsection-size); line-height: var(--type-subsection-line); font-weight: var(--type-page-title-weight); }
+.uz-app .plan-doc.plan-ws .pw-rail .plan-decision-head :is(p, .rg-label) { margin: var(--rg-s1) 0 0; font-size: var(--type-meta-size); line-height: var(--type-meta-line); }
+.uz-app .plan-doc.plan-ws .pw-rail .plan-decision-head .rg-label { color: var(--rg-ink); font-weight: var(--type-status-weight); }
+.uz-app .plan-doc.plan-ws .pw-rail .plan-decision-forms { display: flex; flex-direction: column; align-items: stretch; gap: var(--rg-s3); margin-top: var(--rg-s3); }
+.uz-app .plan-doc.plan-ws .pw-rail .plan-decision-form { display: flex; flex-direction: column; gap: var(--rg-s2); padding: 0; border: 0; border-radius: 0; background: transparent; }
+.uz-app .plan-doc.plan-ws .pw-rail .plan-decision-form.is-blocked { padding: var(--rg-s3); border: var(--pw-hair) dashed var(--rg-line-strong); border-radius: var(--rg-r-control); }
+.uz-app .plan-doc.plan-ws .pw-rail .plan-decision-form + .plan-decision-form { padding-top: var(--rg-s3); border-top: var(--pw-hair) solid var(--rg-line); }
+.uz-app .plan-doc.plan-ws .pw-rail .plan-decision-form label { font-size: var(--type-td-size); }
+.uz-app .plan-doc.plan-ws .pw-rail .plan-decision-form textarea { width: 100%; min-block-size: var(--pw-note-h); font-size: var(--type-td-size); }
+.uz-app .plan-doc.plan-ws .pw-rail .plan-decision-form .rg-btn { width: 100%; justify-content: center; }
+.uz-app .plan-doc.plan-ws .pw-rail .plan-decision-form .composer-generate-hint { margin: 0; font-size: var(--type-meta-size); }
+
+/* =========================================================== RESPONSIVE == */
+/* Docked (--pw-dock and wider): the review column beside the reading column,
+   pinned and scrolling on its own. */
+@media (min-width: 1260px) {
+  .uz-app .plan-doc.plan-ws .pw-grid { grid-template-columns: minmax(0, 1fr) var(--pw-rail-w); }
+  .uz-app .plan-doc.plan-ws .pw-grid > .pw-main { grid-column: 1; grid-row: 1; }
+  .uz-app .plan-doc.plan-ws .pw-grid > .pw-rail {
+    position: sticky;
+    top: 0;
+    grid-column: 2;
+    grid-row: 1;
+    max-height: calc(100dvh - var(--uz-topbar-height) - var(--rg-s4));
+    padding-bottom: var(--rg-s2);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+  }
+  /* The decision is in the rail, so the floating "Go to decision" bar that
+     stood in for it on a single-column page has nothing to jump to. */
+  .uz-app .rehab-review-shell:has([data-review-rail]) > .rg-decision-jump { display: none; }
+}
+/* Below --pw-dock: one column. The review status and the attention list come
+   first (they are what the doctor acts on); the decision follows the plan. */
+@media (max-width: 1259px) {
+  .uz-app .plan-doc.plan-ws .pw-grid { grid-template-columns: minmax(0, 1fr); }
+  .uz-app .plan-doc.plan-ws .pw-rail { display: contents; }
+  .uz-app .plan-doc.plan-ws .pw-grid > .pw-main { order: 2; }
+  .uz-app .plan-doc.plan-ws .pw-rail > .pw-card { order: 1; }
+  .uz-app .plan-doc.plan-ws .pw-rail > .plan-decision-panel { order: 3; }
+}
+/* A narrow reading column (laptops and Chromebooks, docked): the phase rail
+   and its node give their width to the prescription table. */
+@container pw-main (max-width: 60rem) {
+  .uz-app .plan-doc.plan-ws .plan-phase { grid-template-columns: minmax(0, 1fr); }
+  .uz-app .plan-doc.plan-ws :is(.plan-phase-node, .plan-spine) { display: none; }
+  .uz-app .plan-doc.plan-ws .plan-phase-body { padding: var(--rg-s3); }
+  .uz-app .plan-doc.plan-ws .plan-acc-body { padding: var(--rg-s3) var(--rg-s4) var(--rg-s4); }
+  .uz-app .plan-doc.plan-ws .plan-etbl :is(th, td) { padding-inline: var(--rg-s2); }
+  .uz-app .plan-doc.plan-ws .pw-chapters .rg-outline-link { padding: 0 var(--rg-s2); }
+  .uz-app .plan-doc.plan-ws .pw-chapters .rg-outline-link .rg-count { display: none; }
+  .uz-app .plan-doc.plan-ws .pw-hero { padding: var(--rg-s4); }
+}
+
+/* ================================================================ PRINT == */
+@media print {
+  .uz-app .plan-doc.plan-ws { max-width: none; padding: 0; }
+  .uz-app .plan-doc.plan-ws :is(.pw-tools, .pw-chapters, .pw-extools, .pw-rail > .plan-decision-panel, .pw-link) { display: none; }
+  .uz-app .plan-doc.plan-ws .pw-hero { padding: 0 0 var(--rg-s4); border: 0; border-bottom: var(--pw-ring) solid var(--rg-ink); border-radius: 0; box-shadow: none; }
+  .uz-app .plan-doc.plan-ws .pw-grid { display: block; }
+  .uz-app .plan-doc.plan-ws .pw-rail { position: static; display: block; max-height: none; overflow: visible; }
+  .uz-app .plan-doc.plan-ws .plan-etbl thead th { position: static; }
+  .uz-app .plan-doc.plan-ws :is(.plan-acc, .pw-card) { box-shadow: none; break-inside: avoid-page; }
+}
+
+/* OWNER REFERENCE v3 (2026-10-11) TYPE ON THE PLAN SCREEN: Inter for the
+   interface, body and data; Manrope for headings. Both are the app's own
+   next/font faces (layout.tsx); no serif display and no monospace labels. */
+[data-plan-workstation] { font-family: var(--font-inter), var(--font-manrope), system-ui, sans-serif; font-feature-settings: "cv05", "ss01"; }
+[data-plan-workstation] :is(h1, h2, h3) { font-family: var(--font-manrope), var(--font-inter), system-ui, sans-serif; letter-spacing: -0.02em; }
+[data-plan-workstation] [data-phase-step] { background: hsl(var(--uz-phase-1)); color: hsl(var(--uz-on-phase)); }
+[data-plan-workstation] [data-phase-step="2"] { background: hsl(var(--uz-phase-2)); }
+[data-plan-workstation] [data-phase-step="3"] { background: hsl(var(--uz-phase-3)); }
+[data-plan-workstation] [data-phase-step="4"] { background: hsl(var(--uz-phase-4)); }

@@ -1,0 +1,113 @@
+diff --git a/tests/unit/test_reviewed_exercise_text.py b/tests/unit/test_reviewed_exercise_text.py
+index 311cefe7..fad086ce 100644
+--- a/tests/unit/test_reviewed_exercise_text.py
++++ b/tests/unit/test_reviewed_exercise_text.py
+@@ -31,6 +31,8 @@ from app.core.exercise_text_catalogue import (
+     CATALOGUE_PATH,
+     CATALOGUE_SHA256,
+     LOCALES,
++    english_corrections,
++    later_text_revisions,
+     reviewed_display_name,
+     reviewed_exercise_text,
+ )
+@@ -85,11 +87,19 @@ def test_catalogue_is_pinned_and_complete():
+ 
+ 
+ def test_english_is_the_shipped_english():
+-    """The review changed translations only; English is the source of truth."""
++    """The review changed translations only; English is the shipped English, except where a later
++    text migration recorded an English correction with its exact shipped wording (v1226/v1227: the
++    metric literal the reviewed translations state; exercise_text_catalogue.english_corrections)."""
+     names = {row["ExerciseID"]: row["NameEN"] for row in csv_rows()}
++    corrected = english_corrections()
+     assert set(REVIEWED) == set(SHIPPED_INSTRUCTIONS) == set(names)
++    assert corrected and set(corrected) <= set(REVIEWED)
+     for eid, entry in REVIEWED.items():
+-        assert entry["instructions"]["en"] == SHIPPED_INSTRUCTIONS[eid]["en"], eid
++        if eid in corrected:
++            assert corrected[eid]["before"] == SHIPPED_INSTRUCTIONS[eid]["en"], eid
++            assert entry["instructions"]["en"] == corrected[eid]["after"] != corrected[eid]["before"], eid
++        else:
++            assert entry["instructions"]["en"] == SHIPPED_INSTRUCTIONS[eid]["en"], eid
+         assert entry["name"]["en"] == names[eid], eid
+ 
+ 
+@@ -122,6 +132,8 @@ def test_no_uzbek_cyrillic_loanword_departs_from_its_russian_spelling():
+ 
+ 
+ def test_the_review_changed_translations_and_never_english():
++    """English names never change; an English instruction changes only through a recorded correction
++    (english_corrections: shipped wording -> reviewed wording), never silently."""
+     changed = sum(
+         entry[field][locale] != PREVIOUS[eid][field][locale]
+         for eid, entry in REVIEWED.items()
+@@ -129,9 +141,14 @@ def test_the_review_changed_translations_and_never_english():
+         for locale in ("ru", "uz-Latn", "uz-Cyrl")
+     )
+     assert changed > 0
++    corrected = english_corrections()
+     for eid in REVIEWED:
+-        for field in ("name", "instructions"):
+-            assert REVIEWED[eid][field]["en"] == PREVIOUS[eid][field]["en"], (eid, field)
++        assert REVIEWED[eid]["name"]["en"] == PREVIOUS[eid]["name"]["en"], eid
++        if eid in corrected:
++            assert PREVIOUS[eid]["instructions"]["en"] == corrected[eid]["before"], eid
++            assert REVIEWED[eid]["instructions"]["en"] == corrected[eid]["after"], eid
++        else:
++            assert REVIEWED[eid]["instructions"]["en"] == PREVIOUS[eid]["instructions"]["en"], eid
+ 
+ 
+ # -- every copy carries exactly the catalogue text ------------------------------
+@@ -221,15 +238,35 @@ def as_rows(state):
+     return [SimpleNamespace(exercise_id=e, display_name=d, instructions=i) for e, (d, i) in state.items()]
+ 
+ 
++def bind_later(name, conn):
++    spec = importlib.util.spec_from_file_location(name, ROOT / "alembic/versions" / f"{name}.py")
++    module = importlib.util.module_from_spec(spec)
++    spec.loader.exec_module(module)
++    module.op = Operations(MigrationContext.configure(conn))
++    return module
++
++
++# The text migrations after v1143, in revision order, read from the catalogue's own enumeration
++# (app.core.exercise_text_catalogue.LATER_CORRECTIONS): the reviewed text is v1143 plus these;
++# v1143 itself writes only its own file. A copy of that list lived here until candidate 45, whose
++# host gate failed on the two revisions the copy lacked.
++LATER_TEXT_MIGRATIONS = later_text_revisions()
++
++
+ def test_upgrade_reaches_the_reviewed_text_is_idempotent_and_downgrade_restores(connection):
++    # v1143 writes registry_exercise_text_v1143.json (its own pinned file), not the composed catalogue.
+     module = bind(connection)
++    v1143 = module._catalogues()[1]
+     before = read(connection)
+     module.upgrade()
+     module.upgrade()
+     after = read(connection)
+     for eid in REVIEWED:
+-        assert after[eid][0] == reviewed_display_name(eid), eid
+-        assert after[eid][1] == REVIEWED[eid]["instructions"], eid
++        n = v1143[eid]["name"]
++        assert after[eid][0] == {
++            "en": n["en"], "ru": n["ru"], "uz": n["uz-Latn"], "uz-Latn": n["uz-Latn"], "uz-Cyrl": n["uz-Cyrl"]
++        }, eid
++        assert after[eid][1] == v1143[eid]["instructions"], eid
+     assert after["DOCTOR_ADDITION"] == before["DOCTOR_ADDITION"]
+     assert after["NULL_ROW"] == before["NULL_ROW"]
+     module.downgrade()
+@@ -240,6 +277,13 @@ def test_gate_fails_before_the_upgrade_and_passes_after_it(connection):
+     module = bind(connection)
+     assert inspect_reviewed_text(as_rows(read(connection)), REVIEWED)
+     module.upgrade()
++    # After v1143 alone the gate refuses exactly the exercises the later text migrations correct ...
++    later = [bind_later(name, connection) for name in LATER_TEXT_MIGRATIONS]
++    corrected = {eid for m in later for eid in m.corrections()}
++    assert {e["id"] for e in inspect_reviewed_text(as_rows(read(connection)), REVIEWED)} == corrected
++    # ... and passes once the whole chain has run, as at deploy.
++    for m in later:
++        m.upgrade()
+     assert inspect_reviewed_text(as_rows(read(connection)), REVIEWED) == []
+     assert inspect_name_integrity(as_rows(read(connection)), set(REVIEWED)) == []
+ 

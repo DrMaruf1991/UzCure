@@ -1,0 +1,42 @@
+meta {
+  name: Get Doctor Rewards Audit
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/api/doctor/rewards/audit
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{doctorAccessToken}}
+}
+
+docs {
+  # Get Doctor Rewards Audit
+
+  `GET /api/doctor/rewards/audit`
+
+  Return the reward-audit aggregate for the calling doctor in their clinic.
+
+  Scoped to the authenticated verified doctor and their current clinic; the
+  underlying service filters the ledger on both ``doctor_id`` and
+  ``clinic_id``, so cross-doctor / cross-clinic data is never exposed.
+
+  | | |
+  |---|---|
+  | App | `doctor` |
+  | Role required | `doctor` |
+  | Auth | Bearer `{{doctorAccessToken}}` |
+  | Route group | `doctor_read` |
+  | Rollout | `shadow` - reviewed and mounted; the client may build against it. |
+
+  **Retry (safe_client_retry).** Safe to retry on timeout or 5xx with exponential backoff. Nothing changes server-side.
+
+  ## Responses
+  - `200` Successful Response
+  - `422` Validation Error
+
+}

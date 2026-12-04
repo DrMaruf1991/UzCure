@@ -1,0 +1,42 @@
+meta {
+  name: Get Expiring Certifications
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/certifications/expiring
+  body: none
+  auth: bearer
+}
+
+params:query {
+  ~days: 30
+}
+
+auth:bearer {
+  token: {{doctorAccessToken}}
+}
+
+docs {
+  # Get Expiring Certifications
+
+  `GET /api/certifications/expiring`
+
+  Get certifications expiring within specified days.
+
+  | | |
+  |---|---|
+  | App | `doctor` |
+  | Role required | `doctor` |
+  | Auth | Bearer `{{doctorAccessToken}}` |
+  | Route group | `doctor_read` |
+  | Rollout | `shadow` - reviewed and mounted; the client may build against it. |
+
+  **Retry (safe_client_retry).** Safe to retry on timeout or 5xx with exponential backoff. Nothing changes server-side.
+
+  ## Responses
+  - `200` Successful Response
+  - `422` Validation Error
+
+}

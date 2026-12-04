@@ -1,0 +1,136 @@
+{
+  "scope": "Exact isolated e402 author response excerpts, not a live browser test",
+  "rows": [
+    {
+      "path": "medication_schedule.4",
+      "statement": {
+        "claim_path": "medication_schedule.4",
+        "text": "Chiqish hujjatida pregabalin 75 mg kechqurun to‘rt hafta davom ettirilib, so‘ng qayta baholanishi yozilgan; uning hozirgi qabul holati aniqlanmagan.",
+        "provenance": {
+          "channel": "PATIENT_FACT"
+        },
+        "support_state": "UNSUPPORTED",
+        "missing_support": [
+          "Pregabalinning hozirgi qabul holati va to‘rt haftalik muddatning boshlanish sanasi"
+        ],
+        "clarification_request": "Pregabalin hali qabul qilinyaptimi va chiqishdagi to‘rt haftalik muddat qachon boshlangan?"
+      },
+      "body": {
+        "time": "Kechqurun, aniq soat ko‘rsatilmagan",
+        "medication": "pregabalin",
+        "dose": "75 mg",
+        "instructions": "Qabul qilish yo‘lini va kechki aniq soatni dorini buyurgan shifokor bilan tekshiring.",
+        "duration": "Chiqish tavsiyasida 4 hafta, so‘ng alomatlarga qarab qayta baholash",
+        "frequency": "har kechqurun, chiqish tavsiyasiga ko‘ra",
+        "dose_times": [],
+        "notes": "Chiqish hujjatida davom ettirish tavsiya etilgan, ammo joriy qabul va to‘rt haftalik muddatning boshlangan sanasi tasdiqlanmagan. Buni yangi retsept deb qabul qilmang.",
+        "evidence_pmids": []
+      },
+      "section_body": [
+        {
+          "time": "Soati ko‘rsatilmagan",
+          "medication": "valsartan",
+          "dose": "160 mg",
+          "instructions": "Qabul qilish yo‘li va aniq soatini dorini buyurgan shifokor bilan tekshiring.",
+          "duration": "Davomiyligi ko‘rsatilmagan",
+          "frequency": "kuniga bir marta",
+          "dose_times": [],
+          "notes": "Mashqlar vaqtida bosh aylanishi bo‘lsa, mashqni to‘xtatib, shifokorga xabar bering; shaxsiy qon bosimi chegarasi belgilanmagan.",
+          "evidence_pmids": []
+        },
+        {
+          "time": "Soatlari ko‘rsatilmagan",
+          "medication": "metformin",
+          "dose": "1000 mg",
+          "instructions": "Qabul qilish yo‘li va aniq soatlarini dorini buyurgan shifokor bilan tekshiring.",
+          "duration": "Davomiyligi ko‘rsatilmagan",
+          "frequency": "kuniga ikki marta",
+          "dose_times": [],
+          "notes": "Qandli diabet uchun mashq bilan bog‘liq shaxsiy glyukoza kuzatuv tartibini shifokor bilan aniqlang.",
+          "evidence_pmids": []
+        },
+        {
+          "time": "Kechqurun, aniq soat ko‘rsatilmagan",
+          "medication": "atorvastatin",
+          "dose": "20 mg",
+          "instructions": "Qabul qilish yo‘lini va kechki aniq soatni dorini buyurgan shifokor bilan tekshiring.",
+          "duration": "Davomiyligi ko‘rsatilmagan",
+          "frequency": "har kechqurun",
+          "dose_times": [],
+          "notes": "",
+          "evidence_pmids": []
+        },
+        {
+          "time": "Zarurat bo‘lganda, aniq soat ko‘rsatilmagan",
+          "medication": "paratsetamol",
+          "dose": "500 mg",
+          "instructions": "Qabul qilish yo‘lini va zaruratdagi qo‘llash tartibini dorini buyurgan shifokor bilan tekshiring.",
+          "duration": "Amaldagi davomiyligi ko‘rsatilmagan",
+          "frequency": "zarurat bo‘yicha",
+          "dose_times": [],
+          "notes": "Chiqishdagi dorilar tavsiyasida bu dori qayta sanalmagan; hali qo‘llanayotganini tasdiqlash kerak.",
+          "evidence_pmids": []
+        },
+        {
+          "time": "Kechqurun, aniq soat ko‘rsatilmagan",
+          "medication": "pregabalin",
+          "dose": "75 mg",
+          "instructions": "Qabul qilish yo‘lini va kechki aniq soatni dorini buyurgan shifokor bilan tekshiring.",
+          "duration": "Chiqish tavsiyasida 4 hafta, so‘ng alomatlarga qarab qayta baholash",
+          "frequency": "har kechqurun, chiqish tavsiyasiga ko‘ra",
+          "dose_times": [],
+          "notes": "Chiqish hujjatida davom ettirish tavsiya etilgan, ammo joriy qabul va to‘rt haftalik muddatning boshlangan sanasi tasdiqlanmagan. Buni yangi retsept deb qabul qilmang.",
+          "evidence_pmids": []
+        },
+        {
+          "time": "Soati ko‘rsatilmagan",
+          "medication": "xolekalsiferol",
+          "dose": "2000 IU",
+          "instructions": "Qabul qilish yo‘lini va aniq soatni dorini buyurgan shifokor bilan tekshiring.",
+          "duration": "8–12 hafta",
+          "frequency": "kuniga bir marta",
+          "dose_times": [],
+          "notes": "D vitamini 24 ng/ml qayd etilgan; kursning boshlangan sanasi va qancha qismi qolganini tasdiqlash kerak.",
+          "evidence_pmids": []
+        }
+      ]
+    },
+    {
+      "path": "safety_alerts.3",
+      "statement": {
+        "claim_path": "safety_alerts.3",
+        "text": "Chiqish hujjatidagi pregabalin tavsiyasi va ajratib ko‘rsatilgan joriy dorilar ro‘yxati o‘rtasidagi farq shifokor tomonidan aniqlashtirilishi kerak.",
+        "provenance": {
+          "channel": "PATIENT_FACT"
+        },
+        "support_state": "UNSUPPORTED",
+        "missing_support": [
+          "Chiqishdan keyingi tasdiqlangan joriy dorilar ro‘yxati"
+        ],
+        "clarification_request": "Chiqishdagi pregabalin va paratsetamol tavsiyalarining hozirgi holatini tasdiqlang."
+      },
+      "body": {
+        "alert": "Chiqishdagi dorilarni aniqlashtirish",
+        "detail": "Chiqish hujjatida pregabalinni kechqurun yana 4 hafta davom ettirib qayta baholash yozilgan, biroq joriy qabul holati va muddatning boshlanish sanasi aniq emas. Paratsetamol esa chiqishdagi dorilar ro‘yxatida qayta keltirilmagan."
+      },
+      "section_body": [
+        {
+          "alert": "O‘ng panja kuchsizligi va qoqilish xavfi",
+          "detail": "O‘ng dorsifleksiya kuchsizligi, panjaning tez charchashi va o‘ng oyoqda bir oyoqli turishning 3 soniyaligi qayd etilgan. Muvozanat mashqlarini dastlab tayanch va nazorat bilan bajaring; kurs oxirida tekis joyda tayoqsiz yurish kuzatilgani zinadan tutqichsiz xavfsiz tushishni tasdiqlamaydi."
+        },
+        {
+          "alert": "Umurtqa operatsiyasidan keyingi cheklovlar aniqlanmagan",
+          "detail": "L4–L5 implantlari barqaror deb tasvirlangan, lekin hozirgi bukilish, burilish va yuk ko‘tarish ruxsatlari alohida ko‘rsatilmagan. Ularni operatsiyani kuzatuvchi shifokor tasdiqlamaguncha yangi yuklama kiritmang; og‘ir yukni noto‘g‘ri ko‘tarmang."
+        },
+        {
+          "alert": "Qon bosimi va qandli diabetni hisobga olish",
+          "detail": "Arterial gipertenziya va 2-tip qandli diabet mavjud. Jismoniy yuklama paytida o‘zini yomon his qilish yoki bosh aylanishi bo‘lsa, to‘xtang; shaxsiy kuzatuv chegaralari shifokor tomonidan belgilanmagan."
+        },
+        {
+          "alert": "Chiqishdagi dorilarni aniqlashtirish",
+          "detail": "Chiqish hujjatida pregabalinni kechqurun yana 4 hafta davom ettirib qayta baholash yozilgan, biroq joriy qabul holati va muddatning boshlanish sanasi aniq emas. Paratsetamol esa chiqishdagi dorilar ro‘yxatida qayta keltirilmagan."
+        }
+      ]
+    }
+  ]
+}

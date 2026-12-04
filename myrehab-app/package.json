@@ -1,0 +1,27 @@
+{
+  "name": "myrehab-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MyRehab Capacitor Android shell",
+  "type": "module",
+  "scripts": {
+    "check": "tsc --noEmit",
+    "web:fetch": "node scripts/fetch-web-bundle.mjs",
+    "android:sync": "cap sync android",
+    "android:open": "cap open android",
+    "android:debug": "npm run android:sync && cd android && gradlew.bat assembleDebug"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.4.3",
+    "@capacitor/core": "^7.4.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.4.3",
+    "@types/node": "^22.15.30",
+    "extract-zip": "^2.0.1",
+    "typescript": "^5.8.3"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

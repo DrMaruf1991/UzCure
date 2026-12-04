@@ -1,0 +1,60 @@
+meta {
+  name: Update Visibility Config
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{baseUrl}}/api/dashboard/visibility/{{planId}}
+  body: json
+  auth: bearer
+}
+
+params:path {
+  plan_id: {{planId}}
+}
+
+auth:bearer {
+  token: {{doctorAccessToken}}
+}
+
+body:json {
+  {
+    "preview_days": 1,
+    "show_rest_days": false,
+    "phase_unlock_mode": "<string>",
+    "min_adherence_to_unlock": 1,
+    "min_days_in_phase": 1,
+    "require_doctor_approval": false,
+    "auto_lock_on_red_flag": false,
+    "locked_phase_message": "<string>",
+    "future_content_message": "<string>",
+    "rest_day_message": "<string>"
+  }
+}
+
+docs {
+  # Update Visibility Config
+
+  `PUT /api/dashboard/visibility/{plan_id}`
+
+  Doctor configures what patient can see.
+
+  | | |
+  |---|---|
+  | App | `doctor` |
+  | Role required | `doctor` |
+  | Auth | Bearer `{{doctorAccessToken}}` |
+  | Route group | `doctor_write` |
+  | Rollout | `disabled` - reviewed and mounted, but NOT cleared for client rollout. It answers if you call it -- confirm with the backend team before shipping a screen on it. |
+
+  **Retry (server_idempotent).** Repeating the call produces the same end state, so a retry is safe -- but it is a WRITE, so retry with backoff, not in a tight loop.
+
+  ## Responses
+  - `200` Successful Response
+  - `422` Validation Error
+
+  ## Variables
+  - `{{planId}}` - filled in by `GET /api/dashboard/daily-plan`
+
+}

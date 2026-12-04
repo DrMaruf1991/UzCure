@@ -1,0 +1,14 @@
+[Unit]
+Description=Synchronize the production UzCure engine with the canonical registry
+Requires=docker.service
+After=docker.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=/srv/myrehab/uzcure-v4-registry-sync
+ExecStart=/usr/bin/python3 /srv/myrehab/uzcure-v4-registry-sync/scripts/sync_production_registry.py
+# Allow the synchronization tool to finish its bounded rollback verification.
+TimeoutStartSec=2400
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=uzcure-v4-registry-sync

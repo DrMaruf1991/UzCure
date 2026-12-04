@@ -1,0 +1,47 @@
+meta {
+  name: Deactivate Medication
+  type: http
+  seq: 18
+}
+
+patch {
+  url: {{baseUrl}}/api/patient-medications/{{patientId}}/{{medId}}/deactivate
+  body: none
+  auth: bearer
+}
+
+params:path {
+  patient_id: {{patientId}}
+  med_id: {{medId}}
+}
+
+auth:bearer {
+  token: {{patientAccessToken}}
+}
+
+docs {
+  # Deactivate Medication
+
+  `PATCH /api/patient-medications/{patient_id}/{med_id}/deactivate`
+
+  Mark medication as inactive (discontinued).
+
+  | | |
+  |---|---|
+  | App | `patient` |
+  | Role required | `patient` |
+  | Auth | Bearer `{{patientAccessToken}}` |
+  | Route group | `patient_write` |
+  | Rollout | `disabled` - reviewed and mounted, but NOT cleared for client rollout. It answers if you call it -- confirm with the backend team before shipping a screen on it. |
+
+  **Retry (server_idempotent).** Repeating the call produces the same end state, so a retry is safe -- but it is a WRITE, so retry with backoff, not in a tight loop.
+
+  ## Responses
+  - `200` Successful Response
+  - `422` Validation Error
+
+  ## Variables
+  - `{{medId}}` - filled in by `GET /api/patient-medications/my`
+  - `{{patientId}}` - filled in by `GET /api/patient/home`
+
+}

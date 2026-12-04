@@ -1,0 +1,22 @@
+meta {
+  name: Liveness
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/health/live
+  body: none
+  auth: none
+}
+
+docs {
+  # Liveness
+
+  `GET /health/live`
+
+  Is the process up? Answers before the database is reachable, so a 200 here with a 503 from readiness means the container booted but cannot serve.
+
+  Not in the OpenAPI schema (`include_in_schema=False`) and not in the mobile contract -- these are operational probes, not app endpoints.
+
+}

@@ -1,0 +1,49 @@
+meta {
+  name: Get Patient Conversation
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/api/messages/patient/{{patientId}}
+  body: none
+  auth: bearer
+}
+
+params:query {
+  ~limit: 50
+}
+
+params:path {
+  patient_id: {{patientId}}
+}
+
+auth:bearer {
+  token: {{doctorAccessToken}}
+}
+
+docs {
+  # Get Patient Conversation
+
+  `GET /api/messages/patient/{patient_id}`
+
+  Get conversation with specific patient.
+
+  | | |
+  |---|---|
+  | App | `doctor` |
+  | Role required | `doctor` |
+  | Auth | Bearer `{{doctorAccessToken}}` |
+  | Route group | `doctor_read` |
+  | Rollout | `shadow` - reviewed and mounted; the client may build against it. |
+
+  **Retry (safe_client_retry).** Safe to retry on timeout or 5xx with exponential backoff. Nothing changes server-side.
+
+  ## Responses
+  - `200` Successful Response
+  - `422` Validation Error
+
+  ## Variables
+  - `{{patientId}}` - filled in by `GET /api/patient/home`
+
+}

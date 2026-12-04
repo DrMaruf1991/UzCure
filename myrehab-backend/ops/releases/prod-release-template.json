@@ -1,0 +1,81 @@
+{
+  "schema": "uzcure-production-release-template/2",
+  "release_id": "prod-registry-root-fix-20261130",
+  "target_environment": "prod",
+  "backend_repo": "DrMaruf1991/myrehab-backend",
+  "engine_repo": "DrMaruf1991/rehab-generation-engine-v2",
+  "pinned_engine_commit": "261e7d49b9e031db0fd4c9e659a90e4c699bea7f",
+  "overlay_dir": "ops/releases/backend-overlay",
+  "overlay_manifest_path": "ops/releases/backend-overlay-manifest.json",
+  "required_ci_workflows": [
+    "CI",
+    "secret-scan"
+  ],
+  "base_images": {
+    "backend_base_image": "sha256:9beb59a85ce99dd42783e0714e4e4fa7af3045da3fe2d156894e5d3587fe7c25",
+    "backend_base_git_revision": "2668427e497310f167266de4b35e2ca41705594f",
+    "backend_base_tag": "myrehab-api:prod-remove-education-9384a1a2",
+    "engine_base_image": "sha256:c557607e150d68eb0cc3b8488209bcdf8b95bb3292a646abba54c8dd681e5254",
+    "engine_base_git_revision": "5ceb33013b1a88e7b3a76363d5c32fce2c4a8e34"
+  },
+  "alembic": {
+    "expected_live_head": "v1259_clinical_exercise_knowledge_v2",
+    "target_head": "v1260_exercise_registry_dose_receipts",
+    "required_rescue_files": [
+      "alembic/versions/v1259_clinical_exercise_knowledge_v2.py",
+      "alembic/frozen/v1259_clinical_exercise_knowledge_v2_20261129.sql",
+      "alembic/versions/v1260_exercise_registry_dose_receipts.py",
+      "alembic/HEAD",
+      "app/scripts/provision_canonical_registry.py"
+    ],
+    "forbidden_files": [
+      "alembic/versions/v1259_registry_source_enrichment.py"
+    ]
+  },
+  "before_expectations": {
+    "total_rows": 16591,
+    "offerable_rows": 13966,
+    "video_count": 957,
+    "identity_sha256": "f7f9bc73203a9c69948ff86d1ece1cf6ad0cb5c2cb3679a681dad061bf66c2c7",
+    "rowjson_sha256": "57e907bd34875bb18c8f098f1d83414ffee1387a0b8558ed4068834e901f98e3",
+    "fingerprint_sha256": "866852d8811fcaa2b58a93be3384f5737e12d41d22aeb01d71682500cfa75234"
+  },
+  "after_expectations": {
+    "total_rows": 16591,
+    "offerable_rows": 13966,
+    "min_reviewed_videos": 957,
+    "allow_planned_data_delta": true
+  },
+  "privileged_grants": {
+    "executor_role": "postgres",
+    "runtime_role": "myrehab_app",
+    "tables": [
+      "exercise_relationships",
+      "exercise_registry_sync_state"
+    ],
+    "table_privileges": [
+      "SELECT",
+      "INSERT",
+      "UPDATE"
+    ],
+    "sequence_privileges": [
+      "USAGE"
+    ]
+  },
+  "media_gate": {
+    "principal_job_id": "808de5892b044293a39fdc7a2829a131",
+    "strict": true,
+    "require_state": "CONSISTENT",
+    "forbid_monkeypatch": true
+  },
+  "legacy_bindings": {
+    "manifest_vol_path": "/data/legacy-registry-bindings.json",
+    "manifest_sha256": "00fd370ca01da35ff2277091874dc5c97062fcc402c1527bc10123fa66d9dc11",
+    "expected_legacy_job_count": 36,
+    "forbid_single_legacy_hash": true
+  },
+  "llm_scope_policy": {
+    "preserve_existing_production_llm": true,
+    "forbid_single_llm": true
+  }
+}

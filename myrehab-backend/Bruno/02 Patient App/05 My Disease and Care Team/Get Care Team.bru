@@ -1,0 +1,40 @@
+meta {
+  name: Get Care Team
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/api/patient/care-team
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{patientAccessToken}}
+}
+
+docs {
+  # Get Care Team
+
+  `GET /api/patient/care-team`
+
+  Everything the "Your team" screen renders, in one call.
+
+  | | |
+  |---|---|
+  | App | `patient` |
+  | Role required | `patient` |
+  | Auth | Bearer `{{patientAccessToken}}` |
+  | Route group | `patient_read` |
+  | Rollout | `shadow` - reviewed and mounted; the client may build against it. |
+
+  **Retry (safe_client_retry).** Safe to retry on timeout or 5xx with exponential backoff. Nothing changes server-side.
+
+  **Background work.** Depends on `notification_delivery`. A 2xx means the request was accepted, not that the push was delivered.
+
+  ## Responses
+  - `200` Successful Response
+  - `422` Validation Error
+
+}

@@ -1,0 +1,43 @@
+meta {
+  name: Revoke a single session
+  type: http
+  seq: 18
+}
+
+delete {
+  url: {{baseUrl}}/api/auth/sessions/{{sessionId}}
+  body: none
+  auth: inherit
+}
+
+params:path {
+  session_id: {{sessionId}}
+}
+
+docs {
+  # Revoke a single session
+
+  `DELETE /api/auth/sessions/{session_id}`
+
+  Mark a session as revoked. Owner-only; the caller may only revoke sessions belonging to themselves.
+
+  | | |
+  |---|---|
+  | App | `shared` |
+  | Role required | `authenticated` |
+  | Auth | Bearer `{{accessToken}}` - whichever role signed in last |
+  | Route group | `shared_auth` |
+  | Rollout | `shadow` - reviewed and mounted; the client may build against it. |
+
+  **Retry (server_idempotent).** Repeating the call produces the same end state, so a retry is safe -- but it is a WRITE, so retry with backoff, not in a tight loop.
+
+  ## Responses
+  - `200` Successful Response
+  - `403` Cannot revoke another user's session
+  - `404` Session not found
+  - `422` Validation Error
+
+  ## Variables
+  - `{{sessionId}}` - filled in by `GET /api/teleconsult/my/sessions`
+
+}

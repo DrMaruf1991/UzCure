@@ -1,0 +1,47 @@
+meta {
+  name: Delete Vital Sign
+  type: http
+  seq: 26
+}
+
+delete {
+  url: {{baseUrl}}/api/patient-vitals/{{patientId}}/{{vitalId}}
+  body: none
+  auth: bearer
+}
+
+params:path {
+  patient_id: {{patientId}}
+  vital_id: {{vitalId}}
+}
+
+auth:bearer {
+  token: {{patientAccessToken}}
+}
+
+docs {
+  # Delete Vital Sign
+
+  `DELETE /api/patient-vitals/{patient_id}/{vital_id}`
+
+  Delete erroneous record (recorder or admin only).
+
+  | | |
+  |---|---|
+  | App | `patient` |
+  | Role required | `patient` |
+  | Auth | Bearer `{{patientAccessToken}}` |
+  | Route group | `patient_write` |
+  | Rollout | `disabled` - reviewed and mounted, but NOT cleared for client rollout. It answers if you call it -- confirm with the backend team before shipping a screen on it. |
+
+  **Retry (server_idempotent).** Repeating the call produces the same end state, so a retry is safe -- but it is a WRITE, so retry with backoff, not in a tight loop.
+
+  ## Responses
+  - `200` Successful Response
+  - `422` Validation Error
+
+  ## Variables
+  - `{{patientId}}` - filled in by `GET /api/patient/home`
+  - `{{vitalId}}` - filled in by `GET /api/patient-vitals/my`
+
+}

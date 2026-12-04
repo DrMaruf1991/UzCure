@@ -1,0 +1,64 @@
+meta {
+  name: Approve Plan By Id
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/api/plan-approval/{{planId}}/approve
+  body: json
+  auth: bearer
+}
+
+params:path {
+  plan_id: {{planId}}
+}
+
+auth:bearer {
+  token: {{doctorAccessToken}}
+}
+
+body:json {
+  {
+    "checklist": {
+      "videos_verified": false,
+      "progression_defined": false,
+      "red_flags_defined": false,
+      "contraindications_reviewed": false,
+      "duration_appropriate": false,
+      "goals_measurable": false,
+      "safety_warnings_reviewed": false
+    },
+    "clinical_notes": "<string>"
+  }
+}
+
+docs {
+  # Approve Plan By Id
+
+  `POST /api/plan-approval/{plan_id}/approve`
+
+  Approve a plan by plan_id in path.
+  Flutter-compatible endpoint.
+  Uses shared _apply_fortress_gating + _execute_plan_approval for
+  consistent safety enforcement across all approval paths.
+  Requires verified-doctor (or admin) — enforced by dependency.
+
+  | | |
+  |---|---|
+  | App | `doctor` |
+  | Role required | `doctor` |
+  | Auth | Bearer `{{doctorAccessToken}}` |
+  | Route group | `doctor_write` |
+  | Rollout | `disabled` - reviewed and mounted, but NOT cleared for client rollout. It answers if you call it -- confirm with the backend team before shipping a screen on it. |
+
+  **Retry (server_idempotent).** Repeating the call produces the same end state, so a retry is safe -- but it is a WRITE, so retry with backoff, not in a tight loop.
+
+  ## Responses
+  - `200` Successful Response
+  - `422` Validation Error
+
+  ## Variables
+  - `{{planId}}` - filled in by `GET /api/dashboard/daily-plan`
+
+}

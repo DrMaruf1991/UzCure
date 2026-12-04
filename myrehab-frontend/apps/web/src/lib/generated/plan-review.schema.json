@@ -1,0 +1,4390 @@
+{
+  "$defs": {
+    "Blocker_ACTIVATION_DECISION_CONFLICT": {
+      "additionalProperties": false,
+      "properties": {
+        "details": {
+          "$ref": "#/$defs/NoDetails"
+        },
+        "reason": {
+          "const": "ACTIVATION_DECISION_CONFLICT",
+          "title": "Reason",
+          "type": "string"
+        },
+        "resolution": {
+          "enum": [
+            "job_state",
+            "reload",
+            "edit",
+            "review_record",
+            "approval_request"
+          ],
+          "title": "Resolution",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reason",
+        "details",
+        "resolution"
+      ],
+      "title": "Blocker_ACTIVATION_DECISION_CONFLICT",
+      "type": "object"
+    },
+    "Blocker_ACTIVATION_INCOMPLETE": {
+      "additionalProperties": false,
+      "properties": {
+        "details": {
+          "$ref": "#/$defs/NoDetails"
+        },
+        "reason": {
+          "const": "ACTIVATION_INCOMPLETE",
+          "title": "Reason",
+          "type": "string"
+        },
+        "resolution": {
+          "enum": [
+            "job_state",
+            "reload",
+            "edit",
+            "review_record",
+            "approval_request"
+          ],
+          "title": "Resolution",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reason",
+        "details",
+        "resolution"
+      ],
+      "title": "Blocker_ACTIVATION_INCOMPLETE",
+      "type": "object"
+    },
+    "Blocker_ACTIVATION_RECEIPT_MISMATCH": {
+      "additionalProperties": false,
+      "properties": {
+        "details": {
+          "$ref": "#/$defs/NoDetails"
+        },
+        "reason": {
+          "const": "ACTIVATION_RECEIPT_MISMATCH",
+          "title": "Reason",
+          "type": "string"
+        },
+        "resolution": {
+          "enum": [
+            "job_state",
+            "reload",
+            "edit",
+            "review_record",
+            "approval_request"
+          ],
+          "title": "Resolution",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reason",
+        "details",
+        "resolution"
+      ],
+      "title": "Blocker_ACTIVATION_RECEIPT_MISMATCH",
+      "type": "object"
+    },
+    "Blocker_ACUTE_DECISION_INVALID": {
+      "additionalProperties": false,
+      "properties": {
+        "details": {
+          "$ref": "#/$defs/NoDetails"
+        },
+        "reason": {
+          "const": "ACUTE_DECISION_INVALID",
+          "title": "Reason",
+          "type": "string"
+        },
+        "resolution": {
+          "enum": [
+            "job_state",
+            "reload",
+            "edit",
+            "review_record",
+            "approval_request"
+          ],
+          "title": "Resolution",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reason",
+        "details",
+        "resolution"
+      ],
+      "title": "Blocker_ACUTE_DECISION_INVALID",
+      "type": "object"
+    },
+    "Blocker_ACUTE_NOTE_REQUIRED": {
+      "additionalProperties": false,
+      "properties": {
+        "details": {
+          "$ref": "#/$defs/NoDetails"
+        },
+        "reason": {
+          "const": "ACUTE_NOTE_REQUIRED",
+          "title": "Reason",
+          "type": "string"
+        },
+        "resolution": {
+          "enum": [
+            "job_state",
+            "reload",
+            "edit",
+            "review_record",
+            "approval_request"
+          ],
+          "title": "Resolution",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reason",
+        "details",
+        "resolution"
+      ],
+      "title": "Blocker_ACUTE_NOTE_REQUIRED",
+      "type": "object"
+    },
+    "Blocker_ACUTE_REVIEW_NOT_REQUIRED": {
+      "additionalProperties": false,
+      "properties": {
+        "details": {
+          "$ref": "#/$defs/NoDetails"
+        },
+        "reason": {
+          "const": "ACUTE_REVIEW_NOT_REQUIRED",
+          "title": "Reason",
+          "type": "string"
+        },
+        "resolution": {
+          "enum": [
+            "job_state",
+            "reload",
+            "edit",
+            "review_record",
+            "approval_request"
+          ],
+          "title": "Resolution",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reason",
+        "details",
+        "resolution"
+      ],
+      "title": "Blocker_ACUTE_REVIEW_NOT_REQUIRED",
+      "type": "object"
+    },
+    "Blocker_ACUTE_REVIEW_UNDECIDED": {
+      "additionalProperties": false,
+      "properties": {
+        "details": {
+          "$ref": "#/$defs/NoDetails"
+        },
+        "reason": {
+          "const": "ACUTE_REVIEW_UNDECIDED",
+          "title": "Reason",
+          "type": "string"
+        },
+        "resolution": {
+          "enum": [
+            "job_state",
+            "reload",
+            "edit",
+            "review_record",
+            "approval_request"
+          ],
+          "title": "Resolution",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reason",
+        "details",
+        "resolution"
+      ],
+      "title": "Blocker_ACUTE_REVIEW_UNDECIDED",
+      "type": "object"
+    },
+    "Blocker_ALREADY_APPROVED": {
+      "additionalProperties": false,
+      "properties": {
+        "details": {
+          "$ref": "#/$defs/StatusDetails"
+        },
+        "reason": {
+          "const": "ALREADY_APPROVED",
+          "title": "Reason",
+          "type": "string"
+        },
+        "resolution": {
+          "enum": [
+            "job_state",
+            "reload",
+            "edit",
+            "review_record",
+            "approval_request"
+          ],
+          "title": "Resolution",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reason",
+        "details",
+        "resolution"
+      ],
+      "title": "Blocker_ALREADY_APPROVED",
+      "type": "object"
+    },
+    "Blocker_APPROVAL_CLAIM_LOST": {
+      "additionalProperties": false,
+      "properties": {
+        "details": {
+          "$ref": "#/$defs/NoDetails"
+        },
+        "reason": {
+          "const": "APPROVAL_CLAIM_LOST",
+          "title": "Reason",
+          "type": "string"
+        },
+        "resolution": {
+          "enum": [
+            "job_state",
+            "reload",
+            "edit",
+            "review_record",
+            "approval_request"
+          ],
+          "title": "Resolution",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reason",
+        "details",
+        "resolution"
+      ],
+      "title": "Blocker_APPROVAL_CLAIM_LOST",
+      "type": "object"
+    },
+    "Blocker_APPROVAL_CLAIM_REFUSED": {
+      "additionalProperties": false,
+      "properties": {
+        "details": {
+          "$ref": "#/$defs/NoDetails"
+        },
+        "reason": {
+          "const": "APPROVAL_CLAIM_REFUSED",
+          "title": "Reason",
+          "type": "string"
+        },
+        "resolution": {
+          "enum": [
+            "job_state",
+            "reload",
+            "edit",
+            "review_record",
+            "approval_request"
+          ],
+          "title": "Resolution",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reason",
+        "details",
+        "resolution"
+      ],
+      "title": "Blocker_APPROVAL_CLAIM_REFUSED",
+      "type": "object"
+    },
+    "Blocker_CRITICAL_ACK_REQUIRED": {
+      "additionalProperties": false,
+      "properties": {
+        "details": {
+          "$ref": "#/$defs/NoDetails"
+        },
+        "reason": {
+          "const": "CRITICAL_ACK_REQUIRED",
+          "title": "Reason",
+          "type": "string"
+        },
+        "resolution": {
+          "enum": [
+            "job_state",
+            "reload",
+            "edit",
+            "review_record",
+            "approval_request"
+          ],
+          "title": "Resolution",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reason",
+        "details",
+        "resolution"
+      ],
+      "title": "Blocker_CRITICAL_ACK_REQUIRED",
+      "type": "object"
+    },
+    "Blocker_DISCLOSURE_UNCONFIRMED": {
+      "additionalProperties": false,
+      "properties": {
+        "details": {
+          "$ref": "#/$defs/PathsDetails"
+        },
+        "reason": {
+          "const": "DISCLOSURE_UNCONFIRMED",
+          "title": "Reason",
+          "type": "string"
+        },
+        "resolution": {
+          "enum": [
+            "job_state",
+            "reload",
+            "edit",
+            "review_record",
+            "approval_request"
+          ],
+          "title": "Resolution",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reason",
+        "details",
+        "resolution"
+      ],
+      "title": "Blocker_DISCLOSURE_UNCONFIRMED",
+      "type": "object"
+    },
+    "Blocker_DOCTOR_PLAN_INCOMPLETE": {
+      "additionalProperties": false,
+      "properties": {
+        "details": {
+          "$ref": "#/$defs/ValidationDetails"
+        },
+        "reason": {
+          "const": "DOCTOR_PLAN_INCOMPLETE",
+          "title": "Reason",
+          "type": "string"
+        },
+        "resolution": {
+          "enum": [
+            "job_state",
+            "reload",
+            "edit",
+            "review_record",
+            "approval_request"
+          ],
+          "title": "Resolution",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reason",
+        "details",
+        "resolution"
+      ],
+      "title": "Blocker_DOCTOR_PLAN_INCOMPLETE",
+      "type": "object"
+    },
+    "Blocker_DOSE_TIME_INVALID": {
+      "additionalProperties": false,
+      "properties": {
+        "details": {
+          "$ref": "#/$defs/PathsDetails"
+        },
+        "reason": {
+          "const": "DOSE_TIME_INVALID",
+          "title": "Reason",
+          "type": "string"
+        },
+        "resolution": {
+          "enum": [
+            "job_state",
+            "reload",
+            "edit",
+            "review_record",
+            "approval_request"
+          ],
+          "title": "Resolution",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reason",
+        "details",
+        "resolution"
+      ],
+      "title": "Blocker_DOSE_TIME_INVALID",
+      "type": "object"
+    },
+    "Blocker_DRAFT_HAS_NO_PLAN": {
+      "additionalProperties": false,
+      "properties": {
+        "details": {
+          "$ref": "#/$defs/VerdictDetails"
+        },
+        "reason": {
+          "const": "DRAFT_HAS_NO_PLAN",
+          "title": "Reason",
+          "type": "string"
+        },
+        "resolution": {
+          "enum": [
+            "job_state",
+            "reload",
+            "edit",
+            "review_record",
+            "approval_request"
+          ],
+          "title": "Resolution",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reason",
+        "details",
+        "resolution"
+      ],
+      "title": "Blocker_DRAFT_HAS_NO_PLAN",
+      "type": "object"
+    },
+    "Blocker_EDIT_SCHEMA_INVALID": {
+      "additionalProperties": false,
+      "properties": {
+        "details": {
+          "$ref": "#/$defs/ValidationDetails"
+        },
+        "reason": {
+          "const": "EDIT_SCHEMA_INVALID",
+          "title": "Reason",
+          "type": "string"
+        },
+        "resolution": {
+          "enum": [
+            "job_state",
+            "reload",
+            "edit",
+            "review_record",
+            "approval_request"
+          ],
+          "title": "Resolution",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reason",
+        "details",
+        "resolution"
+      ],
+      "title": "Blocker_EDIT_SCHEMA_INVALID",
+      "type": "object"
+    },
+    "Blocker_EDIT_TEXT_WRONG_SCRIPT": {
+      "additionalProperties": false,
+      "properties": {
+        "details": {
+          "$ref": "#/$defs/HeldSentencesDetails"
+        },
+        "reason": {
+          "const": "EDIT_TEXT_WRONG_SCRIPT",
+          "title": "Reason",
+          "type": "string"
+        },
+        "resolution": {
+          "enum": [
+            "job_state",
+            "reload",
+            "edit",
+            "review_record",
+            "approval_request"
+          ],
+          "title": "Resolution",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reason",
+        "details",
+        "resolution"
+      ],
+      "title": "Blocker_EDIT_TEXT_WRONG_SCRIPT",
+      "type": "object"
+    },
+    "Blocker_EPISODE_NOT_CURRENT": {
+      "additionalProperties": false,
+      "properties": {
+        "details": {
+          "$ref": "#/$defs/EpisodeDetails"
+        },
+        "reason": {
+          "const": "EPISODE_NOT_CURRENT",
+          "title": "Reason",
+          "type": "string"
+        },
+        "resolution": {
+          "enum": [
+            "job_state",
+            "reload",
+            "edit",
+            "review_record",
+            "approval_request"
+          ],
+          "title": "Resolution",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reason",
+        "details",
+        "resolution"
+      ],
+      "title": "Blocker_EPISODE_NOT_CURRENT",
+      "type": "object"
+    },
+    "Blocker_EXERCISE_DRAFT_UNCONFIRMED": {
+      "additionalProperties": false,
+      "properties": {
+        "details": {
+          "$ref": "#/$defs/PathsDetails"
+        },
+        "reason": {
+          "const": "EXERCISE_DRAFT_UNCONFIRMED",
+          "title": "Reason",
+          "type": "string"
+        },
+        "resolution": {
+          "enum": [
+            "job_state",
+            "reload",
+            "edit",
+            "review_record",
+            "approval_request"
+          ],
+          "title": "Resolution",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reason",
+        "details",
+        "resolution"
+      ],
+      "title": "Blocker_EXERCISE_DRAFT_UNCONFIRMED",
+      "type": "object"
+    },
+    "Blocker_FINDING_DISPOSITION_DUPLICATE": {
+      "additionalProperties": false,
+      "properties": {
+        "details": {
+          "$ref": "#/$defs/FindingIdsDetails"
+        },
+        "reason": {
+          "const": "FINDING_DISPOSITION_DUPLICATE",
+          "title": "Reason",
+          "type": "string"
+        },
+        "resolution": {
+          "enum": [
+            "job_state",
+            "reload",
+            "edit",
+            "review_record",
+            "approval_request"
+          ],
+          "title": "Resolution",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reason",
+        "details",
+        "resolution"
+      ],
+      "title": "Blocker_FINDING_DISPOSITION_DUPLICATE",
+      "type": "object"
+    },
+    "Blocker_FINDING_DISPOSITION_INVALID": {
+      "additionalProperties": false,
+      "properties": {
+        "details": {
+          "$ref": "#/$defs/FindingIdsDetails"
+        },
+        "reason": {
+          "const": "FINDING_DISPOSITION_INVALID",
+          "title": "Reason",
+          "type": "string"
+        },
+        "resolution": {
+          "enum": [
+            "job_state",
+            "reload",
+            "edit",
+            "review_record",
+            "approval_request"
+          ],
+          "title": "Resolution",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reason",
+        "details",
+        "resolution"
+      ],
+      "title": "Blocker_FINDING_DISPOSITION_INVALID",
+      "type": "object"
+    },
+    "Blocker_FINDING_DISPOSITION_INVALIDATED": {
+      "additionalProperties": false,
+      "properties": {
+        "details": {
+          "$ref": "#/$defs/FindingIdsDetails"
+        },
+        "reason": {
+          "const": "FINDING_DISPOSITION_INVALIDATED",
+          "title": "Reason",
+          "type": "string"
+        },
+        "resolution": {
+          "enum": [
+            "job_state",
+            "reload",
+            "edit",
+            "review_record",
+            "approval_request"
+          ],
+          "title": "Resolution",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reason",
+        "details",
+        "resolution"
+      ],
+      "title": "Blocker_FINDING_DISPOSITION_INVALIDATED",
+      "type": "object"
+    },
+    "Blocker_FINDING_DISPOSITION_MISSING": {
+      "additionalProperties": false,
+      "properties": {
+        "details": {
+          "$ref": "#/$defs/FindingIdsDetails"
+        },
+        "reason": {
+          "const": "FINDING_DISPOSITION_MISSING",
+          "title": "Reason",
+          "type": "string"
+        },
+        "resolution": {
+          "enum": [
+            "job_state",
+            "reload",
+            "edit",
+            "review_record",
+            "approval_request"
+          ],
+          "title": "Resolution",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reason",
+        "details",
+        "resolution"
+      ],
+      "title": "Blocker_FINDING_DISPOSITION_MISSING",
+      "type": "object"
+    },
+    "Blocker_FINDING_DISPOSITION_UNKNOWN_FINDING": {
+      "additionalProperties": false,
+      "properties": {
+        "details": {
+          "$ref": "#/$defs/FindingIdsDetails"
+        },
+        "reason": {
+          "const": "FINDING_DISPOSITION_UNKNOWN_FINDING",
+          "title": "Reason",
+          "type": "string"
+        },
+        "resolution": {
+          "enum": [
+            "job_state",
+            "reload",
+            "edit",
+            "review_record",
+            "approval_request"
+          ],
+          "title": "Resolution",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reason",
+        "details",
+        "resolution"
+      ],
+      "title": "Blocker_FINDING_DISPOSITION_UNKNOWN_FINDING",
+      "type": "object"
+    },
+    "Blocker_FINDING_STOPPED": {
+      "additionalProperties": false,
+      "properties": {
+        "details": {
+          "$ref": "#/$defs/FindingIdsDetails"
+        },
+        "reason": {
+          "const": "FINDING_STOPPED",
+          "title": "Reason",
+          "type": "string"
+        },
+        "resolution": {
+          "enum": [
+            "job_state",
+            "reload",
+            "edit",
+            "review_record",
+            "approval_request"
+          ],
+          "title": "Resolution",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reason",
+        "details",
+        "resolution"
+      ],
+      "title": "Blocker_FINDING_STOPPED",
+      "type": "object"
+    },
+    "Blocker_MASTER_EDIT_REQUIRED": {
+      "additionalProperties": false,
+      "properties": {
+        "details": {
+          "$ref": "#/$defs/NoDetails"
+        },
+        "reason": {
+          "const": "MASTER_EDIT_REQUIRED",
+          "title": "Reason",
+          "type": "string"
+        },
+        "resolution": {
+          "enum": [
+            "job_state",
+            "reload",
+            "edit",
+            "review_record",
+            "approval_request"
+          ],
+          "title": "Resolution",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reason",
+        "details",
+        "resolution"
+      ],
+      "title": "Blocker_MASTER_EDIT_REQUIRED",
+      "type": "object"
+    },
+    "Blocker_MEDIA_REVIEW_CHANGED": {
+      "additionalProperties": false,
+      "properties": {
+        "details": {
+          "$ref": "#/$defs/NoDetails"
+        },
+        "reason": {
+          "const": "MEDIA_REVIEW_CHANGED",
+          "title": "Reason",
+          "type": "string"
+        },
+        "resolution": {
+          "enum": [
+            "job_state",
+            "reload",
+            "edit",
+            "review_record",
+            "approval_request"
+          ],
+          "title": "Resolution",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reason",
+        "details",
+        "resolution"
+      ],
+      "title": "Blocker_MEDIA_REVIEW_CHANGED",
+      "type": "object"
+    },
+    "Blocker_MEDICATION_TIMING_CONTRADICTORY": {
+      "additionalProperties": false,
+      "properties": {
+        "details": {
+          "$ref": "#/$defs/PathsDetails"
+        },
+        "reason": {
+          "const": "MEDICATION_TIMING_CONTRADICTORY",
+          "title": "Reason",
+          "type": "string"
+        },
+        "resolution": {
+          "enum": [
+            "job_state",
+            "reload",
+            "edit",
+            "review_record",
+            "approval_request"
+          ],
+          "title": "Resolution",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reason",
+        "details",
+        "resolution"
+      ],
+      "title": "Blocker_MEDICATION_TIMING_CONTRADICTORY",
+      "type": "object"
+    },
+    "Blocker_MEDICATION_TIMING_UNCONFIRMED": {
+      "additionalProperties": false,
+      "properties": {
+        "details": {
+          "$ref": "#/$defs/PathsDetails"
+        },
+        "reason": {
+          "const": "MEDICATION_TIMING_UNCONFIRMED",
+          "title": "Reason",
+          "type": "string"
+        },
+        "resolution": {
+          "enum": [
+            "job_state",
+            "reload",
+            "edit",
+            "review_record",
+            "approval_request"
+          ],
+          "title": "Resolution",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reason",
+        "details",
+        "resolution"
+      ],
+      "title": "Blocker_MEDICATION_TIMING_UNCONFIRMED",
+      "type": "object"
+    },
+    "Blocker_NO_EXERCISE": {
+      "additionalProperties": false,
+      "properties": {
+        "details": {
+          "$ref": "#/$defs/NoDetails"
+        },
+        "reason": {
+          "const": "NO_EXERCISE",
+          "title": "Reason",
+          "type": "string"
+        },
+        "resolution": {
+          "enum": [
+            "job_state",
+            "reload",
+            "edit",
+            "review_record",
+            "approval_request"
+          ],
+          "title": "Resolution",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reason",
+        "details",
+        "resolution"
+      ],
+      "title": "Blocker_NO_EXERCISE",
+      "type": "object"
+    },
+    "Blocker_NO_GENERATED_PLAN": {
+      "additionalProperties": false,
+      "properties": {
+        "details": {
+          "$ref": "#/$defs/NoDetails"
+        },
+        "reason": {
+          "const": "NO_GENERATED_PLAN",
+          "title": "Reason",
+          "type": "string"
+        },
+        "resolution": {
+          "enum": [
+            "job_state",
+            "reload",
+            "edit",
+            "review_record",
+            "approval_request"
+          ],
+          "title": "Resolution",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reason",
+        "details",
+        "resolution"
+      ],
+      "title": "Blocker_NO_GENERATED_PLAN",
+      "type": "object"
+    },
+    "Blocker_PATIENT_MISMATCH": {
+      "additionalProperties": false,
+      "properties": {
+        "details": {
+          "$ref": "#/$defs/NoDetails"
+        },
+        "reason": {
+          "const": "PATIENT_MISMATCH",
+          "title": "Reason",
+          "type": "string"
+        },
+        "resolution": {
+          "enum": [
+            "job_state",
+            "reload",
+            "edit",
+            "review_record",
+            "approval_request"
+          ],
+          "title": "Resolution",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reason",
+        "details",
+        "resolution"
+      ],
+      "title": "Blocker_PATIENT_MISMATCH",
+      "type": "object"
+    },
+    "Blocker_PLAN_INCOMPLETE": {
+      "additionalProperties": false,
+      "properties": {
+        "details": {
+          "$ref": "#/$defs/PathsDetails"
+        },
+        "reason": {
+          "const": "PLAN_INCOMPLETE",
+          "title": "Reason",
+          "type": "string"
+        },
+        "resolution": {
+          "enum": [
+            "job_state",
+            "reload",
+            "edit",
+            "review_record",
+            "approval_request"
+          ],
+          "title": "Resolution",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reason",
+        "details",
+        "resolution"
+      ],
+      "title": "Blocker_PLAN_INCOMPLETE",
+      "type": "object"
+    },
+    "Blocker_PLAN_REJECTED": {
+      "additionalProperties": false,
+      "properties": {
+        "details": {
+          "$ref": "#/$defs/StatusDetails"
+        },
+        "reason": {
+          "const": "PLAN_REJECTED",
+          "title": "Reason",
+          "type": "string"
+        },
+        "resolution": {
+          "enum": [
+            "job_state",
+            "reload",
+            "edit",
+            "review_record",
+            "approval_request"
+          ],
+          "title": "Resolution",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reason",
+        "details",
+        "resolution"
+      ],
+      "title": "Blocker_PLAN_REJECTED",
+      "type": "object"
+    },
+    "Blocker_PRESENTATION_NOT_READY": {
+      "additionalProperties": false,
+      "properties": {
+        "details": {
+          "$ref": "#/$defs/PresentationDetails"
+        },
+        "reason": {
+          "const": "PRESENTATION_NOT_READY",
+          "title": "Reason",
+          "type": "string"
+        },
+        "resolution": {
+          "enum": [
+            "job_state",
+            "reload",
+            "edit",
+            "review_record",
+            "approval_request"
+          ],
+          "title": "Resolution",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reason",
+        "details",
+        "resolution"
+      ],
+      "title": "Blocker_PRESENTATION_NOT_READY",
+      "type": "object"
+    },
+    "Blocker_PRESENTATION_TEXT_HELD": {
+      "additionalProperties": false,
+      "properties": {
+        "details": {
+          "$ref": "#/$defs/HeldSentencesDetails"
+        },
+        "reason": {
+          "const": "PRESENTATION_TEXT_HELD",
+          "title": "Reason",
+          "type": "string"
+        },
+        "resolution": {
+          "enum": [
+            "job_state",
+            "reload",
+            "edit",
+            "review_record",
+            "approval_request"
+          ],
+          "title": "Resolution",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reason",
+        "details",
+        "resolution"
+      ],
+      "title": "Blocker_PRESENTATION_TEXT_HELD",
+      "type": "object"
+    },
+    "Blocker_REGISTRY_EXERCISE_NOT_AVAILABLE": {
+      "additionalProperties": false,
+      "properties": {
+        "details": {
+          "$ref": "#/$defs/PathDetails"
+        },
+        "reason": {
+          "const": "REGISTRY_EXERCISE_NOT_AVAILABLE",
+          "title": "Reason",
+          "type": "string"
+        },
+        "resolution": {
+          "enum": [
+            "job_state",
+            "reload",
+            "edit",
+            "review_record",
+            "approval_request"
+          ],
+          "title": "Resolution",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reason",
+        "details",
+        "resolution"
+      ],
+      "title": "Blocker_REGISTRY_EXERCISE_NOT_AVAILABLE",
+      "type": "object"
+    },
+    "Blocker_REGISTRY_SELECTION_INVALID_DRAFT": {
+      "additionalProperties": false,
+      "properties": {
+        "details": {
+          "$ref": "#/$defs/ValidationDetails"
+        },
+        "reason": {
+          "const": "REGISTRY_SELECTION_INVALID_DRAFT",
+          "title": "Reason",
+          "type": "string"
+        },
+        "resolution": {
+          "enum": [
+            "job_state",
+            "reload",
+            "edit",
+            "review_record",
+            "approval_request"
+          ],
+          "title": "Resolution",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reason",
+        "details",
+        "resolution"
+      ],
+      "title": "Blocker_REGISTRY_SELECTION_INVALID_DRAFT",
+      "type": "object"
+    },
+    "Blocker_REGISTRY_SELECTION_UNAVAILABLE": {
+      "additionalProperties": false,
+      "properties": {
+        "details": {
+          "$ref": "#/$defs/NoDetails"
+        },
+        "reason": {
+          "const": "REGISTRY_SELECTION_UNAVAILABLE",
+          "title": "Reason",
+          "type": "string"
+        },
+        "resolution": {
+          "enum": [
+            "job_state",
+            "reload",
+            "edit",
+            "review_record",
+            "approval_request"
+          ],
+          "title": "Resolution",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reason",
+        "details",
+        "resolution"
+      ],
+      "title": "Blocker_REGISTRY_SELECTION_UNAVAILABLE",
+      "type": "object"
+    },
+    "Blocker_REGISTRY_SELECTION_UNBINDABLE": {
+      "additionalProperties": false,
+      "properties": {
+        "details": {
+          "$ref": "#/$defs/PathDetails"
+        },
+        "reason": {
+          "const": "REGISTRY_SELECTION_UNBINDABLE",
+          "title": "Reason",
+          "type": "string"
+        },
+        "resolution": {
+          "enum": [
+            "job_state",
+            "reload",
+            "edit",
+            "review_record",
+            "approval_request"
+          ],
+          "title": "Resolution",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reason",
+        "details",
+        "resolution"
+      ],
+      "title": "Blocker_REGISTRY_SELECTION_UNBINDABLE",
+      "type": "object"
+    },
+    "Blocker_REQUIRED_SECTION_BLANK": {
+      "additionalProperties": false,
+      "properties": {
+        "details": {
+          "$ref": "#/$defs/PathsDetails"
+        },
+        "reason": {
+          "const": "REQUIRED_SECTION_BLANK",
+          "title": "Reason",
+          "type": "string"
+        },
+        "resolution": {
+          "enum": [
+            "job_state",
+            "reload",
+            "edit",
+            "review_record",
+            "approval_request"
+          ],
+          "title": "Resolution",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reason",
+        "details",
+        "resolution"
+      ],
+      "title": "Blocker_REQUIRED_SECTION_BLANK",
+      "type": "object"
+    },
+    "Blocker_REVIEWED_REVISION_REQUIRED": {
+      "additionalProperties": false,
+      "properties": {
+        "details": {
+          "$ref": "#/$defs/NoDetails"
+        },
+        "reason": {
+          "const": "REVIEWED_REVISION_REQUIRED",
+          "title": "Reason",
+          "type": "string"
+        },
+        "resolution": {
+          "enum": [
+            "job_state",
+            "reload",
+            "edit",
+            "review_record",
+            "approval_request"
+          ],
+          "title": "Resolution",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reason",
+        "details",
+        "resolution"
+      ],
+      "title": "Blocker_REVIEWED_REVISION_REQUIRED",
+      "type": "object"
+    },
+    "Blocker_SELECTION_POSITION_INVALID": {
+      "additionalProperties": false,
+      "properties": {
+        "details": {
+          "$ref": "#/$defs/PathDetails"
+        },
+        "reason": {
+          "const": "SELECTION_POSITION_INVALID",
+          "title": "Reason",
+          "type": "string"
+        },
+        "resolution": {
+          "enum": [
+            "job_state",
+            "reload",
+            "edit",
+            "review_record",
+            "approval_request"
+          ],
+          "title": "Resolution",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reason",
+        "details",
+        "resolution"
+      ],
+      "title": "Blocker_SELECTION_POSITION_INVALID",
+      "type": "object"
+    },
+    "Blocker_SELECTION_POSITION_MISSING": {
+      "additionalProperties": false,
+      "properties": {
+        "details": {
+          "$ref": "#/$defs/PathDetails"
+        },
+        "reason": {
+          "const": "SELECTION_POSITION_MISSING",
+          "title": "Reason",
+          "type": "string"
+        },
+        "resolution": {
+          "enum": [
+            "job_state",
+            "reload",
+            "edit",
+            "review_record",
+            "approval_request"
+          ],
+          "title": "Resolution",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reason",
+        "details",
+        "resolution"
+      ],
+      "title": "Blocker_SELECTION_POSITION_MISSING",
+      "type": "object"
+    },
+    "Blocker_SELF_CHECK_UNREVIEWED": {
+      "additionalProperties": false,
+      "properties": {
+        "details": {
+          "$ref": "#/$defs/ViolationsDetails"
+        },
+        "reason": {
+          "const": "SELF_CHECK_UNREVIEWED",
+          "title": "Reason",
+          "type": "string"
+        },
+        "resolution": {
+          "enum": [
+            "job_state",
+            "reload",
+            "edit",
+            "review_record",
+            "approval_request"
+          ],
+          "title": "Resolution",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reason",
+        "details",
+        "resolution"
+      ],
+      "title": "Blocker_SELF_CHECK_UNREVIEWED",
+      "type": "object"
+    },
+    "Blocker_SENTENCE_LANGUAGE_NOT_PENDING": {
+      "additionalProperties": false,
+      "properties": {
+        "details": {
+          "$ref": "#/$defs/PathsDetails"
+        },
+        "reason": {
+          "const": "SENTENCE_LANGUAGE_NOT_PENDING",
+          "title": "Reason",
+          "type": "string"
+        },
+        "resolution": {
+          "enum": [
+            "job_state",
+            "reload",
+            "edit",
+            "review_record",
+            "approval_request"
+          ],
+          "title": "Resolution",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reason",
+        "details",
+        "resolution"
+      ],
+      "title": "Blocker_SENTENCE_LANGUAGE_NOT_PENDING",
+      "type": "object"
+    },
+    "Blocker_SOURCE_PREPARATION_UNREVIEWED": {
+      "additionalProperties": false,
+      "properties": {
+        "details": {
+          "$ref": "#/$defs/CodesDetails"
+        },
+        "reason": {
+          "const": "SOURCE_PREPARATION_UNREVIEWED",
+          "title": "Reason",
+          "type": "string"
+        },
+        "resolution": {
+          "enum": [
+            "job_state",
+            "reload",
+            "edit",
+            "review_record",
+            "approval_request"
+          ],
+          "title": "Resolution",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reason",
+        "details",
+        "resolution"
+      ],
+      "title": "Blocker_SOURCE_PREPARATION_UNREVIEWED",
+      "type": "object"
+    },
+    "Blocker_STALE_MASTER_REVISION": {
+      "additionalProperties": false,
+      "properties": {
+        "details": {
+          "$ref": "#/$defs/NoDetails"
+        },
+        "reason": {
+          "const": "STALE_MASTER_REVISION",
+          "title": "Reason",
+          "type": "string"
+        },
+        "resolution": {
+          "enum": [
+            "job_state",
+            "reload",
+            "edit",
+            "review_record",
+            "approval_request"
+          ],
+          "title": "Resolution",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reason",
+        "details",
+        "resolution"
+      ],
+      "title": "Blocker_STALE_MASTER_REVISION",
+      "type": "object"
+    },
+    "Blocker_STALE_REVISION": {
+      "additionalProperties": false,
+      "properties": {
+        "details": {
+          "$ref": "#/$defs/RevisionDetails"
+        },
+        "reason": {
+          "const": "STALE_REVISION",
+          "title": "Reason",
+          "type": "string"
+        },
+        "resolution": {
+          "enum": [
+            "job_state",
+            "reload",
+            "edit",
+            "review_record",
+            "approval_request"
+          ],
+          "title": "Resolution",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reason",
+        "details",
+        "resolution"
+      ],
+      "title": "Blocker_STALE_REVISION",
+      "type": "object"
+    },
+    "Blocker_TIMELINE_UNCONFIRMED": {
+      "additionalProperties": false,
+      "properties": {
+        "details": {
+          "$ref": "#/$defs/PathsDetails"
+        },
+        "reason": {
+          "const": "TIMELINE_UNCONFIRMED",
+          "title": "Reason",
+          "type": "string"
+        },
+        "resolution": {
+          "enum": [
+            "job_state",
+            "reload",
+            "edit",
+            "review_record",
+            "approval_request"
+          ],
+          "title": "Resolution",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reason",
+        "details",
+        "resolution"
+      ],
+      "title": "Blocker_TIMELINE_UNCONFIRMED",
+      "type": "object"
+    },
+    "Blocker_VIDEO_NOT_CONFIRMED": {
+      "additionalProperties": false,
+      "properties": {
+        "details": {
+          "$ref": "#/$defs/NoDetails"
+        },
+        "reason": {
+          "const": "VIDEO_NOT_CONFIRMED",
+          "title": "Reason",
+          "type": "string"
+        },
+        "resolution": {
+          "enum": [
+            "job_state",
+            "reload",
+            "edit",
+            "review_record",
+            "approval_request"
+          ],
+          "title": "Resolution",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reason",
+        "details",
+        "resolution"
+      ],
+      "title": "Blocker_VIDEO_NOT_CONFIRMED",
+      "type": "object"
+    },
+    "Blocker_WATCHDOG_BLOCK": {
+      "additionalProperties": false,
+      "properties": {
+        "details": {
+          "$ref": "#/$defs/CodesDetails"
+        },
+        "reason": {
+          "const": "WATCHDOG_BLOCK",
+          "title": "Reason",
+          "type": "string"
+        },
+        "resolution": {
+          "enum": [
+            "job_state",
+            "reload",
+            "edit",
+            "review_record",
+            "approval_request"
+          ],
+          "title": "Resolution",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reason",
+        "details",
+        "resolution"
+      ],
+      "title": "Blocker_WATCHDOG_BLOCK",
+      "type": "object"
+    },
+    "Blocker_WRONG_STATE": {
+      "additionalProperties": false,
+      "properties": {
+        "details": {
+          "$ref": "#/$defs/StatusDetails"
+        },
+        "reason": {
+          "const": "WRONG_STATE",
+          "title": "Reason",
+          "type": "string"
+        },
+        "resolution": {
+          "enum": [
+            "job_state",
+            "reload",
+            "edit",
+            "review_record",
+            "approval_request"
+          ],
+          "title": "Resolution",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reason",
+        "details",
+        "resolution"
+      ],
+      "title": "Blocker_WRONG_STATE",
+      "type": "object"
+    },
+    "CodesDetails": {
+      "additionalProperties": false,
+      "properties": {
+        "codes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Codes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "codes"
+      ],
+      "title": "CodesDetails",
+      "type": "object"
+    },
+    "Counts": {
+      "additionalProperties": false,
+      "properties": {
+        "blocking": {
+          "title": "Blocking",
+          "type": "integer"
+        },
+        "by_gate": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "propertyNames": {
+            "enum": [
+              "safety_decision",
+              "editable_field",
+              "record"
+            ]
+          },
+          "title": "By Gate",
+          "type": "object"
+        },
+        "by_kind": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "propertyNames": {
+            "enum": [
+              "acute_review",
+              "critical_interaction",
+              "safety_alert",
+              "required_content",
+              "finding_group",
+              "timeline",
+              "exercise_draft",
+              "disclosure",
+              "source_preparation",
+              "start_date"
+            ]
+          },
+          "title": "By Kind",
+          "type": "object"
+        },
+        "by_severity": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "propertyNames": {
+            "enum": [
+              "critical",
+              "attention",
+              "none"
+            ]
+          },
+          "title": "By Severity",
+          "type": "object"
+        },
+        "decided": {
+          "title": "Decided",
+          "type": "integer"
+        },
+        "notes": {
+          "title": "Notes",
+          "type": "integer"
+        },
+        "notes_by_gate": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "propertyNames": {
+            "enum": [
+              "editable_field",
+              "record"
+            ]
+          },
+          "title": "Notes By Gate",
+          "type": "object"
+        },
+        "total": {
+          "title": "Total",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "total",
+        "blocking",
+        "decided",
+        "by_severity",
+        "by_kind",
+        "by_gate",
+        "notes",
+        "notes_by_gate"
+      ],
+      "title": "Counts",
+      "type": "object"
+    },
+    "DecisionItem": {
+      "additionalProperties": false,
+      "properties": {
+        "allowed_actions": {
+          "items": {
+            "enum": [
+              "permit_activation",
+              "reject",
+              "acknowledge",
+              "acknowledged",
+              "amended",
+              "stopped",
+              "edit",
+              "confirm",
+              "replace",
+              "remove",
+              "record_review",
+              "accept_default",
+              "set_date"
+            ],
+            "type": "string"
+          },
+          "title": "Allowed Actions",
+          "type": "array"
+        },
+        "blocking_reason": {
+          "anyOf": [
+            {
+              "enum": [
+                "PRESENTATION_NOT_READY",
+                "PRESENTATION_TEXT_HELD",
+                "SENTENCE_LANGUAGE_NOT_PENDING",
+                "EDIT_TEXT_WRONG_SCRIPT",
+                "MASTER_EDIT_REQUIRED",
+                "STALE_MASTER_REVISION",
+                "WRONG_STATE",
+                "ALREADY_APPROVED",
+                "PLAN_REJECTED",
+                "NO_GENERATED_PLAN",
+                "EPISODE_NOT_CURRENT",
+                "REVIEWED_REVISION_REQUIRED",
+                "STALE_REVISION",
+                "APPROVAL_CLAIM_REFUSED",
+                "APPROVAL_CLAIM_LOST",
+                "PLAN_INCOMPLETE",
+                "DRAFT_HAS_NO_PLAN",
+                "NO_EXERCISE",
+                "REQUIRED_SECTION_BLANK",
+                "TIMELINE_UNCONFIRMED",
+                "EXERCISE_DRAFT_UNCONFIRMED",
+                "DISCLOSURE_UNCONFIRMED",
+                "SOURCE_PREPARATION_UNREVIEWED",
+                "SELF_CHECK_UNREVIEWED",
+                "ACUTE_REVIEW_UNDECIDED",
+                "WATCHDOG_BLOCK",
+                "FINDING_DISPOSITION_MISSING",
+                "FINDING_STOPPED",
+                "FINDING_DISPOSITION_UNKNOWN_FINDING",
+                "FINDING_DISPOSITION_DUPLICATE",
+                "FINDING_DISPOSITION_INVALID",
+                "FINDING_DISPOSITION_INVALIDATED",
+                "EDIT_SCHEMA_INVALID",
+                "DOCTOR_PLAN_INCOMPLETE",
+                "DOSE_TIME_INVALID",
+                "MEDICATION_TIMING_UNCONFIRMED",
+                "MEDICATION_TIMING_CONTRADICTORY",
+                "VIDEO_NOT_CONFIRMED",
+                "ACUTE_REVIEW_NOT_REQUIRED",
+                "ACUTE_DECISION_INVALID",
+                "ACUTE_NOTE_REQUIRED",
+                "REGISTRY_SELECTION_UNAVAILABLE",
+                "REGISTRY_EXERCISE_NOT_AVAILABLE",
+                "SELECTION_POSITION_MISSING",
+                "SELECTION_POSITION_INVALID",
+                "REGISTRY_SELECTION_UNBINDABLE",
+                "REGISTRY_SELECTION_INVALID_DRAFT",
+                "MEDIA_REVIEW_CHANGED",
+                "PATIENT_MISMATCH",
+                "ACTIVATION_DECISION_CONFLICT",
+                "ACTIVATION_RECEIPT_MISMATCH",
+                "ACTIVATION_INCOMPLETE",
+                "CRITICAL_ACK_REQUIRED"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Blocking Reason"
+        },
+        "blocks_approval": {
+          "title": "Blocks Approval",
+          "type": "boolean"
+        },
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "current_decision": {
+          "anyOf": [
+            {
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Current Decision"
+        },
+        "details": {
+          "title": "Details",
+          "type": "object"
+        },
+        "finding_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Finding Ids",
+          "type": "array"
+        },
+        "gate": {
+          "enum": [
+            "safety_decision",
+            "editable_field",
+            "record"
+          ],
+          "title": "Gate",
+          "type": "string"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "acute_review",
+            "critical_interaction",
+            "safety_alert",
+            "required_content",
+            "finding_group",
+            "timeline",
+            "exercise_draft",
+            "disclosure",
+            "source_preparation",
+            "start_date"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "outcome": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Outcome"
+        },
+        "revision": {
+          "title": "Revision",
+          "type": "integer"
+        },
+        "severity": {
+          "enum": [
+            "critical",
+            "attention",
+            "none"
+          ],
+          "title": "Severity",
+          "type": "string"
+        },
+        "targets": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Targets",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "gate",
+        "code",
+        "severity",
+        "outcome",
+        "blocks_approval",
+        "blocking_reason",
+        "targets",
+        "finding_ids",
+        "allowed_actions",
+        "current_decision",
+        "revision",
+        "details"
+      ],
+      "title": "DecisionItem",
+      "type": "object"
+    },
+    "DispatchRecoveryObservation": {
+      "properties": {
+        "checkpoint_pending_calls": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Checkpoint Pending Calls"
+        },
+        "checkpoint_state": {
+          "enum": [
+            "observed",
+            "not_recorded",
+            "unknown"
+          ],
+          "title": "Checkpoint State",
+          "type": "string"
+        },
+        "in_flight_until": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "In Flight Until"
+        },
+        "owner_action": {
+          "enum": [
+            "operator_reconciliation",
+            "doctor_retry",
+            "new_generation",
+            "none"
+          ],
+          "title": "Owner Action",
+          "type": "string"
+        },
+        "replay_authorized": {
+          "const": false,
+          "default": false,
+          "title": "Replay Authorized",
+          "type": "boolean"
+        },
+        "scope": {
+          "const": "retained_checkpoint_and_call_ledger",
+          "title": "Scope",
+          "type": "string"
+        },
+        "state": {
+          "enum": [
+            "in_flight",
+            "unresolved",
+            "confirmed",
+            "unknown",
+            "none_observed",
+            "settled_historical",
+            "abandoned",
+            "not_dispatched"
+          ],
+          "title": "State",
+          "type": "string"
+        }
+      },
+      "required": [
+        "scope",
+        "checkpoint_state",
+        "checkpoint_pending_calls",
+        "state",
+        "owner_action"
+      ],
+      "title": "DispatchRecoveryObservation",
+      "type": "object"
+    },
+    "DoseField": {
+      "additionalProperties": false,
+      "description": "One prescription field: its value, what its blank means, its unit.\n\n`missing` only when the authoring schema does not allow the blank for this\nexercise (dose_applicability); a schema-allowed blank is `not_stated_ok`.",
+      "properties": {
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason"
+        },
+        "state": {
+          "enum": [
+            "stated",
+            "missing",
+            "not_applicable",
+            "not_stated_ok"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "unit": {
+          "enum": [
+            "count",
+            "second",
+            "minute",
+            "days_per_week",
+            "nrs_0_10",
+            "text"
+          ],
+          "title": "Unit",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Value"
+        }
+      },
+      "required": [
+        "value",
+        "state",
+        "unit"
+      ],
+      "title": "DoseField",
+      "type": "object"
+    },
+    "EpisodeDetails": {
+      "additionalProperties": false,
+      "properties": {
+        "episode_status": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Episode Status"
+        }
+      },
+      "title": "EpisodeDetails",
+      "type": "object"
+    },
+    "EscalationReason": {
+      "description": "Structured, PHI-free escalation reason. The frontend renders `code` via\nits own trilingual i18n table; `count`/`total` feed interpolation. `verdict`\nnames the abstaining verdict for the `plan_withheld` reason (contraindicated /\ninsufficient_information / evidence_unavailable).",
+      "properties": {
+        "alert_severity": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Alert Severity"
+        },
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "count": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Count"
+        },
+        "total": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Total"
+        },
+        "verdict": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Verdict"
+        }
+      },
+      "required": [
+        "code"
+      ],
+      "title": "EscalationReason",
+      "type": "object"
+    },
+    "ExerciseMedia": {
+      "additionalProperties": false,
+      "properties": {
+        "accepted_without_video": {
+          "title": "Accepted Without Video",
+          "type": "boolean"
+        },
+        "candidate_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Candidate Url"
+        },
+        "delivery_reason": {
+          "anyOf": [
+            {
+              "enum": [
+                "NATIVE_MEDIA_ADMISSION_UNAVAILABLE",
+                "NATIVE_MEDIA_SOURCE_AUTHORITY_UNAVAILABLE",
+                "NATIVE_MEDIA_STORAGE_UNAVAILABLE",
+                "NATIVE_MEDIA_REVIEW_CHANGED"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Delivery Reason"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Label"
+        },
+        "quarantine_reason": {
+          "anyOf": [
+            {
+              "enum": [
+                "source_not_permitted",
+                "not_playable",
+                "embedding_not_permitted",
+                "licence_not_attested",
+                "too_large",
+                "content_changed"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Quarantine Reason"
+        },
+        "state": {
+          "enum": [
+            "bound",
+            "awaiting_confirmation",
+            "unavailable",
+            "not_required"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "library_bound",
+            "not_required",
+            "none",
+            "doctor_url_pending_validation",
+            "doctor_url_quarantined",
+            "doctor_url_previewable",
+            "doctor_url_confirmed_awaiting_approval",
+            "delivered"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "quarantine_reason",
+        "state",
+        "delivery_reason",
+        "label",
+        "candidate_url",
+        "accepted_without_video"
+      ],
+      "title": "ExerciseMedia",
+      "type": "object"
+    },
+    "ExerciseSemantics": {
+      "additionalProperties": false,
+      "properties": {
+        "dose": {
+          "additionalProperties": {
+            "$ref": "#/$defs/DoseField"
+          },
+          "title": "Dose",
+          "type": "object"
+        },
+        "media": {
+          "$ref": "#/$defs/ExerciseMedia"
+        },
+        "path": {
+          "title": "Path",
+          "type": "string"
+        },
+        "registry_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Registry Id"
+        }
+      },
+      "required": [
+        "path",
+        "registry_id",
+        "media",
+        "dose"
+      ],
+      "title": "ExerciseSemantics",
+      "type": "object"
+    },
+    "FindingIdsDetails": {
+      "additionalProperties": false,
+      "properties": {
+        "finding_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Finding Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "finding_ids"
+      ],
+      "title": "FindingIdsDetails",
+      "type": "object"
+    },
+    "GenerationCompletion": {
+      "description": "Current four-language evidence; job success alone only proves a saved draft.",
+      "properties": {
+        "contract_version": {
+          "const": "generation-completion/1.0.0",
+          "title": "Contract Version",
+          "type": "string"
+        },
+        "draft_available": {
+          "title": "Draft Available",
+          "type": "boolean"
+        },
+        "held_sentences": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "default": {},
+          "title": "Held Sentences",
+          "type": "object"
+        },
+        "initial_generation_complete": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Initial Generation Complete"
+        },
+        "locale_states": {
+          "additionalProperties": {
+            "enum": [
+              "READY",
+              "MISSING",
+              "UNVERIFIED",
+              "BUDGET_EXHAUSTED",
+              "STALE",
+              "INVALID"
+            ],
+            "type": "string"
+          },
+          "title": "Locale States",
+          "type": "object"
+        },
+        "master_revision": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Master Revision"
+        },
+        "plan_available": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Plan Available"
+        },
+        "ready_languages": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Ready Languages",
+          "type": "array"
+        },
+        "reasons": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Reasons",
+          "type": "array"
+        },
+        "required_languages": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Required Languages",
+          "type": "array"
+        },
+        "state": {
+          "enum": [
+            "complete",
+            "incomplete",
+            "unavailable"
+          ],
+          "title": "State",
+          "type": "string"
+        }
+      },
+      "required": [
+        "contract_version",
+        "state",
+        "draft_available",
+        "master_revision",
+        "required_languages",
+        "ready_languages",
+        "locale_states",
+        "reasons",
+        "initial_generation_complete"
+      ],
+      "title": "GenerationCompletion",
+      "type": "object"
+    },
+    "GenerationTiming": {
+      "additionalProperties": true,
+      "description": "Observational lifecycle timing from durable transitions (never a deadline).\n\nThe clock starts at durable server admission (`clock_origin`), not at the\nbrowser's click. `end_to_end_seconds` is admission to completion (or to now\nwhile active); `slo_objective_seconds` is the per-plan objective (240 s,\nowner decision 2026-10-04); `slo_exceeded` compares the two and is null\nwhen the intervals are not known (`timing_issues` names why). Extra keys a\nlater engine adds pass through.",
+      "properties": {
+        "admitted_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Admitted At"
+        },
+        "clock_origin": {
+          "const": "durable_server_admission",
+          "title": "Clock Origin",
+          "type": "string"
+        },
+        "contract_version": {
+          "title": "Contract Version",
+          "type": "string"
+        },
+        "current_attempt_elapsed_seconds": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Current Attempt Elapsed Seconds"
+        },
+        "current_attempt_run_seconds": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Current Attempt Run Seconds"
+        },
+        "current_attempt_started_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Current Attempt Started At"
+        },
+        "end_to_end_seconds": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "End To End Seconds"
+        },
+        "episode_elapsed_seconds": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Episode Elapsed Seconds"
+        },
+        "episode_first_dispatch_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Episode First Dispatch At"
+        },
+        "episode_queue_seconds": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Episode Queue Seconds"
+        },
+        "episode_run_seconds": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Episode Run Seconds"
+        },
+        "episode_slo_exceeded": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Episode Slo Exceeded"
+        },
+        "episode_started_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Episode Started At"
+        },
+        "episode_wait_seconds": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Episode Wait Seconds"
+        },
+        "first_dispatch_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "First Dispatch At"
+        },
+        "four_language_completion_seconds": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Four Language Completion Seconds"
+        },
+        "four_language_slo_met": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Four Language Slo Met"
+        },
+        "generation_seconds": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Generation Seconds"
+        },
+        "intervals_known": {
+          "title": "Intervals Known",
+          "type": "boolean"
+        },
+        "machine_generation_complete": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Machine Generation Complete"
+        },
+        "objective_met": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Objective Met"
+        },
+        "observed_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Observed At"
+        },
+        "outcome": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Outcome"
+        },
+        "queue_seconds": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Queue Seconds"
+        },
+        "run_seconds": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Run Seconds"
+        },
+        "slo_exceeded": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Slo Exceeded"
+        },
+        "slo_objective_seconds": {
+          "title": "Slo Objective Seconds",
+          "type": "number"
+        },
+        "timing_issues": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Timing Issues",
+          "type": "array"
+        },
+        "wait_seconds": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Wait Seconds"
+        }
+      },
+      "required": [
+        "contract_version",
+        "clock_origin",
+        "observed_at",
+        "admitted_at",
+        "first_dispatch_at",
+        "current_attempt_started_at",
+        "current_attempt_run_seconds",
+        "current_attempt_elapsed_seconds",
+        "queue_seconds",
+        "run_seconds",
+        "end_to_end_seconds",
+        "episode_started_at",
+        "episode_first_dispatch_at",
+        "episode_queue_seconds",
+        "episode_run_seconds",
+        "episode_elapsed_seconds",
+        "slo_objective_seconds",
+        "slo_exceeded",
+        "episode_slo_exceeded",
+        "intervals_known",
+        "timing_issues"
+      ],
+      "title": "GenerationTiming",
+      "type": "object"
+    },
+    "HeldSentencesDetails": {
+      "additionalProperties": false,
+      "description": "A language and the sentence paths the refusal names (held sentences, or a new sentence in the wrong script).",
+      "properties": {
+        "language": {
+          "enum": [
+            "ru",
+            "uz",
+            "uz-cyrl"
+          ],
+          "title": "Language",
+          "type": "string"
+        },
+        "paths": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Paths",
+          "type": "array"
+        }
+      },
+      "required": [
+        "language",
+        "paths"
+      ],
+      "title": "HeldSentencesDetails",
+      "type": "object"
+    },
+    "JobPollCondition": {
+      "description": "Limited retained-ledger observation; no clinical or full-lifecycle attestation.",
+      "properties": {
+        "dispatch_recovery": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DispatchRecoveryObservation"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "history_coverage": {
+          "enum": [
+            "retained_only",
+            "incomplete"
+          ],
+          "title": "History Coverage",
+          "type": "string"
+        },
+        "logical_stage_count": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Logical Stage Count"
+        },
+        "observed_at": {
+          "title": "Observed At",
+          "type": "string"
+        },
+        "physical_budget": {
+          "enum": [
+            "within",
+            "exceeded",
+            "unknown"
+          ],
+          "title": "Physical Budget",
+          "type": "string"
+        },
+        "physical_call_limit": {
+          "title": "Physical Call Limit",
+          "type": "integer"
+        },
+        "reasons": {
+          "items": {
+            "enum": [
+              "dispatch_unresolved",
+              "checkpoint_unknown",
+              "ledger_unavailable",
+              "reservation_count_unavailable",
+              "snapshot_changed",
+              "unrecognized_stage",
+              "history_incomplete"
+            ],
+            "type": "string"
+          },
+          "title": "Reasons",
+          "type": "array"
+        },
+        "recorded_pending_calls": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Recorded Pending Calls"
+        },
+        "remaining_calls": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Remaining Calls"
+        },
+        "reserved_calls": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Reserved Calls"
+        },
+        "scope": {
+          "const": "retained_call_ledger",
+          "default": "retained_call_ledger",
+          "title": "Scope",
+          "type": "string"
+        },
+        "snapshot_state": {
+          "enum": [
+            "observed",
+            "unknown"
+          ],
+          "title": "Snapshot State",
+          "type": "string"
+        },
+        "stage_ownership": {
+          "enum": [
+            "recognized",
+            "unrecognized",
+            "unknown"
+          ],
+          "title": "Stage Ownership",
+          "type": "string"
+        },
+        "version": {
+          "const": 1,
+          "default": 1,
+          "title": "Version",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "history_coverage",
+        "observed_at",
+        "snapshot_state",
+        "reserved_calls",
+        "physical_call_limit",
+        "remaining_calls",
+        "physical_budget",
+        "stage_ownership",
+        "logical_stage_count",
+        "recorded_pending_calls",
+        "reasons"
+      ],
+      "title": "JobPollCondition",
+      "type": "object"
+    },
+    "JobWaitAuthority": {
+      "properties": {
+        "reasons": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Reasons",
+          "type": "array"
+        },
+        "refused_at": {
+          "title": "Refused At",
+          "type": "string"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source"
+        }
+      },
+      "required": [
+        "refused_at"
+      ],
+      "title": "JobWaitAuthority",
+      "type": "object"
+    },
+    "JobWaitState": {
+      "description": "Why a queued job is waiting (jobs/ai_service_wait.wait_state). Codes only.\n\n`hold_class` says what waiting can do: `operator_hold` is never healed by\nwaiting (an operator must act, e.g. SOURCE_PERMISSION_REQUIRED) while the\none submission deadline keeps running; `transient` is expected to heal.",
+      "properties": {
+        "authority": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/JobWaitAuthority"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "heals_by_waiting": {
+          "title": "Heals By Waiting",
+          "type": "boolean"
+        },
+        "hold_class": {
+          "enum": [
+            "operator_hold",
+            "internal",
+            "transient"
+          ],
+          "title": "Hold Class",
+          "type": "string"
+        },
+        "retry_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Retry At"
+        },
+        "waits": {
+          "title": "Waits",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "code",
+        "hold_class",
+        "heals_by_waiting",
+        "waits"
+      ],
+      "title": "JobWaitState",
+      "type": "object"
+    },
+    "NoDetails": {
+      "additionalProperties": false,
+      "properties": {},
+      "title": "NoDetails",
+      "type": "object"
+    },
+    "PathDetails": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "title": "Path",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "title": "PathDetails",
+      "type": "object"
+    },
+    "PathsDetails": {
+      "additionalProperties": false,
+      "properties": {
+        "paths": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Paths",
+          "type": "array"
+        }
+      },
+      "required": [
+        "paths"
+      ],
+      "title": "PathsDetails",
+      "type": "object"
+    },
+    "PlanField": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "title": "Path",
+          "type": "string"
+        },
+        "state": {
+          "enum": [
+            "stated",
+            "not_applicable",
+            "missing",
+            "default_on_approval"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "unit": {
+          "enum": [
+            "iso_date",
+            "week",
+            "weekday"
+          ],
+          "title": "Unit",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "unit",
+        "state"
+      ],
+      "title": "PlanField",
+      "type": "object"
+    },
+    "PlanReview": {
+      "additionalProperties": false,
+      "properties": {
+        "contract_version": {
+          "const": "plan-review/1.2.0",
+          "title": "Contract Version",
+          "type": "string"
+        },
+        "counts": {
+          "$ref": "#/$defs/Counts"
+        },
+        "decision_queue": {
+          "items": {
+            "$ref": "#/$defs/DecisionItem"
+          },
+          "title": "Decision Queue",
+          "type": "array"
+        },
+        "exercises": {
+          "items": {
+            "$ref": "#/$defs/ExerciseSemantics"
+          },
+          "title": "Exercises",
+          "type": "array"
+        },
+        "notes": {
+          "items": {
+            "$ref": "#/$defs/DecisionItem"
+          },
+          "title": "Notes",
+          "type": "array"
+        },
+        "plan_fields": {
+          "items": {
+            "$ref": "#/$defs/PlanField"
+          },
+          "title": "Plan Fields",
+          "type": "array"
+        },
+        "readiness": {
+          "$ref": "#/$defs/Readiness"
+        },
+        "revision": {
+          "title": "Revision",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "contract_version",
+        "revision",
+        "readiness",
+        "decision_queue",
+        "notes",
+        "counts",
+        "exercises",
+        "plan_fields"
+      ],
+      "title": "PlanReview",
+      "type": "object"
+    },
+    "PresentationDetails": {
+      "additionalProperties": false,
+      "properties": {
+        "language": {
+          "enum": [
+            "en",
+            "ru",
+            "uz",
+            "uz-cyrl"
+          ],
+          "title": "Language",
+          "type": "string"
+        },
+        "scope": {
+          "anyOf": [
+            {
+              "const": "doctor_review",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Scope"
+        },
+        "state": {
+          "enum": [
+            "MISSING",
+            "UNVERIFIED",
+            "BUDGET_EXHAUSTED",
+            "STALE",
+            "INVALID"
+          ],
+          "title": "State",
+          "type": "string"
+        }
+      },
+      "required": [
+        "language",
+        "state"
+      ],
+      "title": "PresentationDetails",
+      "type": "object"
+    },
+    "ProviderSelectionState": {
+      "description": "The vendor decision of one generation attempt (provider_selection.py).",
+      "properties": {
+        "configured": {
+          "title": "Configured",
+          "type": "string"
+        },
+        "decided_at": {
+          "title": "Decided At",
+          "type": "string"
+        },
+        "effective": {
+          "title": "Effective",
+          "type": "string"
+        },
+        "reason": {
+          "enum": [
+            "primary_available",
+            "primary_schema_ineligible",
+            "primary_models_unavailable"
+          ],
+          "title": "Reason",
+          "type": "string"
+        },
+        "stage_problems": {
+          "additionalProperties": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "default": {},
+          "title": "Stage Problems",
+          "type": "object"
+        },
+        "substituted": {
+          "title": "Substituted",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "configured",
+        "effective",
+        "reason",
+        "substituted",
+        "decided_at"
+      ],
+      "title": "ProviderSelectionState",
+      "type": "object"
+    },
+    "Readiness": {
+      "additionalProperties": false,
+      "properties": {
+        "approvable": {
+          "title": "Approvable",
+          "type": "boolean"
+        },
+        "blockers": {
+          "items": {
+            "discriminator": {
+              "mapping": {
+                "ACTIVATION_DECISION_CONFLICT": "#/$defs/Blocker_ACTIVATION_DECISION_CONFLICT",
+                "ACTIVATION_INCOMPLETE": "#/$defs/Blocker_ACTIVATION_INCOMPLETE",
+                "ACTIVATION_RECEIPT_MISMATCH": "#/$defs/Blocker_ACTIVATION_RECEIPT_MISMATCH",
+                "ACUTE_DECISION_INVALID": "#/$defs/Blocker_ACUTE_DECISION_INVALID",
+                "ACUTE_NOTE_REQUIRED": "#/$defs/Blocker_ACUTE_NOTE_REQUIRED",
+                "ACUTE_REVIEW_NOT_REQUIRED": "#/$defs/Blocker_ACUTE_REVIEW_NOT_REQUIRED",
+                "ACUTE_REVIEW_UNDECIDED": "#/$defs/Blocker_ACUTE_REVIEW_UNDECIDED",
+                "ALREADY_APPROVED": "#/$defs/Blocker_ALREADY_APPROVED",
+                "APPROVAL_CLAIM_LOST": "#/$defs/Blocker_APPROVAL_CLAIM_LOST",
+                "APPROVAL_CLAIM_REFUSED": "#/$defs/Blocker_APPROVAL_CLAIM_REFUSED",
+                "CRITICAL_ACK_REQUIRED": "#/$defs/Blocker_CRITICAL_ACK_REQUIRED",
+                "DISCLOSURE_UNCONFIRMED": "#/$defs/Blocker_DISCLOSURE_UNCONFIRMED",
+                "DOCTOR_PLAN_INCOMPLETE": "#/$defs/Blocker_DOCTOR_PLAN_INCOMPLETE",
+                "DOSE_TIME_INVALID": "#/$defs/Blocker_DOSE_TIME_INVALID",
+                "DRAFT_HAS_NO_PLAN": "#/$defs/Blocker_DRAFT_HAS_NO_PLAN",
+                "EDIT_SCHEMA_INVALID": "#/$defs/Blocker_EDIT_SCHEMA_INVALID",
+                "EDIT_TEXT_WRONG_SCRIPT": "#/$defs/Blocker_EDIT_TEXT_WRONG_SCRIPT",
+                "EPISODE_NOT_CURRENT": "#/$defs/Blocker_EPISODE_NOT_CURRENT",
+                "EXERCISE_DRAFT_UNCONFIRMED": "#/$defs/Blocker_EXERCISE_DRAFT_UNCONFIRMED",
+                "FINDING_DISPOSITION_DUPLICATE": "#/$defs/Blocker_FINDING_DISPOSITION_DUPLICATE",
+                "FINDING_DISPOSITION_INVALID": "#/$defs/Blocker_FINDING_DISPOSITION_INVALID",
+                "FINDING_DISPOSITION_INVALIDATED": "#/$defs/Blocker_FINDING_DISPOSITION_INVALIDATED",
+                "FINDING_DISPOSITION_MISSING": "#/$defs/Blocker_FINDING_DISPOSITION_MISSING",
+                "FINDING_DISPOSITION_UNKNOWN_FINDING": "#/$defs/Blocker_FINDING_DISPOSITION_UNKNOWN_FINDING",
+                "FINDING_STOPPED": "#/$defs/Blocker_FINDING_STOPPED",
+                "MASTER_EDIT_REQUIRED": "#/$defs/Blocker_MASTER_EDIT_REQUIRED",
+                "MEDIA_REVIEW_CHANGED": "#/$defs/Blocker_MEDIA_REVIEW_CHANGED",
+                "MEDICATION_TIMING_CONTRADICTORY": "#/$defs/Blocker_MEDICATION_TIMING_CONTRADICTORY",
+                "MEDICATION_TIMING_UNCONFIRMED": "#/$defs/Blocker_MEDICATION_TIMING_UNCONFIRMED",
+                "NO_EXERCISE": "#/$defs/Blocker_NO_EXERCISE",
+                "NO_GENERATED_PLAN": "#/$defs/Blocker_NO_GENERATED_PLAN",
+                "PATIENT_MISMATCH": "#/$defs/Blocker_PATIENT_MISMATCH",
+                "PLAN_INCOMPLETE": "#/$defs/Blocker_PLAN_INCOMPLETE",
+                "PLAN_REJECTED": "#/$defs/Blocker_PLAN_REJECTED",
+                "PRESENTATION_NOT_READY": "#/$defs/Blocker_PRESENTATION_NOT_READY",
+                "PRESENTATION_TEXT_HELD": "#/$defs/Blocker_PRESENTATION_TEXT_HELD",
+                "REGISTRY_EXERCISE_NOT_AVAILABLE": "#/$defs/Blocker_REGISTRY_EXERCISE_NOT_AVAILABLE",
+                "REGISTRY_SELECTION_INVALID_DRAFT": "#/$defs/Blocker_REGISTRY_SELECTION_INVALID_DRAFT",
+                "REGISTRY_SELECTION_UNAVAILABLE": "#/$defs/Blocker_REGISTRY_SELECTION_UNAVAILABLE",
+                "REGISTRY_SELECTION_UNBINDABLE": "#/$defs/Blocker_REGISTRY_SELECTION_UNBINDABLE",
+                "REQUIRED_SECTION_BLANK": "#/$defs/Blocker_REQUIRED_SECTION_BLANK",
+                "REVIEWED_REVISION_REQUIRED": "#/$defs/Blocker_REVIEWED_REVISION_REQUIRED",
+                "SELECTION_POSITION_INVALID": "#/$defs/Blocker_SELECTION_POSITION_INVALID",
+                "SELECTION_POSITION_MISSING": "#/$defs/Blocker_SELECTION_POSITION_MISSING",
+                "SELF_CHECK_UNREVIEWED": "#/$defs/Blocker_SELF_CHECK_UNREVIEWED",
+                "SENTENCE_LANGUAGE_NOT_PENDING": "#/$defs/Blocker_SENTENCE_LANGUAGE_NOT_PENDING",
+                "SOURCE_PREPARATION_UNREVIEWED": "#/$defs/Blocker_SOURCE_PREPARATION_UNREVIEWED",
+                "STALE_MASTER_REVISION": "#/$defs/Blocker_STALE_MASTER_REVISION",
+                "STALE_REVISION": "#/$defs/Blocker_STALE_REVISION",
+                "TIMELINE_UNCONFIRMED": "#/$defs/Blocker_TIMELINE_UNCONFIRMED",
+                "VIDEO_NOT_CONFIRMED": "#/$defs/Blocker_VIDEO_NOT_CONFIRMED",
+                "WATCHDOG_BLOCK": "#/$defs/Blocker_WATCHDOG_BLOCK",
+                "WRONG_STATE": "#/$defs/Blocker_WRONG_STATE"
+              },
+              "propertyName": "reason"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/$defs/Blocker_PRESENTATION_NOT_READY"
+              },
+              {
+                "$ref": "#/$defs/Blocker_PRESENTATION_TEXT_HELD"
+              },
+              {
+                "$ref": "#/$defs/Blocker_SENTENCE_LANGUAGE_NOT_PENDING"
+              },
+              {
+                "$ref": "#/$defs/Blocker_EDIT_TEXT_WRONG_SCRIPT"
+              },
+              {
+                "$ref": "#/$defs/Blocker_MASTER_EDIT_REQUIRED"
+              },
+              {
+                "$ref": "#/$defs/Blocker_STALE_MASTER_REVISION"
+              },
+              {
+                "$ref": "#/$defs/Blocker_WRONG_STATE"
+              },
+              {
+                "$ref": "#/$defs/Blocker_ALREADY_APPROVED"
+              },
+              {
+                "$ref": "#/$defs/Blocker_PLAN_REJECTED"
+              },
+              {
+                "$ref": "#/$defs/Blocker_NO_GENERATED_PLAN"
+              },
+              {
+                "$ref": "#/$defs/Blocker_EPISODE_NOT_CURRENT"
+              },
+              {
+                "$ref": "#/$defs/Blocker_REVIEWED_REVISION_REQUIRED"
+              },
+              {
+                "$ref": "#/$defs/Blocker_STALE_REVISION"
+              },
+              {
+                "$ref": "#/$defs/Blocker_APPROVAL_CLAIM_REFUSED"
+              },
+              {
+                "$ref": "#/$defs/Blocker_APPROVAL_CLAIM_LOST"
+              },
+              {
+                "$ref": "#/$defs/Blocker_PLAN_INCOMPLETE"
+              },
+              {
+                "$ref": "#/$defs/Blocker_DRAFT_HAS_NO_PLAN"
+              },
+              {
+                "$ref": "#/$defs/Blocker_NO_EXERCISE"
+              },
+              {
+                "$ref": "#/$defs/Blocker_REQUIRED_SECTION_BLANK"
+              },
+              {
+                "$ref": "#/$defs/Blocker_TIMELINE_UNCONFIRMED"
+              },
+              {
+                "$ref": "#/$defs/Blocker_EXERCISE_DRAFT_UNCONFIRMED"
+              },
+              {
+                "$ref": "#/$defs/Blocker_DISCLOSURE_UNCONFIRMED"
+              },
+              {
+                "$ref": "#/$defs/Blocker_SOURCE_PREPARATION_UNREVIEWED"
+              },
+              {
+                "$ref": "#/$defs/Blocker_SELF_CHECK_UNREVIEWED"
+              },
+              {
+                "$ref": "#/$defs/Blocker_ACUTE_REVIEW_UNDECIDED"
+              },
+              {
+                "$ref": "#/$defs/Blocker_WATCHDOG_BLOCK"
+              },
+              {
+                "$ref": "#/$defs/Blocker_FINDING_DISPOSITION_MISSING"
+              },
+              {
+                "$ref": "#/$defs/Blocker_FINDING_STOPPED"
+              },
+              {
+                "$ref": "#/$defs/Blocker_FINDING_DISPOSITION_UNKNOWN_FINDING"
+              },
+              {
+                "$ref": "#/$defs/Blocker_FINDING_DISPOSITION_DUPLICATE"
+              },
+              {
+                "$ref": "#/$defs/Blocker_FINDING_DISPOSITION_INVALID"
+              },
+              {
+                "$ref": "#/$defs/Blocker_FINDING_DISPOSITION_INVALIDATED"
+              },
+              {
+                "$ref": "#/$defs/Blocker_EDIT_SCHEMA_INVALID"
+              },
+              {
+                "$ref": "#/$defs/Blocker_DOCTOR_PLAN_INCOMPLETE"
+              },
+              {
+                "$ref": "#/$defs/Blocker_DOSE_TIME_INVALID"
+              },
+              {
+                "$ref": "#/$defs/Blocker_MEDICATION_TIMING_UNCONFIRMED"
+              },
+              {
+                "$ref": "#/$defs/Blocker_MEDICATION_TIMING_CONTRADICTORY"
+              },
+              {
+                "$ref": "#/$defs/Blocker_VIDEO_NOT_CONFIRMED"
+              },
+              {
+                "$ref": "#/$defs/Blocker_ACUTE_REVIEW_NOT_REQUIRED"
+              },
+              {
+                "$ref": "#/$defs/Blocker_ACUTE_DECISION_INVALID"
+              },
+              {
+                "$ref": "#/$defs/Blocker_ACUTE_NOTE_REQUIRED"
+              },
+              {
+                "$ref": "#/$defs/Blocker_REGISTRY_SELECTION_UNAVAILABLE"
+              },
+              {
+                "$ref": "#/$defs/Blocker_REGISTRY_EXERCISE_NOT_AVAILABLE"
+              },
+              {
+                "$ref": "#/$defs/Blocker_SELECTION_POSITION_MISSING"
+              },
+              {
+                "$ref": "#/$defs/Blocker_SELECTION_POSITION_INVALID"
+              },
+              {
+                "$ref": "#/$defs/Blocker_REGISTRY_SELECTION_UNBINDABLE"
+              },
+              {
+                "$ref": "#/$defs/Blocker_REGISTRY_SELECTION_INVALID_DRAFT"
+              },
+              {
+                "$ref": "#/$defs/Blocker_MEDIA_REVIEW_CHANGED"
+              },
+              {
+                "$ref": "#/$defs/Blocker_PATIENT_MISMATCH"
+              },
+              {
+                "$ref": "#/$defs/Blocker_ACTIVATION_DECISION_CONFLICT"
+              },
+              {
+                "$ref": "#/$defs/Blocker_ACTIVATION_RECEIPT_MISMATCH"
+              },
+              {
+                "$ref": "#/$defs/Blocker_ACTIVATION_INCOMPLETE"
+              },
+              {
+                "$ref": "#/$defs/Blocker_CRITICAL_ACK_REQUIRED"
+              }
+            ]
+          },
+          "title": "Blockers",
+          "type": "array"
+        },
+        "ready_for_decision": {
+          "title": "Ready For Decision",
+          "type": "boolean"
+        },
+        "revision": {
+          "title": "Revision",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "approvable",
+        "ready_for_decision",
+        "revision",
+        "blockers"
+      ],
+      "title": "Readiness",
+      "type": "object"
+    },
+    "RevisionDetails": {
+      "additionalProperties": false,
+      "properties": {
+        "current_revision": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Current Revision"
+        },
+        "reviewed_revision": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reviewed Revision"
+        }
+      },
+      "title": "RevisionDetails",
+      "type": "object"
+    },
+    "StatusDetails": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Status"
+        }
+      },
+      "title": "StatusDetails",
+      "type": "object"
+    },
+    "ValidationDetails": {
+      "additionalProperties": false,
+      "description": "The first schema error as machine values (approval_use_case._validation_details).",
+      "properties": {
+        "loc": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Loc",
+          "type": "array"
+        },
+        "type": {
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "loc",
+        "type"
+      ],
+      "title": "ValidationDetails",
+      "type": "object"
+    },
+    "VerdictDetails": {
+      "additionalProperties": false,
+      "properties": {
+        "verdict": {
+          "title": "Verdict",
+          "type": "string"
+        }
+      },
+      "required": [
+        "verdict"
+      ],
+      "title": "VerdictDetails",
+      "type": "object"
+    },
+    "ViolationsDetails": {
+      "additionalProperties": false,
+      "properties": {
+        "violations": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Violations",
+          "type": "array"
+        }
+      },
+      "required": [
+        "violations"
+      ],
+      "title": "ViolationsDetails",
+      "type": "object"
+    },
+    "WatchdogState": {
+      "description": "The post-job watchdog's durable verdict on this job's persisted records\n(its `watchdog_audit` event): deterministic checks, no provider call. A\nBLOCK release is the WATCHDOG_BLOCK approval refusal.",
+      "properties": {
+        "attention": {
+          "default": 0,
+          "title": "Attention",
+          "type": "integer"
+        },
+        "audited_at": {
+          "title": "Audited At",
+          "type": "string"
+        },
+        "blocking": {
+          "title": "Blocking",
+          "type": "integer"
+        },
+        "contract_version": {
+          "title": "Contract Version",
+          "type": "string"
+        },
+        "engine_commit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Engine Commit"
+        },
+        "gaps": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Gaps",
+          "type": "array"
+        },
+        "image_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Image Id"
+        },
+        "issue_keys": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Issue Keys",
+          "type": "array"
+        },
+        "release": {
+          "enum": [
+            "BLOCK",
+            "CLEAR"
+          ],
+          "title": "Release",
+          "type": "string"
+        },
+        "revision": {
+          "default": 0,
+          "title": "Revision",
+          "type": "integer"
+        },
+        "source": {
+          "default": "worker",
+          "title": "Source",
+          "type": "string"
+        },
+        "summary_written": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Summary Written"
+        },
+        "verdicts": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/WatchdogVerdict"
+          },
+          "title": "Verdicts",
+          "type": "array"
+        }
+      },
+      "required": [
+        "contract_version",
+        "audited_at",
+        "release",
+        "blocking"
+      ],
+      "title": "WatchdogState",
+      "type": "object"
+    },
+    "WatchdogVerdict": {
+      "description": "One invariant the post-job watchdog found violated (application/watchdog.py).",
+      "properties": {
+        "check": {
+          "title": "Check",
+          "type": "string"
+        },
+        "detail": {
+          "default": "",
+          "title": "Detail",
+          "type": "string"
+        },
+        "evidence": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "first_bad_state": {
+          "default": "",
+          "title": "First Bad State",
+          "type": "string"
+        },
+        "hypothesis": {
+          "default": "",
+          "title": "Hypothesis",
+          "type": "string"
+        },
+        "issue_key": {
+          "title": "Issue Key",
+          "type": "string"
+        },
+        "owner": {
+          "default": "",
+          "title": "Owner",
+          "type": "string"
+        },
+        "severity": {
+          "enum": [
+            "BLOCK",
+            "ATTENTION",
+            "INFO"
+          ],
+          "title": "Severity",
+          "type": "string"
+        }
+      },
+      "required": [
+        "check",
+        "severity",
+        "issue_key"
+      ],
+      "title": "WatchdogVerdict",
+      "type": "object"
+    }
+  },
+  "$id": "plan-review.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "example": {
+    "completed_at": "2026-05-05T12:00:42+00:00",
+    "created_at": "2026-05-05T12:00:00+00:00",
+    "error_code": null,
+    "error_message": null,
+    "job_id": "1eff40b9fc644b64b3709c125ebc44ab",
+    "progress_step": "done",
+    "result": {
+      "phases": [],
+      "plan_metadata": {
+        "diagnosis_short": "Post-TKR rehab"
+      }
+    },
+    "started_at": "2026-05-05T12:00:01+00:00",
+    "status": "succeeded"
+  },
+  "properties": {
+    "attempt_count": {
+      "default": 0,
+      "title": "Attempt Count",
+      "type": "integer"
+    },
+    "clinical_stages": {
+      "items": {
+        "type": "object"
+      },
+      "title": "Clinical Stages",
+      "type": "array"
+    },
+    "completed_at": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Completed At"
+    },
+    "condition": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/JobPollCondition"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "configuration_hold": {
+      "anyOf": [
+        {
+          "const": "clinical_policy_approval_required",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Configuration Hold"
+    },
+    "cost_is_partial": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Cost Is Partial"
+    },
+    "created_at": {
+      "title": "Created At",
+      "type": "string"
+    },
+    "draft_glance": {
+      "anyOf": [
+        {
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Draft Glance"
+    },
+    "edit_count": {
+      "default": 0,
+      "title": "Edit Count",
+      "type": "integer"
+    },
+    "episode_status": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Episode Status"
+    },
+    "error_code": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Error Code"
+    },
+    "error_detail": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Error Detail"
+    },
+    "error_message": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Error Message"
+    },
+    "escalation_level": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Escalation Level"
+    },
+    "escalation_reasons": {
+      "items": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/EscalationReason"
+          },
+          {
+            "type": "string"
+          }
+        ]
+      },
+      "title": "Escalation Reasons",
+      "type": "array"
+    },
+    "failure_class": {
+      "anyOf": [
+        {
+          "enum": [
+            "transient",
+            "validation",
+            "clinical",
+            "data"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Failure Class"
+    },
+    "generation_completion": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/GenerationCompletion"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "generation_deadline_at": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Generation Deadline At"
+    },
+    "generation_strategy": {
+      "default": "three_stage",
+      "enum": [
+        "three_stage",
+        "single_llm"
+      ],
+      "title": "Generation Strategy",
+      "type": "string"
+    },
+    "has_original_result": {
+      "default": false,
+      "title": "Has Original Result",
+      "type": "boolean"
+    },
+    "heartbeat_age_seconds": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Heartbeat Age Seconds"
+    },
+    "is_actionable": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Is Actionable"
+    },
+    "job_id": {
+      "title": "Job Id",
+      "type": "string"
+    },
+    "liveness": {
+      "default": "unknown",
+      "enum": [
+        "live",
+        "stuck",
+        "terminal",
+        "unknown"
+      ],
+      "title": "Liveness",
+      "type": "string"
+    },
+    "outcome": {
+      "anyOf": [
+        {
+          "enum": [
+            "completed_four_language",
+            "draft_incomplete",
+            "stopped_technical"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Outcome"
+    },
+    "outcome_kind": {
+      "anyOf": [
+        {
+          "enum": [
+            "clinical",
+            "technical"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Outcome Kind"
+    },
+    "output_language": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Output Language"
+    },
+    "patient_id": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Patient Id"
+    },
+    "phases": {
+      "anyOf": [
+        {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Phases"
+    },
+    "plan_id": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Plan Id"
+    },
+    "poll_after_ms": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Poll After Ms"
+    },
+    "progress_step": {
+      "title": "Progress Step",
+      "type": "string"
+    },
+    "provider_selection": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ProviderSelectionState"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "result": {
+      "anyOf": [
+        {
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Result"
+    },
+    "retryable": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Retryable"
+    },
+    "review": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PlanReview"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "self_check": {
+      "anyOf": [
+        {
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Self Check"
+    },
+    "self_report": {
+      "anyOf": [
+        {
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Self Report"
+    },
+    "server_time": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Server Time"
+    },
+    "stage_timeline": {
+      "items": {
+        "type": "object"
+      },
+      "title": "Stage Timeline",
+      "type": "array"
+    },
+    "stage_usage": {
+      "anyOf": [
+        {
+          "additionalProperties": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "type": "object"
+          },
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Stage Usage"
+    },
+    "started_at": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Started At"
+    },
+    "status": {
+      "enum": [
+        "queued",
+        "running",
+        "succeeded",
+        "failed",
+        "cancelled",
+        "approving",
+        "approved",
+        "rejected",
+        "needs_clinician_input"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "timing": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/GenerationTiming"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "unknown_usage_calls": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Unknown Usage Calls"
+    },
+    "verdict": {
+      "anyOf": [
+        {
+          "enum": [
+            "proceed",
+            "caution",
+            "insufficient_information",
+            "contraindicated",
+            "evidence_unavailable",
+            "technical_interruption"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Verdict"
+    },
+    "wait": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/JobWaitState"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "watchdog": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/WatchdogState"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "worker_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Worker Id"
+    }
+  },
+  "required": [
+    "job_id",
+    "status",
+    "progress_step",
+    "created_at"
+  ],
+  "title": "JobStatusResponse",
+  "type": "object"
+}

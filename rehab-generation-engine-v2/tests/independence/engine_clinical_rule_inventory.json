@@ -1,0 +1,53 @@
+{
+ "_comment": "Classified inventory of the clinical-rule classes still present in the engine runtime. It may only shrink: a new (file, symbol, class), a higher count, or a stale entry fails the guard. Built 2026-10-08 by a Claude Opus 5.5 subagent (host-rule-guard); line numbers are the measurement at inventory time, identity is (file, symbol, class).",
+ "entries": [
+  {
+   "file": "app/features/plan_generation/infrastructure/fixture_provider.py",
+   "symbol": "_author_answer",
+   "class": "dose-default",
+   "count": 2,
+   "lines": [
+    361
+   ],
+   "reachability": "fixture-mode",
+   "evidence": "LLM_FIXTURE_MODE deterministic author answer; preview generation uses real providers (ledger).",
+   "owner_decision": "fixture data, not a prescription path; owner decision whether fixture dose literals stay",
+   "sample": "reps = 10"
+  },
+  {
+   "file": "app/services/rehab/pubmed_service.py",
+   "symbol": "check_evidence_decay",
+   "class": "numeric-threshold",
+   "count": 8,
+   "lines": [
+    520,
+    523,
+    526,
+    529,
+    532,
+    535,
+    538,
+    541
+   ],
+   "reachability": "library",
+   "evidence": "Called at pubmed_service.py:889; module imported by evidence_retriever, cached_evidence_store, service_hub (HERMETIC static scan); call path source-located, not executed.",
+   "owner_decision": "evidence-age decay cut-offs; owner decision",
+   "sample": "'age' compared with [10]"
+  },
+  {
+   "file": "app/services/rehab/types.py",
+   "symbol": "Exercise",
+   "class": "dose-default",
+   "count": 3,
+   "lines": [
+    68,
+    69,
+    71
+   ],
+   "reachability": "library",
+   "evidence": "Dataclass defaults; module imported via app.services.__init__ (loaded at startup, LIVE); which constructor call omits the dose is source-located, not executed.",
+   "owner_decision": "default dose 3x10, rest 60 s; owner decision pending: remove, or source it from patient-specific evidence (docs/UNIVERSAL-EVIDENCE-GENERATION.md)",
+   "sample": "default_reps = 10"
+  }
+ ]
+}

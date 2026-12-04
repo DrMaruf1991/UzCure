@@ -1,0 +1,119 @@
+# One MyRehab environment (prod or staging) on the Hetzner host.
+#
+#   docker compose --env-file /srv/myrehab/env/<env>/stack.env -f app.yml up -d
+#
+# stack.env sets MYREHAB_ENV, the two image tags and the worker counts. Secrets
+# live in app.env / mobile.env / db.env beside it (root-only, 0600) and never in
+# this repository. Nothing here publishes a port on the host: the edge nginx
+# reaches api and mobile over the shared `myrehab-edge` network, and Postgres and
+# Redis are reachable only from their own environment's network.
+name: myrehab-${MYREHAB_ENV:?}
+
+# The api's stop budget: above start.sh's gunicorn graceful timeout (530 s), so the drain
+# of in-flight plan generations completes before Docker sends SIGKILL (register RC-1,
+# RC-027). One node, used twice below: as the api's stop_grace_period and declared to the
+# container as MYREHAB_CONTAINER_STOP_GRACE, which start.sh checks before serving (the
+# container cannot observe its own stop timeout).
+x-api-stop-grace: &api_stop_grace 540s  # 530 s graceful + 10 s margin (480 s longest guardrail, audit FIX #1)
+
+x-app-defaults: &app
+  restart: unless-stopped
+  stop_grace_period: 40s
+  networks:
+    internal: {}
+  depends_on:
+    postgres:
+      condition: service_healthy
+  healthcheck:
+    test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/live', timeout=5)"]
+    interval: 30s
+    timeout: 10s
+    retries: 3
+    start_period: 180s
+
+services:
+  postgres:
+    image: myrehab-postgres:16-pgbackrest
+    build: ../postgres
+    restart: unless-stopped
+    shm_size: 1g
+    stop_grace_period: 90s
+    env_file: /srv/myrehab/env/${MYREHAB_ENV}/db.env
+    command: ["postgres", "-c", "config_file=/etc/postgresql/postgresql.conf"]
+    volumes:
+      - /srv/myrehab/data/${MYREHAB_ENV}/postgres:/var/lib/postgresql/data
+      - /srv/myrehab/backups/${MYREHAB_ENV}/pgbackrest:/var/lib/pgbackrest
+      - /srv/myrehab/infra/postgres/${MYREHAB_ENV}.conf:/etc/postgresql/postgresql.conf:ro
+      - /srv/myrehab/env/${MYREHAB_ENV}/pgbackrest.conf:/etc/pgbackrest/pgbackrest.conf:ro
+      - /srv/myrehab/env/${MYREHAB_ENV}/pg-tls:/etc/postgresql/tls:ro
+    networks:
+      internal: {}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+
+  redis:
+    image: redis:7.4-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory", "1gb", "--maxmemory-policy", "allkeys-lru"]
+    volumes:
+      - /srv/myrehab/data/${MYREHAB_ENV}/redis:/data
+    networks:
+      internal: {}
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+
+  # The full service: migrations and seeds at boot, the scheduler, the SMS worker.
+  api:
+    # x-api-stop-grace: the default 40 s cut running provider calls.
+    stop_grace_period: *api_stop_grace
+    <<: *app
+    image: ${API_IMAGE:?}
+    env_file: /srv/myrehab/env/${MYREHAB_ENV}/app.env
+    environment:
+      SERVICE_ROLE: full
+      MYREHAB_CONTAINER_STOP_GRACE: *api_stop_grace
+      WEB_CONCURRENCY: ${API_WORKERS:-4}
+      # Without an explicit identity every worker counts as an instance; one stable
+      # name per container makes the pool budget's live-instance check exact.
+      UZCURE_INSTANCE_ID: ${MYREHAB_ENV}-api
+    volumes:
+      - /srv/myrehab/data/${MYREHAB_ENV}/uploads:/app/uploads
+      - /srv/myrehab/data/${MYREHAB_ENV}/engineering-spend:/var/lib/myrehab/engineering-spend
+    networks:
+      internal: {}
+      edge:
+        aliases: ["${MYREHAB_ENV}-api"]
+
+  # The mobile API: no migrations, no scheduler, no SMS provider (start-mobile.sh
+  # refuses to boot otherwise); it waits for the api to have migrated the schema.
+  mobile:
+    <<: *app
+    image: ${MOBILE_IMAGE:?}
+    env_file: /srv/myrehab/env/${MYREHAB_ENV}/mobile.env
+    environment:
+      SERVICE_ROLE: mobile_api
+      WEB_CONCURRENCY: ${MOBILE_WORKERS:-4}
+      UZCURE_INSTANCE_ID: ${MYREHAB_ENV}-mobile
+      SCHEDULER_ENABLED: "false"
+      SMS_ENABLED: "false"
+    depends_on:
+      api:
+        condition: service_healthy
+    volumes:
+      - /srv/myrehab/data/${MYREHAB_ENV}/uploads:/app/uploads
+    networks:
+      internal: {}
+      edge:
+        aliases: ["${MYREHAB_ENV}-mobile"]
+
+networks:
+  internal: {}
+  edge:
+    external: true
+    name: myrehab-edge

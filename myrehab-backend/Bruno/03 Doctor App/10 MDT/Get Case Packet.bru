@@ -1,0 +1,43 @@
+meta {
+  name: Get Case Packet
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/api/mdt/sessions/{{sessionId}}/case-packet
+  body: none
+  auth: bearer
+}
+
+params:path {
+  session_id: {{sessionId}}
+}
+
+auth:bearer {
+  token: {{doctorAccessToken}}
+}
+
+docs {
+  # Get Case Packet
+
+  `GET /api/mdt/sessions/{session_id}/case-packet`
+
+  | | |
+  |---|---|
+  | App | `doctor` |
+  | Role required | `doctor` |
+  | Auth | Bearer `{{doctorAccessToken}}` |
+  | Route group | `doctor_read` |
+  | Rollout | `shadow` - reviewed and mounted; the client may build against it. |
+
+  **Retry (safe_client_retry).** Safe to retry on timeout or 5xx with exponential backoff. Nothing changes server-side.
+
+  ## Responses
+  - `200` Successful Response
+  - `422` Validation Error
+
+  ## Variables
+  - `{{sessionId}}` - filled in by `GET /api/teleconsult/my/sessions`
+
+}

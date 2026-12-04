@@ -1,0 +1,118 @@
+--- a/app/api/endpoints/auth.py
++++ b/app/api/endpoints/auth.py
+@@ -206,7 +206,29 @@
+     return "+998" + cleaned[-9:]
+ 
+ 
++def _scope_to_clinic(db: Session, user: User, clinic: Clinic) -> None:
++    """Scope this transaction to the clinic the session is being opened for.
++
++    Sign-in, registration and refresh read the user's enrolment, caregiver link and
++    nurse visits before get_current_clinic_id has run, so app.clinic_id is unset.
++    patients and caregiver_links carry the restrictive api_requires_tenant_context
++    policy (v1145), which hides every row from the API role until a clinic is set:
++    every patient, nurse and caregiver was refused with "Workspace access is
++    unavailable" while doctors (doctor_clinic_memberships has no policy) passed.
++    Same identity get_current_clinic_id applies (tenant.py), applied to the open
++    transaction. Platform admins are granted without a lookup and stay unscoped.
++    """
++    if user.role == "admin":
++        return
++    from app.db.rls_session import apply_rls_context_to_transaction, set_current_clinic, set_current_user
++
++    set_current_clinic(clinic.id)
++    set_current_user(user.id)
++    apply_rls_context_to_transaction(db)
++
++
+ def _build_auth_context(db: Session, user: User, clinic: Clinic) -> dict:
++    _scope_to_clinic(db, user, clinic)
+     return build_user_clinic_access_context(
+         db=db,
+         user=user,
+@@ -220,21 +242,27 @@
+         return requested_clinic
+ 
+     if user.role == "patient":
++        _scope_to_clinic(db, user, requested_clinic)
+         if get_active_patient_enrollment(db, user.id, requested_clinic.id):
+             return requested_clinic
+ 
+-        enrollment = (
+-            db.query(Patient)
+-            .filter(Patient.user_id == user.id, Patient.enrollment_status == "active")
+-            .order_by(Patient.enrolled_at.desc(), Patient.id.desc())
+-            .first()
+-        )
+-        if not enrollment:
++        # The patient's own enrolment in another clinic: read outside tenant scope
++        # (the sanctioned read-only session), filtered to this user only.
++        from app.db.cross_clinic_read import trusted_patient_read
++
++        with trusted_patient_read(audit_context="login_enrollment_fallback") as read:
++            enrollment_clinic_id = (
++                read.query(Patient.clinic_id)
++                .filter(Patient.user_id == user.id, Patient.enrollment_status == "active")
++                .order_by(Patient.enrolled_at.desc(), Patient.id.desc())
++                .scalar()
++            )
++        if enrollment_clinic_id is None:
+             return requested_clinic
+ 
+         fallback = (
+             db.query(Clinic)
+-            .filter(Clinic.id == enrollment.clinic_id, Clinic.is_active.is_(True))
++            .filter(Clinic.id == enrollment_clinic_id, Clinic.is_active.is_(True))
+             .first()
+         )
+         return fallback or requested_clinic
+--- /dev/null
++++ b/tests/unit/test_sign_in_scopes_access_lookups_to_the_clinic.py
+@@ -0,0 +1,47 @@
++"""Sign-in reads the user's enrolment, caregiver link and nurse visits before
++get_current_clinic_id runs. patients and caregiver_links carry the restrictive
++api_requires_tenant_context policy (v1145), which hides every row from the API role
++until app.clinic_id is set, so without a clinic scope every patient, nurse and
++caregiver was refused ("Workspace access is unavailable", or a session with no
++clinic) while doctors passed. Measured on a copy of staging 2026-10-06: before,
++nurse/patient/caregiver 503 and current_clinic_id None; after, 200 and clinic 1.
++
++These tests hold the order: the clinic (and user) are applied to the open
++transaction before any access lookup, for every role except the platform admin."""
++from types import SimpleNamespace
++
++import pytest
++
++from app.api.endpoints import auth
++from app.db import rls_session
++
++
++@pytest.fixture
++def recorder(monkeypatch):
++    events = []
++    monkeypatch.setattr(rls_session, "apply_rls_context_to_transaction",
++                        lambda db: events.append(("scope", rls_session.get_current_clinic())))
++    monkeypatch.setattr(auth, "build_user_clinic_access_context",
++                        lambda **kw: events.append(("lookup", kw["clinic"].id)) or {"has_access": True})
++    monkeypatch.setattr(auth, "get_active_patient_enrollment",
++                        lambda db, user_id, clinic_id: events.append(("enrolment", clinic_id)) or object())
++    token = rls_session.set_current_clinic(None)
++    yield events
++    rls_session.reset_current_clinic(token)
++
++
++@pytest.mark.parametrize("role", ["patient", "nurse", "caregiver", "doctor", "clinic_admin", "gp"])
++def test_the_access_lookup_runs_inside_the_clinic_scope(recorder, role):
++    auth._build_auth_context(object(), SimpleNamespace(id=4, role=role), SimpleNamespace(id=7))
++    assert recorder == [("scope", 7), ("lookup", 7)]
++
++
++def test_the_patient_enrolment_lookup_runs_inside_the_requested_clinic(recorder):
++    clinic = SimpleNamespace(id=3)
++    assert auth._resolve_login_clinic(object(), SimpleNamespace(id=4, role="patient"), clinic) is clinic
++    assert recorder == [("scope", 3), ("enrolment", 3)]
++
++
++def test_the_platform_admin_is_granted_without_a_clinic_scope(recorder):
++    auth._build_auth_context(object(), SimpleNamespace(id=7, role="admin"), SimpleNamespace(id=1))
++    assert recorder == [("lookup", 1)]

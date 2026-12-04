@@ -1,0 +1,768 @@
+{
+  "schema_version": 1,
+  "evidence_catalog": {
+    "yoga": "https://www.macmillan.org.uk/cancer-information-and-support/treatment/coping-with-treatment/complementary-therapies/mind-body-therapies",
+    "niv": "https://pubmed.ncbi.nlm.nih.gov/30242790/",
+    "niv_setup": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8074437/",
+    "cf_clearance": "https://www.cff.org/medical-professionals/cf-airway-clearance-therapies-clinical-care-guidelines",
+    "cf_exercise": "https://www.cff.org/managing-cf/creating-fitness-plan-works-you",
+    "percussion": "https://www.cff.org/managing-cf/chest-physical-therapy",
+    "vest": "https://www.choa.org/-/media/Files/Childrens/teaching-sheets/high-frequency-chest-wall-oscillation---cf-patients-2.pdf",
+    "wbv": "https://www.tandfonline.com/doi/full/10.3109/15412555.2015.1008693",
+    "sld": "https://www.gatesheadhealth.nhs.uk/resources/simple-lymphatic-drainage/",
+    "prehab": "https://www.gloshospitals.nhs.uk/our-services/services-we-offer/prehabilitation/",
+    "prehab_breath": "https://www.cuh.nhs.uk/our-services/fit-4-surgery/breathing-exercises-and-physiotherapy/",
+    "prehab_walk": "https://www.cuh.nhs.uk/patient-information/walking-exercises-to-do-pre-and-post-operation/",
+    "prehab_joint": "https://www.rnoh.nhs.uk/patients-and-visitors/patient-information-guides/patients-guide-hip-and-knee-joint-replacement-surgery",
+    "prehab_spine": "https://www.rnoh.nhs.uk/patients-and-visitors/patient-information-guides/low-back-fusion-surgery",
+    "prehab_lung": "https://www.ouh.nhs.uk/media/qvzd1bwu/95612surgery.pdf",
+    "prehab_cancer": "https://www.ouh.nhs.uk/patient-guide/leaflets/files/83076Pprehabilitation.pdf",
+    "kidney_work": "https://www.nhsbt.nhs.uk/organ-transplantation/kidney/living-with-a-kidney-transplant/getting-back-to-activities/",
+    "fluid": "https://kidneycareuk.org/get-support/healthy-diet-support/patient-info-managing-your-fluid-levels/",
+    "heat": "https://kidneycareuk.org/kidney-disease-information/living-with-kidney-disease/stay-safe-in-heat-and-sun/",
+    "falls": "https://www.nhs.uk/conditions/falls/",
+    "renal_falls": "https://www.hra.nhs.uk/planning-and-improving-research/application-summaries/research-summaries/risk-of-falling-in-haemodialysis/",
+    "kidney_home": "https://www.nhsbt.nhs.uk/organ-transplantation/kidney/at-the-transplant-centre/taking-care-of-yourself-at-home/",
+    "kidney_health": "https://www.nhsbt.nhs.uk/organ-transplantation/kidney/living-with-a-kidney-transplant/staying-healthy-after-a-kidney-transplant/",
+    "renal_chair": "https://www.ouh.nhs.uk/patient-guide/leaflets/files/85296exercises.pdf",
+    "renal_fit": "https://www.kidney.org/sites/default/files/11-10_0502_2312_patbro_keepingfit_t1_final.pdf",
+    "renal_active": "https://kidneycareuk.org/kidney-disease-information/living-with-kidney-disease/patient-info-exercise-and-being-active/",
+    "dialysis_trial": "https://www.hra.nhs.uk/planning-and-improving-research/application-summaries/research-summaries/intra-dialytic-exercise-in-renal-failure/",
+    "pd": "https://www.ouh.nhs.uk/media/yemkprr3/104185pd.pdf",
+    "dialysis_safety": "https://www.nhs.uk/tests-and-treatments/dialysis/complications/",
+    "access": "https://www.cuh.nhs.uk/patient-information/arterio-venous-fistula-avf-as-an-access-for-haemodialysis/",
+    "hypo": "https://www.nhs.uk/conditions/low-blood-sugar-hypoglycaemia/",
+    "hypo_dose": "https://www.esht.nhs.uk/leaflet/self-treatment-of-hypoglycaemia-low-blood-sugarglucose/",
+    "bp": "https://www.enherts-tr.nhs.uk/wp-content/uploads/2020/07/Home-blood-pressure-monitoring-v1-07.2020-web.pdf",
+    "goals": "https://www.nhs.uk/conditions/overweight-and-obesity/",
+    "meals": "https://www.nhs.uk/better-health/lose-weight/healthy-eating-when-trying-to-lose-weight/",
+    "diabetes": "https://www.diabetes.org.uk/living-with-diabetes/exercise",
+    "glucose": "https://diabetes.org/health-wellness/fitness/blood-glucose-and-exercise",
+    "feet": "https://www.diabetes.org.uk/about-diabetes/looking-after-diabetes/complications/feet/taking-care-of-your-feet",
+    "offload": "https://www.england.nhs.uk/north/wp-content/uploads/sites/5/2018/12/Looking-after-your-Diabetic-Foot-Ulcer.pdf",
+    "chair": "https://www.gloshospitals.nhs.uk/your-visit/patient-information-leaflets/simple-exercises-encourage-weight-loss/",
+    "bariatric": "https://www.hey.nhs.uk/wp/wp-content/uploads/2020/09/HEY1117-2020-Bariatric-Surgery-Sep-20.pdf",
+    "bariatric_post": "https://www.southtees.nhs.uk/resources/bariatric-surgery-discharge-advice/",
+    "breaks": "https://www.nhs.uk/live-well/exercise/why-sitting-too-much-is-bad-for-us/",
+    "smell": "https://www.uhb.nhs.uk/media/n3inmptn/smell-and-taste-disorders_ent_pi.pdf",
+    "taste": "https://rightdecisions.scot.nhs.uk/media/rngpbc4e/nss_lcn_long-covid-workbook-nov-2023.pdf",
+    "cough": "https://www.cuh.nhs.uk/patient-information/cough-suppression/",
+    "covid_work": "https://www.uclh.nhs.uk/patients-and-visitors/patient-information-pages/return-work-and-finance",
+    "longcovid": "https://www.leedsth.nhs.uk/patients/resources/long-covid-rehabilitation-booklet/",
+    "autonomic": "https://www.uclh.nhs.uk/patients-and-visitors/patient-information-pages/autonomic-symptoms-post-covid-service",
+    "cognition": "https://www.cuh.nhs.uk/patient-information/recovering-from-an-acquired-brain-injury-abi/",
+    "transplant_home": "https://www.nhsbt.nhs.uk/organ-transplantation/heart/at-the-transplant-centre/taking-care-of-yourself-at-home/",
+    "transplant_exercise": "https://nhsbtdbe.blob.core.windows.net/umbraco-assets-corp/33602/post-discharge-exercise-programme.pdf",
+    "transplant_health": "https://www.nhsbt.nhs.uk/organ-transplantation/heart/living-with-a-heart-transplant/staying-healthy-after-a-heart-transplant/",
+    "diet": "https://www.bhf.org.uk/informationsupport/heart-matters-magazine/nutrition/mediterranean-diet",
+    "pulm": "https://www.nhs.uk/conditions/chronic-obstructive-pulmonary-disease-copd/treatment/",
+    "pep": "https://www.merseycare.nhs.uk/patient-leaflets/positive-expiratory-pressure-pep-mask-guide",
+    "stem": "https://www.stgeorges.nhs.uk/wp-content/uploads/2023/08/HAE_FSCT.pdf",
+    "cachexia": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8233663/",
+    "fibrosis": "https://www.christie.nhs.uk/media/0utdorwd/985-ex-for-ptx-having-radiotherapy-to-shoulder-and-chest-wall-phy-feb-2020.pdf",
+    "thoracic": "https://www.uclh.nhs.uk/patients-and-visitors/patient-information-pages/thoracic-surgery-enhanced-recovery-patient-diary",
+    "abdominal": "https://www.kingstonandrichmond.nhs.uk/patients-and-families/patient-leaflets/physiotherapy-advice-abdominal-surgery",
+    "handling": "https://www.hse.gov.uk/msd/manual-handling/good-handling-technique.htm",
+    "palliative": "https://www.sth.nhs.uk/clientfiles/File/Therapy%20in%20palliative%20care.pdf",
+    "pretransplant": "https://www.nhsbt.nhs.uk/organ-transplantation/heart/receiving-a-heart/looking-after-yourself-before-a-heart-transplant/",
+    "cancer_safe": "https://www.macmillan.org.uk/cancer-information-and-support/treatment/preparing-for-treatment/physical-activity-and-cancer/exercising-safely",
+    "cancer_exercise": "https://www.cuh.nhs.uk/our-services/cancer-services/safe-exercising-during-cancer-treatment/",
+    "fatigue": "https://www.gloshospitals.nhs.uk/your-visit/patient-information-leaflets/managing-fatigue-after-brain-injury/",
+    "breast": "https://www.dbth.nhs.uk/physiotherapy-following-breast-cancer-surgery/",
+    "cording": "https://www.westhertshospitals.nhs.uk/patientinformation/documents/physiotherapy/45-1122-V1%20%20Breast%20Scar%20and%20Cording%20Management%20PIL.pdf",
+    "lymph": "https://www.southtees.nhs.uk/resources/physiotherapy-advice-following-breast-surgery/",
+    "jaw": "https://www.guysandstthomas.nhs.uk/health-information/jaw-opening-exercises-and-advice",
+    "neck": "https://patientinfolibrary.royalmarsden.nhs.uk/document/download/1382",
+    "swallow": "https://www.hey.nhs.uk/patient-leaflet/exercises-to-optimise-speech-and-swallowing-during-and-after-radiotherapy-to-the-head-and-or-neck/",
+    "pelvic": "https://www.royalberkshire.nhs.uk/media/espb1zki/cancer-and-your-pelvic-floor_mar22.pdf",
+    "prostate": "https://leaflets.ekhuft.nhs.uk/pelvic-floor-exercises-for-men-undergoing-radical-prostatectomy/html/",
+    "ph": "https://www.nhs.uk/conditions/pulmonary-hypertension/",
+    "ild": "https://www.imperial.nhs.uk/our-services/respiratory-medicine/interstitial-lung-disease",
+    "covid": "https://www.who.int/teams/health-care-readiness/post-covid-19-condition",
+    "action": "https://www.rightdecisions.scot.nhs.uk/managing-my-copd/symptom-self-management/signs-of-a-flare-up-of-copd-and-what-to-do/",
+    "incentive": "https://www.cuh.nhs.uk/patient-information/incentive-spirometer/",
+    "drainage": "https://www.uhd.nhs.uk/uploads/about/docs/our_publications/patient_information_leaflets/Respiratory_therapy/Postural_Drainage.pdf",
+    "pulm_exercise": "https://www.lhch.nhs.uk/leaflets/download/lhch-64ad25d5100656.38569594",
+    "breathing": "https://www.uclh.nhs.uk/patients-and-visitors/patient-information-pages/uclh-respiratory-outpatient-physiotherapy-breathlessness",
+    "acbt": "https://www.northerncarealliance.nhs.uk/patient-information/patient-leaflets/respiratory-active-cycle-breathing-technique",
+    "autogenic": "https://www.leedsth.nhs.uk/patients/resources/autogenic-drainage/",
+    "opep": "https://www.royalfree.nhs.uk/patients-and-visitors/patient-information-leaflets/acapella-opep-device",
+    "oxygen": "https://www.nhs.uk/tests-and-treatments/home-oxygen-treatment/",
+    "pace": "https://www.guysandstthomas.nhs.uk/health-information/coronavirus-covid-19-recovery/breathlessness-and-coughing",
+    "tele": "https://lincolnshirecommunitycardiology.nhs.uk/cardiac-rehab/cardiac-rehabilitation/core-rehabilitation-programme/physical-activity-and-exercise-training",
+    "balance": "https://www.cuh.nhs.uk/patient-information/balance-exercises-for-cardiac-rehabilitation/",
+    "recovery": "https://www.nhs.uk/conditions/coronary-heart-disease/recovery/",
+    "sex": "https://www.bhf.org.uk/informationsupport/support/practical-support/sex-and-heart-conditions",
+    "gtn": "https://www.nhs.uk/medicines/glyceryl-trinitrate-gtn/common-questions-about-glyceryl-trinitrate-gtn/",
+    "relax": "https://www.sfh-tr.nhs.uk/media/4nyjobr0/pil202407-02-hec-home-exercise.pdf",
+    "smoking": "https://www.nhs.uk/better-health/quit-smoking/staying-smoke-free/understand-your-smoking-triggers-and-cravings/",
+    "medicines": "https://sps.nhs.uk/articles/reminding-to-take-medicines-supporting-adherence/",
+    "emergency": "https://www.nhs.uk/conditions/heart-attack/",
+    "transplant": "https://royalpapworth.nhs.uk/download_file/1539/305",
+    "af": "https://www.bhf.org.uk/informationsupport/heart-matters-magazine/activity/exercise-and-atrial-fibrillation",
+    "hf": "https://www.nice.org.uk/guidance/ng106/chapter/recommendations",
+    "home": "https://www.cuh.nhs.uk/patient-information/cardiac-rehabilitation-home-exercise-guidelines/",
+    "surgery": "https://www.guysandstthomas.nhs.uk/health-information/physiotherapy-heart-surgery",
+    "ward": "https://www.guysandstthomas.nhs.uk/health-information/heart-surgery-and-what-expect/moving-ward",
+    "rehab": "https://www.uhsussex.nhs.uk/resources/cardiac-rehabilitation/",
+    "effort": "https://www.bradfordhospitals.nhs.uk/cardiac-rehab/physiotherapist/home-exercise/",
+    "imt": "https://www.southtees.nhs.uk/resources/inspiratory-muscle-training-imt-using-powerbreathe-medic/",
+    "pad": "https://www.nhs.uk/conditions/peripheral-arterial-disease-pad/treatment/",
+    "icd": "https://www.cuh.nhs.uk/patient-information/implantable-cardioverter-defibrillator-post-implant-ward-k2/",
+    "icu_standard": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13269416/",
+    "icu": "https://www.nth.nhs.uk/resources/critical-care-rehabilitation-manual-the-road-to-recovery/",
+    "icu_therapy": "https://www.chelwest.nhs.uk/your-visit/patient-leaflets/icu",
+    "icu_programme": "https://leaflets.ekhuft.nhs.uk/critical-care-unit-rehabilitation-programme/html/",
+    "icu_transfer": "https://www.newcastle-hospitals.nhs.uk/services/physiotherapy-services/surgical-critical-care-and-cardiothoracic-physiotherapy/",
+    "car": "https://www.ouh.nhs.uk/media/rhrlxo4m/107570car.pdf",
+    "community": "https://elht.nhs.uk/services/therapy-services/community-rehabilitation-promoting-independence-your-own-home",
+    "travel": "https://www.elft.nhs.uk/sites/default/files/2023-03/occupational_therapy_transition.pdf",
+    "crossing": "https://www.gov.uk/guidance/the-highway-code/rules-for-pedestrians-1-to-35",
+    "schoolbag": "https://www.nhft.nhs.uk/childrens-physio",
+    "schoolseat": "https://childrenscommunitytherapies.uhb.nhs.uk/home/occupational-therapy/physical-disabilities-team/postural-management/",
+    "school": "https://www.whittington.nhs.uk/default.asp?c=46669",
+    "schoolreturn": "https://www.leedsth.nhs.uk/patients/resources/taking-your-child-home-with-possible-concussion/",
+    "driving": "https://www.stgeorges.nhs.uk/wp-content/uploads/2024/01/TRA_DBI.pdf",
+    "vocational": "https://www.uhdb.nhs.uk/occupational-and-vocational-rehabilitation",
+    "dse": "https://www.hse.gov.uk/pubns/ck1.pdf",
+    "dse_breaks": "https://www.hse.gov.uk/pubns/indg36.pdf",
+    "work": "https://www.nhs.uk/mental-health/advice-for-life-situations-and-events/return-to-work-after-mental-health-issues/",
+    "communication": "https://asph.nhs.uk/cognitive-communication",
+    "toilet": "https://www.kingstonandrichmond.nhs.uk/patients-and-families/patient-leaflets/raised-toilet-seat",
+    "board": "https://www.gloshospitals.nhs.uk/media/documents/MH_Booklet_Moving_Patients_pdf_version.pdf",
+    "rollator": "https://www.mskcc.org/cancer-care/patient-education/video/how-to-use-rollator",
+    "bedrail": "https://www.gov.uk/guidance/bed-rails-management-and-safe-use",
+    "sock": "https://www.leedsth.nhs.uk/services/occupational-therapy/musculoskeletal/",
+    "frame": "https://www.southtees.nhs.uk/resources/how-to-use-a-walking-frame-or-wheeled-walking-frame/",
+    "afo": "https://www.guysandstthomas.nhs.uk/health-information/ankle-foot-orthosis",
+    "afo_skin": "https://www.nth.nhs.uk/resources/ankle-foot-orthosis/",
+    "knee": "https://roh.nhs.uk/services-information/therapy/using-a-range-of-motion-rom-knee-brace",
+    "spine": "https://www.worcsacute.nhs.uk/leaflets/fitting-a-spinal-brace-tlso/",
+    "wrist": "https://www.therotherhamft.nhs.uk/patients-and-visitors/patient-information/wrist-brace",
+    "compression": "https://elht.nhs.uk/services/orthotics/patient-information/compression-hosiery",
+    "stairs": "https://www.rnoh.nhs.uk/patients-and-visitors/patient-information-guides/patients-guide-hip-and-knee-joint-replacement-surgery",
+    "aids": "https://www.cntw.nhs.uk/resources/small-aids-help-you-home",
+    "sponge": "https://www.qehkl.nhs.uk/Document/Pain%20Management/resources/personal-care.pdf"
+  },
+  "records": [
+    {
+      "exercise_id": "ONCO_YOGA_007",
+      "canonical_name": "Gentle Yoga - Cancer-Adapted",
+      "source_file": "app/services/registries/oncology_registry.py",
+      "source_line": 230,
+      "clinical_representation": {
+        "procedure": "Tell the cancer-aware instructor about your treatment, surgery and any bone or blood-count restrictions. Use only the assessed gentle postures, with chair or cushion support as taught, and move within a comfortable range while breathing normally. Avoid forceful stretches, strained holds or poses that load a vulnerable bone. Do not practise with acute fracture risk or severe thrombocytopenia until the oncology team clears an adapted plan; stop for pain, dizziness or unusual breathlessness.",
+        "source_precautions": [],
+        "source_contraindications": [
+          "Acute fracture risk",
+          "Severe thrombocytopenia"
+        ],
+        "dose_policy": "Individual assessment and prescription determine dose, device settings and progression; registry defaults are not universal patient doses.",
+        "source_reconciliation": "Exact original registry identity and procedural facts retained; cited primary evidence resolves technique and safety.",
+        "primary_sources": [
+          "https://www.macmillan.org.uk/cancer-information-and-support/treatment/coping-with-treatment/complementary-therapies/mind-body-therapies",
+          "https://www.macmillan.org.uk/cancer-information-and-support/treatment/preparing-for-treatment/physical-activity-and-cancer/exercising-safely"
+        ]
+      },
+      "instructions": {
+        "en": "Tell the cancer-aware instructor about your treatment, surgery and any bone or blood-count restrictions. Use only the assessed gentle postures, with chair or cushion support as taught, and move within a comfortable range while breathing normally. Avoid forceful stretches, strained holds or poses that load a vulnerable bone. Do not practise with acute fracture risk or severe thrombocytopenia until the oncology team clears an adapted plan; stop for pain, dizziness or unusual breathlessness.",
+        "ru": "Сообщите инструктору, знакомому с онкологией, о лечении, операции и ограничениях для костей или показателей крови. Используйте только оценённые мягкие позы с показанной опорой стула или подушек, двигайтесь комфортно и дышите обычно. Избегайте форсированного растяжения, напряжённых удержаний и нагрузки на уязвимую кость. При остром риске перелома или тяжёлой тромбоцитопении не занимайтесь до разрешения адаптированного плана онкологами; прекращайте при боли, головокружении или необычной одышке.",
+        "uz-Latn": "Onkologiyani biladigan instruktorga davolash, operatsiya, suyak yoki qon ko'rsatkichlari cheklovlarini ayting. Faqat baholangan yengil holatlarni, o'rgatilgan stul yoki yostiq tayanchi bilan, qulay oraliqda odatdagidek nafas olib bajaring. Kuchli cho'zish, zo'riqib ushlash yoki zaif suyakka yuk beradigan holatdan saqlaning. O'tkir sinish xavfi yoki og'ir trombotsitopeniyada onkologlar moslangan rejaga ruxsat bermaguncha mashq qilmang; og'riq, bosh aylanishi yoki noodatiy nafas qisishida to'xtang.",
+        "uz-Cyrl": "Онкологияни биладиган инструкторга даволаш, операция, суяк ёки қон кўрсаткичлари чекловларини айтинг. Фақат баҳоланган енгил ҳолатларни, ўргатилган стул ёки ёстиқ таянчи билан, қулай оралиқда одатдагидек нафас олиб бажаринг. Кучли чўзиш, зўриқиб ушлаш ёки заиф суякка юк берадиган ҳолатдан сақланинг. Ўткир синиш хавфи ёки оғир тромбоцитопенияда онкологлар мосланган режага рухсат бермагунча машқ қилманг; оғриқ, бош айланиши ёки ноодатий нафас қисишида тўхтанг."
+      }
+    },
+    {
+      "exercise_id": "PULM_SHUTTLE_WALK_001",
+      "canonical_name": "Shuttle Walk Training",
+      "source_file": "app/services/registries/pulmonary_registry.py",
+      "source_line": 1678,
+      "clinical_representation": {
+        "procedure": "Use the marked 10 m course and audio pacing set by the pulmonary rehabilitation team. Walk between the markers, turning smoothly and matching the taught signal pace rather than sprinting to catch up. The team selects incremental or constant-speed training from your assessment and monitors symptoms and prescribed oxygen limits. Stop if you cannot maintain the pace safely, have chest pain, dizziness or excessive breathlessness; do not train with an unstable cardiac condition.",
+        "source_precautions": [
+          "ISWT: incremental speed paced by audio signal",
+          "ESWT: sustained speed at 85% peak ISWT",
+          "Externally paced — eliminates self-pacing bias",
+          "ESWT more responsive to rehab change than 6MWT"
+        ],
+        "source_contraindications": [
+          "Unstable cardiac condition"
+        ],
+        "dose_policy": "Individual assessment and prescription determine dose, device settings and progression; registry defaults are not universal patient doses.",
+        "source_reconciliation": "Exact original registry identity and procedural facts retained; cited primary evidence resolves technique and safety.",
+        "primary_sources": [
+          "https://www.lhch.nhs.uk/leaflets/download/lhch-64ad25d5100656.38569594"
+        ],
+        "source_safety_resolution": {
+          "resolution": "Distinguish assessed incremental versus constant-speed training; 85% peak is not a universal training prescription. Do not import diagnostic test maximal-effort rules into unsupervised exercise.",
+          "metadata_action": "Replace conflicting source precaution/dose/contraindication metadata at integration; retained source arrays are provenance, not active prescribing rules."
+        }
+      },
+      "instructions": {
+        "en": "Use the marked 10 m course and audio pacing set by the pulmonary rehabilitation team. Walk between the markers, turning smoothly and matching the taught signal pace rather than sprinting to catch up. The team selects incremental or constant-speed training from your assessment and monitors symptoms and prescribed oxygen limits. Stop if you cannot maintain the pace safely, have chest pain, dizziness or excessive breathlessness; do not train with an unstable cardiac condition.",
+        "ru": "Используйте размеченный маршрут 10 м и звуковой темп, заданные командой лёгочной реабилитации. Ходите между отметками, плавно поворачивая и следуя показанным сигналам, не бегите для наверстывания. Команда выбирает нарастающий или постоянный темп по оценке и контролирует симптомы и назначенные пределы кислорода. Остановитесь, если темп небезопасен, при боли в груди, головокружении или чрезмерной одышке; не тренируйтесь при нестабильном сердечном состоянии.",
+        "uz-Latn": "O'pka reabilitatsiyasi jamoasi belgilagan 10 m yo'lak va ovozli tezlikdan foydalaning. Belgilar orasida ravon burilib, yetib olish uchun yugurmay o'rgatilgan signal tezligida yuring. Jamoa baholashga ko'ra oshuvchi yoki doimiy tezlikni tanlab, belgilar va belgilangan kislorod chegaralarini kuzatadi. Tezlikni xavfsiz saqlay olmasangiz, ko'krak og'rig'i, bosh aylanishi yoki ortiqcha nafas qisishida to'xtang; yurak holati beqaror bo'lsa mashq qilmang.",
+        "uz-Cyrl": "Ўпка реабилитацияси жамоаси белгилаган 10 м йўлак ва овозли тезликдан фойдаланинг. Белгилар орасида равон бурилиб, етиб олиш учун югурмай ўргатилган сигнал тезлигида юринг. Жамоа баҳолашга кўра ошувчи ёки доимий тезликни танлаб, белгилар ва белгиланган кислород чегараларини кузатади. Тезликни хавфсиз сақлай олмасангиз, кўкрак оғриғи, бош айланиши ёки ортиқча нафас қисишида тўхтанг; юрак ҳолати беқарор бўлса машқ қилманг."
+      }
+    },
+    {
+      "exercise_id": "PULM_HFCWO_001",
+      "canonical_name": "High-Frequency Chest Wall Oscillation (HFCWO)",
+      "source_file": "app/services/registries/pulmonary_registry.py",
+      "source_line": 1339,
+      "clinical_representation": {
+        "procedure": "Fit the prescribed oscillating vest and connect it exactly as the respiratory therapist taught, protecting any tubes or ports. Sit supported and use only the prescribed pressure, frequency and treatment periods while breathing normally. Pause at the instructed intervals to huff or cough up loosened mucus. Do not use with unstable circulation, an undrained pneumothorax or active coughing of blood; stop for pain, dizziness or worsening breathing and contact the team.",
+        "source_precautions": [
+          "Inflatable vest delivers rapid oscillations 5-25 Hz",
+          "Loosens secretions from airway walls",
+          "Follow with huffing/coughing to expectorate",
+          "Sessions 20-30 min, frequency varies per protocol"
+        ],
+        "source_contraindications": [
+          "Unstable hemodynamics",
+          "Undrained pneumothorax",
+          "Active hemoptysis"
+        ],
+        "dose_policy": "Individual assessment and prescription determine dose, device settings and progression; registry defaults are not universal patient doses.",
+        "source_reconciliation": "Exact original registry identity and procedural facts retained; cited primary evidence resolves technique and safety.",
+        "primary_sources": [
+          "https://www.choa.org/-/media/Files/Childrens/teaching-sheets/high-frequency-chest-wall-oscillation---cf-patients-2.pdf",
+          "https://www.northerncarealliance.nhs.uk/patient-information/patient-leaflets/respiratory-active-cycle-breathing-technique"
+        ]
+      },
+      "instructions": {
+        "en": "Fit the prescribed oscillating vest and connect it exactly as the respiratory therapist taught, protecting any tubes or ports. Sit supported and use only the prescribed pressure, frequency and treatment periods while breathing normally. Pause at the instructed intervals to huff or cough up loosened mucus. Do not use with unstable circulation, an undrained pneumothorax or active coughing of blood; stop for pain, dizziness or worsening breathing and contact the team.",
+        "ru": "Наденьте назначенный виброжилет и подключите точно по обучению респираторного терапевта, защищая трубки и порты. Сидите с опорой и используйте только назначенные давление, частоту и периоды процедуры при обычном дыхании. Делайте показанные паузы для хаффа или откашливания разжиженной мокроты. Не применяйте при нестабильном кровообращении, недренированном пневмотораксе или активном кровохарканье; при боли, головокружении или ухудшении дыхания остановитесь и свяжитесь с командой.",
+        "uz-Latn": "Belgilangan tebranuvchi nimchani nafas terapevti o'rgatgandek kiyib ulang, naycha va portlarni himoyalang. Tayangan holda o'tirib, odatdagidek nafas olib, faqat belgilangan bosim, chastota va muolaja davrlarini ishlating. Belgilangan oraliqda to'xtab, yumshagan balg'amni ochiq og'izli havo chiqarish yoki yo'tal bilan chiqaring. Qon aylanishi beqaror, drenajlanmagan pnevmotoraks yoki faol qon tuflashda ishlatmang; og'riq, bosh aylanishi yoki nafas yomonlashsa to'xtab jamoaga bog'laning.",
+        "uz-Cyrl": "Белгиланган тебранувчи нимчани нафас терапевти ўргатгандек кийиб уланг, найча ва портларни ҳимояланг. Таянган ҳолда ўтириб, одатдагидек нафас олиб, фақат белгиланган босим, частота ва муолажа даврларини ишлатинг. Белгиланган оралиқда тўхтаб, юмшаган балғамни очиқ оғизли ҳаво чиқариш ёки йўтал билан чиқаринг. Қон айланиши беқарор, дренажланмаган пневмоторакс ёки фаол қон туфлашда ишлатманг; оғриқ, бош айланиши ёки нафас ёмонлашса тўхтаб жамоага боғланинг."
+      }
+    },
+    {
+      "exercise_id": "PULM_PERCUSS_VIBR_001",
+      "canonical_name": "Manual Percussion and Vibration",
+      "source_file": "app/services/registries/pulmonary_registry.py",
+      "source_line": 1381,
+      "clinical_representation": {
+        "procedure": "A trained therapist or taught caregiver performs this technique in the drainage position selected for the affected lung area. Use cupped-hand clapping over the indicated chest area, avoiding the spine, breastbone and injured sites, then apply the taught gentle vibration during breathing out. Follow with breathing control and a huff or cough. Do not perform with a rib fracture, severe clotting disorder, pulmonary embolism or air under the skin; stop for pain, bleeding or worsening breathlessness.",
+        "source_precautions": [
+          "Cupped hand percussion over affected lobes",
+          "Vibration during exhalation phase",
+          "Combine with postural drainage positions",
+          "Caregiver or therapist administered"
+        ],
+        "source_contraindications": [
+          "Rib fracture",
+          "Coagulopathy severe",
+          "Pulmonary embolism",
+          "Subcutaneous emphysema"
+        ],
+        "dose_policy": "Individual assessment and prescription determine dose, device settings and progression; registry defaults are not universal patient doses.",
+        "source_reconciliation": "Exact original registry identity and procedural facts retained; cited primary evidence resolves technique and safety.",
+        "primary_sources": [
+          "https://www.cff.org/managing-cf/chest-physical-therapy"
+        ]
+      },
+      "instructions": {
+        "en": "A trained therapist or taught caregiver performs this technique in the drainage position selected for the affected lung area. Use cupped-hand clapping over the indicated chest area, avoiding the spine, breastbone and injured sites, then apply the taught gentle vibration during breathing out. Follow with breathing control and a huff or cough. Do not perform with a rib fracture, severe clotting disorder, pulmonary embolism or air under the skin; stop for pain, bleeding or worsening breathlessness.",
+        "ru": "Технику выполняет обученный терапевт или обученный ухаживающий в дренажной позе, выбранной для участка лёгкого. Используйте похлопывание сложенной чашечкой ладонью по указанной области грудной клетки, избегая позвоночника, грудины и травмированных мест, затем показанную мягкую вибрацию на выдохе. Завершайте контролем дыхания и хаффом или кашлем. Не выполняйте при переломе ребра, тяжёлом нарушении свёртывания, эмболии лёгочной артерии или воздухе под кожей; прекращайте при боли, кровотечении или усилении одышки.",
+        "uz-Latn": "Bu usulni o'rgatilgan terapevt yoki parvarishlovchi zararlangan o'pka qismiga tanlangan drenaj holatida bajaradi. Kaftni kosacha qilib ko'rsatilgan ko'krak joyiga yengil qoqing, umurtqa, to'sh suyagi va jarohat joyidan saqlaning; so'ng nafas chiqarishda o'rgatilgan yengil tebranishni qo'llang. Nafasni tinchlantirish va ochiq og'izli havo chiqarish yoki yo'tal bilan yakunlang. Qovurg'a sinishi, og'ir ivish buzilishi, o'pka emboliyasi yoki teri ostida havo bo'lsa bajarmang; og'riq, qonash yoki nafas qisishi kuchaysa to'xtang.",
+        "uz-Cyrl": "Бу усулни ўргатилган терапевт ёки парваришловчи зарарланган ўпка қисмига танланган дренаж ҳолатида бажаради. Кафтни косача қилиб кўрсатилган кўкрак жойига енгил қоқинг, умуртқа, тўш суяги ва жароҳат жойидан сақланинг; сўнг нафас чиқаришда ўргатилган енгил тебранишни қўлланг. Нафасни тинчлантириш ва очиқ оғизли ҳаво чиқариш ёки йўтал билан якунланг. Қовурға синиши, оғир ивиш бузилиши, ўпка эмболияси ёки тери остида ҳаво бўлса бажарманг; оғриқ, қонаш ёки нафас қисиши кучайса тўхтанг."
+      }
+    },
+    {
+      "exercise_id": "PULM_WBV_001",
+      "canonical_name": "Whole Body Vibration Training (COPD)",
+      "source_file": "app/services/registries/pulmonary_registry.py",
+      "source_line": 1425,
+      "clinical_representation": {
+        "procedure": "Use the vibration platform only in a supervised pulmonary rehabilitation programme after device-specific screening. Stand in the therapist's demonstrated position with the prescribed support and knee position, performing only the selected static or moving exercise. Staff set frequency, amplitude and bout duration; rest between bouts and do not change settings yourself. Do not use with deep-vein thrombosis or a recent fracture; joint implants require individual clearance. Stop for pain, dizziness or unusual breathlessness.",
+        "source_precautions": [
+          "Stand on vibration platform, static or dynamic exercises",
+          "Frequency 25-30 Hz, amplitude 2-4mm",
+          "Stimulates muscle activation with low voluntary effort",
+          "Alternative when conventional exercise too demanding"
+        ],
+        "source_contraindications": [
+          "DVT",
+          "Recent fracture",
+          "Joint prosthesis (relative)"
+        ],
+        "dose_policy": "Individual assessment and prescription determine dose, device settings and progression; registry defaults are not universal patient doses.",
+        "source_reconciliation": "Exact original registry identity and procedural facts retained; cited primary evidence resolves technique and safety.",
+        "primary_sources": [
+          "https://www.tandfonline.com/doi/full/10.3109/15412555.2015.1008693"
+        ],
+        "source_safety_resolution": {
+          "resolution": "Device frequency/amplitude/bout defaults are not universal prescriptions. Device-specific screening and supervision required; DVT/recent fracture exclusions and implant assessment retained.",
+          "metadata_action": "Replace conflicting source precaution/dose/contraindication metadata at integration; retained source arrays are provenance, not active prescribing rules."
+        }
+      },
+      "instructions": {
+        "en": "Use the vibration platform only in a supervised pulmonary rehabilitation programme after device-specific screening. Stand in the therapist's demonstrated position with the prescribed support and knee position, performing only the selected static or moving exercise. Staff set frequency, amplitude and bout duration; rest between bouts and do not change settings yourself. Do not use with deep-vein thrombosis or a recent fracture; joint implants require individual clearance. Stop for pain, dizziness or unusual breathlessness.",
+        "ru": "Используйте виброплатформу только в контролируемой лёгочной реабилитации после проверки противопоказаний устройства. Встаньте в показанное положение с назначенной опорой и положением коленей, выполняя только выбранное статическое или динамическое упражнение. Персонал задаёт частоту, амплитуду и длительность; отдыхайте между отрезками, не меняйте настройки. Не используйте при тромбозе глубоких вен или недавнем переломе; суставные импланты требуют индивидуального разрешения. Прекращайте при боли, головокружении или необычной одышке.",
+        "uz-Latn": "Tebranish platformasini faqat moslamaga oid tekshiruvdan keyin nazoratli o'pka reabilitatsiyasida ishlating. Terapevt ko'rsatgan holatda, belgilangan tayanch va tizza holati bilan turib, faqat tanlangan statik yoki harakatli mashqni bajaring. Chastota, amplituda va davr vaqtini xodimlar belgilaydi; davrlar orasida dam oling, sozlamani o'zgartirmang. Chuqur vena trombozi yoki yaqindagi sinishda ishlatmang; bo'g'im implantlari shaxsiy ruxsat talab etadi. Og'riq, bosh aylanishi yoki noodatiy nafas qisishida to'xtang.",
+        "uz-Cyrl": "Тебраниш платформасини фақат мосламага оид текширувдан кейин назоратли ўпка реабилитациясида ишлатинг. Терапевт кўрсатган ҳолатда, белгиланган таянч ва тизза ҳолати билан туриб, фақат танланган статик ёки ҳаракатли машқни бажаринг. Частота, амплитуда ва давр вақтини ходимлар белгилайди; даврлар орасида дам олинг, созламани ўзгартирманг. Чуқур вена тромбози ёки яқиндаги синишда ишлатманг; бўғим имплантлари шахсий рухсат талаб этади. Оғриқ, бош айланиши ёки ноодатий нафас қисишида тўхтанг."
+      }
+    },
+    {
+      "exercise_id": "PULM_ICU_BED_CYCLE_001",
+      "canonical_name": "Bedside Cycle Ergometer (ICU)",
+      "source_file": "app/services/registries/pulmonary_registry.py",
+      "source_line": 1491,
+      "clinical_representation": {
+        "procedure": "ICU staff check circulation, bleeding, fractures and line safety before securing the bedside cycle and limb supports. They choose passive, assisted or active mode according to your alertness and strength and set the dose. Participate only as instructed and breathe normally; staff monitor throughout and stop for pain, line tension or physiological deterioration. Do not start with unstable circulation, active bleeding or an unstable leg fracture; a fixed session length is not a reason to continue when unstable.",
+        "source_precautions": [
+          "Passive, active-assisted, or active modes",
+          "Start passive if sedated, progress to active",
+          "20-30 min sessions",
+          "Reduces ICU-acquired weakness and delirium"
+        ],
+        "source_contraindications": [
+          "Hemodynamic instability (MAP <65)",
+          "Active bleeding",
+          "Unstable fracture LL"
+        ],
+        "dose_policy": "Individual assessment and prescription determine dose, device settings and progression; registry defaults are not universal patient doses.",
+        "source_reconciliation": "Exact original registry identity and procedural facts retained; cited primary evidence resolves technique and safety.",
+        "primary_sources": [
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC13269416/",
+          "https://www.nth.nhs.uk/resources/critical-care-rehabilitation-manual-the-road-to-recovery/"
+        ],
+        "source_safety_resolution": {
+          "resolution": "Replace fixed 20-30-minute requirement and unsupported guaranteed outcome claims with readiness-based mode/dose and stop criteria. Hemodynamic stability is multidimensional, not a single MAP number.",
+          "metadata_action": "Replace conflicting source precaution/dose/contraindication metadata at integration; retained source arrays are provenance, not active prescribing rules."
+        }
+      },
+      "instructions": {
+        "en": "ICU staff check circulation, bleeding, fractures and line safety before securing the bedside cycle and limb supports. They choose passive, assisted or active mode according to your alertness and strength and set the dose. Participate only as instructed and breathe normally; staff monitor throughout and stop for pain, line tension or physiological deterioration. Do not start with unstable circulation, active bleeding or an unstable leg fracture; a fixed session length is not a reason to continue when unstable.",
+        "ru": "Персонал реанимации проверяет кровообращение, кровотечение, переломы и линии до закрепления прикроватного велоустройства и опор конечностей. Выбирает пассивный, ассистированный или активный режим по бодрствованию и силе и задаёт объём. Участвуйте только по инструкции и дышите обычно; персонал постоянно наблюдает и останавливает при боли, натяжении линий или ухудшении показателей. Не начинайте при нестабильном кровообращении, активном кровотечении или нестабильном переломе ноги; заданная длительность не причина продолжать при нестабильности.",
+        "uz-Latn": "Reanimatsiya xodimlari yotoq velosipedi va oyoq-qo'l tayanchlarini mahkamlashdan oldin qon aylanishi, qonash, sinish va naycha xavfsizligini tekshiradi. Hushyorlik va kuchga ko'ra passiv, yordamli yoki faol rejim va miqdorni tanlaydi. Faqat ko'rsatmaga ko'ra qatnashib odatdagidek nafas oling; xodimlar doim kuzatib, og'riq, naycha tortilishi yoki fiziologik yomonlashishda to'xtatadi. Beqaror qon aylanishi, faol qonash yoki beqaror oyoq sinishida boshlamang; belgilangan vaqt beqarorlikda davom etish sababi emas.",
+        "uz-Cyrl": "Реанимация ходимлари ётоқ велосипеди ва оёқ-қўл таянчларини маҳкамлашдан олдин қон айланиши, қонаш, синиш ва найча хавфсизлигини текширади. Ҳушёрлик ва кучга кўра пассив, ёрдамли ёки фаол режим ва миқдорни танлайди. Фақат кўрсатмага кўра қатнашиб одатдагидек нафас олинг; ходимлар доим кузатиб, оғриқ, найча тортилиши ёки физиологик ёмонлашишда тўхтатади. Беқарор қон айланиши, фаол қонаш ёки беқарор оёқ синишида бошламанг; белгиланган вақт беқарорликда давом этиш сабаби эмас."
+      }
+    },
+    {
+      "exercise_id": "PULM_ICU_MOBILITY_001",
+      "canonical_name": "ICU Early Mobility Protocol",
+      "source_file": "app/services/registries/pulmonary_registry.py",
+      "source_line": 1564,
+      "clinical_representation": {
+        "procedure": "The ICU team screens alertness, circulation, breathing, airway and lines before every session. They select the safe level: assisted bed movement, sitting at the edge, standing, marching or walking, with adequate staff and equipment. Follow each cue and pause for reassessment before progressing; an airway tube does not automatically prevent supervised mobilisation. Do not mobilise during resuscitation, an unstable airway or unstable circulation on high circulatory support; stop for deterioration rather than completing the ladder.",
+        "source_precautions": [
+          "5-level ladder: PROM in bed -> sitting EOB -> standing -> marching -> walking",
+          "Safety screen before each session (RASS, hemodynamics, lines)",
+          "Can mobilize intubated patients with adequate team",
+          "Reduces ventilator days, ICU LOS, and delirium"
+        ],
+        "source_contraindications": [
+          "Active CPR",
+          "Unstable airway",
+          "MAP <65 on high vasopressors"
+        ],
+        "dose_policy": "Individual assessment and prescription determine dose, device settings and progression; registry defaults are not universal patient doses.",
+        "source_reconciliation": "Exact original registry identity and procedural facts retained; cited primary evidence resolves technique and safety.",
+        "primary_sources": [
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC13269416/",
+          "https://www.chelwest.nhs.uk/your-visit/patient-leaflets/icu"
+        ],
+        "source_safety_resolution": {
+          "resolution": "Replace automatic fixed ladder/daily dose and outcome guarantees with per-session readiness and chosen safe level. Active CPR, unstable airway and high-support circulatory instability remain exclusions.",
+          "metadata_action": "Replace conflicting source precaution/dose/contraindication metadata at integration; retained source arrays are provenance, not active prescribing rules."
+        }
+      },
+      "instructions": {
+        "en": "The ICU team screens alertness, circulation, breathing, airway and lines before every session. They select the safe level: assisted bed movement, sitting at the edge, standing, marching or walking, with adequate staff and equipment. Follow each cue and pause for reassessment before progressing; an airway tube does not automatically prevent supervised mobilisation. Do not mobilise during resuscitation, an unstable airway or unstable circulation on high circulatory support; stop for deterioration rather than completing the ladder.",
+        "ru": "Команда реанимации проверяет бодрствование, кровообращение, дыхание, дыхательные пути и линии перед каждым занятием. Выбирает безопасный уровень: движения в кровати с помощью, сидение на краю, стояние, шаги на месте или ходьбу, с достаточными персоналом и оборудованием. Следуйте сигналам и переоценке до продвижения; дыхательная трубка сама по себе не исключает контролируемую мобилизацию. Не двигайтесь во время реанимационных мероприятий, при нестабильных дыхательных путях или кровообращении на высокой поддержке; прекращайте при ухудшении, не завершайте лестницу любой ценой.",
+        "uz-Latn": "Reanimatsiya jamoasi har safar hushyorlik, qon aylanishi, nafas, nafas yo'li va naychalarni tekshiradi. Yetarli xodim va jihoz bilan xavfsiz bosqichni tanlaydi: yotoqda yordamli harakat, chetda o'tirish, turish, joyida qadam yoki yurish. Har ishoraga amal qilib, oshirishdan oldin qayta baholashga to'xtang; nafas naychasi o'zi nazoratli harakatni avtomatik taqiqlamaydi. Jonlantirish paytida, beqaror nafas yo'li yoki yuqori dori yordami ostida beqaror qon aylanishida harakat qilmang; bosqichlarni tugatish o'rniga yomonlashishda to'xtang.",
+        "uz-Cyrl": "Реанимация жамоаси ҳар сафар ҳушёрлик, қон айланиши, нафас, нафас йўли ва найчаларни текширади. Етарли ходим ва жиҳоз билан хавфсиз босқични танлайди: ётоқда ёрдамли ҳаракат, четда ўтириш, туриш, жойида қадам ёки юриш. Ҳар ишорага амал қилиб, оширишдан олдин қайта баҳолашга тўхтанг; нафас найчаси ўзи назоратли ҳаракатни автоматик тақиқламайди. Жонлантириш пайтида, беқарор нафас йўли ёки юқори дори ёрдами остида беқарор қон айланишида ҳаракат қилманг; босқичларни тугатиш ўрнига ёмонлашишда тўхтанг."
+      }
+    },
+    {
+      "exercise_id": "PULM_THORACIC_MOB_001",
+      "canonical_name": "Thoracic Mobility (Pulmonary Rehab)",
+      "source_file": "app/services/registries/pulmonary_registry.py",
+      "source_line": 1606,
+      "clinical_representation": {
+        "procedure": "Use the supported position taught by the pulmonary therapist, with the towel or roller placed only where demonstrated. Gently extend, rotate or side-bend the upper trunk within the selected comfortable range, keeping the movement controlled and breathing into the sides of the lower ribs. Return slowly and rest between movements. Do not force the chest over the support or perform with an acute rib fracture; stop for pain, dizziness or worsening breathing.",
+        "source_precautions": [
+          "Thoracic extension over roller or towel",
+          "Rotation and side-bend mobilizations",
+          "Rib expansion with lateral breathing",
+          "Hyperinflation in COPD restricts chest wall — mobility is critical"
+        ],
+        "source_contraindications": [
+          "Rib fracture acute"
+        ],
+        "dose_policy": "Individual assessment and prescription determine dose, device settings and progression; registry defaults are not universal patient doses.",
+        "source_reconciliation": "Exact original registry identity and procedural facts retained; cited primary evidence resolves technique and safety.",
+        "primary_sources": [
+          "https://www.lhch.nhs.uk/leaflets/download/lhch-64ad25d5100656.38569594",
+          "https://www.uclh.nhs.uk/patients-and-visitors/patient-information-pages/uclh-respiratory-outpatient-physiotherapy-breathlessness"
+        ]
+      },
+      "instructions": {
+        "en": "Use the supported position taught by the pulmonary therapist, with the towel or roller placed only where demonstrated. Gently extend, rotate or side-bend the upper trunk within the selected comfortable range, keeping the movement controlled and breathing into the sides of the lower ribs. Return slowly and rest between movements. Do not force the chest over the support or perform with an acute rib fracture; stop for pain, dizziness or worsening breathing.",
+        "ru": "Используйте положение с опорой, показанное лёгочным реабилитологом, размещая полотенце или валик только по обучению. Мягко разгибайте, поворачивайте или наклоняйте верх туловища в выбранном комфортном диапазоне, контролируя движение и направляя дыхание в боковые части нижних рёбер. Медленно возвращайтесь, отдыхайте между движениями. Не форсируйте грудную клетку через опору и не выполняйте при остром переломе ребра; прекращайте при боли, головокружении или ухудшении дыхания.",
+        "uz-Latn": "O'pka terapevti o'rgatgan tayanchli holatdan foydalaning, sochiq yoki valikni faqat ko'rsatilgan joyga qo'ying. Gavdaning yuqori qismini tanlangan qulay oraliqda yengil yozing, aylantiring yoki yon egiling, harakatni nazorat qilib pastki qovurg'a yonlariga nafas yo'naltiring. Sekin qayting, harakatlar orasida dam oling. Ko'krakni tayanch ustiga majburlamang, o'tkir qovurg'a sinishida bajarmang; og'riq, bosh aylanishi yoki nafas yomonlashsa to'xtang.",
+        "uz-Cyrl": "Ўпка терапевти ўргатган таянчли ҳолатдан фойдаланинг, сочиқ ёки валикни фақат кўрсатилган жойга қўйинг. Гавданинг юқори қисмини танланган қулай оралиқда енгил ёзинг, айлантиринг ёки ён эгилинг, ҳаракатни назорат қилиб пастки қовурға ёнларига нафас йўналтиринг. Секин қайтинг, ҳаракатлар орасида дам олинг. Кўкракни таянч устига мажбурламанг, ўткир қовурға синишида бажарманг; оғриқ, бош айланиши ёки нафас ёмонлашса тўхтанг."
+      }
+    },
+    {
+      "exercise_id": "PULM_PANIC_BREATH_001",
+      "canonical_name": "Panic Control Breathing",
+      "source_file": "app/services/registries/pulmonary_registry.py",
+      "source_line": 1711,
+      "clinical_representation": {
+        "procedure": "Stop and adopt a supported position, leaning forward if comfortable. Drop your shoulders and breathe gently in, then let the breath out slowly through loosely pursed lips without forcing or holding it. Practise when calm so the method is familiar; allow the rhythm to settle rather than forcing a count. New severe breathlessness, chest pain, fainting or symptoms that do not settle need urgent assessment, not an assumption that they are panic.",
+        "source_precautions": [
+          "Stop, drop shoulders, lean forward on support",
+          "Slow exhale through pursed lips",
+          "Count inhale 2-3 sec, exhale 4-6 sec",
+          "Pre-rehearse so technique is automatic in crisis"
+        ],
+        "source_contraindications": [
+          "None"
+        ],
+        "dose_policy": "Individual assessment and prescription determine dose, device settings and progression; registry defaults are not universal patient doses.",
+        "source_reconciliation": "Exact original registry identity and procedural facts retained; cited primary evidence resolves technique and safety.",
+        "primary_sources": [
+          "https://www.uclh.nhs.uk/patients-and-visitors/patient-information-pages/uclh-respiratory-outpatient-physiotherapy-breathlessness"
+        ],
+        "source_safety_resolution": {
+          "resolution": "Replace mandatory timed breathing count and none-contraindication wording with comfortable unforced breathing plus urgent assessment for new severe or persistent symptoms; do not assume panic.",
+          "metadata_action": "Replace conflicting source precaution/dose/contraindication metadata at integration; retained source arrays are provenance, not active prescribing rules."
+        }
+      },
+      "instructions": {
+        "en": "Stop and adopt a supported position, leaning forward if comfortable. Drop your shoulders and breathe gently in, then let the breath out slowly through loosely pursed lips without forcing or holding it. Practise when calm so the method is familiar; allow the rhythm to settle rather than forcing a count. New severe breathlessness, chest pain, fainting or symptoms that do not settle need urgent assessment, not an assumption that they are panic.",
+        "ru": "Остановитесь и примите положение с опорой, при удобстве наклонившись вперёд. Опустите плечи, мягко вдохните, затем медленно выдохните через слегка сомкнутые губы без усилия и задержки. Практикуйте в спокойствии для освоения метода; позволяйте ритму успокоиться, не навязывайте счёт. Новая сильная одышка, боль в груди, обморок или не проходящие симптомы требуют срочной оценки, а не предположения о панике.",
+        "uz-Latn": "To'xtab tayangan holatni oling, qulay bo'lsa oldinga egiling. Yelkalarni tushirib, yengil nafas oling, so'ng labni bo'sh cho'chchaytirib sekin, majburlamay va ushlamay chiqaring. Usul tanish bo'lishi uchun tinch paytda mashq qiling; sanoqni majburlamay ritm tinchlansin. Yangi kuchli nafas qisishi, ko'krak og'rig'i, hushdan ketish yoki bosilmaydigan belgilarni vahima deb qabul qilmay, shoshilinch baholatish kerak.",
+        "uz-Cyrl": "Тўхтаб таянган ҳолатни олинг, қулай бўлса олдинга эгилинг. Елкаларни тушириб, енгил нафас олинг, сўнг лабни бўш чўччайтириб секин, мажбурламай ва ушламай чиқаринг. Усул таниш бўлиши учун тинч пайтда машқ қилинг; саноқни мажбурламай ритм тинчлансин. Янги кучли нафас қисиши, кўкрак оғриғи, ҳушдан кетиш ёки босилмайдиган белгиларни ваҳима деб қабул қилмай, шошилинч баҳолатиш керак."
+      }
+    },
+    {
+      "exercise_id": "PULM_O2_TITRATE_001",
+      "canonical_name": "Oxygen-Titrated Exercise",
+      "source_file": "app/services/registries/pulmonary_registry.py",
+      "source_line": 1754,
+      "clinical_representation": {
+        "procedure": "Exercise with oxygen only under the prescribed plan and the rehabilitation team's supervision for titration. Staff check the equipment, monitor oxygen saturation and symptoms, and adjust flow only within the clinician's instructions and your individual target range. Keep tubing clear of your feet and oxygen away from flames or smoking. Stop and alert staff for saturation below your action limit, chest pain, dizziness or severe breathlessness; do not turn oxygen up yourself to continue exercising.",
+        "source_precautions": [
+          "Titrate O2 flow to maintain SpO2 >88-90% during exercise",
+          "Higher training intensity possible with supplemental O2",
+          "Portable O2 concentrator or cylinder",
+          "Reduces exercise-induced desaturation and dyspnea"
+        ],
+        "source_contraindications": [
+          "None if O2 prescribed"
+        ],
+        "dose_policy": "Individual assessment and prescription determine dose, device settings and progression; registry defaults are not universal patient doses.",
+        "source_reconciliation": "Exact original registry identity and procedural facts retained; cited primary evidence resolves technique and safety.",
+        "primary_sources": [
+          "https://www.nhs.uk/tests-and-treatments/home-oxygen-treatment/",
+          "https://www.nhs.uk/conditions/chronic-obstructive-pulmonary-disease-copd/treatment/"
+        ],
+        "source_safety_resolution": {
+          "resolution": "Replace universal >88-90% target and no-contraindication wording with clinician-prescribed patient-specific oxygen range, trained titration and explicit symptom/action stop criteria. No self-escalation of oxygen.",
+          "metadata_action": "Replace conflicting source precaution/dose/contraindication metadata at integration; retained source arrays are provenance, not active prescribing rules."
+        }
+      },
+      "instructions": {
+        "en": "Exercise with oxygen only under the prescribed plan and the rehabilitation team's supervision for titration. Staff check the equipment, monitor oxygen saturation and symptoms, and adjust flow only within the clinician's instructions and your individual target range. Keep tubing clear of your feet and oxygen away from flames or smoking. Stop and alert staff for saturation below your action limit, chest pain, dizziness or severe breathlessness; do not turn oxygen up yourself to continue exercising.",
+        "ru": "Занимайтесь с кислородом только по назначенному плану и под наблюдением реабилитационной команды при подборе потока. Персонал проверяет оборудование, сатурацию и симптомы, меняет поток только в пределах врачебных указаний и вашей целевой зоны. Уберите трубки из-под ног, держите кислород вдали от огня и курения. Остановитесь и сообщите при сатурации ниже личного порога, боли в груди, головокружении или сильной одышке; не повышайте кислород самостоятельно для продолжения.",
+        "uz-Latn": "Kislorod bilan mashqni faqat belgilangan reja va oqimni moslashda reabilitatsiya jamoasi nazorati bilan bajaring. Xodimlar jihoz, kislorod to'yinganligi va belgilarni tekshiradi, oqimni faqat klinitsist ko'rsatmasi va shaxsiy maqsad oraliqda o'zgartiradi. Naychalar oyoqqa xalal bermasin, kislorodni olov va chekishdan uzoq tuting. To'yinganlik shaxsiy chora chegarasidan pastlasa, ko'krak og'rig'i, bosh aylanishi yoki kuchli nafas qisishida to'xtab ayting; mashqni davom ettirish uchun kislorodni o'zingiz oshirmang.",
+        "uz-Cyrl": "Кислород билан машқни фақат белгиланган режа ва оқимни мослашда реабилитация жамоаси назорати билан бажаринг. Ходимлар жиҳоз, кислород тўйинганлиги ва белгиларни текширади, оқимни фақат клиницист кўрсатмаси ва шахсий мақсад оралиқда ўзгартиради. Найчалар оёққа халал бермасин, кислородни олов ва чекишдан узоқ тутинг. Тўйинганлик шахсий чора чегарасидан пастласа, кўкрак оғриғи, бош айланиши ёки кучли нафас қисишида тўхтаб айтинг; машқни давом эттириш учун кислородни ўзингиз оширманг."
+      }
+    },
+    {
+      "exercise_id": "PULM_NIV_EXERCISE_001",
+      "canonical_name": "NIV-Assisted Exercise Training",
+      "source_file": "app/services/registries/pulmonary_registry.py",
+      "source_line": 1791,
+      "clinical_representation": {
+        "procedure": "Use this specialist supervised training only after the respiratory team selects the ventilator settings, interface and exercise mode. First become comfortable breathing with the mask at rest, then perform the prescribed cycling or walking while staff monitor breathing, oxygen and symptoms. Do not alter pressures or tighten the mask excessively. Do not start with facial trauma or intolerable claustrophobia; stop and alert staff for distress, leaks, chest pain or worsening breathlessness.",
+        "source_precautions": [
+          "BiPAP/CPAP during cycle or treadmill exercise",
+          "Offloads respiratory muscles — allows higher training intensity",
+          "Requires acclimatization to mask during exercise",
+          "Most benefit in severe COPD with hypercapnia"
+        ],
+        "source_contraindications": [
+          "Claustrophobia severe",
+          "Facial trauma"
+        ],
+        "dose_policy": "Individual assessment and prescription determine exercise dose, settings and progression; registry defaults are not universal patient doses.",
+        "source_reconciliation": "Exact original registry identity and procedural facts retained with primary evidence for technique and safety.",
+        "primary_sources": [
+          "https://pubmed.ncbi.nlm.nih.gov/30242790/",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC8074437/"
+        ]
+      },
+      "instructions": {
+        "en": "Use this specialist supervised training only after the respiratory team selects the ventilator settings, interface and exercise mode. First become comfortable breathing with the mask at rest, then perform the prescribed cycling or walking while staff monitor breathing, oxygen and symptoms. Do not alter pressures or tighten the mask excessively. Do not start with facial trauma or intolerable claustrophobia; stop and alert staff for distress, leaks, chest pain or worsening breathlessness.",
+        "ru": "Это специализированное контролируемое занятие проводится после выбора респираторной командой настроек вентилятора, интерфейса и нагрузки. Сначала освойте спокойное дыхание в маске в покое, затем выполняйте назначенную езду или ходьбу под контролем дыхания, кислорода и симптомов. Не меняйте давления и не перетягивайте маску. Не начинайте при травме лица или непереносимой клаустрофобии; при дистрессе, утечках, боли в груди или усилении одышки остановитесь и сообщите персоналу.",
+        "uz-Latn": "Bu maxsus nazoratli mashqni nafas jamoasi ventilyator sozlamasi, niqob va mashq turini tanlagach bajaring. Avval tinch holatda niqob bilan qulay nafasga o'rganing, keyin xodimlar nafas, kislorod va belgilarni kuzatganda belgilangan velosiped yoki yurishni bajaring. Bosimlarni o'zgartirmang, niqobni ortiqcha siqmang. Yuz jarohati yoki chidab bo'lmas klaustrofobiyada boshlamang; bezovtalik, havo sizishi, ko'krak og'rig'i yoki nafas qisishi kuchaysa to'xtab xodimlarga ayting.",
+        "uz-Cyrl": "Бу махсус назоратли машқни нафас жамоаси вентилятор созламаси, ниқоб ва машқ турини танлагач бажаринг. Аввал тинч ҳолатда ниқоб билан қулай нафасга ўрганинг, кейин ходимлар нафас, кислород ва белгиларни кузатганда белгиланган велосипед ёки юришни бажаринг. Босимларни ўзгартирманг, ниқобни ортиқча сиқманг. Юз жароҳати ёки чидаб бўлмас клаустрофобияда бошламанг; безовталик, ҳаво сизиши, кўкрак оғриғи ёки нафас қисиши кучайса тўхтаб ходимларга айтинг."
+      }
+    },
+    {
+      "exercise_id": "ONCO_WALL_PUSH_008",
+      "canonical_name": "Wall Push-ups Post-Mastectomy",
+      "source_file": "app/services/registries/oncology_registry.py",
+      "source_line": 250,
+      "clinical_representation": {
+        "procedure": "Begin only when your breast surgery team permits arm loading and the wound is secure. Face a wall, place your palms at the taught comfortable height and width, and keep your body aligned. Bend the elbows to bring your chest gently toward the wall, then breathe out as you press away without shrugging. Use the prescribed small range; stop for wound pulling, pain or new arm swelling. Do not perform with wound separation or acute uncontrolled lymphoedema.",
+        "source_precautions": [],
+        "source_contraindications": [
+          "Wound dehiscence",
+          "Acute lymphedema"
+        ],
+        "dose_policy": "Individual assessment and prescription determine exercise dose, settings and progression; registry defaults are not universal patient doses.",
+        "source_reconciliation": "Exact original registry identity and procedural facts retained with primary evidence for technique and safety.",
+        "primary_sources": [
+          "https://www.cuh.nhs.uk/patient-information/cardiac-rehabilitation-home-exercise-guidelines/",
+          "https://www.dbth.nhs.uk/physiotherapy-following-breast-cancer-surgery/"
+        ]
+      },
+      "instructions": {
+        "en": "Begin only when your breast surgery team permits arm loading and the wound is secure. Face a wall, place your palms at the taught comfortable height and width, and keep your body aligned. Bend the elbows to bring your chest gently toward the wall, then breathe out as you press away without shrugging. Use the prescribed small range; stop for wound pulling, pain or new arm swelling. Do not perform with wound separation or acute uncontrolled lymphoedema.",
+        "ru": "Начинайте только после разрешения нагрузки на руки командой операции на груди и надёжного заживления раны. Встаньте лицом к стене, поставьте ладони на показанные удобные высоту и ширину, сохраняйте линию тела. Согните локти, мягко приблизив грудь к стене, затем выдохните, отталкиваясь без подъёма плеч. Используйте назначенный небольшой диапазон; остановитесь при натяжении раны, боли или новом отёке руки. Не выполняйте при расхождении раны или острой неконтролируемой лимфедеме.",
+        "uz-Latn": "Ko'krak jarrohligi jamoasi qo'lga yuk berishga ruxsat etib, yara mustahkam bo'lgach boshlang. Devorga yuzlanib, kaftlarni ko'rsatilgan qulay balandlik va kenglikda qo'ying, gavdani bir chiziqda tuting. Tirsakni bukib ko'krakni yengil devorga yaqinlashtiring, keyin yelkani ko'tarmay itarilganda nafas chiqaring. Belgilangan kichik oraliqdan foydalaning; yara tortilishi, og'riq yoki yangi qo'l shishida to'xtang. Yara ajralishi yoki o'tkir nazoratsiz limfedemada bajarmang.",
+        "uz-Cyrl": "Кўкрак жарроҳлиги жамоаси қўлга юк беришга рухсат этиб, яра мустаҳкам бўлгач бошланг. Деворга юзланиб, кафтларни кўрсатилган қулай баландлик ва кенгликда қўйинг, гавдани бир чизиқда тутинг. Тирсакни букиб кўкракни енгил деворга яқинлаштиринг, кейин елкани кўтармай итарилганда нафас чиқаринг. Белгиланган кичик оралиқдан фойдаланинг; яра тортилиши, оғриқ ёки янги қўл шишида тўхтанг. Яра ажралиши ёки ўткир назоратсиз лимфедемада бажарманг."
+      }
+    },
+    {
+      "exercise_id": "ONCO_INTERVAL_WALK_009",
+      "canonical_name": "Interval Walking - Chemotherapy Fatigue",
+      "source_file": "app/services/registries/oncology_registry.py",
+      "source_line": 270,
+      "clinical_representation": {
+        "procedure": "Choose a level route with a place to rest and alternate the prescribed comfortable walking bouts with slower walking or seated rest. Keep the pace controlled and adjust the day's work to treatment symptoms rather than forcing a fixed total time. Do not begin with severe anaemia or severe neutropenia until the oncology team assesses and approves the plan. Stop for dizziness, chest pain, unusual breathlessness or marked weakness; fever during chemotherapy needs urgent oncology advice.",
+        "source_precautions": [],
+        "source_contraindications": [
+          "Severe neutropenia",
+          "Severe anemia"
+        ],
+        "dose_policy": "Individual assessment and prescription determine exercise dose, settings and progression; registry defaults are not universal patient doses.",
+        "source_reconciliation": "Exact original registry identity and procedural facts retained with primary evidence for technique and safety.",
+        "primary_sources": [
+          "https://www.macmillan.org.uk/cancer-information-and-support/treatment/preparing-for-treatment/physical-activity-and-cancer/exercising-safely",
+          "https://www.cuh.nhs.uk/our-services/cancer-services/safe-exercising-during-cancer-treatment/",
+          "https://www.gloshospitals.nhs.uk/your-visit/patient-information-leaflets/managing-fatigue-after-brain-injury/"
+        ]
+      },
+      "instructions": {
+        "en": "Choose a level route with a place to rest and alternate the prescribed comfortable walking bouts with slower walking or seated rest. Keep the pace controlled and adjust the day's work to treatment symptoms rather than forcing a fixed total time. Do not begin with severe anaemia or severe neutropenia until the oncology team assesses and approves the plan. Stop for dizziness, chest pain, unusual breathlessness or marked weakness; fever during chemotherapy needs urgent oncology advice.",
+        "ru": "Выберите ровный маршрут с местом отдыха, чередуйте назначенные комфортные отрезки ходьбы с более медленной ходьбой или отдыхом сидя. Контролируйте темп и адаптируйте дневную нагрузку к симптомам лечения, не добивайтесь фиксированного времени любой ценой. При тяжёлой анемии или нейтропении не начинайте до оценки и разрешения онкологической команды. Прекращайте при головокружении, боли в груди, необычной одышке или сильной слабости; температура во время химиотерапии требует срочного онкологического совета.",
+        "uz-Latn": "Dam joyi bor tekis yo'lni tanlab, belgilangan qulay yurish davrlarini sekin yurish yoki o'tirib dam bilan almashtiring. Tezlikni nazorat qiling, qat'iy umumiy vaqtni majburlamay kunlik yukni davolash belgilariga moslang. Og'ir anemiya yoki og'ir neytropeniyada onkologiya jamoasi baholab ruxsat bermaguncha boshlamang. Bosh aylanishi, ko'krak og'rig'i, noodatiy nafas qisishi yoki kuchli kuchsizlikda to'xtang; kimyoterapiyada isitma zudlik bilan onkologiya maslahatini talab qiladi.",
+        "uz-Cyrl": "Дам жойи бор текис йўлни танлаб, белгиланган қулай юриш даврларини секин юриш ёки ўтириб дам билан алмаштиринг. Тезликни назорат қилинг, қатъий умумий вақтни мажбурламай кунлик юкни даволаш белгиларига мосланг. Оғир анемия ёки оғир нейтропенияда онкология жамоаси баҳолаб рухсат бермагунча бошламанг. Бош айланиши, кўкрак оғриғи, ноодатий нафас қисиши ёки кучли кучсизликда тўхтанг; кимётерапияда иситма зудлик билан онкология маслаҳатини талаб қилади."
+      }
+    },
+    {
+      "exercise_id": "ONCO_LYMPH_DRAIN_010",
+      "canonical_name": "Lymphedema Self-Drainage Massage",
+      "source_file": "app/services/registries/oncology_registry.py",
+      "source_line": 294,
+      "clinical_representation": {
+        "procedure": "Use only the drainage route and sequence taught by your lymphoedema therapist for your surgery and swelling. With relaxed hands, stretch the skin slowly and gently in the demonstrated direction, releasing between strokes; this is not deep muscle massage or forceful squeezing of the swollen limb. Follow the taught breathing and preparation steps. Do not massage an infected area or with suspected or confirmed deep-vein thrombosis; stop for pain, redness, warmth or increased swelling and contact the team.",
+        "source_precautions": [],
+        "source_contraindications": [
+          "Active infection area",
+          "DVT"
+        ],
+        "dose_policy": "Individual assessment and prescription determine exercise dose, settings and progression; registry defaults are not universal patient doses.",
+        "source_reconciliation": "Exact original registry identity and procedural facts retained with primary evidence for technique and safety.",
+        "primary_sources": [
+          "https://www.gatesheadhealth.nhs.uk/resources/simple-lymphatic-drainage/"
+        ]
+      },
+      "instructions": {
+        "en": "Use only the drainage route and sequence taught by your lymphoedema therapist for your surgery and swelling. With relaxed hands, stretch the skin slowly and gently in the demonstrated direction, releasing between strokes; this is not deep muscle massage or forceful squeezing of the swollen limb. Follow the taught breathing and preparation steps. Do not massage an infected area or with suspected or confirmed deep-vein thrombosis; stop for pain, redness, warmth or increased swelling and contact the team.",
+        "ru": "Используйте только путь и последовательность дренажа, показанные специалистом по лимфедеме для вашей операции и отёка. Расслабленными руками медленно и мягко растягивайте кожу в показанном направлении, отпуская между движениями; это не глубокий массаж мышц и не сильное выжимание отёчной конечности. Соблюдайте показанные дыхание и подготовку. Не массируйте инфицированную область и при подозреваемом или подтверждённом тромбозе глубоких вен; при боли, красноте, тепле или усилении отёка остановитесь и свяжитесь с командой.",
+        "uz-Latn": "Faqat limfedema terapevti operatsiya va shishingizga mos o'rgatgan drenaj yo'li va tartibini ishlating. Bo'sh qo'llar bilan terini ko'rsatilgan yo'nalishda sekin yengil cho'zib, har silash orasida qo'yib yuboring; bu chuqur mushak massaji yoki shishgan oyoq-qo'lni kuchli siqish emas. O'rgatilgan nafas va tayyorgarlikka amal qiling. Infeksiyali joyni yoki taxmin qilingan yoxud tasdiqlangan chuqur vena trombozida massaj qilmang; og'riq, qizarish, issiqlik yoki shish oshsa to'xtab jamoaga bog'laning.",
+        "uz-Cyrl": "Фақат лимфедема терапевти операция ва шишингизга мос ўргатган дренаж йўли ва тартибини ишлатинг. Бўш қўллар билан терини кўрсатилган йўналишда секин енгил чўзиб, ҳар силаш орасида қўйиб юборинг; бу чуқур мушак массажи ёки шишган оёқ-қўлни кучли сиқиш эмас. Ўргатилган нафас ва тайёргарликка амал қилинг. Инфексияли жойни ёки тахмин қилинган ёхуд тасдиқланган чуқур вена тромбозида массаж қилманг; оғриқ, қизариш, иссиқлик ёки шиш ошса тўхтаб жамоага боғланинг."
+      }
+    },
+    {
+      "exercise_id": "ONCO_RESIST_011",
+      "canonical_name": "Resistance Training - Cancer Survivor",
+      "source_file": "app/services/registries/oncology_registry.py",
+      "source_line": 314,
+      "clinical_representation": {
+        "procedure": "Have the oncology rehabilitation team select movements and loads for your treatment history, bone health and current blood counts. Perform the taught resistance exercises slowly with controlled lowering and breathing out during effort; rest between sets. Do not load a bone affected by metastasis without specialist assessment and a site-specific plan, and do not train with severe thrombocytopenia. Stop for new focal bone pain, bleeding, dizziness or unusual breathlessness and seek review.",
+        "source_precautions": [],
+        "source_contraindications": [
+          "Bone metastasis",
+          "Severe thrombocytopenia"
+        ],
+        "dose_policy": "Individual assessment and prescription determine exercise dose, settings and progression; registry defaults are not universal patient doses.",
+        "source_reconciliation": "Exact original registry identity and procedural facts retained with primary evidence for technique and safety.",
+        "primary_sources": [
+          "https://www.macmillan.org.uk/cancer-information-and-support/treatment/preparing-for-treatment/physical-activity-and-cancer/exercising-safely",
+          "https://www.cuh.nhs.uk/our-services/cancer-services/safe-exercising-during-cancer-treatment/"
+        ],
+        "source_safety_resolution": {
+          "resolution": "Replace blanket bone-metastasis exclusion with specialist fracture-risk and site-specific assessment; affected bone must not be loaded without an approved adapted plan. Severe thrombocytopenia remains an exclusion.",
+          "metadata_action": "Replace conflicting source precaution/dose/contraindication metadata at integration; retained source arrays are provenance, not active prescribing rules."
+        }
+      },
+      "instructions": {
+        "en": "Have the oncology rehabilitation team select movements and loads for your treatment history, bone health and current blood counts. Perform the taught resistance exercises slowly with controlled lowering and breathing out during effort; rest between sets. Do not load a bone affected by metastasis without specialist assessment and a site-specific plan, and do not train with severe thrombocytopenia. Stop for new focal bone pain, bleeding, dizziness or unusual breathlessness and seek review.",
+        "ru": "Пусть онкореабилитационная команда подберёт движения и веса по лечению, состоянию костей и текущим показателям крови. Выполняйте показанные силовые упражнения медленно, контролируя опускание и выдыхая при усилии; отдыхайте между подходами. Не нагружайте кость с метастазом без специализированной оценки и плана для этого участка, не занимайтесь при тяжёлой тромбоцитопении. При новой локальной костной боли, кровотечении, головокружении или необычной одышке прекратите и обратитесь за оценкой.",
+        "uz-Latn": "Onkologik reabilitatsiya jamoasi davolash tarixi, suyak salomatligi va hozirgi qon ko'rsatkichiga mos harakat va yukni tanlasin. O'rgatilgan kuch mashqlarini sekin, tushirishni nazorat qilib va kuch sarflaganda nafas chiqarib bajaring; to'plam orasida dam oling. Metastazli suyakka mutaxassis bahosi va shu joyga mos rejasiz yuk bermang, og'ir trombotsitopeniyada mashq qilmang. Yangi mahalliy suyak og'rig'i, qonash, bosh aylanishi yoki noodatiy nafas qisishida to'xtab tekshiruvga murojaat qiling.",
+        "uz-Cyrl": "Онкологик реабилитация жамоаси даволаш тарихи, суяк саломатлиги ва ҳозирги қон кўрсаткичига мос ҳаракат ва юкни танласин. Ўргатилган куч машқларини секин, туширишни назорат қилиб ва куч сарфлаганда нафас чиқариб бажаринг; тўплам орасида дам олинг. Метастазли суякка мутахассис баҳоси ва шу жойга мос режасиз юк берманг, оғир тромбоцитопенияда машқ қилманг. Янги маҳаллий суяк оғриғи, қонаш, бош айланиши ёки ноодатий нафас қисишида тўхтаб текширувга мурожаат қилинг."
+      }
+    },
+    {
+      "exercise_id": "ONCO_PELVIC_012",
+      "canonical_name": "Pelvic Floor Exercises - Prostate Post-Op",
+      "source_file": "app/services/registries/oncology_registry.py",
+      "source_line": 334,
+      "clinical_representation": {
+        "procedure": "Start or resume only when the prostate surgery team permits and after the urinary catheter is removed. In a comfortable position, gently tighten and lift the muscles as if stopping wind and urine, keeping the buttocks and thighs relaxed and breathing normally. Hold for the prescribed comfortable time, then fully release before the next contraction; use the taught slow and quick contractions. Do not practise by repeatedly stopping urine flow, and seek advice for pain or difficulty emptying the bladder.",
+        "source_precautions": [],
+        "source_contraindications": [
+          "Catheter in situ"
+        ],
+        "dose_policy": "Individual assessment and prescription determine exercise dose, settings and progression; registry defaults are not universal patient doses.",
+        "source_reconciliation": "Exact original registry identity and procedural facts retained with primary evidence for technique and safety.",
+        "primary_sources": [
+          "https://leaflets.ekhuft.nhs.uk/pelvic-floor-exercises-for-men-undergoing-radical-prostatectomy/html/"
+        ]
+      },
+      "instructions": {
+        "en": "Start or resume only when the prostate surgery team permits and after the urinary catheter is removed. In a comfortable position, gently tighten and lift the muscles as if stopping wind and urine, keeping the buttocks and thighs relaxed and breathing normally. Hold for the prescribed comfortable time, then fully release before the next contraction; use the taught slow and quick contractions. Do not practise by repeatedly stopping urine flow, and seek advice for pain or difficulty emptying the bladder.",
+        "ru": "Начинайте или возобновляйте только с разрешения команды операции на простате и после удаления мочевого катетера. В удобной позе мягко сожмите и поднимите мышцы, как для удержания газов и мочи, расслабляя ягодицы и бёдра и дыша обычно. Удерживайте назначенное комфортное время, затем полностью расслабляйте до следующего сокращения; используйте показанные медленные и быстрые сокращения. Не тренируйтесь регулярным прерыванием мочеиспускания, обращайтесь за советом при боли или трудностях опорожнения.",
+        "uz-Latn": "Faqat prostata jarrohligi jamoasi ruxsat bergach va siydik kateteri olingach boshlang yoki davom ettiring. Qulay holatda gaz va siydikni ushlagandek mushaklarni yengil qisib yuqoriga torting, dumba va sonni bo'sh tutib odatdagidek nafas oling. Belgilangan qulay vaqt ushlab, keyingi qisishdan oldin to'liq bo'shating; o'rgatilgan sekin va tez qisishlarni bajaring. Siydik oqimini takror to'xtatib mashq qilmang, og'riq yoki pufakni bo'shatish qiyinligida maslahat oling.",
+        "uz-Cyrl": "Фақат простата жарроҳлиги жамоаси рухсат бергач ва сийдик катетери олингач бошланг ёки давом эттиринг. Қулай ҳолатда газ ва сийдикни ушлагандек мушакларни енгил қисиб юқорига тортинг, думба ва сонни бўш тутиб одатдагидек нафас олинг. Белгиланган қулай вақт ушлаб, кейинги қисишдан олдин тўлиқ бўшатинг; ўргатилган секин ва тез қисишларни бажаринг. Сийдик оқимини такрор тўхтатиб машқ қилманг, оғриқ ёки пуфакни бўшатиш қийинлигида маслаҳат олинг."
+      }
+    },
+    {
+      "exercise_id": "PULM_CF_EXERCISE_001",
+      "canonical_name": "Cystic Fibrosis Exercise Program",
+      "source_file": "app/services/registries/pulmonary_registry.py",
+      "source_line": 1458,
+      "clinical_representation": {
+        "procedure": "Follow the cystic fibrosis team's individual combination of aerobic and strength exercise, with warm-up, recovery and prescribed oxygen monitoring. Coordinate fluids and salt with your CF plan, especially in heat; do not make arbitrary changes. Continue the prescribed airway-clearance routine because exercise is an addition, not an automatic replacement. Stop at your individual oxygen or symptom action limit, without waiting for a very low reading; do not exercise with major coughing of blood or pneumothorax and obtain urgent care for acute breathing deterioration.",
+        "source_precautions": [
+          "Aerobic + strength combination",
+          "Exercise aids mucus clearance (can partially replace ACBT)",
+          "Hydration critical — salt supplementation",
+          "Monitor SpO2, especially at altitude or heat"
+        ],
+        "source_contraindications": [
+          "SpO2 <80% with exercise",
+          "Massive hemoptysis",
+          "Pneumothorax"
+        ],
+        "dose_policy": "Individual assessment and prescription determine exercise dose, settings and progression; registry defaults are not universal patient doses.",
+        "source_reconciliation": "Exact original registry identity and procedural facts retained with primary evidence for technique and safety.",
+        "primary_sources": [
+          "https://www.cff.org/medical-professionals/cf-airway-clearance-therapies-clinical-care-guidelines",
+          "https://www.cff.org/managing-cf/creating-fitness-plan-works-you"
+        ],
+        "source_safety_resolution": {
+          "resolution": "Replace claim that exercise can partially replace ACBT: CF Foundation recommends exercise as an adjunct, not a substitute. Replace the unsafe universal SpO2 <80% stopping threshold with individualized prescribed oxygen/action limits; do not wait for profound desaturation. Fluids/salt individualized.",
+          "metadata_action": "Replace conflicting source precaution/dose/contraindication metadata at integration; retained source arrays are provenance, not active prescribing rules."
+        }
+      },
+      "instructions": {
+        "en": "Follow the cystic fibrosis team's individual combination of aerobic and strength exercise, with warm-up, recovery and prescribed oxygen monitoring. Coordinate fluids and salt with your CF plan, especially in heat; do not make arbitrary changes. Continue the prescribed airway-clearance routine because exercise is an addition, not an automatic replacement. Stop at your individual oxygen or symptom action limit, without waiting for a very low reading; do not exercise with major coughing of blood or pneumothorax and obtain urgent care for acute breathing deterioration.",
+        "ru": "Следуйте индивидуальному сочетанию аэробной и силовой нагрузки команды муковисцидоза с разминкой, восстановлением и назначенным контролем кислорода. Согласуйте жидкость и соль с планом муковисцидоза, особенно в жару; не меняйте произвольно. Продолжайте назначенное очищение дыхательных путей: упражнения дополняют, а не автоматически заменяют его. Останавливайтесь по личному кислородному или симптомному порогу, не дожидаясь очень низкого показателя; не занимайтесь при обильном кровохарканье или пневмотораксе, при остром ухудшении дыхания нужна срочная помощь.",
+        "uz-Latn": "Mukovissidoz jamoasining shaxsiy aerob va kuch mashqlari birikmasiga, qizish, tiklanish va belgilangan kislorod kuzatuviga amal qiling. Ayniqsa issiqda suyuqlik va tuzni mukovissidoz rejasiga moslang, o'zboshimcha o'zgartirmang. Belgilangan nafas yo'lini tozalashni davom ettiring: mashq qo'shimcha, avtomatik o'rinbosar emas. Juda past natijani kutmay, shaxsiy kislorod yoki belgi chora chegarasida to'xtang; ko'p qon tuflash yoki pnevmotoraksda mashq qilmang, nafas keskin yomonlashsa shoshilinch yordam oling.",
+        "uz-Cyrl": "Муковиссидоз жамоасининг шахсий аэроб ва куч машқлари бирикмасига, қизиш, тикланиш ва белгиланган кислород кузатувига амал қилинг. Айниқса иссиқда суюқлик ва тузни муковиссидоз режасига мосланг, ўзбошимча ўзгартирманг. Белгиланган нафас йўлини тозалашни давом эттиринг: машқ қўшимча, автоматик ўринбосар эмас. Жуда паст натижани кутмай, шахсий кислород ёки белги чора чегарасида тўхтанг; кўп қон туфлаш ёки пневмотораксда машқ қилманг, нафас кескин ёмонлашса шошилинч ёрдам олинг."
+      }
+    },
+    {
+      "exercise_id": "PULM_ICU_STAND_FRAME_001",
+      "canonical_name": "Standing Frame (ICU Early Mobilization)",
+      "source_file": "app/services/registries/pulmonary_registry.py",
+      "source_line": 1528,
+      "clinical_representation": {
+        "procedure": "Only the trained ICU team should position and secure you in the assessed standing frame or tilt device, protecting the airway and all lines. They gradually raise the support to the selected angle while continuously checking blood pressure, heart rate, oxygen and symptoms. Do not release straps or attempt to step away. Do not start with unstable circulation, an unstable spinal injury or active bleeding; staff lower the device and reassess for faintness, distress or adverse monitored changes.",
+        "source_precautions": [
+          "Tilt table or standing hoist for intubated patients",
+          "Orthostatic challenge promotes cardiovascular reconditioning",
+          "Weight-bearing stimulus prevents bone loss",
+          "Monitor BP, HR, SpO2 throughout"
+        ],
+        "source_contraindications": [
+          "Hemodynamic instability",
+          "Unstable spinal injury",
+          "Active hemorrhage"
+        ],
+        "dose_policy": "Individual assessment and prescription determine exercise dose, settings and progression; registry defaults are not universal patient doses.",
+        "source_reconciliation": "Exact original registry identity and procedural facts retained with primary evidence for technique and safety.",
+        "primary_sources": [
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC13269416/",
+          "https://www.nth.nhs.uk/resources/critical-care-rehabilitation-manual-the-road-to-recovery/"
+        ]
+      },
+      "instructions": {
+        "en": "Only the trained ICU team should position and secure you in the assessed standing frame or tilt device, protecting the airway and all lines. They gradually raise the support to the selected angle while continuously checking blood pressure, heart rate, oxygen and symptoms. Do not release straps or attempt to step away. Do not start with unstable circulation, an unstable spinal injury or active bleeding; staff lower the device and reassess for faintness, distress or adverse monitored changes.",
+        "ru": "Только обученная команда реанимации размещает и фиксирует вас в подобранном вертикализаторе или наклонном устройстве, защищая дыхательные пути и линии. Постепенно поднимает опору до выбранного угла, постоянно проверяя давление, пульс, кислород и симптомы. Не расстёгивайте ремни и не пытайтесь шагнуть. Не начинайте при нестабильном кровообращении, нестабильной травме позвоночника или активном кровотечении; при дурноте, дистрессе или неблагоприятных показателях персонал опускает устройство и повторно оценивает состояние.",
+        "uz-Latn": "Faqat o'rgatilgan reanimatsiya jamoasi sizni baholangan tik turgizuvchi yoki qiyalatiluvchi moslamaga joylashtirib mahkamlasin, nafas yo'li va barcha naychalarni himoyalasin. Ular bosim, puls, kislorod va belgilarni doim tekshirib tayanchni tanlangan burchakkacha sekin ko'taradi. Tasmalarni bo'shatmang, chiqib qadam tashlashga urinmang. Beqaror qon aylanishi, beqaror umurtqa jarohati yoki faol qonashda boshlamang; hush ketayotgandek holat, bezovtalik yoki noxush ko'rsatkichda xodimlar moslamani tushirib qayta baholaydi.",
+        "uz-Cyrl": "Фақат ўргатилган реанимация жамоаси сизни баҳоланган тик тургизувчи ёки қиялатилувчи мосламага жойлаштириб маҳкамласин, нафас йўли ва барча найчаларни ҳимояласин. Улар босим, пульс, кислород ва белгиларни доим текшириб таянчни танланган бурчаккача секин кўтаради. Тасмаларни бўшатманг, чиқиб қадам ташлашга уринманг. Беқарор қон айланиши, беқарор умуртқа жароҳати ёки фаол қонашда бошламанг; ҳуш кетаётгандек ҳолат, безовталик ёки нохуш кўрсаткичда ходимлар мосламани тушириб қайта баҳолайди."
+      }
+    },
+    {
+      "exercise_id": "PULM_6MWT_TRAIN_001",
+      "canonical_name": "6MWT-Based Walking Training",
+      "source_file": "app/services/registries/pulmonary_registry.py",
+      "source_line": 1640,
+      "clinical_representation": {
+        "procedure": "Use the walking pace and continuous or interval format set by the therapist from your assessed 6-minute walk performance. Walk on the agreed level route with your usual aid and prescribed oxygen, warming up gently and resting as directed. Record symptoms and completed time for reassessment rather than repeating a maximal test yourself. Do not begin with unstable angina or resting oxygen below your prescribed safe range; stop for chest pain, dizziness, excessive breathlessness or reaching the team's oxygen stop limit.",
+        "source_precautions": [
+          "Target speed: 80-85% of 6MWT speed",
+          "Continuous or interval format",
+          "Re-test 6MWT every 4-6 weeks to adjust",
+          "MCID: 30m improvement = clinically meaningful"
+        ],
+        "source_contraindications": [
+          "Unstable angina",
+          "SpO2 <85% at rest"
+        ],
+        "dose_policy": "Individual assessment and prescription determine exercise dose, settings and progression; registry defaults are not universal patient doses.",
+        "source_reconciliation": "Exact original registry identity and procedural facts retained with primary evidence for technique and safety.",
+        "primary_sources": [
+          "https://www.lhch.nhs.uk/leaflets/download/lhch-64ad25d5100656.38569594",
+          "https://www.nhs.uk/conditions/chronic-obstructive-pulmonary-disease-copd/treatment/"
+        ],
+        "source_safety_resolution": {
+          "resolution": "Replace universal resting SpO2 <85% exclusion as the sole boundary with the prescribed safe resting and exertional ranges. Fixed 80-85% pace and retest dates require individual assessed prescription.",
+          "metadata_action": "Replace conflicting source precaution/dose/contraindication metadata at integration; retained source arrays are provenance, not active prescribing rules."
+        }
+      },
+      "instructions": {
+        "en": "Use the walking pace and continuous or interval format set by the therapist from your assessed 6-minute walk performance. Walk on the agreed level route with your usual aid and prescribed oxygen, warming up gently and resting as directed. Record symptoms and completed time for reassessment rather than repeating a maximal test yourself. Do not begin with unstable angina or resting oxygen below your prescribed safe range; stop for chest pain, dizziness, excessive breathlessness or reaching the team's oxygen stop limit.",
+        "ru": "Используйте темп и непрерывный либо интервальный формат, назначенные реабилитологом по оценённой 6-минутной ходьбе. Идите по согласованному ровному маршруту с привычной опорой и назначенным кислородом, мягко разминаясь и отдыхая по указанию. Записывайте симптомы и время для оценки, не повторяйте максимальный тест самостоятельно. Не начинайте при нестабильной стенокардии или кислороде в покое ниже назначенной безопасной зоны; прекращайте при боли в груди, головокружении, чрезмерной одышке или кислородном пороге остановки команды.",
+        "uz-Latn": "Terapevt baholangan 6 daqiqalik yurish natijasidan belgilagan tezlik va uzluksiz yoki interval usuldan foydalaning. Kelishilgan tekis yo'lda odatdagi tayanch va belgilangan kislorod bilan, yengil qizib va ko'rsatmaga ko'ra dam olib yuring. Maksimal testni o'zingiz takrorlamay, qayta baholash uchun belgi va bajarilgan vaqtni yozing. Beqaror stenokardiya yoki tinch holatda kislorod belgilangan xavfsiz oraliqdan past bo'lsa boshlamang; ko'krak og'rig'i, bosh aylanishi, ortiqcha nafas qisishi yoki jamoaning kislorod to'xtash chegarasida to'xtang.",
+        "uz-Cyrl": "Терапевт баҳоланган 6 дақиқалик юриш натижасидан белгилаган тезлик ва узлуксиз ёки интервал усулдан фойдаланинг. Келишилган текис йўлда одатдаги таянч ва белгиланган кислород билан, енгил қизиб ва кўрсатмага кўра дам олиб юринг. Максимал тестни ўзингиз такрорламай, қайта баҳолаш учун белги ва бажарилган вақтни ёзинг. Беқарор стенокардия ёки тинч ҳолатда кислород белгиланган хавфсиз оралиқдан паст бўлса бошламанг; кўкрак оғриғи, бош айланиши, ортиқча нафас қисиши ёки жамоанинг кислород тўхташ чегарасида тўхтанг."
+      }
+    },
+    {
+      "exercise_id": "ONCO_BALANCE_NEURO_013",
+      "canonical_name": "Balance Training - Chemotherapy Neuropathy",
+      "source_file": "app/services/registries/oncology_registry.py",
+      "source_line": 354,
+      "clinical_representation": {
+        "procedure": "Have balance, foot sensation and footwear assessed before practising. Stand beside a secure support with the prescribed helper and perform only the taught stance, weight-shift or stepping tasks, keeping your eyes open unless specifically assessed otherwise. Check the feet for pressure or injury and keep the floor clear. Severe ataxia requires an assisted specialist plan; do not practise unsupported. Stop for instability, dizziness or a new neurological change.",
+        "source_precautions": [],
+        "source_contraindications": [
+          "Severe ataxia"
+        ],
+        "dose_policy": "Individual assessment and prescription determine exercise dose, settings and progression; registry defaults are not universal patient doses.",
+        "source_reconciliation": "Exact original registry identity and procedural facts retained with primary evidence for technique and safety.",
+        "primary_sources": [
+          "https://www.macmillan.org.uk/cancer-information-and-support/treatment/preparing-for-treatment/physical-activity-and-cancer/exercising-safely",
+          "https://www.cuh.nhs.uk/patient-information/balance-exercises-for-cardiac-rehabilitation/",
+          "https://www.diabetes.org.uk/about-diabetes/looking-after-diabetes/complications/feet/taking-care-of-your-feet"
+        ]
+      },
+      "instructions": {
+        "en": "Have balance, foot sensation and footwear assessed before practising. Stand beside a secure support with the prescribed helper and perform only the taught stance, weight-shift or stepping tasks, keeping your eyes open unless specifically assessed otherwise. Check the feet for pressure or injury and keep the floor clear. Severe ataxia requires an assisted specialist plan; do not practise unsupported. Stop for instability, dizziness or a new neurological change.",
+        "ru": "До занятия оцените равновесие, чувствительность стоп и обувь. Встаньте у надёжной опоры с назначенным помощником и выполняйте только показанные стойки, переносы веса или шаги, держа глаза открытыми, если отдельно не оценён другой вариант. Проверяйте стопы на давление и травмы, освободите пол. Тяжёлая атаксия требует специализированного плана с помощью; не занимайтесь без опоры. Остановитесь при неустойчивости, головокружении или новом неврологическом изменении.",
+        "uz-Latn": "Mashqdan oldin muvozanat, oyoq sezgisi va oyoq kiyimni baholating. Mustahkam tayanch yonida belgilangan yordamchi bilan turib, faqat o'rgatilgan turish, vazn ko'chirish yoki qadam vazifalarini bajaring; alohida boshqacha baholanmagan bo'lsa ko'zni ochiq tuting. Oyoqda bosim yoki jarohatni tekshiring, polni bo'sh tuting. Og'ir ataksiya yordamli maxsus rejani talab qiladi; tayanchsiz mashq qilmang. Beqarorlik, bosh aylanishi yoki yangi nevrologik o'zgarishda to'xtang.",
+        "uz-Cyrl": "Машқдан олдин мувозанат, оёқ сезгиси ва оёқ кийимни баҳолатинг. Мустаҳкам таянч ёнида белгиланган ёрдамчи билан туриб, фақат ўргатилган туриш, вазн кўчириш ёки қадам вазифаларини бажаринг; алоҳида бошқача баҳоланмаган бўлса кўзни очиқ тутинг. Оёқда босим ёки жароҳатни текширинг, полни бўш тутинг. Оғир атаксия ёрдамли махсус режани талаб қилади; таянчсиз машқ қилманг. Беқарорлик, бош айланиши ёки янги неврологик ўзгаришда тўхтанг."
+      }
+    }
+  ]
+}

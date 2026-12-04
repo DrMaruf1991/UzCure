@@ -1,0 +1,365 @@
+{
+  "schema_version": 1,
+  "records": [
+    {
+      "exercise_id": "OCC_HANDWRITING_011",
+      "canonical_name": "Handwriting Retraining",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 865,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Affected-hand writing; simple shapes and lines progressing to meaningful text; thicker pen adaptation.",
+          "generated_plan_histories_used": false
+        },
+        "procedural_sources": [
+          {
+            "path": "app/services/registries/occupational_registry.py",
+            "line": 269,
+            "exercise_id": "OCC_HANDWRITING_011",
+            "precautions": null,
+            "contraindications": []
+          }
+        ],
+        "external_support": [
+          {
+            "url": "https://www.nbt.nhs.uk/our-services/a-z-services/physiotherapy/specialist-physiotherapy-service/therapy-erehab-video-resources/therapy-erehab-upper-limb-co-ordination",
+            "supports": "Affected-hand writing; simple shapes and lines progressing to meaningful text; thicker pen adaptation.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Sit comfortably at a table and support the paper. With the hand being retrained, trace large simple shapes or draw straight lines, then practise letters and your name. Progress to short meaningful sentences as control improves. A thicker pen or comfortable grip may help. Date your samples to compare progress; pause when fatigue or pain reduces control.",
+        "canonical_english_before_localization": "Sit comfortably at a table and support the paper. With the hand being retrained, trace large simple shapes or draw straight lines, then practise letters and your name. Progress to short meaningful sentences as control improves. A thicker pen or comfortable grip may help. Date your samples to compare progress; pause when fatigue or pain reduces control.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "Sit comfortably at a table and support the paper. With the hand being retrained, trace large simple shapes or draw straight lines, then practise letters and your name. Progress to short meaningful sentences as control improves. A thicker pen or comfortable grip may help. Date your samples to compare progress; pause when fatigue or pain reduces control.",
+        "ru": "Сядьте удобно за стол и закрепите лист. Рукой, которую тренируете, обводите крупные простые фигуры или рисуйте прямые линии, затем пишите буквы и своё имя. По мере улучшения контроля переходите к коротким осмысленным предложениям. Может помочь более толстая ручка или удобная насадка. Ставьте дату на образцах, чтобы сравнивать результаты; делайте паузу, если усталость или боль ухудшает контроль.",
+        "uz-Latn": "Stol yonida qulay o'tirib, qog'ozni mahkamlang. Mashq qilayotgan qo'lingiz bilan katta oddiy shakllarni chizing yoki to'g'ri chiziqlar torting, keyin harflar va ismingizni yozing. Harakat nazorati yaxshilangach, qisqa mazmunli gaplarga o'ting. Yo'g'onroq ruchka yoki qulay tutqich yordam berishi mumkin. Natijani solishtirish uchun namunalarga sana qo'ying; charchoq yoki og'riq nazoratni pasaytirsa, tanaffus qiling.",
+        "uz-Cyrl": "Стол ёнида қулай ўтириб, қоғозни маҳкамланг. Машқ қилаётган қўлингиз билан катта оддий шаклларни чизинг ёки тўғри чизиқлар тортинг, кейин ҳарфлар ва исмингизни ёзинг. Ҳаракат назорати яхшилангач, қисқа мазмунли гапларга ўтинг. Йўғонроқ ручка ёки қулай тутқич ёрдам бериши мумкин. Натижани солиштириш учун намуналарга сана қўйинг; чарчоқ ёки оғриқ назоратни пасайтирса, танаффус қилинг."
+      }
+    },
+    {
+      "exercise_id": "OCC_GRIP_006",
+      "canonical_name": "Grip Strengthening - Graduated Resistance",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 864,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Therapist-selected putty mass grip; graded resistance; native acute tendon repair exclusion.",
+          "generated_plan_histories_used": false
+        },
+        "procedural_sources": [
+          {
+            "path": "app/services/registries/occupational_registry.py",
+            "line": 169,
+            "exercise_id": "OCC_GRIP_006",
+            "precautions": null,
+            "contraindications": [
+              "Acute tendon repair"
+            ]
+          }
+        ],
+        "external_support": [
+          {
+            "url": "https://www.guysandstthomas.nhs.uk/health-information/therapeutic-putty-exercises-hand-and-finger-strength",
+            "supports": "Therapist-selected putty mass grip; graded resistance; native acute tendon repair exclusion.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Use the resistance of therapy putty selected by your hand therapist. Form a ball in your palm, squeeze it with all your fingers, then release fully. Keep the movement controlled and comfortable. Increase resistance only when your therapist advises; repetitions and rests follow your individual plan. Do not perform resisted gripping during acute tendon-repair recovery without surgical-team clearance. Stop for increasing pain or swelling.",
+        "canonical_english_before_localization": "Use the resistance of therapy putty selected by your hand therapist. Form a ball in your palm, squeeze it with all your fingers, then release fully. Keep the movement controlled and comfortable. Increase resistance only when your therapist advises; repetitions and rests follow your individual plan. Do not perform resisted gripping during acute tendon-repair recovery without surgical-team clearance. Stop for increasing pain or swelling.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "Use the resistance of therapy putty selected by your hand therapist. Form a ball in your palm, squeeze it with all your fingers, then release fully. Keep the movement controlled and comfortable. Increase resistance only when your therapist advises; repetitions and rests follow your individual plan. Do not perform resisted gripping during acute tendon-repair recovery without surgical-team clearance. Stop for increasing pain or swelling.",
+        "ru": "Используйте терапевтический пластилин той плотности, которую подобрал специалист по кисти. Сформируйте шарик в ладони, сожмите его всеми пальцами и полностью расслабьте хват. Двигайтесь плавно, без дискомфорта. Увеличивайте сопротивление только по рекомендации специалиста; повторы и отдых — по индивидуальному плану. В раннем периоде после восстановления сухожилия не сжимайте с сопротивлением без разрешения хирургической команды. При нарастании боли или отёка остановитесь.",
+        "uz-Latn": "Qo'l terapevti tanlagan qarshilikdagi davolash plastilinidan foydalaning. Kaftingizda shar yasang, barcha barmoqlaringiz bilan siqing, keyin to'liq bo'shating. Harakatni nazorat bilan, qulay bajaring. Qarshilikni faqat terapevt tavsiyasi bilan oshiring; takror va dam olishni shaxsiy rejangizga moslang. Pay tiklanganidan keyingi dastlabki tiklanish davrida jarrohlik jamoasi ruxsatisiz qarshilik bilan siqmang. Og'riq yoki shish kuchaysa, to'xtang.",
+        "uz-Cyrl": "Қўл терапевти танлаган қаршиликдаги даволаш пластилинидан фойдаланинг. Кафтингизда шар ясанг, барча бармоқларингиз билан сиқинг, кейин тўлиқ бўшатинг. Ҳаракатни назорат билан, қулай бажаринг. Қаршиликни фақат терапевт тавсияси билан оширинг; такрор ва дам олишни шахсий режангизга мосланг. Пай тикланганидан кейинги дастлабки тикланиш даврида жарроҳлик жамоаси рухсатисиз қаршилик билан сиқманг. Оғриқ ёки шиш кучайса, тўхтанг."
+      }
+    },
+    {
+      "exercise_id": "OCC_KITCHEN_007",
+      "canonical_name": "Simulated Kitchen Tasks",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 866,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Occupational kitchen task rehearsal using assessed nonslip mat and adapted utensils; cold safe simulation before heat or sharp tools.",
+          "generated_plan_histories_used": false
+        },
+        "procedural_sources": [
+          {
+            "path": "app/services/registries/occupational_registry.py",
+            "line": 189,
+            "exercise_id": "OCC_KITCHEN_007",
+            "precautions": null,
+            "contraindications": []
+          }
+        ],
+        "external_support": [
+          {
+            "url": "https://www.royalberkshire.nhs.uk/media/4hqdhfj4/household-gadgets-and-adaptations_sep24.pdf",
+            "supports": "Occupational kitchen task rehearsal using assessed nonslip mat and adapted utensils; cold safe simulation before heat or sharp tools.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "With your occupational therapist, rehearse a familiar kitchen task using empty or cold containers on a stable work surface. Arrange the items within safe reach and practise the sequence of picking up, positioning and using the utensils. Use an assessed non-slip mat or adapted handles when needed. Work seated if standing is unsafe. Add hot liquids, sharp tools or cooking only after the therapist has assessed your handling, attention and safety; rest when tired.",
+        "canonical_english_before_localization": "With your occupational therapist, rehearse a familiar kitchen task using empty or cold containers on a stable work surface. Arrange the items within safe reach and practise the sequence of picking up, positioning and using the utensils. Use an assessed non-slip mat or adapted handles when needed. Work seated if standing is unsafe. Add hot liquids, sharp tools or cooking only after the therapist has assessed your handling, attention and safety; rest when tired.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "With your occupational therapist, rehearse a familiar kitchen task using empty or cold containers on a stable work surface. Arrange the items within safe reach and practise the sequence of picking up, positioning and using the utensils. Use an assessed non-slip mat or adapted handles when needed. Work seated if standing is unsafe. Add hot liquids, sharp tools or cooking only after the therapist has assessed your handling, attention and safety; rest when tired.",
+        "ru": "С эрготерапевтом отработайте знакомое кухонное действие, используя пустые ёмкости или ёмкости с холодным содержимым на устойчивой поверхности. Разместите предметы в безопасной досягаемости и потренируйте последовательность: взять, расположить и использовать принадлежности. При необходимости используйте подобранный нескользящий коврик или адаптированные ручки. Если стоять небезопасно, работайте сидя. Переходите к горячим жидкостям, острым инструментам или приготовлению пищи только после оценки движений, внимания и безопасности специалистом; отдыхайте при усталости.",
+        "uz-Latn": "Ergoterapevt bilan tanish oshxona ishini mustahkam yuzada bo'sh yoki sovuq mahsulotli idishlar bilan mashq qiling. Buyumlarni xavfsiz yetadigan joyga qo'yib, ularni olish, joylashtirish va anjomlardan foydalanish ketma-ketligini mashq qiling. Zarur bo'lsa, mutaxassis tanlagan sirpanmaydigan taglik yoki moslashtirilgan tutqichlardan foydalaning. Tik turish xavfsiz bo'lmasa, o'tirib ishlang. Issiq suyuqlik, o'tkir asbob yoki ovqat pishirishga faqat terapevt qo'l harakati, diqqat va xavfsizlikni baholagach o'ting; charchaganda dam oling.",
+        "uz-Cyrl": "Эрготерапевт билан таниш ошхона ишини мустаҳкам юзада бўш ёки совуқ маҳсулотли идишлар билан машқ қилинг. Буюмларни хавфсиз етадиган жойга қўйиб, уларни олиш, жойлаштириш ва анжомлардан фойдаланиш кетма-кетлигини машқ қилинг. Зарур бўлса, мутахассис танлаган сирпанмайдиган таглик ёки мослаштирилган тутқичлардан фойдаланинг. Тик туриш хавфсиз бўлмаса, ўтириб ишланг. Иссиқ суюқлик, ўткир асбоб ёки овқат пиширишга фақат терапевт қўл ҳаракати, диққат ва хавфсизликни баҳолагач ўтинг; чарчаганда дам олинг."
+      }
+    },
+    {
+      "exercise_id": "OCC_DRESSING_008",
+      "canonical_name": "Dressing Practice - Buttons and Zippers",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 861,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Button and zipper functional practice with individually assessed button hook or zipper pull.",
+          "generated_plan_histories_used": false
+        },
+        "procedural_sources": [
+          {
+            "path": "app/services/registries/occupational_registry.py",
+            "line": 209,
+            "exercise_id": "OCC_DRESSING_008",
+            "precautions": null,
+            "contraindications": []
+          }
+        ],
+        "external_support": [
+          {
+            "url": "https://www.royalberkshire.nhs.uk/media/4hqdhfj4/household-gadgets-and-adaptations_sep24.pdf",
+            "supports": "Button and zipper functional practice with individually assessed button hook or zipper pull.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Sit securely and place the garment where you can see and reach its fastenings. Practise fastening and unfastening a button, then opening and closing the zipper, using the hand technique shown by your occupational therapist. Stabilise the fabric rather than pulling hard on it. If finger control is limited, practise with a therapist-selected button hook or zipper pull after demonstration. Start with manageable fastenings and progress to your own clothing; pause for hand pain or fatigue.",
+        "canonical_english_before_localization": "Sit securely and place the garment where you can see and reach its fastenings. Practise fastening and unfastening a button, then opening and closing the zipper, using the hand technique shown by your occupational therapist. Stabilise the fabric rather than pulling hard on it. If finger control is limited, practise with a therapist-selected button hook or zipper pull after demonstration. Start with manageable fastenings and progress to your own clothing; pause for hand pain or fatigue.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "Sit securely and place the garment where you can see and reach its fastenings. Practise fastening and unfastening a button, then opening and closing the zipper, using the hand technique shown by your occupational therapist. Stabilise the fabric rather than pulling hard on it. If finger control is limited, practise with a therapist-selected button hook or zipper pull after demonstration. Start with manageable fastenings and progress to your own clothing; pause for hand pain or fatigue.",
+        "ru": "Сядьте устойчиво и расположите одежду так, чтобы видеть застёжки и доставать до них. Потренируйтесь застёгивать и расстёгивать пуговицу, затем открывать и закрывать молнию способом, который показал эрготерапевт. Удерживайте ткань, а не тяните её с силой. При ограниченном контроле пальцев после показа используйте подобранный крючок для пуговиц или удлинитель язычка молнии. Начните с удобных застёжек и переходите к своей одежде; делайте паузу при боли в кисти или усталости.",
+        "uz-Latn": "Barqaror o'tirib, kiyimni taqilmalari ko'rinadigan va qo'l yetadigan joyga qo'ying. Ergoterapevt ko'rsatgan qo'l usuli bilan tugmani qadash va yechishni, keyin fermuarni ochish va yopishni mashq qiling. Matoni qattiq tortmay, mahkam tuting. Barmoqlar nazorati cheklangan bo'lsa, ko'rsatmadan keyin terapevt tanlagan tugma ilgagi yoki fermuar tutqichidan foydalaning. Oson taqilmalardan boshlab, o'z kiyimingizga o'ting; qo'l og'risa yoki charchasa, tanaffus qiling.",
+        "uz-Cyrl": "Барқарор ўтириб, кийимни тақилмалари кўринадиган ва қўл етадиган жойга қўйинг. Эрготерапевт кўрсатган қўл усули билан тугмани қадаш ва ечишни, кейин фермуарни очиш ва ёпишни машқ қилинг. Матони қаттиқ тортмай, маҳкам тутинг. Бармоқлар назорати чекланган бўлса, кўрсатмадан кейин терапевт танлаган тугма илгаги ёки фермуар тутқичидан фойдаланинг. Осон тақилмалардан бошлаб, ўз кийимингизга ўтинг; қўл оғриса ёки чарчаса, танаффус қилинг."
+      }
+    },
+    {
+      "exercise_id": "OCC_STANDING_009",
+      "canonical_name": "Standing Tolerance Training",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 870,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Graded upright tolerance with clinical assistance and orthostatic monitoring; severe orthostatic hypotension excluded.",
+          "generated_plan_histories_used": false
+        },
+        "procedural_sources": [
+          {
+            "path": "app/services/registries/occupational_registry.py",
+            "line": 229,
+            "exercise_id": "OCC_STANDING_009",
+            "precautions": null,
+            "contraindications": [
+              "Severe orthostatic hypotension"
+            ]
+          }
+        ],
+        "external_support": [
+          {
+            "url": "https://cce.upmc.com/sites/default/files/media/2022-10/Dr.%20Harrington%20Pressure%20Injury%20Panel%20_Sitting%20Protocols_%20Harrington.pdf",
+            "supports": "Graded upright tolerance with clinical assistance and orthostatic monitoring; severe orthostatic hypotension excluded.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Begin only after your therapist has assessed safe upright tolerance and the required standing support. Move gradually from sitting into supported standing with the prescribed assistance; keep the feet supported and do not lock or collapse the knees. Practise a short standing period, then sit to rest, increasing time only as individually advised. Do not start with severe orthostatic hypotension. If dizziness, faintness, pallor or blurred vision occurs, stop and return safely to a supported lower position with help; have blood pressure and symptoms checked.",
+        "canonical_english_before_localization": "Begin only after your therapist has assessed safe upright tolerance and the required standing support. Move gradually from sitting into supported standing with the prescribed assistance; keep the feet supported and do not lock or collapse the knees. Practise a short standing period, then sit to rest, increasing time only as individually advised. Do not start with severe orthostatic hypotension. If dizziness, faintness, pallor or blurred vision occurs, stop and return safely to a supported lower position with help; have blood pressure and symptoms checked.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "Begin only after your therapist has assessed safe upright tolerance and the required standing support. Move gradually from sitting into supported standing with the prescribed assistance; keep the feet supported and do not lock or collapse the knees. Practise a short standing period, then sit to rest, increasing time only as individually advised. Do not start with severe orthostatic hypotension. If dizziness, faintness, pallor or blurred vision occurs, stop and return safely to a supported lower position with help; have blood pressure and symptoms checked.",
+        "ru": "Начинайте после оценки переносимости вертикального положения и необходимой опоры специалистом. Постепенно переходите из сидения в стояние с опорой и назначенной помощью; сохраняйте опору стоп, не переразгибайте колени и не допускайте их подкашивания. Постойте недолго, затем сядьте отдохнуть; увеличивайте время только по индивидуальной рекомендации. Не начинайте при тяжёлой ортостатической гипотензии. При головокружении, предобморочном состоянии, бледности или затуманивании зрения остановитесь и с помощью безопасно вернитесь в более низкое положение с опорой; проверьте давление и симптомы.",
+        "uz-Latn": "Terapevt tik holatga chidamlilik va kerakli tayanchni baholagandan keyin boshlang. Belgilangan yordam bilan o'tirishdan tayanchli tik turishga asta o'ting; oyoq panjalari tayanchda tursin, tizzalarni ortiqcha yozmang va bukilib ketishiga yo'l qo'ymang. Qisqa vaqt turib, keyin o'tirib dam oling; vaqtni faqat shaxsiy tavsiyaga ko'ra oshiring. Og'ir ortostatik gipotenziyada boshlamang. Bosh aylanishi, hushdan ketayotgandek his, oqarish yoki ko'rish xiralashsa, to'xtang va yordam bilan xavfsiz ravishda pastroq tayanchli holatga qayting; qon bosimi va belgilar tekshirilsin.",
+        "uz-Cyrl": "Терапевт тик ҳолатга чидамлилик ва керакли таянчни баҳолагандан кейин бошланг. Белгиланган ёрдам билан ўтиришдан таянчли тик туришга аста ўтинг; оёқ панжалари таянчда турсин, тиззаларни ортиқча ёзманг ва букилиб кетишига йўл қўйманг. Қисқа вақт туриб, кейин ўтириб дам олинг; вақтни фақат шахсий тавсияга кўра оширинг. Оғир ортостатик гипотензияда бошламанг. Бош айланиши, ҳушдан кетаётгандек ҳис, оқариш ёки кўриш хиралашса, тўхтанг ва ёрдам билан хавфсиз равишда пастроқ таянчли ҳолатга қайтинг; қон босими ва белгилар текширилсин."
+      }
+    },
+    {
+      "exercise_id": "OCC_WHEELCHAIR_012",
+      "canonical_name": "Wheelchair Propulsion Training",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 872,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Fitted manual wheelchair propulsion with long smooth strokes and shoulder protection; native shoulder instability excluded.",
+          "generated_plan_histories_used": false
+        },
+        "procedural_sources": [
+          {
+            "path": "app/services/registries/occupational_registry.py",
+            "line": 289,
+            "exercise_id": "OCC_WHEELCHAIR_012",
+            "precautions": null,
+            "contraindications": [
+              "Shoulder instability"
+            ]
+          }
+        ],
+        "external_support": [
+          {
+            "url": "https://pva.org/wp-content/uploads/2021/09/cpg_upperlimb.pdf",
+            "supports": "Fitted manual wheelchair propulsion with long smooth strokes and shoulder protection; native shoulder instability excluded.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Use a correctly fitted manual wheelchair on a clear, level route, with a therapist initially supervising. Release the brakes when ready to move. Push the hand rims with long, smooth strokes and let the hands return comfortably before the next push, avoiding rapid short pushes and raised shoulders. Practise controlled stopping and turning at low speed. Rest before shoulder fatigue develops. Do not practise propulsion with shoulder instability until assessed; stop for shoulder pain or loss of control.",
+        "canonical_english_before_localization": "Use a correctly fitted manual wheelchair on a clear, level route, with a therapist initially supervising. Release the brakes when ready to move. Push the hand rims with long, smooth strokes and let the hands return comfortably before the next push, avoiding rapid short pushes and raised shoulders. Practise controlled stopping and turning at low speed. Rest before shoulder fatigue develops. Do not practise propulsion with shoulder instability until assessed; stop for shoulder pain or loss of control.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "Use a correctly fitted manual wheelchair on a clear, level route, with a therapist initially supervising. Release the brakes when ready to move. Push the hand rims with long, smooth strokes and let the hands return comfortably before the next push, avoiding rapid short pushes and raised shoulders. Practise controlled stopping and turning at low speed. Rest before shoulder fatigue develops. Do not practise propulsion with shoulder instability until assessed; stop for shoulder pain or loss of control.",
+        "ru": "Используйте правильно подобранную ручную коляску на свободном ровном участке, сначала под наблюдением специалиста. Когда готовы ехать, отпустите тормоза. Толкайте обручи длинными плавными движениями и свободно возвращайте руки перед следующим толчком; избегайте частых коротких толчков и подъёма плеч. Тренируйте контролируемую остановку и повороты на малой скорости. Отдыхайте до появления усталости плеч. При нестабильности плечевого сустава не тренируйте передвижение до оценки специалистом; при боли в плече или потере контроля остановитесь.",
+        "uz-Latn": "To'g'ri moslangan qo'lda boshqariladigan aravachada, ochiq va tekis yo'lda, avval terapevt nazoratida mashq qiling. Yurishga tayyor bo'lgach, tormozlarni bo'shating. Gardishlarni uzun, ravon harakat bilan itaring va keyingi itarishdan oldin qo'llarni qulay qaytaring; tez-tez qisqa itarish va yelkalarni ko'tarishdan saqlaning. Past tezlikda nazoratli to'xtash va burilishni mashq qiling. Yelkalar charchashidan oldin dam oling. Yelka bo'g'imi beqaror bo'lsa, baholashgacha aravachani haydashni mashq qilmang; yelka og'risa yoki boshqaruv yo'qolsa, to'xtang.",
+        "uz-Cyrl": "Тўғри мосланган қўлда бошқариладиган аравачада, очиқ ва текис йўлда, аввал терапевт назоратида машқ қилинг. Юришга тайёр бўлгач, тормозларни бўшатинг. Гардишларни узун, равон ҳаракат билан итаринг ва кейинги итаришдан олдин қўлларни қулай қайтаринг; тез-тез қисқа итариш ва елкаларни кўтаришдан сақланинг. Паст тезликда назоратли тўхташ ва бурилишни машқ қилинг. Елкалар чарчашидан олдин дам олинг. Елка бўғими беқарор бўлса, баҳолашгача аравачани ҳайдашни машқ қилманг; елка оғриса ёки бошқарув йўқолса, тўхтанг."
+      }
+    },
+    {
+      "exercise_id": "OCC_VISUAL_SCAN_013",
+      "canonical_name": "Visual Scanning Training - Neglect",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 871,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Neglect scanning using affected-side visual anchor and photo naming with prompts.",
+          "generated_plan_histories_used": false
+        },
+        "procedural_sources": [
+          {
+            "path": "app/services/registries/occupational_registry.py",
+            "line": 309,
+            "exercise_id": "OCC_VISUAL_SCAN_013",
+            "precautions": null,
+            "contraindications": []
+          }
+        ],
+        "external_support": [
+          {
+            "url": "https://php.cumbria.nhs.uk/patients/resources/neuropsychology/perceptual-difficulties",
+            "supports": "Neglect scanning using affected-side visual anchor and photo naming with prompts.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Sit in a quiet place with a picture or page in front of you. Place a bright marker at the edge on the neglected side, as your therapist demonstrates. Look for that marker, then deliberately scan across the whole picture and name the people or objects you see. Return to the marker to check for missed items; a helper can cue you to look toward the neglected side. Rest when attention fades. Practise seated before applying this strategy during movement; this exercise does not establish that walking or driving is safe.",
+        "canonical_english_before_localization": "Sit in a quiet place with a picture or page in front of you. Place a bright marker at the edge on the neglected side, as your therapist demonstrates. Look for that marker, then deliberately scan across the whole picture and name the people or objects you see. Return to the marker to check for missed items; a helper can cue you to look toward the neglected side. Rest when attention fades. Practise seated before applying this strategy during movement; this exercise does not establish that walking or driving is safe.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "Sit in a quiet place with a picture or page in front of you. Place a bright marker at the edge on the neglected side, as your therapist demonstrates. Look for that marker, then deliberately scan across the whole picture and name the people or objects you see. Return to the marker to check for missed items; a helper can cue you to look toward the neglected side. Rest when attention fades. Practise seated before applying this strategy during movement; this exercise does not establish that walking or driving is safe.",
+        "ru": "Сядьте в тихом месте, положив перед собой картинку или страницу. По показу специалиста разместите яркую метку у края со стороны игнорируемого пространства. Найдите метку взглядом, затем последовательно осмотрите всю картинку, называя людей или предметы. Вернитесь к метке и проверьте, ничего ли не пропустили; помощник может напоминать смотреть в игнорируемую сторону. Отдыхайте при снижении внимания. Сначала тренируйтесь сидя, прежде чем применять приём в движении; это упражнение не подтверждает безопасность ходьбы или вождения.",
+        "uz-Latn": "Tinch joyda o'tirib, oldingizga rasm yoki sahifa qo'ying. Terapevt ko'rsatganidek, e'tibordan chetda qoladigan tomondagi chetga yorqin belgi qo'ying. Shu belgini ko'z bilan toping, keyin butun rasmni tartib bilan ko'zdan kechirib, ko'rgan odam yoki buyumlarni ayting. Belgiga qaytib, o'tkazib yuborilgan narsalarni tekshiring; yordamchi e'tibordan chetda qoladigan tomonga qarashni eslatishi mumkin. Diqqat pasaysa, dam oling. Usulni harakatda qo'llashdan oldin o'tirib mashq qiling; bu mashq yurish yoki mashina haydash xavfsizligini tasdiqlamaydi.",
+        "uz-Cyrl": "Тинч жойда ўтириб, олдингизга расм ёки саҳифа қўйинг. Терапевт кўрсатганидек, эътибордан четда қоладиган томондаги четга ёрқин белги қўйинг. Шу белгини кўз билан топинг, кейин бутун расмни тартиб билан кўздан кечириб, кўрган одам ёки буюмларни айтинг. Белгига қайтиб, ўтказиб юборилган нарсаларни текширинг; ёрдамчи эътибордан четда қоладиган томонга қарашни эслатиши мумкин. Диққат пасайса, дам олинг. Усулни ҳаракатда қўллашдан олдин ўтириб машқ қилинг; бу машқ юриш ёки машина ҳайдаш хавфсизлигини тасдиқламайди."
+      }
+    },
+    {
+      "exercise_id": "OCC_DUAL_TASK_010",
+      "canonical_name": "Cognitive-Motor Dual Task Training",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 862,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Add simple counting to an already safe therapist-selected motor task, simplify if motor control deteriorates; native severe cognitive impairment excluded.",
+          "generated_plan_histories_used": false
+        },
+        "procedural_sources": [
+          {
+            "path": "app/services/registries/occupational_registry.py",
+            "line": 249,
+            "exercise_id": "OCC_DUAL_TASK_010",
+            "precautions": null,
+            "contraindications": [
+              "Severe cognitive impairment"
+            ]
+          }
+        ],
+        "external_support": [
+          {
+            "url": "https://www.merseycare.nhs.uk/patient-leaflets/balance-and-gait",
+            "supports": "Add simple counting to an already safe therapist-selected motor task, simplify if motor control deteriorates; native severe cognitive impairment excluded.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "With your therapist, first perform the chosen standing or walking task safely on its own, using the prescribed support. Then add a simple mental task such as counting aloud while maintaining the same controlled movement. Keep the route clear and a helper close when needed. If balance, step control or attention deteriorates, stop the mental task and return to the movement alone or sit to rest. Increase difficulty only after both tasks remain safe. Do not use this exercise with severe cognitive impairment that prevents following safety instructions.",
+        "canonical_english_before_localization": "With your therapist, first perform the chosen standing or walking task safely on its own, using the prescribed support. Then add a simple mental task such as counting aloud while maintaining the same controlled movement. Keep the route clear and a helper close when needed. If balance, step control or attention deteriorates, stop the mental task and return to the movement alone or sit to rest. Increase difficulty only after both tasks remain safe. Do not use this exercise with severe cognitive impairment that prevents following safety instructions.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "With your therapist, first perform the chosen standing or walking task safely on its own, using the prescribed support. Then add a simple mental task such as counting aloud while maintaining the same controlled movement. Keep the route clear and a helper close when needed. If balance, step control or attention deteriorates, stop the mental task and return to the movement alone or sit to rest. Increase difficulty only after both tasks remain safe. Do not use this exercise with severe cognitive impairment that prevents following safety instructions.",
+        "ru": "Со специалистом сначала безопасно выполните выбранное задание стоя или при ходьбе отдельно, используя назначенную опору. Затем добавьте простое умственное задание, например счёт вслух, сохраняя контроль движения. Освободите путь и при необходимости держите помощника рядом. Если ухудшаются равновесие, контроль шагов или внимание, прекратите умственное задание и вернитесь к одному движению либо сядьте отдохнуть. Повышайте сложность только при безопасном выполнении обеих задач. Не выполняйте это упражнение при тяжёлом когнитивном нарушении, мешающем соблюдать инструкции безопасности.",
+        "uz-Latn": "Terapevt bilan avval tanlangan tik turish yoki yurish vazifasini belgilangan tayanchdan foydalanib, alohida xavfsiz bajaring. Keyin harakat nazoratini saqlagan holda ovoz chiqarib sanash kabi oddiy aqliy vazifani qo'shing. Yo'lni bo'sh tuting va kerak bo'lsa, yordamchi yoningizda bo'lsin. Muvozanat, qadam nazorati yoki diqqat yomonlashsa, aqliy vazifani to'xtatib, faqat harakatga qayting yoki o'tirib dam oling. Ikkala vazifa ham xavfsiz bajarilgandagina murakkablikni oshiring. Xavfsizlik ko'rsatmalariga amal qilishga to'sqinlik qiladigan og'ir kognitiv buzilishda bu mashqni bajarmang.",
+        "uz-Cyrl": "Терапевт билан аввал танланган тик туриш ёки юриш вазифасини белгиланган таянчдан фойдаланиб, алоҳида хавфсиз бажаринг. Кейин ҳаракат назоратини сақлаган ҳолда овоз чиқариб санаш каби оддий ақлий вазифани қўшинг. Йўлни бўш тутинг ва керак бўлса, ёрдамчи ёнингизда бўлсин. Мувозанат, қадам назорати ёки диққат ёмонлашса, ақлий вазифани тўхтатиб, фақат ҳаракатга қайтинг ёки ўтириб дам олинг. Иккала вазифа ҳам хавфсиз бажарилгандагина мураккабликни оширинг. Хавфсизлик кўрсатмаларига амал қилишга тўсқинлик қиладиган оғир когнитив бузилишда бу машқни бажарманг."
+      }
+    }
+  ]
+}

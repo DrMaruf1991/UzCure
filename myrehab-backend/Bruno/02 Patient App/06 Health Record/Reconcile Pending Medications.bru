@@ -1,0 +1,64 @@
+meta {
+  name: Reconcile Pending Medications
+  type: http
+  seq: 16
+}
+
+post {
+  url: {{baseUrl}}/api/patient-medications/{{patientId}}/reconcile-pending
+  body: none
+  auth: bearer
+}
+
+params:query {
+  ~activate_without_schedule: False
+}
+
+params:path {
+  patient_id: {{patientId}}
+}
+
+auth:bearer {
+  token: {{patientAccessToken}}
+}
+
+docs {
+  # Reconcile Pending Medications
+
+  `POST /api/patient-medications/{patient_id}/reconcile-pending`
+
+  Confirm ALL of a patient's pending AI-proposed medications in one action,
+  attributed to the requesting doctor.
+
+  This is the reconciliation step of the doctor's "approve & send" flow: the
+  plan's medications were already shown drug-by-drug (with editable dose times)
+  in the plan composer, so the doctor's approval IS the per-drug review the
+  reconciliation gate requires. Confirming here flips each pending row to an
+  active, reminder-firing, safety-bearing fact (`is_active=True`,
+  `reconciliation_status='reconciled'`) attributed to the reconciling doctor —
+  exactly the per-med `/reconcile` confirm path, applied to the whole pending
+  set. The doctor's edited dose_times (carried onto the pending rows at
+  delivery) are preserved; nothing here re-derives or overwrites them.
+
+  Idempotent: a second call finds no pending rows and reconciles zero. Only
+  rows already persisted as pending are touched — a drug the doctor removed in
+  the composer never becomes a pending row, so it is never activated here.
+
+  | | |
+  |---|---|
+  | App | `patient` |
+  | Role required | `patient` |
+  | Auth | Bearer `{{patientAccessToken}}` |
+  | Route group | `patient_write` |
+  | Rollout | `disabled` - reviewed and mounted, but NOT cleared for client rollout. It answers if you call it -- confirm with the backend team before shipping a screen on it. |
+
+  **Retry (requires_idempotency_key).** Repeating the call can create a DUPLICATE row. The server does not de-duplicate these today, so never retry automatically -- surface the failure and let the person decide.
+
+  ## Responses
+  - `200` Successful Response
+  - `422` Validation Error
+
+  ## Variables
+  - `{{patientId}}` - filled in by `GET /api/patient/home`
+
+}

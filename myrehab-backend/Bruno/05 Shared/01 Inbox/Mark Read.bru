@@ -1,0 +1,41 @@
+meta {
+  name: Mark Read
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/api/inbox/{{inboxItemType}}/{{inboxItemId}}/read
+  body: none
+  auth: inherit
+}
+
+params:path {
+  item_type: {{inboxItemType}}
+  item_id: {{inboxItemId}}
+}
+
+docs {
+  # Mark Read
+
+  `POST /api/inbox/{item_type}/{item_id}/read`
+
+  | | |
+  |---|---|
+  | App | `shared` |
+  | Role required | `authenticated` |
+  | Auth | Bearer `{{accessToken}}` - whichever role signed in last |
+  | Route group | `shared_write` |
+  | Rollout | `shadow` - reviewed and mounted; the client may build against it. |
+
+  **Retry (server_idempotent).** Repeating the call produces the same end state, so a retry is safe -- but it is a WRITE, so retry with backoff, not in a tight loop.
+
+  ## Responses
+  - `200` Successful Response
+  - `422` Validation Error
+
+  ## Variables
+  - `{{inboxItemId}}` - filled in by `GET /api/inbox/`
+  - `{{inboxItemType}}` - filled in by `GET /api/inbox/`
+
+}

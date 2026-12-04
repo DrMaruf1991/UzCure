@@ -1,0 +1,21 @@
+{
+  "job_id": "jrapproved0001", "status": "approved", "progress_step": "done", "patient_id": 42,
+  "phases": [
+    { "id": "understanding", "state": "done", "started_at": "2026-09-12T10:00:02Z", "completed_at": "2026-09-12T10:00:40Z" },
+    { "id": "constructing", "state": "done", "started_at": "2026-09-12T10:00:41Z", "completed_at": "2026-09-12T10:03:30Z" },
+    { "id": "verifying", "state": "done", "started_at": "2026-09-12T10:03:31Z", "completed_at": "2026-09-12T10:04:10Z" }
+  ],
+  "stage_timeline": [], "server_time": "2026-09-12T10:20:00Z",
+  "liveness": "terminal", "attempt_count": 1, "output_language": "en", "edit_count": 1, "has_original_result": true,
+  "verdict": "proceed", "is_actionable": true, "escalation_level": null, "escalation_reasons": [],
+  "error_code": null, "failure_class": null,
+  "created_at": "2026-09-12T10:00:00Z", "started_at": "2026-09-12T10:00:01Z", "completed_at": "2026-09-12T10:15:00Z",
+  "result": {
+    "plan_metadata": { "start_date": "2026-09-08", "patient_name": "Dilshod Karimov", "patient_id": "42", "diagnosis_short": "Post-stroke left hemiparesis, subacute phase", "total_duration_weeks": 6 },
+    "verdict": "proceed", "is_actionable": true, "abstention_reason": "",
+    "phases": [ { "phase_number": 1, "phase_name": "Standing balance and safe transfers", "duration": "Weeks 1-3", "goal": "Stand two minutes unsupported", "exercises": [
+      { "name": "Sit-to-stand from a raised chair", "sets": 3, "reps": 8, "frequency": "Twice daily", "days_per_week": 6, "origin": "registry", "has_video": true, "video_url": "https://myrehabvideos.blob.core.windows.net/demo/sit-to-stand.mp4", "media_state": "available" }
+    ] } ],
+    "safety_alerts": []
+  }
+}

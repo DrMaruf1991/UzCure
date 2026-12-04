@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UzCure — Tizimga kirish</title>
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/loader.css">
+  <link rel="stylesheet" href="css/login.css">
+</head>
+<body>
+<div id="app">
+<div data-uz-loader="" data-theme="light"></div>
+<div style="min-height:100vh;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));background:#FFFFFF">
+
+  <main data-screen-label="Login" style="display:flex;flex-direction:column;padding:28px clamp(20px,5vw,64px)">
+    <div style="display:flex;align-items:center;gap:16px">
+      <a href="index.html" style="display:flex"><img src="assets/logo-dark.svg" alt="UzCure" style="display:block;height:26px;width:auto"></a>
+      <a href="index.html" style="margin-left:auto;display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:10px;font-weight:500;font-size:14px;line-height:20px;color:#525866;transition:background .15s ease" class="l-h0"><i class="ri-arrow-left-line"></i>Bosh sahifa</a>
+    </div>
+
+    <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:40px 0">
+      <div style="width:100%;max-width:400px;animation:uzrise .45s cubic-bezier(.16,1,.3,1) both">
+
+        <div data-if="isForm" style="display:contents">
+          <span style="width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:#EBF1FF;color:#335CFF;font-size:24px;box-shadow:inset 0 0 0 1px #C0D5FF"><i class="ri-shield-user-line"></i></span>
+          <h1 style="margin:20px 0 0;font-family:var(--font-display);font-weight:500;font-size:32px;line-height:40px;letter-spacing:-.02em">Tizimga kirish</h1>
+          <p style="margin:8px 0 0;font-size:15px;line-height:22px;color:#525866">Kabinetingiz rolingizga qarab avtomatik ochiladi.</p>
+
+          <div style="margin-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:2px;padding:3px;border-radius:10px;background:#F7F7F7;border:1px solid #EBEBEB">
+            <button type="button" data-tpl-style="appearance:none;border:0;cursor:pointer;padding:8px 12px;border-radius:8px;font:500 14px/20px inherit;font-family:inherit;background:{{ tabPwBg }};color:{{ tabPwColor }};box-shadow:{{ tabPwShadow }};transition:background .15s ease,color .15s ease" data-on="click:toPassword">Parol bilan</button>
+            <button type="button" data-tpl-style="appearance:none;border:0;cursor:pointer;padding:8px 12px;border-radius:8px;font:500 14px/20px inherit;font-family:inherit;background:{{ tabSmsBg }};color:{{ tabSmsColor }};box-shadow:{{ tabSmsShadow }};transition:background .15s ease,color .15s ease" data-on="click:toSms">SMS kod bilan</button>
+          </div>
+
+          <form style="margin-top:20px;display:flex;flex-direction:column;gap:16px" data-on="submit:submit">
+            <label style="display:flex;flex-direction:column;gap:6px">
+              <span style="font-weight:500;font-size:14px;line-height:20px">Telefon raqam</span>
+              <span data-tpl-style="display:flex;align-items:center;gap:10px;height:44px;padding:0 12px;border-radius:10px;border:1px solid {{ phoneBorder }};background:#FFFFFF;box-shadow:{{ phoneRing }};transition:border-color .15s ease,box-shadow .15s ease">
+                <i class="ri-phone-line" style="font-size:18px;color:#A3A3A3"></i>
+                <span style="font-weight:500;font-size:14px;color:#525866">+998</span>
+                <span style="width:1px;height:20px;background:#EBEBEB"></span>
+                <input type="tel" inputmode="numeric" autocomplete="tel" placeholder="90 123 45 67" style="flex:1;min-width:0;height:100%;border:0;outline:0;background:transparent;font:inherit;font-size:14px;color:#0E121B;letter-spacing:.02em" data-prop-value="phone" data-on="input:onPhone;focus:focusPhone;blur:blur">
+              </span>
+            </label>
+
+            <div data-if="isPassword" style="display:contents">
+              <label style="display:flex;flex-direction:column;gap:6px">
+                <span style="display:flex;align-items:center"><span style="font-weight:500;font-size:14px;line-height:20px">Parol</span><a href="#" style="margin-left:auto;font-weight:500;font-size:13px;line-height:20px" data-on="click:forgot">Parolni unutdingizmi?</a></span>
+                <span data-tpl-style="display:flex;align-items:center;gap:10px;height:44px;padding:0 6px 0 12px;border-radius:10px;border:1px solid {{ pwBorder }};background:#FFFFFF;box-shadow:{{ pwRing }};transition:border-color .15s ease,box-shadow .15s ease">
+                  <i class="ri-lock-2-line" style="font-size:18px;color:#A3A3A3"></i>
+                  <input autocomplete="current-password" placeholder="Parolingizni kiriting" style="flex:1;min-width:0;height:100%;border:0;outline:0;background:transparent;font:inherit;font-size:14px;color:#0E121B" data-tpl-type="{{ pwType }}" data-prop-value="password" data-on="input:onPassword;focus:focusPw;blur:blur">
+                  <button type="button" aria-label="Parolni ko‘rsatish" style="appearance:none;border:0;background:transparent;cursor:pointer;width:32px;height:32px;border-radius:8px;display:grid;place-items:center;color:#525866;font-size:18px" class="l-h1" data-on="click:togglePw"><i data-tpl-class="{{ eyeIcon }}"></i></button>
+                </span>
+              </label>
+              <label style="display:flex;align-items:center;gap:10px;cursor:pointer;user-select:none">
+                <span data-tpl-style="width:18px;height:18px;border-radius:5px;display:grid;place-items:center;border:1px solid {{ remBorder }};background:{{ remBg }};color:#FFFFFF;font-size:13px;transition:background .15s ease,border-color .15s ease" data-on="click:toggleRemember"><i class="ri-check-line" data-tpl-style="opacity:{{ remTick }}"></i></span>
+                <span style="font-size:14px;line-height:20px;color:#525866" data-on="click:toggleRemember">Bu qurilmada eslab qolish</span>
+              </label>
+            </div>
+
+            <div data-if="error" style="display:contents">
+              <div style="display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:10px;background:#FFEBEC;color:#D02533;font-size:13px;line-height:18px"><i class="ri-error-warning-fill" style="font-size:16px"></i><span data-text="error"></span></div>
+            </div>
+
+            <button type="submit" style="margin-top:4px;appearance:none;border:0;cursor:pointer;height:46px;border-radius:10px;background:#335CFF;color:#FFFFFF;font-family:inherit;font-weight:500;font-size:15px;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 10px 24px -10px rgba(51,92,255,.6),inset 0 1px 0 rgba(255,255,255,.16);transition:background .15s ease,transform .15s ease" class="l-h2 l-h3">
+              <div data-if="loading" style="display:contents"><span style="width:16px;height:16px;border-radius:50%;border:2px solid rgba(255,255,255,.35);border-top-color:#FFFFFF;animation:uzspin .7s linear infinite"></span></div>
+              <span data-text="submitLabel"></span>
+            </button>
+          </form>
+
+          <div style="margin-top:24px;display:flex;align-items:center;gap:12px;color:#A3A3A3;font-size:12px;line-height:16px"><span style="flex:1;height:1px;background:#EBEBEB"></span>yoki<span style="flex:1;height:1px;background:#EBEBEB"></span></div>
+          <button type="button" style="margin-top:16px;width:100%;appearance:none;cursor:pointer;height:44px;border-radius:10px;border:1px solid #D1D1D1;background:#FFFFFF;color:#0E121B;font-family:inherit;font-weight:500;font-size:14px;display:flex;align-items:center;justify-content:center;gap:10px;transition:background .15s ease,border-color .15s ease" class="l-h4"><i class="ri-shield-check-line" style="font-size:18px;color:#335CFF"></i>OneID orqali kirish</button>
+
+          <p style="margin:24px 0 0;font-size:14px;line-height:20px;color:#525866;text-align:center">Klinikangiz hali ulanmaganmi? <a href="index.html#tariflar" style="font-weight:500">Ulanish so‘rovi</a></p>
+        </div>
+
+        <div data-if="isCode" style="display:contents">
+          <button type="button" style="appearance:none;border:0;background:transparent;cursor:pointer;padding:0;display:inline-flex;align-items:center;gap:6px;font-family:inherit;font-weight:500;font-size:14px;color:#525866" data-on="click:back"><i class="ri-arrow-left-line"></i>Orqaga</button>
+          <span style="margin-top:20px;width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:#EBF1FF;color:#335CFF;font-size:24px;box-shadow:inset 0 0 0 1px #C0D5FF"><i class="ri-message-3-line"></i></span>
+          <h1 style="margin:20px 0 0;font-family:var(--font-display);font-weight:500;font-size:32px;line-height:40px;letter-spacing:-.02em">Kodni kiriting</h1>
+          <p style="margin:8px 0 0;font-size:15px;line-height:22px;color:#525866">6 xonali kod <span style="font-weight:500;color:#0E121B"><span data-text="phoneMasked"></span></span> raqamiga yuborildi.</p>
+          <form style="margin-top:28px" data-on="submit:verify">
+            <div style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px">
+              <div data-for="codeCells" data-as="c" style="display:contents"><template>
+                <input inputmode="numeric" maxlength="1" autocomplete="one-time-code" data-tpl-data-otp="{{ c.i }}" data-prop-value="c.v" data-tpl-style="width:100%;height:56px;border-radius:12px;border:1px solid {{ c.border }};background:#FFFFFF;text-align:center;font-family:'DM Mono',monospace;font-size:22px;color:#0E121B;outline:0;box-shadow:{{ c.ring }};transition:border-color .15s ease,box-shadow .15s ease" data-on="input:c.onChange;keydown:c.onKey">
+              </template></div>
+            </div>
+            <div data-if="error" style="display:contents">
+              <div style="margin-top:14px;display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:10px;background:#FFEBEC;color:#D02533;font-size:13px;line-height:18px"><i class="ri-error-warning-fill" style="font-size:16px"></i><span data-text="error"></span></div>
+            </div>
+            <button type="submit" style="margin-top:20px;width:100%;appearance:none;border:0;cursor:pointer;height:46px;border-radius:10px;background:#335CFF;color:#FFFFFF;font-family:inherit;font-weight:500;font-size:15px;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 10px 24px -10px rgba(51,92,255,.6);transition:background .15s ease" class="l-h5">
+              <div data-if="loading" style="display:contents"><span style="width:16px;height:16px;border-radius:50%;border:2px solid rgba(255,255,255,.35);border-top-color:#FFFFFF;animation:uzspin .7s linear infinite"></span></div>
+              Tasdiqlash
+            </button>
+          </form>
+          <p style="margin:20px 0 0;font-size:14px;line-height:20px;color:#525866;text-align:center">
+            <div data-if="canResend" style="display:contents"><a href="#" style="font-weight:500" data-on="click:resend">Kodni qayta yuborish</a></div>
+            <div data-if="waiting" style="display:contents">Qayta yuborish: <span style="font-family:'DM Mono',monospace;color:#0E121B"><span data-text="timerLabel"></span></span></div>
+          </p>
+        </div>
+
+        <div data-if="isDone" style="display:contents">
+          <div style="text-align:center">
+            <span style="margin:0 auto;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:#335CFF;color:#FFFFFF;font-size:30px;box-shadow:0 0 0 8px #EBF1FF"><i class="ri-check-line"></i></span>
+            <h1 style="margin:24px 0 0;font-family:var(--font-display);font-weight:500;font-size:32px;line-height:40px;letter-spacing:-.02em">Xush kelibsiz</h1>
+            <p style="margin:8px 0 0;font-size:15px;line-height:22px;color:#525866">Shifokor kabinetingiz ochilmoqda…</p>
+            <div style="margin:24px auto 0;max-width:240px;height:4px;border-radius:999px;background:#EBEBEB;overflow:hidden"><div data-tpl-style="height:100%;width:{{ progress }}%;border-radius:999px;background:#335CFF;transition:width .1s linear"></div></div>
+            <button type="button" style="margin-top:24px;appearance:none;border:0;background:transparent;cursor:pointer;font-family:inherit;font-weight:500;font-size:14px;color:#335CFF" data-on="click:reset">Boshqa hisob bilan kirish</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;font-size:13px;line-height:18px;color:#A3A3A3">
+      <span>© 2026 UzCure</span>
+      <span style="margin-left:auto;display:inline-flex;align-items:center;gap:6px"><i class="ri-lock-line"></i>Himoyalangan ulanish</span>
+      <a href="#" style="color:#525866">Maxfiylik siyosati</a>
+    </div>
+  </main>
+
+  <aside data-screen-label="Brand panel" style="position:relative;overflow:hidden;margin:12px;border-radius:24px;background:#0B1A33;color:#FFFFFF;display:flex;flex-direction:column;justify-content:flex-end;min-height:560px;isolation:isolate">
+    <div aria-hidden="true" style="position:absolute;top:-20%;right:-20%;width:80%;height:80%;z-index:-1;background:radial-gradient(circle,rgba(51,92,255,.45),rgba(51,92,255,0) 65%);filter:blur(10px)"></div>
+    <canvas id="uz-login-ecg" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none"></canvas>
+
+    <div style="position:absolute;top:28px;left:28px;right:28px;display:flex;align-items:center;gap:10px">
+      <span style="display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);font-weight:500;font-size:12px;line-height:16px"><span style="width:6px;height:6px;border-radius:50%;background:#6895FF;animation:uzdot 2.4s ease-out infinite"></span>Klinik ish maydoni</span>
+    </div>
+
+    <div style="padding:clamp(28px,4vw,48px)">
+      <h2 style="margin:0;max-width:18ch;font-family:var(--font-display);font-weight:500;font-size:clamp(28px,3vw,40px);line-height:1.12;letter-spacing:-.02em;text-wrap:balance">Tiklanish boshqariladigan jarayonga aylanadi.</h2>
+      <p style="margin:14px 0 0;max-width:44ch;font-size:15px;line-height:23px;color:rgba(255,255,255,.72);text-wrap:pretty">Shifokor, hamshira, parvarishlovchi, klinika jamoasi va bemor bitta reabilitatsiya rejasi atrofida ishlaydi.</p>
+      <div style="margin-top:24px;display:flex;flex-wrap:wrap;gap:8px">
+        <span style="padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);font-size:13px;line-height:16px;color:rgba(255,255,255,.86)">Shifokor</span>
+        <span style="padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);font-size:13px;line-height:16px;color:rgba(255,255,255,.86)">Umumiy amaliyot shifokori</span>
+        <span style="padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);font-size:13px;line-height:16px;color:rgba(255,255,255,.86)">Klinika administratori</span>
+        <span style="padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);font-size:13px;line-height:16px;color:rgba(255,255,255,.86)">Patronaj hamshirasi</span>
+        <span style="padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);font-size:13px;line-height:16px;color:rgba(255,255,255,.86)">Bemor</span>
+        <span style="padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);font-size:13px;line-height:16px;color:rgba(255,255,255,.86)">Parvarishlovchi</span>
+        <span style="padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);font-size:13px;line-height:16px;color:rgba(255,255,255,.86)">Tizim administratori</span>
+      </div>
+    </div>
+  </aside>
+</div>
+</div>
+<script src="js/runtime.js"></script>
+<script src="js/loader.js"></script>
+<script src="js/login.js"></script>
+</body>
+</html>

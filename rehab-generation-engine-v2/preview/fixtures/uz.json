@@ -1,0 +1,2277 @@
+{
+ "fixture_version": 1,
+ "language": "uz",
+ "provenance": {
+  "kind": "v2 live run (2026-10-04) replayed offline through the real engine code",
+  "engine_commit": "cc06a76598f62754a31b8cec32d45daa2a893b33",
+  "policy_version": "uzcure-rehab-policy/2026-10-03-minimum-evidence-staging-draft",
+  "recorded_job_status": "succeeded",
+  "projection": "app.features.plan_generation.api.routes.get_plan_job (job poll), job row and call ledger supplied from the live record",
+  "not_in_the_live_export": [
+   "clinical_stages and lifecycle events (plan_generation_events table): projected empty",
+   "current registry media content reviews: none (0 rows passed content review on 2026-10-04)"
+  ],
+  "sanitised": [
+   "job_id",
+   "patient_id",
+   "worker_id",
+   "plan_metadata.patient_name",
+   "plan_metadata.patient_id"
+  ],
+  "recorded_not_replayed": [
+   "result.__meta.safety.segment_seconds",
+   "result.__meta.safety.wall_seconds",
+   "result.__meta.safety.evidence_ncbi_http_requests",
+   "result.__meta.safety.evidence_ncbi_http_retries",
+   "result.__meta.safety.evidence_ncbi_http_429s",
+   "result.__meta.safety.evidence_ncbi_http_accounting_complete",
+   "result.__meta.safety.evidence_query_audit",
+   "result.__meta.safety.physical_call_accounting",
+   "result.__meta.safety.registry_targeting"
+  ]
+ },
+ "case": {
+  "text": "55 yoshli ayol, uch hafta oldin o'ng yelka suyagining proksimal qismi sinishi, konservativ davolangan. Yelkani oldinga ko'tarish 70 daraja, og'riq 6 ball. Gipertoniya, lozartan qabul qiladi. Uy ishlarini o'zi bajaradi, lekin sochini tarashga qiynaladi. Maqsad: olti haftada kiyinish va soch tarashni mustaqil bajarish.",
+  "source_ids": [
+   "case_history"
+  ],
+  "word_count": 43
+ },
+ "progression": {
+  "time_base": "milliseconds since the live job was created (job.created_at)",
+  "total_ms": 101405,
+  "segment_seconds": {
+   "registry_retrieval": 0.546,
+   "evidence_retrieval": 1.742,
+   "llm:verify_complete_artifact": 33.952,
+   "deterministic_kernel": 0.007,
+   "llm:assess_patient_context": 10.974,
+   "llm:author_grounded_rehabilitation_plan": 53.246,
+   "unattributed": 0.481
+  },
+  "pipeline_wall_seconds": 100.948,
+  "timeline": [
+   {
+    "kind": "lifecycle",
+    "step": "queued",
+    "source": "worker",
+    "at_ms": 0,
+    "timing": "recorded:job.created_at",
+    "seq": 0
+   },
+   {
+    "kind": "lifecycle",
+    "step": "running",
+    "source": "worker",
+    "at_ms": 417,
+    "timing": "recorded:job.started_at",
+    "seq": 1
+   },
+   {
+    "kind": "step",
+    "step": "prepare_case",
+    "source": "pipeline",
+    "at_ms": 417,
+    "timing": "recorded:gap start (previous anchor)",
+    "seq": 2
+   },
+   {
+    "kind": "step",
+    "step": "assess_patient_context",
+    "source": "pipeline",
+    "at_ms": 630,
+    "timing": "recorded:call.created_at (reported immediately before the call)",
+    "seq": 3
+   },
+   {
+    "kind": "call_start",
+    "stage": "assess_patient_context",
+    "call_no": 1,
+    "at_ms": 630,
+    "timing": "recorded:call.created_at",
+    "seq": 4
+   },
+   {
+    "kind": "call_end",
+    "stage": "assess_patient_context",
+    "call_no": 1,
+    "at_ms": 11604,
+    "duration_ms": 10974,
+    "timing": "recorded:call.created_at+latency_ms",
+    "seq": 5
+   },
+   {
+    "kind": "step",
+    "step": "check_readiness",
+    "source": "pipeline",
+    "at_ms": 11604,
+    "timing": "recorded:gap start (previous anchor)",
+    "seq": 6
+   },
+   {
+    "kind": "step",
+    "step": "match_exercises",
+    "source": "pipeline",
+    "at_ms": 11750,
+    "timing": "recorded:segment_seconds.registry_retrieval=0.546",
+    "seq": 7
+   },
+   {
+    "kind": "step",
+    "step": "retrieve_evidence",
+    "source": "pipeline",
+    "at_ms": 12296,
+    "timing": "recorded:segment_seconds.evidence_retrieval=1.742",
+    "seq": 8
+   },
+   {
+    "kind": "step",
+    "step": "author_grounded_rehabilitation_plan",
+    "source": "pipeline",
+    "at_ms": 14038,
+    "timing": "recorded:call.created_at (reported immediately before the call)",
+    "seq": 9
+   },
+   {
+    "kind": "call_start",
+    "stage": "author_grounded_rehabilitation_plan",
+    "call_no": 2,
+    "at_ms": 14038,
+    "timing": "recorded:call.created_at",
+    "seq": 10
+   },
+   {
+    "kind": "call_end",
+    "stage": "author_grounded_rehabilitation_plan",
+    "call_no": 2,
+    "at_ms": 67284,
+    "duration_ms": 53246,
+    "timing": "recorded:call.created_at+latency_ms",
+    "seq": 11
+   },
+   {
+    "kind": "step",
+    "step": "validate_prescriptions",
+    "source": "pipeline",
+    "at_ms": 67284,
+    "timing": "recorded:gap start (previous anchor)",
+    "seq": 12
+   },
+   {
+    "kind": "step",
+    "step": "verify_complete_artifact",
+    "source": "pipeline",
+    "at_ms": 67448,
+    "timing": "recorded:call.created_at (reported immediately before the call)",
+    "seq": 13
+   },
+   {
+    "kind": "call_start",
+    "stage": "verify_complete_artifact",
+    "call_no": 3,
+    "at_ms": 67448,
+    "timing": "recorded:call.created_at",
+    "seq": 14
+   },
+   {
+    "kind": "call_end",
+    "stage": "verify_complete_artifact",
+    "call_no": 3,
+    "at_ms": 101318,
+    "duration_ms": 33870,
+    "timing": "recorded:call.created_at+latency_ms",
+    "seq": 15
+   },
+   {
+    "kind": "step",
+    "step": "bind_demonstrations",
+    "source": "pipeline",
+    "at_ms": 101318,
+    "timing": "recorded:gap start (previous anchor)",
+    "seq": 16
+   },
+   {
+    "kind": "lifecycle",
+    "step": "prepare_review",
+    "source": "worker",
+    "at_ms": 101365,
+    "timing": "derived:job.started_at+safety.wall_seconds",
+    "seq": 17
+   },
+   {
+    "kind": "lifecycle",
+    "step": "done",
+    "source": "worker",
+    "at_ms": 101405,
+    "timing": "recorded:job.completed_at",
+    "seq": 18
+   }
+  ]
+ },
+ "engine_steps": [
+  "prepare_case",
+  "assess_patient_context",
+  "check_readiness",
+  "match_exercises",
+  "retrieve_evidence",
+  "author_grounded_rehabilitation_plan",
+  "validate_prescriptions",
+  "verify_complete_artifact",
+  "bind_demonstrations"
+ ],
+ "accounting": {
+  "physical_calls": 3,
+  "logical_calls": 3,
+  "calls": [
+   {
+    "call_no": 1,
+    "stage": "assess_patient_context",
+    "attempt_no": 1,
+    "outcome": "completed",
+    "provider": "openai",
+    "model": "gpt-5.6-luna",
+    "routing_tier": "economy",
+    "reasoning_effort": "low",
+    "input_tokens": 11184,
+    "cached_tokens": 6271,
+    "output_tokens": 2074,
+    "reasoning_tokens": 156,
+    "latency_ms": 10974,
+    "estimated_cost_usd": 0.007685
+   },
+   {
+    "call_no": 2,
+    "stage": "author_grounded_rehabilitation_plan",
+    "attempt_no": 1,
+    "outcome": "completed",
+    "provider": "openai",
+    "model": "gpt-6-sol",
+    "routing_tier": "balanced",
+    "reasoning_effort": "high",
+    "input_tokens": 27163,
+    "cached_tokens": 0,
+    "output_tokens": 8706,
+    "reasoning_tokens": 2512,
+    "latency_ms": 53246,
+    "estimated_cost_usd": 0.309932
+   },
+   {
+    "call_no": 3,
+    "stage": "verify_complete_artifact",
+    "attempt_no": 1,
+    "outcome": "completed",
+    "provider": "openai",
+    "model": "gpt-5.6-terra",
+    "routing_tier": "balanced",
+    "reasoning_effort": "medium",
+    "input_tokens": 19630,
+    "cached_tokens": 0,
+    "output_tokens": 5733,
+    "reasoning_tokens": 2115,
+    "latency_ms": 33870,
+    "estimated_cost_usd": 0.235739
+   }
+  ],
+  "totals": {
+   "input_tokens": 57977,
+   "cached_tokens": 6271,
+   "output_tokens": 16513,
+   "reasoning_tokens": 4783,
+   "latency_ms": 98090,
+   "estimated_cost_usd": 0.553356,
+   "wall_ms": 101405
+  }
+ },
+ "replay_fidelity": {
+  "compared": "every top-level plan field except __meta (operator record) and the identity fields the worker binds from the patient table",
+  "identical": true,
+  "differences": [],
+  "doctor_view_differences": [],
+  "doctor_view_compared": "routes.get_plan_job(result) for the replayed result against the same projection of the result the live run stored"
+ },
+ "poll": {
+  "timing": {
+   "contract_version": "generation-timing/1.0.0",
+   "clock_origin": "durable_server_admission",
+   "observed_at": "2026-10-04T12:17:06.230239+00:00",
+   "admitted_at": "2026-10-04T12:15:24.824951+00:00",
+   "first_dispatch_at": null,
+   "current_attempt_started_at": null,
+   "current_attempt_run_seconds": null,
+   "current_attempt_elapsed_seconds": null,
+   "queue_seconds": null,
+   "run_seconds": null,
+   "end_to_end_seconds": 101.405288,
+   "episode_started_at": null,
+   "episode_first_dispatch_at": null,
+   "episode_queue_seconds": null,
+   "episode_run_seconds": null,
+   "episode_elapsed_seconds": null,
+   "slo_objective_seconds": 180.0,
+   "slo_exceeded": false,
+   "episode_slo_exceeded": null,
+   "intervals_known": false,
+   "timing_issues": [
+    "missing_dispatch_transition",
+    "missing_event_history"
+   ]
+  },
+  "job_id": "preview-uz",
+  "status": "succeeded",
+  "progress_step": "done",
+  "episode_status": null,
+  "condition": {
+   "version": 1,
+   "scope": "retained_call_ledger",
+   "history_coverage": "retained_only",
+   "observed_at": "2026-10-04T12:17:06.230239+00:00",
+   "snapshot_state": "observed",
+   "reserved_calls": 3,
+   "physical_call_limit": 6,
+   "remaining_calls": 3,
+   "physical_budget": "within",
+   "stage_ownership": "recognized",
+   "logical_stage_count": 3,
+   "recorded_pending_calls": 0,
+   "dispatch_recovery": {
+    "scope": "retained_checkpoint_and_call_ledger",
+    "checkpoint_state": "not_recorded",
+    "checkpoint_pending_calls": null,
+    "state": "none_observed",
+    "owner_action": "none",
+    "in_flight_until": null,
+    "replay_authorized": false
+   },
+   "reasons": []
+  },
+  "escalation_level": "routine",
+  "escalation_reasons": [],
+  "verdict": "caution",
+  "is_actionable": true,
+  "liveness": "unknown",
+  "worker_id": null,
+  "heartbeat_age_seconds": null,
+  "attempt_count": 1,
+  "stage_usage": {
+   "assess_patient_context": {
+    "calls": 1.0,
+    "pending_calls": 0.0,
+    "latency_ms": 10974.0,
+    "physical_calls": 1.0,
+    "unknown_usage_calls": 0.0,
+    "cost_is_partial": false,
+    "ledger_snapshot_complete": true,
+    "aborted_calls": 0.0
+   },
+   "author_grounded_rehabilitation_plan": {
+    "calls": 1.0,
+    "pending_calls": 0.0,
+    "latency_ms": 53246.0,
+    "physical_calls": 1.0,
+    "unknown_usage_calls": 0.0,
+    "cost_is_partial": false,
+    "ledger_snapshot_complete": true,
+    "aborted_calls": 0.0
+   },
+   "verify_complete_artifact": {
+    "calls": 1.0,
+    "pending_calls": 0.0,
+    "latency_ms": 33870.0,
+    "physical_calls": 1.0,
+    "unknown_usage_calls": 0.0,
+    "cost_is_partial": false,
+    "ledger_snapshot_complete": true,
+    "aborted_calls": 0.0
+   }
+  },
+  "stage_timeline": [
+   {
+    "stage": "assess_patient_context",
+    "state": "complete",
+    "started_at": "2026-10-04T12:15:25.454783+00:00",
+    "ended_at": "2026-10-04T12:15:36.428783+00:00",
+    "seconds": 10.97,
+    "calls": 1
+   },
+   {
+    "stage": "author_grounded_rehabilitation_plan",
+    "state": "complete",
+    "started_at": "2026-10-04T12:15:38.862989+00:00",
+    "ended_at": "2026-10-04T12:16:32.108989+00:00",
+    "seconds": 53.25,
+    "calls": 1
+   },
+   {
+    "stage": "verify_complete_artifact",
+    "state": "complete",
+    "started_at": "2026-10-04T12:16:32.273386+00:00",
+    "ended_at": "2026-10-04T12:17:06.143386+00:00",
+    "seconds": 33.87,
+    "calls": 1
+   }
+  ],
+  "clinical_stages": [],
+  "cost_is_partial": false,
+  "unknown_usage_calls": 0,
+  "phases": [
+   {
+    "id": "understanding",
+    "state": "done",
+    "started_at": "2026-10-04T12:15:25.454783+00:00",
+    "completed_at": "2026-10-04T12:15:36.428783+00:00"
+   },
+   {
+    "id": "constructing",
+    "state": "done",
+    "started_at": "2026-10-04T12:15:38.862989+00:00",
+    "completed_at": "2026-10-04T12:16:32.108989+00:00"
+   },
+   {
+    "id": "verifying",
+    "state": "done",
+    "started_at": "2026-10-04T12:16:32.273386+00:00",
+    "completed_at": "2026-10-04T12:17:06.143386+00:00"
+   }
+  ],
+  "patient_id": null,
+  "output_language": "uz",
+  "edit_count": 0,
+  "has_original_result": false,
+  "result": {
+   "plan_metadata": {
+    "patient_name": "",
+    "patient_id": null,
+    "diagnosis_short": "Konservativ davolangan oʻng proksimal yelka suyagi sinishi",
+    "start_date": null,
+    "total_duration_weeks": 6,
+    "total_duration_days": 42,
+    "reward_day": "",
+    "post_discharge_cap_weeks": 0,
+    "post_discharge_note": "Boʻshatilgandan keyingi alohida muddat koʻrsatilmagan."
+   },
+   "verdict": "caution",
+   "decision": "caution",
+   "phases": [
+    {
+     "phase_number": 1,
+     "phase_name": "Ehtiyotkor harakat va kundalik vazifalarni mashq qilish",
+     "duration": "1–6-haftalar",
+     "duration_days": 42,
+     "goal": "Ruxsat etilgan harakatlarni ehtiyotkorlik bilan bajarish, kiyinishni mashq qilish hamda soch tarashdagi qiyinchilik va ogʻriqni qayta baholash.",
+     "entry_criteria": "Mashqlar boshlanishidan oldin shifokor sinish barqarorligini, ruxsat etilgan harakatlarni va mashqlarni boshlash mumkinligini aniqlaydi. Yordam bilan yelka harakati faqat radiografik bitish tasdiqlangach boshlanadi.",
+     "progression_criteria": "Davr oxirida kiyinish va soch tarashning mustaqil bajarilishi, ogʻriq hamda oldinga koʻtarishning dastlabki 70° koʻrsatkichiga nisbatan oʻzgarishi baholanadi. Keyingi yuklama faqat shifokor ruxsati bilan belgilanadi.",
+     "regression_criteria": "Harakat vaqtida ogʻriq kuchaysa, mashq toʻxtatilib, ruxsat etilgan yengilroq harakatga qaytiladi; davom ettirishdan oldin shifokor bilan maslahatlashiladi.",
+     "exercises": [
+      {
+       "name": "Mayatnik (yelka suyagi sinishi)",
+       "sets": 2,
+       "reps": 10,
+       "duration_minutes": null,
+       "frequency": "Kuniga 4 marta, faqat shifokor ruxsatidan keyin",
+       "days_per_week": 7,
+       "notes": "Oʻng qoʻl uchun; sinish barqarorligi va harakatga ruxsat avval tekshiriladi.",
+       "instructions": "Stolga engashing. Qoʻlni yengil tebrating. Harakat hajmi juda kichik boʻlsin. Jarroh belgilagan muddatlarga amal qiling.",
+       "intensity": "Juda yengil, kichik harakat",
+       "laterality": "right",
+       "assistance_level": "",
+       "weight_bearing": "",
+       "hold_seconds": null,
+       "stop_if_pain_exceeds": null,
+       "rest_seconds": null,
+       "monitoring": "Mashq paytida va undan keyin ogʻriqning oʻzgarishini kuzatish.",
+       "progression": "Harakat hajmini faqat shifokor ruxsat bergan doirada oʻzgartirish.",
+       "regression": "Harakat ogʻriqni kuchaytirsa, uni toʻxtatish va davom ettirishni shifokor bilan muhokama qilish.",
+       "contraindications": "Sinish beqaror boʻlsa, mashq bajarilmaydi.",
+       "precautions": "Qoʻlni faol koʻtarmang. Ogʻriq kuchaysa, mashqni toʻxtating; ruxsat etilgan harakat doirasidan chiqmang.",
+       "has_video": false,
+       "video_url": "",
+       "media_state": "unavailable",
+       "origin": "registry",
+       "evidence_source": "AAOS Fracture Guidelines",
+       "evidence_level": "B",
+       "evidence_pmids": [],
+       "dose_applicability": {
+        "sets": {
+         "state": "stated"
+        },
+        "reps": {
+         "state": "stated"
+        },
+        "hold_seconds": {
+         "state": "not_applicable",
+         "reason": "repetition_based"
+        },
+        "duration_minutes": {
+         "state": "not_applicable",
+         "reason": "repetition_based"
+        },
+        "rest_seconds": {
+         "state": "missing"
+        },
+        "days_per_week": {
+         "state": "stated"
+        },
+        "intensity": {
+         "state": "stated"
+        },
+        "progression": {
+         "state": "stated"
+        },
+        "regression": {
+         "state": "stated"
+        }
+       }
+      },
+      {
+       "name": "Tananing yuqori qismi kiyimlarini kiyishni oʻrgatish",
+       "sets": 1,
+       "reps": 5,
+       "duration_minutes": null,
+       "frequency": "Haftalik mashq kunlari sonini shifokor belgilaydi",
+       "days_per_week": null,
+       "notes": "Oʻng yelkani tortmasdan kiyinishni mashq qilish; kiyinishdagi hozirgi yordam darajasi avval aniqlanadi. Uy ishlarini mustaqil bajarishi kiyinish ham mustaqil ekanini anglatmaydi.",
+       "instructions": "Ergoterapevt tanlagan barqaror holatda oʻtiring yoki turing va kiyimni qoʻl yetadigan joyga yoying. Kuchsizroq, ogʻriqli yoki cheklangan qoʻlni oʻrgatilgan yeng tartibi va moslama bilan avval kiyintiring; yechishda uni oxirida chiqaring. Ogʻriqli yelkadan tortmang, kateter, bogʻlam va shinani ilintirmang. Muvozanat yoʻqolsa, ogʻriq oshsa yoki teri va jihoz qisilib qolsa toʻxtab qayta boshlang.",
+       "intensity": "Yengil, zoʻriqishsiz",
+       "laterality": "right",
+       "assistance_level": "",
+       "weight_bearing": "",
+       "hold_seconds": null,
+       "stop_if_pain_exceeds": null,
+       "rest_seconds": null,
+       "monitoring": "Kiyinishda kerak boʻlgan yordam va oʻng yelkadagi ogʻriqni qayd etish.",
+       "progression": "Yordam miqdorini faqat vazifa ogʻriqni kuchaytirmasdan va shifokor belgilagan harakat chegarasida bajarilganda kamaytirish.",
+       "regression": "Ogʻriq kuchaysa, vazifani toʻxtatib, yelkadan tortishni talab qilmaydigan avvalgi usulga qaytish.",
+       "contraindications": "Shifokor taqiqlagan yelka harakatlarini talab qiladigan usul bajarilmaydi.",
+       "precautions": "Oʻng yelkadan tortmang yoki uni ruxsat etilgan chegaradan tashqariga olib bormang. Ogʻriq kuchaysa, toʻxtang.",
+       "has_video": false,
+       "video_url": "",
+       "media_state": "unavailable",
+       "origin": "registry",
+       "evidence_source": "AOTA Occupational Therapy Practice Framework",
+       "evidence_level": "B",
+       "evidence_pmids": [],
+       "dose_applicability": {
+        "sets": {
+         "state": "stated"
+        },
+        "reps": {
+         "state": "stated"
+        },
+        "hold_seconds": {
+         "state": "not_applicable",
+         "reason": "repetition_based"
+        },
+        "duration_minutes": {
+         "state": "not_applicable",
+         "reason": "repetition_based"
+        },
+        "rest_seconds": {
+         "state": "not_applicable",
+         "reason": "single_set"
+        },
+        "days_per_week": {
+         "state": "inherited",
+         "value": 1,
+         "source": "frequency_label"
+        },
+        "intensity": {
+         "state": "stated"
+        },
+        "progression": {
+         "state": "stated"
+        },
+        "regression": {
+         "state": "stated"
+        }
+       }
+      },
+      {
+       "name": "Yelka boʻgʻimi yaqinidagi yelka suyagining yuqori qismi singandan keyin yordam bilan faol yelka harakatlari",
+       "sets": 3,
+       "reps": 10,
+       "duration_minutes": null,
+       "frequency": "Kuniga 2 marta, faqat radiografik bitish tasdiqlanib, shifokor ruxsat bergach",
+       "days_per_week": 7,
+       "notes": "Oʻng yelka uchun keyinroq boshlanadigan shartli mashq. Radiografik bitish tasdiqlangani yoki bu harakatga ruxsat berilgani hozircha qayd etilmagan.",
+       "instructions": "Zararlangan qoʻlni harakat hajmi boʻylab harakatlantirish uchun tayoqcha yoki sogʻlom qoʻldan yordam oling. Oldinga bukish, tashqi rotatsiya, chetga uzoqlashtirishni ruxsat berilgan doirada bajaring.",
+       "intensity": "Yengil, yordam bilan, faqat ruxsat etilgan doirada",
+       "laterality": "right",
+       "assistance_level": "",
+       "weight_bearing": "",
+       "hold_seconds": null,
+       "stop_if_pain_exceeds": null,
+       "rest_seconds": null,
+       "monitoring": "Oldinga koʻtarish hajmi va harakat paytidagi hamda undan keyingi ogʻriqni kuzatish.",
+       "progression": "Harakat hajmini faqat shifokor belgilagan chegarada va mashq yaxshi koʻtarilganda oshirish.",
+       "regression": "Ogʻriq kuchaysa, yordam bilan harakatni toʻxtatib, ruxsat etilgan avvalgi yengil mashqqa qaytish.",
+       "contraindications": "Radiografik bitish tasdiqlanmaguncha bajarilmaydi.",
+       "precautions": "Bitish tasdiqlanib, shifokor ruxsat bermaguncha boshlamang. Harakatni zoʻrlamang; ogʻriq kuchaysa, toʻxtang.",
+       "has_video": false,
+       "video_url": "",
+       "media_state": "unavailable",
+       "origin": "registry",
+       "evidence_source": "AAOS Fracture Guidelines",
+       "evidence_level": "B",
+       "evidence_pmids": [],
+       "dose_applicability": {
+        "sets": {
+         "state": "stated"
+        },
+        "reps": {
+         "state": "stated"
+        },
+        "hold_seconds": {
+         "state": "not_applicable",
+         "reason": "repetition_based"
+        },
+        "duration_minutes": {
+         "state": "not_applicable",
+         "reason": "repetition_based"
+        },
+        "rest_seconds": {
+         "state": "missing"
+        },
+        "days_per_week": {
+         "state": "stated"
+        },
+        "intensity": {
+         "state": "stated"
+        },
+        "progression": {
+         "state": "stated"
+        },
+        "regression": {
+         "state": "stated"
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "abstention_reason": "",
+   "output_language": "uz",
+   "medication_schedule": [],
+   "drug_interactions": [],
+   "diet_plan": {
+    "tailored_for": [],
+    "recommended_foods": [],
+    "foods_to_avoid": [],
+    "supplements": [],
+    "additional_recommendations": []
+   },
+   "safety_alerts": [
+    {
+     "alert": "Ogʻriqning sharoiti aniqlanishi kerak",
+     "detail": "Ogʻriq 6 ball deb qayd etilgan, ammo u dam olishda yoki harakatda kuzatilgani nomaʼlum. Mashqlar oldidan va davomida ogʻriq baholansin; u kuchaysa, tegishli mashq toʻxtatilib, shifokorga bildiriladi.",
+     "finding_id": "25aca530ebe2"
+    },
+    {
+     "alert": "Sinish holati va yelka harakatiga ruxsat tekshirilsin",
+     "detail": "Oʻng proksimal yelka suyagi sinishi konservativ davolangan. Uning barqarorligi, radiografik bitishi va ruxsat etilgan harakatlar aniqlanmaguncha yordam bilan yelka harakati boshlanmaydi.",
+     "finding_id": "cdeaaf794810"
+    },
+    {
+     "alert": "Gipertoniya mashgʻulot oldidan baholansin",
+     "detail": "Gipertoniya qayd etilgan, lekin joriy qon bosimi koʻrsatilmagan. Shifokor mashgʻulotga yaroqlilikni baholash uchun qon bosimini tekshiradi; bu yerda raqamli toʻxtatish chegarasi belgilanmaydi.",
+     "finding_id": "415357dee396"
+    }
+   ],
+   "actions": {
+    "approve_button": "Koʻrib chiqib tasdiqlash",
+    "edit_button": "Tahrirlash",
+    "reject_button": "Rad etish"
+   },
+   "claim_provenance": [
+    {
+     "claim_path": "phases.0.goal",
+     "claim_text": "Ruxsat etilgan harakatlarni ehtiyotkorlik bilan bajarish, kiyinishni mashq qilish hamda soch tarashdagi qiyinchilik va ogʻriqni qayta baholash.",
+     "grounding_source": "patient_context",
+     "evidence_pmids": [],
+     "applicability": "applicable",
+     "conflict_status": "unchecked",
+     "freshness_status": "unknown"
+    },
+    {
+     "claim_path": "plan_metadata.total_duration_weeks",
+     "claim_text": "6",
+     "grounding_source": "patient_context",
+     "evidence_pmids": [],
+     "applicability": "applicable",
+     "conflict_status": "unchecked",
+     "freshness_status": "unknown"
+    },
+    {
+     "claim_path": "safety_alerts.0",
+     "claim_text": "{\"alert\": \"Ogʻriqning sharoiti aniqlanishi kerak\", \"detail\": \"Ogʻriq 6 ball deb qayd etilgan, ammo u dam olishda yoki harakatda kuzatilgani nomaʼlum. Mashqlar oldidan va davomida ogʻriq baholansin; u kuchaysa, tegishli mashq toʻxtatilib, shifokorga bildiriladi.\"}",
+     "grounding_source": "patient_context",
+     "evidence_pmids": [],
+     "applicability": "applicable",
+     "conflict_status": "unchecked",
+     "freshness_status": "unknown"
+    },
+    {
+     "claim_path": "safety_alerts.1",
+     "claim_text": "{\"alert\": \"Sinish holati va yelka harakatiga ruxsat tekshirilsin\", \"detail\": \"Oʻng proksimal yelka suyagi sinishi konservativ davolangan. Uning barqarorligi, radiografik bitishi va ruxsat etilgan harakatlar aniqlanmaguncha yordam bilan yelka harakati boshlanmaydi.\"}",
+     "grounding_source": "patient_context",
+     "evidence_pmids": [],
+     "applicability": "applicable",
+     "conflict_status": "unchecked",
+     "freshness_status": "unknown"
+    },
+    {
+     "claim_path": "safety_alerts.2",
+     "claim_text": "{\"alert\": \"Gipertoniya mashgʻulot oldidan baholansin\", \"detail\": \"Gipertoniya qayd etilgan, lekin joriy qon bosimi koʻrsatilmagan. Shifokor mashgʻulotga yaroqlilikni baholash uchun qon bosimini tekshiradi; bu yerda raqamli toʻxtatish chegarasi belgilanmaydi.\"}",
+     "grounding_source": "patient_context",
+     "evidence_pmids": [],
+     "applicability": "applicable",
+     "conflict_status": "unchecked",
+     "freshness_status": "unknown"
+    },
+    {
+     "claim_path": "reassessment.0",
+     "claim_text": "Boshlanishida va olti haftalik davr yakunida oʻng yelkaning oldinga koʻtarilishini dastlab qayd etilgan 70° bilan solishtirish.",
+     "grounding_source": "patient_context",
+     "evidence_pmids": [],
+     "applicability": "applicable",
+     "conflict_status": "unchecked",
+     "freshness_status": "unknown"
+    },
+    {
+     "claim_path": "reassessment.2",
+     "claim_text": "Kiyinish va soch tarashni bajarishda amalda qancha yordam kerakligini alohida baholash; uy ishlarini mustaqil bajarish haqidagi kuzatuvni saqlab qolish.",
+     "grounding_source": "patient_context",
+     "evidence_pmids": [],
+     "applicability": "applicable",
+     "conflict_status": "unchecked",
+     "freshness_status": "unknown"
+    },
+    {
+     "claim_path": "goals.0",
+     "claim_text": "{\"kind\": \"primary\", \"measure\": \"Kiyinish va soch tarashning har biri uchun zarur yordam darajasi.\", \"phase_number\": 1, \"text\": \"Olti haftada kiyinish va soch tarashni mustaqil bajarishga intilish; bu bemor bildirgan maqsad, kafolatlangan natija emas.\"}",
+     "grounding_source": "patient_context",
+     "evidence_pmids": [],
+     "applicability": "applicable",
+     "conflict_status": "unchecked",
+     "freshness_status": "unknown"
+    },
+    {
+     "claim_path": "goals.1",
+     "claim_text": "{\"kind\": \"outcome\", \"measure\": \"Oldinga koʻtarishning dastlabki 70° koʻrsatkichi va qayta oʻlchovi; ogʻriqning dastlabki 6 ball koʻrsatkichi va qayta bahosi.\", \"phase_number\": 1, \"text\": \"Oʻng yelkaning oldinga koʻtarilishi va ogʻriqdagi oʻzgarishni kuzatish.\"}",
+     "grounding_source": "patient_context",
+     "evidence_pmids": [],
+     "applicability": "applicable",
+     "conflict_status": "unchecked",
+     "freshness_status": "unknown"
+    }
+   ],
+   "findings": [
+    {
+     "finding_id": "2aade8bbb1c0",
+     "code": "ACUTE_SIGNAL_PRESENT",
+     "claim_path": null,
+     "message_key": "finding.ACUTE_SIGNAL_PRESENT",
+     "detail": "state UNCERTAIN; policy requires HOLD",
+     "subject": "",
+     "subject_source": ""
+    },
+    {
+     "finding_id": "b1bd8bf9ac7e",
+     "code": "ACUTE_RISK_UNRESOLVED",
+     "claim_path": null,
+     "message_key": "finding.ACUTE_RISK_UNRESOLVED",
+     "detail": "1 acute finding(s) unresolved: resolve with the clinician, do not spend — unresolved acute signals: current_uncontrolled_pain",
+     "subject": "",
+     "subject_source": ""
+    },
+    {
+     "finding_id": "8c298bfcc9fd",
+     "code": "CLINICAL_SAFETY_REVIEW",
+     "claim_path": null,
+     "message_key": "finding.CLINICAL_SAFETY_REVIEW",
+     "detail": "the gate graded this case HOLD; the plan is generated for the doctor with review state DOCTOR_ATTENTION",
+     "subject": "",
+     "subject_source": ""
+    }
+   ],
+   "reassessment": [
+    "Boshlanishida va olti haftalik davr yakunida oʻng yelkaning oldinga koʻtarilishini dastlab qayd etilgan 70° bilan solishtirish.",
+    "Ogʻriq bahosini takrorlash va dastlabki 6 ball dam olishdagi yoki harakatdagi ogʻriq boʻlganini aniqlash.",
+    "Kiyinish va soch tarashni bajarishda amalda qancha yordam kerakligini alohida baholash; uy ishlarini mustaqil bajarish haqidagi kuzatuvni saqlab qolish.",
+    "Gipertoniya fonida joriy qon bosimini, shuningdek sinish barqarorligi, bitish holati va ruxsat etilgan yelka harakatlarini shifokor bilan tekshirish."
+   ],
+   "untranslated_terms": [],
+   "uncertainty": [
+    "Olti hafta bemor bildirgan maqsad muddati asosida taklif etilgan qayta baholash davridir; u shu muddatda tiklanishni kafolatlamaydi va mashqlar dasturining maqbul davomiyligi sifatida shifokor tomonidan tasdiqlanishi kerak.",
+    "Sinishning aniq sanasi, turi, siljishi, radiografik bitishi va shifokor belgilagan harakat hamda yuklama cheklovlari koʻrsatilmagan.",
+    "Ogʻriqning qachon yuzaga kelishi va uning nazorat darajasi, joriy qon bosimi, allergiyalar, shish, teri rangi, sezgi va boshqa nevrovaskulyar belgilar haqida maʼlumot yoʻq.",
+    "Lozartan qabul qilinishi qayd etilgan, ammo dozasi, qabul qilish vaqtlari va qoʻllash yoʻli koʻrsatilmagan. Shu sababli dori qabul qilish jadvali tuzilmadi.",
+    "Soch tarash uchun faol yelka harakatini alohida dozalangan mashq sifatida belgilashdan oldin ruxsat etilgan harakatlar va mashq miqdori aniqlanishi kerak."
+   ],
+   "omitted_sections": [
+    {
+     "section": "Dori qabul qilish jadvali va dorilar oʻzaro taʼsiri",
+     "reason": "Lozartan qabul qilinishi maʼlum, biroq dozasi, qabul qilish tartibi, vaqti va yoʻli berilmagan; bu maʼlumotlar taxmin qilinmaydi. Ushbu holat uchun tasdiqlangan oʻzaro taʼsir ham koʻrsatilmagan.",
+     "section_keys": [
+      "medication_schedule",
+      "drug_interactions"
+     ]
+    },
+    {
+     "section": "Maxsus ovqatlanish va qoʻshimchalar",
+     "reason": "Bu bemor uchun muayyan ovqat yoki qoʻshimchani buyurishga asos boʻladigan maʼlumot berilmagan.",
+     "section_keys": [
+      "diet_plan"
+     ]
+    },
+    {
+     "section": "Soch tarashga oid alohida dozalangan mashq",
+     "reason": "Soch tarashdagi qiyinchilik maʼlum, ammo zarur faol yelka harakatiga ruxsat va bunday mashqning asoslangan miqdori aniqlanmagan; vazifa maqsad va qayta baholashda saqlangan.",
+     "section_keys": [
+      "phases"
+     ]
+    }
+   ],
+   "goals": [
+    {
+     "text": "Olti haftada kiyinish va soch tarashni mustaqil bajarishga intilish; bu bemor bildirgan maqsad, kafolatlangan natija emas.",
+     "kind": "primary",
+     "measure": "Kiyinish va soch tarashning har biri uchun zarur yordam darajasi.",
+     "phase_number": 1
+    },
+    {
+     "text": "Oʻng yelkaning oldinga koʻtarilishi va ogʻriqdagi oʻzgarishni kuzatish.",
+     "kind": "outcome",
+     "measure": "Oldinga koʻtarishning dastlabki 70° koʻrsatkichi va qayta oʻlchovi; ogʻriqning dastlabki 6 ball koʻrsatkichi va qayta bahosi.",
+     "phase_number": 1
+    }
+   ],
+   "case_facts": [
+    {
+     "category": "source_excerpt",
+     "source_quote": "55 yoshli ayol",
+     "presence": "",
+     "temporality": "",
+     "certainty": "",
+     "laterality": "",
+     "annotation_authority": "unverified",
+     "assessment_annotations": {
+      "category": "demographics",
+      "presence": "present",
+      "temporality": "current",
+      "certainty": "confirmed",
+      "laterality": "unknown"
+     }
+    },
+    {
+     "category": "source_excerpt",
+     "source_quote": "55 yoshli ayol",
+     "presence": "",
+     "temporality": "",
+     "certainty": "",
+     "laterality": "",
+     "annotation_authority": "unverified",
+     "assessment_annotations": {
+      "category": "demographics",
+      "presence": "present",
+      "temporality": "current",
+      "certainty": "confirmed",
+      "laterality": "unknown"
+     }
+    },
+    {
+     "category": "source_excerpt",
+     "source_quote": "uch hafta oldin o'ng yelka suyagining proksimal qismi sinishi, konservativ davolangan",
+     "presence": "",
+     "temporality": "",
+     "certainty": "",
+     "laterality": "",
+     "annotation_authority": "unverified",
+     "assessment_annotations": {
+      "category": "index_condition",
+      "presence": "present",
+      "temporality": "current",
+      "certainty": "confirmed",
+      "laterality": "right"
+     }
+    },
+    {
+     "category": "source_excerpt",
+     "source_quote": "o'ng yelka suyagining proksimal qismi sinishi",
+     "presence": "",
+     "temporality": "",
+     "certainty": "",
+     "laterality": "",
+     "annotation_authority": "unverified",
+     "assessment_annotations": {
+      "category": "index_condition",
+      "presence": "present",
+      "temporality": "historical",
+      "certainty": "confirmed",
+      "laterality": "right"
+     }
+    },
+    {
+     "category": "source_excerpt",
+     "source_quote": "konservativ davolangan",
+     "presence": "",
+     "temporality": "",
+     "certainty": "",
+     "laterality": "",
+     "annotation_authority": "unverified",
+     "assessment_annotations": {
+      "category": "procedure",
+      "presence": "present",
+      "temporality": "historical",
+      "certainty": "confirmed",
+      "laterality": "unknown"
+     }
+    },
+    {
+     "category": "source_excerpt",
+     "source_quote": "Yelkani oldinga ko'tarish 70 daraja",
+     "presence": "",
+     "temporality": "",
+     "certainty": "",
+     "laterality": "",
+     "annotation_authority": "unverified",
+     "assessment_annotations": {
+      "category": "functional_status",
+      "presence": "present",
+      "temporality": "current",
+      "certainty": "confirmed",
+      "laterality": "right"
+     }
+    },
+    {
+     "category": "source_excerpt",
+     "source_quote": "og'riq 6 ball",
+     "presence": "",
+     "temporality": "",
+     "certainty": "",
+     "laterality": "",
+     "annotation_authority": "unverified",
+     "assessment_annotations": {
+      "category": "diagnostic_result",
+      "presence": "present",
+      "temporality": "current",
+      "certainty": "confirmed",
+      "laterality": "right"
+     }
+    },
+    {
+     "category": "source_excerpt",
+     "source_quote": "Gipertoniya",
+     "presence": "",
+     "temporality": "",
+     "certainty": "",
+     "laterality": "",
+     "annotation_authority": "unverified",
+     "assessment_annotations": {
+      "category": "comorbidity",
+      "presence": "present",
+      "temporality": "current",
+      "certainty": "confirmed",
+      "laterality": "unknown"
+     }
+    },
+    {
+     "category": "source_excerpt",
+     "source_quote": "lozartan qabul qiladi",
+     "presence": "",
+     "temporality": "",
+     "certainty": "",
+     "laterality": "",
+     "annotation_authority": "unverified",
+     "assessment_annotations": {
+      "category": "medication",
+      "presence": "present",
+      "temporality": "current",
+      "certainty": "confirmed",
+      "laterality": "unknown"
+     }
+    },
+    {
+     "category": "source_excerpt",
+     "source_quote": "Uy ishlarini o'zi bajaradi",
+     "presence": "",
+     "temporality": "",
+     "certainty": "",
+     "laterality": "",
+     "annotation_authority": "unverified",
+     "assessment_annotations": {
+      "category": "functional_status",
+      "presence": "present",
+      "temporality": "current",
+      "certainty": "confirmed",
+      "laterality": "unknown"
+     }
+    },
+    {
+     "category": "source_excerpt",
+     "source_quote": "sochini tarashga qiynaladi",
+     "presence": "",
+     "temporality": "",
+     "certainty": "",
+     "laterality": "",
+     "annotation_authority": "unverified",
+     "assessment_annotations": {
+      "category": "functional_status",
+      "presence": "present",
+      "temporality": "current",
+      "certainty": "confirmed",
+      "laterality": "unknown"
+     }
+    },
+    {
+     "category": "source_excerpt",
+     "source_quote": "Maqsad: olti haftada kiyinish va soch tarashni mustaqil bajarish.",
+     "presence": "",
+     "temporality": "",
+     "certainty": "",
+     "laterality": "",
+     "annotation_authority": "unverified",
+     "assessment_annotations": {
+      "category": "patient_story",
+      "presence": "present",
+      "temporality": "current",
+      "certainty": "confirmed",
+      "laterality": "unknown"
+     }
+    }
+   ],
+   "requires_doctor_review": true,
+   "is_actionable": true,
+   "escalation_level": "routine",
+   "escalation_reasons": [],
+   "ai_disclosure": {
+    "ai_generated": true,
+    "requires_clinician_review": true,
+    "editable": true,
+    "code": "ai_generated_review_required"
+   },
+   "__meta": {
+    "ai_suggested_exercise_count": 0,
+    "deterministic_drug_interactions": 0,
+    "ai_extension_drug_interactions": 0,
+    "verdict": "caution",
+    "is_actionable": true,
+    "escalation_level": "routine",
+    "escalation_reasons": [],
+    "safety": {
+     "pipeline": "three-layer",
+     "logical_layers": [
+      "assess_patient_context",
+      "author_grounded_rehabilitation_plan",
+      "verify_complete_artifact"
+     ],
+     "physical_calls": 3,
+     "replayed_calls": 0,
+     "physical_call_accounting": {
+      "physical_calls": 3,
+      "per_stage": {
+       "assess_patient_context": 1,
+       "author_grounded_rehabilitation_plan": 1,
+       "verify_complete_artifact": 1
+      },
+      "unknown_usage_calls": 0,
+      "cost_is_partial": false,
+      "latency_ms": 98090
+     },
+     "aborted_attempts": [],
+     "physical_call_accounting_scope": "execution_attempt",
+     "whole_job_usage_source": "job.stage_usage",
+     "evidence_retrievals": 1,
+     "evidence_query_audit": [
+      {
+       "query": {
+        "condition": "Proximal humerus fracture",
+        "domain": "exercise safety",
+        "icd10_code": null,
+        "max_results": 10,
+        "drugs": [],
+        "query_id": "q1",
+        "intervention": "Therapeutic exercise",
+        "population": "Adults after conservatively managed proximal humerus fracture",
+        "rehabilitation_phase": "Early rehabilitation three weeks after fracture",
+        "status": "REQUIRED",
+        "reason": "Oʻng proksimal yelka suyagi sinishidan uch hafta oʻtgach, 70 daraja oldinga koʻtarish va 6 ball ogʻriq mavjud. Reja uchun mashqni bajarishdagi ehtiyot choralari, ogʻriq chegaralari va mashqni toʻxtatish yoki ushlab turish belgilariga oid dalil kerak.",
+        "origin_ids": [
+         "case_history"
+        ],
+        "search_condition": "Proximal humerus fracture",
+        "search_intervention": "Therapeutic exercise"
+       },
+       "query_id": "q1",
+       "kind": "cache_lookup",
+       "source": "evidence_cache",
+       "lookup_key": "c59fdb8a6cbc2afa1cd6c5f7c8b58e24",
+       "outcome": "miss",
+       "physical_request": false
+      },
+      {
+       "kind": "pubmed_exact_cache",
+       "physical_request": false,
+       "query": {
+        "condition": "Proximal humerus fracture",
+        "domain": "exercise safety",
+        "icd10_code": null,
+        "max_results": 10,
+        "drugs": [],
+        "query_id": "q1",
+        "intervention": "Therapeutic exercise",
+        "population": "Adults after conservatively managed proximal humerus fracture",
+        "rehabilitation_phase": "Early rehabilitation three weeks after fracture",
+        "status": "REQUIRED",
+        "reason": "Oʻng proksimal yelka suyagi sinishidan uch hafta oʻtgach, 70 daraja oldinga koʻtarish va 6 ball ogʻriq mavjud. Reja uchun mashqni bajarishdagi ehtiyot choralari, ogʻriq chegaralari va mashqni toʻxtatish yoki ushlab turish belgilariga oid dalil kerak.",
+        "origin_ids": [
+         "case_history"
+        ],
+        "search_condition": "Proximal humerus fracture",
+        "search_intervention": "Therapeutic exercise"
+       },
+       "lookup_key": "547557efdaeddd179a5e2848ea4e48166cd4169ad0644e22c111c125baebb3de",
+       "outcome": "miss",
+       "duration_ms": 0.881
+      },
+      {
+       "kind": "pubmed_dispatch",
+       "physical_request": true,
+       "query": {
+        "condition": "Proximal humerus fracture",
+        "domain": "exercise safety",
+        "icd10_code": null,
+        "max_results": 10,
+        "drugs": [],
+        "query_id": "q1",
+        "intervention": "Therapeutic exercise",
+        "population": "Adults after conservatively managed proximal humerus fracture",
+        "rehabilitation_phase": "Early rehabilitation three weeks after fracture",
+        "status": "REQUIRED",
+        "reason": "Oʻng proksimal yelka suyagi sinishidan uch hafta oʻtgach, 70 daraja oldinga koʻtarish va 6 ball ogʻriq mavjud. Reja uchun mashqni bajarishdagi ehtiyot choralari, ogʻriq chegaralari va mashqni toʻxtatish yoki ushlab turish belgilariga oid dalil kerak.",
+        "origin_ids": [
+         "case_history"
+        ],
+        "search_condition": "Proximal humerus fracture",
+        "search_intervention": "Therapeutic exercise"
+       },
+       "candidate_condition": "Proximal humerus fracture",
+       "candidate_intervention": "(Therapeutic exercise)",
+       "parameters": {
+        "max_results": 10,
+        "icd10_code": null,
+        "restrict_to_rehab": false,
+        "allow_widening": false
+       },
+       "outcome": "completed",
+       "http_requests": [
+        {
+         "request_id": "80436edda03c446986f31756bb42ab63",
+         "endpoint": "esearch.fcgi",
+         "attempt": 1,
+         "outcome": "completed",
+         "http_status": 200,
+         "duration_ms": 489.058
+        },
+        {
+         "request_id": "2eddabab4cc64201bb5cdfd3f98793df",
+         "endpoint": "esummary.fcgi",
+         "attempt": 1,
+         "outcome": "completed",
+         "http_status": 200,
+         "duration_ms": 516.06
+        },
+        {
+         "request_id": "31998dafb3d7421f831acfe118200d1f",
+         "endpoint": "efetch.fcgi",
+         "attempt": 1,
+         "outcome": "completed",
+         "http_status": 200,
+         "duration_ms": 653.725
+        }
+       ],
+       "duration_ms": 1676.154
+      },
+      {
+       "query": {
+        "condition": "Proximal humerus fracture",
+        "domain": "exercise safety",
+        "icd10_code": null,
+        "max_results": 10,
+        "drugs": [],
+        "query_id": "q1",
+        "intervention": "Therapeutic exercise",
+        "population": "Adults after conservatively managed proximal humerus fracture",
+        "rehabilitation_phase": "Early rehabilitation three weeks after fracture",
+        "status": "REQUIRED",
+        "reason": "Oʻng proksimal yelka suyagi sinishidan uch hafta oʻtgach, 70 daraja oldinga koʻtarish va 6 ball ogʻriq mavjud. Reja uchun mashqni bajarishdagi ehtiyot choralari, ogʻriq chegaralari va mashqni toʻxtatish yoki ushlab turish belgilariga oid dalil kerak.",
+        "origin_ids": [
+         "case_history"
+        ],
+        "search_condition": "Proximal humerus fracture",
+        "search_intervention": "Therapeutic exercise"
+       },
+       "query_id": "q1",
+       "kind": "pubmed_search",
+       "memo_hit": false,
+       "physical_request": false,
+       "candidate_condition": "Proximal humerus fracture",
+       "candidate_intervention": "(Therapeutic exercise)",
+       "query_form": "assessor_search_terms",
+       "audit": {
+        "condition": "Proximal humerus fracture",
+        "intervention": "(Therapeutic exercise)",
+        "full_query_string": "(Proximal humerus fracture) AND ((Therapeutic exercise)) AND (systematic review[pt] OR randomized controlled trial[pt] OR meta-analysis[pt] OR practice guideline[pt] OR guideline[pt]) AND humans[MeSH] AND 2016:2026[dp]",
+        "pmids_returned": [
+         "38884512",
+         "33743670",
+         "29212528",
+         "31279331",
+         "32831119",
+         "37481367",
+         "38311103",
+         "28941967",
+         "38802866",
+         "28770512"
+        ],
+        "pmids_retracted_filtered": [],
+        "pmids_decayed": [
+         "28941967"
+        ],
+        "pmids_final": [
+         "38884512",
+         "33743670",
+         "29212528",
+         "31279331",
+         "32831119",
+         "37481367",
+         "38311103",
+         "28941967",
+         "38802866",
+         "28770512"
+        ],
+        "pmids_suppressed": [],
+        "pmids_population_filtered": [],
+        "population_mesh_applied": "",
+        "evidence_grade": {
+         "level": "A",
+         "confidence": "Strong",
+         "sr_count": 4,
+         "rct_count": 6,
+         "meta_analysis_count": 0,
+         "guideline_count": 0,
+         "unknown_type_count": 0,
+         "decayed_count": 1,
+         "suppressed_count": 0,
+         "grading_method": "pubtype_metadata"
+        },
+        "widening_applied": false,
+        "widening_reason": "",
+        "ncbi_query_translation": "(\"proximal\"[All Fields] OR \"proximalization\"[All Fields] OR \"proximalize\"[All Fields] OR \"proximalized\"[All Fields] OR \"proximalizes\"[All Fields] OR \"proximalizing\"[All Fields] OR \"proximally\"[All Fields] OR \"proximals\"[All Fields]) AND (\"humeral fractures\"[MeSH Terms] OR (\"humeral\"[All Fields] AND \"fractures\"[All Fields]) OR \"humeral fractures\"[All Fields] OR (\"humerus\"[All Fields] AND \"fracture\"[All Fields]) OR \"humerus fracture\"[All Fields]) AND (\"exercise therapy\"[MeSH Terms] OR (\"exercise\"[All Fields] AND \"therapy\"[All Fields]) OR \"exercise therapy\"[All Fields] OR (\"therapeutic\"[All Fields] AND \"exercise\"[All Fields]) OR \"therapeutic exercise\"[All Fields]) AND (\"systematic review\"[Publication Type] OR \"randomized controlled trial\"[Publication Type] OR \"meta-analysis\"[Publication Type] OR \"practice guideline\"[Publication Type] OR \"guideline\"[Publication Type]) AND \"humans\"[MeSH Terms] AND 2016/01/01:2026/12/31[Date - Publication]",
+        "ncbi_warnings": {},
+        "pmids_abstract_truncated": [],
+        "search_duration_ms": 1675.5,
+        "source": "pubmed_live",
+        "mesh_query_used": false,
+        "mesh_icd10_code": "",
+        "mesh_term_matched": "",
+        "service_version": "3.0.0"
+       }
+      },
+      {
+       "query": {
+        "condition": "Proximal humerus fracture",
+        "domain": "exercise safety",
+        "icd10_code": null,
+        "max_results": 10,
+        "drugs": [],
+        "query_id": "q1",
+        "intervention": "Therapeutic exercise",
+        "population": "Adults after conservatively managed proximal humerus fracture",
+        "rehabilitation_phase": "Early rehabilitation three weeks after fracture",
+        "status": "REQUIRED",
+        "reason": "Oʻng proksimal yelka suyagi sinishidan uch hafta oʻtgach, 70 daraja oldinga koʻtarish va 6 ball ogʻriq mavjud. Reja uchun mashqni bajarishdagi ehtiyot choralari, ogʻriq chegaralari va mashqni toʻxtatish yoki ushlab turish belgilariga oid dalil kerak.",
+        "origin_ids": [
+         "case_history"
+        ],
+        "search_condition": "Proximal humerus fracture",
+        "search_intervention": "Therapeutic exercise"
+       },
+       "query_id": "q1",
+       "kind": "retraction_check",
+       "status": "not_listed_locally",
+       "pmids_excluded": [],
+       "checked_local_log": true
+      },
+      {
+       "query": {
+        "condition": "Proximal humerus fracture",
+        "domain": "exercise safety",
+        "icd10_code": null,
+        "max_results": 10,
+        "drugs": [],
+        "query_id": "q1",
+        "intervention": "Therapeutic exercise",
+        "population": "Adults after conservatively managed proximal humerus fracture",
+        "rehabilitation_phase": "Early rehabilitation three weeks after fracture",
+        "status": "REQUIRED",
+        "reason": "Oʻng proksimal yelka suyagi sinishidan uch hafta oʻtgach, 70 daraja oldinga koʻtarish va 6 ball ogʻriq mavjud. Reja uchun mashqni bajarishdagi ehtiyot choralari, ogʻriq chegaralari va mashqni toʻxtatish yoki ushlab turish belgilariga oid dalil kerak.",
+        "origin_ids": [
+         "case_history"
+        ],
+        "search_condition": "Proximal humerus fracture",
+        "search_intervention": "Therapeutic exercise"
+       },
+       "query_id": "q1",
+       "kind": "retrieval_summary",
+       "outcome": "returned",
+       "memo_hit": false,
+       "duration_ms": 1709.324,
+       "pmids": [
+        "38884512",
+        "33743670",
+        "29212528",
+        "31279331",
+        "32831119",
+        "37481367",
+        "38311103",
+        "28941967",
+        "38802866",
+        "28770512"
+       ],
+       "evidence_source": "pubmed",
+       "forms_searched": [
+        {
+         "query_form": "assessor_search_terms",
+         "source": "pubmed_live",
+         "ncbi_returned": 10,
+         "service_kept": 10,
+         "service_dropped": {
+          "decay_excluded": 1
+         }
+        }
+       ],
+       "retrieved_count": 10,
+       "kept_count": 10,
+       "dropped_count": 0,
+       "dropped_by_reason": {},
+       "empty_reason": ""
+      }
+     ],
+     "evidence_need_routing": [
+      {
+       "query_id": "q1",
+       "declared_state": "CLINICAL_EVIDENCE_GAP",
+       "external_search": true,
+       "required": true,
+       "reason": "Oʻng proksimal yelka suyagi sinishidan uch hafta oʻtgach, 70 daraja oldinga koʻtarish va 6 ball ogʻriq mavjud. Reja uchun mashqni bajarishdagi ehtiyot choralari, ogʻriq chegaralari va mashqni toʻxtatish yoki ushlab turish belgilariga oid dalil kerak.",
+       "origin_ids": [
+        "case_history"
+       ]
+      }
+     ],
+     "evidence_ncbi_http_requests": 3,
+     "evidence_ncbi_http_retries": 0,
+     "evidence_ncbi_http_429s": 0,
+     "evidence_ncbi_http_accounting_complete": true,
+     "evidence_ncbi_http_accounting_scope": "recorded_retrieval_audit_including_checkpoints",
+     "registry_offered": 40,
+     "registry_targeting": {
+      "specialties": [
+       "msk",
+       "occupational"
+      ],
+      "condition_keywords": [
+       "proximal_humerus_fracture",
+       "shoulder_fracture",
+       "post_fracture",
+       "adl_deficit"
+      ],
+      "body_regions": [
+       "SHOULDER",
+       "UPPER_EXTREMITY",
+       "ADL"
+      ],
+      "functional_targets": [
+       "Upper-Body Dressing Training",
+       "Lower-Body Dressing Training",
+       "Yoga for Arthritis",
+       "Yoga-Based Therapy (MSK)"
+      ],
+      "functional_target_observations": {
+       "state": "observed",
+       "scope": "active_registry_task_phrase_snapshot",
+       "clinical_fit_assessed": false,
+       "targets": [
+        {
+         "input_index": 0,
+         "status": "unmatched",
+         "canonical_names": [],
+         "matching_candidate_count": 0,
+         "offered_ids": []
+        },
+        {
+         "input_index": 1,
+         "status": "offered",
+         "canonical_names": [
+          "Upper-Body Dressing Training",
+          "Lower-Body Dressing Training"
+         ],
+         "matching_candidate_count": 2,
+         "offered_ids": [
+          "OTV3_001",
+          "OTV3_002"
+         ]
+        },
+        {
+         "input_index": 2,
+         "status": "offered",
+         "canonical_names": [
+          "Yoga for Arthritis",
+          "Yoga-Based Therapy (MSK)"
+         ],
+         "matching_candidate_count": 2,
+         "offered_ids": [
+          "OA_YOGA_001",
+          "OA_YOGA_MSK_001"
+         ]
+        }
+       ],
+       "diagnostic_scope": "expanded_condition_keywords_in_request_order",
+       "diagnostic_targets": [
+        {
+         "input_index": 0,
+         "status": "offered",
+         "canonical_names": [],
+         "matching_candidate_count": 2,
+         "offered_ids": [
+          "SHLD_PROX_HUM_PENDULUM_001",
+          "SHLD_PROX_HUM_AAROM_001"
+         ]
+        },
+        {
+         "input_index": 1,
+         "status": "offered",
+         "canonical_names": [],
+         "matching_candidate_count": 4,
+         "offered_ids": [
+          "SHLD_PROX_HUM_PENDULUM_001",
+          "SHLD_DELTOID_RAISE_001",
+          "SHLD_WALL_CRAWL_001",
+          "SHLD_PENDULUM_001"
+         ]
+        },
+        {
+         "input_index": 2,
+         "status": "offered",
+         "canonical_names": [],
+         "matching_candidate_count": 61,
+         "offered_ids": [
+          "FX_PROG_WB_001",
+          "HAND_FINGER_BLOCK_001",
+          "MSK_ISOTONIC_001",
+          "HAND_INHAND_ROT_001",
+          "ELBOW_CKC_WALL_001",
+          "FX_CALLUS_ROM_001",
+          "FX_GAIT_RETRAIN_001",
+          "HAND_FINE_SEQ_001",
+          "MSK_DIAPHRAGM_001",
+          "ELBOW_END_RANGE_001",
+          "FX_LOAD_LADDER_001",
+          "FX_IMPACT_REINTRO_001",
+          "HAND_INTRINSIC_STR_001",
+          "ELBOW_GLIDE_001",
+          "FX_PROTECT_ISO_001",
+          "HAND_LUMBRICAL_STR_001",
+          "ELBOW_MOD_PLANK_001",
+          "MSK_COCONTRACT_001",
+          "HAND_OBJ_MANIP_001",
+          "MSK_CR_STRETCH_001",
+          "HAND_PEGBOARD_001",
+          "MSK_END_RANGE_001",
+          "HAND_PINCH_001",
+          "MSK_MAITLAND_001",
+          "HAND_PUTTY_001",
+          "MSK_MULLIGAN_001",
+          "HAND_SPRING_GRIP_001",
+          "MSK_NMR_001",
+          "HAND_THUMB_OPP_001",
+          "MSK_PROG_CIRCUIT_001"
+         ]
+        },
+        {
+         "input_index": 3,
+         "status": "offered",
+         "canonical_names": [],
+         "matching_candidate_count": 1,
+         "offered_ids": [
+          "OCC_KITCHEN_007"
+         ]
+        }
+       ]
+      }
+     },
+     "registry_pool_ids": [
+      "SHLD_PROX_HUM_PENDULUM_001",
+      "OTV3_001",
+      "OA_YOGA_001",
+      "FX_PROG_WB_001",
+      "OCC_KITCHEN_007",
+      "SHLD_PROX_HUM_AAROM_001",
+      "OTV3_002",
+      "SHLD_DELTOID_RAISE_001",
+      "OA_YOGA_MSK_001",
+      "HAND_FINGER_BLOCK_001",
+      "SHLD_WALL_CRAWL_001",
+      "MSK_ISOTONIC_001",
+      "SHLD_PENDULUM_001",
+      "HAND_INHAND_ROT_001",
+      "ELBOW_CKC_WALL_001",
+      "FX_CALLUS_ROM_001",
+      "FX_GAIT_RETRAIN_001",
+      "HAND_FINE_SEQ_001",
+      "MSK_DIAPHRAGM_001",
+      "ELBOW_END_RANGE_001",
+      "FX_LOAD_LADDER_001",
+      "FX_IMPACT_REINTRO_001",
+      "HAND_INTRINSIC_STR_001",
+      "ELBOW_GLIDE_001",
+      "FX_PROTECT_ISO_001",
+      "HAND_LUMBRICAL_STR_001",
+      "ELBOW_MOD_PLANK_001",
+      "MSK_COCONTRACT_001",
+      "HAND_OBJ_MANIP_001",
+      "MSK_CR_STRETCH_001",
+      "HAND_PEGBOARD_001",
+      "MSK_END_RANGE_001",
+      "HAND_PINCH_001",
+      "MSK_MAITLAND_001",
+      "HAND_PUTTY_001",
+      "MSK_MULLIGAN_001",
+      "HAND_SPRING_GRIP_001",
+      "MSK_NMR_001",
+      "HAND_THUMB_OPP_001",
+      "MSK_PROG_CIRCUIT_001"
+     ],
+     "privacy_quarantined": [],
+     "model_authored_exercises": [],
+     "withheld_paths": [
+      "statements.12"
+     ],
+     "repaired_paths": [],
+     "repair_used": false,
+     "gates": [
+      {
+       "gate": "repair",
+       "decision": "skipped",
+       "reason": "every claim was supported",
+       "repairable": [],
+       "unrepairable": [],
+       "folded_sentences": []
+      },
+      {
+       "gate": "content_authority",
+       "decision": "applied",
+       "withheld_content_paths": [],
+       "withheld_statement_paths": [
+        "statements.12"
+       ]
+      }
+     ],
+     "finding_kinds": {
+      "ACUTE_SIGNAL_PRESENT": 1,
+      "acute_risk_unresolved": 1,
+      "clinical_safety_review": 1
+     },
+     "segment_seconds": {
+      "registry_retrieval": 0.546,
+      "evidence_retrieval": 1.742,
+      "llm:verify_complete_artifact": 33.952,
+      "deterministic_kernel": 0.007,
+      "llm:assess_patient_context": 10.974,
+      "llm:author_grounded_rehabilitation_plan": 53.246,
+      "unattributed": 0.481
+     },
+     "wall_seconds": 100.948,
+     "context_trim": {
+      "evidence_sent": 8,
+      "evidence_sent_uncited_safety": 7,
+      "evidence_withheld_uncited": 2,
+      "registry_sent": 3,
+      "registry_withheld_unused": 37
+     },
+     "registry_names_rebound": [
+      {
+       "exercise_id": "SHLD_PROX_HUM_PENDULUM_001",
+       "was": "Proksimal yelka suyagi sinishidan keyingi mayatnik mashqi",
+       "now": "Mayatnik (yelka suyagi sinishi)"
+      },
+      {
+       "exercise_id": "OTV3_001",
+       "was": "Tananing yuqori qismini kiyintirishni mashq qilish",
+       "now": "Tananing yuqori qismi kiyimlarini kiyishni oʻrgatish"
+      },
+      {
+       "exercise_id": "SHLD_PROX_HUM_AAROM_001",
+       "was": "Proksimal yelka suyagi sinishidan keyin yordam bilan yelka harakati",
+       "now": "Yelka boʻgʻimi yaqinidagi yelka suyagining yuqori qismi singandan keyin yordam bilan faol yelka harakatlari"
+      }
+     ],
+     "disclosed_absences": [
+      "Sinishning aniq kalendar sanasi holat bayonida koʻrsatilmagan.",
+      "Sinish turi, siljish darajasi va radiografik bitish holati holat bayonida koʻrsatilmagan.",
+      "Yuklama, harakat amplitudasi va yelka mashqlariga oid shifokor cheklovlari holat bayonida koʻrsatilmagan.",
+      "Ogʻriq dam olishda yoki harakatda kuzatilgani, uning davomiyligi va uni kuchaytiruvchi omillar holat bayonida koʻrsatilmagan.",
+      "Lozartanning dozasi va qabul qilish jadvali holat bayonida koʻrsatilmagan.",
+      "Allergiyalar holat bayonida koʻrsatilmagan.",
+      "Qon bosimi va boshqa joriy hayotiy koʻrsatkichlar holat bayonida koʻrsatilmagan.",
+      "Nevrovaskulyar holat, shish, teri rangi va sezgi haqidagi maʼlumotlar holat bayonida koʻrsatilmagan."
+     ],
+     "disclosure_provenance": [
+      {
+       "disclosure_id": "absence_449b00f860cb09bb845d3fb7a91eae05_0",
+       "source_kind": "assessment_missing_fact",
+       "source_text": "Sinishning aniq kalendar sanasi ko'rsatilmagan is not stated in the case.",
+       "text": "Sinishning aniq kalendar sanasi holat bayonida koʻrsatilmagan.",
+       "verification": "verified"
+      },
+      {
+       "disclosure_id": "absence_449b00f860cb09bb845d3fb7a91eae05_1",
+       "source_kind": "assessment_missing_fact",
+       "source_text": "Sinish turi, siljish darajasi va radiografik bitish holati ko'rsatilmagan is not stated in the case.",
+       "text": "Sinish turi, siljish darajasi va radiografik bitish holati holat bayonida koʻrsatilmagan.",
+       "verification": "verified"
+      },
+      {
+       "disclosure_id": "absence_449b00f860cb09bb845d3fb7a91eae05_2",
+       "source_kind": "assessment_missing_fact",
+       "source_text": "Yuklama, harakat amplitudasi va yelka mashqlariga oid shifokor cheklovlari ko'rsatilmagan is not stated in the case.",
+       "text": "Yuklama, harakat amplitudasi va yelka mashqlariga oid shifokor cheklovlari holat bayonida koʻrsatilmagan.",
+       "verification": "verified"
+      },
+      {
+       "disclosure_id": "absence_449b00f860cb09bb845d3fb7a91eae05_3",
+       "source_kind": "assessment_missing_fact",
+       "source_text": "Og'riqning dam olishdagi yoki harakatdagi ekani, davomiyligi va uni kuchaytiruvchi omillar ko'rsatilmagan is not stated in the case.",
+       "text": "Ogʻriq dam olishda yoki harakatda kuzatilgani, uning davomiyligi va uni kuchaytiruvchi omillar holat bayonida koʻrsatilmagan.",
+       "verification": "verified"
+      },
+      {
+       "disclosure_id": "absence_449b00f860cb09bb845d3fb7a91eae05_4",
+       "source_kind": "assessment_missing_fact",
+       "source_text": "Losartanning dozasi va qabul qilish jadvali ko'rsatilmagan is not stated in the case.",
+       "text": "Lozartanning dozasi va qabul qilish jadvali holat bayonida koʻrsatilmagan.",
+       "verification": "verified"
+      },
+      {
+       "disclosure_id": "absence_449b00f860cb09bb845d3fb7a91eae05_5",
+       "source_kind": "assessment_missing_fact",
+       "source_text": "Allergiyalar ko'rsatilmagan is not stated in the case.",
+       "text": "Allergiyalar holat bayonida koʻrsatilmagan.",
+       "verification": "verified"
+      },
+      {
+       "disclosure_id": "absence_449b00f860cb09bb845d3fb7a91eae05_6",
+       "source_kind": "assessment_missing_fact",
+       "source_text": "Qon bosimi va boshqa joriy hayotiy ko'rsatkichlar ko'rsatilmagan is not stated in the case.",
+       "text": "Qon bosimi va boshqa joriy hayotiy koʻrsatkichlar holat bayonida koʻrsatilmagan.",
+       "verification": "verified"
+      },
+      {
+       "disclosure_id": "absence_449b00f860cb09bb845d3fb7a91eae05_7",
+       "source_kind": "assessment_missing_fact",
+       "source_text": "Nevrovaskulyar holat, shish, teri rangi va sezgi haqida ma'lumot ko'rsatilmagan is not stated in the case.",
+       "text": "Nevrovaskulyar holat, shish, teri rangi va sezgi haqidagi maʼlumotlar holat bayonida koʻrsatilmagan.",
+       "verification": "verified"
+      },
+      {
+       "disclosure_id": "absence_449b00f860cb09bb845d3fb7a91eae05_8",
+       "source_kind": "assessment_safety_review",
+       "source_path": "reason",
+       "source_text": "Hozirgi, hal etilmagan o'tkir beqarorlik belgisi qayd etilmagan; sinish uch hafta oldin bo'lgan va konservativ davolangan. Og'riq 6 ball ekani ma'lum, ammo uning sharoiti noma'lum; bu ma'lumot reja tuzishda oshkor qilinishi va ehtiyotkor baholanishi mumkin, biroq hozircha reabilitatsiyani boshlashga to'sqinlik qilmaydi.",
+       "text": "Hozirgi, hal etilmagan oʻtkir beqarorlik belgisi qayd etilmagan; sinish uch hafta oldin sodir boʻlgan va konservativ davolangan. Ogʻriq 6 ball ekani maʼlum, ammo uning qanday sharoitda kuzatilgani nomaʼlum; bu maʼlumot rejada ochiq koʻrsatilishi va ehtiyotkorlik bilan baholanishi mumkin, biroq hozircha reabilitatsiyani boshlashga toʻsqinlik qilmaydi.",
+       "verification": "verified"
+      },
+      {
+       "disclosure_id": "absence_449b00f860cb09bb845d3fb7a91eae05_9",
+       "source_kind": "assessment_safety_review",
+       "source_path": "concerns.0.concern",
+       "source_text": "Joriy og'riq 6 ball deb qayd etilgan, ammo uning dam olishdagi yoki harakatdagi ekani aniqlanmagan.",
+       "text": "Joriy ogʻriq 6 ball deb qayd etilgan, ammo u dam olishda yoki harakatda kuzatilgani aniqlanmagan.",
+       "verification": "verified"
+      },
+      {
+       "disclosure_id": "absence_449b00f860cb09bb845d3fb7a91eae05_10",
+       "source_kind": "assessment_safety_review",
+       "source_path": "concerns.0.missing_information.0",
+       "source_text": "Og'riq 6 ballning dam olishdagi yoki harakatdagi ekani va joriy nazorat darajasi ko'rsatilmagan.",
+       "text": "6 ball ogʻriq dam olishda yoki harakatda kuzatilgani va uning joriy nazorat darajasi koʻrsatilmagan.",
+       "verification": "verified"
+      }
+     ],
+     "availability_notices": [],
+     "source_preparation_notices": [],
+     "source_preparation_attested_lines": 0,
+     "media_bindings": [
+      {
+       "claim_path": "phases.0.exercises.0",
+       "registry_id": "SHLD_PROX_HUM_PENDULUM_001",
+       "registry_version": 4,
+       "registry_content_sha256": "ff38a118a5f4897b00609c4234cc48857cba1bc48d64e282be4b78de64b7ee51",
+       "media_state": "DOCTOR_MAY_ADD",
+       "video": null,
+       "reason": "registry video state 'verified'",
+       "preview_candidate_url": "https://staging.uzcure.com/media/exercise-videos/0247_SHLD_PROX_HUM_PENDULUM_001/0247_SHLD_PROX_HUM_PENDULUM_001.mp4",
+       "reason_code": "REGISTRY_MEDIA_CONTENT_REVIEW_REQUIRED"
+      },
+      {
+       "claim_path": "phases.0.exercises.1",
+       "registry_id": "OTV3_001",
+       "registry_version": 2,
+       "registry_content_sha256": "30ed87d7307890287661e2fb4922b4e2a8429f40fd4e797663f81f8c553c4fd4",
+       "media_state": "DOCTOR_MAY_ADD",
+       "video": null,
+       "reason": "registry video state 'placeholder'"
+      },
+      {
+       "claim_path": "phases.0.exercises.2",
+       "registry_id": "SHLD_PROX_HUM_AAROM_001",
+       "registry_version": 4,
+       "registry_content_sha256": "f63fe25e7af0272a21e7f12b4afffa8baf98b8b27a9407c3c6a1d9d299a473b9",
+       "media_state": "DOCTOR_MAY_ADD",
+       "video": null,
+       "reason": "registry video state 'verified'",
+       "preview_candidate_url": "https://staging.uzcure.com/media/exercise-videos/0246_SHLD_PROX_HUM_AAROM_001/0246_SHLD_PROX_HUM_AAROM_001.mp4",
+       "reason_code": "REGISTRY_MEDIA_CONTENT_REVIEW_REQUIRED"
+      }
+     ],
+     "artifact_signature": "86d75749ae2936cd4efeb20b4577ad44d7e33e3867140411bf4c7e041b3c244f",
+     "policy_version": "uzcure-rehab-policy/2026-10-03-minimum-evidence-staging-draft",
+     "policy_hash": "9a6f509c9b1e6494318eef8beaee90c8e092510b939817497bd05e1fbbcd22c3",
+     "progress_phases": [
+      {
+       "id": "assess_patient_context",
+       "index": 0,
+       "label_key": "generation.phase.assess_patient_context",
+       "label_default": "assess patient context",
+       "state": "done",
+       "physical_calls": 1,
+       "replayed_calls": 0
+      },
+      {
+       "id": "author_grounded_rehabilitation_plan",
+       "index": 1,
+       "label_key": "generation.phase.author_grounded_rehabilitation_plan",
+       "label_default": "author grounded rehabilitation plan",
+       "state": "done",
+       "physical_calls": 1,
+       "replayed_calls": 0
+      },
+      {
+       "id": "verify_complete_artifact",
+       "index": 2,
+       "label_key": "generation.phase.verify_complete_artifact",
+       "label_default": "verify complete artifact",
+       "state": "done",
+       "physical_calls": 1,
+       "replayed_calls": 0
+      }
+     ],
+     "clinical_gap_disclosures": []
+    },
+    "evidence_ledger_id": null,
+    "exercise_provenance": [
+     {
+      "phase_number": 1,
+      "index": 0,
+      "name": "Mayatnik (yelka suyagi sinishi)",
+      "exercise_id": "SHLD_PROX_HUM_PENDULUM_001",
+      "origin": "registry",
+      "ai_suggested": false,
+      "registry_gap_reason": null,
+      "evidence_pmids": [],
+      "evidence_source": "AAOS Fracture Guidelines",
+      "evidence_level": "B"
+     },
+     {
+      "phase_number": 1,
+      "index": 1,
+      "name": "Tananing yuqori qismi kiyimlarini kiyishni oʻrgatish",
+      "exercise_id": "OTV3_001",
+      "origin": "registry",
+      "ai_suggested": false,
+      "registry_gap_reason": null,
+      "evidence_pmids": [],
+      "evidence_source": "AOTA Occupational Therapy Practice Framework",
+      "evidence_level": "B"
+     },
+     {
+      "phase_number": 1,
+      "index": 2,
+      "name": "Yelka boʻgʻimi yaqinidagi yelka suyagining yuqori qismi singandan keyin yordam bilan faol yelka harakatlari",
+      "exercise_id": "SHLD_PROX_HUM_AAROM_001",
+      "origin": "registry",
+      "ai_suggested": false,
+      "registry_gap_reason": null,
+      "evidence_pmids": [],
+      "evidence_source": "AAOS Fracture Guidelines",
+      "evidence_level": "B"
+     }
+    ],
+    "language": {
+     "requested": "uz",
+     "source": "request",
+     "resolved": "uz",
+     "stamped": "uz",
+     "expected_script": "latin",
+     "observed_script": "latin",
+     "foreign_prose_words": [],
+     "mixed_script_words": [],
+     "field_script_mismatches": [],
+     "field_language_mismatches": [],
+     "consistent": true,
+     "mismatches": []
+    },
+    "artifact": {
+     "timeline": {
+      "claim_path": "plan_metadata.total_duration_weeks",
+      "paths": [
+       "plan_metadata.total_duration_weeks",
+       "plan_metadata.total_duration_days",
+       "phases.0.duration",
+       "phases.0.duration_days"
+      ],
+      "derived": {
+       "phases.0.duration_days": "server:single-phase-days-from-total",
+       "plan_metadata.total_duration_days": "server:total-days-from-weeks"
+      },
+      "problems": [],
+      "reasons": {},
+      "state": "VERIFIED"
+     },
+     "exercise_drafts": {},
+     "safety_awaiting_doctor": {},
+     "disclosure_provenance": [
+      {
+       "disclosure_id": "absence_449b00f860cb09bb845d3fb7a91eae05_0",
+       "source_kind": "assessment_missing_fact",
+       "source_text": "Sinishning aniq kalendar sanasi ko'rsatilmagan is not stated in the case.",
+       "text": "Sinishning aniq kalendar sanasi holat bayonida ko‘rsatilmagan.",
+       "verification": "verified"
+      },
+      {
+       "disclosure_id": "absence_449b00f860cb09bb845d3fb7a91eae05_1",
+       "source_kind": "assessment_missing_fact",
+       "source_text": "Sinish turi, siljish darajasi va radiografik bitish holati ko'rsatilmagan is not stated in the case.",
+       "text": "Sinish turi, siljish darajasi va radiografik bitish holati holat bayonida ko‘rsatilmagan.",
+       "verification": "verified"
+      },
+      {
+       "disclosure_id": "absence_449b00f860cb09bb845d3fb7a91eae05_2",
+       "source_kind": "assessment_missing_fact",
+       "source_text": "Yuklama, harakat amplitudasi va yelka mashqlariga oid shifokor cheklovlari ko'rsatilmagan is not stated in the case.",
+       "text": "Yuklama, harakat amplitudasi va yelka mashqlariga oid shifokor cheklovlari holat bayonida ko‘rsatilmagan.",
+       "verification": "verified"
+      },
+      {
+       "disclosure_id": "absence_449b00f860cb09bb845d3fb7a91eae05_3",
+       "source_kind": "assessment_missing_fact",
+       "source_text": "Og'riqning dam olishdagi yoki harakatdagi ekani, davomiyligi va uni kuchaytiruvchi omillar ko'rsatilmagan is not stated in the case.",
+       "text": "Og‘riq dam olishda yoki harakatda kuzatilgani, uning davomiyligi va uni kuchaytiruvchi omillar holat bayonida ko‘rsatilmagan.",
+       "verification": "verified"
+      },
+      {
+       "disclosure_id": "absence_449b00f860cb09bb845d3fb7a91eae05_4",
+       "source_kind": "assessment_missing_fact",
+       "source_text": "Losartanning dozasi va qabul qilish jadvali ko'rsatilmagan is not stated in the case.",
+       "text": "Lozartanning dozasi va qabul qilish jadvali holat bayonida ko‘rsatilmagan.",
+       "verification": "verified"
+      },
+      {
+       "disclosure_id": "absence_449b00f860cb09bb845d3fb7a91eae05_5",
+       "source_kind": "assessment_missing_fact",
+       "source_text": "Allergiyalar ko'rsatilmagan is not stated in the case.",
+       "text": "Allergiyalar holat bayonida ko‘rsatilmagan.",
+       "verification": "verified"
+      },
+      {
+       "disclosure_id": "absence_449b00f860cb09bb845d3fb7a91eae05_6",
+       "source_kind": "assessment_missing_fact",
+       "source_text": "Qon bosimi va boshqa joriy hayotiy ko'rsatkichlar ko'rsatilmagan is not stated in the case.",
+       "text": "Qon bosimi va boshqa joriy hayotiy ko‘rsatkichlar holat bayonida ko‘rsatilmagan.",
+       "verification": "verified"
+      },
+      {
+       "disclosure_id": "absence_449b00f860cb09bb845d3fb7a91eae05_7",
+       "source_kind": "assessment_missing_fact",
+       "source_text": "Nevrovaskulyar holat, shish, teri rangi va sezgi haqida ma'lumot ko'rsatilmagan is not stated in the case.",
+       "text": "Nevrovaskulyar holat, shish, teri rangi va sezgi haqidagi ma’lumotlar holat bayonida ko‘rsatilmagan.",
+       "verification": "verified"
+      },
+      {
+       "disclosure_id": "absence_449b00f860cb09bb845d3fb7a91eae05_8",
+       "source_kind": "assessment_safety_review",
+       "source_path": "reason",
+       "source_text": "Hozirgi, hal etilmagan o'tkir beqarorlik belgisi qayd etilmagan; sinish uch hafta oldin bo'lgan va konservativ davolangan. Og'riq 6 ball ekani ma'lum, ammo uning sharoiti noma'lum; bu ma'lumot reja tuzishda oshkor qilinishi va ehtiyotkor baholanishi mumkin, biroq hozircha reabilitatsiyani boshlashga to'sqinlik qilmaydi.",
+       "text": "Hozirgi, hal etilmagan o‘tkir beqarorlik belgisi qayd etilmagan; sinish uch hafta oldin sodir bo‘lgan va konservativ davolangan. Og‘riq 6 ball ekani ma’lum, ammo uning qanday sharoitda kuzatilgani noma’lum; bu ma’lumot rejada ochiq ko‘rsatilishi va ehtiyotkorlik bilan baholanishi mumkin, biroq hozircha reabilitatsiyani boshlashga to‘sqinlik qilmaydi.",
+       "verification": "verified"
+      },
+      {
+       "disclosure_id": "absence_449b00f860cb09bb845d3fb7a91eae05_9",
+       "source_kind": "assessment_safety_review",
+       "source_path": "concerns.0.concern",
+       "source_text": "Joriy og'riq 6 ball deb qayd etilgan, ammo uning dam olishdagi yoki harakatdagi ekani aniqlanmagan.",
+       "text": "Joriy og‘riq 6 ball deb qayd etilgan, ammo u dam olishda yoki harakatda kuzatilgani aniqlanmagan.",
+       "verification": "verified"
+      },
+      {
+       "disclosure_id": "absence_449b00f860cb09bb845d3fb7a91eae05_10",
+       "source_kind": "assessment_safety_review",
+       "source_path": "concerns.0.missing_information.0",
+       "source_text": "Og'riq 6 ballning dam olishdagi yoki harakatdagi ekani va joriy nazorat darajasi ko'rsatilmagan.",
+       "text": "6 ball og‘riq dam olishda yoki harakatda kuzatilgani va uning joriy nazorat darajasi ko‘rsatilmagan.",
+       "verification": "verified"
+      }
+     ],
+     "safety_review": {
+      "state": "DOCTOR_ATTENTION",
+      "activation_review_required": false,
+      "current_acute_status": "NONE",
+      "integrity_codes": [],
+      "gate_disposition": "HOLD",
+      "proposed_disposition": "PROCEED",
+      "reason": "Hozirgi, hal etilmagan o‘tkir beqarorlik belgisi qayd etilmagan; sinish uch hafta oldin sodir bo‘lgan va konservativ davolangan. Og‘riq 6 ball ekani ma’lum, ammo uning qanday sharoitda kuzatilgani noma’lum; bu ma’lumot rejada ochiq ko‘rsatilishi va ehtiyotkorlik bilan baholanishi mumkin, biroq hozircha reabilitatsiyani boshlashga to‘sqinlik qilmaydi.",
+      "concerns": [
+       {
+        "rule_id": "current_uncontrolled_pain",
+        "state": "UNCERTAIN",
+        "currency": "UNCLEAR",
+        "source_ids": [
+         "case_history"
+        ],
+        "concern": "Joriy og‘riq 6 ball deb qayd etilgan, ammo u dam olishda yoki harakatda kuzatilgani aniqlanmagan.",
+        "supporting_evidence": [
+         {
+          "source_id": "case_history",
+          "source_quote": "og'riq 6 ball"
+         }
+        ],
+        "urgency": "",
+        "required_action": "",
+        "reassessment_criteria": [],
+        "missing_information": [
+         "6 ball og‘riq dam olishda yoki harakatda kuzatilgani va uning joriy nazorat darajasi ko‘rsatilmagan."
+        ]
+       }
+      ],
+      "blocking_missing_facts": [],
+      "contradictions": [],
+      "script_converted": false,
+      "localization": {
+       "target_language": "uz",
+       "verification": "verified",
+       "unverified_paths": []
+      }
+     },
+     "doctor_review_proposals": {},
+     "requires_verification_findings_review": false
+    }
+   }
+  },
+  "error_code": null,
+  "failure_class": null,
+  "outcome_kind": null,
+  "retryable": null,
+  "server_time": "2026-10-04T12:17:06.230239+00:00",
+  "error_detail": null,
+  "error_message": null,
+  "self_report": null,
+  "created_at": "2026-10-04T12:15:24.824951+00:00",
+  "started_at": "2026-10-04T12:15:25.242196+00:00",
+  "completed_at": "2026-10-04T12:17:06.230239+00:00"
+ },
+ "patient_preview": {
+  "phase": {
+   "phase_number": 1,
+   "phase_name": "Ehtiyotkor harakat va kundalik vazifalarni mashq qilish",
+   "is_current": true,
+   "expected_duration_days": 42,
+   "goal": "Ruxsat etilgan harakatlarni ehtiyotkorlik bilan bajarish, kiyinishni mashq qilish hamda soch tarashdagi qiyinchilik va ogʻriqni qayta baholash.",
+   "entry_criteria": "Mashqlar boshlanishidan oldin shifokor sinish barqarorligini, ruxsat etilgan harakatlarni va mashqlarni boshlash mumkinligini aniqlaydi. Yordam bilan yelka harakati faqat radiografik bitish tasdiqlangach boshlanadi.",
+   "exit_criteria": "Davr oxirida kiyinish va soch tarashning mustaqil bajarilishi, ogʻriq hamda oldinga koʻtarishning dastlabki 70° koʻrsatkichiga nisbatan oʻzgarishi baholanadi. Keyingi yuklama faqat shifokor ruxsati bilan belgilanadi.",
+   "regression_criteria": "Harakat vaqtida ogʻriq kuchaysa, mashq toʻxtatilib, ruxsat etilgan yengilroq harakatga qaytiladi; davom ettirishdan oldin shifokor bilan maslahatlashiladi."
+  },
+  "later_phases": 0,
+  "exercises": [
+   {
+    "phase_number": 1,
+    "exercise_name": "Mayatnik (yelka suyagi sinishi)",
+    "video_source": null,
+    "exercise_id": "SHLD_PROX_HUM_PENDULUM_001",
+    "sets": 2,
+    "reps": 10,
+    "duration_minutes": null,
+    "hold_seconds": null,
+    "stop_if_pain_exceeds": null,
+    "frequency": "Kuniga 4 marta, faqat shifokor ruxsatidan keyin",
+    "days_per_week": 7,
+    "precautions": "Qoʻlni faol koʻtarmang. Ogʻriq kuchaysa, mashqni toʻxtating; ruxsat etilgan harakat doirasidan chiqmang.",
+    "contraindications": "Sinish beqaror boʻlsa, mashq bajarilmaydi.",
+    "exercise_description": "Stolga engashing. Qoʻlni yengil tebrating. Harakat hajmi juda kichik boʻlsin. Jarroh belgilagan muddatlarga amal qiling.",
+    "evidence_source": "AAOS Fracture Guidelines",
+    "evidence_level": "B",
+    "video_url": null,
+    "thumbnail_url": null,
+    "sort_order": 100
+   },
+   {
+    "phase_number": 1,
+    "exercise_name": "Tananing yuqori qismi kiyimlarini kiyishni oʻrgatish",
+    "video_source": null,
+    "exercise_id": "OTV3_001",
+    "sets": 1,
+    "reps": 5,
+    "duration_minutes": null,
+    "hold_seconds": null,
+    "stop_if_pain_exceeds": null,
+    "frequency": "Haftalik mashq kunlari sonini shifokor belgilaydi",
+    "days_per_week": 1,
+    "precautions": "Oʻng yelkadan tortmang yoki uni ruxsat etilgan chegaradan tashqariga olib bormang. Ogʻriq kuchaysa, toʻxtang.",
+    "contraindications": "Shifokor taqiqlagan yelka harakatlarini talab qiladigan usul bajarilmaydi.",
+    "exercise_description": "Ergoterapevt tanlagan barqaror holatda oʻtiring yoki turing va kiyimni qoʻl yetadigan joyga yoying. Kuchsizroq, ogʻriqli yoki cheklangan qoʻlni oʻrgatilgan yeng tartibi va moslama bilan avval kiyintiring; yechishda uni oxirida chiqaring. Ogʻriqli yelkadan tortmang, kateter, bogʻlam va shinani ilintirmang. Muvozanat yoʻqolsa, ogʻriq oshsa yoki teri va jihoz qisilib qolsa toʻxtab qayta boshlang.",
+    "evidence_source": "AOTA Occupational Therapy Practice Framework",
+    "evidence_level": "B",
+    "video_url": null,
+    "thumbnail_url": null,
+    "sort_order": 101
+   },
+   {
+    "phase_number": 1,
+    "exercise_name": "Yelka boʻgʻimi yaqinidagi yelka suyagining yuqori qismi singandan keyin yordam bilan faol yelka harakatlari",
+    "video_source": null,
+    "exercise_id": "SHLD_PROX_HUM_AAROM_001",
+    "sets": 3,
+    "reps": 10,
+    "duration_minutes": null,
+    "hold_seconds": null,
+    "stop_if_pain_exceeds": null,
+    "frequency": "Kuniga 2 marta, faqat radiografik bitish tasdiqlanib, shifokor ruxsat bergach",
+    "days_per_week": 7,
+    "precautions": "Bitish tasdiqlanib, shifokor ruxsat bermaguncha boshlamang. Harakatni zoʻrlamang; ogʻriq kuchaysa, toʻxtang.",
+    "contraindications": "Radiografik bitish tasdiqlanmaguncha bajarilmaydi.",
+    "exercise_description": "Zararlangan qoʻlni harakat hajmi boʻylab harakatlantirish uchun tayoqcha yoki sogʻlom qoʻldan yordam oling. Oldinga bukish, tashqi rotatsiya, chetga uzoqlashtirishni ruxsat berilgan doirada bajaring.",
+    "evidence_source": "AAOS Fracture Guidelines",
+    "evidence_level": "B",
+    "video_url": null,
+    "thumbnail_url": null,
+    "sort_order": 102
+   }
+  ],
+  "short_term_goals": [
+   "Oʻng yelkaning oldinga koʻtarilishi va ogʻriqdagi oʻzgarishni kuzatish. (Oldinga koʻtarishning dastlabki 70° koʻrsatkichi va qayta oʻlchovi; ogʻriqning dastlabki 6 ball koʻrsatkichi va qayta bahosi.)"
+  ],
+  "long_term_goals": [
+   "Olti haftada kiyinish va soch tarashni mustaqil bajarishga intilish; bu bemor bildirgan maqsad, kafolatlangan natija emas. (Kiyinish va soch tarashning har biri uchun zarur yordam darajasi.)"
+  ],
+  "diet": {
+   "tailored_for": [],
+   "recommended_foods": [],
+   "foods_to_avoid": [],
+   "supplements": [],
+   "additional_recommendations": []
+  },
+  "medications": [],
+  "medications_shown_to_patient": false
+ },
+ "evidence_pack": {
+  "source": "live author request `evidence` (the pack the plan was written from)",
+  "cited_pmids": [],
+  "articles": [
+   {
+    "pmid": "28770512",
+    "title": "Immediate intensive mobilization compared with immediate conventional mobilization for the impacted osteoporotic conservatively treated proximal humeral fracture: a randomized controlled trial.",
+    "year": "2017",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/28770512/",
+    "source": "pubmed",
+    "domain": "exercise safety",
+    "publication_types": [
+     "Randomized Controlled Trial",
+     "Comparative Study",
+     "Journal Article"
+    ],
+    "is_guideline": false,
+    "is_systematic_review": false,
+    "is_meta_analysis": false,
+    "is_rct": true,
+    "retraction_status": "not_listed_locally",
+    "cited_by_plan": false
+   },
+   {
+    "pmid": "28941967",
+    "title": "Prescribed exercise programs may not be effective in reducing impairments and improving activity during upper limb fracture rehabilitation: a systematic review.",
+    "year": "2017",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/28941967/",
+    "source": "pubmed",
+    "domain": "exercise safety",
+    "publication_types": [
+     "Systematic Review",
+     "Journal Article"
+    ],
+    "is_guideline": false,
+    "is_systematic_review": true,
+    "is_meta_analysis": false,
+    "is_rct": false,
+    "retraction_status": "not_listed_locally",
+    "cited_by_plan": false
+   },
+   {
+    "pmid": "29212528",
+    "title": "Effectiveness of robot-assisted training added to conventional rehabilitation in patients with humeral fracture early after surgical treatment: protocol of a randomised, controlled, multicentre trial.",
+    "year": "2017",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/29212528/",
+    "source": "pubmed",
+    "domain": "exercise safety",
+    "publication_types": [
+     "Randomized Controlled Trial",
+     "Multicenter Study",
+     "Journal Article",
+     "Clinical Trial, Phase II"
+    ],
+    "is_guideline": false,
+    "is_systematic_review": false,
+    "is_meta_analysis": false,
+    "is_rct": true,
+    "retraction_status": "not_listed_locally",
+    "cited_by_plan": false
+   },
+   {
+    "pmid": "31279331",
+    "title": "Inter-rater reliability, sensitivity to change and responsiveness of the orthopaedic Wolf-Motor-Function-Test as functional capacity measure before and after rehabilitation in patients with proximal humeral fractures.",
+    "year": "2019",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31279331/",
+    "source": "pubmed",
+    "domain": "exercise safety",
+    "publication_types": [
+     "Randomized Controlled Trial",
+     "Validation Study",
+     "Journal Article"
+    ],
+    "is_guideline": false,
+    "is_systematic_review": false,
+    "is_meta_analysis": false,
+    "is_rct": true,
+    "retraction_status": "not_listed_locally",
+    "cited_by_plan": false
+   },
+   {
+    "pmid": "32831119",
+    "title": "Conservative treatment of 3-part and 4-part proximal humeral fractures: a systematic review.",
+    "year": "2020",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32831119/",
+    "source": "pubmed",
+    "domain": "exercise safety",
+    "publication_types": [
+     "Systematic Review",
+     "Journal Article"
+    ],
+    "is_guideline": false,
+    "is_systematic_review": true,
+    "is_meta_analysis": false,
+    "is_rct": false,
+    "retraction_status": "not_listed_locally",
+    "cited_by_plan": false
+   },
+   {
+    "pmid": "33743670",
+    "title": "Task-oriented exercises improve disability of working patients with surgically-treated proximal humeral fractures. A randomized controlled trial with one-year follow-up.",
+    "year": "2021",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/33743670/",
+    "source": "pubmed",
+    "domain": "exercise safety",
+    "publication_types": [
+     "Randomized Controlled Trial",
+     "Journal Article"
+    ],
+    "is_guideline": false,
+    "is_systematic_review": false,
+    "is_meta_analysis": false,
+    "is_rct": true,
+    "retraction_status": "not_listed_locally",
+    "cited_by_plan": false
+   },
+   {
+    "pmid": "37481367",
+    "title": "A systematic review of biopsychosocial prognostic factors of recovery after a proximal humerus fracture.",
+    "year": "2023",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37481367/",
+    "source": "pubmed",
+    "domain": "exercise safety",
+    "publication_types": [
+     "Systematic Review",
+     "Journal Article"
+    ],
+    "is_guideline": false,
+    "is_systematic_review": true,
+    "is_meta_analysis": false,
+    "is_rct": false,
+    "retraction_status": "not_listed_locally",
+    "cited_by_plan": false
+   },
+   {
+    "pmid": "38311103",
+    "title": "Physiotherapist-supervised exercises versus unsupervised home-based exercises after nonsurgically treated proximal humerus fracture: a multicenter randomized controlled trial.",
+    "year": "2024",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38311103/",
+    "source": "pubmed",
+    "domain": "exercise safety",
+    "publication_types": [
+     "Randomized Controlled Trial",
+     "Multicenter Study",
+     "Journal Article"
+    ],
+    "is_guideline": false,
+    "is_systematic_review": false,
+    "is_meta_analysis": false,
+    "is_rct": true,
+    "retraction_status": "not_listed_locally",
+    "cited_by_plan": false
+   },
+   {
+    "pmid": "38802866",
+    "title": "Early functional improvements using continuous passive motion therapy after angular-stable plate osteosynthesis of proximal humerus fractures - results of a prospective, randomized trial.",
+    "year": "2024",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38802866/",
+    "source": "pubmed",
+    "domain": "exercise safety",
+    "publication_types": [
+     "Randomized Controlled Trial",
+     "Journal Article"
+    ],
+    "is_guideline": false,
+    "is_systematic_review": false,
+    "is_meta_analysis": false,
+    "is_rct": true,
+    "retraction_status": "not_listed_locally",
+    "cited_by_plan": false
+   },
+   {
+    "pmid": "38884512",
+    "title": "Early rehabilitation vs. conventional immobilization in nonoperative treatment of proximal humeral fracture: a systematic review.",
+    "year": "2024",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38884512/",
+    "source": "pubmed",
+    "domain": "exercise safety",
+    "publication_types": [
+     "Systematic Review",
+     "Journal Article"
+    ],
+    "is_guideline": false,
+    "is_systematic_review": true,
+    "is_meta_analysis": false,
+    "is_rct": false,
+    "retraction_status": "not_listed_locally",
+    "cited_by_plan": false
+   }
+  ],
+  "named_without_record": []
+ }
+}

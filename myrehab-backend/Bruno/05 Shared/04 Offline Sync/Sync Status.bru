@@ -1,0 +1,34 @@
+meta {
+  name: Sync Status
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/api/sync/status
+  body: none
+  auth: inherit
+}
+
+docs {
+  # Sync Status
+
+  `GET /api/sync/status`
+
+  Get current sync version and stats.
+
+  | | |
+  |---|---|
+  | App | `shared` |
+  | Role required | `authenticated` |
+  | Auth | Bearer `{{accessToken}}` - whichever role signed in last |
+  | Route group | `device_sync` |
+  | Rollout | `disabled` - reviewed and mounted, but NOT cleared for client rollout. It answers if you call it -- confirm with the backend team before shipping a screen on it. |
+
+  **Retry (safe_client_retry).** Safe to retry on timeout or 5xx with exponential backoff. Nothing changes server-side.
+
+  ## Responses
+  - `200` Successful Response
+  - `422` Validation Error
+
+}

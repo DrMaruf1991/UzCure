@@ -1,0 +1,97 @@
+{
+  "job_id": "bd57955233164c2b8a19c046f114eda9",
+  "patient_id": 6,
+  "status": "running",
+  "progress_step": "check_readiness",
+  "phases": [
+    {
+      "id": "understanding",
+      "state": "active",
+      "started_at": null,
+      "completed_at": null
+    },
+    {
+      "id": "constructing",
+      "state": "pending",
+      "started_at": null,
+      "completed_at": null
+    },
+    {
+      "id": "verifying",
+      "state": "pending",
+      "started_at": null,
+      "completed_at": null
+    }
+  ],
+  "clinical_stages": [
+    {
+      "id": "prepare_case",
+      "state": "done",
+      "started_at": "2026-09-21T12:18:20.496958Z",
+      "completed_at": "2026-09-21T12:18:20.499921Z"
+    },
+    {
+      "id": "assess_patient_context",
+      "state": "done",
+      "started_at": "2026-09-21T12:18:20.499923Z",
+      "completed_at": "2026-09-21T12:19:12.257877Z"
+    },
+    {
+      "id": "check_readiness",
+      "state": "done",
+      "started_at": "2026-09-21T12:19:12.257881Z",
+      "completed_at": "2026-09-21T12:19:12.466363Z"
+    },
+    {
+      "id": "retrieve_evidence",
+      "state": "failed",
+      "started_at": "2026-09-21T12:19:12.466367Z",
+      "completed_at": null
+    },
+    {
+      "id": "match_exercises",
+      "state": "pending",
+      "started_at": null,
+      "completed_at": null
+    },
+    {
+      "id": "author_grounded_rehabilitation_plan",
+      "state": "pending",
+      "started_at": null,
+      "completed_at": null
+    },
+    {
+      "id": "validate_prescriptions",
+      "state": "pending",
+      "started_at": null,
+      "completed_at": null
+    },
+    {
+      "id": "verify_complete_artifact",
+      "state": "pending",
+      "started_at": null,
+      "completed_at": null
+    },
+    {
+      "id": "bind_demonstrations",
+      "state": "pending",
+      "started_at": null,
+      "completed_at": null
+    },
+    {
+      "id": "prepare_review",
+      "state": "pending",
+      "started_at": null,
+      "completed_at": null
+    }
+  ],
+  "error_code": null,
+  "error_message": null,
+  "failure_class": null,
+  "outcome_kind": null,
+  "retryable": null,
+  "attempt_count": 2,
+  "created_at": "2026-09-21T12:18:20.399631+00:00",
+  "started_at": "2026-09-21T12:28:08.664131+00:00",
+  "completed_at": null
+}

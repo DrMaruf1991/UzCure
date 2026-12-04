@@ -1,0 +1,1332 @@
+{
+  "plan_metadata": {
+    "patient_name": "Михаил Волков [Образец]",
+    "patient_id": "196",
+    "diagnosis_short": "",
+    "start_date": "2026-09-21",
+    "total_duration_weeks": 12,
+    "total_duration_days": 84,
+    "reward_day": "",
+    "post_discharge_cap_weeks": 0,
+    "post_discharge_note": ""
+  },
+  "verdict": "proceed",
+  "decision": "proceed",
+  "phases": [
+    {
+      "phase_number": 1,
+      "phase_name": "Реабилитация и питание",
+      "duration": "Недели 1–12",
+      "duration_days": 84,
+      "goal": "Поддержать переносимость ходьбы с помощью физической нагрузки в сочетании с высокобелковым питанием.",
+      "entry_criteria": "Отсутствуют новые признаки обострения ХОБЛ или инфекции: лихорадка, увеличение количества мокроты, появление гнойной мокроты либо быстрое нарастание одышки.",
+      "progression_criteria": "Начинать с кратких интервальных и симптом-ограниченных действий с частыми паузами. Увеличивать только один параметр нагрузки за раз и только при устойчивом восстановлении сатурации и симптомов; не наращивать нагрузку в дни усиления одышки, утомления, снижения аппетита, нарушения сна или ухудшения использования НИВ. Силовые и функциональные задания выполнять в устойчивых положениях с опорой; акцентировать безопасный подъём со стула и избегать длительных действий руками выше уровня плеч до улучшения проксимальной силы и переносимости. Лестничную нагрузку допускать поэтапно, с остановками, кислородом, опорой и сопровождением. Продвижение возможно при сохранении отсутствия признаков обострения, стенокардии, предобморочного состояния и клинического ухудшения дыхательной недостаточности.",
+      "regression_criteria": "Не наращивать нагрузку и обеспечить восстановление при нарастающей одышке, сатурации ниже индивидуально установленного врачом предела, боли в груди, предобморочном состоянии, спутанности, выраженном сердцебиении или необычной слабости.",
+      "exercises": [
+        {
+          "name": "Интервальная тренировка при тяжёлой хронической обструктивной болезни лёгких",
+          "sets": 1,
+          "reps": null,
+          "duration_minutes": 12,
+          "frequency": "3 раза в неделю через день, не в дни занятий на велоэргометре",
+          "days_per_week": 3,
+          "notes": "Основной вариант — интервальная ходьба с четырёхколёсным ходунком. Первые занятия проводятся под непосредственным наблюдением; паузы не входят в объём активной ходьбы.",
+          "instructions": "Используйте ходунок и назначенный для перемещений кислород с потоком 2 л/мин. Чередуйте 30–60 секунд спокойной ходьбы с 60–120 секундами восстановления стоя с опорой или сидя до достижения назначенной общей продолжительности.",
+          "intensity": "Лёгкая–умеренная, симптом-ограниченная; ориентир по одышке — 3–4 балла из 10 по шкале Борга.",
+          "laterality": "",
+          "assistance_level": "supervised",
+          "weight_bearing": "FWB",
+          "hold_seconds": null,
+          "stop_if_pain_exceeds": null,
+          "rest_seconds": 90,
+          "monitoring": "Контролируйте сатурацию, одышку, пульс, боль в груди, головокружение и предобморочное состояние до, во время и после занятия; соблюдайте индивидуально установленный врачом предел сатурации.",
+          "progression": "Если вы завершаете все интервалы с устойчивым восстановлением сатурации и одышки и без ухудшения самочувствия после занятия, добавляйте по одному интервалу или 1–2 минуты общей работы, но не более одного изменения в неделю; постепенно доведите активную часть до 20 минут.",
+          "regression": "Сократите рабочий интервал вдвое, удвойте паузу либо уменьшите общую активную продолжительность на 25–50%, если восстановление затягивается, техника ходьбы ухудшается или утомление сохраняется до следующего дня.",
+          "contraindications": "Не выполнять при лихорадке, увеличении количества мокроты, появлении гнойной мокроты, быстром нарастании одышки, без назначенной кислородной поддержки либо при новом клиническом ухудшении.",
+          "precautions": "Немедленно прекратите занятие при боли или давлении в груди, предобморочном состоянии, спутанности, новом выраженном сердцебиении, резком усилении одышки или невозможности говорить обычными фразами. Не изменяйте самостоятельно поток кислорода.",
+          "has_video": false,
+          "video_url": "",
+          "media_state": "unavailable",
+          "origin": "registry",
+          "evidence_source": "ATS/ERS 2023 Grade A, Beauchamp 2010",
+          "evidence_level": "A",
+          "evidence_pmids": []
+        },
+        {
+          "name": "Тренировка на велоэргометре при хронической обструктивной болезни лёгких",
+          "sets": 1,
+          "reps": null,
+          "duration_minutes": 10,
+          "frequency": "2 раза в неделю под наблюдением, не в дни интервальной ходьбы",
+          "days_per_week": 2,
+          "notes": "Сидячий вариант снижает риск падения и дополняет ходьбу. Время включает только вращение педалей; восстановительные паузы выполняются отдельно.",
+          "instructions": "Сядьте устойчиво, поставьте обе стопы на педали и используйте назначенный при нагрузке кислород с потоком 2 л/мин. Вращайте педали 1 минуту в спокойном темпе, затем отдыхайте 1–2 минуты; повторяйте до достижения назначенного активного времени.",
+          "intensity": "Лёгкая–умеренная, симптом-ограниченная; ориентир по одышке — 3–4 балла из 10 по шкале Борга.",
+          "laterality": "",
+          "assistance_level": "supervised",
+          "weight_bearing": "",
+          "hold_seconds": null,
+          "stop_if_pain_exceeds": null,
+          "rest_seconds": 90,
+          "monitoring": "Контролируйте сатурацию, одышку, пульс, боль в груди, головокружение и предобморочное состояние до, во время и после занятия; соблюдайте индивидуально установленный врачом предел сатурации.",
+          "progression": "При устойчивом восстановлении симптомов и сатурации сначала увеличивайте активное время на 1–2 минуты до 15–20 минут; сопротивление повышайте только после этого и только специалистом.",
+          "regression": "Установите минимальное сопротивление, сократите рабочие отрезки до 30 секунд и увеличьте паузы до 2 минут; при сохраняющейся непереносимости прекратите занятие и сообщите специалисту.",
+          "contraindications": "Не выполнять при новых признаках обострения или инфекции, без назначенной кислородной поддержки, при новом клиническом ухудшении дыхательной недостаточности либо если пациент не может безопасно удерживаться на тренажёре.",
+          "precautions": "Прекратите вращение педалей при боли или давлении в груди, головокружении, предобморочном состоянии, спутанности, необычной слабости, выраженном сердцебиении или резком ухудшении дыхания. Не меняйте самостоятельно поток кислорода.",
+          "has_video": true,
+          "video_url": "https://myrehabvideos.blob.core.windows.net/exercise-videos/0897_PULM_COPD_CYCLE_ENDURANCE_001/0897_PULM_COPD_CYCLE_ENDURANCE_001.mp4?credentials=REDACTED",
+          "media_state": "available",
+          "origin": "registry",
+          "evidence_source": "ATS/ERS 2023, Cochrane 2021",
+          "evidence_level": "A",
+          "evidence_pmids": []
+        },
+        {
+          "name": "Способы экономить силы в повседневной жизни при хронической обструктивной болезни лёгких",
+          "sets": null,
+          "reps": null,
+          "duration_minutes": 10,
+          "frequency": "Ежедневно с применением при бытовых действиях",
+          "days_per_week": 7,
+          "notes": "Перед умыванием, одеванием, душем или приготовлением еды заранее соберите нужные предметы, выполняйте часть действий сидя, разделяйте задачу на короткие этапы и делайте паузу до выраженной одышки. Перенос вещей и горячей еды оставляйте помощнику до улучшения функции.",
+          "instructions": "",
+          "intensity": "",
+          "laterality": "",
+          "assistance_level": "independent",
+          "weight_bearing": "",
+          "hold_seconds": null,
+          "stop_if_pain_exceeds": null,
+          "rest_seconds": null,
+          "monitoring": "Оценивайте одышку и утомление во время задачи и после неё; контролируйте безопасность ходунка, кислородного баллона и трубок.",
+          "progression": "Когда бытовая задача выполняется с устойчивым дыханием и без усиления утомления после неё, добавляйте только один короткий этап или сокращайте одну паузу за раз.",
+          "regression": "При усилении одышки или утомления выполняйте задачу сидя, уменьшайте число этапов за один подход и увеличивайте паузы; при необходимости привлекайте супругу.",
+          "contraindications": "Не применять самостоятельное выполнение бытовой задачи, если она требует небезопасного стояния, переноса тяжестей, действий над головой или лестницы без необходимой опоры и помощи.",
+          "precautions": "Не продолжайте бытовое действие через нарастающую одышку, головокружение, предобморочное состояние, боль или давление в груди. Следите, чтобы кислородные трубки не пересекали путь ходьбы и не цеплялись за ходунок.",
+          "has_video": false,
+          "video_url": "",
+          "media_state": "unavailable",
+          "origin": "registry",
+          "evidence_source": "ATS/ERS 2023, BTS 2013",
+          "evidence_level": "A",
+          "evidence_pmids": []
+        }
+      ]
+    }
+  ],
+  "abstention_reason": "",
+  "output_language": "ru",
+  "medication_schedule": [
+    {
+      "time": "09:00",
+      "medication": "Флутиказона фуроат/умеклидиний/вилантерол",
+      "dose": "100/62,5/25 мкг, 1 ингаляция",
+      "instructions": "Ингаляционно.",
+      "duration": "",
+      "frequency": "Ежедневно",
+      "dose_times": [
+        "09:00"
+      ],
+      "notes": "",
+      "evidence_pmids": []
+    },
+    {
+      "time": "",
+      "medication": "Сальбутамол",
+      "dose": "100 мкг на дозу, 2 ингаляции",
+      "instructions": "Ингаляционно через спейсер; интервал не менее 4 ч, не более 8 ингаляций в сутки.",
+      "duration": "",
+      "frequency": "По потребности",
+      "dose_times": [],
+      "notes": "",
+      "evidence_pmids": []
+    },
+    {
+      "time": "",
+      "medication": "Клопидогрел",
+      "dose": "75 мг",
+      "instructions": "Внутрь.",
+      "duration": "",
+      "frequency": "Один раз в сутки",
+      "dose_times": [],
+      "notes": "",
+      "evidence_pmids": []
+    },
+    {
+      "time": "Вечером.",
+      "medication": "Розувастатин",
+      "dose": "20 мг",
+      "instructions": "",
+      "duration": "",
+      "frequency": "Один раз в сутки",
+      "dose_times": [],
+      "notes": "",
+      "evidence_pmids": []
+    },
+    {
+      "time": "Утром.",
+      "medication": "Метопролола сукцинат пролонгированного действия",
+      "dose": "25 мг",
+      "instructions": "",
+      "duration": "",
+      "frequency": "Один раз в сутки",
+      "dose_times": [],
+      "notes": "",
+      "evidence_pmids": []
+    },
+    {
+      "time": "Утром.",
+      "medication": "Пантопразол",
+      "dose": "20 мг",
+      "instructions": "",
+      "duration": "",
+      "frequency": "Один раз в сутки",
+      "dose_times": [],
+      "notes": "",
+      "evidence_pmids": []
+    }
+  ],
+  "drug_interactions": [],
+  "diet_plan": {
+    "tailored_for": [],
+    "recommended_foods": [],
+    "foods_to_avoid": [],
+    "supplements": [],
+    "additional_recommendations": []
+  },
+  "safety_alerts": [
+    {
+      "alert": "Риск выраженной одышки, десатурации и ограниченной переносимости нагрузки",
+      "detail": "Тяжёлая ХОБЛ: ОФВ₁ 37% должного, хроническая дыхательная недостаточность и низкая исходная переносимость нагрузки создают высокий риск симптом-ограниченной нагрузки. В шестиминутном тесте на назначенном кислороде 2 л/мин сатурация снизилась с 93% до 89%, одышка достигла 6 баллов по Боргу, пройдено 146 м с двумя остановками."
+    },
+    {
+      "alert": "Риск ухудшения гиперкапнии",
+      "detail": "Имеется хроническая гиперкапния: до обострения PaCO₂ 51–53 мм рт. ст.; на кислороде 1 л/мин после назначения НИВ PaCO₂ остаётся 52 мм рт. ст. Кислород и ночную НИВ применять только по установленному назначению; самостоятельное изменение потока или параметров НИВ небезопасно."
+    },
+    {
+      "alert": "Кардиореспираторный риск",
+      "detail": "Имеются увеличение правого желудочка и эхокардиографическое подозрение на лёгочную гипертензию; гемодинамического подтверждения и окончательной классификации нет. Также имеется ишемическая болезнь сердца после стентирования; стенокардия последние шесть месяцев не описана, фракция выброса 58%, а во время шестиминутного теста боли в груди и предобморочного состояния не было."
+    },
+    {
+      "alert": "Риск падения, утраты равновесия и перегрузки",
+      "detail": "Миопатия критических состояний подтверждена клинически и электромиографически; суммарная сила MRC 44/60, выражена проксимальная слабость. Пациент не встаёт с низкого кресла без рук, использует четырёхколёсный ходунок и нуждается в помощи в части бытовых действий. Дополнительный фактор падения — кислородные трубки в узком коридоре."
+    },
+    {
+      "alert": "Риск дальнейшей потери мышечной массы и недостаточного восстановления",
+      "detail": "За три месяца масса снизилась с 61 до 55 кг, ИМТ 18,2 кг/м²; отмечены уменьшение мышечного объёма, сниженный аппетит, раннее насыщение и усиление одышки во время еды. Истощение и миопатия ограничивают безопасное наращивание нагрузки."
+    },
+    {
+      "alert": "Риск кровотечения или значимой травмы при падении",
+      "detail": "Пациент принимает клопидогрел и ранее перенёс язвенное желудочно-кишечное кровотечение на ацетилсалициловой кислоте. Активных признаков повторного кровотечения нет, однако падения, травмы и новые признаки кровопотери требуют повышенного внимания."
+    },
+    {
+      "alert": "Безопасность кислородной поддержки и НИВ",
+      "detail": "Не изменять самостоятельно поток кислорода, режим или параметры ночной НИВ. Не проводить занятие без назначенной кислородной поддержки."
+    },
+    {
+      "alert": "Безопасность упражнений и лестницы",
+      "detail": "Не выполнять небезопасные упражнения стоя, перенос тяжестей и подъём по лестнице без подходящей опоры, кислородного оборудования и необходимой помощи."
+    }
+  ],
+  "actions": {
+    "approve_button": "approve",
+    "edit_button": "edit",
+    "reject_button": "reject"
+  },
+  "claim_provenance": [
+    {
+      "claim_path": "medication_schedule.2.instructions",
+      "claim_text": "Внутрь.",
+      "grounding_source": "patient_context",
+      "evidence_pmids": [],
+      "applicability": "applicable",
+      "conflict_status": "clear",
+      "freshness_status": "current"
+    },
+    {
+      "claim_path": "medication_schedule.3.time",
+      "claim_text": "Вечером.",
+      "grounding_source": "patient_context",
+      "evidence_pmids": [],
+      "applicability": "applicable",
+      "conflict_status": "clear",
+      "freshness_status": "current"
+    },
+    {
+      "claim_path": "medication_schedule.4.time",
+      "claim_text": "Утром.",
+      "grounding_source": "patient_context",
+      "evidence_pmids": [],
+      "applicability": "applicable",
+      "conflict_status": "clear",
+      "freshness_status": "current"
+    },
+    {
+      "claim_path": "medication_schedule.5.time",
+      "claim_text": "Утром.",
+      "grounding_source": "patient_context",
+      "evidence_pmids": [],
+      "applicability": "applicable",
+      "conflict_status": "clear",
+      "freshness_status": "current"
+    },
+    {
+      "claim_path": "monitoring_parameters.0.parameter",
+      "claim_text": "До, во время и после нагрузки контролировать сатурацию, выраженность одышки, частоту сердечных сокращений, симптомы боли в груди, головокружения и предобморочного состояния.",
+      "grounding_source": "patient_context",
+      "evidence_pmids": [],
+      "applicability": "applicable",
+      "conflict_status": "clear",
+      "freshness_status": "current"
+    },
+    {
+      "claim_path": "monitoring_parameters.1.parameter",
+      "claim_text": "При нагрузке использовать назначенный для передвижения поток кислорода 2 л/мин; не повышать и не снижать поток самостоятельно.",
+      "grounding_source": "patient_context",
+      "evidence_pmids": [],
+      "applicability": "applicable",
+      "conflict_status": "clear",
+      "freshness_status": "current"
+    },
+    {
+      "claim_path": "monitoring_parameters.2.clinician_consequence",
+      "claim_text": "Наблюдать за признаками гиперкапнии или неэффективности вентиляционной поддержки: необычная сонливость, утренняя головная боль, спутанность, нарастание одышки; сообщать о них лечащей команде.",
+      "grounding_source": "patient_context",
+      "evidence_pmids": [],
+      "applicability": "applicable",
+      "conflict_status": "clear",
+      "freshness_status": "current"
+    },
+    {
+      "claim_path": "monitoring_parameters.3.clinician_consequence",
+      "claim_text": "Контролировать безопасность ходунка, кислородного баллона и трубок; исключать прохождение через узкие участки и риск запутывания/спотыкания.",
+      "grounding_source": "patient_context",
+      "evidence_pmids": [],
+      "applicability": "applicable",
+      "conflict_status": "clear",
+      "freshness_status": "current"
+    },
+    {
+      "claim_path": "monitoring_parameters.4.clinician_consequence",
+      "claim_text": "Отслеживать массу тела, аппетит, переносимость питания и признаки кровотечения: чёрный стул, кровавая рвота, необычные кровоподтёки или кровохарканье.",
+      "grounding_source": "patient_context",
+      "evidence_pmids": [],
+      "applicability": "applicable",
+      "conflict_status": "clear",
+      "freshness_status": "current"
+    },
+    {
+      "claim_path": "phases.0.duration",
+      "claim_text": "Недели 1–12",
+      "grounding_source": "external_evidence",
+      "evidence_pmids": [
+        "36331152"
+      ],
+      "applicability": "applicable",
+      "conflict_status": "clear",
+      "freshness_status": "current"
+    },
+    {
+      "claim_path": "phases.0.goal",
+      "claim_text": "Поддержать переносимость ходьбы с помощью физической нагрузки в сочетании с высокобелковым питанием.",
+      "grounding_source": "patient_context_and_evidence",
+      "evidence_pmids": [
+        "36331152"
+      ],
+      "applicability": "applicable",
+      "conflict_status": "clear",
+      "freshness_status": "current"
+    },
+    {
+      "claim_path": "phases.0.entry_criteria",
+      "claim_text": "Отсутствуют новые признаки обострения ХОБЛ или инфекции: лихорадка, увеличение количества мокроты, появление гнойной мокроты либо быстрое нарастание одышки.",
+      "grounding_source": "patient_context",
+      "evidence_pmids": [],
+      "applicability": "applicable",
+      "conflict_status": "clear",
+      "freshness_status": "current"
+    },
+    {
+      "claim_path": "phases.0.progression_criteria",
+      "claim_text": "Начинать с кратких интервальных и симптом-ограниченных действий с частыми паузами. Увеличивать только один параметр нагрузки за раз и только при устойчивом восстановлении сатурации и симптомов; не наращивать нагрузку в дни усиления одышки, утомления, снижения аппетита, нарушения сна или ухудшения использования НИВ. Силовые и функциональные задания выполнять в устойчивых положениях с опорой; акцентировать безопасный подъём со стула и избегать длительных действий руками выше уровня плеч до улучшения проксимальной силы и переносимости. Лестничную нагрузку допускать поэтапно, с остановками, кислородом, опорой и сопровождением. Продвижение возможно при сохранении отсутствия признаков обострения, стенокардии, предобморочного состояния и клинического ухудшения дыхательной недостаточности.",
+      "grounding_source": "patient_context",
+      "evidence_pmids": [],
+      "applicability": "applicable",
+      "conflict_status": "clear",
+      "freshness_status": "current"
+    },
+    {
+      "claim_path": "phases.0.regression_criteria",
+      "claim_text": "Не наращивать нагрузку и обеспечить восстановление при нарастающей одышке, сатурации ниже индивидуально установленного врачом предела, боли в груди, предобморочном состоянии, спутанности, выраженном сердцебиении или необычной слабости.",
+      "grounding_source": "patient_context",
+      "evidence_pmids": [],
+      "applicability": "applicable",
+      "conflict_status": "clear",
+      "freshness_status": "current"
+    },
+    {
+      "claim_path": "medication_schedule.0.time",
+      "claim_text": "09:00",
+      "grounding_source": "patient_context",
+      "evidence_pmids": [],
+      "applicability": "applicable",
+      "conflict_status": "clear",
+      "freshness_status": "current"
+    },
+    {
+      "claim_path": "medication_schedule.0.medication",
+      "claim_text": "Флутиказона фуроат/умеклидиний/вилантерол",
+      "grounding_source": "patient_context",
+      "evidence_pmids": [],
+      "applicability": "applicable",
+      "conflict_status": "clear",
+      "freshness_status": "current"
+    },
+    {
+      "claim_path": "medication_schedule.0.dose",
+      "claim_text": "100/62,5/25 мкг, 1 ингаляция",
+      "grounding_source": "patient_context",
+      "evidence_pmids": [],
+      "applicability": "applicable",
+      "conflict_status": "clear",
+      "freshness_status": "current"
+    },
+    {
+      "claim_path": "medication_schedule.0.instructions",
+      "claim_text": "Ингаляционно.",
+      "grounding_source": "patient_context",
+      "evidence_pmids": [],
+      "applicability": "applicable",
+      "conflict_status": "clear",
+      "freshness_status": "current"
+    },
+    {
+      "claim_path": "medication_schedule.0.frequency",
+      "claim_text": "Ежедневно",
+      "grounding_source": "patient_context",
+      "evidence_pmids": [],
+      "applicability": "applicable",
+      "conflict_status": "clear",
+      "freshness_status": "current"
+    },
+    {
+      "claim_path": "medication_schedule.0.dose_times.0",
+      "claim_text": "09:00",
+      "grounding_source": "patient_context",
+      "evidence_pmids": [],
+      "applicability": "applicable",
+      "conflict_status": "clear",
+      "freshness_status": "current"
+    },
+    {
+      "claim_path": "medication_schedule.1.medication",
+      "claim_text": "Сальбутамол",
+      "grounding_source": "patient_context",
+      "evidence_pmids": [],
+      "applicability": "applicable",
+      "conflict_status": "clear",
+      "freshness_status": "current"
+    },
+    {
+      "claim_path": "medication_schedule.1.dose",
+      "claim_text": "100 мкг на дозу, 2 ингаляции",
+      "grounding_source": "patient_context",
+      "evidence_pmids": [],
+      "applicability": "applicable",
+      "conflict_status": "clear",
+      "freshness_status": "current"
+    },
+    {
+      "claim_path": "medication_schedule.1.instructions",
+      "claim_text": "Ингаляционно через спейсер; интервал не менее 4 ч, не более 8 ингаляций в сутки.",
+      "grounding_source": "patient_context",
+      "evidence_pmids": [],
+      "applicability": "applicable",
+      "conflict_status": "clear",
+      "freshness_status": "current"
+    },
+    {
+      "claim_path": "medication_schedule.1.frequency",
+      "claim_text": "По потребности",
+      "grounding_source": "patient_context",
+      "evidence_pmids": [],
+      "applicability": "applicable",
+      "conflict_status": "clear",
+      "freshness_status": "current"
+    },
+    {
+      "claim_path": "medication_schedule.2.medication",
+      "claim_text": "Клопидогрел",
+      "grounding_source": "patient_context",
+      "evidence_pmids": [],
+      "applicability": "applicable",
+      "conflict_status": "clear",
+      "freshness_status": "current"
+    },
+    {
+      "claim_path": "medication_schedule.2.dose",
+      "claim_text": "75 мг",
+      "grounding_source": "patient_context",
+      "evidence_pmids": [],
+      "applicability": "applicable",
+      "conflict_status": "clear",
+      "freshness_status": "current"
+    },
+    {
+      "claim_path": "medication_schedule.2.frequency",
+      "claim_text": "Один раз в сутки",
+      "grounding_source": "patient_context",
+      "evidence_pmids": [],
+      "applicability": "applicable",
+      "conflict_status": "clear",
+      "freshness_status": "current"
+    },
+    {
+      "claim_path": "medication_schedule.3.medication",
+      "claim_text": "Розувастатин",
+      "grounding_source": "patient_context",
+      "evidence_pmids": [],
+      "applicability": "applicable",
+      "conflict_status": "clear",
+      "freshness_status": "current"
+    },
+    {
+      "claim_path": "medication_schedule.3.dose",
+      "claim_text": "20 мг",
+      "grounding_source": "patient_context",
+      "evidence_pmids": [],
+      "applicability": "applicable",
+      "conflict_status": "clear",
+      "freshness_status": "current"
+    },
+    {
+      "claim_path": "medication_schedule.3.frequency",
+      "claim_text": "Один раз в сутки",
+      "grounding_source": "patient_context",
+      "evidence_pmids": [],
+      "applicability": "applicable",
+      "conflict_status": "clear",
+      "freshness_status": "current"
+    },
+    {
+      "claim_path": "medication_schedule.4.medication",
+      "claim_text": "Метопролола сукцинат пролонгированного действия",
+      "grounding_source": "patient_context",
+      "evidence_pmids": [],
+      "applicability": "applicable",
+      "conflict_status": "clear",
+      "freshness_status": "current"
+    },
+    {
+      "claim_path": "medication_schedule.4.dose",
+      "claim_text": "25 мг",
+      "grounding_source": "patient_context",
+      "evidence_pmids": [],
+      "applicability": "applicable",
+      "conflict_status": "clear",
+      "freshness_status": "current"
+    },
+    {
+      "claim_path": "medication_schedule.4.frequency",
+      "claim_text": "Один раз в сутки",
+      "grounding_source": "patient_context",
+      "evidence_pmids": [],
+      "applicability": "applicable",
+      "conflict_status": "clear",
+      "freshness_status": "current"
+    },
+    {
+      "claim_path": "medication_schedule.5.medication",
+      "claim_text": "Пантопразол",
+      "grounding_source": "patient_context",
+      "evidence_pmids": [],
+      "applicability": "applicable",
+      "conflict_status": "clear",
+      "freshness_status": "current"
+    },
+    {
+      "claim_path": "medication_schedule.5.dose",
+      "claim_text": "20 мг",
+      "grounding_source": "patient_context",
+      "evidence_pmids": [],
+      "applicability": "applicable",
+      "conflict_status": "clear",
+      "freshness_status": "current"
+    },
+    {
+      "claim_path": "medication_schedule.5.frequency",
+      "claim_text": "Один раз в сутки",
+      "grounding_source": "patient_context",
+      "evidence_pmids": [],
+      "applicability": "applicable",
+      "conflict_status": "clear",
+      "freshness_status": "current"
+    },
+    {
+      "claim_path": "safety_alerts.0.alert",
+      "claim_text": "Риск выраженной одышки, десатурации и ограниченной переносимости нагрузки",
+      "grounding_source": "patient_context",
+      "evidence_pmids": [],
+      "applicability": "applicable",
+      "conflict_status": "clear",
+      "freshness_status": "current"
+    },
+    {
+      "claim_path": "safety_alerts.0.detail",
+      "claim_text": "Тяжёлая ХОБЛ: ОФВ₁ 37% должного, хроническая дыхательная недостаточность и низкая исходная переносимость нагрузки создают высокий риск симптом-ограниченной нагрузки. В шестиминутном тесте на назначенном кислороде 2 л/мин сатурация снизилась с 93% до 89%, одышка достигла 6 баллов по Боргу, пройдено 146 м с двумя остановками.",
+      "grounding_source": "patient_context",
+      "evidence_pmids": [],
+      "applicability": "applicable",
+      "conflict_status": "clear",
+      "freshness_status": "current"
+    },
+    {
+      "claim_path": "safety_alerts.1.alert",
+      "claim_text": "Риск ухудшения гиперкапнии",
+      "grounding_source": "patient_context",
+      "evidence_pmids": [],
+      "applicability": "applicable",
+      "conflict_status": "clear",
+      "freshness_status": "current"
+    },
+    {
+      "claim_path": "safety_alerts.1.detail",
+      "claim_text": "Имеется хроническая гиперкапния: до обострения PaCO₂ 51–53 мм рт. ст.; на кислороде 1 л/мин после назначения НИВ PaCO₂ остаётся 52 мм рт. ст. Кислород и ночную НИВ применять только по установленному назначению; самостоятельное изменение потока или параметров НИВ небезопасно.",
+      "grounding_source": "patient_context",
+      "evidence_pmids": [],
+      "applicability": "applicable",
+      "conflict_status": "clear",
+      "freshness_status": "current"
+    },
+    {
+      "claim_path": "safety_alerts.2.alert",
+      "claim_text": "Кардиореспираторный риск",
+      "grounding_source": "patient_context",
+      "evidence_pmids": [],
+      "applicability": "applicable",
+      "conflict_status": "clear",
+      "freshness_status": "current"
+    },
+    {
+      "claim_path": "safety_alerts.2.detail",
+      "claim_text": "Имеются увеличение правого желудочка и эхокардиографическое подозрение на лёгочную гипертензию; гемодинамического подтверждения и окончательной классификации нет. Также имеется ишемическая болезнь сердца после стентирования; стенокардия последние шесть месяцев не описана, фракция выброса 58%, а во время шестиминутного теста боли в груди и предобморочного состояния не было.",
+      "grounding_source": "patient_context",
+      "evidence_pmids": [],
+      "applicability": "applicable",
+      "conflict_status": "clear",
+      "freshness_status": "current"
+    },
+    {
+      "claim_path": "safety_alerts.3.alert",
+      "claim_text": "Риск падения, утраты равновесия и перегрузки",
+      "grounding_source": "patient_context",
+      "evidence_pmids": [],
+      "applicability": "applicable",
+      "conflict_status": "clear",
+      "freshness_status": "current"
+    },
+    {
+      "claim_path": "safety_alerts.3.detail",
+      "claim_text": "Миопатия критических состояний подтверждена клинически и электромиографически; суммарная сила MRC 44/60, выражена проксимальная слабость. Пациент не встаёт с низкого кресла без рук, использует четырёхколёсный ходунок и нуждается в помощи в части бытовых действий. Дополнительный фактор падения — кислородные трубки в узком коридоре.",
+      "grounding_source": "patient_context",
+      "evidence_pmids": [],
+      "applicability": "applicable",
+      "conflict_status": "clear",
+      "freshness_status": "current"
+    },
+    {
+      "claim_path": "safety_alerts.4.alert",
+      "claim_text": "Риск дальнейшей потери мышечной массы и недостаточного восстановления",
+      "grounding_source": "patient_context",
+      "evidence_pmids": [],
+      "applicability": "applicable",
+      "conflict_status": "clear",
+      "freshness_status": "current"
+    },
+    {
+      "claim_path": "safety_alerts.4.detail",
+      "claim_text": "За три месяца масса снизилась с 61 до 55 кг, ИМТ 18,2 кг/м²; отмечены уменьшение мышечного объёма, сниженный аппетит, раннее насыщение и усиление одышки во время еды. Истощение и миопатия ограничивают безопасное наращивание нагрузки.",
+      "grounding_source": "patient_context",
+      "evidence_pmids": [],
+      "applicability": "applicable",
+      "conflict_status": "clear",
+      "freshness_status": "current"
+    },
+    {
+      "claim_path": "safety_alerts.5.alert",
+      "claim_text": "Риск кровотечения или значимой травмы при падении",
+      "grounding_source": "patient_context",
+      "evidence_pmids": [],
+      "applicability": "applicable",
+      "conflict_status": "clear",
+      "freshness_status": "current"
+    },
+    {
+      "claim_path": "safety_alerts.5.detail",
+      "claim_text": "Пациент принимает клопидогрел и ранее перенёс язвенное желудочно-кишечное кровотечение на ацетилсалициловой кислоте. Активных признаков повторного кровотечения нет, однако падения, травмы и новые признаки кровопотери требуют повышенного внимания.",
+      "grounding_source": "patient_context",
+      "evidence_pmids": [],
+      "applicability": "applicable",
+      "conflict_status": "clear",
+      "freshness_status": "current"
+    },
+    {
+      "claim_path": "safety_alerts.6.alert",
+      "claim_text": "Безопасность кислородной поддержки и НИВ",
+      "grounding_source": "patient_context",
+      "evidence_pmids": [],
+      "applicability": "applicable",
+      "conflict_status": "clear",
+      "freshness_status": "current"
+    },
+    {
+      "claim_path": "safety_alerts.6.detail",
+      "claim_text": "Не изменять самостоятельно поток кислорода, режим или параметры ночной НИВ. Не проводить занятие без назначенной кислородной поддержки.",
+      "grounding_source": "patient_context",
+      "evidence_pmids": [],
+      "applicability": "applicable",
+      "conflict_status": "clear",
+      "freshness_status": "current"
+    },
+    {
+      "claim_path": "safety_alerts.7.alert",
+      "claim_text": "Безопасность упражнений и лестницы",
+      "grounding_source": "patient_context",
+      "evidence_pmids": [],
+      "applicability": "applicable",
+      "conflict_status": "clear",
+      "freshness_status": "current"
+    },
+    {
+      "claim_path": "safety_alerts.7.detail",
+      "claim_text": "Не выполнять небезопасные упражнения стоя, перенос тяжестей и подъём по лестнице без подходящей опоры, кислородного оборудования и необходимой помощи.",
+      "grounding_source": "patient_context",
+      "evidence_pmids": [],
+      "applicability": "applicable",
+      "conflict_status": "clear",
+      "freshness_status": "current"
+    },
+    {
+      "claim_path": "monitoring_parameters.0.label",
+      "claim_text": "Сатурация, одышка, пульс и симптомы во время нагрузки",
+      "grounding_source": "patient_context",
+      "evidence_pmids": [],
+      "applicability": "applicable",
+      "conflict_status": "clear",
+      "freshness_status": "current"
+    },
+    {
+      "claim_path": "monitoring_parameters.0.reason",
+      "claim_text": "Исходно при шестиминутной ходьбе на кислороде 2 л/мин сатурация снизилась до 89%, а одышка достигла 6 баллов по Боргу.",
+      "grounding_source": "patient_context",
+      "evidence_pmids": [],
+      "applicability": "applicable",
+      "conflict_status": "clear",
+      "freshness_status": "current"
+    },
+    {
+      "claim_path": "monitoring_parameters.0.frequency",
+      "claim_text": "До, во время и после нагрузки",
+      "grounding_source": "patient_context",
+      "evidence_pmids": [],
+      "applicability": "applicable",
+      "conflict_status": "clear",
+      "freshness_status": "current"
+    },
+    {
+      "claim_path": "monitoring_parameters.0.patient_action",
+      "claim_text": "Контролировать сатурацию, выраженность одышки, частоту сердечных сокращений, боль в груди, головокружение и предобморочное состояние. Прекратить нагрузку и обеспечить восстановление при нарастающей одышке, сатурации ниже индивидуально установленного врачом предела, боли в груди, предобморочном состоянии, спутанности, выраженном сердцебиении или необычной слабости.",
+      "grounding_source": "patient_context",
+      "evidence_pmids": [],
+      "applicability": "applicable",
+      "conflict_status": "clear",
+      "freshness_status": "current"
+    },
+    {
+      "claim_path": "monitoring_parameters.0.clinician_consequence",
+      "claim_text": "При сохранении симптомов требуется медицинская оценка.",
+      "grounding_source": "patient_context",
+      "evidence_pmids": [],
+      "applicability": "applicable",
+      "conflict_status": "clear",
+      "freshness_status": "current"
+    },
+    {
+      "claim_path": "monitoring_parameters.1.label",
+      "claim_text": "Назначенный поток кислорода при нагрузке",
+      "grounding_source": "patient_context",
+      "evidence_pmids": [],
+      "applicability": "applicable",
+      "conflict_status": "clear",
+      "freshness_status": "current"
+    },
+    {
+      "claim_path": "monitoring_parameters.1.reason",
+      "claim_text": "При нагрузке назначен поток кислорода 2 л/мин; самостоятельное изменение потока небезопасно при хронической гиперкапнии.",
+      "grounding_source": "patient_context",
+      "evidence_pmids": [],
+      "applicability": "applicable",
+      "conflict_status": "clear",
+      "freshness_status": "current"
+    },
+    {
+      "claim_path": "monitoring_parameters.1.unit",
+      "claim_text": "л/мин",
+      "grounding_source": "patient_context",
+      "evidence_pmids": [],
+      "applicability": "applicable",
+      "conflict_status": "clear",
+      "freshness_status": "current"
+    },
+    {
+      "claim_path": "monitoring_parameters.1.min_value",
+      "claim_text": "2.0",
+      "grounding_source": "patient_context",
+      "evidence_pmids": [],
+      "applicability": "applicable",
+      "conflict_status": "clear",
+      "freshness_status": "current"
+    },
+    {
+      "claim_path": "monitoring_parameters.1.max_value",
+      "claim_text": "2.0",
+      "grounding_source": "patient_context",
+      "evidence_pmids": [],
+      "applicability": "applicable",
+      "conflict_status": "clear",
+      "freshness_status": "current"
+    },
+    {
+      "claim_path": "monitoring_parameters.1.frequency",
+      "claim_text": "Во время каждой нагрузки",
+      "grounding_source": "patient_context",
+      "evidence_pmids": [],
+      "applicability": "applicable",
+      "conflict_status": "clear",
+      "freshness_status": "current"
+    },
+    {
+      "claim_path": "monitoring_parameters.1.patient_action",
+      "claim_text": "Использовать при нагрузке назначенный для передвижения поток кислорода 2 л/мин; не повышать и не снижать поток самостоятельно.",
+      "grounding_source": "patient_context",
+      "evidence_pmids": [],
+      "applicability": "applicable",
+      "conflict_status": "clear",
+      "freshness_status": "current"
+    },
+    {
+      "claim_path": "monitoring_parameters.1.clinician_consequence",
+      "claim_text": "Поток кислорода изменяется только по назначению лечащей команды.",
+      "grounding_source": "patient_context",
+      "evidence_pmids": [],
+      "applicability": "applicable",
+      "conflict_status": "clear",
+      "freshness_status": "current"
+    },
+    {
+      "claim_path": "monitoring_parameters.2.parameter",
+      "claim_text": "симптомы_гиперкапнии_и_неэффективности_нив",
+      "grounding_source": "patient_context",
+      "evidence_pmids": [],
+      "applicability": "applicable",
+      "conflict_status": "clear",
+      "freshness_status": "current"
+    },
+    {
+      "claim_path": "monitoring_parameters.2.label",
+      "claim_text": "Признаки гиперкапнии или неэффективности НИВ",
+      "grounding_source": "patient_context",
+      "evidence_pmids": [],
+      "applicability": "applicable",
+      "conflict_status": "clear",
+      "freshness_status": "current"
+    },
+    {
+      "claim_path": "monitoring_parameters.2.reason",
+      "claim_text": "Сохраняется хроническая гиперкапния; на кислороде 1 л/мин после назначения НИВ PaCO₂ составляет 52 мм рт. ст.",
+      "grounding_source": "patient_context",
+      "evidence_pmids": [],
+      "applicability": "applicable",
+      "conflict_status": "clear",
+      "freshness_status": "current"
+    },
+    {
+      "claim_path": "monitoring_parameters.2.patient_action",
+      "claim_text": "Отслеживать необычную сонливость, утреннюю головную боль, спутанность и нарастание одышки; сообщать о них лечащей команде.",
+      "grounding_source": "patient_context",
+      "evidence_pmids": [],
+      "applicability": "applicable",
+      "conflict_status": "clear",
+      "freshness_status": "current"
+    },
+    {
+      "claim_path": "monitoring_parameters.3.parameter",
+      "claim_text": "безопасность_ходунка_и_кислородного_оборудования",
+      "grounding_source": "patient_context",
+      "evidence_pmids": [],
+      "applicability": "applicable",
+      "conflict_status": "clear",
+      "freshness_status": "current"
+    },
+    {
+      "claim_path": "monitoring_parameters.3.label",
+      "claim_text": "Безопасность ходунка, кислородного баллона и трубок",
+      "grounding_source": "patient_context",
+      "evidence_pmids": [],
+      "applicability": "applicable",
+      "conflict_status": "clear",
+      "freshness_status": "current"
+    },
+    {
+      "claim_path": "monitoring_parameters.3.reason",
+      "claim_text": "Имеются выраженная слабость, использование ходунка и кислородные трубки в узком коридоре.",
+      "grounding_source": "patient_context",
+      "evidence_pmids": [],
+      "applicability": "applicable",
+      "conflict_status": "clear",
+      "freshness_status": "current"
+    },
+    {
+      "claim_path": "monitoring_parameters.3.patient_action",
+      "claim_text": "Контролировать безопасность ходунка, кислородного баллона и трубок; исключать прохождение через узкие участки и риск запутывания или спотыкания.",
+      "grounding_source": "patient_context",
+      "evidence_pmids": [],
+      "applicability": "applicable",
+      "conflict_status": "clear",
+      "freshness_status": "current"
+    },
+    {
+      "claim_path": "monitoring_parameters.4.parameter",
+      "claim_text": "питание_масса_и_признаки_кровотечения",
+      "grounding_source": "patient_context",
+      "evidence_pmids": [],
+      "applicability": "applicable",
+      "conflict_status": "clear",
+      "freshness_status": "current"
+    },
+    {
+      "claim_path": "monitoring_parameters.4.label",
+      "claim_text": "Масса тела, аппетит, переносимость питания и признаки кровотечения",
+      "grounding_source": "patient_context",
+      "evidence_pmids": [],
+      "applicability": "applicable",
+      "conflict_status": "clear",
+      "freshness_status": "current"
+    },
+    {
+      "claim_path": "monitoring_parameters.4.reason",
+      "claim_text": "Имеются потеря массы тела, сниженный аппетит и раннее насыщение; пациент принимает клопидогрел и ранее перенёс язвенное желудочно-кишечное кровотечение.",
+      "grounding_source": "patient_context",
+      "evidence_pmids": [],
+      "applicability": "applicable",
+      "conflict_status": "clear",
+      "freshness_status": "current"
+    },
+    {
+      "claim_path": "monitoring_parameters.4.unit",
+      "claim_text": "кг",
+      "grounding_source": "patient_context",
+      "evidence_pmids": [],
+      "applicability": "applicable",
+      "conflict_status": "clear",
+      "freshness_status": "current"
+    },
+    {
+      "claim_path": "monitoring_parameters.4.patient_action",
+      "claim_text": "Отслеживать массу тела, аппетит, переносимость питания, чёрный стул, кровавую рвоту, необычные кровоподтёки или кровохарканье.",
+      "grounding_source": "patient_context",
+      "evidence_pmids": [],
+      "applicability": "applicable",
+      "conflict_status": "clear",
+      "freshness_status": "current"
+    },
+    {
+      "claim_path": "emergency_stop_criteria.0",
+      "claim_text": "Не начинать или отложить тренировочную нагрузку при новых признаках обострения ХОБЛ или инфекции: лихорадке, увеличении количества мокроты, появлении гнойной мокроты либо быстром нарастании одышки.",
+      "grounding_source": "patient_context",
+      "evidence_pmids": [],
+      "applicability": "applicable",
+      "conflict_status": "clear",
+      "freshness_status": "current"
+    },
+    {
+      "claim_path": "emergency_stop_criteria.1",
+      "claim_text": "Не продолжать нагрузку при боли или давлении в груди, предобморочном состоянии, новом выраженном сердцебиении, спутанности сознания, остром ухудшении дыхания или невозможности говорить обычными фразами.",
+      "grounding_source": "patient_context",
+      "evidence_pmids": [],
+      "applicability": "applicable",
+      "conflict_status": "clear",
+      "freshness_status": "current"
+    },
+    {
+      "claim_path": "emergency_action",
+      "claim_text": "Прекратить нагрузку и обеспечить восстановление. При сохранении симптомов требуется медицинская оценка.",
+      "grounding_source": "patient_context",
+      "evidence_pmids": [],
+      "applicability": "applicable",
+      "conflict_status": "clear",
+      "freshness_status": "current"
+    }
+  ],
+  "reassessment": [],
+  "untranslated_terms": [],
+  "uncertainty": [],
+  "omitted_sections": [],
+  "requires_doctor_review": true,
+  "is_actionable": true,
+  "escalation_level": "escalated",
+  "escalation_reasons": [
+    {
+      "code": "unverifiable_claim_withheld",
+      "count": 4
+    },
+    {
+      "code": "clinical_gaps_disclosed",
+      "count": 3
+    },
+    {
+      "code": "medication_omitted",
+      "count": 1
+    },
+    {
+      "code": "monitoring_bounds_invalid",
+      "count": 1
+    }
+  ],
+  "ai_disclosure": {
+    "ai_generated": true,
+    "requires_clinician_review": true,
+    "editable": true,
+    "code": "ai_generated_review_required"
+  },
+  "__meta": {
+    "input_tokens": 21783,
+    "output_tokens": 4827,
+    "cache_read_tokens": 0,
+    "estimated_cost_usd": 0.183672,
+    "ai_suggested_exercise_count": 0,
+    "deterministic_drug_interactions": 0,
+    "ai_extension_drug_interactions": 0,
+    "verdict": "proceed",
+    "is_actionable": true,
+    "escalation_level": "escalated",
+    "escalation_reasons": [
+      {
+        "code": "unverifiable_claim_withheld",
+        "count": 4
+      },
+      {
+        "code": "clinical_gaps_disclosed",
+        "count": 3
+      },
+      {
+        "code": "medication_omitted",
+        "count": 1
+      },
+      {
+        "code": "monitoring_bounds_invalid",
+        "count": 1
+      }
+    ],
+    "model": "gpt-5.6-sol",
+    "tier_downgraded_from": null,
+    "provider": "openai",
+    "safety": {
+      "clamps": [],
+      "synthesis": [],
+      "contraindications": [],
+      "allergy_hits": [],
+      "registry_targeting_degraded": "LLMUpstreamError",
+      "evidence_condition_searchable": true,
+      "evidence_condition_translated": true,
+      "evidence_retrieved": 12,
+      "evidence_cited": 0,
+      "invented_exercise_count": 0,
+      "invented_exercises_grounded": 0,
+      "pmids_trusted_source_skipped": 1,
+      "case_medications_without_adherence_tasks": [
+        "fluticasone furoate",
+        "umeclidinium",
+        "vilanterol",
+        "salbutamol",
+        "oxygen",
+        "clopidogrel",
+        "rosuvastatin",
+        "metoprolol",
+        "pantoprazole"
+      ],
+      "unverifiable_claims_withheld": [
+        {
+          "unit_path": "diet_plan.recommended_foods.0",
+          "section": "diet_plan.recommended_foods",
+          "claims": {
+            "diet_plan.recommended_foods.0.category": "Высокобелковое питание в сочетании с физическими упражнениями",
+            "diet_plan.recommended_foods.0.purpose": "Улучшение дистанции шестиминутной ходьбы через 12 недель у пациентов с тяжёлой ХОБЛ и недостаточностью питания, проходящих лёгочную реабилитацию."
+          },
+          "rejected_paths": [
+            "diet_plan.recommended_foods.0.category",
+            "diet_plan.recommended_foods.0.purpose"
+          ],
+          "rejection_reasons": {
+            "diet_plan.recommended_foods.0.category": [
+              "provider_marked_unsupported",
+              "applicability_uncertain",
+              "not_fully_entailed_by_case"
+            ],
+            "diet_plan.recommended_foods.0.purpose": [
+              "provider_marked_unsupported",
+              "applicability_uncertain",
+              "not_fully_entailed_by_case"
+            ]
+          },
+          "required_fact_ids": []
+        },
+        {
+          "unit_path": "monitoring_parameters.4.frequency",
+          "section": "monitoring_parameters",
+          "claims": {
+            "monitoring_parameters.4.frequency": "Регулярно"
+          },
+          "rejected_paths": [
+            "monitoring_parameters.4.frequency"
+          ],
+          "rejection_reasons": {
+            "monitoring_parameters.4.frequency": [
+              "provider_marked_unsupported",
+              "not_fully_entailed_by_case"
+            ]
+          },
+          "required_fact_ids": [
+            "monitoring_boundaries.5",
+            "risks.4",
+            "risks.5"
+          ]
+        },
+        {
+          "unit_path": "monitoring_parameters.3.frequency",
+          "section": "monitoring_parameters",
+          "claims": {
+            "monitoring_parameters.3.frequency": "Перед каждым передвижением"
+          },
+          "rejected_paths": [
+            "monitoring_parameters.3.frequency"
+          ],
+          "rejection_reasons": {
+            "monitoring_parameters.3.frequency": [
+              "provider_marked_unsupported",
+              "applicability_uncertain",
+              "not_fully_entailed_by_case"
+            ]
+          },
+          "required_fact_ids": [
+            "monitoring_boundaries.4",
+            "risks.3"
+          ]
+        },
+        {
+          "unit_path": "monitoring_parameters.2.frequency",
+          "section": "monitoring_parameters",
+          "claims": {
+            "monitoring_parameters.2.frequency": "Ежедневно"
+          },
+          "rejected_paths": [
+            "monitoring_parameters.2.frequency"
+          ],
+          "rejection_reasons": {
+            "monitoring_parameters.2.frequency": [
+              "provider_marked_unsupported",
+              "applicability_uncertain",
+              "not_fully_entailed_by_case"
+            ]
+          },
+          "required_fact_ids": [
+            "monitoring_boundaries.3",
+            "risks.1"
+          ]
+        }
+      ],
+      "claim_forensics": {
+        "contract_version": "claim-forensics/1.0.0",
+        "verification_passes": 2,
+        "authoring_attempts": 1,
+        "rejected_first_pass": [
+          {
+            "unsupported_paths": [],
+            "missing_paths": [],
+            "unsupported_reasons": {}
+          },
+          {
+            "unsupported_paths": [],
+            "missing_paths": [],
+            "unsupported_reasons": {}
+          }
+        ]
+      },
+      "clinical_gap_disclosures": [
+        {
+          "disclosure_id": "uncertainty.0",
+          "category": "uncertainty",
+          "text": "Подозрение на лёгочную гипертензию основано на эхокардиографии (расчётное систолическое давление в лёгочной артерии около 46 мм рт. ст.); катетеризация правых отделов сердца не проводилась, поэтому гемодинамическое подтверждение и окончательная классификация отсутствуют."
+        },
+        {
+          "disclosure_id": "uncertainty.1",
+          "category": "uncertainty",
+          "text": "Точная календарная дата текущего осмотра и контрольного анализа газов крови не указана, однако представленные данные прямо описаны как текущие/стабильные и достаточны для исходной осторожной реабилитационной оценки."
+        },
+        {
+          "disclosure_id": "uncertainty.2",
+          "category": "uncertainty",
+          "text": "Ночная НИВ используется в среднем 5,8 часа; эпизодическое снятие маски из-за сухости во рту может снижать эффективность коррекции хронической гиперкапнии."
+        }
+      ],
+      "medication_omitted": [
+        "метопролол сукцинат пролонгированного действия"
+      ],
+      "monitoring_bounds_invalid": [
+        "При нагрузке использовать назначенный для передвижения поток кислорода 2 л/мин; не повышать и не снижать поток самостоятельно."
+      ],
+      "escalation_reasons": [
+        {
+          "code": "unverifiable_claim_withheld",
+          "count": 4
+        },
+        {
+          "code": "clinical_gaps_disclosed",
+          "count": 3
+        },
+        {
+          "code": "medication_omitted",
+          "count": 1
+        },
+        {
+          "code": "monitoring_bounds_invalid",
+          "count": 1
+        }
+      ],
+      "stage_timings_ms": {
+        "guards": 57,
+        "complexity_profile": 6193,
+        "safety_interpretation": 67427,
+        "exercise_pool": 3502,
+        "safety_evidence": 13732,
+        "evidence": 4806,
+        "complexity_route": 2,
+        "claim_grounding": 225092,
+        "llm_call": 81814,
+        "verdict_reconcile": 2,
+        "exercise_resolve": 4,
+        "claim_evidence": 8,
+        "safety_check": 2,
+        "pmid_verify": 1,
+        "fidelity": 16,
+        "finalize": 6
+      }
+    },
+    "evidence_ledger_id": "47f7e2c9-b77f-4271-8647-148a37864404",
+    "exercise_provenance": [
+      {
+        "phase_number": 1,
+        "index": 0,
+        "name": "Интервальная тренировка при тяжёлой хронической обструктивной болезни лёгких",
+        "exercise_id": "PULM_COPD_INTERVAL_001",
+        "origin": "registry",
+        "ai_suggested": false,
+        "evidence_pmids": [],
+        "evidence_source": "ATS/ERS 2023 Grade A, Beauchamp 2010",
+        "evidence_level": "A"
+      },
+      {
+        "phase_number": 1,
+        "index": 1,
+        "name": "Тренировка на велоэргометре при хронической обструктивной болезни лёгких",
+        "exercise_id": "PULM_COPD_CYCLE_ENDURANCE_001",
+        "origin": "registry",
+        "ai_suggested": false,
+        "evidence_pmids": [],
+        "evidence_source": "ATS/ERS 2023, Cochrane 2021",
+        "evidence_level": "A"
+      },
+      {
+        "phase_number": 1,
+        "index": 2,
+        "name": "Способы экономить силы в повседневной жизни при хронической обструктивной болезни лёгких",
+        "exercise_id": "PULM_COPD_ENERGY_CONSERV_001",
+        "origin": "registry",
+        "ai_suggested": false,
+        "evidence_pmids": [],
+        "evidence_source": "ATS/ERS 2023, BTS 2013",
+        "evidence_level": "A"
+      }
+    ],
+    "language": {
+      "requested": "ru",
+      "source": "request",
+      "resolved": "ru",
+      "stamped": "ru",
+      "expected_script": "cyrillic",
+      "observed_script": "cyrillic",
+      "foreign_prose_words": [],
+      "mixed_script_words": [],
+      "field_script_mismatches": [],
+      "consistent": true,
+      "mismatches": []
+    },
+    "budget": {
+      "derived_for_model": "gpt-5.5",
+      "budget_source": "actual_model",
+      "configured_model": "claude-opus-4-8",
+      "actual_model": "gpt-5.6-sol",
+      "matches": true,
+      "configured_profile": [
+        1020,
+        660,
+        660
+      ],
+      "actual_profile": [
+        1020,
+        660,
+        660
+      ],
+      "provider_budget_s": 660,
+      "llm_latency_s": 81.8,
+      "headroom_s": 578.2
+    },
+    "segmentation": {
+      "enabled": true,
+      "segments": [
+        "phases"
+      ],
+      "latencies_s": {
+        "phases": 81.8
+      },
+      "wall_clock_s": 81.8,
+      "serial_equivalent_s": 81.8,
+      "seconds_saved_vs_serial": 0.0,
+      "calls_by_segment": {
+        "phases": [
+          {
+            "input_tokens": 21783,
+            "output_tokens": 4827,
+            "cache_read_tokens": 0,
+            "cache_creation_tokens": 0,
+            "estimated_cost_usd": 0.183672,
+            "truncated": false,
+            "stop_reason": "completed"
+          }
+        ]
+      },
+      "failures": [],
+      "fell_back": false,
+      "usage": {
+        "input": 21783,
+        "output": 4827,
+        "cache_read": 0,
+        "cache_creation": 0,
+        "cost": 0.183672
+      },
+      "model": "gpt-5.6-sol",
+      "provider": "openai",
+      "attempted": true,
+      "used": true
+    }
+  }
+}

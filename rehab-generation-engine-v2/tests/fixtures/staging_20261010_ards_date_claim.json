@@ -1,0 +1,64 @@
+{
+ "_source": "stored staging job 100cedf4 (GET /api/plans/jobs/<id> result_json, recorded 2026-10-10, engine 8cdc1a6) and the fictional case it was generated from (outputs/live-cases-v2/case-en-post-icu-ards-weakness.txt); the case lines as de-identified by app.core.phi_deid.deidentify(keep_dates=True)",
+ "job_id": "100cedf4",
+ "case_lines_as_written": {
+  "3": "Patient: R.K. (fictional), male, 58 years old. Referral date: 10 October 2026.",
+  "6": "The patient is 12 days after ICU discharge (ICU discharge 28 September 2026). He was admitted on 22 August 2026 with severe community-acquired pneumonia (Streptococcus pneumoniae, blood cultures positive) complicated by severe ARDS by Berlin criteria. Worst P/F ratio was 68 mmHg on PEEP 14 cmH2O (FiO2 1.0) on ICU day 2; P/F 92 mmHg on day 4. Total invasive mechanical ventilation was 16 days. Percutaneous tracheostomy was performed on ventilation day 10; weaning was prolonged, and he was decannulated on ICU day 24 (15 September 2026).",
+  "40": "INVESTIGATIONS (5 October 2026)",
+  "44": "Spirometry and DLCO (6 October 2026): FEV1 2.21 L (66% predicted), FVC 2.79 L (64% predicted), FEV1/FVC 0.79, restrictive pattern; DLCO 48% predicted."
+ },
+ "case_lines_as_sent": {
+  "3": "Patient: [NAME] male, 58 years old [NAME]",
+  "6": "The patient is 12 days after ICU discharge (ICU discharge 28 September 2026). He was admitted on 22 August 2026 with severe community-acquired pneumonia (Streptococcus pneumoniae, blood cultures positive) complicated by severe ARDS by Berlin criteria. Worst P/F ratio was 68 mmHg on PEEP 14 cmH2O (FiO2 1.0) on ICU day 2; P/F 92 mmHg on day 4. Total invasive mechanical ventilation was 16 days. Percutaneous tracheostomy was performed on ventilation day 10; weaning was prolonged, and he was decannulated on ICU day 24 (15 September 2026).",
+  "40": "INVESTIGATIONS (5 October 2026)",
+  "44": "Spirometry and DLCO (6 October 2026): FEV1 2.21 L (66% predicted), FVC 2.79 L (64% predicted), FEV1/FVC 0.79, restrictive pattern; DLCO 48% predicted."
+ },
+ "leaf": "The case history records the patient as male, whereas a submitted demographic field says female. The stated 12 days after ICU discharge also does not reconcile with the recorded 28 September discharge and 6 October investigation; the doctor must reconcile both discrepancies.",
+ "statement": [
+  {
+   "claim_path": "uncertainty.3",
+   "text": "Plan leaf as authored: \"The case history records the patient as male, whereas a submitted demographic field says female. The stated 12 days after ICU discharge also does not reconcile with the recorded 28 September discharge and 6 October investigation; the doctor must reconcile both discrepancies.\"",
+   "provenance": {
+    "channel": "DERIVED_STRUCTURE",
+    "derivation_rule_id": "server:plan-leaf"
+   },
+   "support_state": "SUPPORTED",
+   "support": [],
+   "server_leaf": true
+  }
+ ],
+ "verdict": [
+  {
+   "claim_path": "uncertainty.3",
+   "verdict": "SUPPORTED",
+   "reason_codes": [],
+   "source_ids": [
+    "fact-01",
+    "case_history"
+   ],
+   "repairable": true,
+   "support_in_context": true,
+   "requirement_state": "SUPPORTED",
+   "associated_need_ids": []
+  }
+ ],
+ "fact_01": [
+  {
+   "fact_id": "fact-01",
+   "category": "source_excerpt",
+   "source_quote": "Patient: [NAME] male, 58 years old [NAME]",
+   "presence": "",
+   "temporality": "",
+   "certainty": "",
+   "laterality": "",
+   "annotation_authority": "unverified",
+   "assessment_annotations": {
+    "category": "demographics",
+    "presence": "present",
+    "temporality": "current",
+    "certainty": "confirmed",
+    "laterality": "unknown"
+   }
+  }
+ ]
+}

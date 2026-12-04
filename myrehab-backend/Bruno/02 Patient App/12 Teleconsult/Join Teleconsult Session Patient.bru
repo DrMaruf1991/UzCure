@@ -1,0 +1,46 @@
+meta {
+  name: Join Teleconsult Session Patient
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/api/teleconsult/patient/sessions/{{sessionId}}/join
+  body: none
+  auth: bearer
+}
+
+params:path {
+  session_id: {{sessionId}}
+}
+
+auth:bearer {
+  token: {{patientAccessToken}}
+}
+
+docs {
+  # Join Teleconsult Session Patient
+
+  `POST /api/teleconsult/patient/sessions/{session_id}/join`
+
+  Endpoint for a patient to join a teleconsultation via Zoom Video SDK.
+  Returns the JWT token with participant privileges (role=0), tracking identity.
+
+  | | |
+  |---|---|
+  | App | `patient` |
+  | Role required | `patient` |
+  | Auth | Bearer `{{patientAccessToken}}` |
+  | Route group | `patient_write` |
+  | Rollout | `shadow` - reviewed and mounted; the client may build against it. |
+
+  **Retry (one_time_credential).** The response carries a credential that is valid once -- an OTP, a join token, a rotated refresh token. Retrying invalidates the one you already have. Store the first response before doing anything else.
+
+  ## Responses
+  - `200` Successful Response
+  - `422` Validation Error
+
+  ## Variables
+  - `{{sessionId}}` - filled in by `GET /api/teleconsult/my/sessions`
+
+}

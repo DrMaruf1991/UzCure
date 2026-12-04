@@ -1,0 +1,49 @@
+meta {
+  name: Doctor Lock Progression
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/api/dashboard/lock/{{planId}}
+  body: none
+  auth: bearer
+}
+
+params:query {
+  ~reason: Doctor paused progression for safety review
+}
+
+params:path {
+  plan_id: {{planId}}
+}
+
+auth:bearer {
+  token: {{doctorAccessToken}}
+}
+
+docs {
+  # Doctor Lock Progression
+
+  `POST /api/dashboard/lock/{plan_id}`
+
+  Doctor locks patient progression (safety concern).
+
+  | | |
+  |---|---|
+  | App | `doctor` |
+  | Role required | `doctor` |
+  | Auth | Bearer `{{doctorAccessToken}}` |
+  | Route group | `doctor_write` |
+  | Rollout | `disabled` - reviewed and mounted, but NOT cleared for client rollout. It answers if you call it -- confirm with the backend team before shipping a screen on it. |
+
+  **Retry (server_idempotent).** Repeating the call produces the same end state, so a retry is safe -- but it is a WRITE, so retry with backoff, not in a tight loop.
+
+  ## Responses
+  - `200` Successful Response
+  - `422` Validation Error
+
+  ## Variables
+  - `{{planId}}` - filled in by `GET /api/dashboard/daily-plan`
+
+}

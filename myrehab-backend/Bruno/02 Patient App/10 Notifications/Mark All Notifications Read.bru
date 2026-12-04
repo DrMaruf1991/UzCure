@@ -1,0 +1,41 @@
+meta {
+  name: Mark All Notifications Read
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/api/patient/notifications/read-all
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{patientAccessToken}}
+}
+
+docs {
+  # Mark All Notifications Read
+
+  `POST /api/patient/notifications/read-all`
+
+  Mark all unread notifications for the patient as read.
+
+  Also keeps ``status`` in sync with ``read_at`` so downstream queries
+  that filter by status don't drift from the inbox view.
+
+  | | |
+  |---|---|
+  | App | `patient` |
+  | Role required | `patient` |
+  | Auth | Bearer `{{patientAccessToken}}` |
+  | Route group | `patient_write` |
+  | Rollout | `disabled` - reviewed and mounted, but NOT cleared for client rollout. It answers if you call it -- confirm with the backend team before shipping a screen on it. |
+
+  **Retry (server_idempotent).** Repeating the call produces the same end state, so a retry is safe -- but it is a WRITE, so retry with backoff, not in a tight loop.
+
+  ## Responses
+  - `200` Successful Response
+  - `422` Validation Error
+
+}

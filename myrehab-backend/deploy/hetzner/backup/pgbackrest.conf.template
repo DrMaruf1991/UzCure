@@ -1,0 +1,24 @@
+# Rendered by bootstrap/setup-host.sh into /srv/myrehab/env/<env>/pgbackrest.conf
+# (owned by the container's postgres user, mode 0600). The repository is
+# encrypted; losing the cipher passphrase makes every backup unreadable, so it is
+# also kept in /srv/myrehab/env/<env>/backup.secret and in the files backup.
+[global]
+repo1-path=/var/lib/pgbackrest
+repo1-retention-full=4
+repo1-retention-full-type=count
+repo1-cipher-type=aes-256-cbc
+repo1-cipher-pass=__CIPHER_PASS__
+compress-type=zst
+compress-level=3
+process-max=4
+start-fast=y
+delta=y
+archive-async=y
+spool-path=/var/lib/pgbackrest/spool
+log-path=/var/lib/pgbackrest/log
+log-level-console=info
+log-level-file=detail
+
+[__STANZA__]
+pg1-path=/var/lib/postgresql/data
+pg1-user=__PGUSER__

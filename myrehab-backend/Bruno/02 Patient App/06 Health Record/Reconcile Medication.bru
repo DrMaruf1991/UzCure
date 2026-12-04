@@ -1,0 +1,66 @@
+meta {
+  name: Reconcile Medication
+  type: http
+  seq: 19
+}
+
+post {
+  url: {{baseUrl}}/api/patient-medications/{{patientId}}/{{medId}}/reconcile
+  body: json
+  auth: bearer
+}
+
+params:path {
+  patient_id: {{patientId}}
+  med_id: {{medId}}
+}
+
+auth:bearer {
+  token: {{patientAccessToken}}
+}
+
+body:json {
+  {
+    "action": "<Action>",
+    "dose": "<string>",
+    "frequency": "<string>",
+    "dose_times": [
+      "<string>"
+    ],
+    "intended_indication": "<string>",
+    "notes": "<string>",
+    "start_date": "2026-09-05T09:00:00Z",
+    "end_date": "2026-09-05T09:00:00Z",
+    "course_is_ongoing": false,
+    "activate_without_schedule": false
+  }
+}
+
+docs {
+  # Reconcile Medication
+
+  `POST /api/patient-medications/{patient_id}/{med_id}/reconcile`
+
+  Doctor reconciles a pending AI-proposed medication into (or out of) the
+  patient's active record. Confirming makes it an active, safety-bearing fact
+  attributed to the reconciling doctor; rejecting discards it.
+
+  | | |
+  |---|---|
+  | App | `patient` |
+  | Role required | `patient` |
+  | Auth | Bearer `{{patientAccessToken}}` |
+  | Route group | `patient_write` |
+  | Rollout | `disabled` - reviewed and mounted, but NOT cleared for client rollout. It answers if you call it -- confirm with the backend team before shipping a screen on it. |
+
+  **Retry (requires_idempotency_key).** Repeating the call can create a DUPLICATE row. The server does not de-duplicate these today, so never retry automatically -- surface the failure and let the person decide.
+
+  ## Responses
+  - `200` Successful Response
+  - `422` Validation Error
+
+  ## Variables
+  - `{{medId}}` - filled in by `GET /api/patient-medications/my`
+  - `{{patientId}}` - filled in by `GET /api/patient/home`
+
+}

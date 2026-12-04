@@ -1,0 +1,50 @@
+meta {
+  name: Get Audit Log Detail
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/api/audit/logs/{audit_id}
+  body: none
+  auth: bearer
+}
+
+params:path {
+  audit_id: {{audit_id}}
+}
+
+auth:bearer {
+  token: {{doctorAccessToken}}
+}
+
+docs {
+  # Get Audit Log Detail
+
+  `GET /api/audit/logs/{audit_id}`
+
+  Get detailed audit log entry.
+
+  Scoped the same way `get_audit_logs` scopes its list. It was not: the list
+  filters `AIAuditLog.doctor_id == user_id` for a doctor, and this handler
+  looked up by `audit_id` alone — so any doctor could read any other
+  clinician's audit row, including `input_summary` / `output_summary`, which
+  carry the clinical text of a plan generated for a patient they have no
+  relationship with. Audit ids are opaque, but "hard to guess" is not a
+  tenancy boundary, and the list endpoint hands them out.
+
+  | | |
+  |---|---|
+  | App | `doctor` |
+  | Role required | `doctor` |
+  | Auth | Bearer `{{doctorAccessToken}}` |
+  | Route group | `doctor_read` |
+  | Rollout | `shadow` - reviewed and mounted; the client may build against it. |
+
+  **Retry (safe_client_retry).** Safe to retry on timeout or 5xx with exponential backoff. Nothing changes server-side.
+
+  ## Responses
+  - `200` Successful Response
+  - `422` Validation Error
+
+}

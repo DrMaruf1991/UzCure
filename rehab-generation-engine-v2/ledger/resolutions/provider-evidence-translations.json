@@ -1,0 +1,652 @@
+[
+ {
+  "ids": [
+   "A08-1"
+  ],
+  "status": "ELIMINATED",
+  "root": "app/features/plan_generation/infrastructure/openai_provider.py:824 (d5a04d0: `finally: await _close_stream(stream)` inside the asyncio.wait_for(deadline_s) at :575)",
+  "fix_commit": "0f2a0b7",
+  "test": "tests/unit/test_a_completed_answer_survives_a_hung_stream_close.py::test_a_hung_close_after_completed_does_not_rebuy_the_answer",
+  "fail_before": "pytest tests/unit/test_a_completed_answer_survives_a_hung_stream_close.py on d5a04d0 -> 1 failed (assert 2 == 1: completed answer discarded and purchased again), 1 passed; re-confirmed in a throwaway worktree at d5a04d0 with the final test file copied in: 1 failed, 1 passed",
+  "pass_after": "same file -> 2 passed; 49 openai-provider test files -> 552 passed",
+  "note": "abnormal endings (degenerate, error event, cancellation) still close inside the call (test_an_aborted_stream_is_still_closed_inside_the_call)"
+ },
+ {
+  "ids": [
+   "LM-23",
+   "A04-2",
+   "A05-1",
+   "A07-1",
+   "A07-2",
+   "OM-47",
+   "F30",
+   "H2-3.8",
+   "H1-C7",
+   "R1-05",
+   "G-D1",
+   "FA F4",
+   "H1-C10"
+  ],
+  "status": "OPEN-NEEDS-FIX",
+  "root": "app/features/plan_generation/infrastructure/llm_factory.py:95-98 (d5a04d0: _PROVIDER_BUILDERS registered anthropic/gemini although _TIER_AWARE_PROVIDERS at :90 admits only openai) + fallback_provider.py/anthropic_provider.py/gemini_provider.py",
+  "fix_commit": "6b1cd42",
+  "test": "tests/unit/test_the_engine_reaches_only_the_provider_it_routes.py::test_every_registered_adapter_is_one_the_chain_admits; ::test_the_unreachable_adapters_are_not_shipped",
+  "fail_before": "pytest tests/unit/test_the_engine_reaches_only_the_provider_it_routes.py on d5a04d0 (test file copied in before the fix) -> 13 failed; re-confirmed in a throwaway worktree at d5a04d0 with the final test file copied in: 13 failed",
+  "pass_after": "same file -> 13 passed; 98 provider/factory/preflight test files -> 1160 passed after narrowing chain-only tests; tests/replay 24 passed; tests/independence green",
+  "note": "Lead re-check 2026-10-04 on a8eb244: the adapters are deleted, but app/core/config.py:1106-1142 still refuses to boot without ANTHROPIC_API_KEY (and rejects placeholders), a vendor the engine never routes; fixture_provider.py:4 documents the same requirement. Host main.py and llm_router.py still read the key for host features, so the requirement belongs where it is used, not at engine boot. Row stays open until that residual is fixed. Adapters, failover chain and per-provider breakers deleted (4,055 lines incl. their tests); A04-2/A05-1/A07-1/A07-2 lived only in those files. llm_provider_configs.name is the primary key, so with one admitted name no failover chain could form. ANTHROPIC_API_KEY stays a Settings field: the host's app/services/llm_router.py (outside the engine) reads it; the engine no longer does. host-integration/assemble.sh removes the deleted files and the host test tests/unit/test_subtask_model_tiering.py from the assembled tree."
+ },
+ {
+  "ids": [
+   "A06-2"
+  ],
+  "status": "ELIMINATED",
+  "root": "app/features/plan_generation/infrastructure/llm_factory.py:534-572 (d5a04d0: _bootstrap_from_env picked any keyed vendor with no tier admission)",
+  "fix_commit": "6b1cd42",
+  "test": "tests/unit/test_the_engine_reaches_only_the_provider_it_routes.py::test_an_empty_table_never_bootstraps_an_untiered_vendor",
+  "fail_before": "pytest tests/unit/test_the_engine_reaches_only_the_provider_it_routes.py on d5a04d0 (test file copied in before the fix) -> 13 failed (anthropic/gemini params returned an untiered adapter); re-confirmed in a throwaway worktree at d5a04d0 with the final test file copied in: 13 failed (file)",
+  "pass_after": "same file -> 13 passed; 98 provider/factory/preflight test files -> 1160 passed after narrowing chain-only tests; tests/replay 24 passed; tests/independence green",
+  "note": "bootstrap now builds only a registered, tier-admitted provider (OpenAI); otherwise typed LLMUpstreamError"
+ },
+ {
+  "ids": [
+   "CF-2",
+   "OM-34",
+   "A1",
+   "A8",
+   "L-05",
+   "A2 (preflight twice)"
+  ],
+  "status": "ELIMINATED",
+  "root": "app/features/plan_generation/infrastructure/openai_provider.py:336-344 (paid chat.completions ping on self._model, no ledger) + llm_factory.py:324-335 (row sweep pinged unadmitted rows)",
+  "fix_commit": "6b1cd42",
+  "test": "tests/unit/test_the_engine_reaches_only_the_provider_it_routes.py::test_preflight_checks_every_routed_model_and_buys_nothing; ::test_the_row_sweep_never_pings_a_row_the_chain_cannot_admit; ::test_a_routed_model_missing_on_the_account_blocks_boot",
+  "fail_before": "pytest tests/unit/test_the_engine_reaches_only_the_provider_it_routes.py on d5a04d0 (test file copied in before the fix) -> 13 failed; re-confirmed in a throwaway worktree at d5a04d0 with the final test file copied in: 13 failed (file)",
+  "pass_after": "same file -> 13 passed; 98 provider/factory/preflight test files -> 1160 passed after narrowing chain-only tests; tests/replay 24 passed; tests/independence green",
+  "note": "Preflight uses GET /v1/models/{model} (free) for every routed model, so no paid boot request exists to ledger. 'Skipped in development' is host app/main.py:368 (outside v2) and is the zero-waste rule's intent (no paid call off staging/production). An unfunded account is reported by the first generation call as account_unavailable (not retried), no longer by a paid boot ping."
+ },
+ {
+  "ids": [
+   "LM-19",
+   "OM-28",
+   "TD17",
+   "H1§2.2"
+  ],
+  "status": "ELIMINATED",
+  "root": "openai_provider.py:257/:336-344 (preflight model = OPENAI_GENERATION_MODEL); llm_factory.py:186-198 active_primary_model (leaf _model); ledger_writer.py:191 (PLAN_V2_MODEL fallback); plan_writer.py:464 ('claude_v2' literal)",
+  "fix_commit": "6b1cd42",
+  "test": "tests/unit/test_the_engine_reaches_only_the_provider_it_routes.py::test_the_lease_is_sized_for_the_model_that_authors; ::test_the_evidence_ledger_never_names_a_model_that_did_not_run; ::test_the_approved_plan_names_the_provider_that_authored_it",
+  "fail_before": "pytest tests/unit/test_the_engine_reaches_only_the_provider_it_routes.py on d5a04d0 (test file copied in before the fix) -> 13 failed; re-confirmed in a throwaway worktree at d5a04d0 with the final test file copied in: 13 failed (file)",
+  "pass_after": "same file -> 13 passed; 98 provider/factory/preflight test files -> 1160 passed after narrowing chain-only tests; tests/replay 24 passed; tests/independence green",
+  "note": "Model identity = _ROUTING_MODELS + OPENAI_REHAB_AUTHOR_MODEL (OpenAILLMProvider.routed_models/authoring_model). Residual outside my files: jobs/worker.py:2588 resolve_timeout_budget still falls back to PLAN_V2_MODEL when active_primary_model() raises (same Opus-sized profile numbers; worker.py is owned by the jobs agent)."
+ },
+ {
+  "ids": [
+   "DPB-10"
+  ],
+  "status": "ELIMINATED",
+  "root": "app/services/circuit_breaker.py:195-197 (d5a04d0: half_open -> return False for every caller) and :199-214 (unguarded open->half_open transition)",
+  "fix_commit": "d7b0149",
+  "test": "tests/unit/test_a_half_open_breaker_admits_one_probe.py::test_after_cooldown_exactly_one_concurrent_caller_is_admitted; ::test_the_probe_outcome_releases_the_lease",
+  "fail_before": "pytest tests/unit/test_a_half_open_breaker_admits_one_probe.py on d5a04d0 -> 4 failed (8 of 8 concurrent callers admitted, memory and redis); re-confirmed in a throwaway worktree at d5a04d0 with the final test file copied in: 4 failed",
+  "pass_after": "same file -> 4 passed; all circuit-breaker tests (test_circuit_breaker_contract, agentG) -> 30 passed",
+  "note": "Not on the engine path after LM-23 (no engine module imports circuit_breaker); fixed because the engine tree carries the file and the host llm_router uses it (one is_open per attempt followed by record_*, llm_router.py:1471/1494/1529)."
+ },
+ {
+  "ids": [
+   "UA-3",
+   "OM-45"
+  ],
+  "status": "ELIMINATED",
+  "root": "app/features/plan_generation/infrastructure/llm_factory.py:300-322 (d5a04d0: sync SessionLocal query inside async preflight_enabled_rows), :612 (run_llm_preflight -> sync build_llm_provider on the loop), :96-98/:145-158 (builder constructed a new AsyncOpenAI per 60 s rebuild)",
+  "fix_commit": "ac3701a",
+  "test": "tests/unit/test_the_provider_factory_neither_blocks_nor_leaks.py (3 tests)",
+  "fail_before": "pytest tests/unit/test_the_provider_factory_neither_blocks_nor_leaks.py before the fix -> 3 failed (query on loop thread x2; new AsyncOpenAI per TTL rebuild); re-confirmed in a throwaway worktree at d5a04d0 with the final test file copied in: 3 failed",
+  "pass_after": "same file -> 3 passed; 59 factory/preflight/provider test files -> 517 passed, 5 skipped, 1 xfailed",
+  "note": "client cache bounded by distinct credentials; a rotated key gets its own client"
+ },
+ {
+  "ids": [
+   "LM-18",
+   "OM-22",
+   "H1-N8"
+  ],
+  "status": "OPEN-NEEDS-FIX",
+  "root": "app/features/plan_generation/infrastructure/rate_limit_retry_provider.py:283-288 (d5a04d0: stated Retry-After taken exactly, jitter only on the table backoff; no process-wide pause) [ELIMINATED in fix_commit]; app/features/plan_generation/application/candidate_recovery.py:379 `await self._sleep(min(2.0**index, 4.0))` (fixed 1 s first stage retry, no jitter) [REMAINS, recovery agent's file]",
+  "fix_commit": "ad9e6f5",
+  "test": "tests/unit/test_rate_limited_calls_do_not_retry_in_lockstep.py::test_a_stated_retry_after_is_a_floor_with_jitter_not_a_shared_instant; ::test_a_stated_pause_holds_other_dispatches_through_the_same_provider",
+  "fail_before": "pytest tests/unit/test_rate_limited_calls_do_not_retry_in_lockstep.py before the fix -> 2 failed (8 identical 7.0 s waits; gate absent: second job dispatched inside the stated pause); re-confirmed in a throwaway worktree at d5a04d0 with the final test file copied in: 2 failed",
+  "pass_after": "same file -> 2 passed; 46 rate-limit/factory test files -> 289 passed, 46 skipped",
+  "note": "Provider-side part eliminated: jittered floor + per-provider RateLimitGate (per process; other workers learn the pause from their own 429). 'Admission counts jobs not provider rate' is answered at dispatch by the gate. Remaining root: candidate_recovery.py:379 stage-retry backoff (1 s, 2 s, cap 4 s, no jitter) - must become jittered and honour RateLimitGate.remaining() before re-dispatch; owned by the recovery agent."
+ },
+ {
+  "ids": [
+   "DPB-5",
+   "OM-18"
+  ],
+  "status": "ELIMINATED",
+  "root": "app/services/llm_error_classifier.py:397-405 (d5a04d0: `for code in _TRANSIENT_STATUS: if str(code) in err_str` on any exception) -> read by candidate_recovery.py:125-143 _recoverable via classify_provider_failure",
+  "fix_commit": "79c5f89",
+  "test": "tests/unit/test_a_local_error_is_never_read_as_a_provider_status.py (15 tests, incl. test_no_paid_retry_is_bought_for_a_local_exception through the real candidate_recovery._recoverable)",
+  "fail_before": "pytest tests/unit/test_a_local_error_is_never_read_as_a_provider_status.py before the fix -> 11 failed, 4 passed (5 local errors TRANSIENT/failover and _recoverable=True; '5030 bytes' read as 503); re-confirmed in a throwaway worktree at d5a04d0 with the final test file copied in: 11 failed, 4 passed",
+  "pass_after": "same file -> 15 passed; 67 classifier/recovery/technical-failure test files -> 925 passed (+ known agentD a2 isolation failure)",
+  "note": "Fixed at the classifier root, so candidate_recovery.py needed no edit. tests/unit/test_llm_error_classifier.py: three tests that pinned reading a bare Exception's text now assert the transport-exception form and that a bare Exception is UNKNOWN (never retried)."
+ },
+ {
+  "ids": [
+   "LM-12",
+   "F1",
+   "CG G5",
+   "B-21",
+   "L-11"
+  ],
+  "status": "OPEN-NEEDS-FIX",
+  "root": "app/features/plan_generation/application/ports.py:247 (d5a04d0: LLMRequest.temperature=0.0, never sent by openai_provider.py:500-517) [dead knob ELIMINATED]; variance itself: Call 1 on a reasoning model with no seed parameter in the Responses API (openai 2.21 AsyncResponses.create has no `seed`)",
+  "fix_commit": "39da35f",
+  "test": "tests/unit/test_the_request_offers_no_sampling_knob_it_drops.py (3 tests)",
+  "fail_before": "pytest tests/unit/test_the_request_offers_no_sampling_knob_it_drops.py before the fix -> 1 failed (LLMRequest still has temperature), 2 passed; re-confirmed in a throwaway worktree at d5a04d0 with the final test file copied in: 1 failed, 2 passed",
+  "pass_after": "same file -> 3 passed; 18 LLMRequest-constructing test files + tests/replay -> 292 passed",
+  "note": "No request parameter can pin Call 1 sampling (no seed on Responses; whether gpt-5.6 accepts temperature is not verified - zero-network rule). The measured variance (facts Jaccard 0.19-0.53, 2/12 identical runs failed) stays open: it needs a live repeated-run measurement at the next milestone batch and is bounded only by Call 3 verification; no provider-file change can remove it."
+ },
+ {
+  "ids": [
+   "A03-O2"
+  ],
+  "status": "ELIMINATED",
+  "root": "app/features/plan_generation/infrastructure/schema_synthesis.py:179 (d5a04d0: count = max(int(minItems or 1), 1), maxItems ignored)",
+  "fix_commit": "f5c2d16",
+  "test": "tests/unit/test_schema_synthesis_honours_max_items.py (7 tests)",
+  "fail_before": "pytest tests/unit/test_schema_synthesis_honours_max_items.py before the fix -> 4 failed, 3 passed; re-confirmed in a throwaway worktree at d5a04d0 with the final test file copied in: 4 failed, 3 passed",
+  "pass_after": "same file -> 7 passed; 27 synthesis/fixture test files -> 148 passed",
+  "note": ""
+ },
+ {
+  "ids": [
+   "A04-3"
+  ],
+  "status": "ELIMINATED",
+  "root": "app/features/plan_generation/infrastructure/fixture_provider.py:592-594 (d5a04d0: recorded response returned with its recorded estimated_cost_usd and provider)",
+  "fix_commit": "ef6c78d",
+  "test": "tests/unit/test_the_local_fixture_answers_every_call_3_stage_at_no_cost.py::test_a_recorded_fixture_answer_adds_nothing_to_spend",
+  "fail_before": "pytest tests/unit/test_the_local_fixture_answers_every_call_3_stage_at_no_cost.py before the fix -> assert 0.5 == 0.0 (recorded answer counted USD 0.50); re-confirmed in a throwaway worktree at d5a04d0 with the final test file copied in: 2 failed (file, with C4-8)",
+  "pass_after": "tests/unit/test_the_local_fixture_answers_every_call_3_stage_at_no_cost.py -> 2 passed; 31 fixture/replay test files + tests/replay -> 176 passed",
+  "note": "OPEN-NEEDS-TEST row: defect present on v2 HEAD, so fixed and pinned."
+ },
+ {
+  "ids": [
+   "C4-8"
+  ],
+  "status": "ELIMINATED",
+  "root": "app/features/plan_generation/infrastructure/fixture_provider.py:507-512 (d5a04d0: _CANDIDATE_ANSWERS lacked recheck_repaired_artifact_paths)",
+  "fix_commit": "ef6c78d",
+  "test": "tests/unit/test_the_local_fixture_answers_every_call_3_stage_at_no_cost.py::test_the_fixture_answers_the_bounded_recheck_with_a_schema_valid_verdict_set",
+  "fail_before": "pytest tests/unit/test_the_local_fixture_answers_every_call_3_stage_at_no_cost.py before the fix -> RuntimeError: local fixture has no answer for stage recheck_repaired_artifact_paths; re-confirmed in a throwaway worktree at d5a04d0 with the final test file copied in: 2 failed (file, with A04-3)",
+  "pass_after": "tests/unit/test_the_local_fixture_answers_every_call_3_stage_at_no_cost.py -> 2 passed",
+  "note": "recheck request taken from a real fixture-mode pipeline run (verify request, stage switched), answer validated against its own schema"
+ },
+ {
+  "ids": [
+   "A08-3"
+  ],
+  "status": "ELIMINATED",
+  "root": "app/features/plan_generation/infrastructure/replay_provider.py:54 (`bucket.pop(0) if len(bucket) > 1 else bucket[0]`) and :60-70 (provider_error/truncated -> one ToolCallMissingError)",
+  "fix_commit": "ef6c78d",
+  "test": "tests/unit/test_a_replay_is_exhausted_and_keeps_failure_classes.py (7 tests)",
+  "fail_before": "pytest tests/unit/test_a_replay_is_exhausted_and_keeps_failure_classes.py before the fix -> 6 failed, 1 passed (extra call answered; provider errors replayed as ToolCallMissingError; truncation code TOOL_CALL_MISSING); re-confirmed in a throwaway worktree at d5a04d0 with the final test file copied in: 6 failed, 1 passed",
+  "pass_after": "tests/unit/test_a_replay_is_exhausted_and_keeps_failure_classes.py -> 7 passed; tests/unit/test_agentG_failure_injection.py expectation updated to the per-class contract",
+  "note": "fixture mode keeps working: an exhausted recording is a ReplayMiss, so FixtureLLMProvider falls through to synthesis"
+ },
+ {
+  "ids": [
+   "HX B-02 (degenerate usage)"
+  ],
+  "status": "NOT APPLICABLE",
+  "root": "openai_provider.py _degenerate (usage without tokens, by design) -> call_recorder/spend_ledger record_aborted: correct on v2 and on 6a240767",
+  "fix_commit": "9a38cb3",
+  "test": "tests/features/plan_generation/infrastructure/test_physical_dispatch_accounting.py::test_a_degenerate_abort_is_a_counted_call_with_unknown_cost",
+  "fail_before": "defect does not reproduce at 6a240767 (test copied into a throwaway old-export copy: 1 passed); mutant (spend_ledger.record_aborted no-op) -> 1 failed",
+  "pass_after": "v2: 7 passed (whole file)",
+  "note": "Original evidence complex-uz-1790837860 predates 6a240767. The abort is one physical call, usage unknown, cost_is_partial=True; no token count is invented."
+ },
+ {
+  "ids": [
+   "OM-40"
+  ],
+  "status": "NOT APPLICABLE",
+  "root": "engine side: openai_provider.py sdk_kwargs (instructions, text.format, prompt_cache_key) are effort-invariant on v2 and 6a240767; provider-side cache partitioning by reasoning effort: not verified (needs a live paired run)",
+  "fix_commit": "9a38cb3",
+  "test": "tests/unit/test_reasoning_effort_does_not_change_the_cache_prefix.py::test_effort_changes_nothing_in_the_cacheable_prefix",
+  "fail_before": "old engine copy: 1 passed (engine never put effort in the prefix); mutant (effort-dependent prompt_cache_key) -> caught",
+  "pass_after": "v2: 1 passed",
+  "note": "n=1 inferred live observation; the remaining question is a provider property for the next milestone live batch, not an engine defect."
+ },
+ {
+  "ids": [
+   "HX A0.1",
+   "F3a",
+   "D-10",
+   "F3b",
+   "H3 (trace windows)"
+  ],
+  "status": "NOT APPLICABLE",
+  "root": "legacy use_case stages and POST /plans/readiness (removed before 6a240767; v2 routes.py:767 records the removal); per-call stage attribution from request.generation_stage (call_recorder.py:138)",
+  "fix_commit": "9a38cb3",
+  "test": "tests/unit/test_no_unlisted_or_unattributed_paid_stage.py (2 tests) + tests/unit/test_only_c1_stage_labels_reach_a_provider.py (stage-literal gate, incl. its own extra-literal self-test)",
+  "fail_before": "old engine copy: 5 passed (already removed at 6a240767); mutants (a /plans/readiness route; stage label inferred, not read from the request) -> 2 of 2 caught",
+  "pass_after": "v2: 5 passed",
+  "note": "Lead re-check 2026-10-04: both named files pass on the parent of 9a38cb3 and on the old engine copy (5 passed), so the defect was removed before 6a240767 and is absent from v2's inherited code; the files stay as guards (2 of 2 mutants caught). OPEN-NEEDS-TEST closed with named regressions."
+ },
+ {
+  "ids": [
+   "HX CAP (44d1764f)"
+  ],
+  "status": "ELIMINATED",
+  "root": "fixture_provider.py _SCRIPT_BY_LANGUAGE (synthesis in the plan's script; fixed before 6a240767)",
+  "fix_commit": "(pre-existing fix; no new commit)",
+  "test": "tests/features/plan_generation/infrastructure/test_fixture_mode_runs_the_candidate_offline.py::test_fixture_mode_runs_the_three_call_pipeline_offline[ru|uz-cyrl] + test_local_generation_fixture_answers.py::test_a_synthesised_plan_passes_its_own_language_gate",
+  "fail_before": "mutant (every language synthesised in Latin 'alpha') -> ru and uz-cyrl pipeline runs fail (2 of 2 caught)",
+  "pass_after": "v2: 4-language fixture pipeline test passes (126 fixture tests passed)",
+  "note": "The named regression exists (its docstring cites 44d1764f); the ledger's 'no named regression' was a mis-read."
+ },
+ {
+  "ids": [
+   "HX A F5",
+   "H3§5",
+   "FA H2 (force_tool)"
+  ],
+  "status": "OPEN-NEEDS-FIX",
+  "root": "application/ports.py:255 LLMRequest.force_tool (never read by the only adapter) set at candidate_pipeline.py:3461,:3524; pipeline/verification.py:491,:913; candidate_recovery.py:92",
+  "fix_commit": "9a38cb3",
+  "test": "tests/unit/test_the_request_carries_no_unread_force_tool.py (1 pass + 1 strict xfail naming the call sites)",
+  "fail_before": "test_the_request_contract_has_no_force_tool xfails on v2 HEAD (field present)",
+  "pass_after": "turns XPASS->fail when the pipeline/recovery agents remove the call sites and the field; then remove the marker",
+  "note": "The byte-identical re-send lived in the deleted use_case (G1); only the dead parameter remains. Call sites are in files owned by other agents."
+ },
+ {
+  "ids": [
+   "LM-6",
+   "LM-22",
+   "OM-43"
+  ],
+  "status": "NOT APPLICABLE",
+  "root": "openai_provider.py:524-551 (author on Fast while OPENAI_REHAB_AUTHOR_FAST_ENABLED/OPENAI_REHAB_FAST_ENABLED is on)",
+  "fix_commit": "(none: owner decision keep)",
+  "test": "tests/features/plan_generation/infrastructure/test_author_fast_transport.py::test_author_fast_changes_only_transport_tier (+4 sibling tests)",
+  "fail_before": "n/a (decision row, behaviour kept)",
+  "pass_after": "test_author_fast_transport.py + test_verifier_source_contract.py -> all passed on this branch",
+  "note": "Owner decision (ledger/decisions.md): keep authoring on the fast tier while the global switch is on; pinned by the existing test file."
+ },
+ {
+  "ids": [
+   "LM-7",
+   "C4-1",
+   "L12",
+   "TD21",
+   "OM-38"
+  ],
+  "status": "NOT APPLICABLE",
+  "root": "verifier_source_contract.py:103-136 per-job claim/source enums (kept)",
+  "fix_commit": "(none: owner decision keep)",
+  "test": "tests/unit/test_verifier_source_contract.py::test_actual_captured_schema_admits_26_invalid_rows_corrected_schema_rejects_all",
+  "fail_before": "n/a (decision row, behaviour kept)",
+  "pass_after": "passed on this branch",
+  "note": "Owner decision: keep per-job enums (L-12 stands), accept no verify cache. OM-40's engine-side half is separately pinned (effort-invariant prefix)."
+ },
+ {
+  "ids": [
+   "EV-1",
+   "C5-9",
+   "OM-48",
+   "OM-49"
+  ],
+  "status": "OPEN-NEEDS-FIX",
+  "root": "app/features/plan_generation/infrastructure/evidence_retriever.py:694-708 (d5a04d0: cache-served articles never re-read against current PubMed; every article stamped not_listed_locally); app/features/plan_generation/application/candidate_pipeline.py:1354 (doctor-facing disclosure gated on policy unknown_status=='disclose'; staging bundle carries {}) - NOT EDITABLE BY THIS AGENT",
+  "fix_commit": "977b2bf",
+  "test": "tests/unit/test_retraction_is_checked_against_current_pubmed.py::test_a_cached_source_retracted_since_is_excluded (+ test_an_unreachable_refresh_never_claims_a_current_check, test_a_pmid_pubmed_does_not_return_is_not_certified, test_a_live_answer_is_stamped_with_the_check_that_ran)",
+  "fail_before": "git worktree add --detach d5a04d0 (throwaway, removed), test file copied; python -m pytest tests/unit/test_retraction_is_checked_against_current_pubmed.py -o addopts='' -> 4 failed (retracted cached PMID 51000001 reached the pack; status not_listed_locally where check_unavailable/pubmed_current is true)",
+  "pass_after": "same command on fix/ledger-evidence-part 977b2bf -> 4 passed; tests/unit/test_retraction_metadata_boundary.py 7 passed; replay 24 passed",
+  "note": "Source part ELIMINATED: build_evidence_retriever now re-reads NCBI's current publication types (one ESummary, ledgered as pubmed_retraction_refresh physical_request) for every cache-served source, excludes a source retracted since, and stamps pubmed_current / check_unavailable (never certifies an unchecked PMID). No word or title list. REMAINING (pipeline file, owned by another agent): candidate_pipeline.py:1354 must emit evidence_retraction_status_limited whenever any pack item has retraction_status != 'pubmed_current', independent of the policy bundle, and its text should name the PubMed check. Registry evidence_pmids: never bound into delivered claim provenance (claim_provenance_projection.py:136-146 binds only pack PMIDs, which are checked); they are still sent unchecked to Call 2 as registry metadata at pipeline/sources.py:310 (840/840 staging rows empty per that file's comment) - root reported, not editable here."
+ },
+ {
+  "ids": [
+   "EV-7",
+   "W3-EV7"
+  ],
+  "status": "OPEN-NEEDS-FIX",
+  "root": "evidence selection before authoring: pack of up to 12 by PubMed rank per question (evidence_retriever.py:158 select_by_relevance_rank, cap set in the pipeline) is sent whole to Call 2 and Call 3",
+  "fix_commit": "",
+  "test": "measurement: C:/Users/Dell/AppData/Local/Temp/claude/D--NewMyRehab/c63161d2-8a18-46c6-825e-b9fad872cf19/scratchpad/ev7_measure.py (offline, recorded corpora)",
+  "fail_before": "python ev7_measure.py replay/staging-2026-10-04.json -> 22 jobs, 193 sources sent, 23 cited, 86.4% of evidence bytes uncited (old engine)",
+  "pass_after": "python ev7_measure.py replay/v2shadow-live-2026-10-04.json -> 4 live v2 jobs, 39 sent, 3 cited, 91.0% of evidence bytes uncited: the defect persists in v2",
+  "note": "Measured offline, zero network. A smaller rank cap is not a safe fix: in the old corpus the cited source sat at rank 1..8 within its question (rank>=4 for 8 of 23 citations), so a cap of 3 would have removed a third of what authors cited. Needs a design decision in the pipeline (what the author reads before choosing), not a number in the retriever."
+ },
+ {
+  "ids": [
+   "EV-9"
+  ],
+  "status": "ELIMINATED",
+  "root": "owner decision (ledger/decisions.md): keep population/phase out of search terms; evidence_retriever.py:323-388 _pubmed_query_forms sends only search_condition/search_intervention and condition/intervention (+ drugs)",
+  "fix_commit": "e1d4fa0",
+  "test": "tests/unit/test_evidence_retrieval_ledger_rows.py::test_ev9_population_and_phase_never_reach_any_outbound_form",
+  "fail_before": "mutation: population+phase appended to the outbound question intervention in _pubmed_query_forms -> 1 failed; file restored with git checkout -> 1 passed. (d5a04d0 and old-export 6a240767 both pass: the decision pins existing behaviour)",
+  "pass_after": "python -m pytest tests/unit/test_evidence_retrieval_ledger_rows.py -o addopts='' -> 8 passed",
+  "note": "Pin covers every outbound form (with and without the drug clause), not only the first."
+ },
+ {
+  "ids": [
+   "OM-58N",
+   "D-14",
+   "L-22 (negative cache)",
+   "audit-3 D7",
+   "audit-3 D8"
+  ],
+  "status": "ELIMINATED",
+  "root": "app/services/exact_pubmed_cache.py:113 (d5a04d0: write_exact returned on an empty answer) and :72 (read_exact refused empty rows); app/services/rehab/pubmed_service.py:911-912 (new AsyncClient per search) and :965-984 (esummary then efetch in series)",
+  "fix_commit": "5b84449 (negative cache), 0e99a23 (concurrent esummary+efetch, one client per event loop)",
+  "test": "tests/unit/test_evidence_search_is_asked_once_across_jobs.py::test_an_answered_empty_search_is_remembered, ::test_a_remembered_empty_answer_expires_within_a_day, ::test_a_failed_search_is_never_remembered_as_empty; tests/unit/test_pubmed_metadata_and_passages_fetch_together.py (3 tests)",
+  "fail_before": "throwaway worktree d5a04d0 + copied tests -> test_an_answered_empty_search_is_remembered FAILED, test_a_remembered_empty_answer_expires_within_a_day FAILED, test_esummary_and_efetch_are_in_flight_together FAILED, test_a_failed_metadata_request_cancels_the_passage_request FAILED, test_searches_on_one_loop_share_one_client FAILED (3 clients for 3 searches)",
+  "pass_after": "on 0e99a23/977b2bf: all pass (37 passed across the five new test files)",
+  "note": "An answered empty search (pubmed_live_empty) is stored under the exact request identity and served for NEGATIVE_MAX_AGE_DAYS=1 (new literature found within a day); failures never stored. ESummary/EFetch run together, first failure cancels the other; one httpx client per (event loop, factory), never rebuilt. The D7 weekly-ingest key mismatch is not in this row's scope (cached_evidence_store bulk ingest)."
+ },
+ {
+  "ids": [
+   "UA-5",
+   "D-14",
+   "L-22"
+  ],
+  "status": "ELIMINATED",
+  "root": "app/features/plan_generation/infrastructure/evidence_retriever.py:996-1085 (d5a04d0: the outbound-search memo was per retriever, i.e. per generation; no in-process single-flight across generations)",
+  "fix_commit": "a4d0d07",
+  "test": "tests/unit/test_evidence_search_is_asked_once_across_jobs.py::test_two_jobs_missing_the_same_request_together_dispatch_it_once, ::test_a_job_that_stops_waiting_does_not_cancel_the_other_jobs_search",
+  "fail_before": "throwaway worktree d5a04d0 -> both FAILED (2 NCBI searches for one request asked by two generations at once)",
+  "pass_after": "on a4d0d07: both passed; 116 evidence-touching test files 1158 passed / 0 failed at a4d0d07; 121 files + independence + replay at 977b2bf: 1214 passed, 1 failed (known Windows async-blocking scanner path separators)",
+  "note": "The live search task is registered per (event loop, exact request identity); a second generation awaits it, ledgers pubmed_dispatch_shared (physical_request false) and screens the answer itself; readers are counted per task across generations, so one generation leaving never cancels another's search. Across worker processes the exact-request cache (now including empty answers) is the shared layer; two processes missing the same request in the same seconds each ask NCBI once (free; no paid call)."
+ },
+ {
+  "ids": [
+   "audit-7 §35 (NCBI retries vs 60 s window)"
+  ],
+  "status": "OPEN-NEEDS-FIX",
+  "root": "app/features/plan_generation/application/candidate_pipeline.py:1317-1345 (one asyncio.timeout over all questions; its expiry stops the job and discards questions already answered) - NOT EDITABLE BY THIS AGENT; app/services/rehab/pubmed_service.py:94 + :911 (3 attempts x connect 10 s + read 15 s per request)",
+  "fix_commit": "0e99a23 (partial)",
+  "test": "tests/unit/test_pubmed_metadata_and_passages_fetch_together.py::test_esummary_and_efetch_are_in_flight_together",
+  "fail_before": "d5a04d0: esearch, esummary, efetch strictly sequential (test FAILED)",
+  "pass_after": "0e99a23: a structured search is two sequential stages (esearch; esummary||efetch), so the worst-case serial retry time per search drops by one stage",
+  "note": "The retry loop cannot see the pipeline's window: asyncio.timeout exposes no deadline to the code it wraps, and the retriever API carries none. Remaining fix (pipeline owner): pass the window's deadline into retrieval (ContextVar read by _aget_with_retry so no attempt or backoff starts that cannot finish), and on expiry keep the questions already answered with a disclosed gap for the rest instead of stopping (audit-7 Finding 6)."
+ },
+ {
+  "ids": [
+   "C1-3"
+  ],
+  "status": "ELIMINATED",
+  "root": "app/features/plan_generation/application/evidence_need_routing.py:26 and :30 (d5a04d0: raised on any repeated query_id and on a whitespace-only reason; candidate_pipeline.py:1184-1186 turned that into MISSING_REQUIRED_FIELDS after paid Call 1)",
+  "fix_commit": "625aa7c",
+  "test": "tests/unit/test_evidence_needs_generate_broadly.py::test_an_identical_repeated_need_is_one_need_not_a_stopped_job, ::test_a_query_id_reused_for_a_different_question_keeps_both_and_says_so, ::test_a_whitespace_only_reason_does_not_stop_the_job[5 states], ::test_routing_never_delivers_an_empty_disclosure",
+  "fail_before": "d5a04d0: 8 FAILED (disposition TECHNICAL_FAILURE missing_required_fields, 'Evidence need routing is missing a valid state, identity or explanation.')",
+  "pass_after": "625aa7c: 13 passed; tests/unit/test_explicit_evidence_need_routing.py, test_failure_codes_tell_the_truth.py, test_safety_evidence_reaches_the_live_policy.py green (108 passed); replay 24 passed",
+  "note": "Identical copy = one need; a reused id for a different need gets a server identity '<id>~2' recorded with assessor_query_id; empty reason recorded as reason_stated=false and a disclosure carries the server's provenance sentence (data provenance, no clinical content). An unknown state or missing identity still fails (malformed answer)."
+ },
+ {
+  "ids": [
+   "C1-4",
+   "OM-53"
+  ],
+  "status": "ELIMINATED",
+  "root": "app/features/plan_generation/application/evidence_need_routing.py:36 (d5a04d0: only REQUIRED gaps returned, so candidate_pipeline.py:1189 supplementary filter never saw a SUPPLEMENTARY gap and its finding could not fire)",
+  "fix_commit": "625aa7c",
+  "test": "tests/unit/test_evidence_needs_generate_broadly.py::test_a_supplementary_gap_is_not_searched_but_is_disclosed[en,ru,uz,uz-cyrl]",
+  "fail_before": "d5a04d0: 4 FAILED (findings had no supplementary_searches_not_requested)",
+  "pass_after": "625aa7c: 4 passed; finding localized in four languages (review_localization SUPPLEMENTARY_SEARCHES_NOT_REQUESTED)",
+  "note": "SUPPLEMENTARY gaps are not searched (owner decision HX L-23) and are now disclosed. SUPPORTED needs are not a gap: not searched by the minimum-sufficient-evidence invariant (registry/case first), every claim still verified by Call 3, and the routing record (declared_state SUPPORTED, external_search false) is in the artifact. A doctor-facing 'no external literature consulted' finding for an all-SUPPORTED case would live in candidate_pipeline.py:1183-1187 (other agent's file) if wanted."
+ },
+ {
+  "ids": [
+   "HX L-23"
+  ],
+  "status": "ELIMINATED",
+  "root": "owner decision (ledger/decisions.md): search only REQUIRED clinical-evidence gaps; enforced by policy/execution_contract.py (typed-v1 requires required_only) + candidate_pipeline.py:1188-1190",
+  "fix_commit": "625aa7c",
+  "test": "tests/unit/test_evidence_needs_generate_broadly.py::test_l23_only_required_clinical_evidence_gaps_reach_the_source",
+  "fail_before": "mutation: route_needs marks every CLINICAL_EVIDENCE_GAP REQUIRED/external -> 1 failed; restored with git checkout -> 1 passed",
+  "pass_after": "625aa7c: passed (staging bundle 2026-10-03 contract: minimum_evidence and explicit_need_states true; only q-exercise searched)",
+  "note": "Decision pinned on the staging policy file and on the real pipeline path."
+ },
+ {
+  "ids": [
+   "A06-4"
+  ],
+  "status": "ELIMINATED",
+  "root": "app/features/plan_generation/infrastructure/evidence_retriever.py:1266-1285 (d5a04d0: _cache_results_to_articles carried its own grounding filter without the `suppressed` check that the live path applies at :1229)",
+  "fix_commit": "e1d4fa0",
+  "test": "tests/unit/test_evidence_retrieval_ledger_rows.py::test_a064_a_cached_row_marked_suppressed_never_grounds_a_claim, ::test_a064_the_cache_and_live_paths_share_one_grounding_filter",
+  "fail_before": "d5a04d0: 2 FAILED (suppressed PMID 10000002 kept); old-export 6a240767 via PYTHONPATH + -p tests.conftest: same 2 FAILED",
+  "pass_after": "e1d4fa0: passed; one _grounding_rejection used by both paths",
+  "note": "The legacy reader survived the deletion of the domain-only path; the defect was live on v2 HEAD."
+ },
+ {
+  "ids": [
+   "E2-3"
+  ],
+  "status": "ELIMINATED",
+  "root": "app/services/rehab/pubmed_service.py:843 (d5a04d0: MeSH branch needs a session AND an ICD-10 code; the plan retriever builds PubMedService() without a session at evidence_retriever.py:1100, EB ingestion passes no code) and :1048 search_pubmed_sync (no caller)",
+  "fix_commit": "b0819dd",
+  "test": "tests/unit/test_evidence_retrieval_ledger_rows.py::test_e23_the_unreachable_mesh_query_branch_is_deleted; tests/unit/test_exact_pubmed_cache.py::test_the_retired_mesh_parameter_keeps_every_stored_identity",
+  "fail_before": "d5a04d0: test_e23 FAILED (icd10_code in PubMedService.search signature; mesh_ontology_mapper importable)",
+  "pass_after": "b0819dd: passed; grep -rnE 'mesh_ontology_mapper|search_pubmed_sync|_get_with_retry|filter_by_population' app tests --include=*.py -> 0 hits in app; tests only in the deletion assertion itself",
+  "note": "Deleted: async MeSH branch, mesh_ontology_mapper.py, search_pubmed_sync with its sync MeSH branch, the population MeSH filter (hardcoded pediatric/geriatric/animal keyword lists) and the sync retry loop, with the tests of deleted code. Exact-request cache identities are unchanged (retired parameter's only value kept, pinned)."
+ },
+ {
+  "ids": [
+   "HX B-04 G13",
+   "B-04 G12"
+  ],
+  "status": "NOT APPLICABLE",
+  "root": "legacy use_case.py _enforce_pmid_gate (UC:3282-3345) and _verify_pmids_or_fail_closed (UC:1933-2071, trusted set UC:1114-1118); absent from v2",
+  "fix_commit": "",
+  "test": "tests/unit/test_evidence_retrieval_ledger_rows.py::test_b04_a_pmid_found_by_the_drug_question_is_cited_like_any_other",
+  "fail_before": "not applicable: grep -rn '_enforce_pmid_gate|_verify_pmids_or_fail_closed|fabricated_pmids' app --include=*.py -> only two comments in domain/entities.py:766,806, no code; the test passes on d5a04d0 and on old-export 6a240767",
+  "pass_after": "e1d4fa0: passed (drug-question PMIDs in the pack, cited, kept; exactly 2 retrievals for 2 questions, no re-verification search, no 'fabricated' finding)",
+  "note": "v2 grounds every citation against one pack built from every question, drug questions included; there is no 'targeted PMID' class and no NCBI re-verification step. Stale comments in domain/entities.py:766,806 still name _enforce_pmid_gate (not my file)."
+ },
+ {
+  "ids": [
+   "HX RL 40d92e74"
+  ],
+  "status": "ELIMINATED",
+  "root": "historical retrieval cause not verified: job 40d92e745be74f81a407f9619e4c0fe9 is absent from the staging job table (D:/NewMyRehab/docs/RECOVERY-LEDGER-2026-09-30.md:345-346); the whole-job stop it hit was the pre-author coverage stop (EV-4)",
+  "fix_commit": "e1d4fa0 (test only)",
+  "test": "tests/unit/test_evidence_retrieval_ledger_rows.py::test_rl_40d92e74_an_empty_uzbek_search_is_a_disclosed_gap_not_a_stopped_job, ::test_rl_40d92e74_retrieval_does_not_depend_on_the_output_language",
+  "fail_before": "old-export 6a240767 (PYTHONPATH=old-export, -p tests.conftest): empty-uz test FAILED (disposition TECHNICAL_FAILURE, failure evidence_unavailable: the 40d92e74 failure mode); language-invariance test passed",
+  "pass_after": "e1d4fa0: both passed (uz job with zero sources reaches the author; retrieval queries identical in en/ru/uz/uz-cyrl)",
+  "note": "The failure mode is eliminated and retrieval is proven language-invariant; the specific evidence-search cause of that one historical job cannot be traced (row deleted) and is recorded as not verified."
+ },
+ {
+  "ids": [
+   "HX A§4.2",
+   "CV§9A (memo key)"
+  ],
+  "status": "ELIMINATED",
+  "root": "app/features/plan_generation/infrastructure/evidence_retriever.py:215 (d5a04d0: drug OR-group kept Call 1 order while the memo key sorted drugs; same drug set in another order = second key, second NCBI search). The original medications/drugs key defect is fixed by content (key reads query.drugs)",
+  "fix_commit": "54b7fa8",
+  "test": "tests/unit/test_evidence_retrieval_ledger_rows.py::test_a42_three_drug_sets_are_three_searches_and_a_repeat_is_one",
+  "fail_before": "d5a04d0: FAILED (4 searches for 3 distinct drug sets); old-export 6a240767: FAILED",
+  "pass_after": "54b7fa8: passed; tests/unit/test_drug_names_reach_the_query.py updated to the canonical order (alendronate OR amlodipine OR metformin)",
+  "note": "Three drug sets are three searches; a repeated set in any order is one."
+ },
+ {
+  "ids": [
+   "DPB-1"
+  ],
+  "status": "ELIMINATED",
+  "root": "app/features/plan_generation/application/safety_review.py:257-303 (_to_plan_script rendered any Latin-dominant text, English included, via latin_to_cyrillic)",
+  "fix_commit": "0ba67f1",
+  "test": "tests/unit/test_safety_review_keeps_the_first_calls_words.py::test_the_safety_review_never_rewrites_prose_into_another_script",
+  "fail_before": "pre-fix v2 d5a04d0 throwaway worktree (scratchpad/wt-tr-pre, removed), test copied in: python -m pytest <test> -o addopts=\"\" -p no:cacheprovider -q -> 2 failed",
+  "pass_after": "wt-fix-prov-tr (fix/ledger-translations-part): python -m pytest <test> -o addopts=\"\" -p no:cacheprovider -q -> 2 passed",
+  "note": "The runtime caller (candidate_pipeline.py:1079) already passed source_bound_localization=True; the legacy default path is removed so no caller can transliterate prose. The old test asserting the conversion was replaced."
+ },
+ {
+  "ids": [
+   "DPB-2",
+   "DPB-3"
+  ],
+  "status": "ELIMINATED",
+  "root": "app/core/uzbek_translit.py:145-181 (no YE/TS caps digraphs, no s-tutuq-h pair) and :316-333 (strict reader: ъ before iotated vowels / after ў, сҳ pair)",
+  "fix_commit": "05fe50c",
+  "test": "tests/unit/test_uzbek_script_conversion_is_orthography_not_guesswork.py",
+  "fail_before": "pre-fix v2 d5a04d0 throwaway worktree (scratchpad/wt-tr-pre, removed), test copied in: python -m pytest <test> -o addopts=\"\" -p no:cacheprovider -q -> 13 failed, 3 passed",
+  "pass_after": "wt-fix-prov-tr (fix/ledger-translations-part): python -m pytest <test> -o addopts=\"\" -p no:cacheprovider -q -> 16 passed; tests/unit/test_uzbek_script_parity.py and tests/services/test_uzbek_cyrillic_notifications.py green (97.3% corpus gate unchanged)",
+  "note": "Rule-decided letters only. Residual by design: ь/ъ/э inside loanwords (инсульт, мўътадил from Latin) are lexical; no letter rule recovers them, so authored uz-Cyrl text must win (engine server messages now authored, see F§4.1). latin_to_cyrillic remains in app/services/notification_templates.py fallback (notifications area)."
+ },
+ {
+  "ids": [
+   "DPB-9"
+  ],
+  "status": "ELIMINATED",
+  "root": "app/core/uzbek_orthography.py:31-35,57-74 (backtick and U+02BC stand-ins ignored, eponyms rewritten) and normalise_uzbek_latin_tree (subject with subject_source=case rewritten; caller jobs/worker.py:2814)",
+  "fix_commit": "40379c7",
+  "test": "tests/unit/test_uzbek_latin_normaliser_stand_ins.py",
+  "fail_before": "pre-fix v2 d5a04d0 throwaway worktree (scratchpad/wt-tr-pre, removed), test copied in: python -m pytest <test> -o addopts=\"\" -p no:cacheprovider -q -> 8 failed, 1 passed",
+  "pass_after": "wt-fix-prov-tr (fix/ledger-translations-part): python -m pytest <test> -o addopts=\"\" -p no:cacheprovider -q -> 9 passed; tests/unit/test_uzbek_orthography_normalised.py green",
+  "note": "Fixed inside the normaliser, so the worker.py caller needs no change."
+ },
+ {
+  "ids": [
+   "CF-6",
+   "A08-2"
+  ],
+  "status": "ELIMINATED",
+  "root": "app/features/plan_generation/infrastructure/language_check.py:136-201 (server envelope escalation_level / escalation_reasons / ai_disclosure not exempt) and :339-377 (field-level check could not tell ru from uz-Cyrl)",
+  "fix_commit": "6a3f134",
+  "test": "tests/unit/test_language_gate_reads_only_authored_prose_in_its_own_language.py::test_the_servers_own_result_envelope_is_never_read_as_prose, ::test_a_russian_field_in_an_uzbek_cyrillic_plan_is_the_wrong_language, ::test_an_uzbek_cyrillic_field_in_a_russian_plan_is_the_wrong_language",
+  "fail_before": "pre-fix v2 d5a04d0 throwaway worktree (scratchpad/wt-tr-pre, removed), test copied in: python -m pytest <test> -o addopts=\"\" -p no:cacheprovider -q -> whole file 12 failed, 8 passed (envelope x2, ru/uz-Cyrl x2, E-F5 x8)",
+  "pass_after": "wt-fix-prov-tr (fix/ledger-translations-part): python -m pytest <test> -o addopts=\"\" -p no:cacheprovider -q -> 20 passed; 358 language/self-check tests green",
+  "note": "The envelope is derived from the real jobs/worker._outcome_to_result in the test. The alphabet rule (ўқғҳ vs ыщ, lowercase words only) is orthography. tests/features/plan_generation/test_language_self_report.py pinned the old limitation and is now a detection test. Pipeline withholding (pipeline/plan_body.wrong_script_leaves) still asks the script question only; that call site belongs to the pipeline stream."
+ },
+ {
+  "ids": [
+   "HX E-F5"
+  ],
+  "status": "ELIMINATED",
+  "root": "app/features/plan_generation/infrastructure/language_check.py:406-429 (script_mismatch_paths flagged whole-Latin abbreviations SpO2/BP/RPE in Cyrillic plans -> worker self-report language_inconsistent -> plan_self_check_failed)",
+  "fix_commit": "6a3f134",
+  "test": "tests/unit/test_language_gate_reads_only_authored_prose_in_its_own_language.py::test_a_kept_latin_name_or_unit_is_not_a_wrong_script_field",
+  "fail_before": "pre-fix v2 d5a04d0 throwaway worktree (scratchpad/wt-tr-pre, removed), test copied in: python -m pytest <test> -o addopts=\"\" -p no:cacheprovider -q -> 8 of 8 params failed",
+  "pass_after": "wt-fix-prov-tr (fix/ledger-translations-part): python -m pytest <test> -o addopts=\"\" -p no:cacheprovider -q -> 8 passed; Latin words (Weeks 3-6, Straight Leg Raise) still flagged",
+  "note": "Pipeline withholding (plan_body.py) already exempted them; the self-report did not. registry_naming keeps the strict script question (strict=True)."
+ },
+ {
+  "ids": [
+   "HX E-F3/F4"
+  ],
+  "status": "NOT APPLICABLE",
+  "root": "app/features/plan_generation/infrastructure/language_check.py:639 looks_compliant has no runtime caller in v2 (and none in old-export 6a240767: grep 'looks_compliant(' app -> the definition only)",
+  "fix_commit": "6a3f134",
+  "test": "tests/unit/test_language_gate_reads_only_authored_prose_in_its_own_language.py::test_the_aggregate_script_gate_has_no_runtime_caller, ::test_a_non_latin_patient_name_is_not_read_by_the_gate",
+  "fail_before": "not applicable: no defective runtime path exists (grep proof above)",
+  "pass_after": "wt-fix-prov-tr (fix/ledger-translations-part): python -m pytest <test> -o addopts=\"\" -p no:cacheprovider -q -> 2 passed",
+  "note": "The field-level gate exempts patient_name by key. The dead function stays: 6 test files exercise it as a pure function; deletion belongs to the dead-code row C5-8."
+ },
+ {
+  "ids": [
+   "OM-99",
+   "audit-7 §69"
+  ],
+  "status": "ELIMINATED",
+  "root": "app/features/plan_generation/api/routes.py:279-280 (from_str maps an unknown tag to UZ and labelled it source=patient)",
+  "fix_commit": "24c079c",
+  "test": "tests/features/plan_generation/api/test_language_resolution.py::test_an_unrecognised_patient_language_is_not_labelled_the_patients_choice",
+  "fail_before": "pre-fix v2 d5a04d0 throwaway worktree (scratchpad/wt-tr-pre, removed), test copied in: python -m pytest <test> -o addopts=\"\" -p no:cacheprovider -q -> 4 failed, 8 passed",
+  "pass_after": "wt-fix-prov-tr (fix/ledger-translations-part): python -m pytest <test> -o addopts=\"\" -p no:cacheprovider -q -> 12 passed",
+  "note": "Only a recognised recorded language is the patient's choice; otherwise the house default with source=default."
+ },
+ {
+  "ids": [
+   "HX F§4.1",
+   "F§4.3",
+   "CB§8"
+  ],
+  "status": "OPEN-NEEDS-FIX",
+  "root": "server-string half: app/core/messages.py (15 engine-referenced MessageKeys had no uz-Cyrl; served by letter substitution at messages.py:1356-1363) -> FIXED. Missing-translation half: candidate_pipeline.py:1617-1620, 2132-2135, 3055-3058 + pipeline/registry_binding.py:142-146 stop the job (REGISTRY_BINDING_MISSING) when one offered exercise lacks its stored target translation. Short-string half: domain/language_detect.py:179 is_probably_english requires >=4 words",
+  "fix_commit": "f11d24d",
+  "test": "tests/unit/test_engine_server_strings_are_authored_in_four_languages.py",
+  "fail_before": "pre-fix v2 d5a04d0 throwaway worktree (scratchpad/wt-tr-pre, removed), test copied in: python -m pytest <test> -o addopts=\"\" -p no:cacheprovider -q -> 42 failed, 1 passed",
+  "pass_after": "wt-fix-prov-tr (fix/ledger-translations-part): python -m pytest <test> -o addopts=\"\" -p no:cacheprovider -q -> 43 passed",
+  "note": "Open parts live in pipeline files this stream may not edit: offer Call 2 only rows for which registry_display_name(row, target) is not None and disclose the excluded rows as a registry-gap finding instead of stopping. Short English strings in uz-Latn cannot be separated from Uzbek without vocabulary; Call 3 is the language check for them. Cross-language meaning is checked by the source-bound author/verifier localization, not by code."
+ },
+ {
+  "ids": [
+   "C2-3"
+  ],
+  "status": "OPEN-NEEDS-FIX",
+  "root": "app/features/plan_generation/application/pipeline/sources.py:403 (.split('-')[0] folds uz-cyrl to uz) + pipeline/registry_binding.py:61-75 (_REGISTRY_POOL_EMPTY_MESSAGES has no uz-Cyrl entry)",
+  "fix_commit": "d1eeb7b",
+  "test": "tests/unit/test_registry_pool_empty_message_speaks_the_plan_language.py::test_an_uzbek_cyrillic_doctor_reads_cyrillic",
+  "fail_before": "wt-fix-prov-tr (fix/ledger-translations-part): python -m pytest <test> -o addopts=\"\" -p no:cacheprovider -q with --runxfail -> 1 failed (Latin message for uz-cyrl); identical code at d5a04d0",
+  "pass_after": "strict xfail until the pipeline stream lands the fix (an XPASS then fails the suite)",
+  "note": "Pipeline files are not editable by this stream. Fix: key the table by PlanLanguage value and add uz-Cyrl: 'Ушбу ҳолатга мос келадиган машқ кутубхонада ҳозирча топилмади, шунинг учун машқлар қўшилмагунча режа тузиб бўлмайди.'"
+ },
+ {
+  "ids": [
+   "C7-8"
+  ],
+  "status": "ELIMINATED",
+  "root": "app/features/plan_generation/infrastructure/plan_writer.py:1857-1862 (_short_plan_text English template and English 'Rehabilitation' fallback)",
+  "fix_commit": "0b84c0f",
+  "test": "tests/unit/test_plan_text_speaks_the_plan_language.py",
+  "fail_before": "pre-fix v2 d5a04d0 throwaway worktree (scratchpad/wt-tr-pre, removed), test copied in: python -m pytest <test> -o addopts=\"\" -p no:cacheprovider -q -> 6 failed",
+  "pass_after": "wt-fix-prov-tr (fix/ledger-translations-part): python -m pytest <test> -o addopts=\"\" -p no:cacheprovider -q -> 6 passed; plan_writer-related set: the same single known order-dependent failure as d5a04d0 (test_the_approved_stop_rule_reaches_the_patient)",
+  "note": "plan_text still carries the diagnosis in plaintext (privacy row E5-1, another stream)."
+ },
+ {
+  "ids": [
+   "C7-7",
+   "ER-M1",
+   "L-14",
+   "L-31"
+  ],
+  "status": "OPEN-NEEDS-FIX",
+  "root": "app/features/plan_generation/application/disclosure_localization.py:39 absence_sentence wraps the Call-1 phrase (written in the plan language) in the English predicate 'is not stated in the case.'; candidate_pipeline.py:3118 does not pass the language, and llm_functions.py names the English phrase in the author contract",
+  "fix_commit": "1c9aa1d",
+  "test": "tests/unit/test_disclosure_fallback_speaks_the_plan_language.py::test_an_unverified_disclosure_is_delivered_without_english_server_words",
+  "fail_before": "wt-fix-prov-tr (fix/ledger-translations-part): python -m pytest <test> -o addopts=\"\" -p no:cacheprovider -q with --runxfail -> 1 failed: '<uz-Cyrl phrase> is not stated in the case.'; the live replay corpus staging-2026-10-04 carries the same on uz-Cyrl jobs",
+  "pass_after": "strict xfail until the pipeline stream lands the fix",
+  "note": "The fix spans forbidden files and changes Call 2 input (disclosure ids hash the source text), so the replay corpus must be re-recorded with it: pass target_language to required_disclosures / disclosures_for_delivery, author the predicate in four languages, update the author prompt contract."
+ },
+ {
+  "ids": [
+   "DC-4"
+  ],
+  "status": "ELIMINATED",
+  "root": "app/domain/exercise_frequency.py:50-51 (substring unit tokens), :54-65 (English numerals only), :93-100 (first number wins; week unit with no read number -> 1)",
+  "fix_commit": "eed4abc",
+  "test": "tests/unit/test_frequency_labels_are_read_or_left_unknown.py::test_a_label_is_read_correctly, ::test_a_label_that_cannot_be_read_is_unknown_not_guessed",
+  "fail_before": "pre-fix v2 d5a04d0 throwaway worktree (scratchpad/wt-tr-pre, removed), test copied in: python -m pytest <test> -o addopts=\"\" -p no:cacheprovider -q -> whole file 25 failed, 16 passed",
+  "pass_after": "wt-fix-prov-tr (fix/ledger-translations-part): python -m pytest <test> -o addopts=\"\" -p no:cacheprovider -q -> 42 passed; 420 cadence/schedule tests green",
+  "note": "A label still not readable is None (the scheduler default is disclosed as scheduler_daily_default by dose_applicability), never a guessed count."
+ },
+ {
+  "ids": [
+   "DC-3"
+  ],
+  "status": "ELIMINATED",
+  "root": "app/services/prescription_time.py:74-204 (English-only numerals; 'в сутки' unit missing; uz-Cyrl PRN 'заруратда' missing)",
+  "fix_commit": "eed4abc",
+  "test": "tests/unit/test_frequency_labels_are_read_or_left_unknown.py::test_a_daily_count_is_read_in_every_plan_language, ::test_uzbek_as_needed_wording_is_as_needed, ::test_ranges_and_conditions_stay_unconfigured",
+  "fail_before": "pre-fix v2 d5a04d0 throwaway worktree (scratchpad/wt-tr-pre, removed), test copied in: python -m pytest <test> -o addopts=\"\" -p no:cacheprovider -q (same file run as DC-4: daily-count and PRN params failed)",
+  "pass_after": "wt-fix-prov-tr (fix/ledger-translations-part): python -m pytest <test> -o addopts=\"\" -p no:cacheprovider -q -> passed",
+  "note": "Numerals 1-8 in four languages are one shared grammar table (exercise_frequency.NUMERALS), no clinical rule. Qualified forms ('после еды') stay unconfigured for the doctor (fail closed), as do ranges, conditions and 'bir necha'."
+ },
+ {
+  "ids": [
+   "RG-11",
+   "OM-66"
+  ],
+  "status": "OPEN-NEEDS-FIX",
+  "root": "registry content alembic/data/registry_exercise_text_v1143.json: 14 ru/uz-Cyrl locale texts in 8 rows hold prose-shaped Latin (eponyms Mirels/Novak/Miller, programme names Rock Steady Boxing / Parkinson Wellness Recovery, Wmax, journals NEJM/BMJ in patient text); shape-acronyms (BPPV, VOR, TMJ, COVID-19) in 76 uz-Cyrl and 46 ru names",
+  "fix_commit": "aece0fa",
+  "test": "tests/unit/test_registry_cyrillic_text_keeps_latin_only_as_names_or_codes.py",
+  "fail_before": "ratchet: a new prose-Latin locale text fails test_no_new_prose_latin_in_cyrillic_registry_text; a fixed row left in the baseline fails test_the_baseline_only_shrinks",
+  "pass_after": "wt-fix-prov-tr (fix/ledger-translations-part): python -m pytest <test> -o addopts=\"\" -p no:cacheprovider -q -> 2 passed",
+  "note": "Content, not code: the rewrite (eponym transliteration, Wmax wording, journal names that also sit in en/uz-Latn) needs a reviewed-translation registry migration like v1143; not authored by this stream."
+ }
+]

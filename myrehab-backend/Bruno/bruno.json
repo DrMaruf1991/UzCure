@@ -1,0 +1,14 @@
+{
+  "version": "1",
+  "name": "UzCure Mobile API",
+  "type": "collection",
+  "ignore": [
+    "node_modules",
+    ".git",
+    ".env"
+  ],
+  "presets": {
+    "requestType": "http",
+    "requestUrl": "{{baseUrl}}"
+  }
+}

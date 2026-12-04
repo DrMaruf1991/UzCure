@@ -1,0 +1,51 @@
+meta {
+  name: Send To Doctor
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/api/messages/my/send
+  body: json
+  auth: bearer
+}
+
+params:query {
+  ~doctor_id: 1
+}
+
+auth:bearer {
+  token: {{patientAccessToken}}
+}
+
+body:json {
+  {
+    "content": "<Content>",
+    "message_type": "text"
+  }
+}
+
+docs {
+  # Send To Doctor
+
+  `POST /api/messages/my/send`
+
+  Send a message from patient to the assigned doctor (REST fallback for WS).
+
+  | | |
+  |---|---|
+  | App | `patient` |
+  | Role required | `patient` |
+  | Auth | Bearer `{{patientAccessToken}}` |
+  | Route group | `patient_write` |
+  | Rollout | `shadow` - reviewed and mounted; the client may build against it. |
+
+  **Retry (no_automatic_retry).** Never retry automatically. A repeat has a consequence outside the database -- an alert fires, a lockout counter increments, somebody's phone rings.
+
+  **Background work.** Depends on `notification_delivery`. A 2xx means the request was accepted, not that the push was delivered.
+
+  ## Responses
+  - `200` Successful Response
+  - `422` Validation Error
+
+}

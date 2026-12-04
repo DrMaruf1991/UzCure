@@ -1,0 +1,77 @@
+# Core Framework
+fastapi==0.137.2
+uvicorn==0.25.0
+pydantic==2.10.0
+pydantic-settings==2.1.0
+# Clinical strict-output normalization and full server-side schema validation.
+jsonschema==4.26.0
+# Database
+sqlalchemy==2.0.23
+numpy==1.26.4
+psycopg2-binary==2.9.10
+alembic==1.13.0
+# Auth
+PyJWT[crypto]==2.15.0
+# passlib removed 2026-07: EOL/unmaintained, no current-Python support. It was a
+# thin wrapper over bcrypt; app/core/security.py now calls bcrypt directly and
+# the on-disk $2b$ hash format is unchanged, so existing stored hashes verify.
+bcrypt==4.0.1
+python-multipart==0.0.31
+# AI
+# PINNED EXACTLY (D-07). This was `anthropic>=0.87.0,<1.0.0`, and that range
+# silently changed behaviour between builds: `anthropic.OverloadedError` is ABSENT
+# in 0.98.1 and PRESENT in 0.117.0, and both satisfy the range. Two builds of the
+# same commit could therefore differ on the LLM error path. It also let local envs
+# diverge invisibly from CI — pip never upgrades an already-satisfying version, so
+# a stale 0.98.1 checkout reproduced a crash that production did not have.
+# 0.117.0 is the version the deployed image actually resolved (deploy run
+# 29823243105 build log) and is running in production today.
+anthropic==0.117.0
+openai==2.21.0
+google-genai==1.0.0
+# Exact o200k_base tokeniser for the pre-send context estimate. `count_tokens`
+# falls back to a character ratio when this is absent and says nothing, so the
+# deployed image measured tokens with the fallback while every budget constant
+# (candidate_budget's language output ratio, the stage ceilings) was calibrated with tiktoken.
+# Measured on the four golden cases: the fallback is within 2.5% on en/ru but
+# reads Uzbek Latin 25% SHORT and Uzbek Cyrillic 14% short -- it under-measures
+# exactly this product's primary language. `estimate_request` uses that number
+# to decide `fits`, so an Uzbek case could be sent believing it fit and be
+# rejected by the provider as a billed physical call. The vocabulary is baked
+# into the image via TIKTOKEN_CACHE_DIR; nothing is downloaded at request time.
+tiktoken==0.14.0
+# HTTP & Utils
+httpx==0.26.0
+# HTTP/2 transport for httpx. REQUIRED by APNS (v1096): Apple's push
+# endpoint is HTTP/2-only, and httpx raises ImportError without this.
+h2==4.4.1
+# Google service-account OAuth2 for FCM HTTP v1. Was previously only a
+# TRANSITIVE dep of google-genai: _send_fcm_v1 imports google.oauth2 and
+# degrades to PushOutcome(False, "fcm", "google_auth_missing") without it, so
+# push delivery silently depended on an unrelated package's dep tree.
+google-auth==2.57.0
+python-dotenv==1.2.2
+tenacity==8.2.3
+pyyaml==6.0.2
+reportlab==4.2.5
+PyMuPDF==1.24.14
+python-docx==1.2.0
+# PINNED EXACTLY (D-07). These were OPEN-ENDED (`>=`, no upper bound), so any
+# rebuild could pull a new major of an image-processing / OCR dependency with no
+# code change. Versions below are what the deployed image resolved (same build log).
+Pillow==12.3.0
+pytesseract==0.3.13
+cachetools==5.3.2
+email-validator==2.2.0
+# Upload safety (P1-004 pure-Python signatures, P1-005 ClamAV)
+clamd==1.0.2
+# Rate Limiting & Scheduling
+slowapi==0.1.9
+apscheduler==3.10.4
+redis==5.0.1
+gunicorn==23.0.0
+# Testing
+cryptography==50.0.0
+opentelemetry-api==1.43.0
+opentelemetry-sdk==1.43.0
+opentelemetry-instrumentation-fastapi==0.64b0  # explicit request instrumentation

@@ -1,0 +1,49 @@
+meta {
+  name: Get Labs Pending Review
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/patient-labs/pending-review
+  body: none
+  auth: bearer
+}
+
+params:query {
+  ~limit: 50
+}
+
+auth:bearer {
+  token: {{doctorAccessToken}}
+}
+
+docs {
+  # Get Labs Pending Review
+
+  `GET /api/patient-labs/pending-review`
+
+  Results held for this doctor's review, most abnormal first.
+
+  Declared before `/{patient_id}` — that route is an int path param, so
+  "pending-review" would 422 rather than 404 if the dynamic route matched
+  first, which is a confusing way to lose an endpoint.
+
+  Scoped by active assignment, so a doctor sees the queue for their own
+  caseload and nobody else's.
+
+  | | |
+  |---|---|
+  | App | `doctor` |
+  | Role required | `doctor` |
+  | Auth | Bearer `{{doctorAccessToken}}` |
+  | Route group | `doctor_read` |
+  | Rollout | `shadow` - reviewed and mounted; the client may build against it. |
+
+  **Retry (safe_client_retry).** Safe to retry on timeout or 5xx with exponential backoff. Nothing changes server-side.
+
+  ## Responses
+  - `200` Successful Response
+  - `422` Validation Error
+
+}

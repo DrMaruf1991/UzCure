@@ -1,0 +1,1082 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>gate suite</title>
+<link rel="icon" id="favicon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230F766E'/%3E%3Crect x='3' y='7' width='2' height='4' fill='%23fff'/%3E%3Crect x='6.5' y='5' width='2' height='6' fill='%23fff'/%3E%3Crect x='10' y='8' width='2' height='3' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+  :root{
+    color-scheme: light;
+
+    /* ── ink and ground ───────────────────────────────────────────────────
+       Every value below is checked against its background at 4.5:1. The old
+       --ink-3 was 3.10:1 and carried most of the page's secondary text: every
+       timestamp, rate, outcome word and stat label. It read as a grey haze. */
+    --ground:#F4F6F5; --surface:#FFFFFF; --sunk:#EDF1EF;
+    --ink:#131B1A; --ink-2:#4C5D5A; --ink-3:#5F706C;
+    --rule:#DCE3E0; --rule-2:#C6D0CC;
+    --accent:#0F766E; --accent-soft:#D6EDE9; --accent-ink:#0A5A54;
+    --ok:#1C7A4B; --fail:#B23A2C; --skip:#5C6874; --xfail:#7E5B06; --xpass:#6D28D9;
+    --alarm-bg:#A33325; --alarm-ink:#FFFFFF; --alarm-lead:#FFFFFF;
+    --track:#DFE6E3;
+
+    /* ── spacing: one scale, used everywhere ─────────────────────────────── */
+    --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:40px;
+
+    /* ── type: a real scale. --t-micro is for SECTION LABELS ONLY.
+       Four different things used to share the 10px-uppercase-letterspaced
+       treatment, which is how a page ends up with no hierarchy at all. ────── */
+    --t-display:clamp(2.125rem, 1.2rem + 3.4vw, 3rem);
+    --t-xl:1.125rem; --t-lg:.9375rem; --t-md:.875rem;
+    --t-sm:.8125rem; --t-xs:.75rem; --t-micro:.6875rem;
+
+    --r-sm:6px; --r-md:10px; --r-lg:14px;
+    --shadow:0 1px 2px rgba(19,27,26,.05), 0 8px 24px -12px rgba(19,27,26,.18);
+    --shadow-lift:0 1px 2px rgba(19,27,26,.06), 0 16px 40px -18px rgba(19,27,26,.28);
+    --ease:cubic-bezier(.4,0,.2,1); --fast:120ms; --base:180ms;
+
+    --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    --ui: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      color-scheme: dark;
+      --ground:#0D1211; --surface:#141C1B; --sunk:#101817;
+      --ink:#E4EBE9; --ink-2:#9DAFAB; --ink-3:#7D8F8B;
+      --rule:#233130; --rule-2:#2E403E;
+      --accent:#54CFC2; --accent-soft:#12302D; --accent-ink:#7BE0D4;
+      --ok:#48C98A; --fail:#FF8A78; --skip:#94A2B1; --xfail:#D6A62B; --xpass:#B49BF8;
+      --alarm-bg:#5C1B14; --alarm-ink:#FFE9E5; --alarm-lead:#FF8A78;
+      --track:#1E2A29;
+      --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 30px -14px rgba(0,0,0,.7);
+      --shadow-lift:0 1px 2px rgba(0,0,0,.5), 0 18px 44px -18px rgba(0,0,0,.85);
+    }
+  }
+  :root[data-theme="dark"]{
+    color-scheme: dark;
+    --ground:#0D1211; --surface:#141C1B; --sunk:#101817;
+    --ink:#E4EBE9; --ink-2:#9DAFAB; --ink-3:#7D8F8B;
+    --rule:#233130; --rule-2:#2E403E;
+    --accent:#54CFC2; --accent-soft:#12302D; --accent-ink:#7BE0D4;
+    --ok:#48C98A; --fail:#FF8A78; --skip:#94A2B1; --xfail:#D6A62B; --xpass:#B49BF8;
+    --alarm-bg:#5C1B14; --alarm-ink:#FFE9E5; --alarm-lead:#FF8A78;
+    --track:#1E2A29;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 30px -14px rgba(0,0,0,.7);
+    --shadow-lift:0 1px 2px rgba(0,0,0,.5), 0 18px 44px -18px rgba(0,0,0,.85);
+  }
+
+  *{box-sizing:border-box}
+  /* .why and .run-foot are flex, and a display rule outranks the UA's
+     [hidden]{display:none} -- an empty hero was drawing its failure divider. */
+  [hidden]{display:none !important}
+  html,body{margin:0}
+  body{
+    background:var(--ground); color:var(--ink);
+    font-family:var(--ui); font-size:var(--t-md); line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1080px; margin:0 auto; padding-inline:var(--s5)}
+  @media (max-width:520px){ .wrap{padding-inline:var(--s4)} }
+
+  .sr-only{
+    position:absolute; width:1px; height:1px; padding:0; margin:-1px;
+    overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0;
+  }
+  .skip{
+    position:absolute; left:var(--s3); top:-4rem; z-index:40;
+    background:var(--surface); color:var(--ink); border:1px solid var(--accent);
+    border-radius:var(--r-sm); padding:var(--s2) var(--s3); font-size:var(--t-sm);
+    transition:top var(--fast) var(--ease);
+  }
+  .skip:focus{top:var(--s3)}
+
+  /* ── header ─────────────────────────────────────────────────────────── */
+  header{
+    position:sticky; top:0; z-index:10;
+    background:color-mix(in srgb, var(--ground) 90%, transparent);
+    backdrop-filter:saturate(1.4) blur(10px);
+    border-bottom:1px solid var(--rule);
+    padding-block:var(--s3); margin-bottom:var(--s5);
+    padding-top:max(var(--s3), env(safe-area-inset-top, 0px));
+  }
+  .bar{display:flex; align-items:center; gap:var(--s4) var(--s5); flex-wrap:wrap}
+  h1{
+    margin:0; font-size:var(--t-lg); font-weight:650; letter-spacing:-.01em;
+    display:flex; align-items:center; gap:var(--s2); flex:none;
+  }
+  .beacon{width:9px; height:9px; border-radius:50%; background:var(--ink-3); flex:none}
+  .beacon.on{background:var(--accent); box-shadow:0 0 0 0 var(--accent); animation:pulse 2.4s ease-out infinite}
+  .beacon.held{background:var(--ink-3); box-shadow:0 0 0 3px var(--track)}
+  .beacon.lost{background:var(--fail); box-shadow:0 0 0 3px color-mix(in srgb, var(--fail) 22%, transparent)}
+  @keyframes pulse{to{box-shadow:0 0 0 7px transparent}}
+  @media (prefers-reduced-motion: reduce){ .beacon.on{animation:none; box-shadow:0 0 0 3px var(--accent-soft)} }
+
+  /* Global truth only. Anything scoped to ONE run lives on that run's card --
+     a header that mixed the two showed "0 FAILED" over a page of red rows. */
+  .pulse-line{
+    margin:0; font-size:var(--t-sm); color:var(--ink-2);
+    font-variant-numeric:tabular-nums; display:flex; align-items:center; gap:var(--s2);
+  }
+  .pulse-line b{color:var(--ink); font-weight:650}
+  .pulse-line .sep{color:var(--ink-3)}
+
+  .controls{display:flex; gap:var(--s2); align-items:center; margin-left:auto; flex-wrap:wrap}
+  button, .filter input{
+    font:inherit; font-size:var(--t-sm); color:var(--ink-2);
+    background:var(--surface); border:1px solid var(--rule-2); border-radius:var(--r-sm);
+    padding:var(--s2) var(--s3); cursor:pointer;
+    transition:color var(--fast) var(--ease), border-color var(--fast) var(--ease),
+               background var(--fast) var(--ease);
+  }
+  button:hover{color:var(--ink); border-color:var(--ink-3)}
+  button:active{background:var(--sunk)}
+  button[aria-pressed="true"]{background:var(--accent-soft); color:var(--accent-ink); border-color:var(--accent)}
+  /* WCAG 2.5.5: 28px pills were being tapped on phones. Width as well as
+     pointer type, so this does not depend on the pointer media query alone. */
+  @media (pointer:coarse), (max-width:560px){
+    .controls button, .filter input{min-height:44px; padding-inline:var(--s4)}
+    .filter .clear{min-height:44px; width:44px}
+  }
+
+  .filter{position:relative; display:flex; align-items:center}
+  .filter input{cursor:text; width:min(30ch, 42vw); padding-right:var(--s6)}
+  .filter input::placeholder{color:var(--ink-3)}
+  /* type=search keeps Escape-to-clear, but its native × would sit beside ours. */
+  .filter input::-webkit-search-cancel-button{-webkit-appearance:none; appearance:none}
+  .filter .clear{
+    position:absolute; right:var(--s1); border:0; background:none; padding:var(--s1) var(--s2);
+    color:var(--ink-3); font-size:var(--t-md); line-height:1; min-height:0;
+  }
+  .filter .clear:hover{color:var(--ink); background:none}
+  :is(button, input, summary, .tail, section, .runs):focus-visible{outline:2px solid var(--accent); outline-offset:2px; border-radius:var(--r-sm)}
+  section:focus{outline:none}
+
+  /* ── a run ──────────────────────────────────────────────────────────── */
+  .runs{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:var(--s2)}
+  .runs:focus{outline:none}
+  .run{
+    background:var(--surface); border:1px solid var(--rule); border-radius:var(--r-md);
+    overflow:hidden; transition:border-color var(--base) var(--ease), box-shadow var(--base) var(--ease);
+  }
+  .run.broken{border-left:3px solid var(--fail)}
+  .run.stopped{border-left:3px solid var(--xfail)}
+
+  /* The whole header row is the button: a real one, with a short accessible
+     name. The failure list and log below sit OUTSIDE it, so they stay
+     selectable -- copying a test path used to collapse the card. */
+  .run-toggle{
+    display:flex; align-items:center; gap:var(--s3); width:100%;
+    background:none; border:0; border-radius:0; padding:var(--s3) var(--s4);
+    text-align:left; color:inherit; font:inherit;
+  }
+  .run-toggle:hover{background:var(--sunk); color:inherit}
+  .run-toggle:active{background:var(--sunk)}
+  .run-name{
+    font-family:var(--mono); font-size:var(--t-md); font-weight:600;
+    letter-spacing:-.01em; color:var(--ink); overflow:hidden; text-overflow:ellipsis;
+    white-space:nowrap; min-width:0;
+  }
+  .run-dir{
+    font-family:var(--mono); font-size:var(--t-xs); color:var(--ink-2);
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis; flex:0 1 auto; min-width:0;
+  }
+  .run-when{
+    margin-left:auto; font-size:var(--t-sm); color:var(--ink-2);
+    font-variant-numeric:tabular-nums; flex:none; text-align:right;
+  }
+  .run.quiet .run-when{color:var(--xfail); font-weight:600}
+  .caret{
+    flex:none; width:8px; height:8px; border-right:1.5px solid var(--ink-3);
+    border-bottom:1.5px solid var(--ink-3); transform:rotate(-45deg);
+    transition:transform var(--base) var(--ease); margin-left:var(--s1);
+  }
+  .run-toggle[aria-expanded="true"] .caret{transform:rotate(45deg)}
+  @media (prefers-reduced-motion: reduce){ .caret{transition:none} }
+
+  /* Chips read as words, not as micro-caps. Fill carries the state, so it
+     survives being seen out of the corner of an eye. */
+  .chip{
+    font-size:var(--t-xs); font-weight:600; letter-spacing:0; flex:none;
+    padding:2px var(--s2); border-radius:999px; white-space:nowrap;
+    border:1px solid transparent;
+  }
+  .chip.running{background:var(--accent-soft); color:var(--accent-ink); border-color:var(--accent)}
+  .chip.collecting{background:var(--accent-soft); color:var(--accent-ink); border-color:var(--accent)}
+  .chip.done{background:color-mix(in srgb, var(--ok) 14%, transparent); color:var(--ok); border-color:color-mix(in srgb, var(--ok) 45%, transparent)}
+  .chip.broken{background:color-mix(in srgb, var(--fail) 14%, transparent); color:var(--fail); border-color:color-mix(in srgb, var(--fail) 45%, transparent)}
+  .chip.stopped{background:color-mix(in srgb, var(--xfail) 16%, transparent); color:var(--xfail); border-color:color-mix(in srgb, var(--xfail) 45%, transparent)}
+
+  .run-body{padding:0 var(--s4) var(--s3)}
+
+  /* ── the live run leads ─────────────────────────────────────────────────
+     It is the reason the page exists, so it is the one thing that is large.
+     Its counts live here, beside the name they belong to. */
+  .run.is-hero{border-color:var(--accent); box-shadow:var(--shadow-lift)}
+  .run.is-hero.broken{border-left-color:var(--fail)}
+  .run.is-hero .run-toggle{padding-bottom:var(--s2)}
+  .run.is-hero .run-name{font-size:var(--t-lg)}
+  /* The hero states its timing under the big number; repeating it in the header
+     row is the same fact twice. The toggle's aria-label still carries it. */
+  .run.is-hero .run-when{display:none}
+  .run.is-hero .caret{margin-left:auto}
+
+  .hero{
+    display:flex; align-items:flex-end; gap:var(--s5) var(--s6);
+    flex-wrap:wrap; padding:var(--s2) var(--s4) var(--s4);
+  }
+  .hero-metric{display:flex; flex-direction:column; gap:2px; min-width:0}
+  .hero-pct{
+    font-family:var(--mono); font-size:var(--t-display); font-weight:600;
+    line-height:1; letter-spacing:-.03em; font-variant-numeric:tabular-nums;
+    color:var(--ink);
+  }
+  .run.broken .hero-pct{color:var(--fail)}
+  .hero-pct .unit{font-size:.44em; color:var(--ink-2); margin-left:2px; font-weight:500}
+  .hero-when{font-size:var(--t-sm); color:var(--ink-2); font-variant-numeric:tabular-nums}
+  .run.quiet .hero-when{color:var(--xfail); font-weight:600}
+
+  .hero-stats{display:flex; gap:var(--s5); margin:0; flex-wrap:wrap}
+  .hero-stats > div{display:flex; flex-direction:column-reverse; gap:2px}
+  .hero-stats dt{
+    font-size:var(--t-xs); color:var(--ink-2); font-weight:500;
+  }
+  .hero-stats dd{
+    margin:0; font-family:var(--mono); font-size:var(--t-xl); font-weight:650;
+    font-variant-numeric:tabular-nums; line-height:1.1; color:var(--ink);
+  }
+  .hero-stats .v-ok dd{color:var(--ok)}
+  .hero-stats .v-fail dd{color:var(--fail)}
+  .hero-stats .v-zero dd{color:var(--ink-3); font-weight:600}
+
+  /* ── the dot stream itself, which is what pytest actually emits ─────── */
+  .ribbon{
+    position:relative; height:12px; border-radius:var(--r-sm); overflow:hidden;
+    background:var(--track); margin:0 var(--s4) var(--s3);
+  }
+  .run.is-hero .ribbon{height:30px; margin-bottom:var(--s4)}
+  .ribbon canvas{display:block; width:100%; height:100%}
+  /* Collecting has no marks yet. An empty grey bar is indistinguishable from a
+     run stalled at zero, which is the one state you must not confuse. */
+  .ribbon.is-collecting::after{
+    content:""; position:absolute; inset:0;
+    background:linear-gradient(90deg, transparent, var(--accent-soft), transparent);
+    background-size:40% 100%; background-repeat:no-repeat;
+    animation:sweep 1.6s linear infinite;
+  }
+  @keyframes sweep{from{background-position:-40% 0} to{background-position:140% 0}}
+  @media (prefers-reduced-motion: reduce){
+    .ribbon.is-collecting::after{
+      animation:none;
+      background:repeating-linear-gradient(135deg, var(--accent-soft) 0 6px, transparent 6px 12px);
+    }
+  }
+
+  .run-foot{display:flex; gap:var(--s4); align-items:baseline; flex-wrap:wrap; font-size:var(--t-sm)}
+  .tally{display:flex; gap:var(--s3); flex-wrap:wrap; font-family:var(--mono); font-variant-numeric:tabular-nums}
+  .tally i{font-style:normal; color:var(--ink-2)}
+  .tally b{font-weight:650}
+  .t-ok b{color:var(--ok)} .t-fail b{color:var(--fail)} .t-error b{color:var(--fail)}
+  .t-skip b{color:var(--skip)} .t-xfail b{color:var(--xfail)} .t-XPASS b{color:var(--xpass)}
+  .pace{margin-left:auto; color:var(--ink-2); font-family:var(--mono); font-variant-numeric:tabular-nums}
+
+  .why{
+    margin-top:var(--s3); padding-top:var(--s3); border-top:1px dashed var(--rule-2);
+    display:flex; flex-direction:column; gap:var(--s1);
+  }
+  .why-head{font-size:var(--t-sm); color:var(--fail); font-weight:650}
+  .why code{
+    font-family:var(--mono); font-size:var(--t-xs); color:var(--ink-2);
+    /* break-all chopped identifiers mid-word. <wbr> marks the real seams
+       (:: / _) and `anywhere` only breaks when a line genuinely cannot fit. */
+    overflow-wrap:anywhere; word-break:normal; line-height:1.55;
+  }
+  .why .more{
+    align-self:flex-start; margin-top:var(--s1); font-size:var(--t-xs);
+    padding:var(--s1) var(--s2); color:var(--ink-2);
+  }
+
+  .tail{
+    margin-top:var(--s3); background:var(--sunk); border:1px solid var(--rule);
+    border-radius:var(--r-sm); padding:var(--s2) var(--s3); max-height:340px; overflow:auto;
+  }
+  .tail pre{
+    margin:0; font-family:var(--mono); font-size:var(--t-xs); line-height:1.6;
+    white-space:pre; color:var(--ink-2);
+  }
+
+  /* ── secondary sections ─────────────────────────────────────────────── */
+  section{margin-top:var(--s6)}
+  h2{
+    font-size:var(--t-micro); letter-spacing:.09em; text-transform:uppercase;
+    color:var(--ink-2); font-weight:650; margin:0 0 var(--s3);
+  }
+  .grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(300px,1fr)); gap:var(--s2)}
+  .panel{background:var(--surface); border:1px solid var(--rule); border-radius:var(--r-md); padding:var(--s3) var(--s4)}
+  .row{
+    display:flex; gap:var(--s3); align-items:baseline; padding:var(--s2) 0;
+    font-family:var(--mono); font-size:var(--t-xs); font-variant-numeric:tabular-nums;
+  }
+  .row + .row{border-top:1px solid var(--rule)}
+  .row .k{color:var(--ink-2); flex:none}
+  /* Was truncated to a title tooltip, which touch devices cannot reach. */
+  .row .v{color:var(--ink-2); min-width:0; overflow-wrap:anywhere}
+  .empty{color:var(--ink-2); font-size:var(--t-sm); padding:var(--s1) 0}
+  .no-match{
+    background:var(--surface); border:1px dashed var(--rule-2); border-radius:var(--r-md);
+    padding:var(--s5); text-align:center; color:var(--ink-2); font-size:var(--t-sm);
+  }
+  .no-match b{color:var(--ink); font-weight:650}
+
+  /* ── how to read this ───────────────────────────────────────────────────
+     The legend is a glance; the prose is read once. The prose used to live
+     below every card -- 19,000 pixels from the person who needed it. */
+  .legend{
+    display:flex; align-items:center; gap:var(--s4); flex-wrap:wrap;
+    font-size:var(--t-xs); color:var(--ink-2); margin-bottom:var(--s4);
+  }
+  .key{display:inline-flex; align-items:center; gap:var(--s1)}
+  .key i{width:9px; height:9px; border-radius:2px; flex:none}
+  .about{margin-left:auto}
+  /* Once the legend wraps, an auto margin just strands this on its own line. */
+  @media (max-width:560px){ .about{margin-left:0} .about-body{right:var(--s4); left:var(--s4)} }
+  .about summary{
+    cursor:pointer; color:var(--ink-2); font-size:var(--t-xs);
+    padding:var(--s1) var(--s2); border-radius:var(--r-sm); list-style:none;
+  }
+  .about summary::-webkit-details-marker{display:none}
+  .about summary:hover{color:var(--ink)}
+  .about[open] summary{color:var(--ink)}
+  .about-body{
+    position:absolute; z-index:20; right:var(--s5); margin-top:var(--s2);
+    max-width:min(52ch, calc(100vw - var(--s6)));
+    background:var(--surface); border:1px solid var(--rule); border-radius:var(--r-md);
+    box-shadow:var(--shadow); padding:var(--s4); color:var(--ink-2);
+    font-size:var(--t-sm); line-height:1.6;
+  }
+  .about-body b{color:var(--ink); font-weight:650}
+  .about-body p{margin:0 0 var(--s3)} .about-body p:last-child{margin:0}
+
+  .alarm{
+    background:var(--alarm-bg); color:var(--alarm-ink); border-radius:var(--r-md);
+    padding:var(--s3) var(--s4); font-size:var(--t-sm); margin-bottom:var(--s4);
+    line-height:1.55;
+  }
+  .alarm b{font-weight:650; color:var(--alarm-lead)}
+  .alarm code{font-family:var(--mono); font-size:var(--t-xs)}
+  .alarm.calm{
+    background:var(--sunk); color:var(--ink-2); border:1px solid var(--rule-2);
+  }
+  .alarm.calm b{color:var(--ink)}
+  main{padding-bottom:var(--s6)}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#machine">Skip runs, go to processes and containers</a>
+
+<header>
+  <div class="wrap bar">
+    <h1><span class="beacon" id="beacon" role="img" aria-label="Watcher state unknown"></span><span id="project">gate suite</span></h1>
+    <p class="pulse-line" id="pulse">
+      <span><b id="s-running">–</b> running</span>
+      <span class="sep" aria-hidden="true">·</span>
+      <span id="s-clock-wrap">updated <b id="s-clock">–</b></span>
+    </p>
+    <div class="controls">
+      <div class="filter">
+        <label class="sr-only" for="q">Filter runs by name</label>
+        <input id="q" type="search" placeholder="filter by name…" autocomplete="off" spellcheck="false">
+        <button class="clear" id="q-clear" type="button" hidden aria-label="Clear the name filter">&times;</button>
+      </div>
+      <button id="bad" type="button" aria-pressed="false">failures only</button>
+      <button id="all" type="button" aria-pressed="false">history</button>
+      <button id="pause" type="button" aria-pressed="false">pause</button>
+      <button id="theme" type="button">theme</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- The one message that must interrupt. role=alert, so it is spoken. -->
+  <div id="offline" class="alarm" role="alert" hidden></div>
+  <!-- Transitions worth knowing about without watching: a run finished, a run
+       started failing. Polite, so it waits its turn and never interrupts. -->
+  <div id="announce" class="sr-only" role="status" aria-live="polite"></div>
+
+  <div class="legend">
+    <span class="key"><i style="background:var(--ok)"></i> passed</span>
+    <span class="key"><i style="background:var(--fail)"></i> failed</span>
+    <span class="key"><i style="background:var(--skip)"></i> skipped</span>
+    <span class="key"><i style="background:var(--xfail)"></i> xfail</span>
+    <span class="key"><i style="background:var(--xpass)"></i> XPASS</span>
+    <details class="about">
+      <summary>how to read this</summary>
+      <div class="about-body">
+        <p>Progress is read from the output file each run is already writing — nothing
+        here attaches to a process, so a watched run behaves exactly like an
+        unwatched one.</p>
+        <p>The ribbon is pytest's own dot stream, one mark per test, so a
+        <b>cluster</b> of failures means one bad module and a <b>scatter</b> means
+        shared state. Every ribbon carries that reading as text for screen readers.</p>
+        <p><b>XPASS</b> is violet rather than red on purpose: a strict xfail that
+        passed is a defect that closed, and it wants a re-grade, not a fix.</p>
+        <p>Elapsed time comes from the owning process, never the file's age — a
+        reused output file is older than the run writing to it.</p>
+      </div>
+    </details>
+  </div>
+
+  <ul class="runs" id="runs" tabindex="-1"></ul>
+
+  <section id="machine" tabindex="-1">
+    <div class="grid">
+      <div class="panel">
+        <h2>pytest processes</h2>
+        <div id="procs"><div class="empty">None running.</div></div>
+      </div>
+      <div class="panel">
+        <h2>containers</h2>
+        <div id="boxes"><div class="empty">No myrehab containers up.</div></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+const $ = (id) => document.getElementById(id);
+
+/* Everything this page renders comes from OUTSIDE the page: filenames on disk,
+   pytest failure messages, and `ps` command lines. A failure message is the one
+   that matters -- this repository's tests assert on API response bodies, so a
+   message carrying markup is ordinary, not contrived -- and script running on
+   this origin can call /api/tail and read every file the watcher watches.
+
+   The render below sets text through textContent wherever it can, which cannot
+   introduce markup at all. The few places that still build HTML go through
+   esc(), and breakable() escapes BEFORE inserting its <wbr>s. Nothing skips it. */
+const ESCAPES = {"&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"};
+const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ESCAPES[c]);
+/* Zero-width break opportunities at the seams of a test path. `break-all` used
+   to chop identifiers anywhere; <wbr> only ever breaks where a name already
+   joins, and only when the line cannot otherwise fit. */
+const breakable = (v) => esc(v).replace(/(::|\/|_)/g, "$1<wbr>");
+
+const COLORS = {ok:"--ok", fail:"--fail", error:"--fail", skip:"--skip", xfail:"--xfail", XPASS:"--xpass"};
+const CH = {".":"ok", "F":"fail", "E":"error", "s":"skip", "x":"xfail", "X":"XPASS"};
+const ORDER = ["ok","fail","error","skip","xfail","XPASS"];
+const FAILED = new Set(["fail","error"]);
+/* pytest's word for it, and the word a person uses for it, are not always the
+   same. One vocabulary, used by the legend, the hero, the tallies and the
+   spoken ribbon summary alike. */
+const SAYS = {ok:"passed", fail:"failed", error:"errors", skip:"skipped", xfail:"xfail", XPASS:"XPASS"};
+// "1 errors" is the only count here that reads wrong in the singular.
+const says = (k, n) => (k === "error" && n === 1) ? "error" : SAYS[k];
+
+/* View state lives in the URL, so a pasted link means the same thing wherever it
+   lands -- `all` already worked this way and the filters now match it. Theme is a
+   preference, not a view, so it stays in localStorage; pause is a momentary act
+   and stays nowhere. */
+const params = new URLSearchParams(location.search);
+let showAll = params.get("all") === "1";
+let badOnly = params.get("bad") === "1";
+let query = params.get("q") || "";
+
+let paused = false, open = new Set(), last = null, lost = false;
+const cards = new Map();   // id -> element, so polls update rather than rebuild
+const tails = new Map();   // id -> {text, live}; a finished file never changes
+const seenState = new Map(); // id -> "state:failcount", for announcements
+
+function hms(s){
+  s = Math.max(0, Math.round(s));
+  if (s < 60) return s + "s";
+  if (s < 3600) return Math.floor(s/60) + "m" + String(s%60).padStart(2,"0") + "s";
+  return Math.floor(s/3600) + "h" + String(Math.floor(s%3600/60)).padStart(2,"0") + "m";
+}
+const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+const num = (n) => (n || 0).toLocaleString();
+
+/* ── the ribbon ──────────────────────────────────────────────────────────
+   One mark per test, in the order pytest emitted them. Failures are drawn last
+   and full height so a single one in ten thousand is still visible. */
+function drawRibbon(canvas, stream, percent){
+  const ratio = window.devicePixelRatio || 1;
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  if (!w || !h) return;
+  canvas.width = w * ratio; canvas.height = h * ratio;
+  const g = canvas.getContext("2d");
+  g.setTransform(ratio, 0, 0, ratio, 0, 0);
+  // Left transparent, so the unpainted remainder is the .ribbon element's own
+  // background. Painting the track into the canvas as well meant the canvas
+  // held a resolved colour, which went stale the moment the theme changed.
+  g.clearRect(0, 0, w, h);
+  if (!stream.length) return;
+
+  // Columns span the WHOLE run -- estimated from percent while it is still
+  // going -- so the painted part ends exactly where progress is. Column width
+  // is a float: clamping it to a whole pixel painted a 9-test run as nine
+  // pixels of a thousand-pixel track, and left rounding gaps in a 10,000-test
+  // one that read as missing results.
+  //
+  // The server now downsamples the stream to at most 1200 marks. That is more
+  // columns than this canvas can ever have, and the ratios below are all
+  // proportional, so the picture is identical and the payload is a tenth.
+  const span = percent > 0
+    ? Math.max(stream.length, Math.round(stream.length / (percent / 100)))
+    : stream.length;
+  if (!span) return;
+  const cols = Math.max(1, Math.min(Math.floor(w), span));
+  const colW = w / cols;
+  const per = span / cols;
+  const bad = [];
+
+  for (let c = 0; c < cols; c++){
+    const from = Math.floor(c * per);
+    const to = Math.max(from + 1, Math.floor((c + 1) * per));
+    if (from >= stream.length) break;
+    let seen = null, worst = -1;
+    for (let i = from; i < Math.min(to, stream.length); i++){
+      const kind = CH[stream[i]] || "ok";
+      const rank = FAILED.has(kind) ? 3 : kind === "XPASS" ? 2 : kind === "ok" ? 0 : 1;
+      if (rank >= worst){ worst = rank; seen = kind; }
+    }
+    if (seen === null) continue;
+    const x = c * colW;
+    // One failure in ten thousand has to survive downsampling, so it is drawn
+    // last, full height, and never thinner than two pixels.
+    if (worst >= 2){ bad.push([x, seen]); continue; }
+    g.fillStyle = css(COLORS[seen] || "--ok");
+    const bh = seen === "ok" ? h * 0.62 : h * 0.4;
+    g.fillRect(x, (h - bh) / 2, colW + 0.6, bh);
+  }
+  for (const [x, kind] of bad){
+    g.fillStyle = css(COLORS[kind]);
+    g.fillRect(x, 0, Math.max(colW, 2), h);
+  }
+}
+
+/* The ribbon's real payload is its SHAPE -- cluster means one bad module,
+   scatter means shared state -- and that was carried in colour and position
+   alone, which is to say it did not reach anyone using a screen reader. */
+function ribbonLabel(r){
+  if (r.collecting) return `${r.name}: collecting tests, nothing reported yet.`;
+  if (!r.stream.length) return `${r.name}: no results yet.`;
+  const counted = ORDER.filter(k => r.counts[k]).map(k => `${num(r.counts[k])} ${says(k, r.counts[k])}`).join(", ");
+  const at = [];
+  for (let i = 0; i < r.stream.length; i++) if (FAILED.has(CH[r.stream[i]])) at.push(i);
+  const pct = (i) => Math.round(i / r.stream.length * 100);
+  let shape = "";
+  if (at.length === 1){
+    shape = `. The failure is about ${pct(at[0])}% of the way in`;
+  } else if (at.length > 1){
+    const first = pct(at[0]), lastAt = pct(at[at.length - 1]);
+    shape = (lastAt - first) < 12
+      ? `. Failures are clustered around ${first}% — likely one bad module`
+      : `. Failures are scattered from ${first}% to ${lastAt}% — likely shared state`;
+  }
+  return `${r.name}, ${r.percent}% complete: ${counted}${shape}.`;
+}
+
+/* ── wording ─────────────────────────────────────────────────────────── */
+function whenText(r){
+  if (r.collecting){
+    // No percentage to extrapolate from, so no ETA is offered here either.
+    return r.elapsed ? `${hms(r.elapsed)} in · collecting` : "collecting";
+  }
+  if (!r.live) return `${hms(r.quiet)} ago`;
+  if (r.quiet_warning) return `no output for ${hms(r.quiet_seconds)}`;
+  // elapsed is null when no process owns the file, because then nothing knows
+  // when the run began. Reporting the last write is true; inventing a start
+  // time from the file's birthday was not.
+  const age = r.elapsed ? `${hms(r.elapsed)} in` : `wrote ${hms(r.quiet)} ago`;
+  return r.eta ? `${age} · ~${hms(r.eta)} left` : age;
+}
+
+function chipFor(r, broken){
+  if (r.state === "collecting") return {cls:"collecting", text:"collecting"};
+  if (r.state === "running")    return {cls:"running", text: broken ? `running, ${num((r.counts.fail||0) + (r.counts.error||0))} failing` : "running"};
+  if (r.state === "stopped")    return {cls:"stopped", text:`stopped at ${r.percent}%`};
+  return broken ? {cls:"broken", text:"done, with failures"} : {cls:"done", text:"done"};
+}
+
+function tallyHTML(counts){
+  return ORDER.filter(k => counts[k]).map(k =>
+    `<span class="t-${k}"><b>${num(counts[k])}</b> <i>${esc(says(k, counts[k]))}</i></span>`).join("");
+}
+
+/* ── one card ────────────────────────────────────────────────────────────
+   Built once, then updated in place. The old render emptied the list and
+   rebuilt all 82 cards every two seconds, which threw keyboard focus back to
+   <body> on a two-second cycle and made the page unusable without a mouse. */
+function buildCard(r, hero){
+  const li = document.createElement("li");
+  li.className = "run";
+  li.dataset.id = r.id;
+  const tailId = `tail-${r.id}`;
+
+  li.innerHTML = `
+    <button class="run-toggle" type="button" aria-expanded="false" aria-controls="${esc(tailId)}">
+      <span class="run-name"></span>
+      <span class="run-dir" hidden></span>
+      <span class="chip"></span>
+      <span class="run-when"></span>
+      <span class="caret" aria-hidden="true"></span>
+    </button>
+    ${hero ? `<div class="hero">
+      <div class="hero-metric">
+        <span class="hero-pct"><span class="hero-n"></span><span class="unit">%</span></span>
+        <span class="hero-when"></span>
+      </div>
+      <dl class="hero-stats"></dl>
+    </div>` : ""}
+    <div class="ribbon"><canvas role="img"></canvas></div>
+    <div class="run-body">
+      <div class="run-foot"${hero ? ' hidden' : ''}>
+        <div class="tally"></div>
+        <div class="pace"></div>
+      </div>
+      <div class="why" hidden></div>
+      <div class="tail" id="${esc(tailId)}" role="group" tabindex="0" hidden><pre></pre></div>
+    </div>`;
+
+  li._r = {
+    toggle: li.querySelector(".run-toggle"),
+    name:   li.querySelector(".run-name"),
+    dir:    li.querySelector(".run-dir"),
+    chip:   li.querySelector(".chip"),
+    when:   li.querySelector(".run-when"),
+    ribbon: li.querySelector(".ribbon"),
+    canvas: li.querySelector("canvas"),
+    foot:   li.querySelector(".run-foot"),
+    tally:  li.querySelector(".tally"),
+    pace:   li.querySelector(".pace"),
+    why:    li.querySelector(".why"),
+    tail:   li.querySelector(".tail"),
+    pre:    li.querySelector(".tail pre"),
+    heroN:  li.querySelector(".hero-n"),
+    heroWhen: li.querySelector(".hero-when"),
+    heroStats: li.querySelector(".hero-stats"),
+    hero,
+  };
+  return li;
+}
+
+function updateCard(li, r, ambiguous){
+  const q = li._r;
+  const failed = (r.counts.fail || 0) + (r.counts.error || 0);
+  const broken = failed > 0;
+
+  li.className = "run" + (q.hero ? " is-hero" : "")
+    + (broken ? " broken" : "")
+    + (r.state === "stopped" && !broken ? " stopped" : "")
+    + (r.quiet_warning ? " quiet" : "");
+
+  setText(q.name, r.name);
+  // dir was in the payload but never drawn, so two runs called suite_final.txt
+  // in different scratchpads were the same row twice. Shown only when the name
+  // alone is genuinely ambiguous -- on 82 cards that share two directories it
+  // would be noise on every one of them.
+  q.dir.hidden = !ambiguous;
+  if (ambiguous) setText(q.dir, "…/" + r.dir.split("/").filter(Boolean).slice(-2).join("/"));
+  q.toggle.title = `${r.name}\n${r.dir}`;
+
+  const chip = chipFor(r, broken);
+  q.chip.className = "chip " + chip.cls;
+  setText(q.chip, chip.text);
+  setText(q.when, whenText(r));
+
+  // A concise accessible name. It used to be the whole card flattened into one
+  // unbroken sentence, failure paths and all.
+  q.toggle.setAttribute("aria-label",
+    `${r.name}${ambiguous ? ` in ${r.dir}` : ""}, ${chip.text}, ${whenText(r)}. Show log.`);
+
+  const label = ribbonLabel(r);
+  if (q.canvas.getAttribute("aria-label") !== label) q.canvas.setAttribute("aria-label", label);
+  q.ribbon.classList.toggle("is-collecting", !!r.collecting);
+
+  // Repaint only when the picture would actually differ.
+  const sig = `${r.stream.length}:${r.percent}:${q.ribbon.clientWidth}`;
+  if (q.sig !== sig){ q.sig = sig; drawRibbon(q.canvas, r.stream, r.percent); }
+
+  if (q.hero){
+    setText(q.heroN, r.live ? String(r.percent) : "✓");
+    q.heroN.parentElement.querySelector(".unit").hidden = !r.live;
+    setText(q.heroWhen, [whenText(r), r.rate ? `${r.rate.toFixed(1)} tests/s` : ""]
+      .filter(Boolean).join(" · "));
+    // A <dl> so each number is actually bound to its word. Five loose <div>s in
+    // a row read as "1", "running", "0", "passed" with nothing joining them.
+    const stats = ORDER.filter(k => r.counts[k] || k === "ok" || k === "fail")
+      .map(k => ({k, n: r.counts[k] || 0}));
+    const html = stats.map(({k, n}) =>
+      `<div class="${k === "ok" ? "v-ok" : FAILED.has(k) ? "v-fail" : ""}${n === 0 ? " v-zero" : ""}">
+         <dd>${num(n)}</dd><dt>${esc(says(k, n))}</dt>
+       </div>`).join("");
+    if (q.statsHTML !== html){ q.statsHTML = html; q.heroStats.innerHTML = html; }
+  } else {
+    const t = tallyHTML(r.counts);
+    if (q.tallyHTML !== t){ q.tallyHTML = t; q.tally.innerHTML = t; }
+    // Only a live, owned run has a duration we can divide by; see the server.
+    setText(q.pace, r.rate ? `${r.rate.toFixed(1)} tests/s` : "");
+  }
+
+  // Failures: all of them, with the tail of the list folded away rather than
+  // discarded. "first 6" with no way to reach the seventh is a dead end.
+  const shown = r.failures.length;
+  const fSig = `${r.failure_count}:${shown}:${r.failures.map(f => f.test).join("|")}`;
+  if (q.fSig !== fSig){
+    q.fSig = fSig;
+    q.why.hidden = shown === 0;
+    if (shown){
+      const extra = shown - 6;
+      q.why.innerHTML =
+        `<div class="why-head">${num(r.failure_count)} failing${
+           r.failure_count > shown ? ` · first ${shown} shown` : ""}</div>` +
+        r.failures.map((f, i) =>
+          `<code${i >= 6 ? ' hidden data-extra="1"' : ""}>${breakable(f.test)}${
+            f.why ? " — " + esc(f.why) : ""}</code>`).join("") +
+        (extra > 0 ? `<button class="more" type="button" aria-expanded="false">show ${extra} more</button>` : "");
+    }
+  }
+  return li;
+}
+
+function setText(el, text){ if (el && el.textContent !== text) el.textContent = text; }
+
+/* ── render ─────────────────────────────────────────────────────────────── */
+function visibleRuns(data){
+  const q = query.trim().toLowerCase();
+  return data.runs.filter(r => {
+    if (badOnly && !((r.counts.fail || 0) + (r.counts.error || 0))) return false;
+    if (q && !r.name.toLowerCase().includes(q) && !r.dir.toLowerCase().includes(q)) return false;
+    return true;
+  });
+}
+
+function render(data){
+  setText($("project"), data.project);
+  setText($("s-running"), String(data.running));
+  setText($("s-clock"), new Date(data.generated_at * 1000).toLocaleTimeString([], {hour12: false}));
+  setBeacon(data.running ? "on" : "idle");
+
+  const runs = visibleRuns(data);
+  const heroId = (runs.find(r => r.live) || runs[0] || {}).id;
+  const host = $("runs");
+  const wanted = new Set(runs.map(r => r.id));
+  // Names that appear more than once on screen have to carry their directory.
+  const seen = new Set(), dupes = new Set();
+  for (const r of runs) (seen.has(r.name) ? dupes : seen).add(r.name);
+
+  for (const [id, el] of cards){
+    if (wanted.has(id)) continue;
+    // Never strand focus on a node about to leave the document.
+    if (el.contains(document.activeElement)) host.focus();
+    el.remove(); cards.delete(id);
+  }
+
+  let prev = null;
+  for (const r of runs){
+    const hero = r.id === heroId;
+    let el = cards.get(r.id);
+    if (!el || el._r.hero !== hero){
+      const wasOpen = el && open.has(r.id);
+      el?.remove();
+      el = buildCard(r, hero);
+      cards.set(r.id, el);
+      if (wasOpen) el._r.tail.hidden = false, el._r.toggle.setAttribute("aria-expanded", "true");
+    }
+    updateCard(el, r, dupes.has(r.name));
+    // Order can change (live first, then recency) without rebuilding anything.
+    const at = prev ? prev.nextElementSibling : host.firstElementChild;
+    if (at !== el) host.insertBefore(el, at);
+    prev = el;
+    if (open.has(r.id)) loadTail(el, r);
+  }
+
+  renderEmpty(data, runs);
+  announce(runs, data);
+  updateChrome(data, runs, heroId);
+
+  const procs = $("procs");
+  const pHTML = data.processes.length
+    ? data.processes.map(p =>
+        `<div class="row"><span class="k">${esc(p.pid)}</span><span class="k">${esc(p.etime)}</span>
+         <span class="v">${breakable(p.command)}</span></div>`).join("")
+    : `<div class="empty">None running.</div>`;
+  if (procs.dataset.sig !== pHTML){ procs.dataset.sig = pHTML; procs.innerHTML = pHTML; }
+
+  const boxes = $("boxes");
+  const bHTML = data.containers.length
+    ? data.containers.map(c => `<div class="row"><span class="v">${esc(c)}</span></div>`).join("")
+    : `<div class="empty">No myrehab containers up.</div>`;
+  if (boxes.dataset.sig !== bHTML){ boxes.dataset.sig = bHTML; boxes.innerHTML = bHTML; }
+}
+
+let emptyEl = null;
+function renderEmpty(data, runs){
+  const host = $("runs");
+  emptyEl?.remove(); emptyEl = null;
+  let html = "";
+  if (!data.runs.length){
+    html = `<div class="no-match"><b>No test output yet.</b><br>Start a run and it appears here.</div>`;
+  } else if (!runs.length){
+    html = `<div class="no-match"><b>Nothing matches.</b><br>
+      ${data.runs.length} runs are hidden by the filter.
+      <button class="more" type="button" id="reset">clear filters</button></div>`;
+  } else if (data.hidden > 0 && !showAll){
+    html = `<div class="empty">${num(data.hidden)} older runs hidden — press history to see them.</div>`;
+  }
+  if (!html) return;
+  emptyEl = document.createElement("li");
+  emptyEl.innerHTML = html;
+  host.appendChild(emptyEl);
+}
+
+/* Meaningful transitions only. A page that mutates thirty times a minute must
+   not narrate all of it, and must not stay silent about the two things you
+   would have wanted to be told. */
+function announce(runs, data){
+  const lines = [];
+  const visible = new Set(runs.map(r => r.id));
+  // State is tracked for EVERY run, not just the visible ones -- a run hidden
+  // behind a filter otherwise keeps its old state and narrates transitions that
+  // are already history the moment the filter clears. Only visible runs speak.
+  for (const r of data.runs){
+    const failed = (r.counts.fail || 0) + (r.counts.error || 0);
+    const key = `${r.state}:${failed}`;
+    const was = seenState.get(r.id);
+    seenState.set(r.id, key);
+    if (was === undefined || was === key || !visible.has(r.id)) continue;
+    const [wasState, wasFailed] = was.split(":");
+    if (wasState !== r.state && !r.live){
+      lines.push(`${r.name} ${r.state === "stopped" ? `stopped at ${r.percent} percent` : "finished"}` +
+                 (failed ? `, ${failed} failing` : `, ${num(r.counts.ok)} passed`));
+    } else if (failed > Number(wasFailed)){
+      lines.push(`${r.name}: ${failed} failing`);
+    }
+  }
+  const known = new Set(data.runs.map(r => r.id));
+  for (const id of [...seenState.keys()]) if (!known.has(id)) seenState.delete(id);
+  if (lines.length) $("announce").textContent = lines.slice(0, 3).join(". ");
+}
+
+/* A monitor you leave in a background tab has to say something from the tab
+   strip, or you have to keep switching to it -- which is the thing it was
+   supposed to save you. */
+const FAV = (fill) => "data:image/svg+xml," + encodeURIComponent(
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><rect width="16" height="16" rx="3" fill="${fill}"/>` +
+  `<rect x="3" y="7" width="2" height="4" fill="#fff"/><rect x="6.5" y="5" width="2" height="6" fill="#fff"/>` +
+  `<rect x="10" y="8" width="2" height="3" fill="#fff"/></svg>`);
+
+function updateChrome(data, runs, heroId){
+  const hero = runs.find(r => r.id === heroId);
+  const failed = hero ? (hero.counts.fail || 0) + (hero.counts.error || 0) : 0;
+  let title, fill;
+  if (lost){
+    title = `⚠ watcher lost · ${data.project}`; fill = "#C8483A";
+  } else if (paused){
+    title = `paused · ${data.project}`; fill = "#64748B";
+  } else if (hero && hero.live){
+    const head = hero.collecting ? "collecting" : `${hero.percent}%`;
+    title = `${failed ? `✗${failed} ` : ""}${head} · ${hero.name.replace(/\.(txt|output|log)$/, "")}`;
+    fill = failed ? "#C8483A" : "#0F766E";
+  } else if (failed){
+    title = `✗ ${failed} failing · ${data.project}`; fill = "#C8483A";
+  } else {
+    title = data.project; fill = "#64748B";
+  }
+  if (document.title !== title) document.title = title;
+  const href = FAV(fill);
+  if ($("favicon").getAttribute("href") !== href) $("favicon").setAttribute("href", href);
+}
+
+const BEACON_SAYS = {
+  on:"Watcher live, polling every 2 seconds",
+  idle:"Watcher connected, nothing running",
+  held:"Polling paused — figures are frozen",
+  lost:"Watcher lost — nothing is polling",
+};
+function setBeacon(state){
+  const b = $("beacon");
+  const cls = "beacon" + (state === "idle" ? "" : " " + state);
+  if (b.className !== cls) b.className = cls;
+  b.setAttribute("aria-label", BEACON_SAYS[state]);
+}
+
+/* ── the log tail ────────────────────────────────────────────────────────
+   Two rules, both learned the hard way: a finished file is fetched once,
+   because it cannot change; and the view only follows the bottom if it was
+   already at the bottom. It used to be torn down, refetched and slammed back
+   to the end every two seconds, so scrolling up to read the traceback you
+   opened the card for was impossible. */
+async function loadTail(el, r){
+  const box = el._r.tail, pre = el._r.pre;
+  box.hidden = false;
+  box.setAttribute("aria-label", `Log tail for ${r.name}`);
+
+  // Cached from a run that had already finished: it cannot have changed since.
+  // A run that has JUST finished falls through for one last read, then freezes.
+  const cached = tails.get(r.id);
+  if (cached && !cached.live){ paintTail(box, pre, cached.text); return; }
+
+  try {
+    const res = await fetch(`/api/tail?id=${encodeURIComponent(r.id)}`);
+    const data = await res.json();
+    const text = (data.lines || ["(empty)"]).join("\n");
+    tails.set(r.id, {text, live: r.live});
+    paintTail(box, pre, text);
+  } catch {
+    if (!cached) pre.textContent = "Could not read the file. The watcher may have stopped.";
+  }
+}
+function paintTail(box, pre, text){
+  if (pre.textContent === text) return;
+  const follow = box.scrollHeight - box.scrollTop - box.clientHeight < 40;
+  pre.textContent = text;
+  if (follow) box.scrollTop = box.scrollHeight;
+}
+
+/* ── interaction ─────────────────────────────────────────────────────── */
+document.addEventListener("click", (e) => {
+  const more = e.target.closest(".why .more");
+  if (more){
+    const on = more.getAttribute("aria-expanded") === "true";
+    more.closest(".why").querySelectorAll("code[data-extra]").forEach(c => c.hidden = on);
+    more.setAttribute("aria-expanded", String(!on));
+    more.textContent = on ? more.textContent.replace("hide", "show") : more.textContent.replace("show", "hide");
+    return;
+  }
+  if (e.target.id === "reset"){ setFilters({q:"", bad:false}); return; }
+
+  const li = e.target.closest(".run");
+  if (!li) return;
+  // The log is scrollable and selectable; clicking inside it is not a toggle.
+  if (e.target.closest(".tail")) return;
+  // Copying a failing test path used to collapse the card out from under the
+  // selection. A click that ends a drag-select is not a click on the card.
+  if (String(window.getSelection() || "").length) return;
+
+  const id = li.dataset.id;
+  const wasOpen = open.has(id);
+  if (wasOpen){ open.delete(id); li._r.tail.hidden = true; }
+  else { open.add(id); const r = (last?.runs || []).find(x => x.id === id); if (r) loadTail(li, r); }
+  li._r.toggle.setAttribute("aria-expanded", String(!wasOpen));
+});
+
+function setFilters({q, bad, all}){
+  if (q !== undefined) query = q;
+  if (bad !== undefined) badOnly = bad;
+  if (all !== undefined) showAll = all;
+  // Sync the controls FROM the state every time, not only when that key was
+  // passed: the first call comes from the URL with no keys at all, and the
+  // buttons were left unpressed and the box empty beside an active filter.
+  if ($("q").value !== query) $("q").value = query;
+  $("bad").setAttribute("aria-pressed", String(badOnly));
+  $("all").setAttribute("aria-pressed", String(showAll));
+  $("q-clear").hidden = !query;
+  const url = new URL(location.href);
+  for (const [k, v] of [["all", showAll], ["bad", badOnly]]) v ? url.searchParams.set(k, "1") : url.searchParams.delete(k);
+  query ? url.searchParams.set("q", query) : url.searchParams.delete("q");
+  history.replaceState(null, "", url);
+  if (last) render(last);
+  if (all !== undefined) poll();
+}
+
+let filterTimer;
+$("q").addEventListener("input", (e) => {
+  clearTimeout(filterTimer);
+  const v = e.target.value;
+  filterTimer = setTimeout(() => setFilters({q: v}), 120);
+});
+$("q-clear").onclick = () => { setFilters({q: ""}); $("q").focus(); };
+$("bad").onclick = () => setFilters({bad: !badOnly});
+$("all").onclick = () => setFilters({all: !showAll});
+
+$("pause").onclick = (e) => {
+  paused = !paused;
+  e.currentTarget.setAttribute("aria-pressed", String(paused));
+  e.currentTarget.textContent = paused ? "resume" : "pause";
+  // A pulsing dot over frozen numbers asserts the one thing that is not true.
+  setBeacon(paused ? "held" : (last?.running ? "on" : "idle"));
+  showBanner(paused
+    ? {calm: true, lead: "Paused.", rest: ` Showing the state as of ${$("s-clock").textContent}. Nothing is being polled.`}
+    : null);
+  if (last) updateChrome(last, visibleRuns(last), (visibleRuns(last).find(r => r.live) || visibleRuns(last)[0] || {}).id);
+  if (!paused) poll();
+};
+
+const THEMES = ["system", "light", "dark"];
+function applyTheme(next){
+  if (next === "system") document.documentElement.removeAttribute("data-theme");
+  else document.documentElement.setAttribute("data-theme", next);
+  // The label used to read "theme" in all three states, so the only way to find
+  // out where you were was to press it and watch.
+  $("theme").textContent = next === "system" ? "theme: auto" : `theme: ${next}`;
+  try { localStorage.setItem("gate-theme", next); } catch {}
+  // Ribbons are painted with resolved token values, so they must be repainted.
+  for (const el of cards.values()) el._r.sig = null;
+  if (last) render(last);
+}
+$("theme").onclick = () => {
+  const now = localStorage.getItem("gate-theme") || "system";
+  applyTheme(THEMES[(THEMES.indexOf(now) + 1) % THEMES.length]);
+};
+
+function showBanner(msg){
+  const el = $("offline");
+  if (!msg){ el.hidden = true; el.className = "alarm"; return; }
+  el.className = "alarm" + (msg.calm ? " calm" : "");
+  el.innerHTML = `<b>${esc(msg.lead)}</b>${esc(msg.rest)}`;
+  el.hidden = false;
+}
+
+/* ── polling ─────────────────────────────────────────────────────────── */
+async function poll(){
+  try {
+    const r = await fetch(`/api/state?all=${showAll ? 1 : 0}`);
+    if (!r.ok) throw new Error(r.status);
+    last = await r.json();
+    if (lost){ lost = false; showBanner(paused ? {calm:true, lead:"Paused.", rest:" Nothing is being polled."} : null); }
+    render(last);
+  } catch {
+    lost = true;
+    setBeacon("lost");
+    showBanner({lead: "Lost the watcher.", rest:
+      " Nothing is polling — the figures below are frozen at the last good read." +
+      " Restart with: python3 ops/watch_runs.py --serve"});
+    if (last) updateChrome(last, visibleRuns(last), null);
+  }
+}
+
+// Only ribbons depend on width, and a window drag fires this continuously --
+// it used to rebuild and repaint all 82 canvases on every pixel.
+let resizeFrame;
+window.addEventListener("resize", () => {
+  cancelAnimationFrame(resizeFrame);
+  resizeFrame = requestAnimationFrame(() => {
+    if (!last) return;
+    const vis = visibleRuns(last);
+    const seen = new Set(), dupes = new Set();
+    for (const r of vis) (seen.has(r.name) ? dupes : seen).add(r.name);
+    for (const r of vis){
+      const el = cards.get(r.id);
+      if (el){ el._r.sig = null; updateCard(el, r, dupes.has(r.name)); }
+    }
+  });
+});
+
+// On "auto" the theme can change with no click to hang a repaint on -- the OS
+// flips at sunset and the bars keep yesterday's resolved colours.
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
+  for (const el of cards.values()) el._r.sig = null;
+  if (last) render(last);
+});
+
+try { applyTheme(localStorage.getItem("gate-theme") || "system"); } catch { applyTheme("system"); }
+setFilters({});
+poll();
+setInterval(() => { if (!paused && !document.hidden) poll(); }, 2000);
+</script>
+</body>
+</html>

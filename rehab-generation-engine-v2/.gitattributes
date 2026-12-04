@@ -1,0 +1,37 @@
+﻿* text=auto
+*.py text eol=lf
+*.sh text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.ps1 text eol=crlf
+*.png binary
+*.jpg binary
+*.ico binary
+*.zip binary
+# These hashes are pinned over CRLF bytes (check_canonical_registry_integrity.py, migration v1139).
+data/registry-import/exercise_registry_v5_2461.csv text eol=crlf
+data/registry-import/exercise_video_manifest.csv text eol=crlf
+data/registry-import/exercise_registry_retired.csv text eol=crlf
+alembic/data/registry_instructions_v1139.json text eol=crlf
+alembic/data/registry_instructions_v1140.json text eol=lf
+alembic/data/registry_instructions_v1141.json text eol=lf
+alembic/data/registry_instruction_repairs_v1142.json text eol=lf
+alembic/data/registry_exercise_text_v1143.json text eol=lf
+alembic/data/registry_exercise_text_v1226_metric.json text eol=lf
+alembic/data/registry_exercise_text_v1227_metric.json text eol=lf
+alembic/data/registry_text_v1142.json text eol=lf
+alembic/data/registry_instructions_v1140.md text eol=lf
+alembic/data/registry_exercise_text_v1156_rg11.json text eol=lf
+data/registry-import/exercise_video_unrecovered.csv text eol=crlf
+alembic/data/registry_canonical_names_v1158_rg8.json text eol=lf
+tests/fixtures/registry_retrieval_acceptance_2026-10-04.json text eol=lf
+data/registry-import/exercise_registry_clinical_metadata.csv text eol=lf
+host-integration/*.patch text eol=lf
+alembic/data/registry_exercise_text_v1185_uz_latn.json text eol=lf
+# The published plan-review contract is byte-identical on every checkout (scripts/build_plan_review_contract.py writes LF).
+contract/** text eol=lf
+alembic/data/registry_contraindications_v1186_none_placeholder.json text eol=lf
+# The tokenizer vocabulary: tiktoken checks its sha256, so its bytes are never converted.
+data/tiktoken-cache/** binary
+# The single line naming the migration chain tip (tests/migrations/test_the_chain_is_linear.py).
+alembic/HEAD text eol=lf

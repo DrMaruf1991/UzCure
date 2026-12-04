@@ -1,0 +1,50 @@
+{
+  "job_id": "jrsucceeded0001", "status": "succeeded", "progress_step": "done", "patient_id": 42,
+  "phases": [
+    { "id": "understanding", "state": "done", "started_at": "2026-09-12T10:00:02Z", "completed_at": "2026-09-12T10:00:40Z" },
+    { "id": "constructing", "state": "done", "started_at": "2026-09-12T10:00:41Z", "completed_at": "2026-09-12T10:03:30Z" },
+    { "id": "verifying", "state": "done", "started_at": "2026-09-12T10:03:31Z", "completed_at": "2026-09-12T10:04:10Z" }
+  ],
+  "stage_timeline": [
+    { "stage": "assess_patient_context", "state": "complete", "started_at": "2026-09-12T10:00:02Z", "ended_at": "2026-09-12T10:00:40Z", "seconds": 38.0, "calls": 1 },
+    { "stage": "author_grounded_rehabilitation_plan", "state": "complete", "started_at": "2026-09-12T10:00:46Z", "ended_at": "2026-09-12T10:03:30Z", "seconds": 164.0, "calls": 1 },
+    { "stage": "verify_complete_artifact", "state": "complete", "started_at": "2026-09-12T10:03:31Z", "ended_at": "2026-09-12T10:04:10Z", "seconds": 39.0, "calls": 1 }
+  ],
+  "server_time": "2026-09-12T10:04:12Z",
+  "liveness": "terminal", "attempt_count": 1, "output_language": "en", "edit_count": 0, "has_original_result": false,
+  "verdict": "proceed", "is_actionable": true, "escalation_level": null, "escalation_reasons": [],
+  "error_code": null, "failure_class": null,
+  "created_at": "2026-09-12T10:00:00Z", "started_at": "2026-09-12T10:00:01Z", "completed_at": "2026-09-12T10:04:11Z",
+  "result": {
+    "plan_metadata": { "start_date": "2026-09-08", "patient_name": "Dilshod Karimov", "patient_id": "42", "diagnosis_short": "Post-stroke left hemiparesis, subacute phase", "total_duration_weeks": 6 },
+    "verdict": "proceed", "is_actionable": true, "abstention_reason": "",
+    "phases": [
+      { "phase_number": 1, "phase_name": "Standing balance and safe transfers", "duration": "Weeks 1-3", "goal": "Stand two minutes unsupported", "exercises": [
+        { "name": "Sit-to-stand from a raised chair", "sets": 3, "reps": 8, "frequency": "Twice daily", "days_per_week": 6, "origin": "registry", "evidence_source": "AHA/ASA stroke rehabilitation guideline 2016", "evidence_level": "A", "has_video": true, "video_url": "https://myrehabvideos.blob.core.windows.net/demo/sit-to-stand.mp4", "media_state": "available" },
+        { "name": "Sit-to-stand from a raised chair", "sets": 2, "reps": 5, "frequency": "Evening", "days_per_week": 7, "origin": "registry", "has_video": false, "video_url": "", "media_state": "unavailable" },
+        { "name": "Seated ankle dorsiflexion with a resistance band", "sets": 3, "reps": 12, "frequency": "Daily", "days_per_week": 7, "origin": "ai_suggested", "has_video": false, "video_url": "", "media_state": "unavailable" }
+      ] }
+    ],
+    "medication_schedule": [], "drug_interactions": [],
+    "safety_alerts": [],
+    "claim_provenance": [
+      { "claim_path": "phases.0.goal", "claim_text": "Stand two minutes unsupported", "grounding_source": "patient_context_and_evidence", "evidence_pmids": ["26884604"], "applicability": "applicable", "conflict_status": "clear", "freshness_status": "current" },
+      { "claim_path": "phases.0.duration", "claim_text": "Weeks 1-3", "grounding_source": "external_evidence", "evidence_pmids": ["31227432"], "applicability": "uncertain", "conflict_status": "unchecked", "freshness_status": "unknown" }
+    ],
+    "findings": [
+      { "finding_id": "4617e3da3259", "code": "UNDISCLOSED_EMPTY_SECTIONS", "claim_path": "medication_schedule", "message_key": "finding.UNDISCLOSED_EMPTY_SECTIONS", "detail": "1 clinical section(s) are empty with no withhold or omission explaining them: ['medication_schedule']" }
+    ],
+    "__meta": {
+      "exercise_provenance": [
+        { "phase_number": 1, "index": 0, "name": "Sit-to-stand from a raised chair", "exercise_id": "STS-001" },
+        { "phase_number": 1, "index": 1, "name": "Sit-to-stand from a raised chair", "exercise_id": "STS-001" },
+        { "phase_number": 1, "index": 2, "name": "Seated ankle dorsiflexion with a resistance band", "exercise_id": null }
+      ],
+      "exercise_provenance_binding": "authoritative_positions_v1",
+      "safety": { "pipeline": "three-layer", "media_bindings": [
+        { "claim_path": "phases.0.exercises.1", "media_state": "DOCTOR_MAY_ADD", "reason": "a demonstration would help and the catalog has none" },
+        { "claim_path": "phases.0.exercises.2", "media_state": "DOCTOR_MAY_ADD", "reason": "a demonstration would help and the catalog has none" }
+      ] }
+    }
+  }
+}

@@ -1,0 +1,47 @@
+meta {
+  name: Update Doctor Profile
+  type: http
+  seq: 6
+}
+
+put {
+  url: {{baseUrl}}/api/doctors/me/profile
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{doctorAccessToken}}
+}
+
+body:json {
+  {
+    "full_name": "<string>",
+    "bio": "<string>",
+    "experience_years": 1,
+    "portfolio_summary": "<string>"
+  }
+}
+
+docs {
+  # Update Doctor Profile
+
+  `PUT /api/doctors/me/profile`
+
+  Update doctor's personal and professional information.
+
+  | | |
+  |---|---|
+  | App | `doctor` |
+  | Role required | `doctor` |
+  | Auth | Bearer `{{doctorAccessToken}}` |
+  | Route group | `doctor_write` |
+  | Rollout | `disabled` - reviewed and mounted, but NOT cleared for client rollout. It answers if you call it -- confirm with the backend team before shipping a screen on it. |
+
+  **Retry (server_idempotent).** Repeating the call produces the same end state, so a retry is safe -- but it is a WRITE, so retry with backoff, not in a tight loop.
+
+  ## Responses
+  - `200` Successful Response
+  - `422` Validation Error
+
+}

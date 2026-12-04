@@ -1,0 +1,64 @@
+meta {
+  name: Get Doctor Notifications
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/doctor/notifications
+  body: none
+  auth: bearer
+}
+
+params:query {
+  ~filter_type: all
+  ~priority: critical
+  ~notification_type: <string>
+  ~surface: critical
+  ~exclude_legacy: True
+  ~limit: 20
+  ~offset: 0
+  ~lang: {{lang}}
+  ~group_by: <string>
+}
+
+auth:bearer {
+  token: {{doctorAccessToken}}
+}
+
+script:post-response {
+  const first = (v) => Array.isArray(v) ? v[0] : undefined;
+  const pick = (o, ...keys) => { for (const k of keys) { if (o && o[k] !== undefined && o[k] !== null) return o[k]; } };
+  const save = (name, value) => { if (value !== undefined && value !== null) bru.setEnvVar(name, String(value)); };
+
+  const b = res.getBody() || {};
+  const n = first(b.notifications) || first(b.items) || first(b);
+  save("notificationId", pick(n || {}, "id", "notification_id"));
+}
+
+docs {
+  # Get Doctor Notifications
+
+  `GET /api/doctor/notifications`
+
+  Aggregated inbox for the doctor bell + page.
+
+  Pagination semantics match the patient endpoint: `offset + limit <
+  total_count → has_more=True`. Counts are computed across the full
+  inbox so the filter pills stay stable when the user paginates.
+
+  | | |
+  |---|---|
+  | App | `doctor` |
+  | Role required | `doctor` |
+  | Auth | Bearer `{{doctorAccessToken}}` |
+  | Route group | `doctor_read` |
+  | Rollout | `shadow` - reviewed and mounted; the client may build against it. |
+
+  **Retry (safe_client_retry).** Safe to retry on timeout or 5xx with exponential backoff. Nothing changes server-side.
+
+  ## Responses
+  - `200` Successful Response
+  - `422` Validation Error
+
+}

@@ -1,0 +1,48 @@
+meta {
+  name: Get Visits
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/nurse-visits/
+  body: none
+  auth: inherit
+}
+
+params:query {
+  ~status: <string>
+  ~date_filter: 2026-09-05
+  ~nurse: <string>
+}
+
+script:post-response {
+  const first = (v) => Array.isArray(v) ? v[0] : undefined;
+  const pick = (o, ...keys) => { for (const k of keys) { if (o && o[k] !== undefined && o[k] !== null) return o[k]; } };
+  const save = (name, value) => { if (value !== undefined && value !== null) bru.setEnvVar(name, String(value)); };
+
+  const b = res.getBody() || {};
+  const v = first(b.visits) || first(b.items) || first(b);
+  save("visitId", pick(v || {}, "id", "visit_id"));
+}
+
+docs {
+  # Get Visits
+
+  `GET /api/nurse-visits/`
+
+  | | |
+  |---|---|
+  | App | `shared` |
+  | Role required | `authenticated` |
+  | Auth | Bearer `{{accessToken}}` - whichever role signed in last |
+  | Route group | `shared_read` |
+  | Rollout | `shadow` - reviewed and mounted; the client may build against it. |
+
+  **Retry (safe_client_retry).** Safe to retry on timeout or 5xx with exponential backoff. Nothing changes server-side.
+
+  ## Responses
+  - `200` Successful Response
+  - `422` Validation Error
+
+}

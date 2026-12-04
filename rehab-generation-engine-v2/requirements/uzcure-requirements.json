@@ -1,0 +1,428 @@
+{
+  "registry": "uzcure-rehabilitation-engine-requirements",
+  "version": 1,
+  "rule": "An established requirement is never removed, weakened or contradicted silently. A change to one that touches clinical safety, authorization or release policy needs an approved_changes record (owner, date, reason). tests/unit/test_requirements_registry.py enforces this file and the matrix.",
+  "requirements": [
+    {
+      "id": "R-LANG-4",
+      "statement": "Case histories are accepted in English, Russian, Uzbek Latin and Uzbek Cyrillic; the doctor selects the patient's output language.",
+      "source": "CLAUDE.md; master prompt §3; watchdog directive §1",
+      "status": "established",
+      "change_policy": "owner_approval_required",
+      "tests": [
+        "tests/unit/test_assessment_budget_is_language_invariant.py",
+        "tests/unit/test_an_elided_quotation_keeps_its_fact.py",
+        "tests/unit/test_a_quotation_assembled_from_verbatim_pieces_keeps_its_fact.py"
+      ],
+      "code": [
+        "app/features/plan_generation/application/plan_presentations.py",
+        "app/features/plan_generation/application/llm_functions.py"
+      ]
+    },
+    {
+      "id": "R-EN-ORCHESTRATION-ONLY",
+      "statement": "English is the internal master orchestration language only; never forced as input or output, never silently substituted into Russian or Uzbek presentations.",
+      "source": "master prompt §3; charter",
+      "status": "established",
+      "change_policy": "owner_approval_required",
+      "tests": [
+        "tests/unit/test_a_finding_subject_is_presented_in_the_views_language.py",
+        "tests/unit/test_an_unjudged_translation_is_named_unjudged_not_inequivalent.py",
+        "tests/unit/test_watchdog_detects_injected_failures.py"
+      ],
+      "code": [
+        "app/features/plan_generation/application/plan_presentations.py",
+        "app/features/plan_generation/application/presentation_authority.py",
+        "app/features/plan_generation/application/watchdog.py"
+      ]
+    },
+    {
+      "id": "R-ONE-PLAN-FOUR-PRESENTATIONS",
+      "statement": "One canonical clinical plan with four clinically equivalent presentations; a language switch never regenerates clinical content.",
+      "source": "master prompt §3; forensic directive §5",
+      "status": "established",
+      "change_policy": "owner_approval_required",
+      "tests": [
+        "tests/unit/test_an_unjudged_translation_is_named_unjudged_not_inequivalent.py",
+        "tests/unit/test_watchdog_detects_injected_failures.py"
+      ],
+      "code": [
+        "app/features/plan_generation/application/plan_presentations.py"
+      ]
+    },
+    {
+      "id": "R-THREE-STAGE-BASELINE",
+      "statement": "three_stage (Assess, Author, Verify) is the baseline strategy and the default for every request.",
+      "source": "master prompt §2; AGENTS.md",
+      "status": "established",
+      "change_policy": "owner_approval_required",
+      "tests": [
+        "tests/unit/test_generation_strategy_identity.py",
+        "tests/unit/test_candidate_three_stage_pipeline.py"
+      ],
+      "code": [
+        "app/features/plan_generation/application/generation_strategy.py"
+      ]
+    },
+    {
+      "id": "R-SINGLE-LLM-ISOLATED",
+      "statement": "single_llm is an experiment behind a staging-only flag, isolated to allowed synthetic patients, never replacing the baseline until proven.",
+      "source": "master prompt §2; forensic directive §5",
+      "status": "established",
+      "change_policy": "owner_approval_required",
+      "tests": [
+        "tests/unit/test_experiment_eligibility_is_rechecked_at_execution_and_approval.py",
+        "tests/unit/test_single_llm_strategy_is_one_request_plus_verification.py"
+      ],
+      "code": [
+        "app/features/plan_generation/application/generation_strategy.py"
+      ]
+    },
+    {
+      "id": "R-THREE-CALLS",
+      "statement": "Exactly three logical LLM calls per generation; the physical cap per job is the number of generation stages; no silent retry of a paid call.",
+      "source": "CLAUDE.md binding requirements",
+      "status": "established",
+      "change_policy": "owner_approval_required",
+      "tests": [
+        "tests/unit/test_generation_condition_enforces_the_call_contract.py",
+        "tests/unit/test_g0_call_ledger.py",
+        "tests/unit/test_no_paid_dispatch_without_a_ledger.py"
+      ],
+      "code": [
+        "app/features/plan_generation/application/dispatch_budget.py",
+        "app/features/plan_generation/application/call_ledger.py"
+      ]
+    },
+    {
+      "id": "R-SLO-240",
+      "statement": "240 seconds end-to-end performance SLO; every miss is stated by the server, never hidden.",
+      "source": "CLAUDE.md; master prompt §10",
+      "status": "established",
+      "change_policy": "owner_approval_required",
+      "tests": [
+        "tests/unit/test_failed_runs_state_their_condition.py",
+        "tests/unit/test_watchdog_detects_injected_failures.py"
+      ],
+      "code": [
+        "app/features/plan_generation/application/generation_timing.py"
+      ]
+    },
+    {
+      "id": "R-GUARDRAIL-360",
+      "statement": "360 seconds hard execution guardrail; an incomplete plan is never classified as successful.",
+      "source": "master prompt §10",
+      "status": "established",
+      "change_policy": "owner_approval_required",
+      "tests": [
+        "tests/unit/test_failed_runs_state_their_condition.py",
+        "tests/unit/test_what_approval_waits_on_the_doctor_can_see.py"
+      ],
+      "code": [
+        "app/features/plan_generation/application/generation_outcome.py"
+      ]
+    },
+    {
+      "id": "R-REGISTRY-FIRST",
+      "statement": "Internal PostgreSQL/pgvector exercises, approved instructions and shared videos are retrieved first for the patient; the whole registry is never sent to the LLM; no arbitrary exercise counts.",
+      "source": "master prompt §4; charter",
+      "status": "established",
+      "change_policy": "owner_approval_required",
+      "tests": [
+        "tests/unit/test_registry_first_orchestration_rules.py",
+        "tests/unit/test_orchestrator_registry_first_end_to_end.py",
+        "tests/unit/test_registry_retrieval_fits_the_patients_conditions.py"
+      ],
+      "code": [
+        "app/features/plan_generation/application/pipeline/registry_orchestration.py",
+        "app/features/plan_generation/infrastructure/registry_retrieval.py"
+      ]
+    },
+    {
+      "id": "R-NO-INVENTED-ASSETS",
+      "statement": "No exercise id, instruction, video, citation, URL or patient fact is ever invented; a registry id must exist; a cited source must have been retrieved; media binds only to exact canonical media.",
+      "source": "master prompt §5; watchdog directive §2",
+      "status": "established",
+      "change_policy": "owner_approval_required",
+      "tests": [
+        "tests/unit/test_registry_first_orchestration_rules.py",
+        "tests/unit/test_watchdog_detects_injected_failures.py"
+      ],
+      "code": [
+        "app/features/plan_generation/application/candidate_pipeline.py",
+        "app/features/plan_generation/application/watchdog.py"
+      ]
+    },
+    {
+      "id": "R-EXTERNAL-TARGETED",
+      "statement": "Targeted real external retrieval (web / NCBI) only for genuinely missing exercises, instructions or evidence; external candidates carry provenance and need review.",
+      "source": "master prompt §5; charter",
+      "status": "established",
+      "change_policy": "owner_approval_required",
+      "tests": [
+        "tests/unit/test_every_retrieval_need_is_searched_or_named.py",
+        "tests/unit/test_explicit_evidence_need_routing.py"
+      ],
+      "code": [
+        "app/features/plan_generation/application/pipeline/sources.py"
+      ]
+    },
+    {
+      "id": "R-DOCTOR-VIDEO-URL",
+      "statement": "The doctor can add a web video URL through the existing control; the server validates, authorizes, quarantines until inspected and binds it to the exact exercise occurrence.",
+      "source": "master prompt §4; forensic directive §6",
+      "status": "established",
+      "change_policy": "engineering",
+      "tests": [
+        "tests/features/plan_generation/api/test_media_playback_handle_pg.py",
+        "tests/unit/test_doctor_add_video_lifecycle.py",
+        "tests/unit/test_confirmed_plan_media.py",
+        "tests/unit/test_imported_media_permission_boundaries.py"
+      ],
+      "code": [
+        "app/features/plan_generation/api/media_routes.py"
+      ]
+    },
+    {
+      "id": "R-MIN-SAFETY-EVIDENCE",
+      "statement": "One centralized, clinically governed safety and evidence layer; no hardcoded clinical rules, thresholds, keyword lists, templates, medication or diet engines; the registry is the only hardcoded clinical data.",
+      "source": "CLAUDE.md; master prompt §6-7; charter",
+      "status": "established",
+      "change_policy": "owner_approval_required",
+      "tests": [
+        "tests/unit/test_agentA_clinical_evidence_adjudication.py"
+      ],
+      "code": [
+        "app/features/plan_generation/application/safety_review.py",
+        "app/features/plan_generation/policy/failure_policy.py"
+      ]
+    },
+    {
+      "id": "R-FAIL-CLOSED",
+      "statement": "Generate broadly, warn precisely: nothing unverified is presented as verified; problems surface as findings / DOCTOR_ATTENTION / holds, never as invented content.",
+      "source": "CLAUDE.md; charter",
+      "status": "established",
+      "change_policy": "owner_approval_required",
+      "tests": [
+        "tests/unit/test_a_failed_self_check_reaches_the_doctor_and_gates_approval.py",
+        "tests/unit/test_an_unjudged_translation_is_named_unjudged_not_inequivalent.py"
+      ],
+      "code": [
+        "app/features/plan_generation/application/job_truth.py",
+        "app/features/plan_generation/application/approval_readiness.py"
+      ]
+    },
+    {
+      "id": "R-NO-SILENT-FALLBACK",
+      "statement": "The vendor the owner configured is the vendor that runs, or every surface (job, ledger, read, health, screen) states the substitution and its reason.",
+      "source": "charter; owner 2026-10-16",
+      "status": "established",
+      "change_policy": "owner_approval_required",
+      "tests": [
+        "tests/unit/test_the_vendor_decision_is_recorded_everywhere.py",
+        "tests/unit/test_claude_provider_selection.py"
+      ],
+      "code": [
+        "app/features/plan_generation/infrastructure/provider_selection.py",
+        "app/features/plan_generation/infrastructure/llm_factory.py"
+      ]
+    },
+    {
+      "id": "R-ONE-APPROVAL-WORKFLOW",
+      "statement": "One authoritative Approve / Edit / Reject workflow; a doctor edit creates a new revision and triggers revalidation; patients receive only the approved revision.",
+      "source": "master prompt §11",
+      "status": "established",
+      "change_policy": "owner_approval_required",
+      "tests": [
+        "tests/unit/test_recording_a_review_is_not_editing_the_plan.py",
+        "tests/unit/test_what_approval_waits_on_the_doctor_can_see.py"
+      ],
+      "code": [
+        "app/features/plan_generation/application/approval_readiness.py",
+        "app/features/plan_generation/api/routes.py"
+      ]
+    },
+    {
+      "id": "R-ZERO-FIELD-LOSS",
+      "statement": "The plan screen displays the actual persisted plan and states its own condition; every rendered field is measured; nothing is lost silently.",
+      "source": "CLAUDE.md binding requirements",
+      "status": "established",
+      "change_policy": "engineering",
+      "tests": [
+        "tests/features/plan_generation/contract/test_plan_review_contract.py"
+      ],
+      "code": [
+        "app/features/plan_generation/api/routes.py"
+      ]
+    },
+    {
+      "id": "R-IPS-CATEGORIES",
+      "statement": "Case-fact categories are IPS STU2 codes; identifier facts never reach the plan.",
+      "source": "CLAUDE.md binding requirements",
+      "status": "established",
+      "change_policy": "owner_approval_required",
+      "tests": [
+        "tests/unit/test_call_one_states_stage_symptoms_and_needs.py",
+        "tests/unit/test_identifier_subfields_are_quarantined_not_fatal.py",
+        "tests/unit/test_outbound_queries_carry_no_patient_identifiers.py"
+      ],
+      "code": [
+        "app/features/plan_generation/domain/fact_categories.py"
+      ]
+    },
+    {
+      "id": "R-ONE-ACTIVE-GENERATION",
+      "statement": "One active generation per patient (C6); a second Generate joins the running job; identical input is reused, never re-bought silently.",
+      "source": "CLAUDE.md binding requirements",
+      "status": "established",
+      "change_policy": "engineering",
+      "tests": [
+        "tests/features/plan_generation/jobs/test_a_job_queued_elsewhere_is_claimed_at_once.py",
+        "tests/features/plan_generation/jobs/test_displaced_worker_abandons_run.py",
+        "tests/features/plan_generation/api/test_a_colleague_joins_the_running_generation.py",
+        "tests/features/plan_generation/api/test_a_join_captures_no_chart.py"
+      ],
+      "code": [
+        "app/features/plan_generation/infrastructure/job_repo.py"
+      ]
+    },
+    {
+      "id": "R-RELEASE-GATED",
+      "statement": "No deploy on a red gate: the full relevant suite green on the exact commit; merges proven by tools/guard/prmerge.mjs; staging only, never production or mobile from this programme.",
+      "source": "CLAUDE.md hard boundaries; merge watchdog",
+      "status": "established",
+      "change_policy": "owner_approval_required",
+      "tests": [
+        "tests/unit/test_requirements_registry.py"
+      ],
+      "code": [
+        "requirements/uzcure-requirements.json"
+      ]
+    },
+    {
+      "id": "R-POST-JOB-AUDIT",
+      "statement": "After every terminal generation (succeeded, draft, stopped, failed, timed out) a deterministic audit runs on the persisted data, writes one durable watchdog_audit event, and a BLOCK verdict prevents approval.",
+      "source": "watchdog directive §3-4",
+      "status": "established",
+      "change_policy": "owner_approval_required",
+      "tests": [
+        "tests/unit/test_watchdog_detects_injected_failures.py",
+        "tests/unit/test_the_watchdog_audits_every_terminal_job_once.py",
+        "tests/unit/test_a_watchdog_block_refuses_approval.py",
+        "tests/features/plan_generation/api/test_every_approval_refusal_names_its_reason.py"
+      ],
+      "code": [
+        "app/features/plan_generation/application/watchdog.py",
+        "app/features/plan_generation/infrastructure/watchdog_audit.py",
+        "app/features/plan_generation/jobs/worker.py",
+        "app/features/plan_generation/application/approval_readiness.py",
+        "scripts/watchdog.py"
+      ]
+    },
+    {
+      "id": "R-COMMERCIAL-GRADE",
+      "statement": "Commercial-grade frontend, backend, database, migrations, security and recovery: durable jobs, idempotent writes, bounded recovery, tenant-scoped access, GDPR-safe schema drift control.",
+      "source": "watchdog directive §1 bullet 11; master prompt §10, §13",
+      "status": "established",
+      "change_policy": "owner_approval_required",
+      "tests": [
+        "tests/unit/test_agentD_recovery_invariants.py",
+        "tests/features/security/test_gdpr_erasure_schema_drift.py",
+        "tests/features/security/test_doctor_patient_access_gate_guard.py"
+      ],
+      "code": [
+        "app/features/plan_generation/jobs/worker.py",
+        "app/features/plan_generation/jobs/recovery.py"
+      ]
+    },
+    {
+      "id": "R-MIGRATION-INTEGRITY",
+      "statement": "Database migration integrity: the alembic head is exact and verified before a staging switch; schema changes carry their migration and its rehearsal.",
+      "source": "watchdog directive §4",
+      "status": "established",
+      "change_policy": "owner_approval_required",
+      "tests": [
+        "tests/unit/test_empty_registry_schema_migration.py",
+        "tests/unit/test_doctor_catalogue_preview_migration.py"
+      ],
+      "code": [
+        "alembic/env.py"
+      ]
+    },
+    {
+      "id": "R-TENANT-ISOLATION",
+      "statement": "Patient/tenant isolation: every session states its tenant kind; row-level security scopes every clinical read and write to the clinic; caches never cross tenants.",
+      "source": "watchdog directive §4; master prompt §13",
+      "status": "established",
+      "change_policy": "owner_approval_required",
+      "tests": [
+        "tests/unit/test_agentG_tenant_isolation_and_caches.py",
+        "tests/unit/test_plan_mutation_is_tenant_scoped.py",
+        "tests/features/rls/test_rls_clinic_id_coverage.py"
+      ],
+      "code": [
+        "app/db/rls_session.py"
+      ]
+    },
+    {
+      "id": "R-NO-SIMULATED-RETRIEVAL-IN-PROD",
+      "statement": "No production-reachable simulated retrieval or provider: the real-API gate holds the queue when closed; offline fixtures are test-only.",
+      "source": "watchdog directive §4; master prompt §10",
+      "status": "established",
+      "change_policy": "owner_approval_required",
+      "tests": [
+        "tests/features/plan_generation/jobs/test_a_closed_real_api_gate_holds_the_queue.py",
+        "tests/unit/test_offline_generation_is_three_calls_without_retired_sections.py"
+      ],
+      "code": [
+        "app/features/plan_generation/infrastructure/real_api_gate.py"
+      ]
+    },
+    {
+      "id": "R-CLINICAL-SCHEMA-VALID",
+      "statement": "Valid clinical schemas: one plan schema, one table, one cap; the published plan-review contract is what the server generates and every fixture validates.",
+      "source": "watchdog directive §4",
+      "status": "established",
+      "change_policy": "engineering",
+      "tests": [
+        "tests/unit/test_one_plan_schema_one_table_one_cap.py",
+        "tests/features/plan_generation/contract/test_plan_review_contract.py"
+      ],
+      "code": [
+        "app/features/plan_generation/api/schemas.py",
+        "contract/plan-review.schema.json"
+      ]
+    },
+    {
+      "id": "R-CASE-WORDS-20-900",
+      "statement": "A case history is 20 to 900 words (owner rule 2026-09-29), enforced at admission; a request outside the range is refused with its real limits stated.",
+      "source": "CLAUDE.md binding requirements",
+      "status": "established",
+      "change_policy": "owner_approval_required",
+      "tests": [
+        "tests/features/plan_generation/api/test_generate_request_states_its_real_limits.py"
+      ],
+      "code": [
+        "app/features/plan_generation/domain/case_history_limits.py",
+        "app/features/plan_generation/api/schemas.py"
+      ]
+    },
+    {
+      "id": "R-UI-FOUR-LANGUAGE-CERTIFICATION",
+      "statement": "Every user-visible string of the frontend exists in en, ru, uz and uz-Cyrl (locale files, no English literals in components); every server-worded finding and notification is localized in the four languages; a fallback to English for a non-English reader is recorded, never silent. Frontend gates of record (myrehab-frontend/apps/web): npm run test:hardcoded-copy, test:locale-integrity, test:translation-keys; runtime fallbacks recorded in window.__uzcureMissingTranslations.",
+      "source": "CLAUDE.md binding requirements; master prompt §3",
+      "status": "established",
+      "change_policy": "owner_approval_required",
+      "tests": [
+        "tests/unit/test_no_server_english_in_a_non_english_plan.py",
+        "tests/unit/test_a_finding_subject_is_presented_in_the_views_language.py",
+        "tests/unit/test_cycle3_hidden_roots_are_detected.py"
+      ],
+      "code": [
+        "app/features/plan_generation/application/review_localization.py",
+        "app/services/notification_templates.py"
+      ]
+    }
+  ],
+  "approved_changes": []
+}

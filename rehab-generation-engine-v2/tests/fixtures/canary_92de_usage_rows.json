@@ -1,0 +1,67 @@
+[
+  {
+    "id": 201,
+    "attempt_no": 1,
+    "stage": "assess_patient_context",
+    "model": "gpt-5.6-luna",
+    "outcome": "completed",
+    "input_tokens": 7545,
+    "cached_tokens": 0,
+    "output_tokens": 5954,
+    "reasoning_tokens": 472,
+    "latency_ms": 41326,
+    "estimated_cost_usd": "0.008654"
+  },
+  {
+    "id": 202,
+    "attempt_no": 1,
+    "stage": "author_grounded_rehabilitation_plan",
+    "model": "gpt-5.6-sol",
+    "outcome": "completed",
+    "input_tokens": 39453,
+    "cached_tokens": 0,
+    "output_tokens": 11758,
+    "reasoning_tokens": 2812,
+    "latency_ms": 144088,
+    "estimated_cost_usd": "0.392972"
+  },
+  {
+    "id": 203,
+    "attempt_no": 1,
+    "stage": "verify_complete_artifact",
+    "model": "gpt-5.6-terra",
+    "outcome": "completed",
+    "input_tokens": 20292,
+    "cached_tokens": 0,
+    "output_tokens": 10813,
+    "reasoning_tokens": 5232,
+    "latency_ms": 105285,
+    "estimated_cost_usd": "0.170340"
+  },
+  {
+    "id": 204,
+    "attempt_no": 1,
+    "stage": "repair_rejected_artifact_paths",
+    "model": "gpt-5.6-terra",
+    "outcome": "completed",
+    "input_tokens": 15904,
+    "cached_tokens": 0,
+    "output_tokens": 1291,
+    "reasoning_tokens": 500,
+    "latency_ms": 13069,
+    "estimated_cost_usd": "0.047300"
+  },
+  {
+    "id": 205,
+    "attempt_no": 1,
+    "stage": "recheck_repaired_artifact_paths",
+    "model": "gpt-5.6-terra",
+    "outcome": "completed",
+    "input_tokens": 14014,
+    "cached_tokens": 2040,
+    "output_tokens": 4553,
+    "reasoning_tokens": 3056,
+    "latency_ms": 59260,
+    "estimated_cost_usd": "0.078992"
+  }
+]

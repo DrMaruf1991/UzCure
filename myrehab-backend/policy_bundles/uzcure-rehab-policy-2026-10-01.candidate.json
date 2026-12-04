@@ -1,0 +1,129 @@
+{
+  "acute_danger_taxonomy": [],
+  "acute_disposition_rules": {
+    "EVIDENCE_NOT_VERIFIED": "PROCEED",
+    "FACT_CONTRADICTION": "PROCEED",
+    "PRIVACY_FIELD_NOT_ALLOWED": "BLOCK",
+    "REGISTRY_ID_INVALID": "HOLD",
+    "REQUIRED_FACT_MISSING": "PROCEED",
+    "UNKNOWN_RULE_ID": "PROCEED"
+  },
+  "allowed_field_classifications": [
+    "DIRECT_IDENTIFIER",
+    "QUASI_IDENTIFIER",
+    "CLINICAL_REQUIRED",
+    "CLINICAL_OPTIONAL",
+    "PROHIBITED_FOR_PROVIDER",
+    "UNKNOWN_CLASSIFICATION"
+  ],
+  "approved_by": "Dr. Maruf Salokhiddinov",
+  "authorization_policy_refs": [
+    "docs/clinical/2026-10-01-policy-candidate-requirements.md"
+  ],
+  "contradiction_policy": {
+    "default": "PROCEED"
+  },
+  "delivery_signoff_requirements": {
+    "acute_assessment": "contextual_current_unresolved_not_keywords",
+    "acute_patient_activation": "requires_explicit_doctor_clearance",
+    "clinical_concerns": "generate_complete_plan_and_flag",
+    "current_acute_warning": "prominent_red_doctor_review",
+    "generation_mode": "clinician_draft_with_review",
+    "logical_llm_calls": 3,
+    "logical_stages": [
+      "assess_patient_context",
+      "author_grounded_rehabilitation_plan",
+      "verify_complete_artifact"
+    ],
+    "note": "Generate a complete clinician-facing plan for simple, moderate and complex cases, including credible current acute concerns. Distinguish current from historical, active from resolved, affirmed from negated, and genuine emergency from technical wording. Clinical uncertainty belongs on the Doctor's review screen. Current instability restricts Patient activation/release, not Doctor plan generation. Privacy, RBAC, tenant isolation, identity integrity and technical validity remain mandatory. No automatic approval or delivery.",
+    "patient_delivery": "explicit_authorized_doctor_signoff"
+  },
+  "doctor_edit_requirements": {
+    "attribution_required": true,
+    "changed_artifact_requires_new_signoff": true,
+    "note": "Doctor edits and adjudications are attributed to the authorized Doctor. Approval binds the exact artifact, patient, clinic and policy hash. Any later edit invalidates that artifact's prior delivery approval."
+  },
+  "effective_date": "2026-10-01",
+  "evidence_source_requirements": {
+    "allow_empty_external_pack": true,
+    "external_search_mode": "required_only",
+    "max_recheck_operations": 0,
+    "max_repair_operations": 0,
+    "missing_support_action": "doctor_review",
+    "note": "Retrieve the minimum sufficient support for the case's named knowledge gaps. Execute distinct REQUIRED questions once; do not run supplementary searches merely to enlarge the pack. Internal registry content is supplied first. Empty search results are disclosed evidence gaps, not invented evidence and not grounds for a global clinical HOLD. A source outage remains a named technical failure. Never relabel a cache hit as a fresh search or an unverified source as verified."
+  },
+  "exercise_registry_rules": {
+    "instructions": "existing_four_language_registry_instructions",
+    "media_binding": "exact_internal_registry_identity",
+    "missing_video_action": "doctor_add_video",
+    "note": "Use applicable internal exercises and existing instructions before authoring equivalents. Registry membership is not proof that every dosage or recommendation is supported. Do not select an exercise because it has a video. A missing useful video never blocks generation. Invented registry identities remain integrity failures.",
+    "registry_miss": "authored_doctor_proposal",
+    "selection_order": "internal_registry_first",
+    "video_required_for_generation": false
+  },
+  "field_classification_map": {
+    "address": "DIRECT_IDENTIFIER",
+    "allergies": "CLINICAL_REQUIRED",
+    "already_accepted_facts": "CLINICAL_REQUIRED",
+    "case": "CLINICAL_REQUIRED",
+    "comorbidities": "CLINICAL_REQUIRED",
+    "date_of_birth": "QUASI_IDENTIFIER",
+    "diagnosis": "CLINICAL_REQUIRED",
+    "email": "DIRECT_IDENTIFIER",
+    "laterality": "CLINICAL_REQUIRED",
+    "medications": "CLINICAL_REQUIRED",
+    "name": "DIRECT_IDENTIFIER",
+    "national_id": "DIRECT_IDENTIFIER",
+    "patient_name": "DIRECT_IDENTIFIER",
+    "phone": "DIRECT_IDENTIFIER",
+    "registry_vocabulary": "CLINICAL_OPTIONAL",
+    "source_ids": "CLINICAL_OPTIONAL",
+    "target_language": "CLINICAL_OPTIONAL"
+  },
+  "language_requirements": {
+    "generation": "direct_target_language",
+    "note": "Assessment, authoring and independent verification serve the requested language and script. Preserve canonical four-language registry instructions, quotations, names and units. No separate translation LLM call.",
+    "supported": [
+      "en",
+      "ru",
+      "uz",
+      "uz-Cyrl"
+    ],
+    "translation_call_allowed": false
+  },
+  "policy_version": "uzcure-rehab-policy/2026-10-01.1",
+  "population_applicability_requirements": {
+    "mismatch_action": "doctor_review",
+    "note": "Keep the population, intervention, phase and limitations attached to each retrieved source. The verifier evaluates applicability to this case; a broader source is not silently promoted to patient-specific support.",
+    "review": "independent_verifier"
+  },
+  "provenance_requirements": {
+    "channels": [
+      "PATIENT_FACT",
+      "CLINICIAN_FACT",
+      "REGISTRY",
+      "GENERAL_EVIDENCE",
+      "DERIVED_STRUCTURE"
+    ],
+    "note": "Every consequential claim must identify its actual origin or explicitly lack support. Patient facts describe the case; they do not by themselves establish a new clinical recommendation. Preserve rejected and unverified proposals for Doctor review with their status; never silently promote them into verified Patient instructions.",
+    "unsupported_content": "explicit_doctor_proposal"
+  },
+  "provider_privacy_policies": [
+    {
+      "allow_direct_identifiers": false,
+      "allowed_classifications": [
+        "CLINICAL_OPTIONAL",
+        "CLINICAL_REQUIRED",
+        "QUASI_IDENTIFIER"
+      ],
+      "provider": "openai"
+    }
+  ],
+  "required_patient_facts": [],
+  "retraction_freshness_requirements": {
+    "known_retracted_sources": "exclude_as_support",
+    "note": "Preserve source identity and available retrieval/retraction metadata. Do not invent recency or a retraction check that did not run. Evidence uncertainty is visible to the Doctor.",
+    "unknown_status": "disclose"
+  },
+  "schema_version": "rehab-policy-bundle/1.0.0"
+}

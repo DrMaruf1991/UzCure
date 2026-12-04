@@ -1,0 +1,35 @@
+diff --git a/tests/migrations/test_generation_ledgers_rls.py b/tests/migrations/test_generation_ledgers_rls.py
+--- a/tests/migrations/test_generation_ledgers_rls.py
++++ b/tests/migrations/test_generation_ledgers_rls.py
+@@ -332,12 +332,20 @@
+ 
+     migration = _v1132()
+     as_flagged = rls.strict_rls_enabled
++    as_env = os.environ.get("FEATURE_FLAG_RLS_STRICT")
+     monkeypatch.setattr(rls, "strict_rls_enabled", lambda: True)
++    # v1132 builds its DDL from alembic/frozen/rls_20261005.py (v2 DD-9), whose
++    # strict_rls_enabled reads FEATURE_FLAG_RLS_STRICT, exactly as a deploy sets it.
++    monkeypatch.setenv("FEATURE_FLAG_RLS_STRICT", "true")
+     with engine.begin() as c:
+         for statement in migration._statements():
+             c.execute(text(statement))
+     yield
+     monkeypatch.setattr(rls, "strict_rls_enabled", as_flagged)
++    if as_env is None:
++        monkeypatch.delenv("FEATURE_FLAG_RLS_STRICT", raising=False)
++    else:
++        monkeypatch.setenv("FEATURE_FLAG_RLS_STRICT", as_env)
+     with engine.begin() as c:
+         for statement in migration._statements():
+             c.execute(text(statement))
+@@ -361,6 +369,10 @@
+     tables, read and written as the NOSUPERUSER NOBYPASSRLS probe role."""
+     probe, _ = app_probe
+     _seed_as_owner(
++        # The jobs' doctors exist: plan_generation_jobs_doctor_id_fkey (v943, ON DELETE
++        # RESTRICT since v1173) refuses a job for a user that is not there.
++        "INSERT INTO users (id, phone_verified, role, is_active, created_at, updated_at) "
++        "VALUES (7, true, 'doctor', true, NOW(), NOW()), (8, true, 'doctor', true, NOW(), NOW())",
+         "INSERT INTO patients (id, clinic_id, enrollment_status) "
+         "VALUES (1, 1, 'active'), (2, 2, 'active')",
+         f"INSERT INTO plan_generation_jobs {_JOB_COLUMNS} VALUES "

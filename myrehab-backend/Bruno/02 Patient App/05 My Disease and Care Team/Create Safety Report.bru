@@ -1,0 +1,60 @@
+meta {
+  name: Create Safety Report
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/api/patient/safety-reports
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{patientAccessToken}}
+}
+
+body:json {
+  {
+    "kind": "safety",
+    "message": "<Message>",
+    "context": {}
+  }
+}
+
+docs {
+  # Create Safety Report
+
+  `POST /api/patient/safety-reports`
+
+  Route one reported problem to the destination the screen promises.
+
+  `safety` -> AdverseEvent, the same pharmacovigilance table a severe symptom
+  already writes to (see patient_symptoms.log_symptom), so a patient-reported
+  concern lands in the existing clinical review queue with `status=reported`
+  rather than in a parallel store nobody triages.
+
+  `technical` -> a SupportConversation carrying the report as its first
+  message.
+
+  No notification is fired here. `notification_router` exists and firing would
+  be one line, but patient_symptoms carries the scar from doing exactly that:
+  every logged symptom paged a clinician until the rule was narrowed to real
+  deterioration. Which tier a free-text report deserves is a clinician's call,
+  not a default — the row persists and is reviewable either way.
+
+  | | |
+  |---|---|
+  | App | `patient` |
+  | Role required | `patient` |
+  | Auth | Bearer `{{patientAccessToken}}` |
+  | Route group | `patient_write` |
+  | Rollout | `disabled` - reviewed and mounted, but NOT cleared for client rollout. It answers if you call it -- confirm with the backend team before shipping a screen on it. |
+
+  **Retry (no_automatic_retry).** Never retry automatically. A repeat has a consequence outside the database -- an alert fires, a lockout counter increments, somebody's phone rings.
+
+  ## Responses
+  - `201` Successful Response
+  - `422` Validation Error
+
+}

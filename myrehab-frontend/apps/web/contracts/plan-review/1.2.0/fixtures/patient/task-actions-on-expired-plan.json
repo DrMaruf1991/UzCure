@@ -1,0 +1,34 @@
+{
+  "complete": {
+    "body": {
+      "error": {
+        "code": "CONFLICT",
+        "details": [],
+        "message": "The rehabilitation plan is not active for execution.",
+        "request_id": "00000000-0000-0000-0000-000000000000"
+      },
+      "success": false
+    },
+    "request": {
+      "method": "POST",
+      "path": "/api/tasks/1/complete"
+    },
+    "status_code": 409
+  },
+  "start": {
+    "body": {
+      "error": {
+        "code": "CONFLICT",
+        "details": [],
+        "message": "The rehabilitation plan is not active for execution.",
+        "request_id": "00000000-0000-0000-0000-000000000000"
+      },
+      "success": false
+    },
+    "request": {
+      "method": "POST",
+      "path": "/api/tasks/1/start"
+    },
+    "status_code": 409
+  }
+}

@@ -1,0 +1,157 @@
+{
+  "provenance": {
+    "job_id": "cbc6e600700c4ef19b426a63ee34c24c",
+    "author_call_id": 263,
+    "verifier_call_id": 264,
+    "source": "staging-language-contract-retest/case-4-ru/provider-replay.json",
+    "scope": "Exact captured schema/phase/registry/claim/verdict; unrelated patient context omitted."
+  },
+  "phase_number_schema": {
+    "minimum": 1,
+    "type": "integer"
+  },
+  "captured_field_semantics": {
+    "plan_metadata.post_discharge_cap_weeks": "Calendar bookkeeping: weeks after discharge the schedule may run when the record states such a limit; 0 means no separate cap and the plan follows total_duration_weeks. Consistent when it does not contradict total_duration_weeks; needs no external evidence.",
+    "plan_metadata.reward_day": "Optional fixed weekly lighter/rest day. Consistent when it does not contradict the exercise frequencies; empty is a valid value.",
+    "plan_metadata.start_date": "Calendar start of the programme (ISO date). Consistent when it is on or after the last documented clinical date; needs no external evidence. Null means an unscheduled draft requiring the doctor's date before approval. Policy effective dates do not establish this patient's programme start."
+  },
+  "phase": {
+    "duration": "Недели 1–12",
+    "duration_days": 84,
+    "exercises": [
+      {
+        "assistance_level": "supervised",
+        "days_per_week": 1,
+        "duration_minutes": null,
+        "evidence_pmids": [
+          "30642194"
+        ],
+        "exercise_id": null,
+        "frequency": "Однократно",
+        "hold_seconds": null,
+        "instructions": null,
+        "name": "Оценка безопасности дома специалистом по эрготерапии",
+        "notes": "Специалисту следует оценить узкий вход в ванную, пороги, ковры, низкую мебель и недостаточное ночное освещение вместе с пациентом и семьёй. Конкретные изменения дома должны быть согласованы после осмотра.",
+        "precautions": "Не выполняйте самостоятельную перестановку тяжёлой мебели или устранение порогов без помощи другого человека.",
+        "progression": null,
+        "regression": null,
+        "reps": null,
+        "rest_seconds": null,
+        "sets": null,
+        "stop_if_pain_exceeds": null
+      },
+      {
+        "assistance_level": "supervised",
+        "contraindications": "Не начинайте до клинического допуска при неизвестных текущих жизненных показателях, состоянии сердечной недостаточности и статусе обострения ХОБЛ.",
+        "days_per_week": 7,
+        "duration_minutes": null,
+        "exercise_id": "CR_BREATH_PURSED_LIP_001",
+        "frequency": "Ежедневно и при одышке",
+        "hold_seconds": null,
+        "instructions": "Сядьте на устойчивый стул с опорой для спины. Вдохните через нос примерно за 2 секунды, затем медленно выдохните через слегка сомкнутые губы примерно за 4 секунды.",
+        "intensity": "низкая",
+        "monitoring": "Следите за головокружением, нарастанием одышки, болью в груди или предобморочным состоянием.",
+        "name": "Дыхание через сжатые губы",
+        "notes": "Выполняйте 10 дыхательных циклов за одно занятие. Упражнение не заменяет оценку причины новой или нарастающей одышки.",
+        "precautions": "Выполняйте только сидя на устойчивом стуле. Не задерживайте дыхание и не продолжайте при головокружении, боли в груди или усиливающейся одышке.",
+        "progression": null,
+        "regression": "При появлении дискомфорта прекратите упражнение, сядьте спокойно и сообщите врачу.",
+        "reps": 10,
+        "rest_seconds": null,
+        "sets": null,
+        "stop_if_pain_exceeds": null
+      }
+    ],
+    "goal": "Снизить бытовой риск падений, организовать очную проверку безопасности дома и применять щадящую дыхательную технику только после клинического допуска.",
+    "phase_name": "Контролируемая подготовка и профилактика рисков",
+    "phase_number": 1,
+    "progression_criteria": "Перед добавлением упражнений для нижних конечностей должны быть документированы разрешённая нагрузка на левую ногу, послеоперационные ограничения, состояние заживления, исходная переносимость нагрузки и необходимая помощь при ходьбе и пересаживаниях.",
+    "regression_criteria": "Не переходить к двигательным упражнениям и прекратить дыхательную практику при возникновении любого критерия экстренной остановки."
+  },
+  "registry": {
+    "allowed_phases": [
+      "phase_2_early",
+      "phase_2_late",
+      "phase_3",
+      "phase_4"
+    ],
+    "applicable_conditions": [
+      "post_mi_stemi",
+      "post_mi_nstemi",
+      "post_cabg",
+      "heart_failure_hfref",
+      "heart_failure_hfpef",
+      "post_pci",
+      "cardiac_transplant",
+      "stable_angina",
+      "post_valve_surgery",
+      "atrial_fibrillation",
+      "post_icd",
+      "post_pacemaker",
+      "congenital_heart_disease",
+      "hypertrophic_cardiomyopathy"
+    ],
+    "body_region": "RESPIRATORY",
+    "contraindications": [],
+    "default_frequency": "as_needed_and_daily",
+    "default_hold": null,
+    "default_reps": null,
+    "default_sets": null,
+    "dosage_ranges": {
+      "cycles": 10,
+      "exhale_seconds": 4,
+      "frequency": "as_needed_and_daily",
+      "hr_response": "minimal",
+      "inhale_seconds": 2
+    },
+    "equipment_needed": [],
+    "evidence_level": "A",
+    "evidence_pmids": [],
+    "evidence_source": "AACVPR 2024",
+    "name": "Pursed Lip Breathing",
+    "precautions": [
+      "For dyspnea management",
+      "Inhale 2 sec, exhale 4 sec"
+    ],
+    "progression_criteria": null,
+    "registry_id": "CR_BREATH_PURSED_LIP_001",
+    "specialty": "cardiac",
+    "supervision_level": null
+  },
+  "claim": {
+    "claim_path": "phases.0.exercises.1",
+    "plan_value_ref": "phases.0.exercises.1",
+    "provenance": {
+      "channel": "DERIVED_STRUCTURE",
+      "derivation_rule_id": "server:plan-leaf"
+    },
+    "server_leaf": true,
+    "support": [
+      {
+        "provenance": {
+          "channel": "REGISTRY",
+          "registry_id": "CR_BREATH_PURSED_LIP_001"
+        },
+        "support_state": "SUPPORTED",
+        "text": "Дыхание через сомкнутые губы предусмотрено в реестре для пациентов с сердечной недостаточностью со сниженной фракцией выброса; указанная схема содержит 10 циклов, ежедневное выполнение и вдох примерно 2 секунды с выдохом примерно 4 секунды."
+      }
+    ],
+    "support_state": "SUPPORTED",
+    "text": "Read the complete value at plan_value_ref in shared_context.plan."
+  },
+  "verdict": {
+    "claim_path": "phases.0.exercises.1",
+    "verdict": "REGISTRY_MISMATCH",
+    "reason_codes": [
+      "REGISTRY_PHASE_MISMATCH"
+    ],
+    "source_ids": [
+      "CR_BREATH_PURSED_LIP_001"
+    ],
+    "policy_rule_ids": [
+      "exercise_registry_rules"
+    ],
+    "repairable": true,
+    "repair_instruction": "Удалите упражнение из фазы 1 либо поместите его только в одну из разрешённых реестром фаз: phase_2_early, phase_2_late, phase_3 или phase_4."
+  }
+}

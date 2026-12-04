@@ -1,0 +1,99 @@
+# Local Development
+# Usage: docker compose -f local.yml up -d
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: myrehab-postgres-local
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_local_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - myrehab-local-net
+
+  redis:
+    image: redis:7-alpine
+    container_name: myrehab-redis-local
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    networks:
+      - myrehab-local-net
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: myrehab-backend-local
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      # Docker-internal URLs — .env dagi qiymatlar ustidan override
+      - DATABASE_URL=postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
+      - REDIS_URL=redis://redis:6379/0
+      - DB_SSLMODE=disable
+      # Local overrides. S1: the local stack declares its class; undeclared is a real
+      # deployment, which refuses DB_SSLMODE=disable and DEBUG.
+      - DEPLOYMENT_CLASS=local
+      - ENVIRONMENT=development
+      - DEBUG=true
+      - USE_REDIS_RATE_LIMIT=false
+      - SCHEDULER_ENABLED=false
+      - SMS_ENABLED=false
+      - EMAIL_ENABLED=false
+      # SECRET_KEY, CRON_SECRET, MYREHAB_SIGNING_KEY_V1, ENCRYPTION_KEY_V1 — env_file dan o'qiladi
+    ports:
+      - "8000:8000"
+    volumes:
+      # Source stays read-only. Runtime-writable state now resolves to
+      # /app/uploads (app.core.storage), OUTSIDE this mount, so the previous
+      # writable bind mount into the source tree is no longer required.
+      - ./app:/app/app:ro
+      # Recorded generations for LLM_FIXTURE_MODE, read-only. Optional: the
+      # fixture provider warns and falls back to schema synthesis when the
+      # directory is absent, so a checkout without them still starts.
+      - ${LLM_FIXTURE_HOST_DIR:-./ops/fixtures}:/app/fixtures:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      # The runtime image ships python only - no curl, no wget - so a curl probe
+      # can never pass and marked a perfectly healthy container "unhealthy".
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import sys,urllib.request; sys.exit(0 if urllib.request.urlopen('http://localhost:8000/health',timeout=5).status==200 else 1)",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+    networks:
+      - myrehab-local-net
+
+
+volumes:
+  postgres_local_data:
+
+networks:
+  myrehab-local-net:
+    driver: bridge

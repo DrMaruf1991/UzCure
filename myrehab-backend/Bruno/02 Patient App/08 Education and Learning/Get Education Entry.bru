@@ -1,0 +1,49 @@
+meta {
+  name: Get Education Entry
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/api/patient/education/{{educationId}}
+  body: none
+  auth: bearer
+}
+
+params:query {
+  ~lang: {{lang}}
+}
+
+params:path {
+  education_id: {{educationId}}
+}
+
+auth:bearer {
+  token: {{patientAccessToken}}
+}
+
+docs {
+  # Get Education Entry
+
+  `GET /api/patient/education/{education_id}`
+
+  Get a specific education entry by ID (e.g. 'EDU-KNEE-001').
+
+  | | |
+  |---|---|
+  | App | `patient` |
+  | Role required | `patient` |
+  | Auth | Bearer `{{patientAccessToken}}` |
+  | Route group | `patient_read` |
+  | Rollout | `shadow` - reviewed and mounted; the client may build against it. |
+
+  **Retry (safe_client_retry).** Safe to retry on timeout or 5xx with exponential backoff. Nothing changes server-side.
+
+  ## Responses
+  - `200` Successful Response
+  - `422` Validation Error
+
+  ## Variables
+  - `{{educationId}}` - filled in by `GET /api/patient/education`
+
+}

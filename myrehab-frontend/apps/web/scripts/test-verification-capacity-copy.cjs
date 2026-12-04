@@ -1,0 +1,10 @@
+const assert=require('node:assert/strict');
+const{createLoader,dictionaries}=require('./support/tsx-harness.cjs');
+const {planFailureCopy,planFailureClass}=createLoader().load('src/lib/plan-failures.ts');
+const {resolveOutcome}=createLoader().load('src/components/uz/progression-outcome.ts');
+const code='VERIFICATION_CAPACITY_EXCEEDED';
+assert.equal(planFailureClass(null,code),'validation');
+const copy=planFailureCopy(code);assert.equal(copy.key,'prog.failure.verificationCapacity');assert.equal(copy.remedy,true);
+for(const locale of ['en','ru','uz','uz-Cyrl'])assert.ok(dictionaries[locale][copy.key]);
+const outcome=resolveOutcome({status:'failed',error_code:code,retryable:false,failure_class:'validation'});
+assert.equal(outcome.reason.key,copy.key);console.log('PASS capacity failure is explicit in all locales and classified as validation');

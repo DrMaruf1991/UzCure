@@ -1,0 +1,28 @@
+/* This component owns the plan's grid tracks: the reading column (chapters
+   strip and document) and the doctor's review rail. The rail's docking,
+   width and responsive order live in plan-workstation.css beside the rest of
+   the workstation composition; this file only guarantees that no legacy
+   inspector or navigation breakpoint can place children implicitly. */
+.layout:global(.rg-plan-grid) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  container-type: inline-size;
+}
+
+.document {
+  grid-column: 1;
+  min-width: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.navigation:global(.rg-outline) { min-width: 0; }
+.navigation nav { display: flex; flex-flow: row nowrap; gap: 4px; overflow-x: auto; }
+.navigation :global(.rg-outline-link) { flex: 0 0 auto; min-width: 0; white-space: nowrap; }
+
+@media print {
+  .layout:global(.rg-plan-grid) { display: block; }
+  .navigation:global(.rg-outline) { display: none; }
+}

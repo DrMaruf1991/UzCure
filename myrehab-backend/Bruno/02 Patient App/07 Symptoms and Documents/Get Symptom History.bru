@@ -1,0 +1,43 @@
+meta {
+  name: Get Symptom History
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/api/patient/symptoms
+  body: none
+  auth: bearer
+}
+
+params:query {
+  ~days: 30
+}
+
+auth:bearer {
+  token: {{patientAccessToken}}
+}
+
+docs {
+  # Get Symptom History
+
+  `GET /api/patient/symptoms`
+
+  Get patient's symptom history combining daily check-ins and adverse events.
+  Returns unified list sorted by date descending.
+
+  | | |
+  |---|---|
+  | App | `patient` |
+  | Role required | `patient` |
+  | Auth | Bearer `{{patientAccessToken}}` |
+  | Route group | `patient_read` |
+  | Rollout | `shadow` - reviewed and mounted; the client may build against it. |
+
+  **Retry (safe_client_retry).** Safe to retry on timeout or 5xx with exponential backoff. Nothing changes server-side.
+
+  ## Responses
+  - `200` Successful Response
+  - `422` Validation Error
+
+}

@@ -1,0 +1,58 @@
+meta {
+  name: Get Caregiver Notifications
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/caregiver/notifications
+  body: none
+  auth: bearer
+}
+
+params:query {
+  ~filter_type: all
+  ~limit: 20
+  ~offset: 0
+}
+
+auth:bearer {
+  token: {{caregiverAccessToken}}
+}
+
+script:post-response {
+  const first = (v) => Array.isArray(v) ? v[0] : undefined;
+  const pick = (o, ...keys) => { for (const k of keys) { if (o && o[k] !== undefined && o[k] !== null) return o[k]; } };
+  const save = (name, value) => { if (value !== undefined && value !== null) bru.setEnvVar(name, String(value)); };
+
+  const b = res.getBody() || {};
+  const a = first(b.notifications) || first(b.alerts) || first(b.items) || first(b);
+  save("alertId", pick(a || {}, "id", "alert_id"));
+}
+
+docs {
+  # Get Caregiver Notifications
+
+  `GET /api/caregiver/notifications`
+
+  Return the caregiver's alert stream + counts.
+
+  Tenancy: results scoped to caregiver_links the calling user owns; a
+  caregiver cannot see another caregiver's alerts even if they share a
+  patient.
+
+  | | |
+  |---|---|
+  | App | `caregiver` |
+  | Role required | `caregiver` |
+  | Auth | Bearer `{{caregiverAccessToken}}` |
+  | Route group | `caregiver_read` |
+  | Rollout | `shadow` - reviewed and mounted; the client may build against it. |
+
+  **Retry (safe_client_retry).** Safe to retry on timeout or 5xx with exponential backoff. Nothing changes server-side.
+
+  ## Responses
+  - `200` Successful Response
+  - `422` Validation Error
+
+}

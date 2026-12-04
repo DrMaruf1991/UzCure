@@ -1,0 +1,54 @@
+meta {
+  name: Get Patient Chart
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/api/doctor-patient/patient/{{patientId}}/chart
+  body: none
+  auth: bearer
+}
+
+params:query {
+  ~lang: {{lang}}
+}
+
+params:path {
+  patient_id: {{patientId}}
+}
+
+auth:bearer {
+  token: {{doctorAccessToken}}
+}
+
+docs {
+  # Get Patient Chart
+
+  `GET /api/doctor-patient/patient/{patient_id}/chart`
+
+  Aggregated clinical chart: real medications, recent symptoms, unresolved
+  alerts, and MDT coordinator.
+
+  OWNERSHIP ENFORCED: Doctor must be assigned to this patient.
+  Alert strings are localized to ``lang`` (falls back to the doctor's
+  ``preferred_language``).
+
+  | | |
+  |---|---|
+  | App | `doctor` |
+  | Role required | `doctor` |
+  | Auth | Bearer `{{doctorAccessToken}}` |
+  | Route group | `doctor_read` |
+  | Rollout | `shadow` - reviewed and mounted; the client may build against it. |
+
+  **Retry (safe_client_retry).** Safe to retry on timeout or 5xx with exponential backoff. Nothing changes server-side.
+
+  ## Responses
+  - `200` Successful Response
+  - `422` Validation Error
+
+  ## Variables
+  - `{{patientId}}` - filled in by `GET /api/patient/home`
+
+}

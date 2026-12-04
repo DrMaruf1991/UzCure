@@ -1,0 +1,38 @@
+meta {
+  name: Miss Day
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{baseUrl}}/api/patients/miss-day
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{patientAccessToken}}
+}
+
+docs {
+  # Miss Day
+
+  `POST /api/patients/miss-day`
+
+  Record a missed day (called by system or patient).
+
+  | | |
+  |---|---|
+  | App | `patient` |
+  | Role required | `patient` |
+  | Auth | Bearer `{{patientAccessToken}}` |
+  | Route group | `patient_write` |
+  | Rollout | `disabled` - reviewed and mounted, but NOT cleared for client rollout. It answers if you call it -- confirm with the backend team before shipping a screen on it. |
+
+  **Retry (requires_idempotency_key).** Repeating the call can create a DUPLICATE row. The server does not de-duplicate these today, so never retry automatically -- surface the failure and let the person decide.
+
+  ## Responses
+  - `200` Successful Response
+  - `422` Validation Error
+
+}

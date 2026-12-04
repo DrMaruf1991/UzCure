@@ -1,0 +1,129 @@
+[
+  {
+    "query_id": "Q1",
+    "condition": "Chronic ischemic stroke with persistent hemiparesis and disability",
+    "intervention": "Multidisciplinary neurorehabilitation and functional rehabilitation planning",
+    "population": "Older adults in the chronic phase after ischemic stroke with motor, balance, gait, communication and ADL limitations",
+    "rehabilitation_phase": "Chronic",
+    "drugs": [],
+    "domain": "neurorehabilitation",
+    "status": "REQUIRED",
+    "reason": "The patient has chronic stable post-stroke motor, balance, gait, communication, cognitive and ADL impairment requiring evidence across rehabilitation domains.",
+    "origin_ids": [
+      "case_history"
+    ]
+  },
+  {
+    "query_id": "Q2",
+    "condition": "Chronic post-stroke gait and balance impairment with fall risk",
+    "intervention": "Gait, balance, mobility and fall-risk rehabilitation planning",
+    "population": "Adults with chronic stroke using a cane or wheelchair for community mobility and with previous falls",
+    "rehabilitation_phase": "Chronic",
+    "drugs": [],
+    "domain": "neurorehabilitation",
+    "status": "REQUIRED",
+    "reason": "Berg Balance Scale is 31/56, Timed Up and Go is 27 seconds, gait speed is 0.39 m/s, and two falls occurred in the last year.",
+    "origin_ids": [
+      "case_history"
+    ]
+  },
+  {
+    "query_id": "Q3",
+    "condition": "Chronic post-stroke upper-limb weakness and spasticity",
+    "intervention": "Upper-extremity motor and spasticity rehabilitation planning",
+    "population": "Adults with chronic stroke, right upper-limb weakness, flexor spasticity and limited active movement",
+    "rehabilitation_phase": "Chronic",
+    "drugs": [
+      "baclofen"
+    ],
+    "domain": "neurorehabilitation",
+    "status": "REQUIRED",
+    "reason": "The patient has marked right upper-limb weakness, Modified Ashworth grade 2\u20133 flexor tone and impaired hand function while taking baclofen.",
+    "origin_ids": [
+      "case_history"
+    ]
+  },
+  {
+    "query_id": "Q4",
+    "condition": "Chronic post-stroke aphasia, dysarthria and cognitive-communication impairment",
+    "intervention": "Speech-language and cognitive-communication rehabilitation planning",
+    "population": "Adults with chronic left MCA stroke, expressive aphasia, dysarthria and executive dysfunction",
+    "rehabilitation_phase": "Chronic",
+    "drugs": [],
+    "domain": "communication_rehabilitation",
+    "status": "REQUIRED",
+    "reason": "Persistent non-fluent expressive aphasia, dysarthria, impaired naming, complex-comprehension difficulty and executive dysfunction affect participation and safety.",
+    "origin_ids": [
+      "case_history"
+    ]
+  },
+  {
+    "query_id": "Q5",
+    "condition": "Chronic post-stroke shoulder pain with restricted active elevation",
+    "intervention": "Shoulder and upper-limb rehabilitation planning",
+    "population": "Adults with chronic hemiparetic stroke and painful restricted shoulder movement without acute dislocation",
+    "rehabilitation_phase": "Chronic",
+    "drugs": [
+      "paracetamol",
+      "baclofen"
+    ],
+    "domain": "musculoskeletal_rehabilitation",
+    "status": "REQUIRED",
+    "reason": "Right shoulder pain reaches 5/10 with elevation and active movement is substantially restricted, although no acute injury or dislocation is present.",
+    "origin_ids": [
+      "case_history"
+    ]
+  },
+  {
+    "query_id": "Q6",
+    "condition": "Chronic stroke with atrial fibrillation, hypertension and diabetes during rehabilitation",
+    "intervention": "Exercise safety, monitoring and rehabilitation participation planning",
+    "population": "Older adults with chronic stroke and cardiovascular/metabolic comorbidities receiving rehabilitation",
+    "rehabilitation_phase": "Chronic",
+    "drugs": [
+      "apixaban",
+      "bisoprolol",
+      "perindopril",
+      "amlodipine",
+      "metformin",
+      "empagliflozin",
+      "atorvastatin"
+    ],
+    "domain": "cardiovascular_rehabilitation",
+    "status": "REQUIRED",
+    "reason": "Persistent atrial fibrillation, antihypertensive therapy, diabetes, anticoagulation and reduced exercise tolerance are relevant to rehabilitation safety and monitoring.",
+    "origin_ids": [
+      "case_history"
+    ]
+  },
+  {
+    "query_id": "Q7",
+    "condition": "Chronic stroke with bilateral knee osteoarthritis and lumbar degenerative disease",
+    "intervention": "Mobility and functional rehabilitation planning in the presence of musculoskeletal comorbidity",
+    "population": "Older adults with chronic stroke and coexisting knee osteoarthritis or lumbar degenerative disease",
+    "rehabilitation_phase": "Chronic",
+    "drugs": [
+      "paracetamol"
+    ],
+    "domain": "musculoskeletal_rehabilitation",
+    "status": "SUPPLEMENTARY",
+    "reason": "Bilateral knee pain and chronic mechanical low-back pain independently limit standing, walking and community mobility.",
+    "origin_ids": [
+      "case_history"
+    ]
+  },
+  {
+    "query_id": "Q8",
+    "condition": "Chronic stroke with mild swallowing-related symptoms",
+    "intervention": "Swallowing safety and communication rehabilitation planning",
+    "population": "Adults with chronic stroke tolerating regular diet and thin liquids but reporting occasional cough with rapid drinking",
+    "rehabilitation_phase": "Chronic",
+    "drugs": [],
+    "domain": "dysphagia_rehabilitation",
+    "status": "SUPPLEMENTARY",
+    "reason": "Current swallowing is functionally adequate, but occasional coughing with rapid drinking is relevant to screening and communication of safety considerations.",
+    "origin_ids": [
+      "case_history"
+    ]
+  }
+]

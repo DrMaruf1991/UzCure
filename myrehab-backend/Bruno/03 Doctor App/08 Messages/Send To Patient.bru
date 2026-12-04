@@ -1,0 +1,49 @@
+meta {
+  name: Send To Patient
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/api/messages/send?patient_id=1
+  body: json
+  auth: bearer
+}
+
+params:query {
+  patient_id: 1
+}
+
+auth:bearer {
+  token: {{doctorAccessToken}}
+}
+
+body:json {
+  {
+    "content": "<Content>",
+    "message_type": "text"
+  }
+}
+
+docs {
+  # Send To Patient
+
+  `POST /api/messages/send`
+
+  Send a message from doctor to a patient (REST fallback for WS).
+
+  | | |
+  |---|---|
+  | App | `doctor` |
+  | Role required | `doctor` |
+  | Auth | Bearer `{{doctorAccessToken}}` |
+  | Route group | `doctor_write` |
+  | Rollout | `disabled` - reviewed and mounted, but NOT cleared for client rollout. It answers if you call it -- confirm with the backend team before shipping a screen on it. |
+
+  **Retry (requires_idempotency_key).** Repeating the call can create a DUPLICATE row. The server does not de-duplicate these today, so never retry automatically -- surface the failure and let the person decide.
+
+  ## Responses
+  - `200` Successful Response
+  - `422` Validation Error
+
+}

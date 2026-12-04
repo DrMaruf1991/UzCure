@@ -1,0 +1,406 @@
+{
+  "events": [
+    {
+      "id": 659,
+      "event_type": "enqueued",
+      "from_state": "created",
+      "to_state": "queued",
+      "attempt": 1,
+      "at": "2026-09-24T07:01:28.564237+00:00",
+      "boundary_meta": {
+        "stage": null,
+        "state": null,
+        "call_floor": null,
+        "reset_from": null,
+        "retry": null
+      }
+    },
+    {
+      "id": 660,
+      "event_type": "claimed",
+      "from_state": "queued",
+      "to_state": "running",
+      "attempt": null,
+      "at": "2026-09-24T07:01:28.589979+00:00",
+      "boundary_meta": {
+        "stage": null,
+        "state": null,
+        "call_floor": null,
+        "reset_from": null,
+        "retry": null
+      }
+    },
+    {
+      "id": 661,
+      "event_type": "clinical_stage",
+      "from_state": "running",
+      "to_state": "running",
+      "attempt": null,
+      "at": "2026-09-24T07:01:28.611382+00:00",
+      "boundary_meta": {
+        "stage": "prepare_case",
+        "state": "active",
+        "call_floor": null,
+        "reset_from": null,
+        "retry": null
+      }
+    },
+    {
+      "id": 662,
+      "event_type": "clinical_stage",
+      "from_state": "running",
+      "to_state": "running",
+      "attempt": null,
+      "at": "2026-09-24T07:01:28.622771+00:00",
+      "boundary_meta": {
+        "stage": "prepare_case",
+        "state": "done",
+        "call_floor": null,
+        "reset_from": null,
+        "retry": null
+      }
+    },
+    {
+      "id": 663,
+      "event_type": "clinical_stage",
+      "from_state": "running",
+      "to_state": "running",
+      "attempt": null,
+      "at": "2026-09-24T07:01:28.622777+00:00",
+      "boundary_meta": {
+        "stage": "assess_patient_context",
+        "state": "active",
+        "call_floor": null,
+        "reset_from": null,
+        "retry": null
+      }
+    },
+    {
+      "id": 664,
+      "event_type": "clinical_stage",
+      "from_state": "running",
+      "to_state": "running",
+      "attempt": null,
+      "at": "2026-09-24T07:02:12.839846+00:00",
+      "boundary_meta": {
+        "stage": "assess_patient_context",
+        "state": "done",
+        "call_floor": null,
+        "reset_from": null,
+        "retry": null
+      }
+    },
+    {
+      "id": 665,
+      "event_type": "clinical_stage",
+      "from_state": "running",
+      "to_state": "running",
+      "attempt": null,
+      "at": "2026-09-24T07:02:12.839852+00:00",
+      "boundary_meta": {
+        "stage": "check_readiness",
+        "state": "active",
+        "call_floor": null,
+        "reset_from": null,
+        "retry": null
+      }
+    },
+    {
+      "id": 666,
+      "event_type": "clinical_stage",
+      "from_state": "running",
+      "to_state": "running",
+      "attempt": null,
+      "at": "2026-09-24T07:02:12.950102+00:00",
+      "boundary_meta": {
+        "stage": "check_readiness",
+        "state": "done",
+        "call_floor": null,
+        "reset_from": null,
+        "retry": null
+      }
+    },
+    {
+      "id": 667,
+      "event_type": "clinical_stage",
+      "from_state": "running",
+      "to_state": "running",
+      "attempt": null,
+      "at": "2026-09-24T07:02:12.950103+00:00",
+      "boundary_meta": {
+        "stage": "match_exercises",
+        "state": "active",
+        "call_floor": null,
+        "reset_from": null,
+        "retry": null
+      }
+    },
+    {
+      "id": 668,
+      "event_type": "clinical_stage",
+      "from_state": "running",
+      "to_state": "running",
+      "attempt": null,
+      "at": "2026-09-24T07:02:12.987574+00:00",
+      "boundary_meta": {
+        "stage": "match_exercises",
+        "state": "done",
+        "call_floor": null,
+        "reset_from": null,
+        "retry": null
+      }
+    },
+    {
+      "id": 669,
+      "event_type": "clinical_stage",
+      "from_state": "running",
+      "to_state": "running",
+      "attempt": null,
+      "at": "2026-09-24T07:02:12.987576+00:00",
+      "boundary_meta": {
+        "stage": "retrieve_evidence",
+        "state": "active",
+        "call_floor": null,
+        "reset_from": null,
+        "retry": null
+      }
+    },
+    {
+      "id": 670,
+      "event_type": "clinical_stage",
+      "from_state": "running",
+      "to_state": "running",
+      "attempt": null,
+      "at": "2026-09-24T07:02:23.924205+00:00",
+      "boundary_meta": {
+        "stage": "retrieve_evidence",
+        "state": "done",
+        "call_floor": null,
+        "reset_from": null,
+        "retry": null
+      }
+    },
+    {
+      "id": 671,
+      "event_type": "clinical_stage",
+      "from_state": "running",
+      "to_state": "running",
+      "attempt": null,
+      "at": "2026-09-24T07:02:23.924206+00:00",
+      "boundary_meta": {
+        "stage": "author_grounded_rehabilitation_plan",
+        "state": "active",
+        "call_floor": null,
+        "reset_from": null,
+        "retry": null
+      }
+    },
+    {
+      "id": 672,
+      "event_type": "clinical_stage",
+      "from_state": "running",
+      "to_state": "running",
+      "attempt": null,
+      "at": "2026-09-24T07:04:32.020579+00:00",
+      "boundary_meta": {
+        "stage": "author_grounded_rehabilitation_plan",
+        "state": "done",
+        "call_floor": null,
+        "reset_from": null,
+        "retry": null
+      }
+    },
+    {
+      "id": 673,
+      "event_type": "clinical_stage",
+      "from_state": "running",
+      "to_state": "running",
+      "attempt": null,
+      "at": "2026-09-24T07:04:32.020582+00:00",
+      "boundary_meta": {
+        "stage": "validate_prescriptions",
+        "state": "active",
+        "call_floor": null,
+        "reset_from": null,
+        "retry": null
+      }
+    },
+    {
+      "id": 674,
+      "event_type": "clinical_stage",
+      "from_state": "running",
+      "to_state": "running",
+      "attempt": null,
+      "at": "2026-09-24T07:04:32.026402+00:00",
+      "boundary_meta": {
+        "stage": "validate_prescriptions",
+        "state": "done",
+        "call_floor": null,
+        "reset_from": null,
+        "retry": null
+      }
+    },
+    {
+      "id": 675,
+      "event_type": "clinical_stage",
+      "from_state": "running",
+      "to_state": "running",
+      "attempt": null,
+      "at": "2026-09-24T07:04:32.026405+00:00",
+      "boundary_meta": {
+        "stage": "verify_complete_artifact",
+        "state": "active",
+        "call_floor": null,
+        "reset_from": null,
+        "retry": null
+      }
+    },
+    {
+      "id": 676,
+      "event_type": "clinical_stage",
+      "from_state": "running",
+      "to_state": "running",
+      "attempt": null,
+      "at": "2026-09-24T07:07:00.293604+00:00",
+      "boundary_meta": {
+        "stage": "verify_complete_artifact",
+        "state": "failed",
+        "call_floor": null,
+        "reset_from": null,
+        "retry": null
+      }
+    },
+    {
+      "id": 677,
+      "event_type": "failed",
+      "from_state": "running",
+      "to_state": "failed",
+      "attempt": null,
+      "at": "2026-09-24T07:07:00.293606+00:00",
+      "boundary_meta": {
+        "stage": null,
+        "state": null,
+        "call_floor": null,
+        "reset_from": null,
+        "retry": null
+      }
+    },
+    {
+      "id": 774,
+      "event_type": "manual_retry",
+      "from_state": "failed",
+      "to_state": "queued",
+      "attempt": null,
+      "at": "2026-09-24T07:46:45.051356+00:00",
+      "boundary_meta": {
+        "stage": null,
+        "state": null,
+        "call_floor": "219",
+        "reset_from": "verification",
+        "retry": "1"
+      }
+    },
+    {
+      "id": 775,
+      "event_type": "claimed",
+      "from_state": "queued",
+      "to_state": "running",
+      "attempt": null,
+      "at": "2026-09-24T07:46:45.087386+00:00",
+      "boundary_meta": {
+        "stage": null,
+        "state": null,
+        "call_floor": null,
+        "reset_from": null,
+        "retry": null
+      }
+    },
+    {
+      "id": 776,
+      "event_type": "clinical_stage",
+      "from_state": "running",
+      "to_state": "running",
+      "attempt": null,
+      "at": "2026-09-24T07:46:45.327563+00:00",
+      "boundary_meta": {
+        "stage": "verify_complete_artifact",
+        "state": "active",
+        "call_floor": null,
+        "reset_from": null,
+        "retry": null
+      }
+    },
+    {
+      "id": 777,
+      "event_type": "clinical_stage",
+      "from_state": "running",
+      "to_state": "running",
+      "attempt": null,
+      "at": "2026-09-24T07:48:04.003931+00:00",
+      "boundary_meta": {
+        "stage": "verify_complete_artifact",
+        "state": "done",
+        "call_floor": null,
+        "reset_from": null,
+        "retry": null
+      }
+    },
+    {
+      "id": 778,
+      "event_type": "clinical_stage",
+      "from_state": "running",
+      "to_state": "running",
+      "attempt": null,
+      "at": "2026-09-24T07:48:04.003934+00:00",
+      "boundary_meta": {
+        "stage": "bind_demonstrations",
+        "state": "active",
+        "call_floor": null,
+        "reset_from": null,
+        "retry": null
+      }
+    },
+    {
+      "id": 779,
+      "event_type": "clinical_stage",
+      "from_state": "running",
+      "to_state": "running",
+      "attempt": null,
+      "at": "2026-09-24T07:48:04.01868+00:00",
+      "boundary_meta": {
+        "stage": "bind_demonstrations",
+        "state": "failed",
+        "call_floor": null,
+        "reset_from": null,
+        "retry": null
+      }
+    },
+    {
+      "id": 780,
+      "event_type": "failed",
+      "from_state": "running",
+      "to_state": "failed",
+      "attempt": null,
+      "at": "2026-09-24T07:48:04.018681+00:00",
+      "boundary_meta": {
+        "stage": null,
+        "state": null,
+        "call_floor": null,
+        "reset_from": null,
+        "retry": null
+      }
+    }
+  ],
+  "job": [
+    {
+      "id": "267b2f637cfd4e3591eeb7fb059444fa",
+      "status": "failed",
+      "attempt_count": 2,
+      "created_at": "2026-09-24T07:01:28.459903+00:00",
+      "started_at": "2026-09-24T07:46:45.084855+00:00",
+      "completed_at": "2026-09-24T07:48:04.006518+00:00",
+      "progress_step": "bind_demonstrations",
+      "error_code": "CANDIDATE_TECHNICAL_FAILURE:registry_binding_missing"
+    }
+  ]
+}

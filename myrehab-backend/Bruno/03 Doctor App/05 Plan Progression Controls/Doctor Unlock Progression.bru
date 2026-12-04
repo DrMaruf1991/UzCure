@@ -1,0 +1,59 @@
+meta {
+  name: Doctor Unlock Progression
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/api/dashboard/unlock/{{planId}}
+  body: none
+  auth: bearer
+}
+
+params:query {
+  ~reason: Doctor resumed progression after safety review
+}
+
+params:path {
+  plan_id: {{planId}}
+}
+
+auth:bearer {
+  token: {{doctorAccessToken}}
+}
+
+docs {
+  # Doctor Unlock Progression
+
+  `POST /api/dashboard/unlock/{plan_id}`
+
+  Doctor resumes a progression they locked.
+
+  The mirror of `doctor_lock_progression`, and the reason it exists: `/lock`
+  shipped without one. `/unlock-phase` is NOT it — that is a 307 to
+  `advance-phase`, which moves the patient FORWARD a phase. A doctor who
+  paused a plan for a safety review and then cleared it had no way to put
+  the plan back where it was; the only endpoint named "unlock" would have
+  advanced the patient instead.
+
+  Clears the whole lock tuple rather than just the flag, so a later read of
+  `lock_reason` cannot describe a lock that is no longer in force.
+
+  | | |
+  |---|---|
+  | App | `doctor` |
+  | Role required | `doctor` |
+  | Auth | Bearer `{{doctorAccessToken}}` |
+  | Route group | `doctor_write` |
+  | Rollout | `disabled` - reviewed and mounted, but NOT cleared for client rollout. It answers if you call it -- confirm with the backend team before shipping a screen on it. |
+
+  **Retry (server_idempotent).** Repeating the call produces the same end state, so a retry is safe -- but it is a WRITE, so retry with backoff, not in a tight loop.
+
+  ## Responses
+  - `200` Successful Response
+  - `422` Validation Error
+
+  ## Variables
+  - `{{planId}}` - filled in by `GET /api/dashboard/daily-plan`
+
+}

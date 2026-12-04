@@ -1,0 +1,38 @@
+meta {
+  name: Get Message File
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/messages/files/{message_id}
+  body: none
+  auth: inherit
+}
+
+params:path {
+  message_id: {{message_id}}
+}
+
+docs {
+  # Get Message File
+
+  `GET /api/messages/files/{message_id}`
+
+  Serve a chat attachment to a participant of the active assignment.
+
+  | | |
+  |---|---|
+  | App | `shared` |
+  | Role required | `authenticated` |
+  | Auth | Bearer `{{accessToken}}` - whichever role signed in last |
+  | Route group | `shared_read` |
+  | Rollout | `disabled` - reviewed and mounted, but NOT cleared for client rollout. It answers if you call it -- confirm with the backend team before shipping a screen on it. |
+
+  **Retry (safe_client_retry).** Safe to retry on timeout or 5xx with exponential backoff. Nothing changes server-side.
+
+  ## Responses
+  - `200` Successful Response
+  - `422` Validation Error
+
+}

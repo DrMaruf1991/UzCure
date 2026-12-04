@@ -1,0 +1,74 @@
+{
+ "area": "wave b2a: the owner's orchestrator wired - registry-first per-need retrieval, need decisions, one external gap continuation, no exercise from memory, force-match, SPEC-X5",
+ "branch": "feat/b2a-orchestrator-registry-first",
+ "base": "main 68d8c64",
+ "resolutions": [
+  {
+   "ids": ["SPEC-X5"],
+   "status": "ELIMINATED",
+   "root": "application/pipeline/verify_support.py:61 _SAFETY_NEED_LABEL keyword regex (safety|stop) over the model's free-text evidence-question domain decided which uncited passages reach the verifier, plus a need_kind branch no schema let the model write",
+   "fix_commit": "ba615d3",
+   "test": "tests/unit/test_safety_query_label_boundaries.py; tests/unit/test_safety_evidence_reaches_the_verifier.py; tests/independence/test_no_language_lexicons_or_clinical_examples.py (SPEC-X5 strict-xfail marker removed)",
+   "fail_before": "68d8c64 (scratchpad/fb_b2a.sh): 23 failed, 32 passed over the three files",
+   "pass_after": "ba615d3: 60 passed, 4 xfailed (the remaining pending items)",
+   "note": "Each evidence question carries a structured `safety_question` boolean (optional server-side so recorded assessments validate; the strict wire asks for it). A recorded assessment without it names no safety question: on replay the verifier receives only cited passages for those jobs (replay answers by stage, so its plans are unchanged)."
+  },
+  {
+   "ids": ["SPEC-ORCHESTRATOR", "HX L-13"],
+   "status": "ELIMINATED (for assessments that name retrieval_needs; legacy assessments keep the HX L-13 40-row pool)",
+   "root": "application/pipeline/sources.py _registry_candidates -> exercise_repo.pool_for: a flat lexical top-40 pool (candidate_pipeline registry_pool_limit=40); the merged RegistryRetrievalService (infrastructure/registry_retrieval.py) was not wired; the model never decided what to search",
+   "fix_commit": "1a8ac2e",
+   "test": "tests/unit/test_orchestrator_registry_first_end_to_end.py (5); tests/unit/test_registry_first_orchestration_rules.py (23)",
+   "fail_before": "68d8c64: both files fail at collection (registry_orchestration absent); revert-proof on 1a8ac2e: retrieval wiring disabled in sources.py -> 5 of 5 end-to-end tests fail; durable cap +1 disabled in call_recorder.py -> 4 fail (PhysicalCallCapReached at the 6th request)",
+   "pass_after": "1a8ac2e: 28 passed; full suite tests/unit 5341 passed, 2 failed (test_health_only_worker_boot x2, identical on main), tests --ignore=tests/unit 2147 passed after the two pinned-contract updates, replay 24/24 plans, stage sequences unchanged",
+   "note": "Call 1 retrieval_needs (<=24, English query <=300, origin ids bound) -> registry_by_need (service built once per job; lexical-only and disclosed when the embedding provider cannot be built) -> Call 2 registry_candidates_by_need (rank, has_video, stored instruction; no scores) -> need_decisions (REGISTRY id enum per need | NO_INTERNAL_FIT + external_query) -> exactly those PubMed queries -> ONE continuation (author_gap_continuation, logical call 2; physical cap 6 only then). The decision row HX L-13 (keep 40 rows) is superseded by the owner design for the new path."
+  },
+  {
+   "ids": ["SPEC-NO-INVENTED-EXERCISES", "RG-3"],
+   "status": "ELIMINATED",
+   "root": "llm_functions.py AUTHOR prompt (main :1299-1305) permitted 'Author an exercise only when no offered row fits ... registry_gap_reason ... and its own dose' (memory); entities.py exercise_id/evidence_pmids descriptions (main :519-555) allowed it; pipeline/admission.py (main :165-167, :222-226) admitted a DERIVED_STRUCTURE statement as a model-authored exercise; nothing on the server required a retrieved citation",
+   "fix_commit": "1a8ac2e",
+   "test": "tests/unit/test_verified_external_exercise_fallback.py::test_an_external_exercise_without_a_retrieved_citation_is_withheld; tests/unit/test_registry_first_orchestration_rules.py::test_an_exercise_outside_the_registry_needs_a_retrieved_citation, ::test_admission_no_longer_counts_derived_structure_as_an_exercise; tests/unit/test_orchestrator_registry_first_end_to_end.py::test_unoffered_ids_and_an_exercise_from_memory_are_withheld_and_the_plan_is_delivered, ::test_an_uncited_gap_exercise_is_withheld_by_the_server",
+   "fail_before": "68d8c64 (scratchpad/fb_b2a.sh): test_an_external_exercise_without_a_retrieved_citation_is_withheld[0] and [4] failed (the uncited exercise was delivered), test_registry_roots_w4::test_the_author_contract_requires_a_gap_reason_and_a_dose failed (the memory permission was in the prompt); revert-proof on 1a8ac2e: server gate disabled -> 3 failed",
+   "pass_after": "1a8ac2e: passed; replay NEW-main-b1 -> NEW-b2a: 24/24 plans, stage sequences changed 0, 15 uncited authored exercises withheld in 7 plans (registry:AUTHORED_EXERCISE_UNCITED), findings delta authored_exercise_uncited_withheld +7, ai_exercise_registry_review -15, exercise_dose_awaiting_doctor -4, phase_exercises_awaiting_doctor +1 (job 84b2265e: all 5 exercises were authored from memory; its phase is delivered empty for the doctor)",
+   "note": "Server gate registry_orchestration.uncited_authored_exercises: an exercise without a registry id is kept only with evidence_pmids (already membership-checked) or a GENERAL_EVIDENCE statement at its path citing a retrieved PMID. The verifier is not relied on. 4-language finding AUTHORED_EXERCISE_UNCITED_WITHHELD (DOCTOR_ATTENTION)."
+  },
+  {
+   "ids": ["SPEC-FORCE-MATCH", "C1-6"],
+   "status": "ELIMINATED (server side and verifier contract); the verifier's judgement on real cases needs the paid milestone run",
+   "root": "pipeline/registry_binding.py registry_support_statements (main :503-611) marks a registry exercise SUPPORTED by its dose range only; nothing asked whether the row serves the need it was chosen for",
+   "fix_commit": "1a8ac2e",
+   "test": "tests/unit/test_orchestrator_registry_first_end_to_end.py::test_a_verifier_need_mismatch_withholds_the_registry_exercise, ::test_unoffered_ids_and_an_exercise_from_memory_are_withheld_and_the_plan_is_delivered; tests/unit/test_registry_first_orchestration_rules.py::test_a_registry_exercise_must_name_a_need_that_offered_it, ::test_the_need_mismatch_reading_takes_the_last_verdict_per_path, ::test_the_verifier_is_asked_whether_each_exercise_fits_its_need",
+   "fail_before": "revert-proof on 1a8ac2e: need binding disabled -> 1 failed; NEED_MISMATCH withholding disabled -> 1 failed",
+   "pass_after": "1a8ac2e: passed",
+   "note": "Exercise.need_id (internal, stripped by to_api_dict). Server: a registry exercise must name a need that offered its id and was not declared NO_INTERNAL_FIT (registry:EXERCISE_NOT_OFFERED_FOR_NEED). Verifier: checklist item 'need fit' with shared_context.registry_needs; a NEED_MISMATCH refusal (last verdict per path) withholds (registry:NEED_MISMATCH), never a doctor draft. No clinical list."
+  },
+  {
+   "ids": ["V2-N1"],
+   "status": "ELIMINATED (extended to need level)",
+   "root": "an id the server did not offer must be withheld, not fatal; with candidates per need the offer is per need",
+   "fix_commit": "1a8ac2e",
+   "test": "tests/unit/test_registry_first_orchestration_rules.py::test_decisions_are_checked_against_the_needs_own_candidates; tests/unit/test_orchestrator_registry_first_end_to_end.py::test_unoffered_ids_and_an_exercise_from_memory_are_withheld_and_the_plan_is_delivered",
+   "fail_before": "68d8c64: not applicable (no need decisions existed)",
+   "pass_after": "1a8ac2e: passed",
+   "note": "The wire enum restricts each need's registry_id to its candidates; the server validates against the unbound schema, so a recorded or relaxed answer naming another need's row is a REGISTRY_NEED_DECISION_INVALID finding, never a stop."
+  },
+  {
+   "ids": ["SPEC-ORCHESTRATOR-POLICY"],
+   "status": "ELIMINATED in code; SIGNING NEEDED",
+   "root": "the signed staging bundle note (uzcure-rehab-policy-2026-10-03.staging.json exercise_registry_rules) says 'a miss falls through to authored, verified content' and is sent to every call as the policy block",
+   "fix_commit": "c8d079e",
+   "test": "tests/unit/test_registry_first_policy_bundle.py (5)",
+   "fail_before": "68d8c64 (scratchpad/fb_b2a.sh): 3 of 5 failed (bundle absent); the 2 that pass pin the unchanged staging bundle and the absence of a note reader",
+   "pass_after": "c8d079e: 5 passed",
+   "note": "New unsigned draft version uzcure-rehab-policy-2026-10-05.registry-first.draft.json; loads only in development/test (CF-1). No code reads the note. Signing: the owner names himself in approved_by, the -draft suffix leaves the version, and PLAN_V3_APPROVED_POLICY_HASH is set to the bundle's policy_hash."
+  }
+ ],
+ "not_verified": [
+  "Any paid call: no new recording exists for retrieval_needs, need_decisions or author_gap_continuation; the corpus replays only the legacy path.",
+  "Real-embedding recall: the eval ran the wired lexical-only arm (recall@5 0.4286, @10 0.5714, @40 0.7143 on 7 needs); the vector arm needs stored registry vectors and query embeddings (paid).",
+  "Gap continuation latency and token size (GAP_CONTINUATION_RESERVE_SECONDS=30, budget 8192 output tokens are scheduling figures, not measurements) and its fit inside 240 s.",
+  "Whether the verifier actually raises NEED_MISMATCH on force-matched rows in real cases.",
+  "has_video in the Call 2 row (lead's design) beside the standing rule 'video never drives selection': the prompt says it is never a reason to choose; only a paid run shows whether selection shifts."
+ ]
+}

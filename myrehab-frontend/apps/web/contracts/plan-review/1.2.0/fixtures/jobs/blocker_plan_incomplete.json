@@ -1,0 +1,354 @@
+{
+  "attempt_count": 1,
+  "clinical_stages": [],
+  "completed_at": "2026-10-06T00:00:00+00:00",
+  "condition": {
+    "dispatch_recovery": {
+      "checkpoint_pending_calls": null,
+      "checkpoint_state": "not_recorded",
+      "in_flight_until": null,
+      "owner_action": "none",
+      "replay_authorized": false,
+      "scope": "retained_checkpoint_and_call_ledger",
+      "state": "none_observed"
+    },
+    "history_coverage": "retained_only",
+    "logical_stage_count": 0,
+    "observed_at": "2026-10-06T00:00:00+00:00",
+    "physical_budget": "within",
+    "physical_call_limit": 3,
+    "reasons": [],
+    "recorded_pending_calls": 0,
+    "remaining_calls": 3,
+    "reserved_calls": 0,
+    "scope": "retained_call_ledger",
+    "snapshot_state": "observed",
+    "stage_ownership": "recognized",
+    "version": 1
+  },
+  "configuration_hold": null,
+  "cost_is_partial": null,
+  "created_at": "2026-10-06T00:00:00+00:00",
+  "edit_count": 0,
+  "episode_status": null,
+  "error_code": null,
+  "error_detail": null,
+  "error_message": null,
+  "escalation_level": null,
+  "escalation_reasons": [],
+  "failure_class": null,
+  "fixture": {
+    "first_blocker": "PLAN_INCOMPLETE",
+    "scenario": "blocker_plan_incomplete",
+    "via_route": true
+  },
+  "generation_completion": {
+    "contract_version": "generation-completion/1.0.0",
+    "draft_available": false,
+    "held_sentences": {},
+    "initial_generation_complete": true,
+    "locale_states": {
+      "en": "MISSING",
+      "ru": "MISSING",
+      "uz": "MISSING",
+      "uz-cyrl": "MISSING"
+    },
+    "master_revision": "55623a77bbc8737d4189a835fd23e626c5190738dbbcf46f31d5479f660f3adc",
+    "plan_available": false,
+    "ready_languages": [],
+    "reasons": [
+      "en:no_plan_generated",
+      "ru:no_plan_generated",
+      "uz:no_plan_generated",
+      "uz-cyrl:no_plan_generated"
+    ],
+    "required_languages": [
+      "en",
+      "ru",
+      "uz",
+      "uz-cyrl"
+    ],
+    "state": "incomplete"
+  },
+  "generation_deadline_at": "2026-10-06T00:00:00+00:00",
+  "generation_strategy": "three_stage",
+  "has_original_result": false,
+  "heartbeat_age_seconds": null,
+  "is_actionable": null,
+  "job_id": "fixture-blocker_plan_incomplete",
+  "liveness": "terminal",
+  "outcome": "draft_incomplete",
+  "outcome_kind": null,
+  "output_language": "en",
+  "patient_id": null,
+  "phases": [
+    {
+      "completed_at": null,
+      "id": "understanding",
+      "started_at": null,
+      "state": "done"
+    },
+    {
+      "completed_at": null,
+      "id": "constructing",
+      "started_at": null,
+      "state": "done"
+    },
+    {
+      "completed_at": null,
+      "id": "verifying",
+      "started_at": null,
+      "state": "done"
+    }
+  ],
+  "plan_id": null,
+  "progress_step": "done",
+  "provider_selection": null,
+  "result": {
+    "__meta": {
+      "presentation": {
+        "attestation_pending": false,
+        "authority": "generated",
+        "available_languages": [],
+        "contract_version": "clinical_master/1",
+        "displayed_language": "en",
+        "editable": true,
+        "fallback": null,
+        "held_sentences": [],
+        "last_attestation": null,
+        "locale_states": {
+          "en": "MISSING",
+          "ru": "MISSING",
+          "uz": "MISSING",
+          "uz-cyrl": "MISSING"
+        },
+        "master_revision": "55623a77bbc8737d4189a835fd23e626c5190738dbbcf46f31d5479f660f3adc",
+        "no_plan_reason": "no_plan_generated",
+        "not_ready": null,
+        "plan_available": false,
+        "presentation_revision": "4f247362b0e249b90462214d925d5ba89652a9602998dfc313dae9458cb0018f",
+        "refresh": {
+          "eligible": false,
+          "reason": "PRESENTATIONS_CURRENT"
+        },
+        "requested_language": "en",
+        "requested_state": "MISSING",
+        "requested_view_language": "en",
+        "scope": "plan_body",
+        "view_state": "MISSING"
+      },
+      "safety": {
+        "media_bindings": [],
+        "pipeline": "three-layer"
+      }
+    },
+    "actions": {
+      "approve_button": "Approve",
+      "edit_button": "Edit",
+      "reject_button": "Reject"
+    },
+    "diet_plan": {
+      "additional_recommendations": [],
+      "foods_to_avoid": [],
+      "recommended_foods": [],
+      "supplements": [],
+      "tailored_for": []
+    },
+    "drug_interactions": [],
+    "medication_schedule": [],
+    "output_language": "en",
+    "phases": [],
+    "plan_metadata": {
+      "diagnosis_short": "Knee osteoarthritis",
+      "patient_id": "1",
+      "patient_name": "",
+      "post_discharge_cap_weeks": 2,
+      "post_discharge_note": "Continue at home",
+      "start_date": "2026-09-21",
+      "total_duration_weeks": 4
+    },
+    "red_flags": [
+      "Sudden calf pain"
+    ],
+    "safety_alerts": [
+      {
+        "alert": "Stop if the knee swells",
+        "alert_severity": "none",
+        "detail": "New swelling ends the session.",
+        "finding_id": "cc8575c3e8cb"
+      }
+    ],
+    "verdict": "proceed"
+  },
+  "retryable": null,
+  "review": {
+    "contract_version": "plan-review/1.2.0",
+    "counts": {
+      "blocking": 2,
+      "by_gate": {
+        "editable_field": 2,
+        "record": 0,
+        "safety_decision": 0
+      },
+      "by_kind": {
+        "acute_review": 0,
+        "critical_interaction": 0,
+        "disclosure": 0,
+        "exercise_draft": 0,
+        "finding_group": 0,
+        "required_content": 2,
+        "safety_alert": 0,
+        "source_preparation": 0,
+        "start_date": 0,
+        "timeline": 0
+      },
+      "by_severity": {
+        "attention": 0,
+        "critical": 0,
+        "none": 2
+      },
+      "decided": 0,
+      "notes": 0,
+      "notes_by_gate": {
+        "editable_field": 0,
+        "record": 0
+      },
+      "total": 2
+    },
+    "decision_queue": [
+      {
+        "allowed_actions": [
+          "edit"
+        ],
+        "blocking_reason": "PLAN_INCOMPLETE",
+        "blocks_approval": true,
+        "code": "PLAN_INCOMPLETE",
+        "current_decision": null,
+        "details": {
+          "paths": [
+            "plan.phases",
+            "plan.phases"
+          ]
+        },
+        "finding_ids": [],
+        "gate": "editable_field",
+        "id": "required_content:PLAN_INCOMPLETE",
+        "kind": "required_content",
+        "outcome": null,
+        "revision": 0,
+        "severity": "none",
+        "targets": [
+          "plan.phases",
+          "plan.phases"
+        ]
+      },
+      {
+        "allowed_actions": [
+          "edit"
+        ],
+        "blocking_reason": "NO_EXERCISE",
+        "blocks_approval": true,
+        "code": "NO_EXERCISE",
+        "current_decision": null,
+        "details": {},
+        "finding_ids": [],
+        "gate": "editable_field",
+        "id": "required_content:NO_EXERCISE",
+        "kind": "required_content",
+        "outcome": null,
+        "revision": 0,
+        "severity": "none",
+        "targets": []
+      }
+    ],
+    "exercises": [],
+    "notes": [],
+    "plan_fields": [
+      {
+        "path": "plan_metadata.start_date",
+        "state": "stated",
+        "unit": "iso_date"
+      },
+      {
+        "path": "plan_metadata.post_discharge_cap_weeks",
+        "state": "stated",
+        "unit": "week"
+      },
+      {
+        "path": "plan_metadata.reward_day",
+        "state": "not_applicable",
+        "unit": "weekday"
+      }
+    ],
+    "readiness": {
+      "approvable": false,
+      "blockers": [
+        {
+          "details": {
+            "paths": [
+              "plan.phases",
+              "plan.phases"
+            ]
+          },
+          "reason": "PLAN_INCOMPLETE",
+          "resolution": "edit"
+        },
+        {
+          "details": {},
+          "reason": "NO_EXERCISE",
+          "resolution": "edit"
+        }
+      ],
+      "ready_for_decision": false,
+      "revision": 0
+    },
+    "revision": 0
+  },
+  "self_check": {
+    "consistent": true,
+    "contract_version": "job-self-check/2",
+    "violations": []
+  },
+  "self_report": null,
+  "server_time": "2026-10-06T00:00:00+00:00",
+  "stage_timeline": [],
+  "stage_usage": null,
+  "started_at": null,
+  "status": "succeeded",
+  "timing": {
+    "admitted_at": "2026-10-06T00:00:00+00:00",
+    "clock_origin": "durable_server_admission",
+    "contract_version": "generation-timing/1.0.0",
+    "current_attempt_elapsed_seconds": 139.0,
+    "current_attempt_run_seconds": 139.0,
+    "current_attempt_started_at": "2026-10-06T00:00:00+00:00",
+    "end_to_end_seconds": 140.0,
+    "episode_elapsed_seconds": 140.0,
+    "episode_first_dispatch_at": "2026-10-06T00:00:00+00:00",
+    "episode_queue_seconds": 1.0,
+    "episode_run_seconds": 139.0,
+    "episode_slo_exceeded": false,
+    "episode_started_at": "2026-10-06T00:00:00+00:00",
+    "episode_wait_seconds": 0.0,
+    "first_dispatch_at": "2026-10-06T00:00:00+00:00",
+    "four_language_completion_seconds": null,
+    "four_language_slo_met": null,
+    "generation_seconds": 139.0,
+    "intervals_known": true,
+    "machine_generation_complete": null,
+    "objective_met": null,
+    "observed_at": "2026-10-06T00:00:00+00:00",
+    "outcome": null,
+    "queue_seconds": 1.0,
+    "run_seconds": 139.0,
+    "slo_exceeded": false,
+    "slo_objective_seconds": 240.0,
+    "timing_issues": [],
+    "wait_seconds": 0.0
+  },
+  "unknown_usage_calls": null,
+  "verdict": "proceed",
+  "wait": null,
+  "watchdog": null,
+  "worker_id": null
+}

@@ -1,0 +1,54 @@
+meta {
+  name: Skip Medication
+  type: http
+  seq: 11
+}
+
+post {
+  url: {{baseUrl}}/api/patient-medications/{{medId}}/skip?slot=<Slot>
+  body: none
+  auth: bearer
+}
+
+params:query {
+  slot: <Slot>
+}
+
+params:path {
+  med_id: {{medId}}
+}
+
+auth:bearer {
+  token: {{patientAccessToken}}
+}
+
+docs {
+  # Skip Medication
+
+  `POST /api/patient-medications/{med_id}/skip`
+
+  Patient marks a dose as deliberately skipped.
+
+  Validates:
+    - `slot` is among the medication's resolved dose_times
+    - current time ≥ slot − PRE_WINDOW_MIN (no pre-skip)
+    - no existing intake for (med, today, slot)
+
+  | | |
+  |---|---|
+  | App | `patient` |
+  | Role required | `patient` |
+  | Auth | Bearer `{{patientAccessToken}}` |
+  | Route group | `patient_write` |
+  | Rollout | `disabled` - reviewed and mounted, but NOT cleared for client rollout. It answers if you call it -- confirm with the backend team before shipping a screen on it. |
+
+  **Retry (requires_idempotency_key).** Repeating the call can create a DUPLICATE row. The server does not de-duplicate these today, so never retry automatically -- surface the failure and let the person decide.
+
+  ## Responses
+  - `201` Successful Response
+  - `422` Validation Error
+
+  ## Variables
+  - `{{medId}}` - filled in by `GET /api/patient-medications/my`
+
+}

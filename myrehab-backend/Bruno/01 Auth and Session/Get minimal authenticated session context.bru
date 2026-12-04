@@ -1,0 +1,35 @@
+meta {
+  name: Get minimal authenticated session context
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/api/auth/session-context
+  body: none
+  auth: inherit
+}
+
+docs {
+  # Get minimal authenticated session context
+
+  `GET /api/auth/session-context`
+
+  Returns a PHI-free, backend-authorized identity and workspace context for server-rendered web clients.
+
+  | | |
+  |---|---|
+  | App | `shared` |
+  | Role required | `authenticated` |
+  | Auth | Bearer `{{accessToken}}` - whichever role signed in last |
+  | Route group | `shared_auth` |
+  | Rollout | `shadow` - reviewed and mounted; the client may build against it. |
+
+  **Retry (safe_client_retry).** Safe to retry on timeout or 5xx with exponential backoff. Nothing changes server-side.
+
+  ## Responses
+  - `200` Successful Response
+  - `401` Not authenticated
+  - `422` Validation Error
+
+}

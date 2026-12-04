@@ -1,0 +1,21 @@
+services:
+  api:
+    # Audit FIX #1 (2026-10-25): the guardrail may run to 480 s; the image drains 500 s (start.sh
+    # graceful 530 s), so the STAGING stop budget is 540 s. Staging-only: production's shared
+    # app.yml is never edited.
+    stop_grace_period: 540s
+    environment:
+      MYREHAB_CONTAINER_STOP_GRACE: 540s
+      UZCURE_INSTANCE_ID: staging-api
+      # Null removes the legacy inherited key. compose() prevents shell rehydration.
+      WEBSITE_INSTANCE_ID: null
+    volumes:
+      - /srv/myrehab/web/media/exercise-videos:/var/lib/myrehab/native-media-source:ro
+      - /srv/myrehab/data/staging/native-media:/var/lib/myrehab/native-media
+  # Owner 2026-10-11: uploads are scanned on staging (fail-closed without a scanner).
+  clamav:
+    image: clamav/clamav:1.4.3
+    restart: unless-stopped
+    mem_limit: 3g
+    networks:
+      internal: {}

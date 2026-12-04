@@ -1,0 +1,218 @@
+# Production release pipeline with independently authenticated root admission.
+#
+# Architectural contract:
+# 1. Production-only, zero staging/preview triggers, NO invented manual approval gates
+#    (Commit -> Push -> Automated Validation -> Green -> Production Deployment).
+# 2. Private engine repo checkout uses a single-repo READ-ONLY SSH deploy key secret
+#    `ENGINE_REPO_READ_KEY` (`actions/checkout` `ssh-key:`), never a broad PAT.
+# 3. Same-SHA CI + secret-scan green gate with non-self-referential CI artifact manifest
+#    (`verify_ci_gate_v2.py`: retries/PRs/forks/non-main fail closed; no fake `--ref main`).
+# 4. Pre-deploy isolated assembled-overlay verification on the pinned base image
+#    (`verify_assembled_overlay_runtime.py` + `myrehab-deploy prod-release`) before any
+#    production container or DB mutation.
+# 5. NOTE (PIPELINE_INFRA_STATE.md): Historical main Actions `startup_failure` root is
+#    undetermined (not asserted as a YAML defect; actionlint reports only unknown custom
+#    runner label). Replace the old push-to-staging workflow BEFORE installing/registering
+#    the self-hosted runner.
+name: Deploy Production to Hetzner
+
+on:
+  workflow_run:
+    workflows: ["CI"]
+    branches: [main]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: Target environment (production only; fail-closed)
+        type: choice
+        options: [prod]
+        default: prod
+        required: true
+      ci_run_id:
+        description: Exact successful CI workflow run ID on main to deploy
+        type: string
+        required: true
+      confirm_release_id:
+        description: Must exactly match release_id in the CI-stamped manifest artifact
+        type: string
+        required: true
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: deploy-backend-engine-prod
+  cancel-in-progress: false
+
+jobs:
+  verify-ci-artifact-and-gates:
+    name: Verify CI Artifact & Same-SHA Gates
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    if: >-
+      (github.event_name == 'workflow_run' &&
+       github.event.workflow_run.event == 'push' &&
+       github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.head_branch == 'main' &&
+       github.event.workflow_run.head_repository.full_name == github.repository) ||
+      (github.event_name == 'workflow_dispatch' &&
+       github.ref == 'refs/heads/main' &&
+       inputs.environment == 'prod')
+    outputs:
+      target_sha: ${{ steps.resolve.outputs.target_sha }}
+      ci_run_id: ${{ steps.resolve.outputs.ci_run_id }}
+      ci_run_attempt: ${{ steps.resolve.outputs.ci_run_attempt }}
+      release_id: ${{ steps.gate.outputs.release_id }}
+      artifact_sha256: ${{ steps.gate.outputs.artifact_sha256 }}
+      pinned_engine_commit: ${{ steps.gate.outputs.pinned_engine_commit }}
+    steps:
+      - name: Resolve actual ref, event, repo, and CI run ID
+        id: resolve
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          WR_EVENT: ${{ github.event.workflow_run.event }}
+          WR_SHA: ${{ github.event.workflow_run.head_sha }}
+          WR_BRANCH: ${{ github.event.workflow_run.head_branch }}
+          WR_HEAD_REPO: ${{ github.event.workflow_run.head_repository.full_name }}
+          WR_RUN_ID: ${{ github.event.workflow_run.id }}
+          DISPATCH_SHA: ${{ github.sha }}
+          DISPATCH_REF: ${{ github.ref }}
+          DISPATCH_REPO: ${{ github.repository }}
+          DISPATCH_CI_RUN_ID: ${{ inputs.ci_run_id || '' }}
+          INPUT_ENV: ${{ inputs.environment || 'prod' }}
+        run: |
+          set -euo pipefail
+          [[ "$INPUT_ENV" == "prod" ]] || { echo "REFUSED: environment must be 'prod'" >&2; exit 2; }
+          if [[ "$EVENT_NAME" == "workflow_run" ]]; then
+            echo "target_sha=$WR_SHA" >> "$GITHUB_OUTPUT"
+            echo "actual_event=$WR_EVENT" >> "$GITHUB_OUTPUT"
+            echo "actual_ref=$WR_BRANCH" >> "$GITHUB_OUTPUT"
+            echo "actual_head_repo=$WR_HEAD_REPO" >> "$GITHUB_OUTPUT"
+            echo "ci_run_id=$WR_RUN_ID" >> "$GITHUB_OUTPUT"
+            CI_ID="$WR_RUN_ID"
+          else
+            echo "target_sha=$DISPATCH_SHA" >> "$GITHUB_OUTPUT"
+            echo "actual_event=workflow_dispatch" >> "$GITHUB_OUTPUT"
+            echo "actual_ref=$DISPATCH_REF" >> "$GITHUB_OUTPUT"
+            echo "actual_head_repo=$DISPATCH_REPO" >> "$GITHUB_OUTPUT"
+            echo "ci_run_id=$DISPATCH_CI_RUN_ID" >> "$GITHUB_OUTPUT"
+            CI_ID="$DISPATCH_CI_RUN_ID"
+          fi
+          [[ "$CI_ID" =~ ^[1-9][0-9]*$ ]] || { echo "REFUSED: invalid CI run ID" >&2; exit 2; }
+          CI_ATTEMPT=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$CI_ID" --jq '.run_attempt')
+          [[ "$CI_ATTEMPT" =~ ^[1-9][0-9]*$ ]] || { echo "REFUSED: invalid CI run attempt" >&2; exit 2; }
+          echo "ci_run_attempt=$CI_ATTEMPT" >> "$GITHUB_OUTPUT"
+
+      - name: Check out exact target commit
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ steps.resolve.outputs.target_sha }}
+          persist-credentials: false
+
+      - name: Download immutable CI-stamped release manifest artifact
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: prod-release-manifest-${{ steps.resolve.outputs.target_sha }}-attempt-${{ steps.resolve.outputs.ci_run_attempt }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: ${{ steps.resolve.outputs.ci_run_id }}
+          path: ${{ runner.temp }}/ci-manifest
+
+      - name: Set up Python
+        uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: "3.12"
+
+      - name: Verify CI artifact bindings, same-SHA CI + secret-scan green, and checkout integrity
+        id: gate
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ACTUAL_EVENT: ${{ steps.resolve.outputs.actual_event }}
+          ACTUAL_REF: ${{ steps.resolve.outputs.actual_ref }}
+          ACTUAL_HEAD_REPO: ${{ steps.resolve.outputs.actual_head_repo }}
+          CI_RUN_ID: ${{ steps.resolve.outputs.ci_run_id }}
+          CONFIRM_RELEASE_ID: ${{ inputs.confirm_release_id || '' }}
+        run: |
+          set -euo pipefail
+          OUT=$(python3 ops/pipeline/verify_ci_gate_v2.py \
+            --repo-root "$GITHUB_WORKSPACE" \
+            --artifact-manifest "${RUNNER_TEMP}/ci-manifest/stamped-release-manifest.json" \
+            --artifact-sha256 "${RUNNER_TEMP}/ci-manifest/stamped-release-manifest.json.sha256" \
+            --environment prod \
+            --actual-event "$ACTUAL_EVENT" \
+            --actual-ref "$ACTUAL_REF" \
+            --actual-head-repo "$ACTUAL_HEAD_REPO" \
+            --ci-run-id "$CI_RUN_ID" \
+            ${CONFIRM_RELEASE_ID:+--confirm-release-id "$CONFIRM_RELEASE_ID"})
+          echo "$OUT"
+          RELEASE_ID=$(python3 -c 'import json,sys; print(json.loads(sys.argv[1])["release_id"])' "$OUT")
+          ARTIFACT_SHA=$(python3 -c 'import json,sys; print(json.loads(sys.argv[1])["artifact_sha256"])' "$OUT")
+          ENG_COMMIT=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["pinned_engine_commit"])' "${RUNNER_TEMP}/ci-manifest/stamped-release-manifest.json")
+          echo "release_id=$RELEASE_ID" >> "$GITHUB_OUTPUT"
+          echo "artifact_sha256=$ARTIFACT_SHA" >> "$GITHUB_OUTPUT"
+          echo "pinned_engine_commit=$ENG_COMMIT" >> "$GITHUB_OUTPUT"
+
+  deploy-prod:
+    name: Build, Verify Assembled Overlay, & Coordinated Prod Rollout
+    needs: [verify-ci-artifact-and-gates]
+    runs-on: [self-hosted, linux, myrehab-hetzner]
+    timeout-minutes: 60
+    env:
+      TARGET_SHA: ${{ needs.verify-ci-artifact-and-gates.outputs.target_sha }}
+      CI_RUN_ID: ${{ needs.verify-ci-artifact-and-gates.outputs.ci_run_id }}
+      RELEASE_ID: ${{ needs.verify-ci-artifact-and-gates.outputs.release_id }}
+      ARTIFACT_SHA256: ${{ needs.verify-ci-artifact-and-gates.outputs.artifact_sha256 }}
+      PINNED_ENGINE_COMMIT: ${{ needs.verify-ci-artifact-and-gates.outputs.pinned_engine_commit }}
+    steps:
+      - name: Check out exact CI-verified backend commit
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ needs.verify-ci-artifact-and-gates.outputs.target_sha }}
+          path: backend
+          persist-credentials: false
+
+      - name: Check out exact pinned engine commit via single-repo read-only SSH deploy key
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          repository: DrMaruf1991/rehab-generation-engine-v2
+          ref: ${{ needs.verify-ci-artifact-and-gates.outputs.pinned_engine_commit }}
+          ssh-key: ${{ secrets.ENGINE_REPO_READ_KEY }}
+          path: engine
+          persist-credentials: false
+
+      - name: Download immutable CI-stamped manifest artifact into workspace
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: prod-release-manifest-${{ needs.verify-ci-artifact-and-gates.outputs.target_sha }}-attempt-${{ needs.verify-ci-artifact-and-gates.outputs.ci_run_attempt }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: ${{ needs.verify-ci-artifact-and-gates.outputs.ci_run_id }}
+          path: ${{ github.workspace }}/_release_work/ci-manifest
+
+      - name: Verify runner artifact digest and build reproducible 3-component Docker contexts inside workspace
+        run: |
+          set -euo pipefail
+          ACTUAL=$(sha256sum "$GITHUB_WORKSPACE/_release_work/ci-manifest/stamped-release-manifest.json" | awk '{print $1}')
+          [[ "$ACTUAL" == "$ARTIFACT_SHA256" ]] || { echo "REFUSED: runner artifact digest mismatch" >&2; exit 2; }
+          python3 "$GITHUB_WORKSPACE/backend/ops/pipeline/build_runner_overlay_images.py" \
+            --backend-repo "$GITHUB_WORKSPACE/backend" \
+            --engine-repo "$GITHUB_WORKSPACE/engine" \
+            --artifact-manifest "$GITHUB_WORKSPACE/_release_work/ci-manifest/stamped-release-manifest.json" \
+            --out-dir "$GITHUB_WORKSPACE/_release_work/build-contexts"
+
+      - name: Execute hardened root entrypoint (isolated overlay check + coordinated 7-phase prod rollout)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 "$GITHUB_WORKSPACE/backend/ops/pipeline/launch_prod_release_root.py" \
+            --manifest "$GITHUB_WORKSPACE/_release_work/ci-manifest/stamped-release-manifest.json" \
+            --build-plan "$GITHUB_WORKSPACE/_release_work/build-contexts/build-plan.json" \
+            --release-id "$RELEASE_ID" \
+            --target-sha "$TARGET_SHA" \
+            --artifacts-dir "$GITHUB_WORKSPACE/backend/ops/releases/data-artifacts" \
+            --ci-run-id "$CI_RUN_ID"
+
+      - name: Production status summary
+        if: always()
+        run: sudo /srv/myrehab/infra/deploy/myrehab-deploy status

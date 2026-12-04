@@ -1,0 +1,36 @@
+meta {
+  name: Mark All Caregiver Notifications Read
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/api/caregiver/notifications/read-all
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{caregiverAccessToken}}
+}
+
+docs {
+  # Mark All Caregiver Notifications Read
+
+  `POST /api/caregiver/notifications/read-all`
+
+  | | |
+  |---|---|
+  | App | `caregiver` |
+  | Role required | `caregiver` |
+  | Auth | Bearer `{{caregiverAccessToken}}` |
+  | Route group | `caregiver_write` |
+  | Rollout | `shadow` - reviewed and mounted; the client may build against it. |
+
+  **Retry (server_idempotent).** Repeating the call produces the same end state, so a retry is safe -- but it is a WRITE, so retry with backoff, not in a tight loop.
+
+  ## Responses
+  - `200` Successful Response
+  - `422` Validation Error
+
+}

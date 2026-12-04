@@ -1,0 +1,181 @@
+{
+ "area": "wave b2b: per-domain safety evidence needs, per-question publication filter and the drug-label source, partial delivery (d4 d6 d8 d18), the six NEW forbidden items, the shared physical cap on retry, acute judgement fixtures",
+ "branch": "feat/b2b-safety-evidence-partial-delivery",
+ "base": "main 39ef600, merged with main ce78ed5 (host import contract) at f23ca0f",
+ "baseline": "main 39ef600: tests --ignore=tests/unit 2147 passed, 457 skipped, 10 xfailed; tests/unit 5341 passed, 2 failed (test_health_only_worker_boot x2) (scratchpad/b2a_final_*.log)",
+ "full_suite": "after the host restoration and the merge of main ce78ed5: tests --ignore=tests/unit 2130 passed, 460 skipped, 96 deselected, 4 xfailed (tests/independence incl. test_host_import_contract green); tests/unit 5399 passed, 2 failed (test_health_only_worker_boot x2, identical on main). The 6 strict-xfail markers left with their items (2 removed from the code, 4 exempted as host code); the empty pending parametrisations skip.",
+ "replay": "scratchpad/replay_cmp_b2b.sh NEW-main-b2a NEW-b2b-final (after the merge): 24 passed, plans 24 -> 24, stage sequences unchanged, findings delta {safety_domains_not_assessed: +24}: every recorded assessment predates the safety_domain_relevance slot; no disposition or artifact changed",
+ "resolutions": [
+  {
+   "ids": [
+    "SPEC-SAFETY-DOMAINS",
+    "HX L-23 (superseded for safety domains)",
+    "LM-14 (structural)"
+   ],
+   "status": "ELIMINATED",
+   "root": "evidence_need_routing.py:80 and :88-89 searched only REQUIRED CLINICAL_EVIDENCE_GAP questions; the only mandated safety question ('exercise safety') lived in the prompt; no schema slot named a safety domain and no server check required a question for a relevant domain (adverse events, monitoring, progression limits, return to activity had no trigger)",
+   "fix_commit": "6fbddb7",
+   "design": "application/safety_domains.py (SAFETY_DOMAINS: 11 functional ids; plan_safety_domains; SAFETY_DOMAIN_RELEVANCE_SCHEMA; SAFETY_DOMAIN_QUERY_FIELD); llm_functions.py _EVIDENCE_QUERY_ITEM.safety_domain + PATIENT_CONTEXT_ASSESSMENT_SCHEMA.safety_domain_relevance (optional server-side, answered on the strict wire) and the SAFETY DOMAINS prompt paragraph; assessment_source_contract.py binds the relevance origin_ids to the supplied ids; candidate_pipeline.py: plan_safety_domains before routing, route_needs(always_search=...), the minimum-evidence filter and the 8-question cap leave the one question per relevant domain searched, a domain question without a source is a gap like a REQUIRED one; verify_support.safety_query_ids includes the searched domain questions; outcome.safety_domain_audit on the artifact, privacy-handled like evidence_need_routing (routes, runner, draft, plan_writer)",
+   "test": "tests/unit/test_safety_domains_are_searched_whenever_relevant.py (7: SUPPLEMENTARY/SUPPORTED relevant domain searched, relevant domain without a question -> DOCTOR_ATTENTION, one question per domain, unanswered domains / absent answer never silent, not-relevant domain question routed as ordinary, end-to-end through the pipeline with the mocked PubMed transport, registry-only case searches nothing)",
+   "fail_before": "39ef600: module uncollectable (no safety slot; the evidence-query schema refuses `safety_domain` with additionalProperties false)",
+   "pass_after": "6fbddb7: 7 passed; assessment/prompt suites and tests/independence green",
+   "caps_measured": "the 8-question cap (PLAN_V3_MAX_EVIDENCE_QUERIES) stays for ordinary questions; up to 11 domain questions run beside it. Measured on the live v2 runs of 2026-10-04 (replay/v2shadow-live-2026-10-04.json): pubmed_dispatch median 403 ms, max 489 ms; 0.05-1.74 s per question; at concurrency 3, 19 questions are ~7 batches, inside the 60 s evidence window; NCBI at 10 req/s with a key carries ~114 requests in ~11 s",
+   "new_codes": [
+    "safety_domains_not_assessed",
+    "safety_domain_relevance_not_stated",
+    "safety_domain_question_missing",
+    "safety_domain_questions_merged"
+   ]
+  },
+  {
+   "ids": [
+    "SPEC-SOURCES"
+   ],
+   "status": "ELIMINATED",
+   "root": "PubMed was the only source and every question was filtered to SR/RCT/MA/guideline in the last 10 years (pubmed_service.py:645-651, :683), then decay-excluded at 12 years and lower-evidence suppressed; harm, interaction and precaution evidence (case reports, observational / pharmacovigilance studies, older reports, regulatory labels) could not be retrieved",
+   "fix_commit": "5cb5baa",
+   "design": "pubmed_service.build_free_text_query/search(publication_scope): all_publication_types drops the [pt] filter, the date window, decay exclusion and suppression; safety_domains.ALL_TYPES_DOMAINS = {adverse_events, interactions, medication_precautions} and publication_scope_for; EvidenceQuery.publication_scope / safety_domain; recorded on SearchAuditRecord, pubmed_dispatch parameters and every retrieval_summary row; exact_pubmed_cache keeps every default identity (_IDENTITY_OMITS_DEFAULT) and gives a lifted request its own; retrieval_group_key / memo / Source-0 key split a lifted question. infrastructure/drug_label_source.py: OpenFDADrugLabelSource behind ports.DrugLabelSource; one article per SPL section (id fdalabel:<set_id>:v<version>:<section>, DailyMed URL, version, effective time); SOURCE_PERMISSIONS recorded per source and on every lookup row (openFDA public domain CC0; PubMed E-utilities policy); read first for the label domains' questions that name drugs (LABEL_SECTIONS_BY_DOMAIN); failures recorded, never an outage; label sections excluded from the PubMed retraction finding and bound in claim_provenance_projection; PLAN_V2_DRUG_LABEL_SOURCE_ENABLED (default true), OPENFDA_API_KEY optional",
+   "proof_of_need": "filter: tests/unit/test_publication_filter_is_per_question_type.py evaluates the built term with PubMed [pt]/[dp] semantics over a case report, an observational study, a comparative study, a 2009 case report and a letter: the default term admits none, the lifted term all five. Label source: replayed staging corpus (24 jobs): 18 jobs name 78 medication facts, 3 of 46 Call 1 questions named a drug, drug_interactions authored in 0 of 22 plans",
+   "test": "tests/unit/test_publication_filter_is_per_question_type.py (8); tests/unit/test_drug_label_source.py (8); tests/unit/test_exact_pubmed_cache.py (identity kept / lifted distinct); e2e scope assertion in tests/unit/test_safety_domains_are_searched_whenever_relevant.py",
+   "fail_before": "39ef600: both new modules uncollectable (no scope constant, no label source)",
+   "pass_after": "5cb5baa: 15 new + 23 filter/exact-cache passed; retrieval suites 1448 passed",
+   "network": "zero network in tests (injected / monkeypatched transports; the conftest network guard stays). The first real openFDA call and the lifted PubMed term against live NCBI are verified only at the milestone run"
+  },
+  {
+   "ids": [
+    "NEVER-FAIL-d4"
+   ],
+   "status": "ELIMINATED (deviation recorded in never-fail.json closed)",
+   "root": "candidate_pipeline layer-1 grading: one fact with a schema break or an unsupplied source id refused the whole assessment (MISSING_REQUIRED_FIELDS / UNKNOWN_ID_REFERENCED) -> empty draft",
+   "fix_commit": "3331dbd",
+   "design": "partial_delivery.bad_fact_indexes / without_facts / invalid_facts_finding; the pipeline drops those facts before assess_model_output with a DOCTOR_ATTENTION finding (no fact text: written before quarantine); an invented id anywhere else still refuses the answer",
+   "test": "tests/unit/test_partial_delivery_holds_only_the_affected_element.py::test_d4_*; tests/unit/test_candidate_clinical_attacks.py (2 rewritten); tests/unit/test_fact_categories_are_codes.py::test_a_free_text_category_is_refused_by_the_contract; tests/unit/test_retry_stage_ownership.py (invented id moved outside the facts)",
+   "fail_before": "39ef600: d4 tests fail (empty draft, unknown_id_referenced)",
+   "pass_after": "3331dbd: passed"
+  },
+  {
+   "ids": [
+    "NEVER-FAIL-d6"
+   ],
+   "status": "ELIMINATED for d6 (d7, d22, d23 unchanged)",
+   "root": "pipeline/admission._quarantine_identifiers flagged a residual echo of a quarantined value and candidate_pipeline stopped (BLOCK) -> empty privacy draft",
+   "fix_commit": "3331dbd",
+   "design": "the quarantine redacts every copy (partial_delivery.redact_values: removed from search fields, [REDACTED] elsewhere) and re-scans with the same token-bounded membership (echoes); the run continues only when no copy remains, with privacy_residual_identifier_redacted (counts only); otherwise the stop stands",
+   "test": "tests/unit/test_identifier_subfields_are_quarantined_not_fatal.py (3 rewritten: redacted and continues, acute signal still graded, un-clearable echo still stops and sends nothing); tests/unit/test_generate_broadly_warn_precisely.py; tests/unit/test_postremediation_reliability_findings.py; tests/unit/test_candidate_three_stage_pipeline.py (privacy stop kept via an unclassified dispatched field)",
+   "fail_before": "39ef600: the rewritten d6 tests fail (BLOCK, one request)",
+   "pass_after": "3331dbd: passed; no request after Call 1, no artifact, finding or evidence audit holds the identifier"
+  },
+  {
+   "ids": [
+    "NEVER-FAIL-d8"
+   ],
+   "status": "ELIMINATED (deviation recorded in never-fail.json closed)",
+   "root": "candidate_pipeline: an unreadable routing (route_needs ValueError), a question id reused for a different question, or no question at all stopped the run (MISSING_REQUIRED_FIELDS) -> empty draft",
+   "fix_commit": "3331dbd",
+   "design": "route_needs(drop_invalid=True) records the invalid question (invalid: true) and routes the rest; a reused id costs that question; no question proceeds with no pack; each an evidence_routing_invalid / evidence_questions_absent DOCTOR_ATTENTION finding",
+   "test": "tests/unit/test_partial_delivery_holds_only_the_affected_element.py::test_d8_*; tests/unit/test_per_question_evidence_coverage.py::test_conflicting_question_id_cannot_credit_a_different_question (rewritten)",
+   "fail_before": "39ef600: d8 tests fail",
+   "pass_after": "3331dbd: passed"
+  },
+  {
+   "ids": [
+    "NEVER-FAIL-d18"
+   ],
+   "status": "ELIMINATED (deviation recorded in never-fail.json closed)",
+   "root": "candidate_pipeline: 'plan incomplete once refused content is removed' stopped before repair, before recheck and at the final boundary (CLAIM_UNVERIFIED) -> empty draft; the verified remainder was discarded",
+   "fix_commit": "3331dbd",
+   "design": "the two early stops skip the repair / recheck and continue with the refusals withheld; the final boundary sets outcome.partial_plan = partial_delivery.verified_remainder (only leaves with a SUPPORTED verdict) and the body problems; doctor_draft.remainder_body delivers it as cause GENERATION_DRAFT_PLAN_INCOMPLETE (verdict caution, refused sections empty, plan_incomplete_awaiting_doctor finding, plan_problems on the stop record), falling back to the empty draft when it is not a plan; approval_use_case.plan_incomplete_problems refuses approval until the doctor completes the structure",
+   "test": "tests/unit/test_partial_delivery_holds_only_the_affected_element.py::test_d18_* (remainder delivered, approval gate, per-leaf mutation sweep); tests/unit/test_refuteD_candidate_controls.py, tests/unit/test_unrecoverable_repair_skips_recheck.py, tests/unit/test_unrecoverable_verdict_skips_repair.py, tests/unit/test_candidate_complete_clinical_coverage.py (holds_no_unverified_content)",
+   "fail_before": "39ef600: d18 tests fail (empty draft)",
+   "pass_after": "3331dbd: passed",
+   "mutation": "verified_remainder made to keep unsupported leaves -> 3 of 3 d18 tests fail. The per-leaf sweep (12 leaves, each refused alone with a planted value) found that finding subjects may NAME a withheld item (a disclosure, labelled withheld); the draft's content (plan, statements, verdicts, evidence, media, drafts) never holds it"
+  },
+  {
+   "ids": [
+    "NEW-prescription-time",
+    "DC-3 (word-table fix superseded)"
+   ],
+   "status": "ELIMINATED for the ENGINE path; the host reminder parser is kept byte-identical and exempt as host code",
+   "root": "app/services/prescription_time.py read medication frequency / duration labels with four-language word tables (NUMERALS, _DAILY_COUNTS, _DAILY, _WEEKDAYS, _AS_NEEDED, open-course words, _LIST_SEPARATOR and _DOSE_QUALIFIER keyword regexes) and turned them into dose counts, reminder days and course lengths. Lead review: the host (patient_medications.py, patient_settings.py, plan_save.py, reminder jobs) imports the parser; replacing it (5aaec47) would have stopped every existing host row's reminders",
+   "fix_commit": "5aaec47 (structured fields), 47cbc1e (host parser restored), f23ca0f (exemptions in main's HOST_ONLY tables)",
+   "design": "entities.MedicationScheduleEntry: doses_per_day, interval_days, weekdays (ISO 1-7), as_needed, course_days, open_course - each populated field its own Call 3 claim leaf; the ENGINE (plan_writer) reads only structured_timing / structured_dose_times / punctuated_clock_list, appended to prescription_time after the host part. medication_schedule.py is byte-identical to 39ef600 and prescription_time's host part is unchanged (only additions), so host medication rows keep their reminders exactly as before. The nine label-reader symbols are HOST_ONLY_SYMBOLS (reason 'host reminder parser for existing doctor-entered labels; outside the generation path'); test_host_import_contract.HOST_ONLY and tests/independence/test_host_features_stay_outside_the_engine.py refuse any plan_generation import of the label reader",
+   "test": "tests/unit/test_medication_timing_is_structured_never_read_from_words.py (engine readers; plan_writer calls only them); the host medication tests restored from 39ef600; tests/independence/test_host_features_stay_outside_the_engine.py",
+   "fail_before": "39ef600: the engine read labels (plan_writer -> resolve_dose_times -> daily_dose_count). Host restoration, fail-before on 686c4e3: the restored host tests and the closure test are uncollectable (5 errors)",
+   "pass_after": "f23ca0f: passed; host importers 50/50 in the assembled tree",
+   "written_up_not_changed": "AI-proposed rows also carry the structured timing in schedule_source_json.source; teaching the host parser to prefer it is a host change outside this wave"
+  },
+  {
+   "ids": [
+    "NEW-absence-predicate"
+   ],
+   "status": "ELIMINATED",
+   "root": "application/disclosure_localization.py:17 _ABSENCE_PREDICATE (English keyword regex) decided whether the server appended its absence predicate",
+   "fix_commit": "4740c8a",
+   "design": "one sentence shape in every language (lead + phrase); the disclosure id hashes a canonical form byte-identical to the earlier one for a phrase without a predicate; an answer recorded under the earlier rendering is matched against every rendering of the same phrases (2^n, n <= 16) and the run adopts that snapshot",
+   "test": "tests/unit/test_absence_disclosure_reads_no_english_words.py (3)",
+   "fail_before": "39ef600: 1 failed",
+   "pass_after": "4740c8a: passed; replay unchanged; with the adoption disabled 7 recorded plans fall to TECHNICAL_FAILURE (revert-proof)"
+  },
+  {
+   "ids": [
+    "NEW-orthography-english"
+   ],
+   "status": "ELIMINATED",
+   "root": "core/uzbek_orthography.py:53 _ENGLISH (English contraction suffixes) decided an apostrophe's reading in plan text",
+   "fix_commit": "84bc5c9",
+   "design": "normalise_uzbek_latin_tree keeps the spans the plan itself declares in untranslated_terms byte-for-byte; every other inner quote is the Uzbek letter stand-in",
+   "test": "tests/unit/test_uzbek_orthography_normalised.py (declared term kept; undeclared inner quote is the tutuq)",
+   "fail_before": "39ef600: 1 failed",
+   "pass_after": "84bc5c9: passed"
+  },
+  {
+   "ids": [
+    "NEW-eb-ingestion",
+    "NEW-specialty-domains"
+   ],
+   "status": "NOT APPLICABLE — host code outside the engine closure: EXEMPT as host code (restored byte-identical to 39ef600); not deleted",
+   "root": "services/eb_ingestion_service.py SPECIALTY_QUERIES and _check_urgency.urgent_keywords; services/specialty_domains.py:177 SPECIALTY_DOMAINS (+ SPECIALTY_SOCIETIES and the domain_* functions): a doctor evidence-feed router. Lead review: the host imports them (eb_feed.py, admin.py, clinic_admin.py, notification_jobs.py, myhub_scope.py, doctor_specialty.py, clinical_case_generation_service.py, education_news_worker.py, eb_notification.py); the 2359d10 deletion broke the host",
+   "proof_outside_closure": "no module under app/features/plan_generation imports eb_ingestion_service, specialty_domains or doctor_specialty (test_host_features_stay_outside_the_engine.py; test_host_import_contract.HOST_ONLY)",
+   "fix_commit": "2359d10 (deleted), 49cf983 (restored), f23ca0f (main's HOST_ONLY tables)",
+   "test": "tests/independence/test_host_features_stay_outside_the_engine.py; tests/independence/test_host_import_contract.py; the specialty / feed tests restored from 39ef600",
+   "fail_before": "2359d10..686c4e3: host imports of SPECIALTY_DOMAINS / eb_ingestion_service would fail in the assembled tree",
+   "pass_after": "f23ca0f: host importers 50/50; host import contract green",
+   "design": "HOST_ONLY_SYMBOLS (eb_ingestion SPECIALTY_QUERIES, _check_urgency.urgent_keywords) and HOST_ONLY_FUNCTIONS (SPECIALTY_QUERIES, SPECIALTY_DOMAINS), reason 'host feature outside the engine closure (doctor evidence feed); owner scope postponed; not on the generation path'"
+  },
+  {
+   "ids": [
+    "B2B-5 retry_fits_physical_budget"
+   ],
+   "status": "ELIMINATED",
+   "root": "infrastructure/candidate_checkpoint.retry_fits_physical_budget counted against MAX_PHYSICAL_CALLS_PER_JOB (5) even after a registry-gap continuation (cap 6)",
+   "fix_commit": "5401b3b",
+   "design": "uses dispatch_budget.physical_call_cap; the retry route reads the continuation from the ledger rows, SqlJobRepo from its call rows",
+   "test": "tests/features/plan_generation/jobs/test_retry_budget_uses_the_shared_physical_cap.py (3)",
+   "fail_before": "39ef600: 2 failed ('exhausted' for 5 of 6)",
+   "pass_after": "5401b3b: 8 passed with the existing retry-admission tests"
+  },
+  {
+   "ids": [
+    "B2B-6 acute judgement"
+   ],
+   "status": "PINNED (handling already correct on main); live judgement NOT VERIFIED until the milestone",
+   "design": "offline Call 1 answer fixtures (1 week after ischaemic stroke, stable -> NONE; negated acute -> NONE; current emergency -> CURRENT_UNRESOLVED; uncertain -> UNCERTAIN) through the bench pipeline in en, ru, uz, uz-cyrl; alert_severity critical for CURRENT_UNRESOLVED and UNCERTAIN, not critical for the two non-acute answers; milestone corpus tests/integration/golden_cases/acute_judgement_milestone_2026-10.json (3 cases x 4 languages, labelled synthetic, no real patient data, 20-900 words, expected Call 1 answers)",
+   "fix_commit": "03dd316",
+   "test": "tests/unit/test_acute_judgement_fixtures_reach_the_doctor.py (17)",
+   "pass_after": "03dd316: 17 passed"
+  }
+ ],
+ "milestone_run_needed": [
+  "the model's answer to safety_domain_relevance and one question per relevant domain on real cases (all four languages)",
+  "the first real openFDA drug-label call (set id, version, sections) and a lifted all-publication-types PubMed term against live NCBI",
+  "Call 1's acute judgement on tests/integration/golden_cases/acute_judgement_milestone_2026-10.json (3 cases x 4 languages)",
+  "the author's structured medication timing fields (doses_per_day, interval_days, weekdays, as_needed, course_days, open_course) and their Call 3 verdicts",
+  "evidence time with up to 11 domain questions beside the ordinary ones (measured offline bound only)"
+ ],
+ "host_integration": "host-integration/README.md 'Host modules kept byte-identical (B2B)': no host behaviour changes; the structured timing the host could later prefer is written up, not changed",
+ "host_verification": {
+  "command": "bash host-integration/assemble.sh D:/NewMyRehab/myrehab-backend 6a240767989eb660fb958b18de1b1d9d87ae0493 f23ca0f <scratchpad>/assembled-b2b2; then in that tree, with the test environment variables, importlib.import_module for every app/ module that imports eb_ingestion_service, specialty_domains, prescription_time, medication_schedule or doctor_specialty (grep -rlE over app/, 50 modules)",
+  "output": "50/50 imported (ASSEMBLY.txt host_repo_commit=6a240767..., v2_commit=f23ca0ff...)",
+  "earlier": "at 47cbc1e (before the merge) 47/49: app.api.endpoints.plan_save and app.main failed on exercise_schedule.parse_days_per_week, identical on an assembly of main 39ef600 (SPEC-X8, not b2b); main ce78ed5 restored it"
+ }
+}

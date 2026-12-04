@@ -1,0 +1,575 @@
+{
+  "schema_version": 1,
+  "records": [
+    {
+      "exercise_id": "NEONINFA_009",
+      "canonical_name": "Supported Sitting Practice",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2207,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Supported sitting with graded trunk support and toy reaching.",
+          "generated_plan_histories_used": false
+        },
+        "procedural_sources": [
+          {
+            "path": "app/services/registries/pediatric_registry.py",
+            "line": 529,
+            "exercise_id": "PED_DEV_SITTING_001",
+            "precautions": [
+              "Support as needed",
+              "Boppy pillow or therapist hands"
+            ],
+            "contraindications": []
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "When the physiotherapist says your baby is ready, sit on the floor and support the baby's trunk and head as needed. Offer a toy near the middle, then slightly to either side to encourage looking and reaching. Reduce support only as control improves. Guard against falls and stop when the baby slumps or tires; sitting equipment is not a sleep space.",
+        "canonical_english_before_localization": "When the physiotherapist says your baby is ready, sit on the floor and support the baby's trunk and head as needed. Offer a toy near the middle, then slightly to either side to encourage looking and reaching. Reduce support only as control improves. Guard against falls and stop when the baby slumps or tires; sitting equipment is not a sleep space.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "When the physiotherapist says your baby is ready, sit on the floor and support the baby's trunk and head as needed. Offer a toy near the middle, then slightly to either side to encourage looking and reaching. Reduce support only as control improves. Guard against falls and stop when the baby slumps or tires; sitting equipment is not a sleep space.",
+        "ru": "Когда физиотерапевт подтвердит готовность, сядьте на пол и поддерживайте туловище и при необходимости голову ребёнка. Покажите игрушку по центру, затем немного сбоку для взгляда и тянущегося движения. Уменьшайте поддержку лишь с улучшением контроля. Предотвращайте падение, завершайте при сутулении или усталости; приспособления для сидения не для сна.",
+        "uz-Latn": "Fizioterapevt bola tayyorligini aytgach, polga o'tirib uning gavdasi va kerak bo'lsa boshini tuting. Qarash va uzanish uchun o'yinchoqni avval o'rtada, keyin biroz ikki yonda taklif qiling. Nazorat yaxshilangandagina yordamni kamaytiring. Yiqilishdan asrang, bola bukchaysa yoki charchasa to'xtating; o'tirish vositasi uyqu joyi emas.",
+        "uz-Cyrl": "Физиотерапевт бола тайёрлигини айтгач, полга ўтириб унинг гавдаси ва керак бўлса бошини тутинг. Қараш ва узаниш учун ўйинчоқни аввал ўртада, кейин бироз икки ёнда таклиф қилинг. Назорат яхшилангандагина ёрдамни камайтиринг. Йиқилишдан асранг, бола букчайса ёки чарчаса тўхтатинг; ўтириш воситаси уйқу жойи эмас."
+      }
+    },
+    {
+      "exercise_id": "NEONINFA_010",
+      "canonical_name": "Reaching in Supine",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2208,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Awake supine reaching and grasping with both hands on a safe floor surface.",
+          "generated_plan_histories_used": false
+        },
+        "external_support": [
+          {
+            "url": "https://www.cambspborochildrenshealth.nhs.uk/moving-and-being-active/early-years-movement-skills-and-development/learning-to-move/",
+            "supports": "Awake supine reaching and grasping with both hands on a safe floor surface.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "While your baby is awake on the back on a safe floor mat, hold a light age-appropriate toy within reach above the chest. Allow the baby to bring the hands together, reach and grasp without pulling the arms. Offer it toward either side as tolerated. Stay beside the baby and remove loose toys before sleep.",
+        "canonical_english_before_localization": "While your baby is awake on the back on a safe floor mat, hold a light age-appropriate toy within reach above the chest. Allow the baby to bring the hands together, reach and grasp without pulling the arms. Offer it toward either side as tolerated. Stay beside the baby and remove loose toys before sleep.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "While your baby is awake on the back on a safe floor mat, hold a light age-appropriate toy within reach above the chest. Allow the baby to bring the hands together, reach and grasp without pulling the arms. Offer it toward either side as tolerated. Stay beside the baby and remove loose toys before sleep.",
+        "ru": "Когда ребёнок бодрствует на спине на безопасном коврике, держите лёгкую возрастную игрушку в пределах досягаемости над грудью. Позвольте соединить руки, потянуться и схватить без тяги за руки. Предлагайте с обеих сторон по переносимости. Оставайтесь рядом и убирайте свободные игрушки перед сном.",
+        "uz-Latn": "Bola xavfsiz pol gilamchasida chalqancha uyg'oq yotganda, yoshiga mos yengil o'yinchoqni ko'krak ustida yetadigan joyda tuting. Qo'llarini tortmay, birlashtirish, uzanish va ushlashiga imkon bering. Ko'tarishiga qarab ikki yondan taklif qiling. Yonida qoling, uyqudan oldin bo'sh o'yinchoqlarni oling.",
+        "uz-Cyrl": "Бола хавфсиз пол гиламчасида чалқанча уйғоқ ётганда, ёшига мос енгил ўйинчоқни кўкрак устида етадиган жойда тутинг. Қўлларини тортмай, бирлаштириш, узаниш ва ушлашига имкон беринг. Кўтаришига қараб икки ёндан таклиф қилинг. Ёнида қолинг, уйқудан олдин бўш ўйинчоқларни олинг."
+      }
+    },
+    {
+      "exercise_id": "NEONINFA_011",
+      "canonical_name": "Reaching in Prone",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2209,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Prone reaching with support at hips and weight shift over the opposite arm.",
+          "generated_plan_histories_used": false
+        },
+        "external_support": [
+          {
+            "url": "https://leedscommunityhealthcare.nhs.uk/our-services-a-z/physiotherapy-ican/developing-your-childs-movement-skills-lying-on-their-tummy-ican/",
+            "supports": "Prone reaching with support at hips and weight shift over the opposite arm.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "During awake supervised tummy play, position the baby's arms forward as taught and place a toy slightly to one side within reach. Support the hips or trunk gently so the baby can shift weight onto one arm and reach with the other. Keep the face clear and stop before collapse or distress. Return to the back for sleep.",
+        "canonical_english_before_localization": "During awake supervised tummy play, position the baby's arms forward as taught and place a toy slightly to one side within reach. Support the hips or trunk gently so the baby can shift weight onto one arm and reach with the other. Keep the face clear and stop before collapse or distress. Return to the back for sleep.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "During awake supervised tummy play, position the baby's arms forward as taught and place a toy slightly to one side within reach. Support the hips or trunk gently so the baby can shift weight onto one arm and reach with the other. Keep the face clear and stop before collapse or distress. Return to the back for sleep.",
+        "ru": "При бодрой игре на животе под наблюдением расположите руки впереди как обучены и игрушку чуть сбоку в пределах досягаемости. Мягко поддержите таз или туловище для переноса веса на одну руку и тянущегося движения другой. Лицо свободно; завершите до потери опоры или дискомфорта. Для сна — на спину.",
+        "uz-Latn": "Uyg'oq kuzatuvli qorin o'yinida qo'llarni o'rgatilgandek oldinga, o'yinchoqni yetadigan joyda biroz yonga qo'ying. Bir qo'lga vazn o'tkazib boshqasi bilan uzanishi uchun tos yoki gavdani muloyim tuting. Yuz ochiq bo'lsin, tayanch yo'qolishi yoki bezovtalikdan oldin to'xtating. Uyquda chalqancha qaytaring.",
+        "uz-Cyrl": "Уйғоқ кузатувли қорин ўйинида қўлларни ўргатилгандек олдинга, ўйинчоқни етадиган жойда бироз ёнга қўйинг. Бир қўлга вазн ўтказиб бошқаси билан узаниши учун тос ёки гавдани мулойим тутинг. Юз очиқ бўлсин, таянч йўқолиши ёки безовталикдан олдин тўхтатинг. Уйқуда чалқанча қайтаринг."
+      }
+    },
+    {
+      "exercise_id": "NEONINFA_012",
+      "canonical_name": "Early Weight Bearing Through Arms",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2210,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Awake prone forearm support with elbows under shoulders.",
+          "generated_plan_histories_used": false
+        },
+        "external_support": [
+          {
+            "url": "https://www.cambspborochildrenshealth.nhs.uk/moving-and-being-active/early-years-movement-skills-and-development/learning-to-move/",
+            "supports": "Awake prone forearm support with elbows under shoulders.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "For awake supervised play, place your baby on the tummy with the elbows comfortably under the shoulders as demonstrated. Support the chest only as needed while the baby briefly lifts the head and bears weight through the forearms. Keep breathing unobstructed and do not force straight elbows. Rest at fatigue or distress and use the back for sleep.",
+        "canonical_english_before_localization": "For awake supervised play, place your baby on the tummy with the elbows comfortably under the shoulders as demonstrated. Support the chest only as needed while the baby briefly lifts the head and bears weight through the forearms. Keep breathing unobstructed and do not force straight elbows. Rest at fatigue or distress and use the back for sleep.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "For awake supervised play, place your baby on the tummy with the elbows comfortably under the shoulders as demonstrated. Support the chest only as needed while the baby briefly lifts the head and bears weight through the forearms. Keep breathing unobstructed and do not force straight elbows. Rest at fatigue or distress and use the back for sleep.",
+        "ru": "Для бодрой игры под наблюдением положите ребёнка на живот с локтями удобно под плечами как показано. Поддерживайте грудь по необходимости, пока ребёнок ненадолго поднимает голову и опирается на предплечья. Дыхание свободно, не выпрямляйте локти силой. При усталости или дискомфорте отдых; для сна — на спину.",
+        "uz-Latn": "Uyg'oq kuzatuvli o'yin uchun bolani tirsaklari ko'rsatilgandek yelkalar ostida qulay turadigan qilib qorniga qo'ying. Bola boshini qisqa ko'tarib bilaklariga tayanganda, ko'kragini faqat zarur darajada tuting. Nafasni to'smang, tirsaklarni zo'rlab to'g'rilamang. Charchoq yoki bezovtalikda dam bering, uyquda chalqancha yotqizing.",
+        "uz-Cyrl": "Уйғоқ кузатувли ўйин учун болани тирсаклари кўрсатилгандек елкалар остида қулай турадиган қилиб қорнига қўйинг. Бола бошини қисқа кўтариб билакларига таянганда, кўкрагини фақат зарур даражада тутинг. Нафасни тўсманг, тирсакларни зўрлаб тўғриламанг. Чарчоқ ёки безовталикда дам беринг, уйқуда чалқанча ётқизинг."
+      }
+    },
+    {
+      "exercise_id": "NEONINFA_013",
+      "canonical_name": "Infant Visual Tracking",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2211,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Toy moved across infant visual range to encourage looking; alert infant and age-appropriate stimuli.",
+          "generated_plan_histories_used": false
+        },
+        "external_support": [
+          {
+            "url": "https://www.wchc.nhs.uk/resources/ages-and-stages-asq-activities/",
+            "supports": "Toy moved across infant visual range to encourage looking; alert infant and age-appropriate stimuli.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "With your baby awake and comfortably supported, present your face or a simple toy where the baby can see it clearly. Wait for interest, then move it slowly from the middle toward either side, allowing the eyes and head to follow. Pause if the baby looks away or tires. Do not use flashing lights or force the head to turn.",
+        "canonical_english_before_localization": "With your baby awake and comfortably supported, present your face or a simple toy where the baby can see it clearly. Wait for interest, then move it slowly from the middle toward either side, allowing the eyes and head to follow. Pause if the baby looks away or tires. Do not use flashing lights or force the head to turn.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "With your baby awake and comfortably supported, present your face or a simple toy where the baby can see it clearly. Wait for interest, then move it slowly from the middle toward either side, allowing the eyes and head to follow. Pause if the baby looks away or tires. Do not use flashing lights or force the head to turn.",
+        "ru": "Когда ребёнок бодр и удобно поддержан, покажите лицо или простую игрушку там, где она хорошо видна. Дождитесь интереса, затем медленно двигайте от центра в стороны, позволяя глазам и голове следовать. При отведении взгляда или усталости сделайте паузу. Не используйте мигающий свет и не поворачивайте голову силой.",
+        "uz-Latn": "Bola uyg'oq va qulay tayangan bo'lganda, yuzingiz yoki oddiy o'yinchoqni ravshan ko'radigan joyda ko'rsating. Qiziqishini kutib, keyin o'rtadan ikki yonga asta siljiting, ko'z va bosh ergashsin. Bola qarashni olsa yoki charchasa tanaffus qiling. Miltillovchi chiroq ishlatmang, boshini zo'rlab burmang.",
+        "uz-Cyrl": "Бола уйғоқ ва қулай таянган бўлганда, юзингиз ёки оддий ўйинчоқни равшан кўрадиган жойда кўрсатинг. Қизиқишини кутиб, кейин ўртадан икки ёнга аста силжитинг, кўз ва бош эргашсин. Бола қарашни олса ёки чарчаса танаффус қилинг. Милтилловчи чироқ ишлатманг, бошини зўрлаб бурманг."
+      }
+    },
+    {
+      "exercise_id": "NEONINFA_014",
+      "canonical_name": "Infant Auditory Orientation",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2212,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Soft voice/rattle on either side encourages auditory orientation.",
+          "generated_plan_histories_used": false
+        },
+        "external_support": [
+          {
+            "url": "https://www.wchc.nhs.uk/resources/ages-and-stages-asq-activities/",
+            "supports": "Soft voice/rattle on either side encourages auditory orientation.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "When your baby is quietly alert and supported, speak softly or use a gentle rattle to one side, away from the ear. Wait for a look or head turn, then allow rest before trying the other side. Keep sound comfortable and avoid sudden loud noises. Tell the health professional if responses are consistently absent or uneven; this play does not replace hearing screening.",
+        "canonical_english_before_localization": "When your baby is quietly alert and supported, speak softly or use a gentle rattle to one side, away from the ear. Wait for a look or head turn, then allow rest before trying the other side. Keep sound comfortable and avoid sudden loud noises. Tell the health professional if responses are consistently absent or uneven; this play does not replace hearing screening.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "When your baby is quietly alert and supported, speak softly or use a gentle rattle to one side, away from the ear. Wait for a look or head turn, then allow rest before trying the other side. Keep sound comfortable and avoid sudden loud noises. Tell the health professional if responses are consistently absent or uneven; this play does not replace hearing screening.",
+        "ru": "Когда ребёнок спокойно бодрствует с опорой, тихо говорите или мягко позвените погремушкой сбоку, не у самого уха. Дождитесь взгляда или поворота и дайте отдых перед другой стороной. Звук комфортный, без внезапного громкого шума. Сообщите специалисту о постоянном отсутствии или асимметрии реакции; игра не заменяет проверку слуха.",
+        "uz-Latn": "Bola tinch uyg'oq va tayangan paytda quloqqa yaqinlashtirmay bir yonida mayin gapiring yoki shiqildoqni yengil chaling. Qarash yoki bosh burilishini kutib, boshqa tomondan oldin dam bering. Tovush qulay bo'lsin, to'satdan baland shovqindan saqlaning. Javob doim yo'q yoki notekis bo'lsa, tibbiyot xodimiga ayting; o'yin eshitish tekshiruvini almashtirmaydi.",
+        "uz-Cyrl": "Бола тинч уйғоқ ва таянган пайтда қулоққа яқинлаштирмай бир ёнида майин гапиринг ёки шиқилдоқни енгил чалинг. Қараш ёки бош бурилишини кутиб, бошқа томондан олдин дам беринг. Товуш қулай бўлсин, тўсатдан баланд шовқиндан сақланинг. Жавоб доим йўқ ёки нотекис бўлса, тиббиёт ходимига айтинг; ўйин эшитиш текширувини алмаштирмайди."
+      }
+    },
+    {
+      "exercise_id": "NEONINFA_015",
+      "canonical_name": "Preterm Infant Handling Education",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2213,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Individualized slow supported neonatal handling protects posture, lines and physiological stability.",
+          "generated_plan_histories_used": false
+        },
+        "external_support": [
+          {
+            "url": "https://www.rightdecisions.scot.nhs.uk/ggc-clinical-guidelines/neonatology/developmental-care-guideline-964/",
+            "supports": "Individualized slow supported neonatal handling protects posture, lines and physiological stability.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Ask neonatal staff to demonstrate the handling plan for your baby's medical condition and lines. Support the head and trunk, keep the limbs comfortably contained and move slowly with pauses for the baby to settle. Watch breathing, color and stress cues throughout. Do not lift by the arms or alter tubes; stop and call staff if stability changes.",
+        "canonical_english_before_localization": "Ask neonatal staff to demonstrate the handling plan for your baby's medical condition and lines. Support the head and trunk, keep the limbs comfortably contained and move slowly with pauses for the baby to settle. Watch breathing, color and stress cues throughout. Do not lift by the arms or alter tubes; stop and call staff if stability changes.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "Ask neonatal staff to demonstrate the handling plan for your baby's medical condition and lines. Support the head and trunk, keep the limbs comfortably contained and move slowly with pauses for the baby to settle. Watch breathing, color and stress cues throughout. Do not lift by the arms or alter tubes; stop and call staff if stability changes.",
+        "ru": "Попросите персонал показать обращение с ребёнком с учётом состояния и линий. Поддерживайте голову и туловище, удобно удерживайте конечности и двигайте медленно с паузами для успокоения. Постоянно следите за дыханием, цветом и стрессовыми сигналами. Не поднимайте за руки и не меняйте трубки; при изменении стабильности остановитесь и зовите персонал.",
+        "uz-Latn": "Neonatal xodimdan bolaning holati va naychalariga mos tutish rejasini ko'rsatishni so'rang. Bosh-gavdani tuting, qo'l-oyoqlarni qulay qo'llab, tinchlanishi uchun to'xtab sekin siljiting. Nafas, rang va stress belgilarini doim kuzating. Qo'llaridan ko'tarmang yoki naychalarni o'zgartirmang; barqarorlik o'zgarsa to'xtab xodimni chaqiring.",
+        "uz-Cyrl": "Неонатал ходимдан боланинг ҳолати ва найчаларига мос тутиш режасини кўрсатишни сўранг. Бош-гавдани тутинг, қўл-оёқларни қулай қўллаб, тинчланиши учун тўхтаб секин силжитинг. Нафас, ранг ва стресс белгиларини доим кузатинг. Қўлларидан кўтарманг ёки найчаларни ўзгартирманг; барқарорлик ўзгарса тўхтаб ходимни чақиринг."
+      }
+    },
+    {
+      "exercise_id": "NEONINFA_016",
+      "canonical_name": "Infant State Regulation",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2214,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "State regulation responds to infant cues with reduced stimulation and containment.",
+          "generated_plan_histories_used": false
+        },
+        "external_support": [
+          {
+            "url": "https://www.lancsteachinghospitals.nhs.uk/nicu-development-care",
+            "supports": "State regulation responds to infant cues with reduced stimulation and containment.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Notice whether your baby is sleeping, calmly alert or showing stress before starting interaction. If overwhelmed, reduce light, noise and handling, and offer the steady supportive touch taught by the neonatal team. Allow time to settle rather than adding more stimulation. Stop and seek help for breathing or color changes; never shake a baby to wake or soothe them.",
+        "canonical_english_before_localization": "Notice whether your baby is sleeping, calmly alert or showing stress before starting interaction. If overwhelmed, reduce light, noise and handling, and offer the steady supportive touch taught by the neonatal team. Allow time to settle rather than adding more stimulation. Stop and seek help for breathing or color changes; never shake a baby to wake or soothe them.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "Notice whether your baby is sleeping, calmly alert or showing stress before starting interaction. If overwhelmed, reduce light, noise and handling, and offer the steady supportive touch taught by the neonatal team. Allow time to settle rather than adding more stimulation. Stop and seek help for breathing or color changes; never shake a baby to wake or soothe them.",
+        "ru": "Перед взаимодействием отметьте сон, спокойное бодрствование или стресс. При перегрузке уменьшите свет, шум и манипуляции, предложите устойчивое поддерживающее прикосновение, обученное командой. Дайте успокоиться вместо добавления стимулов. При изменении дыхания или цвета прекратите и зовите помощь; никогда не трясите ребёнка для пробуждения или успокоения.",
+        "uz-Latn": "Muloqotdan oldin bola uxlayaptimi, tinch uyg'oqmi yoki stressdami, kuzating. Ortiqcha ta'sirda yorug'lik, shovqin va ushlashni kamaytirib, neonatal jamoa o'rgatgan tinch tayanchli tegishni taklif qiling. Yana ta'sir qo'shmay tinchlanishga vaqt bering. Nafas yoki rang o'zgarsa to'xtab yordam so'rang; uyg'otish yoki tinchlantirish uchun bolani hech qachon silkitmang.",
+        "uz-Cyrl": "Мулоқотдан олдин бола ухлаяптими, тинч уйғоқми ёки стрессдами, кузатинг. Ортиқча таъсирда ёруғлик, шовқин ва ушлашни камайтириб, неонатал жамоа ўргатган тинч таянчли тегишни таклиф қилинг. Яна таъсир қўшмай тинчланишга вақт беринг. Нафас ёки ранг ўзгарса тўхтаб ёрдам сўранг; уйғотиш ёки тинчлантириш учун болани ҳеч қачон силкитманг."
+      }
+    },
+    {
+      "exercise_id": "NEONINFA_017",
+      "canonical_name": "Non-Nutritive Sucking Support",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2215,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Neonatal team-directed non-nutritive sucking with an appropriate soother, without implying oral feeding readiness.",
+          "generated_plan_histories_used": false
+        },
+        "external_support": [
+          {
+            "url": "https://www.nbt.nhs.uk/our-services/a-z-services/neonatal-intensive-care-unit/nicu-useful-links/non-nutritive-sucking-preterm-babies",
+            "supports": "Neonatal team-directed non-nutritive sucking with an appropriate soother, without implying oral feeding readiness.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "After the neonatal team confirms suitability, offer the clean soother they recommend when your baby is awake and showing interest in sucking. Touch it to the lips and let the baby accept it; do not push it in or hold it forcibly. Allow pauses and stop for distress or breathing or color changes. This practice does not authorize milk feeds or change the feeding plan.",
+        "canonical_english_before_localization": "After the neonatal team confirms suitability, offer the clean soother they recommend when your baby is awake and showing interest in sucking. Touch it to the lips and let the baby accept it; do not push it in or hold it forcibly. Allow pauses and stop for distress or breathing or color changes. This practice does not authorize milk feeds or change the feeding plan.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "After the neonatal team confirms suitability, offer the clean soother they recommend when your baby is awake and showing interest in sucking. Touch it to the lips and let the baby accept it; do not push it in or hold it forcibly. Allow pauses and stop for distress or breathing or color changes. This practice does not authorize milk feeds or change the feeding plan.",
+        "ru": "После подтверждения неонатальной командой предложите рекомендованную чистую пустышку бодрствующему ребёнку с интересом к сосанию. Коснитесь губ и дайте принять её; не вталкивайте и не удерживайте силой. Делайте паузы, прекращайте при стрессе, изменении дыхания или цвета. Эта практика не разрешает кормление молоком и не меняет план питания.",
+        "uz-Latn": "Neonatal jamoa mosligini tasdiqlagach, uyg'oq va emishga qiziqqan bolaga tavsiya etilgan toza so'rg'ichni taklif qiling. Labiga tekkizib, o'zi qabul qilishiga imkon bering; tiqmang yoki kuch bilan tutmang. Tanaffus bering, stress, nafas yoki rang o'zgarishida to'xtating. Bu mashq sut bilan oziqlantirishga ruxsat bermaydi va ovqatlanish rejasini o'zgartirmaydi.",
+        "uz-Cyrl": "Неонатал жамоа мослигини тасдиқлагач, уйғоқ ва эмишга қизиққан болага тавсия этилган тоза сўрғични таклиф қилинг. Лабига теккизиб, ўзи қабул қилишига имкон беринг; тиқманг ёки куч билан тутманг. Танаффус беринг, стресс, нафас ёки ранг ўзгаришида тўхтатинг. Бу машқ сут билан озиқлантиришга рухсат бермайди ва овқатланиш режасини ўзгартирмайди."
+      }
+    },
+    {
+      "exercise_id": "NEONINFA_018",
+      "canonical_name": "Infant Feeding Positioning",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2216,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Individually assessed infant feeding position: elevated side-lying for premature bottle feeding or prescribed semi-upright support, with responsive pacing.",
+          "generated_plan_histories_used": false
+        },
+        "external_support": [
+          {
+            "url": "https://www.uhleicester.nhs.uk/services/neonatal/information-for-families-with-babies-on-our-units/my-role-in-caring-for-my-baby-on-the-unit/how-to-feed-your-baby/",
+            "supports": "Individually assessed infant feeding position: elevated side-lying for premature bottle feeding or prescribed semi-upright support, with responsive pacing.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Have the feeding specialist demonstrate your baby's prescribed feeding position. For prescribed elevated side-lying bottle feeding, support the head and body on their side with the head higher than the hips; use semi-upright holding only when selected for your baby. Keep the airway clear, invite the teat and allow breathing pauses as taught. Never prop the bottle or force completion. Stop and seek help for choking, breathing or color changes.",
+        "canonical_english_before_localization": "Have the feeding specialist demonstrate your baby's prescribed feeding position. For prescribed elevated side-lying bottle feeding, support the head and body on their side with the head higher than the hips; use semi-upright holding only when selected for your baby. Keep the airway clear, invite the teat and allow breathing pauses as taught. Never prop the bottle or force completion. Stop and seek help for choking, breathing or color changes.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "Have the feeding specialist demonstrate your baby's prescribed feeding position. For prescribed elevated side-lying bottle feeding, support the head and body on their side with the head higher than the hips; use semi-upright holding only when selected for your baby. Keep the airway clear, invite the teat and allow breathing pauses as taught. Never prop the bottle or force completion. Stop and seek help for choking, breathing or color changes.",
+        "ru": "Попросите специалиста показать назначенное положение для кормления. При назначенном кормлении из бутылочки на приподнятом боку поддерживайте голову и тело на боку, голова выше таза; полусидячее удерживание используйте лишь если выбрано для ребёнка. Дыхательные пути свободны, предложите соску и делайте обученные паузы для дыхания. Не подпирайте бутылку и не заставляйте допивать. При удушье, изменении дыхания или цвета прекратите и зовите помощь.",
+        "uz-Latn": "Oziqlantirish mutaxassisidan bolaga belgilangan holatni ko'rsatishni so'rang. Belgilangan ko'tarilgan yonbosh holatda butilkadan oziqlantirishda bosh va gavdani yonbosh tutib, boshni tosdan balandroq saqlang; yarim tik tutish faqat bolaga tanlangan bo'lsa qo'llanadi. Nafas yo'li ochiq bo'lsin, so'rg'ichni taklif qilib, o'rgatilgan nafas tanaffuslarini bering. Butilkani tirab qo'ymang yoki tugatishga majburlamang. Bo'g'ilish, nafas yoki rang o'zgarishida to'xtab yordam so'rang.",
+        "uz-Cyrl": "Озиқлантириш мутахассисидан болага белгиланган ҳолатни кўрсатишни сўранг. Белгиланган кўтарилган ёнбош ҳолатда бутилкадан озиқлантиришда бош ва гавдани ёнбош тутиб, бошни тосдан баландроқ сақланг; ярим тик тутиш фақат болага танланган бўлса қўлланади. Нафас йўли очиқ бўлсин, сўрғични таклиф қилиб, ўргатилган нафас танаффусларини беринг. Бутилкани тираб қўйманг ёки тугатишга мажбурламанг. Бўғилиш, нафас ёки ранг ўзгаришида тўхтаб ёрдам сўранг."
+      }
+    },
+    {
+      "exercise_id": "NEONINFA_019",
+      "canonical_name": "Infant Massage Education",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2217,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Infant-led massage routine requires neonatal therapist demonstration; readiness and contraindication screening retained.",
+          "generated_plan_histories_used": false
+        },
+        "external_support": [
+          {
+            "url": "https://www.cuh.nhs.uk/patient-information/infant-massage-on-the-neonatal-unit/",
+            "supports": "Infant-led massage routine requires neonatal therapist demonstration; readiness and contraindication screening retained.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Ask the neonatal therapist to teach the massage routine appropriate for your baby. Begin only when the baby is calmly awake and receptive: warm your hands, show them to the baby and observe the response before using the taught touch. Pause or stop at stress cues. Do not massage a sleeping, hungry, crying or feverish baby. Seek advice first after surgery, vaccination or a full feed, with continuous feeds, or with skin injury, bruising or fractures.",
+        "canonical_english_before_localization": "Ask the neonatal therapist to teach the massage routine appropriate for your baby. Begin only when the baby is calmly awake and receptive: warm your hands, show them to the baby and observe the response before using the taught touch. Pause or stop at stress cues. Do not massage a sleeping, hungry, crying or feverish baby. Seek advice first after surgery, vaccination or a full feed, with continuous feeds, or with skin injury, bruising or fractures.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "Ask the neonatal therapist to teach the massage routine appropriate for your baby. Begin only when the baby is calmly awake and receptive: warm your hands, show them to the baby and observe the response before using the taught touch. Pause or stop at stress cues. Do not massage a sleeping, hungry, crying or feverish baby. Seek advice first after surgery, vaccination or a full feed, with continuous feeds, or with skin injury, bruising or fractures.",
+        "ru": "Попросите неонатального терапевта обучить подходящему массажу. Начинайте лишь при спокойном бодрствовании и готовности: согрейте руки, покажите ребёнку и оцените ответ перед обученным прикосновением. При стрессе делайте паузу или прекращайте. Не массируйте спящего, голодного, плачущего ребёнка или при температуре. Сначала получите совет после операции, прививки, полного кормления, при непрерывном питании, повреждении кожи, синяках или переломах.",
+        "uz-Latn": "Neonatal terapevtdan bolaga mos massaj usulini o'rgatishni so'rang. Faqat bola tinch uyg'oq va tayyor bo'lganda boshlang: qo'llarni isitib ko'rsating va o'rgatilgan tegishdan oldin javobini kuzating. Stressda tanaffus qiling yoki to'xtating. Uxlayotgan, och, yig'layotgan yoki isitmasi bor bolani massaj qilmang. Operatsiya, emlash yoki to'liq ovqatdan keyin, uzluksiz oziqlantirish, teri jarohati, ko'karish yoki sinishda avval maslahat oling.",
+        "uz-Cyrl": "Неонатал терапевтдан болага мос массаж усулини ўргатишни сўранг. Фақат бола тинч уйғоқ ва тайёр бўлганда бошланг: қўлларни иситиб кўрсатинг ва ўргатилган тегишдан олдин жавобини кузатинг. Стрессда танаффус қилинг ёки тўхтатинг. Ухлаётган, оч, йиғлаётган ёки иситмаси бор болани массаж қилманг. Операция, эмлаш ёки тўлиқ овқатдан кейин, узлуксиз озиқлантириш, тери жароҳати, кўкариш ёки синишда аввал маслаҳат олинг."
+      }
+    },
+    {
+      "exercise_id": "NEONINFA_020",
+      "canonical_name": "Parent-Guided Developmental Play",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2218,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Parent-led developmentally appropriate awake floor play, following cues with safe toys.",
+          "generated_plan_histories_used": false
+        },
+        "external_support": [
+          {
+            "url": "https://www.cambspborochildrenshealth.nhs.uk/moving-and-being-active/early-years-movement-skills-and-development/learning-to-move/",
+            "supports": "Parent-led developmentally appropriate awake floor play, following cues with safe toys.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Choose a safe floor space and an age-appropriate toy without small loose parts. While your baby is awake, join their play: offer the toy within reach, wait for looking or reaching, and respond with your face and voice. Use the supported positions taught for their current ability and stop when they tire or turn away. Stay beside them; tummy play is supervised awake activity, and sleep starts on the back in a clear sleep space.",
+        "canonical_english_before_localization": "Choose a safe floor space and an age-appropriate toy without small loose parts. While your baby is awake, join their play: offer the toy within reach, wait for looking or reaching, and respond with your face and voice. Use the supported positions taught for their current ability and stop when they tire or turn away. Stay beside them; tummy play is supervised awake activity, and sleep starts on the back in a clear sleep space.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "Choose a safe floor space and an age-appropriate toy without small loose parts. While your baby is awake, join their play: offer the toy within reach, wait for looking or reaching, and respond with your face and voice. Use the supported positions taught for their current ability and stop when they tire or turn away. Stay beside them; tummy play is supervised awake activity, and sleep starts on the back in a clear sleep space.",
+        "ru": "Выберите безопасное место на полу и возрастную игрушку без мелких отделяющихся деталей. Во время бодрствования играйте вместе: предложите игрушку в пределах досягаемости, дождитесь взгляда или движения руки, отвечайте мимикой и голосом. Используйте обученные положения с поддержкой по текущим возможностям; завершайте при усталости или отворачивании. Будьте рядом; игра на животе только под наблюдением бодрствуя, сон начинается на спине в свободном месте для сна.",
+        "uz-Latn": "Polda xavfsiz joy va mayda ajraluvchi qismlarsiz yoshiga mos o'yinchoq tanlang. Bola uyg'oq paytda birga o'ynang: yetadigan joyda o'yinchoq taklif qilib, qarashi yoki uzanishini kuting, yuz ifodasi va ovoz bilan javob bering. Hozirgi qobiliyatiga mos o'rgatilgan tayanchli holatlardan foydalaning; charchasa yoki yuzini o'girsa tugating. Yonida bo'ling; qorin bilan o'yin faqat uyg'oq nazoratda, uyqu esa bo'sh uyqu joyida chalqancha boshlanadi.",
+        "uz-Cyrl": "Полда хавфсиз жой ва майда ажралувчи қисмларсиз ёшига мос ўйинчоқ танланг. Бола уйғоқ пайтда бирга ўйнанг: етадиган жойда ўйинчоқ таклиф қилиб, қараши ёки узанишини кутинг, юз ифодаси ва овоз билан жавоб беринг. Ҳозирги қобилиятига мос ўргатилган таянчли ҳолатлардан фойдаланинг; чарчаса ёки юзини ўгирса тугатинг. Ёнида бўлинг; қорин билан ўйин фақат уйғоқ назоратда, уйқу эса бўш уйқу жойида чалқанча бошланади."
+      }
+    },
+    {
+      "exercise_id": "NEONINFA_021",
+      "canonical_name": "Plagiocephaly Repositioning",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2219,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Awake repositioning and supervised tummy time reduce repeated head pressure without changing back-to-sleep advice.",
+          "generated_plan_histories_used": false
+        },
+        "external_support": [
+          {
+            "url": "https://www.nhs.uk/conditions/flat-head-syndrome-plagiocephaly-brachycephaly/",
+            "supports": "Awake repositioning and supervised tummy time reduce repeated head pressure without changing back-to-sleep advice.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "During awake supervised time, vary how you hold and feed your baby and place interesting objects toward the less-preferred looking side. Offer supervised tummy play as tolerated to relieve pressure on the back of the head. Do not force the neck. Always place the baby on the back for sleep; do not use pillows or positioners to reshape the head. Ask for assessment if head turning is restricted or the flattening worsens.",
+        "canonical_english_before_localization": "During awake supervised time, vary how you hold and feed your baby and place interesting objects toward the less-preferred looking side. Offer supervised tummy play as tolerated to relieve pressure on the back of the head. Do not force the neck. Always place the baby on the back for sleep; do not use pillows or positioners to reshape the head. Ask for assessment if head turning is restricted or the flattening worsens.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "During awake supervised time, vary how you hold and feed your baby and place interesting objects toward the less-preferred looking side. Offer supervised tummy play as tolerated to relieve pressure on the back of the head. Do not force the neck. Always place the baby on the back for sleep; do not use pillows or positioners to reshape the head. Ask for assessment if head turning is restricted or the flattening worsens.",
+        "ru": "При бодрствовании под наблюдением меняйте сторону удерживания и кормления, располагайте интересные предметы со стороны, куда ребёнок реже смотрит. Предлагайте переносимую игру на животе под наблюдением для снятия давления с затылка. Не поворачивайте шею силой. Для сна всегда укладывайте на спину; не используйте подушки и позиционеры для изменения формы головы. При ограничении поворота или усилении уплощения обратитесь на обследование.",
+        "uz-Latn": "Uyg'oq nazoratdagi paytda tutish va oziqlantirish tomonini almashtiring, qiziqarli buyumni kam qaraydigan tomonga qo'ying. Ensa bosimini kamaytirish uchun ko'tarishiga qarab nazoratda qorin bilan o'yin taklif qiling. Bo'yinni kuch bilan burmang. Uyquga doim chalqancha yotqizing; bosh shaklini o'zgartirish uchun yostiq yoki holat tutgich ishlatmang. Bosh burilishi cheklansa yoki yassilanish kuchaysa tekshirtiring.",
+        "uz-Cyrl": "Уйғоқ назоратдаги пайтда тутиш ва озиқлантириш томонини алмаштиринг, қизиқарли буюмни кам қарайдиган томонга қўйинг. Энса босимини камайтириш учун кўтаришига қараб назоратда қорин билан ўйин таклиф қилинг. Бўйинни куч билан бурманг. Уйқуга доим чалқанча ётқизинг; бош шаклини ўзгартириш учун ёстиқ ёки ҳолат тутгич ишлатманг. Бош бурилиши чекланса ёки яссиланиш кучайса текширтиринг."
+      }
+    },
+    {
+      "exercise_id": "NEONINFA_022",
+      "canonical_name": "Carrying Position for Infant Torticollis",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2220,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Therapist-demonstrated torticollis carrying position supports affected ear on forearm with secure body support, individualized side.",
+          "generated_plan_histories_used": false
+        },
+        "external_support": [
+          {
+            "url": "https://www.royalberkshire.nhs.uk/media/ctxmja25/congenital-muscular-torticollis_dec23.pdf",
+            "supports": "Therapist-demonstrated torticollis carrying position supports affected ear on forearm with secure body support, individualized side.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "After the physiotherapist identifies the affected side and demonstrates the hold, carry the awake baby facing away from you on their side. Rest the affected-side ear on your forearm, with the forearm between ear and shoulder, while your other arm securely supports the body. Use only the gentle position shown; do not force a neck stretch. Stop for pain or distress and seek reassessment before use if a cervical spine abnormality is suspected.",
+        "canonical_english_before_localization": "After the physiotherapist identifies the affected side and demonstrates the hold, carry the awake baby facing away from you on their side. Rest the affected-side ear on your forearm, with the forearm between ear and shoulder, while your other arm securely supports the body. Use only the gentle position shown; do not force a neck stretch. Stop for pain or distress and seek reassessment before use if a cervical spine abnormality is suspected.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "After the physiotherapist identifies the affected side and demonstrates the hold, carry the awake baby facing away from you on their side. Rest the affected-side ear on your forearm, with the forearm between ear and shoulder, while your other arm securely supports the body. Use only the gentle position shown; do not force a neck stretch. Stop for pain or distress and seek reassessment before use if a cervical spine abnormality is suspected.",
+        "ru": "После определения поражённой стороны и обучения физиотерапевтом держите бодрствующего ребёнка боком, лицом от себя. Ухо поражённой стороны опирается на предплечье между ухом и плечом, другая рука надёжно поддерживает тело. Используйте только показанное мягкое положение, не растягивайте шею силой. Прекратите при боли или стрессе; при подозрении на аномалию шейного позвоночника сначала повторное обследование.",
+        "uz-Latn": "Fizioterapevt zararlangan tomonni aniqlab tutishni ko'rsatgach, uyg'oq bolani yuzi sizdan boshqa tomonga qaragan yonbosh holatda ko'taring. Zararlangan tomondagi quloqni quloq-yelka orasidagi bilagingizga tirang, boshqa qo'l bilan gavdani ishonchli tuting. Faqat ko'rsatilgan yumshoq holatdan foydalaning, bo'yinni kuch bilan cho'zmang. Og'riq yoki stressda to'xtating; bo'yin umurtqasi nuqsoni gumonida avval qayta tekshiruvdan o'ting.",
+        "uz-Cyrl": "Физиотерапевт зарарланган томонни аниқлаб тутишни кўрсатгач, уйғоқ болани юзи сиздан бошқа томонга қараган ёнбош ҳолатда кўтаринг. Зарарланган томондаги қулоқни қулоқ-елка орасидаги билагингизга тиранг, бошқа қўл билан гавдани ишончли тутинг. Фақат кўрсатилган юмшоқ ҳолатдан фойдаланинг, бўйинни куч билан чўзманг. Оғриқ ёки стрессда тўхтатинг; бўйин умуртқаси нуқсони гумонида аввал қайта текширувдан ўтинг."
+      }
+    },
+    {
+      "exercise_id": "NEONINFA_023",
+      "canonical_name": "Supported Standing for Development",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2221,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Developmentally ready infant assisted standing from caregiver lap with hips supported and feet planted.",
+          "generated_plan_histories_used": false
+        },
+        "external_support": [
+          {
+            "url": "https://www.uhd.nhs.uk/uploads/about/docs/our_publications/patient_information_leaflets/Childrens_therapy/Childrens_physiotherapy/Sitting-to-walking-advice.pdf",
+            "supports": "Developmentally ready infant assisted standing from caregiver lap with hips supported and feet planted.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "When your therapist confirms readiness, sit on the floor beside a stable low surface with your baby on your lap, knees bent and feet on the floor. Place a toy on the surface and support the hips forward and upward as the baby pushes through the legs to stand. Maintain support to prevent falling and guide the hips back to sit on your lap. Do not pull the arms or force standing when tired or distressed.",
+        "canonical_english_before_localization": "When your therapist confirms readiness, sit on the floor beside a stable low surface with your baby on your lap, knees bent and feet on the floor. Place a toy on the surface and support the hips forward and upward as the baby pushes through the legs to stand. Maintain support to prevent falling and guide the hips back to sit on your lap. Do not pull the arms or force standing when tired or distressed.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "When your therapist confirms readiness, sit on the floor beside a stable low surface with your baby on your lap, knees bent and feet on the floor. Place a toy on the surface and support the hips forward and upward as the baby pushes through the legs to stand. Maintain support to prevent falling and guide the hips back to sit on your lap. Do not pull the arms or force standing when tired or distressed.",
+        "ru": "После подтверждения готовности терапевтом сядьте на пол у устойчивой низкой опоры, ребёнок на коленях, колени согнуты, стопы на полу. Положите игрушку на опору и поддерживайте таз вперёд и вверх, пока ребёнок отталкивается ногами для вставания. Удерживайте от падения и направьте таз назад для посадки на колени. Не тяните за руки и не заставляйте стоять при усталости или стрессе.",
+        "uz-Latn": "Terapevt tayyorligini tasdiqlagach, barqaror past tayanch yonida polga o'tiring; bola tizzangizda, tizzalari bukilgan va oyoqlari polda bo'lsin. Tayanchga o'yinchoq qo'yib, bola oyoqlari bilan itarilib turganda tosini oldinga-yuqoriga tutib yo'naltiring. Yiqilmasligi uchun tayanchni saqlang, qayta tizzangizga o'tirishda tosini orqaga yo'naltiring. Qo'llaridan tortmang, charchagan yoki stressdagi bolani turishga majburlamang.",
+        "uz-Cyrl": "Терапевт тайёрлигини тасдиқлагач, барқарор паст таянч ёнида полга ўтиринг; бола тиззангизда, тиззалари букилган ва оёқлари полда бўлсин. Таянчга ўйинчоқ қўйиб, бола оёқлари билан итарилиб турганда тосини олдинга-юқорига тутиб йўналтиринг. Йиқилмаслиги учун таянчни сақланг, қайта тиззангизга ўтиришда тосини орқага йўналтиринг. Қўлларидан тортманг, чарчаган ёки стрессдаги болани туришга мажбурламанг."
+      }
+    },
+    {
+      "exercise_id": "NEONINFA_024",
+      "canonical_name": "Crawling Facilitation",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2222,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Hands-and-knees preparation with optional therapist-taught belly support, rocking then reciprocal crawling toward a toy.",
+          "generated_plan_histories_used": false
+        },
+        "procedural_sources": [
+          {
+            "path": "app/services/registries/pediatric_registry.py",
+            "line": 558,
+            "exercise_id": "PED_DEV_CRAWL_001",
+            "precautions": [
+              "Hands-knees position first",
+              "Towel under belly for support"
+            ],
+            "contraindications": []
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "On a safe floor mat, help your awake baby into hands-and-knees as taught. If needed, use the taught towel support under the belly while keeping the face clear. Place a toy just ahead, encourage gentle forward-back weight shifts, then let the baby move a hand and opposite knee toward it with assistance as needed. Do not drag the limbs; stop with fatigue or distress and supervise throughout.",
+        "canonical_english_before_localization": "On a safe floor mat, help your awake baby into hands-and-knees as taught. If needed, use the taught towel support under the belly while keeping the face clear. Place a toy just ahead, encourage gentle forward-back weight shifts, then let the baby move a hand and opposite knee toward it with assistance as needed. Do not drag the limbs; stop with fatigue or distress and supervise throughout.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "On a safe floor mat, help your awake baby into hands-and-knees as taught. If needed, use the taught towel support under the belly while keeping the face clear. Place a toy just ahead, encourage gentle forward-back weight shifts, then let the baby move a hand and opposite knee toward it with assistance as needed. Do not drag the limbs; stop with fatigue or distress and supervise throughout.",
+        "ru": "На безопасном коврике помогите бодрствующему ребёнку встать на четвереньки, как обучили. При необходимости используйте обученную поддержку полотенцем под животом, лицо свободно. Положите игрушку немного впереди, поощряйте мягкие переносы веса вперёд-назад, затем движение руки и противоположного колена к игрушке с нужной помощью. Не тяните конечности; завершайте при усталости или стрессе и постоянно наблюдайте.",
+        "uz-Latn": "Xavfsiz pol gilamchasida uyg'oq bolaga o'rgatilgandek qo'l-tizzaga turishga yordam bering. Zarur bo'lsa, yuzi ochiq holda qorin ostida o'rgatilgan sochiq tayanchidan foydalaning. O'yinchoqni sal oldinga qo'yib, vaznni yengil oldinga-orqaga ko'chirishga, keyin qo'l va qarama-qarshi tizzani unga tomon siljitishga kerakli yordam bilan undang. Qo'l-oyoqlarini sudramang; charchash yoki stressda tugating, doim nazorat qiling.",
+        "uz-Cyrl": "Хавфсиз пол гиламчасида уйғоқ болага ўргатилгандек қўл-тиззага туришга ёрдам беринг. Зарур бўлса, юзи очиқ ҳолда қорин остида ўргатилган сочиқ таянчидан фойдаланинг. Ўйинчоқни сал олдинга қўйиб, вазнни енгил олдинга-орқага кўчиришга, кейин қўл ва қарама-қарши тиззани унга томон силжитишга керакли ёрдам билан унданг. Қўл-оёқларини судраманг; чарчаш ёки стрессда тугатинг, доим назорат қилинг."
+      }
+    }
+  ]
+}

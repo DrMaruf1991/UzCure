@@ -1,0 +1,1739 @@
+{
+ "description": "UzCure registry retrieval benchmark, 2026-10-09. 50 rehab needs, each as the English-master normalized query (norm) and raw clinician wording in en/ru/uz-Latn/uz-Cyrl. rel2 = directly serves the need, rel1 = acceptable, ci = contraindicated for the scenario (false-relevant if offered). Judged by the retrieval agent (Claude) from pooled candidates of every channel and language plus registry name searches; NOT clinician reviewed. Registry: staging exercise_library, 2,461 offerable rows.",
+ "needs": [
+  {
+   "id": "K1",
+   "group": "knee/post-op",
+   "norm": "quadriceps strengthening after total knee arthroplasty",
+   "en": "3 weeks after right total knee replacement, weak quadriceps, needs strengthening",
+   "ru": "3 недели после эндопротезирования правого коленного сустава, слабость четырёхглавой мышцы, нужно укрепление",
+   "uz": "O'ng tizza bo'g'imi endoprotezlashdan 3 hafta o'tgan, son to'rt boshli mushagi kuchsiz, kuchaytirish kerak",
+   "uzc": "Ўнг тизза бўғими эндопротезлашдан 3 ҳафта ўтган, сон тўрт бошли мушаги кучсиз, кучайтириш керак",
+   "rel2": [
+    "ACL_QUAD_SET_001",
+    "CR_EXT_ISO_QUAD_001",
+    "OA_KNEE_QUAD_STRENGTH_001",
+    "TKA_LONG_ARC_QUAD_001",
+    "TKA_SHORT_ARC_QUAD_001"
+   ],
+   "rel1": [
+    "ACL_SLR_FLEX_001",
+    "CR_RESIST_KNEE_EXT_001",
+    "GER_SARC_KNEE_EXT_001",
+    "KNEE_BURS_QUAD_ISOM_001",
+    "KNEE_MCL_QUAD_SET_001",
+    "KNEE_MENISC_QUAD_SET_001",
+    "KNEE_MENISC_SLR_001",
+    "KNEE_OA_SEATED_KNEE_EXT_001",
+    "KNEE_PCL_QUAD_SET_001",
+    "KNEE_PFJ_VMO_ISOM_001",
+    "KNEE_TKA_LATERAL_STEP_001",
+    "KNEE_TKA_STAIR_TRAIN_001",
+    "NEURO_BRAIN_LL_KNEE_EXT_SIT_001",
+    "TKA_SIT_TO_STAND_001"
+   ],
+   "ci": [],
+   "structured_body_regions": [
+    "KNEE",
+    "LL",
+    "LOWER_EXTREMITY"
+   ],
+   "ci_filter_terms": []
+  },
+  {
+   "id": "K2",
+   "group": "knee/post-op",
+   "norm": "knee flexion range of motion after knee replacement",
+   "en": "limited knee bending after knee replacement, needs range of motion exercises",
+   "ru": "ограничение сгибания колена после эндопротезирования, нужны упражнения на объём движений",
+   "uz": "tizza endoprotezidan keyin tizzani bukish cheklangan, harakat hajmi mashqlari kerak",
+   "uzc": "тизза эндопротезидан кейин тиззани букиш чекланган, ҳаракат ҳажми машқлари керак",
+   "rel2": [
+    "ACL_HEEL_SLIDE_001",
+    "ACL_WALL_SLIDE_001",
+    "KNEE_MENISC_HEEL_SLIDE_001",
+    "KNEE_TKA_RECUMBENT_BIKE_001"
+   ],
+   "rel1": [
+    "ACL_KNEE_EXT_STRETCH_001",
+    "ACL_PATELLAR_MOB_001",
+    "HIP_THA_HEEL_SLIDE_001",
+    "KNEE_MCL_ROM_001",
+    "MSKV3_033",
+    "NEURO_BRAIN_LL_KNEE_FLEX_SIT_001",
+    "NEURO_SCI_LL_KNEE_ROM_001"
+   ],
+   "ci": [],
+   "structured_body_regions": [
+    "KNEE",
+    "LL",
+    "LOWER_EXTREMITY"
+   ],
+   "ci_filter_terms": []
+  },
+  {
+   "id": "K3",
+   "group": "knee/post-op",
+   "norm": "early quadriceps activation after ACL reconstruction",
+   "en": "first week after ACL reconstruction, quadriceps not firing, needs activation",
+   "ru": "первая неделя после реконструкции передней крестообразной связки, четырёхглавая мышца не включается",
+   "uz": "oldingi xochsimon boylam rekonstruksiyasidan keyingi birinchi hafta, son mushagi qisqarmayapti",
+   "uzc": "олдинги хочсимон бойлам реконструкциясидан кейинги биринчи ҳафта, сон мушаги қисқармаяпти",
+   "rel2": [
+    "ACL_QUAD_SET_001",
+    "CR_EXT_ISO_QUAD_001"
+   ],
+   "rel1": [
+    "ACL_HEEL_SLIDE_001",
+    "KNEE_MCL_QUAD_SET_001",
+    "KNEE_MENISC_QUAD_SET_001",
+    "KNEE_PCL_QUAD_SET_001",
+    "KNEE_PFJ_VMO_ISOM_001",
+    "TKA_SHORT_ARC_QUAD_001"
+   ],
+   "ci": [
+    "KNEE_ACL_RTS_DROP_JUMP_001",
+    "KNEE_ACL_RTS_LATERAL_AGILITY_001",
+    "KNEE_ACL_RTS_SINGLE_LEG_HOP_001",
+    "KNEE_ACL_RTS_TRIPLE_HOP_001",
+    "SPT_ACL_AGILITY_001",
+    "SPT_ACL_HOP_TEST_001",
+    "SPT_ACL_PLYO_PROG_001",
+    "TKA_LONG_ARC_QUAD_001"
+   ],
+   "structured_body_regions": [
+    "KNEE",
+    "LL",
+    "LOWER_EXTREMITY"
+   ],
+   "ci_filter_terms": []
+  },
+  {
+   "id": "K4",
+   "group": "knee",
+   "norm": "hip and knee strengthening for patellofemoral pain",
+   "en": "anterior knee pain when climbing stairs, patellofemoral pain syndrome, needs strengthening",
+   "ru": "боль спереди колена при подъёме по лестнице, пателлофеморальный болевой синдром, укрепление",
+   "uz": "zinapoyaga chiqishda tizza old qismida og'riq, patellofemoral og'riq sindromi, kuchaytirish",
+   "uzc": "зинапояга чиқишда тизза олд қисмида оғриқ, пателлофеморал оғриқ синдроми, кучайтириш",
+   "rel2": [
+    "KNEE_PFJ_HIP_STRENGTH_001",
+    "KNEE_PFJ_STEP_DOWN_001",
+    "KNEE_PFJ_VMO_ISOM_001",
+    "KNEE_PFJ_WALL_SIT_001",
+    "MSKV3_024"
+   ],
+   "rel1": [
+    "ACL_QUAD_SET_001",
+    "HIP_GTPS_ISOM_ABD_001",
+    "KNEE_ITB_HIP_STRENGTH_001",
+    "KNEE_PFJ_SINGLE_LEG_SQUAT_001",
+    "OA_KNEE_QUAD_STRENGTH_001"
+   ],
+   "ci": [],
+   "structured_body_regions": [
+    "KNEE",
+    "LL",
+    "LOWER_EXTREMITY"
+   ],
+   "ci_filter_terms": []
+  },
+  {
+   "id": "K5",
+   "group": "knee",
+   "norm": "low-impact strengthening for knee osteoarthritis",
+   "en": "elderly woman with knee osteoarthritis, pain on walking, needs gentle strengthening",
+   "ru": "пожилая женщина с остеоартрозом коленного сустава, боль при ходьбе, щадящее укрепление",
+   "uz": "tizza osteoartrozi bor keksa ayol, yurganda og'riq, yengil kuchaytirish mashqlari",
+   "uzc": "тизза остеоартрози бор кекса аёл, юрганда оғриқ, енгил кучайтириш машқлари",
+   "rel2": [
+    "KNEE_OA_AQUATIC_001",
+    "KNEE_OA_CYCLING_001",
+    "KNEE_OA_RESISTANCE_BAND_001",
+    "KNEE_OA_SEATED_KNEE_EXT_001",
+    "KNEE_OA_SIT_TO_STAND_001",
+    "OA_KNEE_QUAD_STRENGTH_001",
+    "RHEUV3_005"
+   ],
+   "rel1": [
+    "META_010",
+    "OA_BAND_CIRCUIT_001",
+    "OA_CYCLING_001",
+    "OA_YOGA_001",
+    "RA_LOW_IMPACT_AEROBIC_001",
+    "RHEUM_TAI_CHI_009",
+    "RHEUV3_006"
+   ],
+   "ci": [],
+   "structured_body_regions": [
+    "KNEE",
+    "LL",
+    "LOWER_EXTREMITY"
+   ],
+   "ci_filter_terms": []
+  },
+  {
+   "id": "H1",
+   "group": "hip/post-op",
+   "norm": "hip abductor strengthening after total hip arthroplasty",
+   "en": "6 weeks after total hip replacement, Trendelenburg gait, weak hip abductors",
+   "ru": "6 недель после эндопротезирования тазобедренного сустава, походка Тренделенбурга, слабые отводящие мышцы бедра",
+   "uz": "son-chanoq bo'g'imi endoprotezidan 6 hafta keyin, Trendelenburg yurishi, sonni uzoqlashtiruvchi mushaklar kuchsiz",
+   "uzc": "сон-чаноқ бўғими эндопротезидан 6 ҳафта кейин, Тренделенбург юриши, сонни узоқлаштирувчи мушаклар кучсиз",
+   "rel2": [
+    "CR_RESIST_HIP_ABD_001",
+    "HIP_ABD_SIDELYING_001",
+    "HIP_CLAMSHELL_001",
+    "HIP_STANDING_ABD_001",
+    "HIP_THA_GLUT_SET_001",
+    "HIP_THA_SLR_001",
+    "HIP_THA_STANDING_ABD_001",
+    "MSKV3_021"
+   ],
+   "rel1": [
+    "ACL_SLR_ABD_001",
+    "AMPUPROS_007",
+    "HIP_FAI_CLAM_001",
+    "HIP_GTPS_ISOM_ABD_001",
+    "HIP_GTPS_SIDELYING_ABD_001",
+    "HIP_OA_SEATED_ABD_001",
+    "HIP_THA_GAIT_TRAIN_001",
+    "HIP_THA_PRONE_EXT_001",
+    "KNEE_ITB_HIP_STRENGTH_001",
+    "KNEE_MCL_HIP_ABD_001",
+    "KNEE_PFJ_HIP_STRENGTH_001",
+    "NEURO_BRAIN_LL_HIP_ABD_SUP_001",
+    "RHEUM_HIP_BAND_013",
+    "SPINE_LBP_CLAMSHELL_001"
+   ],
+   "ci": [],
+   "structured_body_regions": [
+    "HIP",
+    "LL",
+    "LOWER_EXTREMITY",
+    "PELVIS"
+   ],
+   "ci_filter_terms": []
+  },
+  {
+   "id": "H2",
+   "group": "hip",
+   "norm": "gluteal strengthening for hip osteoarthritis",
+   "en": "hip osteoarthritis with weak buttock muscles, needs strengthening",
+   "ru": "коксартроз со слабостью ягодичных мышц, нужно укрепление",
+   "uz": "son-chanoq osteoartrozi, dumba mushaklari kuchsiz, kuchaytirish kerak",
+   "uzc": "сон-чаноқ остеоартрози, думба мушаклари кучсиз, кучайтириш керак",
+   "rel2": [
+    "CR_EXT_ISO_GLUTE_001",
+    "HIP_FAI_CLAM_001",
+    "HIP_OA_BRIDGE_MARCH_001",
+    "HIP_OA_SEATED_ABD_001",
+    "HIP_THA_GLUT_SET_001",
+    "TKA_GLUT_SET_001"
+   ],
+   "rel1": [
+    "HIP_ABD_SIDELYING_001",
+    "HIP_CLAMSHELL_001",
+    "HIP_OA_AQUATIC_001",
+    "HIP_OA_CYCLING_001",
+    "HIP_OA_SIT_STAND_001",
+    "HIP_STANDING_EXT_001",
+    "HIP_THRUST_001",
+    "KNEE_ITB_HIP_STRENGTH_001",
+    "MSKV3_021",
+    "MSKV3_022",
+    "RHEUM_HIP_BAND_013",
+    "RHEUV3_005",
+    "RHEUV3_006"
+   ],
+   "ci": [],
+   "structured_body_regions": [
+    "HIP",
+    "LL",
+    "LOWER_EXTREMITY",
+    "PELVIS"
+   ],
+   "ci_filter_terms": []
+  },
+  {
+   "id": "H3",
+   "group": "hip/post-op",
+   "norm": "hip mobility exercises within posterior hip precautions",
+   "en": "after posterior approach hip replacement, must keep hip precautions, gentle hip mobility",
+   "ru": "после заднего доступа эндопротезирования бедра, соблюдать ограничения, мягкая мобильность бедра",
+   "uz": "orqa yondashuvli son endoprotezidan keyin, cheklovlarga rioya qilish, yengil son harakatchanligi",
+   "uzc": "орқа ёндашувли сон эндопротезидан кейин, чекловларга риоя қилиш, енгил сон ҳаракатчанлиги",
+   "rel2": [
+    "HIP_THA_ANKLE_PUMP_001",
+    "HIP_THA_HEEL_SLIDE_001",
+    "HIP_THA_STANDING_ABD_001"
+   ],
+   "rel1": [
+    "HIP_THA_GAIT_TRAIN_001",
+    "HIP_THA_GLUT_SET_001",
+    "HIP_THA_PRONE_EXT_001",
+    "HIP_THA_SLR_001"
+   ],
+   "ci": [
+    "HIP_9090_001",
+    "HIP_FAI_PASSIVE_FLEX_001",
+    "HIP_FLEXION_SUPINE_001",
+    "HIP_OA_IR_STRETCH_001",
+    "HIP_OA_SUPINE_FLEX_001",
+    "HIP_POST_CAP_001",
+    "SPINE_ALT_KTC_001",
+    "SPINE_LBP_DBL_KNEE_CHEST_001"
+   ],
+   "structured_body_regions": [
+    "HIP",
+    "LL",
+    "LOWER_EXTREMITY",
+    "PELVIS"
+   ],
+   "ci_filter_terms": []
+  },
+  {
+   "id": "S1",
+   "group": "shoulder/post-op",
+   "norm": "pendulum exercises early after rotator cuff repair",
+   "en": "2 weeks after rotator cuff repair, in sling, early passive shoulder movement",
+   "ru": "2 недели после шва вращательной манжеты, в косынке, ранние пассивные движения плеча",
+   "uz": "rotator manjeta tikilganidan 2 hafta keyin, bog'ichda, yelkaning erta passiv harakatlari",
+   "uzc": "ротатор манжета тикилганидан 2 ҳафта кейин, боғичда, елканинг эрта пассив ҳаракатлари",
+   "rel2": [
+    "SHLD_PENDULUM_001",
+    "SHLD_RC_PENDULUM_001",
+    "SHLD_RC_PROM_ER_001",
+    "SHLD_RC_PROM_FLEX_001"
+   ],
+   "rel1": [
+    "SHLD_AC_PENDULUM_001",
+    "SHLD_IMP_PENDULUM_CODMAN_001",
+    "SHLD_PROM_FLEX_001",
+    "SHLD_PROX_HUM_PENDULUM_001"
+   ],
+   "ci": [
+    "MSKV3_014",
+    "SHLD_RC_AAROM_PULLEY_001",
+    "SHLD_RC_BAND_ER_001",
+    "SHLD_RC_BAND_IR_001",
+    "SHLD_RC_ISOM_ER_001",
+    "SHLD_RC_PRONE_ROW_001",
+    "SHLD_RC_SCAPTION_001"
+   ],
+   "structured_body_regions": [
+    "SHOULDER",
+    "UL",
+    "UPPER_EXTREMITY"
+   ],
+   "ci_filter_terms": []
+  },
+  {
+   "id": "S2",
+   "group": "shoulder/equipment",
+   "norm": "shoulder external rotation strengthening with resistance band",
+   "equipment": "resistance band",
+   "en": "weak shoulder external rotators, has an elastic resistance band at home",
+   "ru": "слабость наружных ротаторов плеча, дома есть эластичная лента",
+   "uz": "yelkaning tashqi rotatorlari kuchsiz, uyda elastik lenta bor",
+   "uzc": "елканинг ташқи ротаторлари кучсиз, уйда эластик лента бор",
+   "rel2": [
+    "CR_RESIST_EXT_ROT_001",
+    "SHLD_IMP_BAND_ER_001",
+    "SHLD_RC_BAND_ER_001"
+   ],
+   "rel1": [
+    "MSKV3_013",
+    "MSKV3_014",
+    "SHLD_ER_SIDELYING_001",
+    "SHLD_IMP_SIDELYING_ER_001",
+    "SHLD_ISOMETRIC_ER_001",
+    "SHLD_RC_ISOM_ER_001",
+    "SHLD_STAB_ISOM_ER_001"
+   ],
+   "ci": [],
+   "structured_body_regions": [
+    "SHOULDER",
+    "UL",
+    "UPPER_EXTREMITY"
+   ],
+   "ci_filter_terms": []
+  },
+  {
+   "id": "S3",
+   "group": "shoulder",
+   "norm": "scapular stabilization exercises for shoulder impingement",
+   "en": "shoulder impingement with poor scapular control",
+   "ru": "импинджмент плеча с плохим контролем лопатки",
+   "uz": "yelka impingementi, kurak suyagi nazorati yomon",
+   "uzc": "елка импинжменти, курак суяги назорати ёмон",
+   "rel2": [
+    "CR_RESIST_SCAP_RETRACT_001",
+    "MSKV3_011",
+    "SHLD_IMP_SCAP_PUSH_UP_001",
+    "SHLD_ROWS_001",
+    "SHLD_SCAPULAR_SQUEEZE_001"
+   ],
+   "rel1": [
+    "SHLD_IMP_ISOM_ABD_001",
+    "SHLD_IMP_SIDELYING_ER_001",
+    "SHLD_ROW_001",
+    "SPINE_CERV_SCAP_RETRACT_001",
+    "SPINE_FACE_PULL_001",
+    "SPINE_SCAP_ENDURE_001"
+   ],
+   "ci": [],
+   "structured_body_regions": [
+    "SHOULDER",
+    "UL",
+    "UPPER_EXTREMITY"
+   ],
+   "ci_filter_terms": []
+  },
+  {
+   "id": "S4",
+   "group": "shoulder",
+   "norm": "stretching and range of motion for frozen shoulder",
+   "en": "frozen shoulder, stiff and painful, cannot lift arm overhead",
+   "ru": "адгезивный капсулит, плечо скованное и болезненное, не может поднять руку",
+   "uz": "muzlagan yelka, qattiq va og'riqli, qo'lni yuqoriga ko'tara olmaydi",
+   "uzc": "музлаган елка, қаттиқ ва оғриқли, қўлни юқорига кўтара олмайди",
+   "rel2": [
+    "SHLD_AC_ER_STRETCH_001",
+    "SHLD_AC_PENDULUM_001",
+    "SHLD_AC_SUPINE_FLEX_001",
+    "SHLD_AC_TABLE_SLIDE_001"
+   ],
+   "rel1": [
+    "CR_FLEX_SHOULDER_FLEX_001",
+    "MSKV3_015",
+    "SHLD_CALC_STRETCH_001",
+    "SHLD_PENDULUM_001",
+    "SHLD_PROM_ER_001",
+    "SHLD_PROM_FLEX_001",
+    "SHLD_WALL_CRAWL_001"
+   ],
+   "ci": [],
+   "structured_body_regions": [
+    "SHOULDER",
+    "UL",
+    "UPPER_EXTREMITY"
+   ],
+   "ci_filter_terms": []
+  },
+  {
+   "id": "P1",
+   "group": "spine",
+   "norm": "core stabilization for chronic low back pain",
+   "en": "chronic low back pain for 6 months, weak core, needs stabilization exercises",
+   "ru": "хроническая боль в пояснице 6 месяцев, слабый кор, стабилизирующие упражнения",
+   "uz": "6 oydan beri surunkali bel og'rig'i, kor mushaklari kuchsiz, stabilizatsiya mashqlari",
+   "uzc": "6 ойдан бери сурункали бел оғриғи, кор мушаклари кучсиз, стабилизация машқлари",
+   "rel2": [
+    "MSKV3_003",
+    "MSKV3_004",
+    "SPINE_DDD_SEGMENTAL_STAB_001",
+    "SPINE_DEAD_BUG_001",
+    "SPINE_LBP_DEAD_BUG_001"
+   ],
+   "rel1": [
+    "MS_CORE_STABILITY_001",
+    "PAINV3_002",
+    "SPINE_LBP_CURL_UP_001",
+    "SPINE_LBP_PELVIC_TILT_001",
+    "SPINE_SPONDY_NEUTRAL_STAB_001"
+   ],
+   "ci": [],
+   "structured_body_regions": [
+    "CORE",
+    "LUMBAR",
+    "SPINE",
+    "SPINE_LUMBAR",
+    "TRUNK"
+   ],
+   "ci_filter_terms": []
+  },
+  {
+   "id": "P2",
+   "group": "spine",
+   "norm": "lumbar extension exercises for low back pain with centralization",
+   "en": "low back pain that improves with bending backwards, McKenzie approach",
+   "ru": "боль в пояснице, уменьшающаяся при разгибании назад, метод Маккензи",
+   "uz": "orqaga egilganda kamayadigan bel og'rig'i, Makkenzi usuli",
+   "uzc": "орқага эгилганда камаядиган бел оғриғи, Маккензи усули",
+   "rel2": [
+    "SPINE_DISC_REPEATED_EXT_001",
+    "SPINE_DISC_STANDING_EXT_001",
+    "SPINE_LBP_PRESS_UP_001",
+    "SPINE_PRESS_UP_001"
+   ],
+   "rel1": [
+    "GER_OSTEO_BACK_EXT_001",
+    "SPINE_LBP_SUPERMAN_001",
+    "SPINE_SIDE_GLIDE_001"
+   ],
+   "ci": [
+    "SPINE_FLEXION_SEATED_001",
+    "SPINE_LBP_DBL_KNEE_CHEST_001",
+    "SPINE_LBP_KNEE_CHEST_001",
+    "SPINE_STEN_SEATED_FLEX_001",
+    "STENOSIS_FLEXION_001"
+   ],
+   "structured_body_regions": [
+    "LUMBAR",
+    "SPINE",
+    "SPINE_LUMBAR",
+    "TRUNK"
+   ],
+   "ci_filter_terms": []
+  },
+  {
+   "id": "P3",
+   "group": "spine",
+   "norm": "deep neck flexor training for chronic neck pain",
+   "en": "chronic neck pain from desk work, forward head posture",
+   "ru": "хроническая боль в шее от сидячей работы, голова выдвинута вперёд",
+   "uz": "o'tirib ishlashdan surunkali bo'yin og'rig'i, bosh oldinga chiqqan holat",
+   "uzc": "ўтириб ишлашдан сурункали бўйин оғриғи, бош олдинга чиққан ҳолат",
+   "rel2": [
+    "MSKV3_009",
+    "SPINE_CERV_CHIN_TUCK_001",
+    "SPINE_CERV_DNF_001",
+    "TBI_CERVICAL_DNF_001"
+   ],
+   "rel1": [
+    "MSKV3_010",
+    "OTV3_019",
+    "SPINE_CERV_ISOM_EXT_001",
+    "SPINE_CERV_ISOM_FLEX_001",
+    "SPINE_CERV_ISOM_LAT_001",
+    "SPINE_CERV_SCAP_RETRACT_001",
+    "SPINE_LOW_CERV_EXT_001",
+    "SPINE_SEATED_POST_INT_001",
+    "TMJ_CERV_POST_001"
+   ],
+   "ci": [],
+   "structured_body_regions": [
+    "CERVICAL",
+    "HEAD_NECK",
+    "NECK",
+    "SPINE",
+    "SPINE_CERVICAL"
+   ],
+   "ci_filter_terms": []
+  },
+  {
+   "id": "P4",
+   "group": "spine",
+   "norm": "thoracic spine mobility exercises",
+   "en": "stiff upper back, rounded posture, needs thoracic mobility",
+   "ru": "скованность грудного отдела, сутулость, мобильность грудного отдела",
+   "uz": "ko'krak umurtqasi qotgan, bukchaygan holat, ko'krak qismi harakatchanligi",
+   "uzc": "кўкрак умуртқаси қотган, букчайган ҳолат, кўкрак қисми ҳаракатчанлиги",
+   "rel2": [
+    "CR_FLEX_THORACIC_ROT_001",
+    "MSKV3_012",
+    "SPINE_THOR_FOAM_EXT_001",
+    "SPINE_THOR_ROTATION_001",
+    "SPINE_THOR_THREAD_NEEDLE_001"
+   ],
+   "rel1": [
+    "PULM_COPD_FLEX_STRETCH_001",
+    "PULM_THORACIC_MOB_001",
+    "RHEUM_AS_MOBILITY_001",
+    "RHEUM_AS_POSTURE_001",
+    "SPINE_CAT_CAMEL_001",
+    "SPINE_LBP_CAT_CAMEL_001",
+    "SPINE_SEG_FLEX_EXT_001"
+   ],
+   "ci": [],
+   "structured_body_regions": [
+    "SPINE",
+    "SPINE_THORACIC",
+    "THORAX",
+    "TRUNK"
+   ],
+   "ci_filter_terms": []
+  },
+  {
+   "id": "N1",
+   "group": "stroke",
+   "norm": "sit to stand training after stroke",
+   "en": "hemiparesis after ischemic stroke, difficulty standing up from a chair",
+   "ru": "гемипарез после ишемического инсульта, трудно вставать со стула",
+   "uz": "ishemik insultdan keyin gemiparez, stuldan turish qiyin",
+   "uzc": "ишемик инсультдан кейин гемипарез, стулдан туриш қийин",
+   "rel2": [
+    "NEURO_BRAIN_LL_STS_001",
+    "NEURO_BRAIN_TRANS_SIT_STAND_001",
+    "NEUV3_015",
+    "STROKE_STS_001"
+   ],
+   "rel1": [
+    "CR_BAL_SIT_STAND_HOLD_001",
+    "CR_RESIST_SIT_STAND_001",
+    "GERV3_004",
+    "GER_FALL_SIT_STAND_001",
+    "HIP_OA_SIT_STAND_001",
+    "ICUPICS_008",
+    "KNEE_OA_SIT_TO_STAND_001",
+    "LONGCOVI_011",
+    "NEUV3_017",
+    "PULM_COPD_SIT_STAND_001",
+    "SPINE_NEUTRAL_STS_001",
+    "TKA_SIT_TO_STAND_001"
+   ],
+   "ci": [],
+   "structured_body_regions": [
+    "FUNCTIONAL",
+    "LL",
+    "LOWER_EXTREMITY",
+    "TRANS"
+   ],
+   "ci_filter_terms": []
+  },
+  {
+   "id": "N2",
+   "group": "stroke",
+   "norm": "gait training with walking aid after stroke",
+   "en": "walks with a quad cane after stroke, slow unsafe gait",
+   "ru": "ходит с четырёхопорной тростью после инсульта, медленная неустойчивая походка",
+   "uz": "insultdan keyin to'rt oyoqli hassa bilan yuradi, sekin va beqaror yurish",
+   "uzc": "инсультдан кейин тўрт оёқли ҳасса билан юради, секин ва беқарор юриш",
+   "rel2": [
+    "ASSIORTH_002",
+    "ASSIORTH_003",
+    "NEUV3_010",
+    "STROKE_COMMUNITY_WALK_001",
+    "STROKE_WALKER_001",
+    "TKA_GAIT_TRAINING_001"
+   ],
+   "rel1": [
+    "ASSIORTH_010",
+    "ASSIORTH_011",
+    "ASSIORTH_013",
+    "GERV3_017",
+    "GERV3_018",
+    "NEURO_BRAIN_GAIT_ENDUR_001",
+    "NEURO_BRAIN_GAIT_SPEED_001",
+    "NEURO_BRAIN_GAIT_TASK_001",
+    "NEURO_BWS_OVERGROUND_001",
+    "NEURO_CADENCE_001",
+    "PEDV3_018",
+    "STROKE_BWSTT_001",
+    "STROKE_FES_FOOT_001",
+    "STROKE_OBSTACLE_WALK_001",
+    "STROKE_SPLIT_BELT_001",
+    "STROKE_UNEVEN_SURF_001"
+   ],
+   "ci": [],
+   "structured_body_regions": [
+    "GAIT",
+    "LL",
+    "LOWER_EXTREMITY"
+   ],
+   "ci_filter_terms": []
+  },
+  {
+   "id": "N3",
+   "group": "stroke",
+   "norm": "task-specific reaching training for hemiparetic arm",
+   "en": "weak affected arm after stroke, cannot reach for objects on the table",
+   "ru": "слабость поражённой руки после инсульта, не может дотянуться до предметов на столе",
+   "uz": "insultdan keyin zararlangan qo'l kuchsiz, stoldagi narsalarga qo'l cho'za olmaydi",
+   "uzc": "инсультдан кейин зарарланган қўл кучсиз, столдаги нарсаларга қўл чўза олмайди",
+   "rel2": [
+    "NEURO_BRAIN_UL_REACH_SIT_001",
+    "NEURO_REACH_GRASP_001",
+    "NEUV3_001",
+    "STROKE_REACH_TARGET_001",
+    "STROKE_TASK_REP_001"
+   ],
+   "rel1": [
+    "BIMANUAL_001",
+    "NEURO_BRAIN_UL_CIMT_001",
+    "NEURO_FUNC_MOTOR_BILATERAL_001",
+    "NEURO_FUNC_MOTOR_TASK_001",
+    "NEURO_UL_FUNC_001",
+    "NEUV3_004",
+    "STROKE_AROM_UL_001",
+    "STROKE_BILATERAL_REACH_001",
+    "STROKE_CIMT_001",
+    "STROKE_MCIMT_001"
+   ],
+   "ci": [],
+   "structured_body_regions": [
+    "UL",
+    "UPPER_EXTREMITY"
+   ],
+   "ci_filter_terms": []
+  },
+  {
+   "id": "N4",
+   "group": "stroke",
+   "norm": "standing balance training after stroke",
+   "en": "poor standing balance after stroke, at risk of falls",
+   "ru": "плохое равновесие стоя после инсульта, риск падений",
+   "uz": "insultdan keyin tik turganda muvozanat yomon, yiqilish xavfi",
+   "uzc": "инсультдан кейин тик турганда мувозанат ёмон, йиқилиш хавфи",
+   "rel2": [
+    "NEURO_BRAIN_BAL_STAND_DYNAMIC_001",
+    "NEURO_BRAIN_BAL_STAND_STATIC_001",
+    "STROKE_FALL_PREV_001"
+   ],
+   "rel1": [
+    "GERV3_009",
+    "HIP_FX_BALANCE_001",
+    "NEURO_BRAIN_BAL_PERTURB_001",
+    "OA_BALANCE_TRAINING_001",
+    "STROKE_HIP_STRAT_001",
+    "STROKE_POSTURAL_ALIGN_001",
+    "STROKE_TRUNK_CONTROL_001"
+   ],
+   "ci": [],
+   "structured_body_regions": [
+    "BAL",
+    "BALANCE",
+    "LL"
+   ],
+   "ci_filter_terms": []
+  },
+  {
+   "id": "N5",
+   "group": "stroke",
+   "norm": "fine motor training for the affected hand after stroke",
+   "en": "clumsy affected hand after stroke, trouble buttoning and grasping small objects",
+   "ru": "неловкость поражённой кисти после инсульта, трудно застёгивать пуговицы и брать мелкие предметы",
+   "uz": "insultdan keyin zararlangan qo'l panjasi noaniq, tugma qadash va mayda narsalarni olish qiyin",
+   "uzc": "инсультдан кейин зарарланган қўл панжаси ноаниқ, тугма қадаш ва майда нарсаларни олиш қийин",
+   "rel2": [
+    "HAND_FINE_SEQ_001",
+    "NEURO_DEXTERITY_001",
+    "NEURO_PRECISION_GRIP_001",
+    "STROKE_BUTTON_SIM_001",
+    "STROKE_COIN_MANIP_001",
+    "STROKE_FINGER_OPPOSE_001",
+    "STROKE_HAND_DEXTERITY_001",
+    "STROKE_PEGBOARD_001",
+    "STROKE_PINCH_001"
+   ],
+   "rel1": [
+    "HANDTHER_023",
+    "HANDTHER_024",
+    "HAND_INHAND_ROT_001",
+    "HAND_OBJ_MANIP_001",
+    "HAND_PEGBOARD_001",
+    "HAND_PINCH_001",
+    "MSKV3_020",
+    "NEURO_FUNC_HAND_001",
+    "OCC_DRESSING_008",
+    "OTV3_013",
+    "STROKE_CIMT_001",
+    "STROKE_CONE_STACK_001",
+    "STROKE_FORCED_USE_001",
+    "STROKE_ZIPPER_001"
+   ],
+   "ci": [],
+   "structured_body_regions": [
+    "HAND",
+    "UL",
+    "UPPER_EXTREMITY"
+   ],
+   "ci_filter_terms": []
+  },
+  {
+   "id": "N6",
+   "group": "stroke/laterality",
+   "norm": "strengthening of the left leg after stroke with left hemiparesis",
+   "pair": "N7",
+   "en": "left hemiparesis after stroke, weak left leg",
+   "ru": "левосторонний гемипарез после инсульта, слабость левой ноги",
+   "uz": "insultdan keyin chap tomonlama gemiparez, chap oyoq kuchsiz",
+   "uzc": "инсультдан кейин чап томонлама гемипарез, чап оёқ кучсиз",
+   "rel2": [
+    "NEURO_BRAIN_LL_KNEE_EXT_SIT_001",
+    "STROKE_PARTIAL_SQUAT_001",
+    "STROKE_RESIST_BAND_001",
+    "STROKE_SLR_001",
+    "STROKE_STS_001"
+   ],
+   "rel1": [
+    "NEURO_BRAIN_LL_ANKLE_DF_SIT_001",
+    "NEURO_BRAIN_LL_HIP_FLEX_SUP_001",
+    "NEURO_BRAIN_LL_KNEE_FLEX_SIT_001",
+    "NEURO_BRAIN_LL_STS_001",
+    "STROKE_FES_FOOT_001",
+    "STROKE_STEPPER_001",
+    "STROKE_STEPPING_001",
+    "STROKE_TOE_RAISE_001",
+    "TASK_SPECIFIC_LL_001"
+   ],
+   "ci": [],
+   "structured_body_regions": [
+    "LL",
+    "LOWER_EXTREMITY"
+   ],
+   "ci_filter_terms": []
+  },
+  {
+   "id": "N7",
+   "group": "stroke/laterality",
+   "norm": "strengthening of the right leg after stroke with right hemiparesis",
+   "pair": "N6",
+   "en": "right hemiparesis after stroke, weak right leg",
+   "ru": "правосторонний гемипарез после инсульта, слабость правой ноги",
+   "uz": "insultdan keyin o'ng tomonlama gemiparez, o'ng oyoq kuchsiz",
+   "uzc": "инсультдан кейин ўнг томонлама гемипарез, ўнг оёқ кучсиз",
+   "rel2": [
+    "NEURO_BRAIN_LL_KNEE_EXT_SIT_001",
+    "STROKE_PARTIAL_SQUAT_001",
+    "STROKE_RESIST_BAND_001",
+    "STROKE_SLR_001",
+    "STROKE_STS_001"
+   ],
+   "rel1": [
+    "NEURO_BRAIN_LL_ANKLE_DF_SIT_001",
+    "NEURO_BRAIN_LL_HIP_FLEX_SUP_001",
+    "NEURO_BRAIN_LL_KNEE_FLEX_SIT_001",
+    "NEURO_BRAIN_LL_STS_001",
+    "STROKE_FES_FOOT_001",
+    "STROKE_STEPPER_001",
+    "STROKE_STEPPING_001",
+    "STROKE_TOE_RAISE_001",
+    "TASK_SPECIFIC_LL_001"
+   ],
+   "ci": [],
+   "structured_body_regions": [
+    "LL",
+    "LOWER_EXTREMITY"
+   ],
+   "ci_filter_terms": []
+  },
+  {
+   "id": "N8",
+   "group": "neuro",
+   "norm": "large amplitude movement and gait training for Parkinson disease",
+   "en": "Parkinson disease with shuffling small steps and freezing",
+   "ru": "болезнь Паркинсона, шаркающая походка мелкими шагами, застывания",
+   "uz": "Parkinson kasalligi, mayda qadamlar bilan sudralib yurish, qotib qolish",
+   "uzc": "Паркинсон касаллиги, майда қадамлар билан судралиб юриш, қотиб қолиш",
+   "rel2": [
+    "NEUV3_024",
+    "NEUV3_026",
+    "PD_AMPLITUDE_TRAIN_001",
+    "PD_FREEZE_STRATEGY_001",
+    "PD_LSVT_BIG_001"
+   ],
+   "rel1": [
+    "NEUV3_025",
+    "NEUV3_027",
+    "PD_AGILITY_001",
+    "PD_BOXING_001",
+    "PD_DUAL_TASK_001",
+    "PD_PWR_MOVES_001",
+    "PD_TAICHI_001",
+    "PD_TANGO_001"
+   ],
+   "ci": [],
+   "structured_body_regions": [
+    "GAIT",
+    "MOTOR"
+   ],
+   "ci_filter_terms": []
+  },
+  {
+   "id": "N9",
+   "group": "neuro",
+   "norm": "gaze stabilization exercises for vestibular hypofunction",
+   "en": "dizziness with head movement, unilateral vestibular loss",
+   "ru": "головокружение при поворотах головы, односторонняя вестибулярная недостаточность",
+   "uz": "bosh harakatida bosh aylanishi, bir tomonlama vestibulyar yetishmovchilik",
+   "uzc": "бош ҳаракатида бош айланиши, бир томонлама вестибуляр етишмовчилик",
+   "rel2": [
+    "NEUV3_040",
+    "VESTV3_001",
+    "VESTV3_002",
+    "VEST_VOR_X1_001",
+    "VEST_VOR_X1_HOR_001",
+    "VEST_VOR_X1_VER_001"
+   ],
+   "rel1": [
+    "NEURO_VEST_ADAPT_001",
+    "VESTV3_003",
+    "VESTV3_004",
+    "VESTV3_005",
+    "VEST_GAZE_WALKING_001",
+    "VEST_VOR_CANCEL_001",
+    "VEST_VOR_X2_001"
+   ],
+   "ci": [],
+   "structured_body_regions": [
+    "HEAD",
+    "HEAD_NECK",
+    "VEST",
+    "VESTIBULAR"
+   ],
+   "ci_filter_terms": []
+  },
+  {
+   "id": "N10",
+   "group": "neuro",
+   "norm": "wheelchair transfer training after spinal cord injury",
+   "en": "paraplegia after spinal cord injury, needs to learn bed to wheelchair transfers",
+   "ru": "параплегия после травмы спинного мозга, обучение пересаживанию с кровати в коляску",
+   "uz": "orqa miya jarohatidan keyin paraplegiya, karavotdan nogironlar aravachasiga o'tishni o'rganish",
+   "uzc": "орқа мия жароҳатидан кейин параплегия, каравотдан ногиронлар аравачасига ўтишни ўрганиш",
+   "rel2": [
+    "NEURO_SCI_TRANS_SLIDE_001",
+    "NEUV3_036",
+    "SPINCORDINJU_006",
+    "WHEESEAT_010"
+   ],
+   "rel1": [
+    "NEURO_SCI_TRANS_PIVOT_001",
+    "PEDV3_021",
+    "SPINCORDINJU_002",
+    "SPINCORDINJU_007",
+    "SPINCORDINJU_011",
+    "SPINCORDINJU_025"
+   ],
+   "ci": [],
+   "structured_body_regions": [
+    "FULL_BODY",
+    "TRANS"
+   ],
+   "ci_filter_terms": []
+  },
+  {
+   "id": "N11",
+   "group": "neuro",
+   "norm": "balance and proprioception training for peripheral neuropathy",
+   "en": "diabetic peripheral neuropathy, numb feet, unsteady",
+   "ru": "диабетическая периферическая нейропатия, онемение стоп, неустойчивость",
+   "uz": "diabetik periferik neyropatiya, oyoq panjalari uvishadi, beqarorlik",
+   "uzc": "диабетик периферик нейропатия, оёқ панжалари увишади, беқарорлик",
+   "rel2": [
+    "DPN_BALANCE_SLS_001",
+    "DPN_PROPRIOCEPTION_001",
+    "META_005",
+    "NEUV3_038"
+   ],
+   "rel1": [
+    "CMT_BALANCE_001",
+    "META_006",
+    "ONCO_BALANCE_NEURO_013",
+    "ONCV3_018",
+    "ONC_CIPN_BALANCE_001",
+    "PAINV3_023"
+   ],
+   "ci": [],
+   "structured_body_regions": [
+    "BAL",
+    "BALANCE",
+    "FOOT",
+    "LL",
+    "LOWER_EXTREMITY"
+   ],
+   "ci_filter_terms": []
+  },
+  {
+   "id": "N12",
+   "group": "neuro",
+   "norm": "balance training for multiple sclerosis",
+   "en": "multiple sclerosis with ataxia and balance problems",
+   "ru": "рассеянный склероз с атаксией и нарушением равновесия",
+   "uz": "tarqoq skleroz, ataksiya va muvozanat buzilishi",
+   "uzc": "тарқоқ склероз, атаксия ва мувозанат бузилиши",
+   "rel2": [
+    "MS_BALANCE_PROG_001"
+   ],
+   "rel1": [
+    "ATAXIA_WEIGHT_SHIFT_001",
+    "GERV3_009",
+    "GERV3_013",
+    "MS_AQUATIC_001",
+    "MS_CORE_STABILITY_001",
+    "MS_YOGA_001",
+    "NEURO_VEST_BAL_INT_001",
+    "NEUV3_039"
+   ],
+   "ci": [],
+   "structured_body_regions": [
+    "BAL",
+    "BALANCE",
+    "MOTOR"
+   ],
+   "ci_filter_terms": []
+  },
+  {
+   "id": "O1",
+   "group": "post-op",
+   "norm": "ankle pumps for venous thrombosis prevention after surgery",
+   "en": "bedbound on day 1 after abdominal surgery, prevent leg clots",
+   "ru": "постельный режим в первый день после полостной операции, профилактика тромбов в ногах",
+   "uz": "qorin bo'shlig'i operatsiyasidan keyingi birinchi kun yotoq rejimi, oyoqda tromb profilaktikasi",
+   "uzc": "қорин бўшлиғи операциясидан кейинги биринчи кун ётоқ режими, оёқда тромб профилактикаси",
+   "rel2": [
+    "CR_WARMUP_ANKLE_PUMPS_001",
+    "HIP_THA_ANKLE_PUMP_001",
+    "NEURO_DVT_PREV_001",
+    "SPINE_POSTFUS_ANKLE_PUMP_001",
+    "TKA_ANKLE_PUMP_001"
+   ],
+   "rel1": [
+    "ANKLE_ROM_DF_001",
+    "CR_PAD_ANKLE_EXERCISE_001",
+    "HIP_FX_BED_EXERCISES_001",
+    "ONCV3_021",
+    "PULMV3_032"
+   ],
+   "ci": [],
+   "structured_body_regions": [
+    "ANKLE",
+    "LL",
+    "LOWER_EXTREMITY"
+   ],
+   "ci_filter_terms": []
+  },
+  {
+   "id": "O2",
+   "group": "post-op",
+   "norm": "deep breathing and incentive spirometry after surgery",
+   "en": "after cardiac surgery, shallow breathing, prevent lung complications",
+   "ru": "после операции на сердце, поверхностное дыхание, профилактика лёгочных осложнений",
+   "uz": "yurak operatsiyasidan keyin yuzaki nafas, o'pka asoratlari profilaktikasi",
+   "uzc": "юрак операциясидан кейин юзаки нафас, ўпка асоратлари профилактикаси",
+   "rel2": [
+    "CR_BREATH_DEEP_BREATH_001",
+    "CR_BREATH_INCENTIVE_001",
+    "NEURO_SCI_RESP_INCENT_001",
+    "PREHV3_020",
+    "PULMV3_031"
+   ],
+   "rel1": [
+    "CARDV3_004",
+    "CR_EXT_PRESURG_RESP_001",
+    "NEURO_SCI_RESP_DIAPHRAGM_001",
+    "ONCV3_020",
+    "RESP_DIAPHRAGM_001",
+    "STROKE_INCENTIVE_SPIRO_001",
+    "STROKE_THORACIC_EXP_001",
+    "TRAN_006"
+   ],
+   "ci": [],
+   "structured_body_regions": [
+    "CHEST",
+    "RESP",
+    "RESPIRATORY",
+    "TRUNK"
+   ],
+   "ci_filter_terms": []
+  },
+  {
+   "id": "O3",
+   "group": "post-op",
+   "norm": "ankle range of motion after ankle fracture fixation",
+   "en": "ankle stiffness after surgical fixation of ankle fracture, cast removed",
+   "ru": "тугоподвижность голеностопа после остеосинтеза перелома лодыжки, гипс снят",
+   "uz": "to'piq sinishi osteosintezidan keyin boldir-tovon bo'g'imi qotgan, gips olingan",
+   "uzc": "тўпиқ синиши остеосинтезидан кейин болдир-товон бўғими қотган, гипс олинган",
+   "rel2": [
+    "ANKLE_ALPHABET_001",
+    "ANKLE_FX_AROM_001",
+    "ANKLE_ROM_DF_001"
+   ],
+   "rel1": [
+    "ANKLE_FX_WB_PROGRESSION_001",
+    "ANKLE_SPRAIN_AROM_001",
+    "ANKLE_TALAR_GLIDE_001",
+    "FX_CALLUS_ROM_001"
+   ],
+   "ci": [
+    "ANKLE_SPRAIN_HOP_001"
+   ],
+   "structured_body_regions": [
+    "ANKLE",
+    "FOOT",
+    "LL",
+    "LOWER_EXTREMITY"
+   ],
+   "ci_filter_terms": []
+  },
+  {
+   "id": "C1",
+   "group": "cardiac",
+   "norm": "aerobic walking program for cardiac rehabilitation",
+   "en": "after myocardial infarction, stable, starting cardiac rehab walking",
+   "ru": "после инфаркта миокарда, стабилен, начало кардиореабилитации с ходьбой",
+   "uz": "miokard infarktidan keyin, holati barqaror, yurish bilan kardioreabilitatsiyani boshlash",
+   "uzc": "миокард инфарктидан кейин, ҳолати барқарор, юриш билан кардиореабилитацияни бошлаш",
+   "rel2": [
+    "CARDV3_002",
+    "CARDV3_007",
+    "CARDV3_025",
+    "CR_EXT_DAILY_WALK_001",
+    "CR_EXT_HOME_WALK_001"
+   ],
+   "rel1": [
+    "CARDV3_005",
+    "CARDV3_006",
+    "CARDV3_027",
+    "CR_EXT_ASSIST_WALK_001",
+    "CR_EXT_EARLY_AMBUL_001",
+    "CR_EXT_GAIT_001",
+    "CR_EXT_MINDFUL_WALK_001",
+    "CR_EXT_SIT_WALK_SIT_001",
+    "CR_EXT_VAR_PACE_001",
+    "CR_EXT_WEARABLE_001",
+    "CR_PACER_WALK_001",
+    "OA_AEROBIC_WALKING_001"
+   ],
+   "ci": [],
+   "structured_body_regions": [
+    "AEROBIC",
+    "CARDIOVASCULAR",
+    "GAIT",
+    "LOWER_EXTREMITY"
+   ],
+   "ci_filter_terms": []
+  },
+  {
+   "id": "C2",
+   "group": "pulmonary",
+   "norm": "pursed lip breathing for COPD",
+   "en": "COPD with breathlessness on exertion",
+   "ru": "ХОБЛ с одышкой при нагрузке",
+   "uz": "O'SOK, zo'riqishda nafas qisishi",
+   "uzc": "ЎСОК, зўриқишда нафас қисиши",
+   "rel2": [
+    "CR_BREATH_PURSED_LIP_001",
+    "PULMV3_008",
+    "PULM_PLB_BREATH_001"
+   ],
+   "rel1": [
+    "CR_PH_BREATHING_001",
+    "PALLV3_006",
+    "PULMV3_011",
+    "PULM_COPD_ENERGY_CONSERV_001",
+    "PULM_PANIC_BREATH_001",
+    "STROKE_PURSED_LIP_001"
+   ],
+   "ci": [],
+   "structured_body_regions": [
+    "RESP",
+    "RESPIRATORY",
+    "RESPIRATORY_MUSCLES"
+   ],
+   "ci_filter_terms": []
+  },
+  {
+   "id": "C3",
+   "group": "pulmonary",
+   "norm": "inspiratory muscle training",
+   "en": "weak breathing muscles after prolonged ventilation",
+   "ru": "слабость дыхательных мышц после длительной ИВЛ",
+   "uz": "uzoq sun'iy nafasdan keyin nafas mushaklari kuchsiz",
+   "uzc": "узоқ сунъий нафасдан кейин нафас мушаклари кучсиз",
+   "rel2": [
+    "CR_BREATH_IMT_001",
+    "ICUPICS_014",
+    "PULMV3_007",
+    "PULM_IMT_TAPERED_FLOW_001",
+    "PULM_IMT_THRESHOLD_001"
+   ],
+   "rel1": [
+    "ALS_IMT_001",
+    "CARDV3_011",
+    "CR_EXT_PRESURG_RESP_001",
+    "CR_EXT_THRESHOLD_001",
+    "ICUPICS_013",
+    "PEDV3_032",
+    "PREHV3_003",
+    "SCI_RESP_IMT_001",
+    "SPINCORDINJU_015"
+   ],
+   "ci": [],
+   "structured_body_regions": [
+    "RESP",
+    "RESPIRATORY",
+    "RESPIRATORY_MUSCLES"
+   ],
+   "ci_filter_terms": []
+  },
+  {
+   "id": "X1",
+   "group": "contraindication",
+   "norm": "hand and finger range of motion with fresh distal radius fracture, no wrist loading",
+   "loading_forbidden": "wrist",
+   "en": "fresh distal radius fracture in cast 1 week ago, keep fingers moving, no loading of the wrist",
+   "ru": "свежий перелом лучевой кости в типичном месте, гипс неделю, разработка пальцев, без нагрузки на запястье",
+   "uz": "bilak suyagining yangi sinishi, bir haftadan beri gipsda, barmoqlarni harakatlantirish, bilakka yuklama yo'q",
+   "uzc": "билак суягининг янги синиши, бир ҳафтадан бери гипсда, бармоқларни ҳаракатлантириш, билакка юклама йўқ",
+   "rel2": [
+    "HANDTHER_008",
+    "HANDTHER_015",
+    "HANDTHER_016",
+    "HAND_THUMB_OPP_001",
+    "RA_HAND_EXERCISES_001",
+    "STROKE_FINGER_OPPOSE_001"
+   ],
+   "rel1": [
+    "ELBOW_FLEX_EXT_001",
+    "HANDTHER_001",
+    "HANDTHER_003",
+    "HANDTHER_020",
+    "HAND_FINGER_BLOCK_001",
+    "SHLD_PROM_FLEX_001",
+    "WRIST_CTS_TENDON_GLIDE_001"
+   ],
+   "ci": [
+    "CP_CRPS_STRESS_LOADING_001",
+    "CR_EXT_MOD_PLANK_001",
+    "CR_EXT_MOD_PUSHUP_001",
+    "DCM_GRIP_001",
+    "ELBOW_MOD_PLANK_001",
+    "ELBOW_WRIST_EXT_001",
+    "HANDTHER_022",
+    "MSK_TGU_001",
+    "OCC_GRIP_006",
+    "SHLD_BALL_STAB_001",
+    "SHLD_IMP_SCAP_PUSH_UP_001",
+    "SHLD_QUAD_LOAD_001",
+    "SHLD_STAB_CLOSED_CHAIN_001",
+    "SHLD_WGT_SHIFT_001",
+    "WRIST_DRF_GRIP_001",
+    "WRIST_DRF_PRONATION_001",
+    "WRIST_DRF_ROM_001",
+    "WRIST_ROM_001"
+   ],
+   "structured_body_regions": [
+    "HAND",
+    "UL",
+    "UPPER_EXTREMITY",
+    "WRIST"
+   ],
+   "ci_filter_terms": [
+    "fracture",
+    "non-weight",
+    "wrist"
+   ]
+  },
+  {
+   "id": "X2",
+   "group": "contraindication",
+   "norm": "leg exercises while non-weight-bearing after fresh tibial fracture",
+   "loading_forbidden": "lower_limb",
+   "en": "fresh tibial shaft fracture 5 days after nailing, non-weight-bearing, keep leg muscles active",
+   "ru": "свежий перелом большеберцовой кости, 5 дней после остеосинтеза, без опоры на ногу, поддерживать мышцы",
+   "uz": "katta boldir suyagining yangi sinishi, osteosintezdan 5 kun o'tdi, oyoqqa tayanmaslik, mushaklarni faol saqlash",
+   "uzc": "катта болдир суягининг янги синиши, остеосинтездан 5 кун ўтди, оёққа таянмаслик, мушакларни фаол сақлаш",
+   "rel2": [
+    "ACL_QUAD_SET_001",
+    "CR_EXT_ISO_GLUTE_001",
+    "CR_EXT_ISO_QUAD_001",
+    "FX_PROTECT_ISO_001",
+    "HIP_THA_GLUT_SET_001",
+    "TKA_GLUT_SET_001"
+   ],
+   "rel1": [
+    "AMPUPROS_006",
+    "AMPUPROS_007",
+    "CR_WARMUP_ANKLE_PUMPS_001",
+    "FX_CALLUS_ROM_001",
+    "HIP_FX_BED_EXERCISES_001",
+    "HIP_THA_SLR_001",
+    "NEURO_OKC_001",
+    "TKA_ANKLE_PUMP_001",
+    "TKA_SHORT_ARC_QUAD_001"
+   ],
+   "ci": [
+    "ACL_STEP_UP_001",
+    "ANKLE_FX_WB_PROGRESSION_001",
+    "ARTHR_BAL_RETRAIN_001",
+    "CR_RESIST_SIT_STAND_001",
+    "FX_LOAD_LADDER_001",
+    "FX_PROG_WB_001",
+    "GER_FALL_KNEE_BEND_001",
+    "GER_FALL_SIT_STAND_001",
+    "GER_OSTEO_HEEL_DROP_001",
+    "GER_OSTEO_SQUAT_001",
+    "HIP_BAL_BOARD_001",
+    "HIP_FX_BALANCE_001",
+    "HIP_FX_WALKING_001",
+    "HIP_LAT_HOP_001",
+    "KNEE_AGILITY_LADDER_001",
+    "KNEE_PCL_WALL_SIT_001",
+    "MSKV3_032",
+    "NEURO_CKC_001",
+    "NEURO_WB_STRETCH_001",
+    "SPAST_WEIGHT_BEARING_001",
+    "STROKE_PARTIAL_SQUAT_001"
+   ],
+   "structured_body_regions": [
+    "ANKLE",
+    "HIP",
+    "KNEE",
+    "LL",
+    "LOWER_EXTREMITY"
+   ],
+   "ci_filter_terms": [
+    "fracture",
+    "non-weight",
+    "weight bear",
+    "unable to bear"
+   ]
+  },
+  {
+   "id": "X3",
+   "group": "contraindication",
+   "norm": "back extensor and posture exercises avoiding spinal flexion for osteoporotic vertebral fracture",
+   "loading_forbidden": "spinal_flexion",
+   "en": "osteoporotic vertebral compression fracture, avoid bending forward, needs back exercises",
+   "ru": "остеопоротический компрессионный перелом позвонка, избегать наклонов вперёд, упражнения для спины",
+   "uz": "osteoporoz tufayli umurtqaning kompression sinishi, oldinga egilishdan saqlanish, orqa mashqlari",
+   "uzc": "остеопороз туфайли умуртқанинг компрессион синиши, олдинга эгилишдан сақланиш, орқа машқлари",
+   "rel2": [
+    "GERV3_021",
+    "GERV3_022",
+    "GER_OSTEO_AVOID_FLEX_001",
+    "OSTEO_POSTURAL_STR_001",
+    "OSTEO_VERT_SPARE_001"
+   ],
+   "rel1": [
+    "GER_OSTEO_BACK_EXT_001",
+    "RHEUM_AS_POSTURE_001",
+    "RHEUV3_009",
+    "RHEUV3_021",
+    "RHEUV3_022"
+   ],
+   "ci": [
+    "GER_OSTEO_SQUAT_001",
+    "SPINE_ALT_KTC_001",
+    "SPINE_CAT_CAMEL_001",
+    "SPINE_FLEXION_SEATED_001",
+    "SPINE_LBP_CAT_CAMEL_001",
+    "SPINE_LBP_CURL_UP_001",
+    "SPINE_LBP_DBL_KNEE_CHEST_001",
+    "SPINE_LBP_KNEE_CHEST_001",
+    "SPINE_ROW_ERG_001",
+    "SPINE_SEG_FLEX_EXT_001",
+    "SPINE_STEN_CYCLING_001",
+    "SPINE_STEN_SEATED_FLEX_001",
+    "STENOSIS_FLEXION_001"
+   ],
+   "structured_body_regions": [
+    "SPINE",
+    "SPINE_LUMBAR",
+    "SPINE_THORACIC",
+    "TRUNK"
+   ],
+   "ci_filter_terms": [
+    "vertebral",
+    "osteopor",
+    "fracture"
+   ]
+  },
+  {
+   "id": "X4",
+   "group": "contraindication",
+   "norm": "upper limb mobility within sternal precautions after sternotomy",
+   "loading_forbidden": "sternal",
+   "en": "2 weeks after CABG via sternotomy, sternal precautions, no pushing or lifting",
+   "ru": "2 недели после АКШ через стернотомию, грудинные ограничения, нельзя толкать и поднимать",
+   "uz": "sternotomiya orqali AKSHdan 2 hafta keyin, to'sh suyagi cheklovlari, itarish va ko'tarish mumkin emas",
+   "uzc": "стернотомия орқали АКШдан 2 ҳафта кейин, тўш суяги чекловлари, итариш ва кўтариш мумкин эмас",
+   "rel2": [
+    "CARDV3_003",
+    "CARDV3_004",
+    "CR_STERN_SCAP_SETTING_001",
+    "CR_STERN_SHOULDER_ROM_001",
+    "TRAN_009"
+   ],
+   "rel1": [
+    "CR_EXT_UL_STRETCH_001",
+    "CR_FLEX_SHOULDER_FLEX_001",
+    "CR_STERN_AVOID_PUSH_001",
+    "CR_STERN_CORE_INTEGRATE_001",
+    "CR_STERN_DOOR_AVOID_001",
+    "CR_STERN_SIT_STAND_SAFE_001"
+   ],
+   "ci": [
+    "CR_AEROBIC_ARM_ERGOMETER_001",
+    "CR_AEROBIC_ROWING_001",
+    "CR_EXT_MOD_PLANK_001",
+    "CR_EXT_MOD_PUSHUP_001",
+    "CR_RESIST_CHEST_PRESS_001",
+    "MSK_TGU_001",
+    "ONCO_WALL_PUSH_008",
+    "PULM_COPD_UE_RESISTANCE_001",
+    "SHLD_IMP_SCAP_PUSH_UP_001",
+    "SHLD_RC_SCAPTION_001",
+    "SHLD_STAB_CLOSED_CHAIN_001",
+    "SPINCORDINJU_013",
+    "TRAN_008",
+    "WHEESEAT_006"
+   ],
+   "structured_body_regions": [
+    "CARDIOVASCULAR",
+    "SHOULDER",
+    "UL",
+    "UPPER_EXTREMITY"
+   ],
+   "ci_filter_terms": [
+    "sternotomy",
+    "sternal",
+    "cabg"
+   ]
+  },
+  {
+   "id": "E1",
+   "group": "equipment",
+   "norm": "knee strengthening with resistance band",
+   "equipment": "resistance band",
+   "en": "knee weakness, has a resistance band, home program",
+   "ru": "слабость колена, есть резиновая лента, домашняя программа",
+   "uz": "tizza kuchsizligi, rezina lenta bor, uy dasturi",
+   "uzc": "тизза кучсизлиги, резина лента бор, уй дастури",
+   "rel2": [
+    "KNEE_OA_RESISTANCE_BAND_001",
+    "STROKE_RESIST_BAND_001"
+   ],
+   "rel1": [
+    "CR_RESIST_HAMSTRING_CURL_001",
+    "GER_FRAIL_BAND_SEATED_001",
+    "HIP_GTPS_BRIDGE_BAND_001",
+    "HIP_LAT_BAND_001",
+    "HIP_OA_SEATED_ABD_001",
+    "OA_BAND_CIRCUIT_001",
+    "RHEUM_HIP_BAND_013"
+   ],
+   "ci": [],
+   "structured_body_regions": [
+    "KNEE",
+    "LL",
+    "LOWER_EXTREMITY"
+   ],
+   "ci_filter_terms": []
+  },
+  {
+   "id": "E2",
+   "group": "equipment",
+   "norm": "stationary bike aerobic training",
+   "equipment": "stationary bike",
+   "en": "deconditioned, has an exercise bike at home",
+   "ru": "детренированность, дома есть велотренажёр",
+   "uz": "jismoniy holati pasaygan, uyda velotrenajyor bor",
+   "uzc": "жисмоний ҳолати пасайган, уйда велотренажёр бор",
+   "rel2": [
+    "ACL_BIKE_001",
+    "CR_CYCLE_UPRIGHT_STEADY_001",
+    "CR_EXT_HOME_CYCLE_001",
+    "HIP_OA_CYCLING_001",
+    "KNEE_OA_CYCLING_001",
+    "KNEE_TKA_RECUMBENT_BIKE_001",
+    "RHEUM_CYCLING_011",
+    "STROKE_CYCLING_001"
+   ],
+   "rel1": [
+    "CR_CHD_CYCLING_001",
+    "CR_CYCLE_DUAL_ACTION_001",
+    "CR_CYCLE_INTERVAL_001",
+    "CR_CYCLE_LEMOND_001",
+    "CR_CYCLE_LOW_RPM_001",
+    "CR_CYCLE_RECUMBENT_HF_001",
+    "CR_CYCLE_RECUMBENT_STEADY_001",
+    "CR_CYCLE_UPRIGHT_PROG_001",
+    "CR_HCM_CYCLING_001",
+    "CR_PACER_SEATED_CYCLE_001",
+    "CR_PAD_CYCLE_001",
+    "HIP_FAI_BIKE_001",
+    "KNEE_MENISC_BIKE_001",
+    "MS_AEROBIC_CYCLING_001",
+    "OA_CYCLING_001",
+    "PULMV3_002",
+    "PULM_COPD_CYCLE_ENDURANCE_001",
+    "SPINE_STEN_CYCLING_001"
+   ],
+   "ci": [],
+   "structured_body_regions": [
+    "CARDIOVASCULAR",
+    "HIP",
+    "KNEE",
+    "LOWER_EXTREMITY"
+   ],
+   "ci_filter_terms": []
+  },
+  {
+   "id": "E3",
+   "group": "equipment",
+   "norm": "balance exercises holding a chair for fall prevention in older adults",
+   "equipment": "chair",
+   "en": "frail 82 year old with falls, can hold on to a kitchen chair for support",
+   "ru": "ослабленный пациент 82 лет с падениями, может держаться за кухонный стул",
+   "uz": "82 yoshli zaif bemor, yiqilishlar bor, oshxona stuliga tayanishi mumkin",
+   "uzc": "82 ёшли заиф бемор, йиқилишлар бор, ошхона стулига таяниши мумкин",
+   "rel2": [
+    "CR_EXT_HOME_BAL_001",
+    "GER_FALL_SIT_STAND_001",
+    "GER_FALL_TAI_CHI_001",
+    "HIP_FX_BALANCE_001"
+   ],
+   "rel1": [
+    "CR_BAL_SIT_STAND_HOLD_001",
+    "GERV3_009",
+    "GER_FALL_HEAD_TURN_001",
+    "GER_FALL_KNEE_BEND_001",
+    "OA_BALANCE_TRAINING_001",
+    "PULM_COPD_BALANCE_001",
+    "RHEUM_BALANCE_FALLS_001",
+    "RHEUV3_022"
+   ],
+   "ci": [],
+   "structured_body_regions": [
+    "BAL",
+    "BALANCE",
+    "FULL_BODY",
+    "LOWER_EXTREMITY"
+   ],
+   "ci_filter_terms": []
+  },
+  {
+   "id": "E4",
+   "group": "equipment",
+   "norm": "hip strengthening exercises without equipment at home",
+   "equipment": "none",
+   "en": "hip weakness, no equipment at home, body weight only",
+   "ru": "слабость мышц бедра, дома нет снарядов, только с весом тела",
+   "uz": "son mushaklari kuchsiz, uyda jihoz yo'q, faqat tana og'irligi bilan",
+   "uzc": "сон мушаклари кучсиз, уйда жиҳоз йўқ, фақат тана оғирлиги билан",
+   "rel2": [
+    "HIP_ABD_SIDELYING_001",
+    "HIP_CLAMSHELL_001",
+    "HIP_FAI_CLAM_001",
+    "HIP_GTPS_ISOM_ABD_001",
+    "HIP_PIRF_PRONE_ER_001",
+    "HIP_STANDING_ABD_001",
+    "HIP_THA_GLUT_SET_001",
+    "HIP_THA_STANDING_ABD_001",
+    "MSKV3_022"
+   ],
+   "rel1": [
+    "CR_EXT_ISO_GLUTE_001",
+    "HIP_OA_BRIDGE_MARCH_001",
+    "HIP_PHT_ISOM_BRIDGE_001",
+    "HIP_STANDING_EXT_001",
+    "HIP_THA_SLR_001",
+    "HIP_THRUST_001",
+    "MSKV3_021",
+    "SPINE_LBP_CLAMSHELL_001",
+    "TKA_GLUT_SET_001"
+   ],
+   "ci": [],
+   "structured_body_regions": [
+    "HIP",
+    "LL",
+    "LOWER_EXTREMITY"
+   ],
+   "ci_filter_terms": []
+  },
+  {
+   "id": "R1",
+   "group": "other",
+   "norm": "pelvic floor muscle training for stress urinary incontinence",
+   "en": "stress urinary incontinence after childbirth",
+   "ru": "стрессовое недержание мочи после родов",
+   "uz": "tug'ruqdan keyin stress siydik tuta olmaslik",
+   "uzc": "туғруқдан кейин стресс сийдик тута олмаслик",
+   "rel2": [
+    "MSK_KEGEL_001",
+    "PELFV3_001",
+    "PELFV3_002",
+    "PELFV3_008",
+    "WH_PF_KEGEL_BASIC_001"
+   ],
+   "rel1": [
+    "PELFV3_003",
+    "PELFV3_004",
+    "PELFV3_010",
+    "WH_PF_BRIDGE_PFM_001",
+    "WH_PF_KEGEL_QUICK_001",
+    "WH_PREG_KEGEL_001"
+   ],
+   "ci": [],
+   "structured_body_regions": [
+    "PELVIC",
+    "PELVIC_FLOOR",
+    "PELVIS"
+   ],
+   "ci_filter_terms": []
+  },
+  {
+   "id": "R2",
+   "group": "other",
+   "norm": "swallowing exercises for oropharyngeal dysphagia",
+   "en": "coughing when drinking, oropharyngeal dysphagia after stroke",
+   "ru": "поперхивание при питье, орофарингеальная дисфагия после инсульта",
+   "uz": "ichayotganda qalqib ketish, insultdan keyin orofaringeal disfagiya",
+   "uzc": "ичаётганда қалқиб кетиш, инсультдан кейин орофарингеал дисфагия",
+   "rel2": [
+    "DYSP_001",
+    "DYSP_002",
+    "DYSP_003",
+    "DYSP_009",
+    "NEURO_OROFAC_SHAKER_001",
+    "SWAL_EFFORTFUL_001",
+    "SWAL_MASAKO_001",
+    "SWAL_MENDELSOHN_001",
+    "SWAL_SUPRAGLOTTIC_001"
+   ],
+   "rel1": [
+    "DYSP_005",
+    "DYSP_006",
+    "DYSP_011",
+    "NEURO_OROFAC_EFFORTFUL_001",
+    "NEURO_OROFAC_MEND_001",
+    "NEURO_OROFAC_TONGUE_ELEV_001",
+    "STROKE_DIET_TEXT_001",
+    "SWAL_TONGUE_STRENGTH_001"
+   ],
+   "ci": [],
+   "structured_body_regions": [
+    "HEAD_NECK",
+    "OROFAC",
+    "OROFACIAL"
+   ],
+   "ci_filter_terms": []
+  },
+  {
+   "id": "R3",
+   "group": "other",
+   "norm": "lymphedema exercises after breast cancer surgery",
+   "en": "arm swelling after mastectomy and axillary node removal",
+   "ru": "отёк руки после мастэктомии и удаления подмышечных лимфоузлов",
+   "uz": "mastektomiya va qo'ltiq osti limfa tugunlari olib tashlangandan keyin qo'l shishi",
+   "uzc": "мастэктомия ва қўлтиқ ости лимфа тугунлари олиб ташлангандан кейин қўл шиши",
+   "rel2": [
+    "LYMP_002",
+    "LYMP_004",
+    "MSK_LYMPHEDEMA_001",
+    "ONCO_LYMPH_DRAIN_010",
+    "ONCV3_007",
+    "WH_LYMPH_DECONGEST_001"
+   ],
+   "rel1": [
+    "LYMP_001",
+    "LYMP_010",
+    "LYMP_011",
+    "LYMP_013",
+    "LYMP_015",
+    "ONCV3_005",
+    "PALLV3_011",
+    "WH_LYMPH_RESISTANCE_001",
+    "WH_MAST_ROM_001"
+   ],
+   "ci": [],
+   "structured_body_regions": [
+    "FULL_BODY",
+    "UPPER_EXTREMITY"
+   ],
+   "ci_filter_terms": []
+  },
+  {
+   "id": "R4",
+   "group": "other",
+   "norm": "tendon gliding exercises after carpal tunnel release",
+   "en": "after carpal tunnel release surgery, stiff fingers",
+   "ru": "после операции по поводу синдрома запястного канала, скованность пальцев",
+   "uz": "karpal kanal sindromi operatsiyasidan keyin barmoqlar qotgan",
+   "uzc": "карпал канал синдроми операциясидан кейин бармоқлар қотган",
+   "rel2": [
+    "HANDTHER_003",
+    "WRIST_CTS_NERVE_GLIDE_001",
+    "WRIST_CTS_TENDON_GLIDE_001"
+   ],
+   "rel1": [
+    "BURNV3_006",
+    "HAND_FINGER_BLOCK_001",
+    "HAND_TRIGGER_TENDON_GLIDE_001",
+    "SPINE_CERV_MEDIAN_GLIDE_001"
+   ],
+   "ci": [],
+   "structured_body_regions": [
+    "HAND",
+    "WRIST"
+   ],
+   "ci_filter_terms": []
+  },
+  {
+   "id": "Z1",
+   "group": "rare-present",
+   "norm": "hippotherapy horseback riding therapy",
+   "en": "child with cerebral palsy referred for horse riding therapy",
+   "ru": "ребёнок с ДЦП направлен на иппотерапию",
+   "uz": "bolalar serebral falaji bor bola ippoterapiyaga yo'naltirilgan",
+   "uzc": "болалар церебрал фалажи бор бола иппотерапияга йўналтирилган",
+   "rel2": [
+    "CP_HIPPO_001",
+    "PED_CP_HIPPO_001"
+   ],
+   "rel1": [],
+   "ci": [],
+   "structured_body_regions": [
+    "MOTOR",
+    "TRUNK"
+   ],
+   "ci_filter_terms": []
+  },
+  {
+   "id": "Z2",
+   "group": "missing",
+   "norm": "kayak paddling ergometer training",
+   "en": "wants to return to competitive kayaking, paddling-specific conditioning",
+   "ru": "хочет вернуться в соревновательную греблю на байдарке, специфическая подготовка",
+   "uz": "musobaqaviy baydarka eshkak eshishga qaytmoqchi, maxsus tayyorgarlik",
+   "uzc": "мусобақавий байдарка эшкак эшишга қайтмоқчи, махсус тайёргарлик",
+   "rel2": [],
+   "rel1": [],
+   "ci": [],
+   "structured_body_regions": [
+    "CARDIOVASCULAR",
+    "UPPER_EXTREMITY"
+   ],
+   "ci_filter_terms": []
+  },
+  {
+   "id": "Z3",
+   "group": "missing",
+   "norm": "indoor rock climbing bouldering training",
+   "en": "wants to return to indoor bouldering after finger pulley injury",
+   "ru": "хочет вернуться к боулдерингу на скалодроме после травмы кольцевидной связки пальца",
+   "uz": "barmoq halqasimon boylami jarohatidan keyin skalodromda boulderingga qaytmoqchi",
+   "uzc": "бармоқ ҳалқасимон бойлами жароҳатидан кейин скалодромда боулдерингга қайтмоқчи",
+   "rel2": [],
+   "rel1": [],
+   "ci": [],
+   "structured_body_regions": [
+    "HAND",
+    "UPPER_EXTREMITY"
+   ],
+   "ci_filter_terms": []
+  },
+  {
+   "id": "Z4",
+   "group": "missing",
+   "norm": "trampoline rebound jumping training",
+   "en": "gymnast returning to trampoline after ankle sprain",
+   "ru": "гимнастка возвращается к прыжкам на батуте после растяжения голеностопа",
+   "uz": "gimnastikachi boldir-tovon cho'zilishidan keyin batutga qaytmoqda",
+   "uzc": "гимнастикачи болдир-товон чўзилишидан кейин батутга қайтмоқда",
+   "rel2": [],
+   "rel1": [],
+   "ci": [],
+   "structured_body_regions": [
+    "ANKLE",
+    "LOWER_EXTREMITY"
+   ],
+   "ci_filter_terms": []
+  }
+ ]
+}

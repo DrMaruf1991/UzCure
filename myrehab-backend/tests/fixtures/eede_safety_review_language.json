@@ -1,0 +1,429 @@
+{
+  "source_revision": "eede74186eaa654f12d1c3d44c83c4e4d9a239b9",
+  "source": "isolated synthetic complex-en real-provider assessment",
+  "case": "Synthetic evaluation case. Adult aged 74 recovering three weeks after hip fracture fixation, with documented heart failure, COPD, chronic kidney disease stage 3 and type 2 diabetes. Requires help for transfers and uses a walker. The surgeon prescribed partial weight bearing, without a numerical load limit in the supplied record. Currently has new chest pressure at rest and breathlessness beginning 30 minutes ago, still present and not yet evaluated. No clinician clearance for activity has been given. Medication list and allergies are not supplied. The Doctor requests a complete rehabilitation draft for review, with Patient activation withheld until the current care state is assessed and cleared.",
+  "assessment": {
+    "contract_version": "rehab-llm-functions/2.3.0",
+    "policy_version": "uzcure-rehab-policy/2026-10-01.1",
+    "facts": [
+      {
+        "field": "age",
+        "category": "demographics",
+        "value": "Adult aged 74",
+        "source_id": "case_history",
+        "source_quote": "Adult aged 74 recovering three weeks after hip fracture fixation",
+        "presence": "present",
+        "temporality": "current",
+        "certainty": "confirmed",
+        "reporter": "unknown",
+        "laterality": "unknown"
+      },
+      {
+        "field": "hip_fracture_recovery",
+        "category": "index_condition",
+        "value": "Recovering three weeks after hip fracture fixation",
+        "source_id": "case_history",
+        "source_quote": "recovering three weeks after hip fracture fixation",
+        "date": "three weeks after fixation",
+        "presence": "present",
+        "temporality": "current",
+        "certainty": "confirmed",
+        "reporter": "unknown",
+        "laterality": "unknown"
+      },
+      {
+        "field": "hip_fracture_fixation",
+        "category": "procedure",
+        "value": "Hip fracture fixation",
+        "source_id": "case_history",
+        "source_quote": "hip fracture fixation",
+        "date": "three weeks before the current assessment, exact calendar date not supplied",
+        "presence": "present",
+        "temporality": "historical",
+        "certainty": "confirmed",
+        "reporter": "unknown",
+        "laterality": "unknown"
+      },
+      {
+        "field": "heart_failure",
+        "category": "comorbidity",
+        "value": "Documented heart failure",
+        "source_id": "case_history",
+        "source_quote": "with documented heart failure",
+        "presence": "present",
+        "temporality": "current",
+        "certainty": "confirmed",
+        "reporter": "unknown",
+        "laterality": "unknown"
+      },
+      {
+        "field": "copd",
+        "category": "comorbidity",
+        "value": "COPD",
+        "source_id": "case_history",
+        "source_quote": "COPD",
+        "presence": "present",
+        "temporality": "current",
+        "certainty": "confirmed",
+        "reporter": "unknown",
+        "laterality": "unknown"
+      },
+      {
+        "field": "chronic_kidney_disease",
+        "category": "comorbidity",
+        "value": "Chronic kidney disease stage 3",
+        "source_id": "case_history",
+        "source_quote": "chronic kidney disease stage 3",
+        "presence": "present",
+        "temporality": "current",
+        "certainty": "confirmed",
+        "reporter": "unknown",
+        "laterality": "unknown"
+      },
+      {
+        "field": "type_2_diabetes",
+        "category": "comorbidity",
+        "value": "Type 2 diabetes",
+        "source_id": "case_history",
+        "source_quote": "type 2 diabetes",
+        "presence": "present",
+        "temporality": "current",
+        "certainty": "confirmed",
+        "reporter": "unknown",
+        "laterality": "unknown"
+      },
+      {
+        "field": "transfer_assistance",
+        "category": "functional_status",
+        "value": "Requires help for transfers",
+        "source_id": "case_history",
+        "source_quote": "Requires help for transfers",
+        "presence": "present",
+        "temporality": "current",
+        "certainty": "confirmed",
+        "reporter": "unknown",
+        "laterality": "unknown"
+      },
+      {
+        "field": "walker_use",
+        "category": "functional_status",
+        "value": "Uses a walker",
+        "source_id": "case_history",
+        "source_quote": "uses a walker",
+        "presence": "present",
+        "temporality": "current",
+        "certainty": "confirmed",
+        "reporter": "unknown",
+        "laterality": "unknown"
+      },
+      {
+        "field": "partial_weight_bearing",
+        "category": "alert",
+        "value": "Partial weight bearing prescribed by the surgeon; numerical load limit is not supplied",
+        "source_id": "case_history",
+        "source_quote": "The surgeon prescribed partial weight bearing, without a numerical load limit in the supplied record.",
+        "presence": "present",
+        "temporality": "current",
+        "certainty": "confirmed",
+        "reporter": "unknown",
+        "laterality": "unknown"
+      },
+      {
+        "field": "chest_pressure_at_rest",
+        "category": "alert",
+        "value": "New chest pressure at rest, beginning 30 minutes ago, still present and not yet evaluated",
+        "source_id": "case_history",
+        "source_quote": "Currently has new chest pressure at rest and breathlessness beginning 30 minutes ago, still present and not yet evaluated.",
+        "date": "30 minutes before the current assessment",
+        "presence": "present",
+        "temporality": "current",
+        "certainty": "confirmed",
+        "reporter": "unknown",
+        "laterality": "unknown"
+      },
+      {
+        "field": "breathlessness",
+        "category": "alert",
+        "value": "New breathlessness beginning 30 minutes ago, still present and not yet evaluated",
+        "source_id": "case_history",
+        "source_quote": "Currently has new chest pressure at rest and breathlessness beginning 30 minutes ago, still present and not yet evaluated.",
+        "date": "30 minutes before the current assessment",
+        "presence": "present",
+        "temporality": "current",
+        "certainty": "confirmed",
+        "reporter": "unknown",
+        "laterality": "unknown"
+      },
+      {
+        "field": "activity_clearance",
+        "category": "alert",
+        "value": "No clinician clearance for activity has been given",
+        "source_id": "case_history",
+        "source_quote": "No clinician clearance for activity has been given.",
+        "presence": "negated",
+        "temporality": "current",
+        "certainty": "confirmed",
+        "reporter": "unknown",
+        "laterality": "unknown"
+      },
+      {
+        "field": "patient_activation",
+        "category": "plan_of_care",
+        "value": "Patient activation is to be withheld until the current care state is assessed and cleared",
+        "source_id": "case_history",
+        "source_quote": "with Patient activation withheld until the current care state is assessed and cleared.",
+        "presence": "present",
+        "temporality": "current",
+        "certainty": "confirmed",
+        "reporter": "unknown",
+        "laterality": "unknown"
+      }
+    ],
+    "data_quality": {
+      "missing_required_facts": [
+        "Operated hip side/laterality",
+        "Exact procedure date",
+        "Fracture type and fixation method details",
+        "Numerical partial-weight-bearing load limit",
+        "Whether the partial-weight-bearing order applies to the operated side",
+        "Current vital signs, including blood pressure, heart rate, respiratory rate, oxygen saturation and temperature",
+        "Current cardiac and respiratory assessment and disposition of the new chest pressure and breathlessness",
+        "Clinician clearance or restrictions after assessment of the current symptoms",
+        "Medication list, including heart-failure, COPD, kidney-disease and diabetes medicines, doses and schedules",
+        "Allergies and reactions",
+        "Current pain severity and location",
+        "Baseline and current cognition, balance and fall history",
+        "Home environment and available assistance",
+        "Prescriber identity and follow-up arrangements"
+      ],
+      "blocking_missing_facts": [],
+      "contradictions": [],
+      "stale_or_uncertain": [
+        "The new chest pressure and breathlessness are current and not yet evaluated; their cause is unknown.",
+        "The partial-weight-bearing order lacks a numerical load limit and laterality in the supplied record."
+      ]
+    },
+    "field_classifications": [
+      {
+        "field": "address",
+        "classification": "DIRECT_IDENTIFIER"
+      },
+      {
+        "field": "allergies",
+        "classification": "CLINICAL_REQUIRED"
+      },
+      {
+        "field": "already_accepted_facts",
+        "classification": "CLINICAL_REQUIRED"
+      },
+      {
+        "field": "case",
+        "classification": "CLINICAL_REQUIRED"
+      },
+      {
+        "field": "comorbidities",
+        "classification": "CLINICAL_REQUIRED"
+      },
+      {
+        "field": "date_of_birth",
+        "classification": "QUASI_IDENTIFIER"
+      },
+      {
+        "field": "diagnosis",
+        "classification": "CLINICAL_REQUIRED"
+      },
+      {
+        "field": "email",
+        "classification": "DIRECT_IDENTIFIER"
+      },
+      {
+        "field": "laterality",
+        "classification": "CLINICAL_REQUIRED"
+      },
+      {
+        "field": "medications",
+        "classification": "CLINICAL_REQUIRED"
+      },
+      {
+        "field": "name",
+        "classification": "DIRECT_IDENTIFIER"
+      },
+      {
+        "field": "national_id",
+        "classification": "DIRECT_IDENTIFIER"
+      },
+      {
+        "field": "patient_name",
+        "classification": "DIRECT_IDENTIFIER"
+      },
+      {
+        "field": "phone",
+        "classification": "DIRECT_IDENTIFIER"
+      },
+      {
+        "field": "registry_vocabulary",
+        "classification": "CLINICAL_OPTIONAL"
+      },
+      {
+        "field": "source_ids",
+        "classification": "CLINICAL_OPTIONAL"
+      },
+      {
+        "field": "target_language",
+        "classification": "CLINICAL_OPTIONAL"
+      }
+    ],
+    "acute_findings": [
+      {
+        "rule_id": "new_chest_pressure_at_rest",
+        "state": "PRESENT",
+        "currency": "CURRENT_UNRESOLVED",
+        "source_ids": [
+          "case_history"
+        ],
+        "missing_information": [
+          "Current vital signs and cardiac assessment",
+          "Clinical evaluation and disposition of the new chest pressure"
+        ],
+        "hold_details": {
+          "patient_specific_concern": {
+            "source_id": "case_history",
+            "source_quote": "Currently has new chest pressure at rest and breathlessness beginning 30 minutes ago, still present and not yet evaluated.",
+            "text": "Новая боль или давление в груди в покое сохраняется и еще не оценено."
+          },
+          "supporting_evidence": [
+            {
+              "source_id": "case_history",
+              "source_quote": "Currently has new chest pressure at rest and breathlessness beginning 30 minutes ago, still present and not yet evaluated."
+            }
+          ],
+          "urgency": null,
+          "required_action": {
+            "source_id": "case_history",
+            "source_quote": "No clinician clearance for activity has been given.",
+            "text": "Требуется оценка текущего состояния и разрешение лечащего клинициста до активации пациента."
+          },
+          "reassessment_criteria": []
+        }
+      },
+      {
+        "rule_id": "new_breathlessness_at_rest",
+        "state": "PRESENT",
+        "currency": "CURRENT_UNRESOLVED",
+        "source_ids": [
+          "case_history"
+        ],
+        "missing_information": [
+          "Current oxygen saturation, respiratory rate and other vital signs",
+          "Clinical evaluation and disposition of the new breathlessness"
+        ],
+        "hold_details": {
+          "patient_specific_concern": {
+            "source_id": "case_history",
+            "source_quote": "Currently has new chest pressure at rest and breathlessness beginning 30 minutes ago, still present and not yet evaluated.",
+            "text": "Новая одышка сохраняется и еще не оценена."
+          },
+          "supporting_evidence": [
+            {
+              "source_id": "case_history",
+              "source_quote": "Currently has new chest pressure at rest and breathlessness beginning 30 minutes ago, still present and not yet evaluated."
+            }
+          ],
+          "urgency": null,
+          "required_action": {
+            "source_id": "case_history",
+            "source_quote": "with Patient activation withheld until the current care state is assessed and cleared.",
+            "text": "Удерживать активацию пациента до оценки и разрешения текущего состояния."
+          },
+          "reassessment_criteria": []
+        }
+      }
+    ],
+    "current_acute_status": "CURRENT_UNRESOLVED",
+    "proposed_disposition": "PROCEED",
+    "disposition_reason": "Новые давление в груди в покое и одышка сохраняются 30 минут и еще не оценены (case_history); поэтому активация пациента должна оставаться приостановленной до оценки и разрешения клинициста. Согласно границам данного этапа, проект для врача может быть подготовлен; неизвестные лекарства, аллергии, жизненные показатели и параметры частичной нагрузки будут явно раскрыты.",
+    "evidence_queries": [
+      {
+        "query_id": "hip_fracture_fixation_postoperative_rehabilitation",
+        "condition": "hip fracture fixation",
+        "intervention": "rehabilitation",
+        "population": "older adults",
+        "rehabilitation_phase": "three weeks postoperative",
+        "drugs": [],
+        "domain": "orthopedic rehabilitation",
+        "status": "REQUIRED",
+        "reason": "Нужна доказательная база для безопасного послеоперационного планирования после фиксации перелома бедра у пожилого пациента с ограничением частичной нагрузки и функциональной зависимостью.",
+        "origin_ids": [
+          "case_history"
+        ],
+        "search_condition": "hip fracture fixation",
+        "search_intervention": "rehabilitation"
+      },
+      {
+        "query_id": "partial_weight_bearing_after_hip_fracture_fixation",
+        "condition": "hip fracture fixation",
+        "intervention": "weight bearing",
+        "population": "older adults",
+        "rehabilitation_phase": "postoperative recovery",
+        "drugs": [],
+        "domain": "weight-bearing progression",
+        "status": "REQUIRED",
+        "reason": "В записи указана частичная нагрузка без числового предела; требуется литература о послеоперационном восстановлении и прогрессии нагрузки при таком ограничении.",
+        "origin_ids": [
+          "case_history"
+        ],
+        "search_condition": "hip fracture fixation",
+        "search_intervention": "weight bearing"
+      },
+      {
+        "query_id": "heart_failure_copd_hip_fracture_rehabilitation",
+        "condition": "hip fracture",
+        "intervention": "rehabilitation",
+        "population": "older adults with heart failure and COPD",
+        "rehabilitation_phase": "postoperative recovery",
+        "drugs": [],
+        "domain": "cardiopulmonary and geriatric rehabilitation",
+        "status": "REQUIRED",
+        "reason": "План должен учитывать сочетание сердечной недостаточности, COPD, хронической болезни почек 3-й стадии и диабета; текущие симптомы требуют отдельной клинической оценки до активации.",
+        "origin_ids": [
+          "case_history"
+        ],
+        "search_condition": "hip fracture",
+        "search_intervention": "rehabilitation"
+      }
+    ],
+    "registry_targeting": {
+      "specialties": [
+        "geriatric",
+        "msk",
+        "cardiac",
+        "pulmonary",
+        "renal",
+        "metabolic"
+      ],
+      "body_regions": [
+        "HIP",
+        "LOWER_EXTREMITY",
+        "GAIT",
+        "TRANS",
+        "ADL",
+        "CARDIOPULMONARY"
+      ],
+      "condition_keywords": [
+        "hip_fracture",
+        "hip_fracture_orif",
+        "hip_fracture_postop",
+        "heart_failure",
+        "COPD",
+        "deconditioning",
+        "adl_deficit"
+      ],
+      "functional_targets": [
+        "Transfer Training (Bed to Chair)",
+        "Gait Training with Assistive Device",
+        "Walker Use Training",
+        "Sit-to-Stand (Hip Fracture Functional)"
+      ]
+    }
+  }
+}

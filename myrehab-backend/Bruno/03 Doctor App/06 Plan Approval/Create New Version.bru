@@ -1,0 +1,47 @@
+meta {
+  name: Create New Version
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/api/plan-approval/create-version/{{planId}}
+  body: none
+  auth: bearer
+}
+
+params:path {
+  plan_id: {{planId}}
+}
+
+auth:bearer {
+  token: {{doctorAccessToken}}
+}
+
+docs {
+  # Create New Version
+
+  `POST /api/plan-approval/create-version/{plan_id}`
+
+  Create a new version of an approved plan for editing.
+  The original plan remains unchanged for audit trail.
+  Requires verified-doctor (or admin) — enforced by dependency.
+
+  | | |
+  |---|---|
+  | App | `doctor` |
+  | Role required | `doctor` |
+  | Auth | Bearer `{{doctorAccessToken}}` |
+  | Route group | `doctor_write` |
+  | Rollout | `disabled` - reviewed and mounted, but NOT cleared for client rollout. It answers if you call it -- confirm with the backend team before shipping a screen on it. |
+
+  **Retry (requires_idempotency_key).** Repeating the call can create a DUPLICATE row. The server does not de-duplicate these today, so never retry automatically -- surface the failure and let the person decide.
+
+  ## Responses
+  - `200` Successful Response
+  - `422` Validation Error
+
+  ## Variables
+  - `{{planId}}` - filled in by `GET /api/dashboard/daily-plan`
+
+}

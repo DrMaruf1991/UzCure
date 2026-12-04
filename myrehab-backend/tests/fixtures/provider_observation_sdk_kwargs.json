@@ -1,0 +1,45 @@
+{
+  "model": "gpt-5.6-terra",
+  "instructions": "clinical system",
+  "input": "complete case",
+  "max_output_tokens": 21006,
+  "reasoning": {
+    "effort": "high"
+  },
+  "text": {
+    "format": {
+      "type": "json_schema",
+      "name": "submit_clinical_safety_interpretation",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "required_value": {
+            "type": "string"
+          },
+          "defaulted_list": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "required_value",
+          "defaulted_list"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "store": false,
+  "prompt_cache_key": "f967a6d0c8d8d165dd8abb0c5fbe0775",
+  "timeout": 40.0
+}

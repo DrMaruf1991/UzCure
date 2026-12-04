@@ -1,0 +1,198 @@
+/* Native clinical document composition. All palette, radius and elevation
+   values resolve to UzCure. The supplied HTML is a design reference only. */
+.uz-app .plan-doc.rehab-reference {
+  display: block;
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding: 0 var(--rg-s6) var(--rg-s8);
+  color: var(--rg-ink);
+  background: var(--rg-ground);
+  font-family: var(--font-inter), "Segoe UI", sans-serif;
+  font-size: 15px;
+  line-height: 1.55;
+}
+.uz-app .rehab-reference [hidden] { display: none !important; }
+.uz-app .rehab-reference :is(button, a, summary):focus-visible { outline: 2px solid hsl(var(--uz-ring)); outline-offset: 3px; }
+.uz-app .rehab-reference :is(button, summary) { cursor: pointer; }
+.uz-app .rehab-reference button:disabled { cursor: not-allowed; }
+.uz-app .rehab-reference .pr-appbar { position: sticky; top: 0; z-index: var(--uz-z-document-controls); display: flex; align-items: center; flex-wrap: wrap; gap: 12px; padding: 12px 0; background: var(--rg-ground); border-bottom: 1px solid var(--rg-line); }
+.uz-app .rehab-reference .pr-appbar-t { flex: 1 1 220px; color: var(--rg-muted); font-size: 12px; line-height: 1.5; }
+.uz-app .rehab-reference .pr-appbar-t b { color: var(--rg-ink); }
+.uz-app .rehab-reference .pr-appbar .rg-stage-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
+.uz-app .rehab-reference .pr-appbar button { min-height: 40px; }
+.uz-app .rehab-reference .review-plan-hero { margin-block-start: 20px; padding: 28px; background: var(--rg-surface); border: 1px solid var(--rg-line); border-top: 3px solid var(--rg-brand); border-radius: var(--rg-r-panel); }
+.uz-app .rehab-reference .review-plan-hero .rg-band { display: block; padding: 0; border: 0; background: transparent; box-shadow: none; }
+.uz-app .rehab-reference :is(.rg-band-id, .rg-band-text) { display: block; }
+.uz-app .plan-doc.rehab-reference .rg-band-name { display: block; font-family: var(--font-inter), "Segoe UI", sans-serif; font-size: clamp(1.5rem, 2.3vw, 2rem); line-height: 1.25; font-weight: 700; letter-spacing: -.025em; max-width: 42ch; }
+.uz-app .rehab-reference .review-patient-reference { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 12px; color: var(--rg-muted); font-size: 14px; font-weight: 400; letter-spacing: normal; }
+.uz-app .rehab-reference .rg-band-meta { margin-top: 12px; }
+.uz-app .rehab-reference :is(.rg-eyebrow, .pr-index-h) { color: var(--rg-muted); font-size: 12px; line-height: 1.5; font-weight: 600; letter-spacing: .025em; }
+.uz-app .rehab-reference .rg-tiles { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0; margin: 24px 0 0; border: 1px solid var(--rg-line); border-radius: var(--rg-r-panel); overflow: hidden; }
+.uz-app .rehab-reference .rg-tile { min-width: 0; display: flex; flex-direction: column; gap: 8px; padding: 14px; background: var(--rg-surface-2); border: 0; border-inline-end: 1px solid var(--rg-line); border-radius: 0; }
+.uz-app .rehab-reference .rg-tile:last-child { border-inline-end: 0; }
+.uz-app .rehab-reference .rg-tile-k { font-size: 12px; line-height: 1.4; text-transform: none; letter-spacing: normal; color: var(--rg-muted); }
+.uz-app .rehab-reference .rg-tile-v { font-size: 24px; line-height: 1.25; font-weight: 700; color: var(--rg-ink); font-variant-numeric: tabular-nums; }
+.uz-app .rehab-reference .rg-tile-v.is-text { font-size: 16px; }
+.uz-app .rehab-reference .rg-tile:is(.is-attention, .is-caution) { background: hsl(var(--uz-warning-soft)); }
+.uz-app .rehab-reference .rg-tile:is(.is-attention, .is-caution) :is(.rg-tile-k, .rg-tile-v) { color: hsl(var(--uz-warning-soft-foreground)); }
+.uz-app .rehab-reference .rg-tile.is-danger { background: hsl(var(--uz-danger-soft)); }
+.uz-app .rehab-reference .plan-viz { margin: 24px 0 0; padding: 0; border: 0; background: transparent; box-shadow: none; }
+.uz-app .rehab-reference .plan-viz-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+.uz-app .rehab-reference .plan-viz-title { font-size: 15px; font-weight: 600; }
+.uz-app .rehab-reference :is(.plan-viz-note, .plan-viz-axis) { color: var(--rg-muted); font-size: 13px; }
+.uz-app .rehab-reference :is(.plan-viz-nums, .plan-viz-tl) { display: flex; gap: 4px; }
+.uz-app .rehab-reference .plan-viz-nums { margin-bottom: 6px; text-align: center; font-size: 13px; font-weight: 600; }
+.uz-app .rehab-reference .plan-viz-tl { height: 10px; }
+.uz-app .rehab-reference .rg-tl-seg { min-width: 0; border-radius: var(--rg-r-control); }
+.uz-app .rehab-reference .plan-viz-axis { display: flex; justify-content: space-between; margin-top: 6px; }
+.uz-app .rehab-reference .plan-viz-legend { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 12px; list-style: none; padding: 0; margin: 16px 0 0; }
+.uz-app .rehab-reference .plan-viz-key { display: grid; grid-template-columns: 12px minmax(0, 1fr); align-items: start; gap: 8px; }
+.uz-app .rehab-reference .plan-viz-key b { display: block; font-size: 13px; line-height: 1.5; font-weight: 600; }
+.uz-app .rehab-reference .plan-viz-key > span > span { color: var(--rg-muted); font-size: 12px; }
+.uz-app .rehab-reference .prov { border-top: 1px solid var(--rg-line); margin-top: 20px; padding-top: 16px; }
+.uz-app .rehab-reference .prov-t { display: block; font-size: 13px; font-weight: 600; margin-bottom: 8px; }
+.uz-app .rehab-reference .prov-chips { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+.uz-app .rehab-reference .pchip { display: flex; flex-wrap: wrap; gap: 6px; font-size: 12px; color: var(--rg-muted); }
+.uz-app .rehab-reference .pchip b { color: var(--rg-ink); font-weight: 600; }
+.uz-app .rehab-reference .review-attention { margin-top: 16px; background: hsl(var(--uz-warning-soft)); border: 1px solid hsl(var(--uz-warning) / .4); border-radius: var(--rg-r-panel); }
+.uz-app .rehab-reference .review-attention-summary { display: flex; align-items: start; gap: 12px; padding: 16px; list-style: none; }
+.uz-app .rehab-reference .review-attention-summary::-webkit-details-marker { display: none; }
+.uz-app .rehab-reference .review-attention-marker { display: grid; place-items: center; flex: 0 0 24px; height: 24px; border: 1px solid currentColor; border-radius: 50%; color: hsl(var(--uz-warning-soft-foreground)); font-weight: 700; }
+.uz-app .rehab-reference .review-attention-links { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 13px; }
+.uz-app .rehab-reference .review-attention .rg-ov { padding: 0 16px 16px; background: transparent; border: 0; }
+.uz-app .rehab-reference .rg-count { font-size: 12px; }
+.uz-app .rehab-reference .plan-acc { padding: 0; border: 1px solid var(--rg-line); border-radius: var(--rg-r-panel); background: var(--rg-surface); box-shadow: none; overflow: clip; scroll-margin-top: 96px; }
+.uz-app .rehab-reference .plan-acc:hover { box-shadow: none; }
+.uz-app .rehab-reference .plan-acc-h { margin: 0; }
+.uz-app .rehab-reference .plan-acc-btn { display: flex; align-items: center; gap: 12px; width: 100%; padding: 18px 20px; text-align: start; background: transparent; border: 0; border-radius: 0; }
+.uz-app .rehab-reference .plan-acc-btn[aria-expanded="true"] { border-bottom: 1px solid var(--rg-line); }
+.uz-app .rehab-reference .plan-acc-btn:hover { background: var(--rg-surface-2); }
+.uz-app .rehab-reference .plan-acc-title { font-family: inherit; font-size: 17px; font-weight: 650; line-height: 1.35; letter-spacing: -.015em; }
+.uz-app .rehab-reference .plan-acc-eyebrow { font-size: 12px; text-transform: none; letter-spacing: normal; }
+.uz-app .rehab-reference .plan-acc-count { font-size: 12px; margin-inline-start: auto; text-align: end; }
+.uz-app .rehab-reference .plan-acc-body { padding: 20px; }
+.uz-app .rehab-reference .plan-section-actions { margin-bottom: 20px; }
+.uz-app .rehab-reference .plan-section-toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding-bottom: 16px; border-bottom: 1px solid var(--rg-line); }
+.uz-app .rehab-reference .plan-section-toolbar > span { flex: 1 1 220px; color: var(--rg-muted); font-size: 13px; }
+.uz-app .rehab-reference .plan-section-toolbar button { display: inline-flex; gap: 6px; }
+.uz-app .rehab-reference .plan-section-editor { display: grid; gap: 16px; margin-top: 16px; padding: 20px; border: 1px solid hsl(var(--uz-primary) / .3); border-radius: var(--rg-r-panel); background: var(--rg-surface-2); }
+.uz-app .rehab-reference .plan-section-editor fieldset { min-width: 0; padding: 16px; border: 1px solid var(--rg-line); border-radius: var(--rg-r-panel); background: var(--rg-surface); }
+.uz-app .rehab-reference .plan-section-editor legend { padding-inline: 6px; font-weight: 600; font-size: 14px; }
+.uz-app .rehab-reference .plan-editor-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 16px; }
+.uz-app .rehab-reference .plan-editor-fields label { display: grid; gap: 6px; align-content: start; font-size: 13px; }
+.uz-app .rehab-reference .plan-editor-wide { grid-column: 1 / -1; }
+.uz-app .rehab-reference .plan-section-editor :is(input:not([type=radio]):not([type=checkbox]), textarea, select) { width: 100%; min-width: 0; min-height: 42px; padding: 10px 12px; border: 1px solid var(--rg-line-input); border-radius: var(--rg-r-control); background: var(--rg-surface); color: var(--rg-ink); font: inherit; }
+.uz-app .rehab-reference .plan-section-editor textarea { resize: none; line-height: 1.5; }
+.uz-app .rehab-reference .plan-section-editor :is(input, textarea, select):focus-visible { outline: 2px solid var(--rg-brand); outline-offset: 2px; }
+.uz-app .rehab-reference .plan-editor-footer { display: flex; flex-wrap: wrap; gap: 8px; }
+.uz-app .rehab-reference .plan-editor-error { color: hsl(var(--uz-danger-soft-foreground)); }
+.uz-app .rehab-reference .plan-registry-search { display: grid; gap: 8px; font-size: 14px; }
+.uz-app .rehab-reference .plan-registry-search > span { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+.uz-app .rehab-reference .plan-registry-search > button { justify-self: start; }
+.uz-app .rehab-reference .plan-registry-results { max-height: 300px; min-height: 88px; overflow-y: auto; background: var(--rg-surface); border: 1px solid var(--rg-line); border-radius: var(--rg-r-control); }
+.uz-app .rehab-reference .plan-registry-choice { display: flex; align-items: start; gap: 12px; padding: 12px; border-bottom: 1px solid var(--rg-line); cursor: pointer; }
+.uz-app .rehab-reference .plan-registry-choice:last-child { border-bottom: 0; }
+.uz-app .rehab-reference .plan-registry-choice:has(input:checked) { background: var(--rg-surface-2); box-shadow: inset 3px 0 var(--rg-brand); }
+.uz-app .rehab-reference .plan-registry-choice input { margin-top: 4px; accent-color: var(--rg-brand); }
+.uz-app .rehab-reference .plan-registry-choice b { display: block; font-weight: 600; font-size: 14px; }
+.uz-app .rehab-reference .plan-registry-choice small { display: block; margin-top: 4px; color: var(--rg-muted); font-size: 12px; overflow-wrap: anywhere; }
+.uz-app .rehab-reference .plan-registry-pages { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; }
+.uz-app .rehab-reference .plan-selected-exercise { margin: 0; font-size: 14px; }
+.uz-app .rehab-reference .plan-remove-choice { display: flex; align-items: start; gap: 10px; padding: 10px 0; font-size: 14px; cursor: pointer; }
+.uz-app .rehab-reference .plan-remove-choice input { margin-top: 4px; accent-color: hsl(var(--uz-danger)); }
+.uz-app .rehab-reference .rg-overview { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 12px; margin-bottom: 16px; }
+.uz-app .rehab-reference .rg-overview .rg-ov { padding: 16px; border: 1px solid var(--rg-line); border-radius: var(--rg-r-panel); background: var(--rg-surface); }
+.uz-app .rehab-reference .plan-kv-grid { margin: 0; gap: 16px; }
+.uz-app .rehab-reference .plan-kv dt { font-size: 13px; color: var(--rg-muted); text-transform: none; letter-spacing: normal; }
+.uz-app .rehab-reference .plan-kv dd { margin: 4px 0 0; font-size: 15px; }
+.uz-app .rehab-reference .plan-timeline { padding: 0; margin: 0; list-style: none; }
+.uz-app .rehab-reference .plan-phase { position: relative; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 14px; padding: 0; border: 0; }
+.uz-app .rehab-reference .plan-phase:last-child .plan-spine { display: none; }
+.uz-app .rehab-reference .plan-phase-body { min-width: 0; padding: 16px; border: 1px solid var(--rg-line); border-radius: var(--rg-r-panel); background: var(--rg-surface); }
+.uz-app .rehab-reference .plan-phase-h { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: baseline; padding-bottom: 12px; border-bottom: 1px solid var(--rg-line); }
+.uz-app .rehab-reference .plan-phase-name { flex: 1 1 240px; margin: 0; font: 650 16px/1.45 var(--font-inter), sans-serif; }
+.uz-app .rehab-reference .plan-phase-dur { color: hsl(var(--uz-primary-soft-foreground)); background: var(--rg-surface-2); border-radius: var(--rg-r-control); padding: 4px 8px; font-size: 13px; }
+.uz-app .rehab-reference .plan-phase-goal { margin-block: 12px; line-height: 1.6; }
+.uz-app .rehab-reference .plan-phase-crit { border-inline-start: 3px solid var(--rg-brand); padding: 8px 12px; margin: 8px 0; background: var(--rg-surface-2); }
+.uz-app .rehab-reference .plan-phase-crit > b { display: block; margin-bottom: 3px; font-size: 13px; text-transform: none; letter-spacing: normal; }
+.uz-app .rehab-reference .plan-phase-crit > span { font-size: 14px; text-transform: none; letter-spacing: normal; font-weight: 400; color: var(--rg-ink); }
+.uz-app .rehab-reference .plan-phase-crit.is-up { border-inline-start-color: hsl(var(--uz-success)); }
+.uz-app .rehab-reference .plan-phase-crit.is-down { border-inline-start-color: hsl(var(--uz-warning)); }
+.uz-app .rehab-reference .plan-etbl { width: 100%; min-width: 680px; table-layout: fixed; border-collapse: collapse; margin-top: 16px; }
+.uz-app .rehab-reference .plan-etbl th { padding: 12px 10px; background: var(--rg-surface-2); text-align: start; font-size: 12px; text-transform: none; letter-spacing: normal; }
+.uz-app .rehab-reference .plan-etbl td { padding: 14px 10px; vertical-align: top; border-bottom: 1px solid var(--rg-line); font-size: 14px; line-height: 1.55; }
+.uz-app .rehab-reference .plan-etbl tr:last-child td { border-bottom: 0; }
+.uz-app .rehab-reference .review-col-exercise { width: 23%; }
+.uz-app .rehab-reference .review-col-dose { width: 20%; }
+.uz-app .rehab-reference .review-col-frequency { width: 13%; }
+.uz-app .rehab-reference .review-col-guidance { width: 26%; }
+.uz-app .rehab-reference .review-col-media { width: 18%; }
+.uz-app .rehab-reference .plan-ex-name { overflow-wrap: anywhere; font-weight: 600; }
+.uz-app .rehab-reference :is(.review-prescription-detail, .review-prescription-evidence, .review-inline-details) > summary { color: var(--rg-brand-strong); font-size: 13px; }
+.uz-app .rehab-reference .review-prescription-detail p { font-weight: 400; }
+.uz-app .rehab-reference .pr-med-list-flat { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 12px; }
+.uz-app .rehab-reference .pr-med { min-width: 0; padding: 16px; border: 1px solid var(--rg-line); border-radius: var(--rg-r-panel); }
+.uz-app .rehab-reference .pr-med-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
+.uz-app .rehab-reference .pr-med-name { margin: 0; font-size: 16px; font-weight: 650; }
+.uz-app .rehab-reference .pr-dose-p { color: var(--rg-brand-strong); font-weight: 600; }
+.uz-app .rehab-reference .pr-med-instr { margin-block: 12px; font-size: 14px; }
+.uz-app .rehab-reference .pr-med-timelabel { color: var(--rg-muted); font-size: 12px; }
+.uz-app .rehab-reference :is(.pr-times, .pr-med-meta) { display: flex; flex-wrap: wrap; gap: 8px 12px; margin-block: 8px; font-size: 13px; }
+.uz-app .rehab-reference .pr-timeval { background: var(--rg-surface-2); padding: 4px 8px; border-radius: var(--rg-r-control); font-variant-numeric: tabular-nums; }
+.uz-app .rehab-reference .pr-note { border-top: 1px solid var(--rg-line); padding-top: 10px; font-size: 13px; }
+.uz-app .rehab-reference .pr-note-bar { color: var(--rg-brand-strong); }
+.uz-app .rehab-reference .pr-note-body { padding-top: 8px; }
+.uz-app .rehab-reference .pr-ddi-list { display: grid; gap: 12px; }
+.uz-app .rehab-reference .pr-ddi { display: flex; align-items: start; gap: 16px; padding: 16px; border: 1px solid var(--rg-line); border-radius: var(--rg-r-panel); }
+.uz-app .rehab-reference .pr-ddi-main { flex: 1; min-width: 0; }
+.uz-app .rehab-reference .pr-ddi-t { margin: 0 0 8px; font-size: 15px; font-weight: 650; }
+.uz-app .rehab-reference .pr-ddi-d { margin: 4px 0; font-size: 14px; }
+.uz-app .rehab-reference .pr-sev { flex: 0 1 auto; border-radius: var(--rg-r-control); background: var(--rg-surface-2); color: var(--rg-brand-strong); font-size: 12px; padding: 4px 8px; }
+.uz-app .rehab-reference .pr-sev.bad { background: hsl(var(--uz-danger-soft)); color: hsl(var(--uz-danger-soft-foreground)); }
+.uz-app .rehab-reference .pr-sev.caution { background: hsl(var(--uz-warning-soft)); color: hsl(var(--uz-warning-soft-foreground)); }
+.uz-app .rehab-reference .pr-ddi.bad { border-inline-start: 3px solid hsl(var(--uz-danger)); }
+.uz-app .rehab-reference .pr-ddi.caution { border-inline-start: 3px solid hsl(var(--uz-warning)); }
+.uz-app .rehab-reference .plan-card-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 12px; padding: 0; list-style: none; }
+.uz-app .rehab-reference .plan-card-list > li { padding: 16px; border: 1px solid var(--rg-line); border-radius: var(--rg-r-panel); }
+.uz-app .rehab-reference .plan-card-title { font-size: 15px; font-weight: 600; margin-bottom: 8px; }
+.uz-app .rehab-reference .plan-food-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.uz-app .rehab-reference .plan-food-list { padding: 0; list-style: none; }
+.uz-app .rehab-reference .plan-food { padding: 12px; margin-block: 8px; border: 1px solid var(--rg-line); border-radius: var(--rg-r-control); }
+.uz-app .rehab-reference .plan-food.is-ok { border-inline-start: 3px solid hsl(var(--uz-success)); }
+.uz-app .rehab-reference .plan-food.is-avoid { border-inline-start: 3px solid hsl(var(--uz-danger)); }
+.uz-app .rehab-reference .plan-food-why { display: block; margin-top: 4px; color: var(--rg-muted); font-size: 13px; }
+.uz-app .rehab-reference .plan-evidence-claim { width: 100%; overflow-wrap: anywhere; }
+.uz-app .rehab-reference .plan-evidence-fields { display: grid; gap: 12px; margin: 0; }
+.uz-app .rehab-reference .plan-evidence-fields > div { display: grid; grid-template-columns: minmax(100px, 160px) minmax(0, 1fr); gap: 12px; }
+.uz-app .rehab-reference .plan-evidence-fields dt { color: var(--rg-muted); font-size: 13px; font-weight: 600; }
+.uz-app .rehab-reference .plan-evidence-fields dd { margin: 0; min-width: 0; }
+.uz-app .rehab-reference .plan-evidence-claim ol { margin: 0; padding-inline-start: 20px; }
+.uz-app .rehab-reference .plan-evidence-claim ol > li { display: list-item; padding: 0; border: 0; font-size: inherit; }
+.uz-app .rehab-reference .plan-evidence-empty { color: var(--rg-muted); font-style: italic; }
+.uz-app .rehab-review-shell:has(.rehab-reference) .plan-decision-panel { max-width: 1392px; width: calc(100% - 48px); margin: 24px auto 0; padding: 24px; border: 1px solid var(--rg-line); border-radius: var(--rg-r-panel); background: var(--rg-surface); }
+.uz-app .rehab-review-shell:has(.rehab-reference) .plan-decision-head h2 { font-family: var(--font-inter), sans-serif; font-size: 20px; font-weight: 650; }
+.uz-app .rehab-review-shell:has([data-plan-language-state="loading"]) > :is(.plan-decision-panel, .rg-decision) { display: none; }
+@media (max-width: 1100px) {
+  .uz-app .rehab-reference .rg-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .uz-app .rehab-reference .rg-tile:nth-child(-n+3) { border-bottom: 1px solid var(--rg-line); }
+}
+@media (max-width: 600px) {
+  .uz-app .plan-doc.rehab-reference { padding-inline: 12px; }
+  .uz-app .rehab-reference .pr-appbar { position: static; }
+  .uz-app .rehab-reference .review-plan-hero { padding: 16px; }
+  .uz-app .rehab-reference .rg-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .uz-app .rehab-reference .rg-tile { padding: 12px; border-bottom: 1px solid var(--rg-line); }
+  .uz-app .rehab-reference .plan-acc-btn { padding: 16px 12px; gap: 8px; }
+  .uz-app .rehab-reference .plan-acc-body { padding: 12px; }
+  .uz-app .rehab-reference .plan-phase { grid-template-columns: minmax(0, 1fr); }
+  .uz-app .rehab-reference :is(.plan-phase-node, .plan-spine) { display: none; }
+  .uz-app .rehab-reference .plan-phase-body { padding: 12px; }
+  .uz-app .rehab-reference :is(.plan-food-grid, .plan-evidence-fields > div) { grid-template-columns: minmax(0, 1fr); }
+  .uz-app .rehab-reference .pr-ddi { flex-direction: column; gap: 8px; }
+}
+@media print {
+  .uz-app .rehab-reference .pr-appbar { display: none; }
+  .uz-app .plan-doc.rehab-reference { max-width: none; padding: 0; background: var(--rg-surface); }
+  .uz-app .rehab-reference .plan-acc { overflow: visible; }
+}

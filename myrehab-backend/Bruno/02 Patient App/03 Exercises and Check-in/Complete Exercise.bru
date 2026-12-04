@@ -1,0 +1,57 @@
+meta {
+  name: Complete Exercise
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/api/patient/exercises/{{taskId}}/complete
+  body: json
+  auth: bearer
+}
+
+params:path {
+  task_id: {{taskId}}
+}
+
+auth:bearer {
+  token: {{patientAccessToken}}
+}
+
+body:json {
+  {
+    "completed_sets": 1,
+    "completed_reps": 1,
+    "completed_duration_minutes": 1,
+    "pain_level_after": 1,
+    "difficulty_rating": 1,
+    "patient_notes": "<string>",
+    "status": "completed"
+  }
+}
+
+docs {
+  # Complete Exercise
+
+  `POST /api/patient/exercises/{task_id}/complete`
+
+  Mark an exercise task as completed.
+
+  | | |
+  |---|---|
+  | App | `patient` |
+  | Role required | `patient` |
+  | Auth | Bearer `{{patientAccessToken}}` |
+  | Route group | `patient_write` |
+  | Rollout | `disabled` - reviewed and mounted, but NOT cleared for client rollout. It answers if you call it -- confirm with the backend team before shipping a screen on it. |
+
+  **Retry (requires_idempotency_key).** Repeating the call can create a DUPLICATE row. The server does not de-duplicate these today, so never retry automatically -- surface the failure and let the person decide.
+
+  ## Responses
+  - `200` Successful Response
+  - `422` Validation Error
+
+  ## Variables
+  - `{{taskId}}` - filled in by `GET /api/patient/exercises`
+
+}

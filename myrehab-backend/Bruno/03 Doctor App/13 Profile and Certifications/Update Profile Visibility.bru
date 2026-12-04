@@ -1,0 +1,42 @@
+meta {
+  name: Update Profile Visibility
+  type: http
+  seq: 7
+}
+
+patch {
+  url: {{baseUrl}}/api/doctors/me/profile/visibility
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{doctorAccessToken}}
+}
+
+body:json {
+  {
+    "is_public_profile": false
+  }
+}
+
+docs {
+  # Update Profile Visibility
+
+  `PATCH /api/doctors/me/profile/visibility`
+
+  | | |
+  |---|---|
+  | App | `doctor` |
+  | Role required | `doctor` |
+  | Auth | Bearer `{{doctorAccessToken}}` |
+  | Route group | `doctor_write` |
+  | Rollout | `disabled` - reviewed and mounted, but NOT cleared for client rollout. It answers if you call it -- confirm with the backend team before shipping a screen on it. |
+
+  **Retry (server_idempotent).** Repeating the call produces the same end state, so a retry is safe -- but it is a WRITE, so retry with backoff, not in a tight loop.
+
+  ## Responses
+  - `200` Successful Response
+  - `422` Validation Error
+
+}

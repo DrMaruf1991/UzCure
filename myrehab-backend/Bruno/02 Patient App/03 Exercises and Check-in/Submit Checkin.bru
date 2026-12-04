@@ -1,0 +1,53 @@
+meta {
+  name: Submit Checkin
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/api/checkin/daily
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{patientAccessToken}}
+}
+
+body:json {
+  {
+    "pain_score": 1,
+    "pain_location": "<string>",
+    "fatigue_level": "low",
+    "has_swelling": false,
+    "swelling_location": "<string>",
+    "felt_safe": false,
+    "mood_score": 1,
+    "notes": "<string>"
+  }
+}
+
+docs {
+  # Submit Checkin
+
+  `POST /api/checkin/daily`
+
+  Submit daily check-in with automatic flare classification.
+
+  | | |
+  |---|---|
+  | App | `patient` |
+  | Role required | `patient` |
+  | Auth | Bearer `{{patientAccessToken}}` |
+  | Route group | `patient_write` |
+  | Rollout | `shadow` - reviewed and mounted; the client may build against it. |
+
+  **Retry (server_idempotent).** Repeating the call produces the same end state, so a retry is safe -- but it is a WRITE, so retry with backoff, not in a tight loop.
+
+  **Background work.** Depends on `notification_delivery`. A 2xx means the request was accepted, not that the push was delivered.
+
+  ## Responses
+  - `200` Successful Response
+  - `422` Validation Error
+
+}

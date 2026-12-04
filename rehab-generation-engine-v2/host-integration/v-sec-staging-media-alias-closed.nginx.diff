@@ -1,0 +1,33 @@
+diff --git a/deploy/hetzner/nginx/sites/20-staging.conf b/deploy/hetzner/nginx/sites/20-staging.conf
+index 2c6b111..9e680c4 100644
+--- a/deploy/hetzner/nginx/sites/20-staging.conf
++++ b/deploy/hetzner/nginx/sites/20-staging.conf
+@@ -22,17 +22,18 @@ server {
+     add_header X-Robots-Tag "noindex, nofollow" always;
+     include /etc/nginx/snippets/web-static.conf;
+ 
+-    # Exercise demonstration videos, served from this host instead of Azure
+-    # blob storage (the Azure account is disabled). Same origin as the web app,
+-    # so the existing CSP media-src 'self' already allows them. nginx answers
+-    # Range requests, which video players need for seeking.
++    # Exercise demonstration videos are NOT served here (root V-SEC, 2026-10-11).
++    # This location answered every file below /srv/web/media/exercise-videos/
++    # to an anonymous request (staging probe V-SEC: 206 video/mp4 without a
++    # login). A demonstration reaches a doctor or a patient only through the
++    # API's authenticated, authorized media routes, which stream the private
++    # managed copy registered from these files:
++    #   /api/plans/jobs/<job>/media/<asset>/content    (plan media)
++    #   /api/registry/video-reviews/<exercise>/content (library review)
++    # The files stay on disk as the registration source; only this public
++    # alias is closed. Production (10-prod.conf) is unchanged by this patch.
+     location ^~ /media/exercise-videos/ {
+-        alias /srv/web/media/exercise-videos/;
+-        types { video/mp4 mp4; video/webm webm; }
+-        default_type application/octet-stream;
+-        add_header Cache-Control "public, max-age=86400" always;
+-        add_header X-Content-Type-Options "nosniff" always;
+-        add_header X-Robots-Tag "noindex, nofollow" always;
++        return 404;
+     }
+ }
+ 

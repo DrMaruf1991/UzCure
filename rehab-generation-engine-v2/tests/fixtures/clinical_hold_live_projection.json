@@ -1,0 +1,395 @@
+[
+  {
+    "artifact_type": "clinical_context_assessment",
+    "verdict": "insufficient_information",
+    "is_actionable": false,
+    "escalation_level": "escalated",
+    "escalation_reasons": [
+      {
+        "code": "required_fact_missing"
+      }
+    ],
+    "block_reason": "clinical_context_requires_clinician_input",
+    "ready": false,
+    "required_clinician_inputs": [
+      "The assessment proposed HOLD: The clinical indication, rehabilitation target and current acute safety state are absent from the supplied sources, so safe initiation cannot be decided. The profile only records the primary language and explicitly is not a current clinical attestation (patient360:profile).",
+      "2 required fact(s) missing: reconcile, do not spend — missing: The clinical indication or diagnosis and rehabilitation target are missing, so it cannot be determined what rehabilitation is being considered.; The current acute clinical state, including relevant symptoms and contraindications, is missing, so it cannot be determined whether rehabilitation is safe to start now."
+    ],
+    "clinical_data_conflicts": [],
+    "uncertainty": [
+      "Not stated in the record: The clinical rehabilitation indication or diagnosis is not stated.",
+      "Not stated in the record: The reason for rehabilitation is not stated.",
+      "Not stated in the record: Current symptoms and functional limitations are not stated.",
+      "Not stated in the record: Relevant procedures and procedure dates are not stated.",
+      "Not stated in the record: Laterality is not stated, if applicable.",
+      "Not stated in the record: Current medications and doses are not stated.",
+      "Not stated in the record: Allergies are not stated.",
+      "Not stated in the record: Comorbidities are not stated.",
+      "Not stated in the record: Contraindications, precautions and clinician restrictions are not stated.",
+      "Not stated in the record: The current acute clinical state relevant to rehabilitation safety is not stated.",
+      "Not stated in the record: The patient's age is not recorded.",
+      "Not stated in the record: The patient's gender is not recorded."
+    ],
+    "disclosed_absences": [
+      "The clinical rehabilitation indication or diagnosis is not stated.",
+      "The reason for rehabilitation is not stated.",
+      "Current symptoms and functional limitations are not stated.",
+      "Relevant procedures and procedure dates are not stated.",
+      "Laterality is not stated, if applicable.",
+      "Current medications and doses are not stated.",
+      "Allergies are not stated.",
+      "Comorbidities are not stated.",
+      "Contraindications, precautions and clinician restrictions are not stated.",
+      "The current acute clinical state relevant to rehabilitation safety is not stated.",
+      "The patient's age is not recorded.",
+      "The patient's gender is not recorded."
+    ],
+    "gates": [],
+    "context_trim": {},
+    "verification_issues": [],
+    "evidence_query_audit": [],
+    "clinical_hold_details": [],
+    "pipeline": "three-layer",
+    "logical_layers": [
+      "assess_patient_context"
+    ],
+    "physical_calls": 1,
+    "replayed_calls": 0,
+    "physical_call_accounting": {
+      "physical_calls": 1,
+      "per_stage": {
+        "assess_patient_context": 1
+      },
+      "unknown_usage_calls": 0,
+      "cost_is_partial": false,
+      "latency_ms": 10111
+    },
+    "aborted_attempts": [],
+    "physical_call_accounting_scope": "execution_attempt",
+    "whole_job_usage_source": "job.stage_usage",
+    "complexity_class": "simple",
+    "budget_drivers": [],
+    "evidence_pack_size": 0,
+    "evidence_retrievals": 0,
+    "registry_offered": 0,
+    "registry_targeting": {},
+    "registry_pool_ids": [],
+    "privacy_quarantined": [],
+    "withheld_reasons": {},
+    "model_authored_exercises": [],
+    "withheld_paths": [],
+    "repaired_paths": [],
+    "repair_used": false,
+    "finding_kinds": {
+      "MODEL_PROPOSED_DISPOSITION": 1,
+      "required_fact_missing": 1
+    },
+    "segment_seconds": {},
+    "wall_seconds": 10.189,
+    "routing": {},
+    "registry_names_rebound": [],
+    "media_bindings": [],
+    "artifact_signature": null,
+    "policy_version": "uzcure-rehab-policy/2026-09-05-draft",
+    "policy_hash": "bd833055c688786c1336b9ec06c31ab2f71400e061a6036e607b642d19866178",
+    "progress_phases": [
+      {
+        "id": "assess_patient_context",
+        "index": 0,
+        "label_key": "generation.phase.assess_patient_context",
+        "label_default": "assess patient context",
+        "state": "stopped",
+        "physical_calls": 1,
+        "replayed_calls": 0
+      }
+    ],
+    "disposition": "HOLD",
+    "failure": "required_fact_missing",
+    "findings": [
+      {
+        "rule_kind": "MODEL_PROPOSED_DISPOSITION",
+        "subject": "HOLD",
+        "detail": "The clinical indication, rehabilitation target and current acute safety state are absent from the supplied sources, so safe initiation cannot be decided. The profile only records the primary language and explicitly is not a current clinical attestation (patient360:profile).",
+        "policy_rule_id": "assessment:proposed_disposition"
+      },
+      {
+        "kind": "required_fact_missing",
+        "outcome": "HOLD",
+        "detail": "2 required fact(s) missing: reconcile, do not spend — missing: The clinical indication or diagnosis and rehabilitation target are missing, so it cannot be determined what rehabilitation is being considered.; The current acute clinical state, including relevant symptoms and contraindications, is missing, so it cannot be determined whether rehabilitation is safe to start now."
+      }
+    ],
+    "hold": {
+      "kind": "clinical",
+      "reasons": [
+        {
+          "code": "model_proposed_disposition",
+          "message_key": "prog.held.modelProposedDisposition",
+          "detail": "HOLD: The clinical indication, rehabilitation target and current acute safety state are absent from the supplied sources, so safe initiation cannot be decided. The profile only records the primary language and explicitly is not a current clinical attestation (patient360:profile)."
+        },
+        {
+          "code": "required_fact_missing",
+          "message_key": "prog.held.requiredFactMissing",
+          "detail": "2 required fact(s) missing: reconcile, do not spend — missing: The clinical indication or diagnosis and rehabilitation target are missing, so it cannot be determined what rehabilitation is being considered.; The current acute clinical state, including relevant symptoms and contraindications, is missing, so it cannot be determined whether rehabilitation is safe to start now."
+        }
+      ]
+    }
+  },
+  {
+    "artifact_type": "clinical_context_assessment",
+    "verdict": "insufficient_information",
+    "is_actionable": false,
+    "escalation_level": "escalated",
+    "escalation_reasons": [
+      {
+        "code": "required_fact_missing"
+      }
+    ],
+    "block_reason": "clinical_context_requires_clinician_input",
+    "ready": false,
+    "required_clinician_inputs": [
+      "The assessment proposed HOLD: A current post-fixation spinal movement or loading restriction is not stated after T3–T7 instrumented fixation (case_history). The wound, DVT, prior autonomic dysreflexia, and orthostatic hypotension are documented, but the supplied policy contains no acute-danger taxonomy rule that independently classifies them as an acute exercise hold; the spinal restriction remains safety-critical and unresolv",
+      "1 required fact(s) missing: reconcile, do not spend — missing: Current post-fixation spinal movement and loading restrictions after T3–T7 instrumented fixation"
+    ],
+    "clinical_data_conflicts": [],
+    "uncertainty": [
+      "Not stated in the record: Current surgeon or treating clinician restrictions for spinal movement, loading, transfers, and wheelchair activity after T3–T7 fixation",
+      "Not stated in the record: Current wound-care restrictions and permitted sitting or pressure-loading duration for the stage 3 sacral pressure injury",
+      "Not stated in the record: Current anticoagulation treatment duration or prescribing plan",
+      "Not stated in the record: Current orthostatic blood-pressure management or activity parameters",
+      "Not stated in the record: Current date of surgery and date of the present assessment",
+      "Not stated in the record: Current bowel and bladder clinician restrictions, if any"
+    ],
+    "disclosed_absences": [
+      "Current surgeon or treating clinician restrictions for spinal movement, loading, transfers, and wheelchair activity after T3–T7 fixation",
+      "Current wound-care restrictions and permitted sitting or pressure-loading duration for the stage 3 sacral pressure injury",
+      "Current anticoagulation treatment duration or prescribing plan",
+      "Current orthostatic blood-pressure management or activity parameters",
+      "Current date of surgery and date of the present assessment",
+      "Current bowel and bladder clinician restrictions, if any"
+    ],
+    "gates": [],
+    "context_trim": {},
+    "verification_issues": [],
+    "evidence_query_audit": [],
+    "clinical_hold_details": [],
+    "pipeline": "three-layer",
+    "logical_layers": [
+      "assess_patient_context"
+    ],
+    "physical_calls": 1,
+    "replayed_calls": 0,
+    "physical_call_accounting": {
+      "physical_calls": 1,
+      "per_stage": {
+        "assess_patient_context": 1
+      },
+      "unknown_usage_calls": 0,
+      "cost_is_partial": false,
+      "latency_ms": 44560
+    },
+    "aborted_attempts": [],
+    "physical_call_accounting_scope": "execution_attempt",
+    "whole_job_usage_source": "job.stage_usage",
+    "complexity_class": "moderate",
+    "budget_drivers": [
+      "long_case",
+      "polypharmacy"
+    ],
+    "evidence_pack_size": 0,
+    "evidence_retrievals": 0,
+    "registry_offered": 0,
+    "registry_targeting": {},
+    "registry_pool_ids": [],
+    "privacy_quarantined": [],
+    "withheld_reasons": {},
+    "model_authored_exercises": [],
+    "withheld_paths": [],
+    "repaired_paths": [],
+    "repair_used": false,
+    "finding_kinds": {
+      "MODEL_PROPOSED_DISPOSITION": 1,
+      "required_fact_missing": 1
+    },
+    "segment_seconds": {},
+    "wall_seconds": 44.635,
+    "routing": {},
+    "registry_names_rebound": [],
+    "media_bindings": [],
+    "artifact_signature": null,
+    "policy_version": "uzcure-rehab-policy/2026-09-05-draft",
+    "policy_hash": "bd833055c688786c1336b9ec06c31ab2f71400e061a6036e607b642d19866178",
+    "progress_phases": [
+      {
+        "id": "assess_patient_context",
+        "index": 0,
+        "label_key": "generation.phase.assess_patient_context",
+        "label_default": "assess patient context",
+        "state": "stopped",
+        "physical_calls": 1,
+        "replayed_calls": 0
+      }
+    ],
+    "disposition": "HOLD",
+    "failure": "required_fact_missing",
+    "findings": [
+      {
+        "rule_kind": "MODEL_PROPOSED_DISPOSITION",
+        "subject": "HOLD",
+        "detail": "A current post-fixation spinal movement or loading restriction is not stated after T3–T7 instrumented fixation (case_history). The wound, DVT, prior autonomic dysreflexia, and orthostatic hypotension are documented, but the supplied policy contains no acute-danger taxonomy rule that independently classifies them as an acute exercise hold; the spinal restriction remains safety-critical and unresolv",
+        "policy_rule_id": "assessment:proposed_disposition"
+      },
+      {
+        "kind": "required_fact_missing",
+        "outcome": "HOLD",
+        "detail": "1 required fact(s) missing: reconcile, do not spend — missing: Current post-fixation spinal movement and loading restrictions after T3–T7 instrumented fixation"
+      }
+    ],
+    "hold": {
+      "kind": "clinical",
+      "reasons": [
+        {
+          "code": "model_proposed_disposition",
+          "message_key": "prog.held.modelProposedDisposition",
+          "detail": "HOLD: A current post-fixation spinal movement or loading restriction is not stated after T3–T7 instrumented fixation (case_history). The wound, DVT, prior autonomic dysreflexia, and orthostatic hypotension are documented, but the supplied policy contains no acute-danger taxonomy rule that independently classifies them as an acute exercise hold; the spinal restriction remains safety-critical and unresolv"
+        },
+        {
+          "code": "required_fact_missing",
+          "message_key": "prog.held.requiredFactMissing",
+          "detail": "1 required fact(s) missing: reconcile, do not spend — missing: Current post-fixation spinal movement and loading restrictions after T3–T7 instrumented fixation"
+        }
+      ]
+    }
+  },
+  {
+    "artifact_type": "clinical_context_assessment",
+    "verdict": "insufficient_information",
+    "is_actionable": false,
+    "escalation_level": "escalated",
+    "escalation_reasons": [
+      {
+        "code": "required_fact_missing"
+      }
+    ],
+    "block_reason": "clinical_context_requires_clinician_input",
+    "ready": false,
+    "required_clinician_inputs": [
+      "The assessment proposed HOLD: No acute-danger taxonomy rules were supplied and the case does not establish an acute instability signal. Rehabilitation initiation is nevertheless held because current postoperative movement, positioning, loading, and transfer restrictions or clearance after T3–T7 fixation are missing; this safety-critical fact cannot be assumed from maintained alignment and intact hardware.",
+      "1 required fact(s) missing: reconcile, do not spend — missing: Current clinician-imposed movement, positioning, loading, and transfer restrictions or clearance after thoracic spinal fixation are not stated; without them, safe rehabilitation initiation cannot be determined."
+    ],
+    "clinical_data_conflicts": [],
+    "uncertainty": [
+      "Not stated in the record: Current surgeon or treating clinician restrictions and precautions for movement, positioning, loading, trunk motion, and transfers after T3–T7 fixation are not stated.",
+      "Not stated in the record: Current wound-care instructions and permitted sacral loading or off-loading parameters are not stated.",
+      "Not stated in the record: Current rehabilitation clearance or postoperative follow-up status specifically addressing activity progression is not stated.",
+      "Not stated in the record: The prescriber and indication for each current medication are not stated.",
+      "Not stated in the record: The exact calendar dates of the injury, surgery, DVT diagnosis, and current examination are not stated.",
+      "Not stated in the record: Current neurological examination date and whether the AIS classification has changed since the initial classification are not stated."
+    ],
+    "disclosed_absences": [
+      "Current surgeon or treating clinician restrictions and precautions for movement, positioning, loading, trunk motion, and transfers after T3–T7 fixation are not stated.",
+      "Current wound-care instructions and permitted sacral loading or off-loading parameters are not stated.",
+      "Current rehabilitation clearance or postoperative follow-up status specifically addressing activity progression is not stated.",
+      "The prescriber and indication for each current medication are not stated.",
+      "The exact calendar dates of the injury, surgery, DVT diagnosis, and current examination are not stated.",
+      "Current neurological examination date and whether the AIS classification has changed since the initial classification are not stated."
+    ],
+    "gates": [],
+    "context_trim": {},
+    "verification_issues": [],
+    "evidence_query_audit": [],
+    "clinical_hold_details": [],
+    "pipeline": "three-layer",
+    "logical_layers": [
+      "assess_patient_context"
+    ],
+    "physical_calls": 2,
+    "replayed_calls": 0,
+    "physical_call_accounting": {
+      "physical_calls": 2,
+      "per_stage": {
+        "assess_patient_context": 2
+      },
+      "unknown_usage_calls": 1,
+      "cost_is_partial": true,
+      "latency_ms": 288675
+    },
+    "aborted_attempts": [
+      {
+        "stage": "assess_patient_context",
+        "outcome": "timeout",
+        "latency_ms": 244191
+      }
+    ],
+    "physical_call_accounting_scope": "execution_attempt",
+    "whole_job_usage_source": "job.stage_usage",
+    "complexity_class": "moderate",
+    "budget_drivers": [
+      "long_case",
+      "polypharmacy"
+    ],
+    "evidence_pack_size": 0,
+    "evidence_retrievals": 0,
+    "registry_offered": 0,
+    "registry_targeting": {},
+    "registry_pool_ids": [],
+    "privacy_quarantined": [],
+    "withheld_reasons": {},
+    "model_authored_exercises": [],
+    "withheld_paths": [],
+    "repaired_paths": [],
+    "repair_used": false,
+    "finding_kinds": {
+      "MODEL_PROPOSED_DISPOSITION": 1,
+      "required_fact_missing": 1
+    },
+    "segment_seconds": {},
+    "wall_seconds": 290.021,
+    "routing": {},
+    "registry_names_rebound": [],
+    "media_bindings": [],
+    "artifact_signature": null,
+    "policy_version": "uzcure-rehab-policy/2026-09-05-draft",
+    "policy_hash": "bd833055c688786c1336b9ec06c31ab2f71400e061a6036e607b642d19866178",
+    "progress_phases": [
+      {
+        "id": "assess_patient_context",
+        "index": 0,
+        "label_key": "generation.phase.assess_patient_context",
+        "label_default": "assess patient context",
+        "state": "stopped",
+        "physical_calls": 2,
+        "replayed_calls": 0
+      }
+    ],
+    "disposition": "HOLD",
+    "failure": "required_fact_missing",
+    "findings": [
+      {
+        "rule_kind": "MODEL_PROPOSED_DISPOSITION",
+        "subject": "HOLD",
+        "detail": "No acute-danger taxonomy rules were supplied and the case does not establish an acute instability signal. Rehabilitation initiation is nevertheless held because current postoperative movement, positioning, loading, and transfer restrictions or clearance after T3–T7 fixation are missing; this safety-critical fact cannot be assumed from maintained alignment and intact hardware.",
+        "policy_rule_id": "assessment:proposed_disposition"
+      },
+      {
+        "kind": "required_fact_missing",
+        "outcome": "HOLD",
+        "detail": "1 required fact(s) missing: reconcile, do not spend — missing: Current clinician-imposed movement, positioning, loading, and transfer restrictions or clearance after thoracic spinal fixation are not stated; without them, safe rehabilitation initiation cannot be determined."
+      }
+    ],
+    "hold": {
+      "kind": "clinical",
+      "reasons": [
+        {
+          "code": "model_proposed_disposition",
+          "message_key": "prog.held.modelProposedDisposition",
+          "detail": "HOLD: No acute-danger taxonomy rules were supplied and the case does not establish an acute instability signal. Rehabilitation initiation is nevertheless held because current postoperative movement, positioning, loading, and transfer restrictions or clearance after T3–T7 fixation are missing; this safety-critical fact cannot be assumed from maintained alignment and intact hardware."
+        },
+        {
+          "code": "required_fact_missing",
+          "message_key": "prog.held.requiredFactMissing",
+          "detail": "1 required fact(s) missing: reconcile, do not spend — missing: Current clinician-imposed movement, positioning, loading, and transfer restrictions or clearance after thoracic spinal fixation are not stated; without them, safe rehabilitation initiation cannot be determined."
+        }
+      ]
+    }
+  }
+]

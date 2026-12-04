@@ -1,0 +1,1488 @@
+{
+  "generation_completion": {
+    "contract_version": "generation-completion/1.0.0",
+    "state": "incomplete",
+    "draft_available": false,
+    "plan_available": false,
+    "master_revision": "ae6df296f5add69d47e01e21250d703032dea3a6df7f0f0b574ac258f527ac7c",
+    "required_languages": [
+      "en",
+      "ru",
+      "uz",
+      "uz-cyrl"
+    ],
+    "ready_languages": [],
+    "locale_states": {
+      "en": "MISSING",
+      "ru": "MISSING",
+      "uz": "MISSING",
+      "uz-cyrl": "MISSING"
+    },
+    "reasons": [
+      "en:no_plan_generated",
+      "ru:no_plan_generated",
+      "uz:no_plan_generated",
+      "uz-cyrl:no_plan_generated"
+    ],
+    "held_sentences": {},
+    "initial_generation_complete": false
+  },
+  "timing": {
+    "machine_generation_complete": false,
+    "four_language_completion_seconds": null,
+    "four_language_slo_met": false,
+    "contract_version": "generation-timing/1.0.0",
+    "clock_origin": "durable_server_admission",
+    "observed_at": "2026-10-17T15:12:06.264287+00:00",
+    "admitted_at": "2026-10-17T15:11:34.195560+00:00",
+    "first_dispatch_at": "2026-10-17T15:11:34.976087+00:00",
+    "current_attempt_started_at": "2026-10-17T15:11:34.976087+00:00",
+    "current_attempt_run_seconds": 31.2882,
+    "current_attempt_elapsed_seconds": 31.2882,
+    "queue_seconds": 0.780527,
+    "wait_seconds": 0,
+    "generation_seconds": 31.2882,
+    "run_seconds": 31.2882,
+    "end_to_end_seconds": 32.068727,
+    "episode_started_at": "2026-10-17T15:11:34.195560+00:00",
+    "episode_first_dispatch_at": "2026-10-17T15:11:34.976087+00:00",
+    "episode_queue_seconds": 0.780527,
+    "episode_wait_seconds": 0,
+    "episode_run_seconds": 31.2882,
+    "episode_elapsed_seconds": 32.068727,
+    "slo_objective_seconds": 240,
+    "slo_exceeded": false,
+    "episode_slo_exceeded": false,
+    "objective_met": false,
+    "outcome": "stopped_technical",
+    "intervals_known": true,
+    "timing_issues": []
+  },
+  "review": {
+    "contract_version": "plan-review/1.2.0",
+    "revision": 0,
+    "readiness": {
+      "approvable": false,
+      "ready_for_decision": false,
+      "revision": 0,
+      "blockers": [
+        {
+          "reason": "DRAFT_HAS_NO_PLAN",
+          "details": {
+            "verdict": "technical_interruption"
+          },
+          "resolution": "edit"
+        },
+        {
+          "reason": "NO_EXERCISE",
+          "details": {},
+          "resolution": "edit"
+        },
+        {
+          "reason": "REQUIRED_SECTION_BLANK",
+          "details": {
+            "paths": [
+              "plan_metadata.diagnosis_short",
+              "safety_alerts"
+            ]
+          },
+          "resolution": "edit"
+        },
+        {
+          "reason": "ACUTE_REVIEW_UNDECIDED",
+          "details": {},
+          "resolution": "review_record"
+        }
+      ]
+    },
+    "decision_queue": [
+      {
+        "id": "acute_review:safety_review",
+        "kind": "acute_review",
+        "gate": "safety_decision",
+        "code": "ACUTE_ACTIVATION_REVIEW",
+        "severity": "critical",
+        "outcome": "HOLD",
+        "blocks_approval": true,
+        "blocking_reason": "ACUTE_REVIEW_UNDECIDED",
+        "targets": [
+          "__meta.artifact.safety_review"
+        ],
+        "finding_ids": [
+          "e64fa3f9965c",
+          "fe4f8cf31d95",
+          "c5ebb070fe5c"
+        ],
+        "allowed_actions": [
+          "permit_activation",
+          "reject"
+        ],
+        "current_decision": null,
+        "revision": 0,
+        "details": {
+          "concerns": [
+            "symptomatic_orthostatic_hypotension"
+          ],
+          "invalidated": []
+        }
+      },
+      {
+        "id": "required_content:DRAFT_HAS_NO_PLAN",
+        "kind": "required_content",
+        "gate": "editable_field",
+        "code": "DRAFT_HAS_NO_PLAN",
+        "severity": "none",
+        "outcome": null,
+        "blocks_approval": true,
+        "blocking_reason": "DRAFT_HAS_NO_PLAN",
+        "targets": [],
+        "finding_ids": [],
+        "allowed_actions": [
+          "edit"
+        ],
+        "current_decision": null,
+        "revision": 0,
+        "details": {
+          "verdict": "technical_interruption"
+        }
+      },
+      {
+        "id": "required_content:NO_EXERCISE",
+        "kind": "required_content",
+        "gate": "editable_field",
+        "code": "NO_EXERCISE",
+        "severity": "none",
+        "outcome": null,
+        "blocks_approval": true,
+        "blocking_reason": "NO_EXERCISE",
+        "targets": [],
+        "finding_ids": [],
+        "allowed_actions": [
+          "edit"
+        ],
+        "current_decision": null,
+        "revision": 0,
+        "details": {}
+      },
+      {
+        "id": "required_content:REQUIRED_SECTION_BLANK",
+        "kind": "required_content",
+        "gate": "editable_field",
+        "code": "REQUIRED_SECTION_BLANK",
+        "severity": "none",
+        "outcome": null,
+        "blocks_approval": true,
+        "blocking_reason": "REQUIRED_SECTION_BLANK",
+        "targets": [
+          "plan_metadata.diagnosis_short",
+          "safety_alerts"
+        ],
+        "finding_ids": [],
+        "allowed_actions": [
+          "edit"
+        ],
+        "current_decision": null,
+        "revision": 0,
+        "details": {
+          "paths": [
+            "plan_metadata.diagnosis_short",
+            "safety_alerts"
+          ]
+        }
+      }
+    ],
+    "notes": [
+      {
+        "id": "finding_group:GENERATION_DRAFT_MODEL_OUTPUT_UNUSABLE",
+        "kind": "finding_group",
+        "gate": "record",
+        "code": "GENERATION_DRAFT_MODEL_OUTPUT_UNUSABLE",
+        "severity": "attention",
+        "outcome": "DOCTOR_ATTENTION",
+        "blocks_approval": false,
+        "blocking_reason": null,
+        "targets": [
+          "findings.0"
+        ],
+        "finding_ids": [
+          "99126c25e1ab"
+        ],
+        "allowed_actions": [],
+        "current_decision": null,
+        "revision": 0,
+        "details": {
+          "concern": "code:GENERATION_DRAFT_MODEL_OUTPUT_UNUSABLE",
+          "codes": [
+            "GENERATION_DRAFT_MODEL_OUTPUT_UNUSABLE"
+          ],
+          "finding_paths": [
+            "findings.0"
+          ],
+          "invalidated": [],
+          "related_items": []
+        }
+      },
+      {
+        "id": "finding_group:MEDICATION_LABEL_NOT_REQUESTED",
+        "kind": "finding_group",
+        "gate": "record",
+        "code": "MEDICATION_LABEL_NOT_REQUESTED",
+        "severity": "attention",
+        "outcome": "DOCTOR_ATTENTION",
+        "blocks_approval": false,
+        "blocking_reason": null,
+        "targets": [
+          "fact-05"
+        ],
+        "finding_ids": [
+          "a1e9aa0f165f"
+        ],
+        "allowed_actions": [],
+        "current_decision": null,
+        "revision": 0,
+        "details": {
+          "concern": "code:MEDICATION_LABEL_NOT_REQUESTED",
+          "codes": [
+            "MEDICATION_LABEL_NOT_REQUESTED"
+          ],
+          "finding_paths": [
+            "findings.7"
+          ],
+          "invalidated": [],
+          "related_items": []
+        }
+      },
+      {
+        "id": "finding_group:REGISTRY_ASSET_REVIEW_REQUIRED",
+        "kind": "finding_group",
+        "gate": "editable_field",
+        "code": "REGISTRY_ASSET_REVIEW_REQUIRED",
+        "severity": "attention",
+        "outcome": "DOCTOR_ATTENTION",
+        "blocks_approval": false,
+        "blocking_reason": null,
+        "targets": [],
+        "finding_ids": [
+          "231cf2bc5147",
+          "946c785dbf58",
+          "1e1b5c0cbdbb"
+        ],
+        "allowed_actions": [
+          "edit"
+        ],
+        "current_decision": null,
+        "revision": 0,
+        "details": {
+          "concern": "code:REGISTRY_ASSET_REVIEW_REQUIRED",
+          "codes": [
+            "REGISTRY_ASSET_REVIEW_REQUIRED"
+          ],
+          "finding_paths": [
+            "findings.8",
+            "findings.9",
+            "findings.10"
+          ],
+          "invalidated": [],
+          "related_items": []
+        }
+      },
+      {
+        "id": "finding_group:ASSESSMENT_FIELDS_ABSENT",
+        "kind": "finding_group",
+        "gate": "record",
+        "code": "ASSESSMENT_FIELDS_ABSENT",
+        "severity": "none",
+        "outcome": "PROCEED",
+        "blocks_approval": false,
+        "blocking_reason": null,
+        "targets": [
+          "retrieval_needs",
+          "registry_targeting"
+        ],
+        "finding_ids": [
+          "6ea4a45b2057",
+          "85d2ad364b35"
+        ],
+        "allowed_actions": [],
+        "current_decision": null,
+        "revision": 0,
+        "details": {
+          "concern": "code:ASSESSMENT_FIELDS_ABSENT",
+          "codes": [
+            "ASSESSMENT_FIELDS_ABSENT"
+          ],
+          "finding_paths": [
+            "findings.4",
+            "findings.5"
+          ],
+          "invalidated": [],
+          "related_items": []
+        }
+      },
+      {
+        "id": "finding_group:SOURCE_DOSE_SENTENCES_UNCOVERED",
+        "kind": "finding_group",
+        "gate": "record",
+        "code": "SOURCE_DOSE_SENTENCES_UNCOVERED",
+        "severity": "none",
+        "outcome": "PROCEED",
+        "blocks_approval": false,
+        "blocking_reason": null,
+        "targets": [
+          "case_facts"
+        ],
+        "finding_ids": [
+          "3a6e7da5901a"
+        ],
+        "allowed_actions": [],
+        "current_decision": null,
+        "revision": 0,
+        "details": {
+          "concern": "code:SOURCE_DOSE_SENTENCES_UNCOVERED",
+          "codes": [
+            "SOURCE_DOSE_SENTENCES_UNCOVERED"
+          ],
+          "finding_paths": [
+            "findings.6"
+          ],
+          "invalidated": [],
+          "related_items": []
+        }
+      },
+      {
+        "id": "start_date:plan_metadata.start_date",
+        "kind": "start_date",
+        "gate": "editable_field",
+        "code": "START_DATE_DEFAULT",
+        "severity": "none",
+        "outcome": null,
+        "blocks_approval": false,
+        "blocking_reason": null,
+        "targets": [
+          "plan_metadata.start_date"
+        ],
+        "finding_ids": [],
+        "allowed_actions": [
+          "accept_default",
+          "set_date"
+        ],
+        "current_decision": null,
+        "revision": 0,
+        "details": {
+          "rule": "approval_date",
+          "date": "2026-10-17"
+        }
+      }
+    ],
+    "counts": {
+      "total": 4,
+      "blocking": 4,
+      "decided": 0,
+      "by_severity": {
+        "critical": 1,
+        "attention": 0,
+        "none": 3
+      },
+      "by_kind": {
+        "acute_review": 1,
+        "critical_interaction": 0,
+        "safety_alert": 0,
+        "required_content": 3,
+        "finding_group": 0,
+        "timeline": 0,
+        "exercise_draft": 0,
+        "disclosure": 0,
+        "source_preparation": 0,
+        "start_date": 0
+      },
+      "by_gate": {
+        "safety_decision": 1,
+        "editable_field": 3,
+        "record": 0
+      },
+      "notes": 6,
+      "notes_by_gate": {
+        "editable_field": 2,
+        "record": 4
+      }
+    },
+    "exercises": [],
+    "plan_fields": [
+      {
+        "path": "plan_metadata.start_date",
+        "unit": "iso_date",
+        "state": "default_on_approval"
+      },
+      {
+        "path": "plan_metadata.post_discharge_cap_weeks",
+        "unit": "week",
+        "state": "not_applicable"
+      },
+      {
+        "path": "plan_metadata.reward_day",
+        "unit": "weekday",
+        "state": "not_applicable"
+      }
+    ]
+  },
+  "job_id": "522998e0517a4ba68c5643ea025b1664",
+  "status": "succeeded",
+  "progress_step": "done",
+  "episode_status": "open",
+  "condition": {
+    "version": 1,
+    "scope": "retained_call_ledger",
+    "history_coverage": "retained_only",
+    "observed_at": "2026-10-17T15:12:06.738551+00:00",
+    "snapshot_state": "observed",
+    "reserved_calls": 1,
+    "physical_call_limit": 3,
+    "remaining_calls": 2,
+    "physical_budget": "within",
+    "stage_ownership": "recognized",
+    "logical_stage_count": 1,
+    "recorded_pending_calls": 0,
+    "dispatch_recovery": {
+      "scope": "retained_checkpoint_and_call_ledger",
+      "checkpoint_state": "observed",
+      "checkpoint_pending_calls": 0,
+      "state": "none_observed",
+      "owner_action": "none",
+      "in_flight_until": null,
+      "replay_authorized": false
+    },
+    "reasons": []
+  },
+  "escalation_level": "escalated",
+  "escalation_reasons": [
+    {
+      "code": "generation_draft_awaiting_doctor",
+      "count": 1,
+      "total": null,
+      "verdict": null,
+      "alert_severity": "attention"
+    },
+    {
+      "code": "acute_activation_review",
+      "count": 1,
+      "total": null,
+      "verdict": null,
+      "alert_severity": "critical"
+    }
+  ],
+  "verdict": "technical_interruption",
+  "is_actionable": false,
+  "liveness": "terminal",
+  "worker_id": "8544308c5143:21:fbd35bab",
+  "heartbeat_age_seconds": null,
+  "attempt_count": 1,
+  "stage_usage": {
+    "verify_complete_artifact": {
+      "calls": 0,
+      "pending_calls": 0,
+      "latency_ms": 28482,
+      "physical_calls": 1,
+      "unknown_usage_calls": 0,
+      "estimated_usage_calls": 0,
+      "cost_is_partial": false,
+      "aborted_calls": 1,
+      "usage_is_estimated": false,
+      "ledger_snapshot_complete": true
+    }
+  },
+  "stage_timeline": [
+    {
+      "stage": "verify_complete_artifact",
+      "state": "failed",
+      "started_at": "2026-10-17T15:11:37.628082+00:00",
+      "ended_at": "2026-10-17T15:12:06.127341+00:00",
+      "seconds": 28.48,
+      "wall_seconds": 28.5,
+      "calls": 1
+    }
+  ],
+  "clinical_stages": [
+    {
+      "id": "prepare_case",
+      "state": "done",
+      "started_at": "2026-10-17T15:11:35.855353Z",
+      "completed_at": "2026-10-17T15:11:35.872888Z",
+      "active_intervals": [
+        {
+          "started_at": "2026-10-17T15:11:35.855353Z",
+          "completed_at": "2026-10-17T15:11:35.872888Z",
+          "state": "done",
+          "start_event_id": 11014,
+          "end_event_id": 11015
+        }
+      ],
+      "timing_complete": true,
+      "active_seconds": 0.017535
+    },
+    {
+      "id": "assess_patient_context",
+      "state": "done",
+      "started_at": "2026-10-17T15:11:35.872889Z",
+      "completed_at": "2026-10-17T15:11:36.188223Z",
+      "active_intervals": [
+        {
+          "started_at": "2026-10-17T15:11:35.872889Z",
+          "completed_at": "2026-10-17T15:11:36.188223Z",
+          "state": "done",
+          "start_event_id": 11016,
+          "end_event_id": 11018
+        }
+      ],
+      "timing_complete": true,
+      "active_seconds": 0.315334
+    },
+    {
+      "id": "check_readiness",
+      "state": "done",
+      "started_at": "2026-10-17T15:11:36.188226Z",
+      "completed_at": "2026-10-17T15:11:36.204148Z",
+      "active_intervals": [
+        {
+          "started_at": "2026-10-17T15:11:36.188226Z",
+          "completed_at": "2026-10-17T15:11:36.204148Z",
+          "state": "done",
+          "start_event_id": 11019,
+          "end_event_id": 11020
+        }
+      ],
+      "timing_complete": true,
+      "active_seconds": 0.015922
+    },
+    {
+      "id": "match_exercises",
+      "state": "done",
+      "started_at": "2026-10-17T15:11:36.204151Z",
+      "completed_at": "2026-10-17T15:11:36.317775Z",
+      "active_intervals": [
+        {
+          "started_at": "2026-10-17T15:11:36.204151Z",
+          "completed_at": "2026-10-17T15:11:36.317775Z",
+          "state": "done",
+          "start_event_id": 11021,
+          "end_event_id": 11022
+        }
+      ],
+      "timing_complete": true,
+      "active_seconds": 0.113624
+    },
+    {
+      "id": "retrieve_evidence",
+      "state": "done",
+      "started_at": "2026-10-17T15:11:36.317777Z",
+      "completed_at": "2026-10-17T15:11:37.564516Z",
+      "active_intervals": [
+        {
+          "started_at": "2026-10-17T15:11:36.317777Z",
+          "completed_at": "2026-10-17T15:11:37.564516Z",
+          "state": "done",
+          "start_event_id": 11023,
+          "end_event_id": 11032
+        }
+      ],
+      "timing_complete": true,
+      "active_seconds": 1.246739
+    },
+    {
+      "id": "author_grounded_rehabilitation_plan",
+      "state": "done",
+      "started_at": "2026-10-17T15:11:37.564518Z",
+      "completed_at": "2026-10-17T15:11:37.588794Z",
+      "active_intervals": [
+        {
+          "started_at": "2026-10-17T15:11:37.564518Z",
+          "completed_at": "2026-10-17T15:11:37.588794Z",
+          "state": "done",
+          "start_event_id": 11033,
+          "end_event_id": 11034
+        }
+      ],
+      "timing_complete": true,
+      "active_seconds": 0.024276
+    },
+    {
+      "id": "validate_prescriptions",
+      "state": "done",
+      "started_at": "2026-10-17T15:11:37.588797Z",
+      "completed_at": "2026-10-17T15:11:37.595841Z",
+      "active_intervals": [
+        {
+          "started_at": "2026-10-17T15:11:37.588797Z",
+          "completed_at": "2026-10-17T15:11:37.595841Z",
+          "state": "done",
+          "start_event_id": 11035,
+          "end_event_id": 11036
+        }
+      ],
+      "timing_complete": true,
+      "active_seconds": 0.007044
+    },
+    {
+      "id": "verify_complete_artifact",
+      "state": "stopped",
+      "started_at": "2026-10-17T15:11:37.595843Z",
+      "completed_at": "2026-10-17T15:12:06.167901Z",
+      "active_intervals": [
+        {
+          "started_at": "2026-10-17T15:11:37.595843Z",
+          "completed_at": "2026-10-17T15:12:06.167901Z",
+          "state": "stopped",
+          "start_event_id": 11037,
+          "end_event_id": 11056
+        }
+      ],
+      "timing_complete": true,
+      "active_seconds": 28.572058
+    },
+    {
+      "id": "bind_demonstrations",
+      "state": "pending",
+      "started_at": null,
+      "completed_at": null,
+      "active_intervals": [],
+      "timing_complete": true,
+      "active_seconds": null
+    },
+    {
+      "id": "prepare_review",
+      "state": "done",
+      "started_at": "2026-10-17T15:12:06.167904Z",
+      "completed_at": "2026-10-17T15:12:06.275152Z",
+      "active_intervals": [
+        {
+          "started_at": "2026-10-17T15:12:06.167904Z",
+          "completed_at": "2026-10-17T15:12:06.275152Z",
+          "state": "done",
+          "start_event_id": 11057,
+          "end_event_id": 11061
+        }
+      ],
+      "timing_complete": true,
+      "active_seconds": 0.107248
+    }
+  ],
+  "cost_is_partial": false,
+  "unknown_usage_calls": 0,
+  "phases": [
+    {
+      "id": "understanding",
+      "state": "done",
+      "started_at": null,
+      "completed_at": null
+    },
+    {
+      "id": "constructing",
+      "state": "done",
+      "started_at": null,
+      "completed_at": null
+    },
+    {
+      "id": "verifying",
+      "state": "failed",
+      "started_at": "2026-10-17T15:11:37.628082+00:00",
+      "completed_at": null
+    }
+  ],
+  "patient_id": 42,
+  "plan_id": null,
+  "output_language": "uz-cyrl",
+  "edit_count": 0,
+  "has_original_result": false,
+  "result": {
+    "plan_metadata": {
+      "patient_name": "",
+      "patient_id": "",
+      "diagnosis_short": "",
+      "start_date": null,
+      "post_discharge_cap_weeks": 0,
+      "post_discharge_note": ""
+    },
+    "verdict": "technical_interruption",
+    "decision": "caution",
+    "phases": [],
+    "abstention_reason": "Генерациянинг бир босқичида сунъий интеллект жавобидан рухсат этилган қайта уринишдан кейин ҳам фойдаланиб бўлмади (у тўлиқ эмас эди ёки унга берилмаган маълумотларга ҳавола қилди). Бу босқич мазмуни кўрсатилмайди ва ушбу қораламадаги ҳеч нарса текширилган деб кўрсатилмайди. Режани ўзингиз тузинг ёки янги генерацияни бошланг.",
+    "output_language": "uz-cyrl",
+    "medication_schedule": [],
+    "drug_interactions": [],
+    "diet_plan": {
+      "tailored_for": [],
+      "recommended_foods": [],
+      "foods_to_avoid": [],
+      "supplements": [],
+      "additional_recommendations": []
+    },
+    "safety_alerts": [],
+    "actions": {
+      "approve_button": "",
+      "edit_button": "",
+      "reject_button": ""
+    },
+    "claim_provenance": [],
+    "findings": [
+      {
+        "finding_id": "99126c25e1ab",
+        "code": "GENERATION_DRAFT_MODEL_OUTPUT_UNUSABLE",
+        "claim_path": null,
+        "message_key": "finding.GENERATION_DRAFT_MODEL_OUTPUT_UNUSABLE",
+        "detail": "Генерациянинг бир босқичида сунъий интеллект жавобидан рухсат этилган қайта уринишдан кейин ҳам фойдаланиб бўлмади (у тўлиқ эмас эди ёки унга берилмаган маълумотларга ҳавола қилди). Бу босқич мазмуни кўрсатилмайди ва ушбу қораламадаги ҳеч нарса текширилган деб кўрсатилмайди. Режани ўзингиз тузинг ёки янги генерацияни бошланг.",
+        "subject": "",
+        "subject_source": "",
+        "outcome": "DOCTOR_ATTENTION",
+        "gate": "record",
+        "concern": "code:GENERATION_DRAFT_MODEL_OUTPUT_UNUSABLE",
+        "exercise_occurrence": "",
+        "detail_language": "uz-cyrl",
+        "alert_severity": "attention"
+      },
+      {
+        "finding_id": "e64fa3f9965c",
+        "code": "ACUTE_SIGNAL_PRESENT",
+        "claim_path": null,
+        "message_key": "finding.ACUTE_SIGNAL_PRESENT",
+        "detail": "Ҳолатда қайд этилган ўткир белги бемор машқларни бошлашидан олдин сизнинг баҳолашингизни талаб қилади. Унинг тавсифи ва асослари хавфсизлик текшируви бўлимида келтирилган.",
+        "subject": "",
+        "subject_source": "",
+        "outcome": "HOLD",
+        "gate": "safety_decision",
+        "concern": "case_safety",
+        "exercise_occurrence": "",
+        "detail_language": "uz-cyrl",
+        "alert_severity": "critical"
+      },
+      {
+        "finding_id": "fe4f8cf31d95",
+        "code": "ACUTE_RISK_UNRESOLVED",
+        "claim_path": null,
+        "message_key": "finding.ACUTE_RISK_UNRESOLVED",
+        "detail": "Ушбу ҳолатдаги ўткир топилмалар ҳал қилинмаган. Бемор фаоллаштирилишидан олдин уларни даволовчи шифокор билан ҳал қилинг; уларнинг ҳар бири хавфсизлик текшируви бўлимида кўрсатилган.",
+        "subject": "",
+        "subject_source": "",
+        "outcome": "HOLD",
+        "gate": "safety_decision",
+        "concern": "case_safety",
+        "exercise_occurrence": "",
+        "detail_language": "uz-cyrl",
+        "alert_severity": "critical"
+      },
+      {
+        "finding_id": "c5ebb070fe5c",
+        "code": "CLINICAL_SAFETY_REVIEW",
+        "claim_path": null,
+        "message_key": "finding.CLINICAL_SAFETY_REVIEW",
+        "detail": "Ҳолатнинг хавфсизлик ҳолати сизнинг қарорингизни талаб қилади: режа сизнинг текширувингиз учун тузилди ва сиз фаоллаштиришга рухсат берилганини қайд этмагунингизча бемор фаоллаштирилмайди. Хавотирлар ва уларнинг асослари хавфсизлик текшируви бўлимида келтирилган.",
+        "subject": "",
+        "subject_source": "",
+        "outcome": "PROCEED",
+        "gate": "record",
+        "concern": "case_safety",
+        "exercise_occurrence": "",
+        "detail_language": "uz-cyrl",
+        "alert_severity": "none"
+      },
+      {
+        "finding_id": "6ea4a45b2057",
+        "code": "ASSESSMENT_FIELDS_ABSENT",
+        "claim_path": "retrieval_needs",
+        "message_key": "finding.ASSESSMENT_FIELDS_ABSENT",
+        "detail": "Баҳолашда кўрсатилиши лозим бўлган машқ эҳтиёжлари, функционал мақсадлар ёки хавфсизлик соҳаларининг тегишлилиги тушиб қолган; ҳолатнинг шу қисмлари баҳоланмаган. Ушбу қораламага таянишдан олдин ҳолатни кўриб чиқинг.",
+        "subject": "",
+        "subject_source": "registry",
+        "outcome": "PROCEED",
+        "gate": "record",
+        "concern": "code:ASSESSMENT_FIELDS_ABSENT",
+        "exercise_occurrence": "",
+        "detail_language": "uz-cyrl",
+        "alert_severity": "none"
+      },
+      {
+        "finding_id": "85d2ad364b35",
+        "code": "ASSESSMENT_FIELDS_ABSENT",
+        "claim_path": "registry_targeting",
+        "message_key": "finding.ASSESSMENT_FIELDS_ABSENT",
+        "detail": "Баҳолашда кўрсатилиши лозим бўлган машқ эҳтиёжлари, функционал мақсадлар ёки хавфсизлик соҳаларининг тегишлилиги тушиб қолган; ҳолатнинг шу қисмлари баҳоланмаган. Ушбу қораламага таянишдан олдин ҳолатни кўриб чиқинг.",
+        "subject": "",
+        "subject_source": "registry",
+        "outcome": "PROCEED",
+        "gate": "record",
+        "concern": "code:ASSESSMENT_FIELDS_ABSENT",
+        "exercise_occurrence": "",
+        "detail_language": "uz-cyrl",
+        "alert_severity": "none"
+      },
+      {
+        "finding_id": "3a6e7da5901a",
+        "code": "SOURCE_DOSE_SENTENCES_UNCOVERED",
+        "claim_path": "case_facts",
+        "message_key": "finding.SOURCE_DOSE_SENTENCES_UNCOVERED",
+        "detail": "Касаллик тарихининг рақам бор баъзи жумлалари ҳеч бир ажратиб олинган фактда келтирилмаган; қоралама уларсиз тузилган. Тасдиқлашдан олдин ҳолатни фактлар билан солиштиринг.",
+        "subject": "",
+        "subject_source": "",
+        "outcome": "PROCEED",
+        "gate": "record",
+        "concern": "code:SOURCE_DOSE_SENTENCES_UNCOVERED",
+        "exercise_occurrence": "",
+        "detail_language": "uz-cyrl",
+        "alert_severity": "none"
+      },
+      {
+        "finding_id": "a1e9aa0f165f",
+        "code": "MEDICATION_LABEL_NOT_REQUESTED",
+        "claim_path": "fact-05",
+        "message_key": "finding.MEDICATION_LABEL_NOT_REQUESTED",
+        "detail": "Дори бўйича ҳар бир зарур савол учун расмий йўриқнома сўрови қайд этилмаган. Қайд этилган қидирув қамровини кўриб чиқинг ва тасдиқлашдан олдин етишмаётган ўзаро таъсир ёки эҳтиёт чораси текширувларини бажаринг.",
+        "subject": "эноксапарин 60 мг тери остига кунига бир марта, тромбоз сабабли жами уч ой давом этади",
+        "subject_source": "case",
+        "outcome": "DOCTOR_ATTENTION",
+        "gate": "record",
+        "concern": "code:MEDICATION_LABEL_NOT_REQUESTED",
+        "exercise_occurrence": "",
+        "detail_language": "uz-cyrl",
+        "alert_severity": "attention"
+      },
+      {
+        "finding_id": "231cf2bc5147",
+        "code": "REGISTRY_ASSET_REVIEW_REQUIRED",
+        "claim_path": "phases.0.exercises.0",
+        "message_key": "finding.REGISTRY_ASSET_REVIEW_REQUIRED",
+        "detail": "Кутубхонада машқ йўриқномаси ёки намойиши йўқ. Қўшишдан олдин топилган манба, фойдаланиш ҳуқуқи ва клиник мослигини текширинг; мавжуд машқ сақланади.",
+        "subject": "",
+        "subject_source": "plan",
+        "outcome": "DOCTOR_ATTENTION",
+        "gate": "editable_field",
+        "concern": "code:REGISTRY_ASSET_REVIEW_REQUIRED",
+        "exercise_occurrence": "ex-043d15bdc7",
+        "row_occurrence": "ex-043d15bdc7",
+        "subject_language": "en",
+        "row": {
+          "occurrence_id": "ex-043d15bdc7",
+          "path": null,
+          "delivered": false
+        },
+        "exercise": {
+          "occurrence_id": "ex-043d15bdc7",
+          "path": null,
+          "delivered": false
+        },
+        "detail_language": "uz-cyrl",
+        "alert_severity": "attention"
+      },
+      {
+        "finding_id": "946c785dbf58",
+        "code": "REGISTRY_ASSET_REVIEW_REQUIRED",
+        "claim_path": "phases.0.exercises.1",
+        "message_key": "finding.REGISTRY_ASSET_REVIEW_REQUIRED",
+        "detail": "Кутубхонада машқ йўриқномаси ёки намойиши йўқ. Қўшишдан олдин топилган манба, фойдаланиш ҳуқуқи ва клиник мослигини текширинг; мавжуд машқ сақланади.",
+        "subject": "",
+        "subject_source": "plan",
+        "outcome": "DOCTOR_ATTENTION",
+        "gate": "editable_field",
+        "concern": "code:REGISTRY_ASSET_REVIEW_REQUIRED",
+        "exercise_occurrence": "ex-30638b3ffa",
+        "row_occurrence": "ex-30638b3ffa",
+        "subject_language": "en",
+        "row": {
+          "occurrence_id": "ex-30638b3ffa",
+          "path": null,
+          "delivered": false
+        },
+        "exercise": {
+          "occurrence_id": "ex-30638b3ffa",
+          "path": null,
+          "delivered": false
+        },
+        "detail_language": "uz-cyrl",
+        "alert_severity": "attention"
+      },
+      {
+        "finding_id": "1e1b5c0cbdbb",
+        "code": "REGISTRY_ASSET_REVIEW_REQUIRED",
+        "claim_path": "phases.0.exercises.2",
+        "message_key": "finding.REGISTRY_ASSET_REVIEW_REQUIRED",
+        "detail": "Кутубхонада машқ йўриқномаси ёки намойиши йўқ. Қўшишдан олдин топилган манба, фойдаланиш ҳуқуқи ва клиник мослигини текширинг; мавжуд машқ сақланади.",
+        "subject": "",
+        "subject_source": "plan",
+        "outcome": "DOCTOR_ATTENTION",
+        "gate": "editable_field",
+        "concern": "code:REGISTRY_ASSET_REVIEW_REQUIRED",
+        "exercise_occurrence": "ex-77bea12c3a",
+        "row_occurrence": "ex-77bea12c3a",
+        "subject_language": "en",
+        "row": {
+          "occurrence_id": "ex-77bea12c3a",
+          "path": null,
+          "delivered": false
+        },
+        "exercise": {
+          "occurrence_id": "ex-77bea12c3a",
+          "path": null,
+          "delivered": false
+        },
+        "detail_language": "uz-cyrl",
+        "alert_severity": "attention"
+      }
+    ],
+    "evidence_gaps": [],
+    "reassessment": [],
+    "untranslated_terms": [],
+    "uncertainty": [],
+    "omitted_sections": [],
+    "goals": [],
+    "case_facts": [
+      {
+        "fact_id": "fact-01",
+        "category": "source_excerpt",
+        "source_quote": "Жароҳатда Th12 умуртқа танасининг портловчи синиши ва орқа мия контузияси аниқланган",
+        "presence": "",
+        "temporality": "",
+        "certainty": "",
+        "laterality": "",
+        "annotation_authority": "unverified",
+        "assessment_annotations": {
+          "category": "index_condition",
+          "presence": "present",
+          "temporality": "current",
+          "certainty": "confirmed",
+          "laterality": "unknown"
+        }
+      },
+      {
+        "fact_id": "fact-02",
+        "category": "source_excerpt",
+        "source_quote": "Жароҳатдан кейинги еттинчи ҳафтада ASIA шкаласи бўйича D даражаси",
+        "presence": "",
+        "temporality": "",
+        "certainty": "",
+        "laterality": "",
+        "annotation_authority": "unverified",
+        "assessment_annotations": {
+          "category": "index_condition",
+          "presence": "present",
+          "temporality": "current",
+          "certainty": "confirmed",
+          "laterality": "bilateral"
+        }
+      },
+      {
+        "fact_id": "fact-03",
+        "category": "source_excerpt",
+        "source_quote": "жарроҳ ўн икки ҳафтагача юкни бел корсети билан чеклашни ва умуртқани букиб айлантирувчи ҳаракатлардан сақланишни буюрган",
+        "presence": "",
+        "temporality": "",
+        "certainty": "",
+        "laterality": "",
+        "annotation_authority": "unverified",
+        "assessment_annotations": {
+          "category": "alert",
+          "presence": "present",
+          "temporality": "current",
+          "certainty": "confirmed",
+          "laterality": "unknown"
+        }
+      },
+      {
+        "fact_id": "fact-04",
+        "category": "source_excerpt",
+        "source_quote": "чап боллдир веналарининг чуқур тромбози, жароҳатдан кейинги учинчи ҳафтада аниқланган",
+        "presence": "",
+        "temporality": "",
+        "certainty": "",
+        "laterality": "",
+        "annotation_authority": "unverified",
+        "assessment_annotations": {
+          "category": "comorbidity",
+          "presence": "present",
+          "temporality": "current",
+          "certainty": "confirmed",
+          "laterality": "left"
+        }
+      },
+      {
+        "fact_id": "fact-05",
+        "category": "source_excerpt",
+        "source_quote": "эноксапарин 60 мг тери остига кунига бир марта, тромбоз сабабли жами уч ой давом этади",
+        "presence": "",
+        "temporality": "",
+        "certainty": "",
+        "laterality": "",
+        "annotation_authority": "unverified",
+        "assessment_annotations": {
+          "category": "medication",
+          "presence": "present",
+          "temporality": "current",
+          "certainty": "confirmed",
+          "laterality": "unknown"
+        }
+      },
+      {
+        "fact_id": "fact-06",
+        "category": "source_excerpt",
+        "source_quote": "ўртача даражадаги депрессив эпизод, PHQ-9 сўровномаси бўйича 16 балл",
+        "presence": "",
+        "temporality": "",
+        "certainty": "",
+        "laterality": "",
+        "annotation_authority": "unverified",
+        "assessment_annotations": {
+          "category": "comorbidity",
+          "presence": "present",
+          "temporality": "current",
+          "certainty": "confirmed",
+          "laterality": "unknown"
+        }
+      },
+      {
+        "fact_id": "fact-07",
+        "category": "source_excerpt",
+        "source_quote": "Қон босими ётганда 118/74 мм симоб устуни, ўтирганда 102/66, бош айланиши билан",
+        "presence": "",
+        "temporality": "",
+        "certainty": "",
+        "laterality": "",
+        "annotation_authority": "unverified",
+        "assessment_annotations": {
+          "category": "vital_sign",
+          "presence": "present",
+          "temporality": "current",
+          "certainty": "confirmed",
+          "laterality": "unknown"
+        }
+      },
+      {
+        "fact_id": "fact-08",
+        "category": "source_excerpt",
+        "source_quote": "Икки қўлтиқтаёқ ва икки товон-болдир ортези билан 10 метрни 48 сонияда босиб ўтади, тўхтаб дам олади",
+        "presence": "",
+        "temporality": "",
+        "certainty": "",
+        "laterality": "",
+        "annotation_authority": "unverified",
+        "assessment_annotations": {
+          "category": "functional_status",
+          "presence": "present",
+          "temporality": "current",
+          "certainty": "confirmed",
+          "laterality": "bilateral"
+        }
+      },
+      {
+        "fact_id": "fact-09",
+        "category": "source_excerpt",
+        "source_quote": "Берг мувозанат шкаласи 24 балл",
+        "presence": "",
+        "temporality": "",
+        "certainty": "",
+        "laterality": "",
+        "annotation_authority": "unverified",
+        "assessment_annotations": {
+          "category": "diagnostic_result",
+          "presence": "present",
+          "temporality": "current",
+          "certainty": "confirmed",
+          "laterality": "unknown"
+        }
+      }
+    ],
+    "requires_doctor_review": true,
+    "is_actionable": false,
+    "escalation_level": "escalated",
+    "escalation_reasons": [
+      {
+        "code": "generation_draft_awaiting_doctor",
+        "count": 1,
+        "alert_severity": "attention"
+      },
+      {
+        "code": "acute_activation_review",
+        "count": 1,
+        "alert_severity": "critical"
+      }
+    ],
+    "ai_disclosure": {
+      "ai_generated": true,
+      "requires_clinician_review": true,
+      "editable": true,
+      "code": "ai_generated_review_required"
+    },
+    "__meta": {
+      "ai_suggested_exercise_count": 0,
+      "drug_interactions": 0,
+      "verdict": "technical_interruption",
+      "is_actionable": false,
+      "escalation_level": "escalated",
+      "escalation_reasons": [
+        {
+          "code": "generation_draft_awaiting_doctor",
+          "count": 1
+        },
+        {
+          "code": "acute_activation_review",
+          "count": 1
+        }
+      ],
+      "safety": {
+        "pipeline": "three-layer",
+        "localization_timeline": [],
+        "database_metrics": {
+          "query_count": 371,
+          "query_error_count": 0,
+          "query_seconds": 0.93529,
+          "acquisition_count": 52,
+          "acquisition_error_count": 0,
+          "acquisition_seconds": 0.016432,
+          "acquisition_max_seconds": 0.001811,
+          "acquisition_bucket_upper_seconds": [
+            0.001,
+            0.01,
+            0.1,
+            1,
+            5,
+            30,
+            null
+          ],
+          "acquisition_histogram": [
+            49,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "logical_layers": [
+          "assess_patient_context",
+          "author_grounded_rehabilitation_plan"
+        ],
+        "physical_calls": 1,
+        "replayed_calls": 2,
+        "physical_call_accounting": {
+          "physical_calls": 1,
+          "per_stage": {
+            "verify_complete_artifact": 1
+          },
+          "unknown_usage_calls": 0,
+          "cost_is_partial": false,
+          "latency_ms": 28482
+        },
+        "aborted_attempts": [
+          {
+            "stage": "verify_complete_artifact",
+            "outcome": "rejected_output",
+            "latency_ms": 28482
+          }
+        ],
+        "physical_call_accounting_scope": "execution_attempt",
+        "whole_job_usage_source": "job.stage_usage",
+        "evidence_retrievals": 1,
+        "evidence_ncbi_http_requests": 0,
+        "evidence_ncbi_http_retries": 0,
+        "evidence_ncbi_http_429s": 0,
+        "evidence_ncbi_http_accounting_complete": true,
+        "evidence_ncbi_http_accounting_scope": "recorded_retrieval_audit_including_checkpoints",
+        "registry_offered": 0,
+        "privacy_quarantined": [],
+        "model_authored_exercises": [
+          "Supervised walking practice with crutches and ankle-foot orthoses",
+          "Leg strengthening (resistance training)",
+          "Sitting balance practice"
+        ],
+        "withheld_paths": [
+          "plan_metadata.total_duration_weeks"
+        ],
+        "withheld_statement_paths": [],
+        "repaired_paths": [],
+        "repair_used": false,
+        "gates": [],
+        "finding_kinds": {
+          "ACUTE_SIGNAL_PRESENT": 1,
+          "acute_risk_unresolved": 1,
+          "assessment_fields_absent": 1,
+          "clinical_safety_review": 1,
+          "invalid_json": 1,
+          "medication_label_not_requested": 1,
+          "registry_asset_review_required": 1,
+          "source_dose_sentences_uncovered": 1
+        },
+        "segment_seconds": {
+          "registry_retrieval": 0.105,
+          "evidence_retrieval": 1.239,
+          "llm:assess_patient_context": 0,
+          "llm:author_grounded_rehabilitation_plan": 0,
+          "unattributed": 28.958
+        },
+        "wall_seconds": 30.302,
+        "context_trim": {},
+        "registry_names_rebound": [],
+        "disclosed_absences": [],
+        "disclosure_provenance": [],
+        "availability_notices": [],
+        "source_preparation_notices": [],
+        "source_preparation_attested_lines": 0,
+        "media_bindings": [],
+        "artifact_signature": "hs256v1:7efa5061ef5b975eb9c4fe48a42ab65948332e44cf16a2f2e83bcd46b3bf91d1",
+        "policy_version": "uzcure-rehab-policy/2026-10-15.staging.provider-selection.1",
+        "policy_hash": "103bb5891f4af208f6da01c0587b268acbe3f59ee74c39caf1c0bdf7bc306eed",
+        "progress_phases": [
+          {
+            "id": "assess_patient_context",
+            "index": 0,
+            "label_key": "generation.phase.assess_patient_context",
+            "label_default": "assess patient context",
+            "state": "done",
+            "physical_calls": 0,
+            "replayed_calls": 1
+          },
+          {
+            "id": "author_grounded_rehabilitation_plan",
+            "index": 1,
+            "label_key": "generation.phase.author_grounded_rehabilitation_plan",
+            "label_default": "author grounded rehabilitation plan",
+            "state": "stopped",
+            "physical_calls": 0,
+            "replayed_calls": 1
+          }
+        ],
+        "need_closure": {},
+        "current_function_schedule": [],
+        "case_restrictions": [],
+        "doctor_draft": {
+          "cause": "GENERATION_DRAFT_MODEL_OUTPUT_UNUSABLE",
+          "stage": "verify",
+          "disposition": "TECHNICAL_FAILURE",
+          "failure": "invalid_json",
+          "technical_code": "TOOL_CALL_MISSING",
+          "held_for": null,
+          "outcome": "stopped_technical"
+        },
+        "clinical_gap_disclosures": []
+      },
+      "evidence_ledger_id": "12b4fa5a-d65e-4f6a-9f7a-7d60098fbffd",
+      "exercise_provenance": [],
+      "language": {
+        "requested": "uz-cyrl",
+        "source": "request",
+        "resolved": "uz-cyrl",
+        "stamped": "uz-cyrl",
+        "body_language": "en",
+        "expected_script": "latin",
+        "observed_script": "latin",
+        "foreign_prose_words": [],
+        "mixed_script_words": [],
+        "field_script_mismatches": [],
+        "field_language_mismatches": [],
+        "presentations": {
+          "ru": "MISSING",
+          "uz": "MISSING",
+          "uz-cyrl": "MISSING"
+        },
+        "consistent": true,
+        "mismatches": []
+      },
+      "self_check": {
+        "ok": true,
+        "checked": [
+          "language"
+        ],
+        "violations": [],
+        "awaiting_doctor": []
+      },
+      "generation_completion": {
+        "contract_version": "generation-completion/1.0.0",
+        "draft_available": false,
+        "plan_available": false,
+        "required_languages": [
+          "en",
+          "ru",
+          "uz",
+          "uz-cyrl"
+        ],
+        "state": "incomplete",
+        "master_revision": "ae6df296f5add69d47e01e21250d703032dea3a6df7f0f0b574ac258f527ac7c",
+        "ready_languages": [],
+        "locale_states": {
+          "en": "MISSING",
+          "ru": "MISSING",
+          "uz": "MISSING",
+          "uz-cyrl": "MISSING"
+        },
+        "reasons": [
+          "en:no_plan_generated",
+          "ru:no_plan_generated",
+          "uz:no_plan_generated",
+          "uz-cyrl:no_plan_generated"
+        ],
+        "held_sentences": {},
+        "initial_generation_complete": false
+      },
+      "watchdog": {
+        "contract_version": "watchdog/1.0.0",
+        "audited_at": "2026-10-17T15:12:06.395385+00:00",
+        "release": "CLEAR",
+        "blocking": 0,
+        "attention": 1,
+        "checks": [],
+        "issue_keys": [
+          "W-04:medication_not_reflected"
+        ]
+      },
+      "artifact": {
+        "timeline": {},
+        "exercise_drafts": {},
+        "safety_awaiting_doctor": {},
+        "disclosure_provenance": [],
+        "safety_review": {
+          "state": "ACUTE_ACTIVATION_REVIEW",
+          "activation_review_required": true,
+          "current_acute_status": "UNCERTAIN",
+          "integrity_codes": [
+            "CONCERN_WITHOUT_WORDS"
+          ],
+          "gate_disposition": "HOLD",
+          "proposed_disposition": "PROCEED",
+          "reason": null,
+          "concerns": [
+            {
+              "rule_id": "symptomatic_orthostatic_hypotension",
+              "state": "PRESENT",
+              "currency": "CURRENT_UNRESOLVED",
+              "source_ids": [
+                "case_history"
+              ],
+              "concern": null,
+              "concern_citation": "",
+              "supporting_evidence": [],
+              "urgency": null,
+              "required_action": null,
+              "reassessment_criteria": [],
+              "missing_information": [],
+              "alert_severity": "critical"
+            }
+          ],
+          "blocking_missing_facts": [],
+          "contradictions": [],
+          "script_converted": false,
+          "localization": {
+            "language": "uz-cyrl",
+            "state": "NOT_READY",
+            "verification": "not_presented",
+            "unverified_paths": [
+              "reason"
+            ]
+          },
+          "alert_severity": "critical"
+        },
+        "doctor_review_proposals": {},
+        "requires_verification_findings_review": false
+      },
+      "presentation": {
+        "contract_version": "clinical_master/1",
+        "scope": "plan_body",
+        "master_revision": "ae6df296f5add69d47e01e21250d703032dea3a6df7f0f0b574ac258f527ac7c",
+        "requested_language": "uz-cyrl",
+        "displayed_language": "uz-cyrl",
+        "requested_view_language": "uz-cyrl",
+        "view_state": "MISSING",
+        "requested_state": "MISSING",
+        "authority": "generated",
+        "available_languages": [],
+        "fallback": null,
+        "not_ready": null,
+        "held_sentences": [],
+        "attestation_pending": false,
+        "last_attestation": null,
+        "locale_states": {
+          "en": "MISSING",
+          "ru": "MISSING",
+          "uz": "MISSING",
+          "uz-cyrl": "MISSING"
+        },
+        "plan_available": false,
+        "no_plan_reason": "no_plan_generated",
+        "presentation_revision": "1e15b11240ffe184ce18c0b54d8b7e01e7d222a98d2d8dd25abae3c1191c519c",
+        "editable": true,
+        "refresh": {
+          "eligible": false,
+          "reason": "PRESENTATIONS_CURRENT"
+        }
+      }
+    },
+    "start_date_default": {
+      "rule": "approval_date",
+      "date": "2026-10-17",
+      "editable": true
+    }
+  },
+  "error_code": "GENERATION_DRAFT_MODEL_OUTPUT_UNUSABLE",
+  "failure_class": "validation",
+  "outcome_kind": "technical",
+  "retryable": false,
+  "server_time": "2026-10-17T15:12:06.738579+00:00",
+  "error_detail": null,
+  "error_message": null,
+  "self_report": null,
+  "self_check": {
+    "contract_version": "job-self-check/2",
+    "consistent": true,
+    "violations": []
+  },
+  "created_at": "2026-10-17T15:11:34.195560+00:00",
+  "configuration_hold": null,
+  "wait": null,
+  "outcome": "stopped_technical",
+  "generation_strategy": "three_stage",
+  "provider_selection": {
+    "configured": "anthropic",
+    "effective": "anthropic",
+    "reason": "primary_available",
+    "substituted": false,
+    "stage_problems": {
+      "assess_patient_context": [
+        "grammar_properties=108>=53"
+      ],
+      "author_grounded_rehabilitation_plan": [
+        "grammar_properties=129>=53"
+      ],
+      "verify_complete_artifact:numeric": [
+        "grammar_properties=53>=53"
+      ]
+    },
+    "decided_at": "2026-10-17T15:11:34.860990+00:00"
+  },
+  "watchdog": {
+    "contract_version": "watchdog/1.0.0",
+    "audited_at": "2026-10-17T15:12:06.395385+00:00",
+    "release": "CLEAR",
+    "blocking": 0,
+    "attention": 1,
+    "verdicts": [
+      {
+        "check": "W-04",
+        "severity": "ATTENTION",
+        "detail": "a current medication fact is neither scheduled nor named by a finding",
+        "evidence": [
+          "case_facts[fact-05]"
+        ],
+        "first_bad_state": "medication fact absent from the delivered plan",
+        "owner": "app/features/plan_generation/application/llm_functions.py",
+        "hypothesis": "the fact was dropped (quote rule) or the author omitted it without a disclosure",
+        "issue_key": "W-04:medication_not_reflected"
+      }
+    ],
+    "issue_keys": [
+      "W-04:medication_not_reflected"
+    ],
+    "gaps": [],
+    "source": "worker",
+    "revision": 0,
+    "engine_commit": "bdd979363b69245a38883e6dcccbf5b9ad1df872",
+    "image_id": "sha256:3c3eea5b95ff5dc67294549b31d852586abda4b8d5868e7060b88c86dd693869",
+    "summary_written": true
+  },
+  "generation_deadline_at": "2026-10-17T15:17:34.204487+00:00",
+  "started_at": "2026-10-17T15:11:34.967826+00:00",
+  "completed_at": "2026-10-17T15:12:06.264287+00:00"
+}

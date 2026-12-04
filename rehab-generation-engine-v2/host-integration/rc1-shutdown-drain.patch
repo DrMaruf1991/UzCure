@@ -1,0 +1,290 @@
+diff --git a/app/main.py b/app/main.py
+index a84023d..267d4a4 100644
+--- a/app/main.py
++++ b/app/main.py
+@@ -450,7 +450,8 @@ async def lifespan(app: FastAPI):
+     # =====================================================================
+     # GRACEFUL SHUTDOWN SEQUENCE (INFRA-002)
+     # Each step is wrapped in try/except so one failure does not block the
+-    # remaining cleanup steps. The entire sequence is capped at 30 seconds.
++    # remaining cleanup steps. The sequence is capped at the plan-generation
++    # drain ceiling plus 30 seconds for the other steps (register RC-1).
+     # =====================================================================
+     async def _shutdown_sequence() -> None:
+         logger.info("[STOP] Starting graceful shutdown...")
+@@ -466,6 +467,26 @@ async def lifespan(app: FastAPI):
+         except Exception as exc:
+             logger.error("[ERROR] Plan job dispatcher stop failed: %s", exc)
+ 
++        # 0b. Let running generations FINISH (register RC-1) -----------------
++        # Cancelling them here lost every in-flight provider answer for good
++        # (store=False): the job then failed CANDIDATE_DISPATCH_UNRESOLVED and
++        # the doctor's next Generate bought every completed call again. Each
++        # run is waited for up to its own generation deadline plus the
++        # finalization tail; only what outlives that is cancelled, and step 4
++        # releases its row exactly as before. Runs while the database, Redis
++        # and every other dependency are still up.
++        try:
++            from app.features.plan_generation.jobs.worker import drain_inflight_jobs
++
++            drained = await drain_inflight_jobs()
++            logger.info(
++                "[OK] Plan job drain: %d finished, %d cancelled",
++                drained["drained"],
++                drained["cancelled"],
++            )
++        except Exception as exc:
++            logger.error("[ERROR] Plan job drain failed: %s", exc)
++
+         # 1. Close all WebSocket connections -----------------------------------
+         try:
+             from app.api.endpoints.messages import manager as ws_manager
+@@ -513,12 +534,10 @@ async def lifespan(app: FastAPI):
+ 
+             pending = inflight_job_count()
+             if pending:
+-                logger.info("[STOP] Draining %d in-flight plan job(s)...", pending)
++                # Only a run that outlived the step-0b drain reaches here.
++                logger.info("[STOP] Cancelling %d plan job(s) past the drain...", pending)
+                 for _task in list(_INFLIGHT_TASKS):
+                     _task.cancel()
+-                # Bounded: the outer _shutdown_sequence has a 30s budget and the
+-                # container will be SIGKILLed regardless. Whatever does not settle
+-                # is still released on the row below, so nothing is lost either way.
+                 await asyncio.gather(*list(_INFLIGHT_TASKS), return_exceptions=True)
+ 
+             _rel_db = SessionLocal()
+@@ -541,10 +560,15 @@ async def lifespan(app: FastAPI):
+ 
+         logger.info("[STOP] Graceful shutdown complete")
+ 
++    from app.features.plan_generation.jobs.worker import shutdown_drain_ceiling_seconds
++
++    _shutdown_budget = shutdown_drain_ceiling_seconds() + 30.0
+     try:
+-        await asyncio.wait_for(_shutdown_sequence(), timeout=30.0)
++        await asyncio.wait_for(_shutdown_sequence(), timeout=_shutdown_budget)
+     except asyncio.TimeoutError:
+-        logger.error("[STOP] Graceful shutdown timed out after 30 seconds - forcing exit")
++        logger.error(
++            "[STOP] Graceful shutdown timed out after %.0f seconds - forcing exit", _shutdown_budget
++        )
+ 
+ 
+ # API docs disclosure gate. The OpenAPI schema + interactive docs map every
+diff --git a/tests/gates/test_uncertain_process_recovery.py b/tests/gates/test_uncertain_process_recovery.py
+index e0f694a..25ef3de 100644
+--- a/tests/gates/test_uncertain_process_recovery.py
++++ b/tests/gates/test_uncertain_process_recovery.py
+@@ -35,25 +35,26 @@ def declared_fixture_specialty(monkeypatch):
+     monkeypatch.setattr(old_gate, "_one_patient", prepared)
+ 
+ 
+-@pytest.mark.parametrize("stop_signal", ["SIGTERM", "SIGKILL"])
+-def test_interrupted_provider_request_is_observable_and_never_rebought(tmp_path: Path, stop_signal):
++# SIGTERM is no longer an interruption: the stopping process drains the run to
++# completion (test_failure_injection_gate dur_7, register RC-1). A hard kill is.
++@pytest.mark.parametrize("stop_signal", ["SIGKILL"])
++def test_a_request_lost_with_its_process_is_abandoned_and_the_job_completes_by_itself(
++    tmp_path: Path, stop_signal
++):
++    """NEVER-FAIL c12 under the immutable deadline (D2). This gate pinned the old
++    fail-closed contract: the job FAILED CANDIDATE_DISPATCH_UNRESOLVED, held the
++    patient, and only a new Generate went on. The author request lost with its
++    process cannot answer before the deadline (its window ends >= 14 s after it),
++    so the successor records it abandoned with its possible cost and never buys
++    it again (three-call contract): the job ends honestly as a doctor draft.
++    """
+     import json
+     import signal
+     import time
+ 
+     import httpx
+ 
+-    from app.db.database import SessionLocal
+-    from app.models.plan_generation_job import PlanGenerationJob
+-    from tests.gates._stack import (
+-        _rows,
+-        headers,
+-        ledger,
+-        submit,
+-        submit_ok,
+-        wait_for_stage,
+-        wait_terminal,
+-    )
++    from tests.gates._stack import _rows, headers, ledger, submit_ok, wait_for_stage, wait_terminal
+ 
+     doctor, patient = old_gate._one_patient()
+     with old_gate.fault_server(
+@@ -61,34 +62,18 @@ def test_interrupted_provider_request_is_observable_and_never_rebought(tmp_path:
+     ) as origin:
+         job = submit_ok(origin.base, doctor, patient, old_gate.EN, "en", label_lines=LABEL_LINES)
+         running = wait_for_stage(origin.base, doctor, job, old_gate.AUTHOR)
++        # Killed while the author request is in flight, THEN the next process
++        # boots: booting the successor first took longer than the 30 s slow
++        # author on the Linux gate, so the kill landed after the answer.
++        sent = time.monotonic()
++        origin.signal(getattr(signal, stop_signal))
++        origin.proc.wait(timeout=30)
+         with old_gate.fault_server(tmp_path, "successor", fast_leases=True) as successor:
+-            sent = time.monotonic()
+-            origin.signal(getattr(signal, stop_signal))
+-            done = wait_terminal(successor.base, doctor, job, timeout_s=60)
++            done = wait_terminal(successor.base, doctor, job, timeout_s=240)
+             elapsed = time.monotonic() - sent
+             retry = httpx.post(
+                 f"{successor.base}/api/plans/jobs/{job}/retry", headers=headers(doctor), timeout=10
+             )
+-            repeated = submit(
+-                successor.base,
+-                doctor,
+-                patient,
+-                old_gate.EN,
+-                "en",
+-                key="after-process-loss",
+-                label_lines=LABEL_LINES,
+-            )
+-            operations = httpx.get(f"{successor.base}/openapi.json", timeout=10).json()["paths"]
+-    rows = ledger(job)
+-    with SessionLocal() as db:
+-        row = db.get(PlanGenerationJob, job)
+-        entries = row.candidate_checkpoint_json["entries"]
+-        checkpoint_states = {
+-            key.split(":")[1]: value.get("state")
+-            for key, value in entries.items()
+-            if key.startswith("llm:")
+-        }
+-        plan_id = row.plan_id
+     released = _rows(
+         "SELECT count(*) n FROM plan_generation_events WHERE job_id=:j AND event_type='released_for_shutdown'",
+         job,
+@@ -98,47 +83,31 @@ def test_interrupted_provider_request_is_observable_and_never_rebought(tmp_path:
+         "terminal_seconds": round(elapsed, 3),
+         "status": done["status"],
+         "error_code": done.get("error_code"),
+-        "error_message": done.get("error_message"),
+-        "retryable": done.get("retryable"),
+         "condition": done.get("condition"),
+         "original_worker": running["worker_id"],
+         "final_worker": done["worker_id"],
+-        "attempt_count": done["attempt_count"],
+         "released_for_shutdown": released,
+         "physical_calls": [
+-            {"stage": r["stage"], "outcome": r["outcome"], "attempt": r["attempt_no"]} for r in rows
++            {"stage": r["stage"], "outcome": r["outcome"], "attempt": r["attempt_no"]} for r in ledger(job)
+         ],
+-        "checkpoint_states": checkpoint_states,
+         "retry_http": retry.status_code,
+-        "new_intent_http": repeated.status_code,
+-        "new_intent_same_job": repeated.json().get("job_id") == job,
+-        "plan_id": plan_id,
+-        "job_operations": sorted(p for p in operations if "/plans/jobs" in p),
+     }
+-    (tmp_path / "process-recovery-evidence.json").write_text(json.dumps(evidence, indent=2))
+-    assert done["status"] == "failed" and "DISPATCH_UNRESOLVED" in done["error_code"], evidence
+-    assert done["retryable"] is False, evidence
+-    assert done["condition"]["dispatch_recovery"]["state"] == "unresolved", evidence
+-    assert done["condition"]["dispatch_recovery"]["checkpoint_pending_calls"] == 1, evidence
+-    assert "dispatch_unresolved" in done["condition"]["reasons"], evidence
+-    assert retry.status_code == 409, evidence
+-    # An ended job never answers a new intent (audit C, C8). Its author request
+-    # started before the signal and the job ended within 60 s of it, inside the
+-    # request's deadline plus grace: it may still be in flight, so the patient's
+-    # next intent is refused, not joined, until it cannot be.
+-    assert repeated.status_code == 409 and "CANDIDATE_DISPATCH_UNRESOLVED" in repeated.text, evidence
++    (tmp_path / "process-recovery-evidence.json").write_text(json.dumps(evidence, indent=2, default=str))
++    old_gate.assert_lost_dispatch_abandoned_and_never_bought_again("process-loss-" + stop_signal.lower(), job, done)
++    assert retry.status_code == 409, evidence  # nothing failed, so nothing to retry
+     assert old_gate.jobs_for_patient(job) == 1, evidence
+-    assert old_gate.paid(job) == {old_gate.ASSESS: 1, old_gate.AUTHOR: 1}, evidence
+-    assert checkpoint_states[old_gate.ASSESS] == "complete", evidence
+-    assert checkpoint_states[old_gate.AUTHOR] in {"pending", "interrupted"}, evidence
+-    assert plan_id is None, evidence
+     assert done["worker_id"] != running["worker_id"], evidence
+-    assert released == (1 if stop_signal == "SIGTERM" else 0), evidence
++    assert released == 0, evidence
+ 
+ 
+ def test_independent_exact_fixture_receipt_resumes_after_process_death_without_rebuy(
+     tmp_path: Path,
+ ):
++    """The answer of a request whose process died is replayed, never bought again.
++
++    The receipt lands while no process owns the job; the successor that claims it
++    finds the exact answer, replays it and completes the plan by itself.
++    """
+     import json
+     import signal
+     import subprocess
+@@ -149,9 +118,10 @@ def test_independent_exact_fixture_receipt_resumes_after_process_death_without_r
+ 
+     from tests.gates._stack import (
+         Server,
++        _rows,
++        assert_presentation_set,
+         headers,
+         ledger,
+-        read_job,
+         server_env,
+         submit_ok,
+         wait_terminal,
+@@ -173,36 +143,36 @@ def test_independent_exact_fixture_receipt_resumes_after_process_death_without_r
+             time.sleep(0.1)
+         produced = json.loads(receipt.read_text())
+         assert produced["job_id"] == job and produced["response"]["tool_input"]
+-        with old_gate.fault_server(tmp_path, "receipt-successor", fast_leases=True) as successor:
+-            origin.signal(signal.SIGKILL)
+-            failed = wait_terminal(successor.base, doctor, job, timeout_s=60)
+-            assert failed["status"] == "failed" and failed["retryable"] is False, failed
+-            assert len(ledger(job)) == 2
+-            subprocess.run(
+-                [sys.executable, "-m", "tests.gates._deliver_fixture_receipt", str(receipt)],
+-                env=server_env(),
+-                check=True,
+-                timeout=30,
+-            )
+-            ready = read_job(successor.base, doctor, job)
+-            assert ready["retryable"] is True, ready
+-            retry = httpx.post(
+-                f"{successor.base}/api/plans/jobs/{job}/retry", headers=headers(doctor), timeout=10
+-            )
+-            assert retry.status_code == 202, retry.text
+-            terminal = wait_terminal(successor.base, doctor, job, timeout_s=60)
++        origin.signal(signal.SIGKILL)
++        origin.proc.wait(timeout=30)
++    subprocess.run(
++        [sys.executable, "-m", "tests.gates._deliver_fixture_receipt", str(receipt)],
++        env=server_env(),
++        check=True,
++        timeout=30,
++    )
++    with old_gate.fault_server(tmp_path, "receipt-successor", fast_leases=True) as successor:
++        terminal = wait_terminal(successor.base, doctor, job, timeout_s=120)
++        retry = httpx.post(
++            f"{successor.base}/api/plans/jobs/{job}/retry", headers=headers(doctor), timeout=10
++        )
+     counts = old_gate.paid(job)
++    abandoned = _rows(
++        "SELECT count(*) n FROM plan_generation_events WHERE job_id=:j AND event_type='dispatch_abandoned'",
++        job,
++    )[0]["n"]
+     evidence = {
+         "status": terminal["status"],
+         "error_code": terminal.get("error_code"),
+         "calls_by_stage": dict(counts),
+-        "before_receipt_retryable": failed["retryable"],
+-        "after_receipt_retryable": ready["retryable"],
+-        "receipt_generated_before_sigkill": True,
++        "abandoned_events": abandoned,
++        "retry_http": retry.status_code,
+         "physical_calls": [{"stage": r["stage"], "outcome": r["outcome"]} for r in ledger(job)],
+     }
+     (tmp_path / "late-receipt-evidence.json").write_text(json.dumps(evidence, indent=2))
++    assert terminal["status"] == "succeeded", evidence
+     assert counts[old_gate.ASSESS] == 1 and counts[old_gate.AUTHOR] == 1, evidence
+     assert counts["verify_complete_artifact"] == 1, evidence
+-    assert len(ledger(job)) == 3, evidence
+-    assert terminal["status"] == "succeeded", evidence
++    assert abandoned == 0, evidence
++    assert retry.status_code == 409, evidence
++    assert_presentation_set(job)

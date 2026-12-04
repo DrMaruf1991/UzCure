@@ -1,0 +1,48 @@
+diff --git a/tests/api/test_inbox_unified.py b/tests/api/test_inbox_unified.py
+index 26be13d..5ecc3c4 100644
+--- a/tests/api/test_inbox_unified.py
++++ b/tests/api/test_inbox_unified.py
+@@ -375,7 +375,8 @@ def test_inbox_feed_preserves_authorized_plan_review_target(client, db_session):
+     assert item["reference_type"] == "plan_job"
+     assert item["template_key"] == "plan_pending_ai_approval"
+     assert item["template_params"]["job_id"] == "job-review-123"
+-    assert item["title"].endswith("reabilitatsiya rejasi tayyor")
++    # Structural title (DC-2): no patient name is stored or rendered.
++    assert item["title"] == "Reabilitatsiya rejasi koʻrib chiqishga tayyor"
+     assert "Tasdiqlashdan oldin" in item["body"]
+     assert "Plan needs your review" not in item["title"]
+ 
+diff --git a/tests/unit/test_rehab_session_plan_link.py b/tests/unit/test_rehab_session_plan_link.py
+index 929d1c0..99a31ee 100644
+--- a/tests/unit/test_rehab_session_plan_link.py
++++ b/tests/unit/test_rehab_session_plan_link.py
+@@ -1,11 +1,9 @@
+-import inspect
+ from types import SimpleNamespace
+ 
+ import pytest
+ from fastapi import HTTPException
+ from pydantic import ValidationError
+ 
+-from app.api.endpoints.gdpr import request_data_deletion
+ from app.api.endpoints.rehab_sessions import SessionOut, StartSessionRequest, start_session
+ from app.models.patient import Patient
+ from app.models.rehab_plan import RehabPlan
+@@ -87,12 +85,14 @@ def test_session_response_rejects_missing_plan_lineage():
+ 
+ 
+ def test_gdpr_erases_sessions_before_deleting_their_plans():
+-    source = inspect.getsource(request_data_deletion)
++    from app.api.endpoints import gdpr
++
++    statements = [str(query) for _name, query in gdpr._ERASURE_STEPS]
+     session_delete = 'DELETE FROM rehab_sessions WHERE patient_id = :pid'
+     plan_delete = 'DELETE FROM rehab_plans WHERE patient_id = :pid'
+ 
+-    assert session_delete in source
+-    assert source.index(session_delete) < source.index(plan_delete)
++    assert session_delete in statements
++    assert statements.index(session_delete) < statements.index(plan_delete)
+ 
+ 
+ def test_start_rejects_a_plan_that_is_not_the_patients_current_approved_plan():

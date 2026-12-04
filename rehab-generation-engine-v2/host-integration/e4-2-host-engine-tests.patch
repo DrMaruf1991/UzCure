@@ -1,0 +1,16 @@
+diff --git a/tests/features/plan_generation/infrastructure/test_fixture_targets_the_real_seeded_registry.py b/tests/features/plan_generation/infrastructure/test_fixture_targets_the_real_seeded_registry.py
+index 34140b4..a2d85fb 100644
+--- a/tests/features/plan_generation/infrastructure/test_fixture_targets_the_real_seeded_registry.py
++++ b/tests/features/plan_generation/infrastructure/test_fixture_targets_the_real_seeded_registry.py
+@@ -138,6 +138,11 @@ def repo():
+     db = sessionmaker(bind=engine)()
+     seeded = seed_exercises(db)
+     assert seeded == 1473, f"expected the real 14-registry seed (1473 rows), got {seeded}"
++    # The engine offers only reviewed rows (is_active AND approval_status = 'approved',
++    # ExerciseLibrary.offerable); the seeder writes no status. This test is about
++    # TARGETING the reviewed registry, so the seeded rows are approved, as review would.
++    db.execute(sa.text("UPDATE exercise_library SET approval_status = 'approved'"))
++    db.commit()
+     try:
+         yield SqlExerciseRepo(db)
+     finally:

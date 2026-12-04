@@ -1,0 +1,64 @@
+meta {
+  name: Update Notification Preferences Post
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/api/notifications/preferences
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "push_enabled": false,
+    "task_reminders": false,
+    "doctor_messages": false,
+    "push_token": "<string>",
+    "push_platform": "<string>",
+    "tier1_enabled": false,
+    "tier2_enabled": false,
+    "tier3_enabled": false,
+    "tier4_enabled": false,
+    "digest_morning_time": "<string>",
+    "digest_evening_time": "<string>",
+    "mute_news": false,
+    "mute_clinical_cases": false,
+    "mute_eb_digest": false,
+    "mute_documentation": false,
+    "mute_expiration": false,
+    "quiet_hours_start": "<string>",
+    "quiet_hours_end": "<string>",
+    "on_call": false,
+    "exercise_reminder_time_1": "<string>",
+    "exercise_reminder_time_2": "<string>",
+    "push_web": false,
+    "push_mobile": false,
+    "bundle_per_patient": false,
+    "daily_push_cap": 1
+  }
+}
+
+docs {
+  # Update Notification Preferences Post
+
+  `POST /api/notifications/preferences`
+
+  Flutter-compatible POST alias for PUT /preferences.
+
+  | | |
+  |---|---|
+  | App | `shared` |
+  | Role required | `authenticated` |
+  | Auth | Bearer `{{accessToken}}` - whichever role signed in last |
+  | Route group | `shared_write` |
+  | Rollout | `disabled` - reviewed and mounted, but NOT cleared for client rollout. It answers if you call it -- confirm with the backend team before shipping a screen on it. |
+
+  **Retry (server_idempotent).** Repeating the call produces the same end state, so a retry is safe -- but it is a WRITE, so retry with backoff, not in a tight loop.
+
+  ## Responses
+  - `200` Successful Response
+  - `422` Validation Error
+
+}

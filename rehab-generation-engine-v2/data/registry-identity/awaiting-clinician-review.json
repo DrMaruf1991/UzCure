@@ -1,0 +1,53 @@
+{
+  "_about": "RC-031: same-specialty registry names whose rows disagree about safety_level, awaiting clinician resolution. Measured from data/registry-import/exercise_registry_v5_2461.csv and LIVE on preview and staging (2026-10-09, identical: 6 groups, 12 rows). These rows are WITHHELD from every generation read; this list only lets the reviewed source be provisioned again. It may only shrink: no group or member may be added. Agents never edit the registry values; clinicians resolve each group by aligning the level, renaming or retiring a row.",
+  "groups": [
+    {
+      "name_key": "bilateral arm training",
+      "specialty": "neuro",
+      "exercise_ids": [
+        "NEURO_FUNC_MOTOR_BILATERAL_001",
+        "NEUV3_004"
+      ]
+    },
+    {
+      "name_key": "dead bug exercise",
+      "specialty": "msk",
+      "exercise_ids": [
+        "SPINE_DEAD_BUG_001",
+        "SPINE_LBP_DEAD_BUG_001"
+      ]
+    },
+    {
+      "name_key": "gaze stabilization during walking",
+      "specialty": "vestibular",
+      "exercise_ids": [
+        "VESTV3_005",
+        "VEST_GAZE_WALKING_001"
+      ]
+    },
+    {
+      "name_key": "mendelsohn maneuver",
+      "specialty": "neuro",
+      "exercise_ids": [
+        "NEURO_OROFAC_MEND_001",
+        "SWAL_MENDELSOHN_001"
+      ]
+    },
+    {
+      "name_key": "post prostatectomy continence training",
+      "specialty": "pelvic_health_male",
+      "exercise_ids": [
+        "MALEPELV_006",
+        "PELMV3_004"
+      ]
+    },
+    {
+      "name_key": "supraglottic swallow",
+      "specialty": "neuro",
+      "exercise_ids": [
+        "NEURO_OROFAC_SUPRAGLOT_001",
+        "SWAL_SUPRAGLOTTIC_001"
+      ]
+    }
+  ]
+}

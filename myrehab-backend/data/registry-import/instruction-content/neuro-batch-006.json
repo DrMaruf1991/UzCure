@@ -1,0 +1,437 @@
+{
+  "schema_version": 1,
+  "evidence_catalog": {
+    "imagery": "https://www.uhd.nhs.uk/uploads/services/docs/stroke/hi-reps/RCP_Guidelines_Mental_Imagery.pdf",
+    "sitting": "https://www.nhs.uk/live-well/exercise/sitting-exercises/",
+    "transfer": "https://www.nhs.uk/social-care-and-support/practical-tips-if-you-care-for-someone/how-to-move-lift-and-handle-someone-else/",
+    "sci": "https://www.rightdecisions.scot.nhs.uk/the-queen-elizabeth-national-spinal-injuries-unit/your-inpatient-journey/rehabilitation/",
+    "boxing": "https://rocksteadyboxing.org/",
+    "myelopathy": "https://www.kch.nhs.uk/wp-content/uploads/2023/12/3464-Degenerative-Cervical-Myelopathy-PIL-v10_FINAL.pdf",
+    "tango": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4396934/",
+    "cue": "https://www.parkinson.org/blog/awareness/freezing",
+    "foot": "https://www.ulh.nhs.uk/patients/patient-information-library/plantar-fasciitis-exercises/",
+    "knee": "https://www.opalreturntowork.nhs.uk/exercises/seated-knee-flexion/",
+    "side": "https://www.nhs.uk/live-well/exercise/balance-exercises/"
+  },
+  "records": [
+    {
+      "exercise_id": "NEURO_FUNC_MOTOR_MENTAL_001",
+      "canonical_name": "Mental practice imagery",
+      "source_file": "app/services/registries/neuro_registry.py",
+      "source_line": 1976,
+      "clinical_representation": {
+        "procedure": "Sit comfortably in a quiet place with the therapist's initial guidance. Choose the familiar movement agreed in therapy and imagine yourself performing each part smoothly, including what it would feel like, without physically forcing the limb. Rest between mental repetitions and discuss what you imagined. Use only if you can understand and follow the sequence; stop if it causes distress or excessive fatigue.",
+        "source_precautions": [
+          "Quiet environment",
+          "Guide initially"
+        ],
+        "source_contraindications": [
+          "Severe cognitive impairment",
+          "Unable to follow instructions"
+        ],
+        "dose_policy": "Individual prescription governs duration, repetitions and progression; registry defaults are not universal patient doses.",
+        "source_policy": "Exact-ID internal facts plus cited primary procedural evidence; no generated plan history.",
+        "primary_sources": [
+          "https://www.uhd.nhs.uk/uploads/services/docs/stroke/hi-reps/RCP_Guidelines_Mental_Imagery.pdf"
+        ]
+      },
+      "instructions": {
+        "en": "Sit comfortably in a quiet place with the therapist's initial guidance. Choose the familiar movement agreed in therapy and imagine yourself performing each part smoothly, including what it would feel like, without physically forcing the limb. Rest between mental repetitions and discuss what you imagined. Use only if you can understand and follow the sequence; stop if it causes distress or excessive fatigue.",
+        "ru": "Сядьте удобно в тихом месте, сначала под руководством терапевта. Выберите знакомое движение, согласованное на терапии, и представьте плавное выполнение каждой части, включая ощущения, не принуждая конечность двигаться. Отдыхайте между мысленными повторениями и обсуждайте представление. Используйте только при способности понять и выполнить последовательность; прекратите при дистрессе или чрезмерной усталости.",
+        "uz-Latn": "Terapevtning dastlabki yo‘riqlashi bilan tinch joyda qulay o‘tiring. Terapiyada kelishilgan tanish harakatni tanlab, uning har bir qismini ravon bajarishingizni, jumladan qanday sezilishini tasavvur qiling; qo‘l-oyoqni jismonan majburlamang. Xayoliy takrorlar orasida dam oling va tasavvurni muhokama qiling. Faqat ketma-ketlikni tushunib bajara olsangiz qo‘llang; bezovtalik yoki ortiqcha charchoqda to‘xtating.",
+        "uz-Cyrl": "Терапевтнинг дастлабки йўриқлаши билан тинч жойда қулай ўтиринг. Терапияда келишилган таниш ҳаракатни танлаб, унинг ҳар бир қисмини равон бажаришингизни, жумладан қандай сезилишини тасаввур қилинг; қўл-оёқни жисмонан мажбурламанг. Хаёлий такрорлар орасида дам олинг ва тасаввурни муҳокама қилинг. Фақат кетма-кетликни тушуниб бажара олсангиз қўлланг; безовталик ёки ортиқча чарчоқда тўхтатинг."
+      }
+    },
+    {
+      "exercise_id": "NEURO_BRAIN_LL_ANKLE_DF_SIT_001",
+      "canonical_name": "Ankle dorsiflexion in sitting",
+      "source_file": "app/services/registries/neuro_registry.py",
+      "source_line": 421,
+      "clinical_representation": {
+        "procedure": "Sit securely with the lower leg supported and heel resting on the floor or support. Lift the front of the foot toward the shin without lifting the heel, then lower slowly within the comfortable range. Avoid curling the toes or forcing through a cramp. Do not use with an ankle fracture or severe fixed ankle contracture without specialist review; stop for pain or cramping.",
+        "source_precautions": [
+          "Support lower leg",
+          "Avoid cramping"
+        ],
+        "source_contraindications": [
+          "Ankle fracture",
+          "Severe ankle contracture"
+        ],
+        "dose_policy": "Individual prescription governs duration, repetitions and progression; registry defaults are not universal patient doses.",
+        "source_policy": "Exact-ID internal facts plus cited primary procedural evidence; no generated plan history.",
+        "primary_sources": [
+          "https://www.nhs.uk/live-well/exercise/sitting-exercises/"
+        ]
+      },
+      "instructions": {
+        "en": "Sit securely with the lower leg supported and heel resting on the floor or support. Lift the front of the foot toward the shin without lifting the heel, then lower slowly within the comfortable range. Avoid curling the toes or forcing through a cramp. Do not use with an ankle fracture or severe fixed ankle contracture without specialist review; stop for pain or cramping.",
+        "ru": "Сядьте устойчиво с поддержкой голени и пяткой на полу или опоре. Поднимайте переднюю часть стопы к голени, не отрывая пятку, затем медленно опускайте в комфортном диапазоне. Не поджимайте пальцы и не продолжайте через судорогу. При переломе голеностопа или тяжёлой фиксированной контрактуре не выполняйте без оценки специалиста; остановитесь при боли или судороге.",
+        "uz-Latn": "Boldir tayangan, tovon pol yoki tayanchda bo‘lgan holda mustahkam o‘tiring. Tovonni ko‘tarmay oyoq panjasining old qismini boldirga tomon ko‘taring, keyin qulay oraliqda sekin tushiring. Barmoqlarni qismang yoki tirishishga qaramay majburlamang. To‘piq sinishi yoki og‘ir qotgan kontrakturada mutaxassis baholashisiz bajarmang; og‘riq yoki tirishishda to‘xtang.",
+        "uz-Cyrl": "Болдир таянган, товон пол ёки таянчда бўлган ҳолда мустаҳкам ўтиринг. Товонни кўтармай оёқ панжасининг олд қисмини болдирга томон кўтаринг, кейин қулай оралиқда секин туширинг. Бармоқларни қисманг ёки тиришишга қарамай мажбурламанг. Тўпиқ синиши ёки оғир қотган контрактурада мутахассис баҳолашисиз бажарманг; оғриқ ёки тиришишда тўхтанг."
+      }
+    },
+    {
+      "exercise_id": "NEURO_BRAIN_TRANS_SUPINE_SIT_001",
+      "canonical_name": "Supine to sitting",
+      "source_file": "app/services/registries/neuro_registry.py",
+      "source_line": 1006,
+      "clinical_representation": {
+        "procedure": "Use the side and assistance selected by your therapist, protecting the affected arm. From lying, roll as taught, bring the legs toward the bed edge and use permitted arm support to bring the trunk upright without pulling on a weak shoulder. Pause sitting and check dizziness and blood pressure as directed before further movement. Do not practise when spinal restrictions prohibit it or severe postural low blood pressure is uncontrolled.",
+        "source_precautions": [
+          "Go slowly",
+          "Monitor blood pressure"
+        ],
+        "source_contraindications": [
+          "Spinal precautions limiting movement",
+          "Severe orthostatic hypotension"
+        ],
+        "dose_policy": "Individual prescription governs duration, repetitions and progression; registry defaults are not universal patient doses.",
+        "source_policy": "Exact-ID internal facts plus cited primary procedural evidence; no generated plan history.",
+        "primary_sources": [
+          "https://www.nhs.uk/social-care-and-support/practical-tips-if-you-care-for-someone/how-to-move-lift-and-handle-someone-else/"
+        ]
+      },
+      "instructions": {
+        "en": "Use the side and assistance selected by your therapist, protecting the affected arm. From lying, roll as taught, bring the legs toward the bed edge and use permitted arm support to bring the trunk upright without pulling on a weak shoulder. Pause sitting and check dizziness and blood pressure as directed before further movement. Do not practise when spinal restrictions prohibit it or severe postural low blood pressure is uncontrolled.",
+        "ru": "Используйте сторону и помощь, выбранные терапевтом, защищая поражённую руку. Лёжа повернитесь изученным способом, подведите ноги к краю кровати и поднимите туловище с разрешённой опорой руками, не тянув слабое плечо. Сделайте паузу сидя и проверьте головокружение и давление по указанию перед дальнейшим движением. Не выполняйте при запрещающих ограничениях позвоночника или неконтролируемом тяжёлом падении давления при смене положения.",
+        "uz-Latn": "Terapevt tanlagan tomon va yordamni qo‘llab zararlangan qo‘lni asrang. Yotgan holda o‘rgatilgandek yonboshga o‘giring, oyoqlarni yotoq chetiga olib boring va kuchsiz yelkani tortmay ruxsat etilgan qo‘l tayanchi bilan gavdani tiklang. Keyingi harakatdan oldin o‘tirib to‘xtang, ko‘rsatilgandek bosh aylanishi va qon bosimini tekshiring. Umurtqa cheklovlari taqiqlasa yoki holat o‘zgartirishdagi og‘ir past bosim nazoratsiz bo‘lsa bajarmang.",
+        "uz-Cyrl": "Терапевт танлаган томон ва ёрдамни қўллаб зарарланган қўлни асранг. Ётган ҳолда ўргатилгандек ёнбошга ўгиринг, оёқларни ётоқ четига олиб боринг ва кучсиз елкани тортмай рухсат этилган қўл таянчи билан гавдани тикланг. Кейинги ҳаракатдан олдин ўтириб тўхтанг, кўрсатилгандек бош айланиши ва қон босимини текширинг. Умуртқа чекловлари тақиқласа ёки ҳолат ўзгартиришдаги оғир паст босим назоратсиз бўлса бажарманг."
+      }
+    },
+    {
+      "exercise_id": "NEURO_SCI_TRUNK_CTRL_SIT_001",
+      "canonical_name": "Trunk control sitting for SCI",
+      "source_file": "app/services/registries/neuro_registry.py",
+      "source_line": 1545,
+      "clinical_representation": {
+        "procedure": "Practise only after spinal stability and sitting tolerance are confirmed. Sit on the surface arranged by the therapist with the prescribed foot and hand support and close guarding. Find the upright midline position, then make the small weight shifts or reaches demonstrated and return to centre without losing control. Stop for dizziness, new pain or unsafe balance; do not practise if sitting remains impossible even with maximum assistance.",
+        "source_precautions": [
+          "Guard closely",
+          "Progress gradually"
+        ],
+        "source_contraindications": [
+          "Unstable spine",
+          "Unable to sit with maximum assist"
+        ],
+        "dose_policy": "Individual prescription governs duration, repetitions and progression; registry defaults are not universal patient doses.",
+        "source_policy": "Exact-ID internal facts plus cited primary procedural evidence; no generated plan history.",
+        "primary_sources": [
+          "https://www.rightdecisions.scot.nhs.uk/the-queen-elizabeth-national-spinal-injuries-unit/your-inpatient-journey/rehabilitation/"
+        ]
+      },
+      "instructions": {
+        "en": "Practise only after spinal stability and sitting tolerance are confirmed. Sit on the surface arranged by the therapist with the prescribed foot and hand support and close guarding. Find the upright midline position, then make the small weight shifts or reaches demonstrated and return to centre without losing control. Stop for dizziness, new pain or unsafe balance; do not practise if sitting remains impossible even with maximum assistance.",
+        "ru": "Выполняйте только после подтверждения стабильности позвоночника и переносимости сидения. Сядьте на подготовленную терапевтом поверхность с назначенной опорой стопами и руками и близкой страховкой. Найдите вертикальное среднее положение, затем выполняйте показанные малые переносы веса или дотягивания и возвращайтесь в центр без потери контроля. При головокружении, новой боли или небезопасном равновесии остановитесь; не выполняйте, если сидеть невозможно даже с максимальной помощью.",
+        "uz-Latn": "Faqat umurtqa barqarorligi va o‘tirishga chidam tasdiqlangach mashq qiling. Terapevt tayyorlagan yuzada buyurilgan oyoq va qo‘l tayanchi hamda yaqin himoya bilan o‘tiring. Tik o‘rta holatni toping, keyin ko‘rsatilgan kichik vazn ko‘chirish yoki uzatishlarni bajarib nazoratni yo‘qotmay markazga qayting. Bosh aylanishi, yangi og‘riq yoki xavfli muvozanatda to‘xtang; eng katta yordam bilan ham o‘tirish imkonsiz bo‘lsa bajarmang.",
+        "uz-Cyrl": "Фақат умуртқа барқарорлиги ва ўтиришга чидам тасдиқлангач машқ қилинг. Терапевт тайёрлаган юзада буюрилган оёқ ва қўл таянчи ҳамда яқин ҳимоя билан ўтиринг. Тик ўрта ҳолатни топинг, кейин кўрсатилган кичик вазн кўчириш ёки узатишларни бажариб назоратни йўқотмай марказга қайтинг. Бош айланиши, янги оғриқ ёки хавфли мувозанатда тўхтанг; энг катта ёрдам билан ҳам ўтириш имконсиз бўлса бажарманг."
+      }
+    },
+    {
+      "exercise_id": "PD_BOXING_001",
+      "canonical_name": "Rock Steady Boxing",
+      "source_file": "app/services/registries/neuro_registry.py",
+      "source_line": 2374,
+      "clinical_representation": {
+        "procedure": "Participate in an assessed, supervised non-contact Parkinson boxing session. Use the stance and glove or bag technique demonstrated by the coach, making controlled punches with a safe base and prescribed support or seated adaptation. Never spar or receive blows. Rest before fatigue affects balance; do not participate with unstable cardiac disease or inability to follow safety instructions, and stop for chest pain, dizziness or a near fall.",
+        "source_precautions": [
+          "Non-contact only",
+          "Fall prevention"
+        ],
+        "source_contraindications": [
+          "Severe dementia",
+          "Unstable cardiac disease"
+        ],
+        "dose_policy": "Individual prescription governs duration, repetitions and progression; registry defaults are not universal patient doses.",
+        "source_policy": "Exact-ID internal facts plus cited primary procedural evidence; no generated plan history.",
+        "primary_sources": [
+          "https://rocksteadyboxing.org/"
+        ]
+      },
+      "instructions": {
+        "en": "Participate in an assessed, supervised non-contact Parkinson boxing session. Use the stance and glove or bag technique demonstrated by the coach, making controlled punches with a safe base and prescribed support or seated adaptation. Never spar or receive blows. Rest before fatigue affects balance; do not participate with unstable cardiac disease or inability to follow safety instructions, and stop for chest pain, dizziness or a near fall.",
+        "ru": "Участвуйте в предварительно оценённом занятии бесконтактным боксом при Паркинсоне под наблюдением. Используйте стойку и технику перчаток или мешка, показанные тренером, выполняя контролируемые удары с устойчивой опорой и назначенной поддержкой либо сидя. Никогда не спаррингуйте и не принимайте удары. Отдыхайте до нарушения равновесия от усталости; не участвуйте при нестабильной болезни сердца или неспособности соблюдать безопасность, остановитесь при боли в груди, головокружении или почти случившемся падении.",
+        "uz-Latn": "Baholangan, nazoratli Parkinson uchun kontaktsiz boks mashg‘ulotida qatnashing. Murabbiy ko‘rsatgan turish va qo‘lqop yoki qop texnikasini qo‘llang, xavfsiz tayanch va buyurilgan yordam yoxud o‘tirish moslamasi bilan boshqarilgan zarbalarni bering. Aslo sparring qilmang yoki zarba olmang. Charchoq muvozanatga ta’sir qilishidan oldin dam oling; beqaror yurak kasalligi yoki xavfsizlik ko‘rsatmasini bajara olmaslikda qatnashmang, ko‘krak og‘rig‘i, bosh aylanishi yoki yiqilishga yaqin holatda to‘xtang.",
+        "uz-Cyrl": "Баҳоланган, назоратли Паркинсон учун контактсиз бокс машғулотида қатнашинг. Мураббий кўрсатган туриш ва қўлқоп ёки қоп техникасини қўлланг, хавфсиз таянч ва буюрилган ёрдам ёхуд ўтириш мосламаси билан бошқарилган зарбаларни беринг. Асло спарринг қилманг ёки зарба олманг. Чарчоқ мувозанатга таъсир қилишидан олдин дам олинг; беқарор юрак касаллиги ёки хавфсизлик кўрсатмасини бажара олмасликда қатнашманг, кўкрак оғриғи, бош айланиши ёки йиқилишга яқин ҳолатда тўхтанг."
+      }
+    },
+    {
+      "exercise_id": "DCM_BALANCE_001",
+      "canonical_name": "Balance Training - Cervical Myelopathy",
+      "source_file": "app/services/registries/neuro_registry.py",
+      "source_line": 3556,
+      "clinical_representation": {
+        "procedure": "After specialist clearance, stand beside a stable support with the assistance prescribed and keep the neck comfortable. Practise only the demonstrated stance or small weight shifts, returning to a steady position before repeating. Do not remove support or add neck movements yourself. Do not train with unstable disease requiring surgery; stop and seek reassessment for worsening walking, new limb weakness, numbness or bladder or bowel changes.",
+        "source_precautions": [
+          "Near support",
+          "Progress gradually"
+        ],
+        "source_contraindications": [
+          "Severe instability requiring surgery"
+        ],
+        "dose_policy": "Individual prescription governs duration, repetitions and progression; registry defaults are not universal patient doses.",
+        "source_policy": "Exact-ID internal facts plus cited primary procedural evidence; no generated plan history.",
+        "primary_sources": [
+          "https://www.kch.nhs.uk/wp-content/uploads/2023/12/3464-Degenerative-Cervical-Myelopathy-PIL-v10_FINAL.pdf"
+        ]
+      },
+      "instructions": {
+        "en": "After specialist clearance, stand beside a stable support with the assistance prescribed and keep the neck comfortable. Practise only the demonstrated stance or small weight shifts, returning to a steady position before repeating. Do not remove support or add neck movements yourself. Do not train with unstable disease requiring surgery; stop and seek reassessment for worsening walking, new limb weakness, numbness or bladder or bowel changes.",
+        "ru": "После разрешения специалиста встаньте у устойчивой опоры с назначенной помощью, сохраняя комфортное положение шеи. Выполняйте только показанную стойку или небольшие переносы веса, возвращаясь к устойчивому положению перед повторением. Не убирайте опору и не добавляйте движения шеи самостоятельно. Не занимайтесь при нестабильном состоянии, требующем операции; остановитесь и пройдите оценку при ухудшении ходьбы, новой слабости, онемении или изменениях мочеиспускания либо стула.",
+        "uz-Latn": "Mutaxassis ruxsatidan keyin buyurilgan yordam bilan barqaror tayanch yonida turing, bo‘yinni qulay saqlang. Faqat ko‘rsatilgan turish yoki kichik vazn ko‘chirishlarni mashq qiling, takrorlashdan oldin barqaror holatga qayting. Tayanchni olib tashlamang yoki o‘zingiz bo‘yin harakatini qo‘shmang. Operatsiya kerak bo‘lgan beqaror holatda mashq qilmang; yurish yomonlashishi, yangi qo‘l-oyoq kuchsizligi, uvishish yoki siydik yoxud ich kelishi o‘zgarishida to‘xtab qayta baholating.",
+        "uz-Cyrl": "Мутахассис рухсатидан кейин буюрилган ёрдам билан барқарор таянч ёнида туринг, бўйинни қулай сақланг. Фақат кўрсатилган туриш ёки кичик вазн кўчиришларни машқ қилинг, такрорлашдан олдин барқарор ҳолатга қайтинг. Таянчни олиб ташламанг ёки ўзингиз бўйин ҳаракатини қўшманг. Операция керак бўлган беқарор ҳолатда машқ қилманг; юриш ёмонлашиши, янги қўл-оёқ кучсизлиги, увишиш ёки сийдик ёхуд ич келиши ўзгаришида тўхтаб қайта баҳолатинг."
+      }
+    },
+    {
+      "exercise_id": "NEURO_BRAIN_TRUNK_FLEX_SIT_001",
+      "canonical_name": "Trunk flexion in sitting",
+      "source_file": "app/services/registries/neuro_registry.py",
+      "source_line": 578,
+      "clinical_representation": {
+        "procedure": "Sit securely with feet supported and the assistance your therapist requires. Lean the trunk forward slowly through the comfortable range, keeping the movement controlled, then return upright without jerking. Keep breathing and pause if light-headed. Do not perform forward spinal bending with vertebral fracture or severe osteoporosis unless a specialist has provided an appropriate alternative; stop for back pain or dizziness.",
+        "source_precautions": [
+          "Go slowly",
+          "Monitor for dizziness"
+        ],
+        "source_contraindications": [
+          "Vertebral fracture",
+          "Severe osteoporosis"
+        ],
+        "dose_policy": "Individual prescription governs duration, repetitions and progression; registry defaults are not universal patient doses.",
+        "source_policy": "Exact-ID internal facts plus cited primary procedural evidence; no generated plan history.",
+        "primary_sources": [
+          "https://www.nhs.uk/live-well/exercise/sitting-exercises/"
+        ]
+      },
+      "instructions": {
+        "en": "Sit securely with feet supported and the assistance your therapist requires. Lean the trunk forward slowly through the comfortable range, keeping the movement controlled, then return upright without jerking. Keep breathing and pause if light-headed. Do not perform forward spinal bending with vertebral fracture or severe osteoporosis unless a specialist has provided an appropriate alternative; stop for back pain or dizziness.",
+        "ru": "Сядьте устойчиво с опорой стоп и помощью, назначенной терапевтом. Медленно наклоните туловище вперёд в комфортном диапазоне с контролем, затем вернитесь вертикально без рывка. Продолжайте дышать и делайте паузу при дурноте. Не сгибайте позвоночник вперёд при переломе позвонка или тяжёлом остеопорозе без подходящей альтернативы специалиста; остановитесь при боли в спине или головокружении.",
+        "uz-Latn": "Oyoqlar tayangan va terapevt belgilagan yordam bilan mustahkam o‘tiring. Gavdani qulay oraliqda sekin oldinga eging, harakatni boshqaring, keyin siltanmay tik holatga qayting. Nafasni davom ettiring, bosh aylansa pauza qiling. Umurtqa sinishi yoki og‘ir osteoporozda mutaxassis mos muqobil bermasa umurtqani oldinga bukmang; bel og‘rig‘i yoki bosh aylanishida to‘xtang.",
+        "uz-Cyrl": "Оёқлар таянган ва терапевт белгилаган ёрдам билан мустаҳкам ўтиринг. Гавдани қулай оралиқда секин олдинга эгинг, ҳаракатни бошқаринг, кейин силтанмай тик ҳолатга қайтинг. Нафасни давом эттиринг, бош айланса пауза қилинг. Умуртқа синиши ёки оғир остеопорозда мутахассис мос муқобил бермаса умуртқани олдинга букманг; бел оғриғи ёки бош айланишида тўхтанг."
+      }
+    },
+    {
+      "exercise_id": "PD_TANGO_001",
+      "canonical_name": "Argentine Tango for Parkinsons",
+      "source_file": "app/services/registries/neuro_registry.py",
+      "source_line": 2401,
+      "clinical_representation": {
+        "procedure": "Use an adapted tango class with an instructor and partner trained to support Parkinson movement. Begin with weight shifts in the taught supported partner position, then practise the selected forward, backward or side steps in time with the music. Keep the steps controlled and avoid complex turns or crossings until cleared. Rest for fatigue or freezing; do not use when balance or cognition prevents following the safety plan.",
+        "source_precautions": [
+          "Partner support",
+          "Fall prevention"
+        ],
+        "source_contraindications": [
+          "Severe balance impairment",
+          "Severe dementia"
+        ],
+        "dose_policy": "Individual prescription governs duration, repetitions and progression; registry defaults are not universal patient doses.",
+        "source_policy": "Exact-ID internal facts plus cited primary procedural evidence; no generated plan history.",
+        "primary_sources": [
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC4396934/"
+        ]
+      },
+      "instructions": {
+        "en": "Use an adapted tango class with an instructor and partner trained to support Parkinson movement. Begin with weight shifts in the taught supported partner position, then practise the selected forward, backward or side steps in time with the music. Keep the steps controlled and avoid complex turns or crossings until cleared. Rest for fatigue or freezing; do not use when balance or cognition prevents following the safety plan.",
+        "ru": "Занимайтесь адаптированным танго с инструктором и партнёром, обученным поддержке движений при Паркинсоне. Начните с переносов веса в показанном поддерживаемом положении с партнёром, затем выполняйте выбранные шаги вперёд, назад или в сторону в ритм музыке. Контролируйте шаги, не делайте сложных поворотов и перекрёстов до разрешения. Отдыхайте при усталости или замирании; не используйте, если равновесие или понимание не позволяют соблюдать безопасность.",
+        "uz-Latn": "Parkinson harakatiga yordam berishga o‘rgatilgan instruktor va sherik bilan moslashtirilgan tango mashg‘ulotini qo‘llang. O‘rgatilgan tayanchli sheriklik holatida vazn ko‘chirishdan boshlang, keyin musiqa ritmida tanlangan oldinga, orqaga yoki yon qadamlarni bajaring. Qadamlarni boshqaring, ruxsatgacha murakkab burilish yoki chalishtirish qilmang. Charchoq yoki qotib qolishda dam oling; muvozanat yoki tushunish xavfsizlik rejasini bajarishga yo‘l qo‘ymasa qo‘llamang.",
+        "uz-Cyrl": "Паркинсон ҳаракатига ёрдам беришга ўргатилган инструктор ва шерик билан мослаштирилган танго машғулотини қўлланг. Ўргатилган таянчли шериклик ҳолатида вазн кўчиришдан бошланг, кейин мусиқа ритмида танланган олдинга, орқага ёки ён қадамларни бажаринг. Қадамларни бошқаринг, рухсатгача мураккаб бурилиш ёки чалиштириш қилманг. Чарчоқ ёки қотиб қолишда дам олинг; мувозанат ёки тушуниш хавфсизлик режасини бажаришга йўл қўймаса қўлламанг."
+      }
+    },
+    {
+      "exercise_id": "NEURO_BRAIN_TRANS_PIVOT_001",
+      "canonical_name": "Pivot transfer",
+      "source_file": "app/services/registries/neuro_registry.py",
+      "source_line": 1075,
+      "clinical_representation": {
+        "procedure": "Practise only after your therapist confirms safe weight bearing and standing balance. Position the destination close, apply brakes if present and clear the route; use the prescribed helper and support. Stand using the taught method, turn toward the destination with the foot movements demonstrated and lower under control. Do not twist a planted knee or pull on the affected arm. Stop if the legs give way, dizziness develops or support becomes unsafe.",
+        "source_precautions": [
+          "Clear pivot path",
+          "Guard closely"
+        ],
+        "source_contraindications": [
+          "Unable to bear weight",
+          "Poor standing balance"
+        ],
+        "dose_policy": "Individual prescription governs duration, repetitions and progression; registry defaults are not universal patient doses.",
+        "source_policy": "Exact-ID internal procedural facts plus targeted primary evidence where needed; no generated plan history.",
+        "primary_sources": [
+          "https://www.nhs.uk/social-care-and-support/practical-tips-if-you-care-for-someone/how-to-move-lift-and-handle-someone-else/"
+        ]
+      },
+      "instructions": {
+        "en": "Practise only after your therapist confirms safe weight bearing and standing balance. Position the destination close, apply brakes if present and clear the route; use the prescribed helper and support. Stand using the taught method, turn toward the destination with the foot movements demonstrated and lower under control. Do not twist a planted knee or pull on the affected arm. Stop if the legs give way, dizziness develops or support becomes unsafe.",
+        "ru": "Выполняйте только после подтверждения терапевтом безопасной опоры на ноги и равновесия стоя. Поставьте место назначения близко, включите имеющиеся тормоза и освободите путь; используйте назначенную помощь и опору. Встаньте изученным способом, повернитесь к месту назначения показанными движениями стоп и опуститесь с контролем. Не скручивайте колено при фиксированной стопе и не тяните поражённую руку. При подкашивании ног, головокружении или небезопасной опоре остановитесь.",
+        "uz-Latn": "Terapevt oyoqqa xavfsiz yuk bosish va tik turish muvozanatini tasdiqlagachgina bajaring. Boriladigan joyni yaqin qo‘ying, bor tormozlarni yoqing va yo‘lni bo‘shating; buyurilgan yordamchi va tayanchni qo‘llang. O‘rgatilgan usulda turing, ko‘rsatilgan oyoq harakatlari bilan manzilga buriling va boshqarib o‘tiring. Qadalgan oyoqda tizzani buramang yoki zararlangan qo‘lni tortmang. Oyoqlar bukilib ketsa, bosh aylansa yoki tayanch xavfsiz bo‘lmasa to‘xtang.",
+        "uz-Cyrl": "Терапевт оёққа хавфсиз юк босиш ва тик туриш мувозанатини тасдиқлагачгина бажаринг. Бориладиган жойни яқин қўйинг, бор тормозларни ёқинг ва йўлни бўшатинг; буюрилган ёрдамчи ва таянчни қўлланг. Ўргатилган усулда туринг, кўрсатилган оёқ ҳаракатлари билан манзилга бурилинг ва бошқариб ўтиринг. Қадалган оёқда тиззани бураманг ёки зарарланган қўлни тортманг. Оёқлар букилиб кетса, бош айланса ёки таянч хавфсиз бўлмаса тўхтанг."
+      }
+    },
+    {
+      "exercise_id": "PD_CUE_AUDITORY_001",
+      "canonical_name": "Auditory Cueing for Gait",
+      "source_file": "app/services/registries/neuro_registry.py",
+      "source_line": 2482,
+      "clinical_representation": {
+        "procedure": "Use the metronome or rhythm selected and tested by your therapist for your own walking pattern. On a clear route with the prescribed aid or guarding, listen to the beat and match comfortable steps to it without rushing or shortening the steps. If freezing occurs, stop safely and reset using your taught strategy. Do not automatically increase the rhythm; stop if the cue worsens balance or you cannot hear it reliably.",
+        "source_precautions": [
+          "Set 10% above baseline cadence"
+        ],
+        "source_contraindications": [
+          "Severe hearing impairment"
+        ],
+        "dose_policy": "Individual prescription governs duration, repetitions and progression; registry defaults are not universal patient doses.",
+        "source_policy": "Exact-ID internal procedural facts plus targeted primary evidence where needed; no generated plan history.",
+        "primary_sources": [
+          "https://www.parkinson.org/blog/awareness/freezing"
+        ],
+        "source_safety_resolution": {
+          "resolution": "Fixed cue prescription (10% above cadence or 60-80% stride) replaced by therapist-tested individual cue because responses differ and rushed/shortened steps can worsen safety.",
+          "metadata_action": "Replace old fixed cue precaution text; retain exact canonical identity and primary source."
+        }
+      },
+      "instructions": {
+        "en": "Use the metronome or rhythm selected and tested by your therapist for your own walking pattern. On a clear route with the prescribed aid or guarding, listen to the beat and match comfortable steps to it without rushing or shortening the steps. If freezing occurs, stop safely and reset using your taught strategy. Do not automatically increase the rhythm; stop if the cue worsens balance or you cannot hear it reliably.",
+        "ru": "Используйте метроном или ритм, выбранный и проверенный терапевтом для вашей ходьбы. На свободном пути с назначенной опорой или страховкой слушайте такт и согласуйте с ним комфортные шаги без спешки и их укорочения. При замирании безопасно остановитесь и возобновите по изученной стратегии. Не ускоряйте ритм автоматически; прекратите, если подсказка ухудшает равновесие или вы плохо её слышите.",
+        "uz-Latn": "Terapevt yurishingiz uchun tanlab sinagan metronom yoki ritmni qo‘llang. Bo‘sh yo‘lda buyurilgan tayanch yoki himoya bilan zarbni tinglang va shoshmay hamda qadamni qisqartirmay qulay qadamlarni unga moslang. Qotib qolish bo‘lsa xavfsiz to‘xtab o‘rgatilgan usul bilan qayta boshlang. Ritmni avtomatik tezlashtirmang; signal muvozanatni yomonlashtirsa yoki uni ishonchli eshita olmasangiz to‘xtang.",
+        "uz-Cyrl": "Терапевт юришингиз учун танлаб синаган метроном ёки ритмни қўлланг. Бўш йўлда буюрилган таянч ёки ҳимоя билан зарбни тингланг ва шошмай ҳамда қадамни қисқартирмай қулай қадамларни унга мосланг. Қотиб қолиш бўлса хавфсиз тўхтаб ўргатилган усул билан қайта бошланг. Ритмни автоматик тезлаштирманг; сигнал мувозанатни ёмонлаштирса ёки уни ишончли эшита олмасангиз тўхтанг."
+      }
+    },
+    {
+      "exercise_id": "STROKE_FOOT_INTRINSIC_001",
+      "canonical_name": "Foot Intrinsic Training (Stroke)",
+      "source_file": "app/services/registries/neuro_registry.py",
+      "source_line": 8045,
+      "clinical_representation": {
+        "procedure": "Sit securely with the foot resting on a small towel on the floor. Keep the heel supported and gently curl the toes to draw the towel toward you, then release fully without gripping hard or cramping. Use only the movement and repetitions prescribed after stroke. Do not practise this unsupervised when foot sensation is absent; stop for pain, cramp or skin irritation and seek an adapted plan.",
+        "source_precautions": [
+          "Seated position",
+          "Avoid cramping"
+        ],
+        "source_contraindications": [
+          "No sensation in foot"
+        ],
+        "dose_policy": "Individual prescription governs duration, repetitions and progression; registry defaults are not universal patient doses.",
+        "source_policy": "Exact-ID internal procedural facts plus targeted primary evidence where needed; no generated plan history.",
+        "primary_sources": [
+          "https://www.ulh.nhs.uk/patients/patient-information-library/plantar-fasciitis-exercises/"
+        ]
+      },
+      "instructions": {
+        "en": "Sit securely with the foot resting on a small towel on the floor. Keep the heel supported and gently curl the toes to draw the towel toward you, then release fully without gripping hard or cramping. Use only the movement and repetitions prescribed after stroke. Do not practise this unsupervised when foot sensation is absent; stop for pain, cramp or skin irritation and seek an adapted plan.",
+        "ru": "Сядьте устойчиво, поставив стопу на небольшое полотенце на полу. Держите пятку на опоре и мягко сгибайте пальцы, подтягивая полотенце к себе, затем полностью расслабьте без сильного сжатия и судорог. Выполняйте только движение и повторения, назначенные после инсульта. Не занимайтесь без наблюдения при отсутствии чувствительности стопы; при боли, судороге или раздражении кожи остановитесь и попросите адаптировать план.",
+        "uz-Latn": "Oyoq panjasini poldagi kichik sochiqqa qo‘yib mustahkam o‘tiring. Tovonni tayanchda tutib, sochiqni o‘zingizga tortish uchun barmoqlarni yengil buking, keyin qattiq qismay yoki tirishtirmay to‘liq bo‘shating. Insultdan keyin buyurilgan harakat va takrorlarnigina qo‘llang. Oyoq sezgisi yo‘q bo‘lsa nazoratsiz mashq qilmang; og‘riq, tirishish yoki teri ta’sirlanishida to‘xtab moslashtirilgan reja so‘rang.",
+        "uz-Cyrl": "Оёқ панжасини полдаги кичик сочиққа қўйиб мустаҳкам ўтиринг. Товонни таянчда тутиб, сочиқни ўзингизга тортиш учун бармоқларни енгил букинг, кейин қаттиқ қисмай ёки тириштирмай тўлиқ бўшатинг. Инсултдан кейин буюрилган ҳаракат ва такрорларнигина қўлланг. Оёқ сезгиси йўқ бўлса назоратсиз машқ қилманг; оғриқ, тиришиш ёки тери таъсирланишида тўхтаб мослаштирилган режа сўранг."
+      }
+    },
+    {
+      "exercise_id": "VEST_BAL_FOAM_001",
+      "canonical_name": "Foam Surface Balance",
+      "source_file": "app/services/registries/neuro_registry.py",
+      "source_line": 2816,
+      "clinical_representation": {
+        "procedure": "Use the foam pad and foot position selected by your vestibular therapist beside a stable support, with the prescribed close guarding. Step onto it with help and stand with eyes open, looking at a fixed point while keeping control. Hold only for the prescribed period and step off with assistance. Close the eyes only when specifically progressed under safe supervision; do not use with severe unsafe balance, and stop for near falls or marked dizziness.",
+        "source_precautions": [
+          "Progress EO to EC",
+          "Near support"
+        ],
+        "source_contraindications": [
+          "Severe balance impairment"
+        ],
+        "dose_policy": "Individual prescription governs duration, repetitions and progression; registry defaults are not universal patient doses.",
+        "source_policy": "Exact-ID internal procedural facts plus targeted primary evidence where needed; no generated plan history.",
+        "primary_sources": []
+      },
+      "instructions": {
+        "en": "Use the foam pad and foot position selected by your vestibular therapist beside a stable support, with the prescribed close guarding. Step onto it with help and stand with eyes open, looking at a fixed point while keeping control. Hold only for the prescribed period and step off with assistance. Close the eyes only when specifically progressed under safe supervision; do not use with severe unsafe balance, and stop for near falls or marked dizziness.",
+        "ru": "Используйте поролоновую подушку и положение стоп, выбранные вестибулярным терапевтом, у устойчивой опоры с назначенной близкой страховкой. Встаньте на неё с помощью и стойте с открытыми глазами, глядя в неподвижную точку и сохраняя контроль. Удерживайте только назначенное время и сходите с помощью. Закрывайте глаза только при специально назначенном усложнении под безопасным наблюдением; не используйте при тяжёлом небезопасном равновесии, остановитесь при угрозе падения или выраженном головокружении.",
+        "uz-Latn": "Vestibulyar terapevt tanlagan ko‘pik yostiqcha va oyoq holatini barqaror tayanch yonida buyurilgan yaqin himoya bilan qo‘llang. Yordam bilan ustiga chiqing, ko‘zni ochib bir nuqtaga qarab nazoratni saqlagan holda turing. Faqat belgilangan vaqt ushlang, yordam bilan tushing. Ko‘zni faqat xavfsiz nazoratda maxsus murakkablashtirish buyurilganda yuming; og‘ir xavfli muvozanatda qo‘llamang, yiqilishga yaqin holat yoki sezilarli bosh aylanishida to‘xtang.",
+        "uz-Cyrl": "Вестибуляр терапевт танлаган кўпик ёстиқча ва оёқ ҳолатини барқарор таянч ёнида буюрилган яқин ҳимоя билан қўлланг. Ёрдам билан устига чиқинг, кўзни очиб бир нуқтага қараб назоратни сақлаган ҳолда туринг. Фақат белгиланган вақт ушланг, ёрдам билан тушинг. Кўзни фақат хавфсиз назоратда махсус мураккаблаштириш буюрилганда юминг; оғир хавфли мувозанатда қўлламанг, йиқилишга яқин ҳолат ёки сезиларли бош айланишида тўхтанг."
+      }
+    },
+    {
+      "exercise_id": "PD_CUE_VISUAL_001",
+      "canonical_name": "Visual Cueing for Gait",
+      "source_file": "app/services/registries/neuro_registry.py",
+      "source_line": 2509,
+      "clinical_representation": {
+        "procedure": "Have your therapist place visible floor lines or a visual target at a spacing tested for your gait. On a clear, well-lit route, use the prescribed support, look at the next target and deliberately step toward or over it as taught. Do not rush or reach beyond a safe step length. Stop and reset if freezing or imbalance occurs; do not use a cue you cannot see reliably or adjust spacing yourself.",
+        "source_precautions": [
+          "Lines at 60-80% stride length"
+        ],
+        "source_contraindications": [
+          "Severe visual impairment"
+        ],
+        "dose_policy": "Individual prescription governs duration, repetitions and progression; registry defaults are not universal patient doses.",
+        "source_policy": "Exact-ID internal procedural facts plus targeted primary evidence where needed; no generated plan history.",
+        "primary_sources": [
+          "https://www.parkinson.org/blog/awareness/freezing"
+        ],
+        "source_safety_resolution": {
+          "resolution": "Fixed cue prescription (10% above cadence or 60-80% stride) replaced by therapist-tested individual cue because responses differ and rushed/shortened steps can worsen safety.",
+          "metadata_action": "Replace old fixed cue precaution text; retain exact canonical identity and primary source."
+        }
+      },
+      "instructions": {
+        "en": "Have your therapist place visible floor lines or a visual target at a spacing tested for your gait. On a clear, well-lit route, use the prescribed support, look at the next target and deliberately step toward or over it as taught. Do not rush or reach beyond a safe step length. Stop and reset if freezing or imbalance occurs; do not use a cue you cannot see reliably or adjust spacing yourself.",
+        "ru": "Попросите терапевта разместить видимые линии или зрительную цель на полу с расстоянием, проверенным для вашей ходьбы. На свободном освещённом пути используйте назначенную опору, смотрите на следующую цель и намеренно шагайте к ней или через неё, как учили. Не торопитесь и не превышайте безопасную длину шага. При замирании или неустойчивости остановитесь и начните заново; не используйте плохо видимую подсказку и не меняйте расстояние самостоятельно.",
+        "uz-Latn": "Terapevtdan yurishingiz uchun sinalgan oraliqda ko‘rinadigan pol chiziqlari yoki ko‘ruv nishonini joylashni so‘rang. Bo‘sh, yaxshi yoritilgan yo‘lda buyurilgan tayanchni ishlating, keyingi nishonga qarab o‘rgatilgandek unga yoki ustidan ongli qadam tashlang. Shoshmang yoki xavfsiz qadam uzunligidan oshmang. Qotib qolish yoki beqarorlikda to‘xtab qayta boshlang; yaxshi ko‘ra olmaydigan belgini qo‘llamang yoki oraliqni o‘zingiz o‘zgartirmang.",
+        "uz-Cyrl": "Терапевтдан юришингиз учун синалган оралиқда кўринадиган пол чизиқлари ёки кўрув нишонини жойлашни сўранг. Бўш, яхши ёритилган йўлда буюрилган таянчни ишлатинг, кейинги нишонга қараб ўргатилгандек унга ёки устидан онгли қадам ташланг. Шошманг ёки хавфсиз қадам узунлигидан ошманг. Қотиб қолиш ёки беқарорликда тўхтаб қайта бошланг; яхши кўра олмайдиган белгини қўлламанг ёки оралиқни ўзингиз ўзгартирманг."
+      }
+    },
+    {
+      "exercise_id": "NEURO_BRAIN_LL_KNEE_FLEX_SIT_001",
+      "canonical_name": "Knee flexion in sitting",
+      "source_file": "app/services/registries/neuro_registry.py",
+      "source_line": 399,
+      "clinical_representation": {
+        "procedure": "Sit on a stable chair with the foot supported on the floor. Slowly slide the foot backward to bend the knee within the range permitted by your therapist, then slide forward to the starting position. Keep the movement smooth and do not force with the other leg. Do not perform with an acute knee injury or conflicting postoperative restriction; stop for pain or swelling.",
+        "source_precautions": [
+          "Go slowly",
+          "Avoid forcing ROM"
+        ],
+        "source_contraindications": [
+          "Acute knee injury",
+          "Post-op restrictions"
+        ],
+        "dose_policy": "Individual prescription governs duration, repetitions and progression; registry defaults are not universal patient doses.",
+        "source_policy": "Exact-ID internal procedural facts plus targeted primary evidence where needed; no generated plan history.",
+        "primary_sources": [
+          "https://www.opalreturntowork.nhs.uk/exercises/seated-knee-flexion/"
+        ]
+      },
+      "instructions": {
+        "en": "Sit on a stable chair with the foot supported on the floor. Slowly slide the foot backward to bend the knee within the range permitted by your therapist, then slide forward to the starting position. Keep the movement smooth and do not force with the other leg. Do not perform with an acute knee injury or conflicting postoperative restriction; stop for pain or swelling.",
+        "ru": "Сядьте на устойчивый стул со стопой на полу. Медленно скользите стопой назад, сгибая колено в диапазоне, разрешённом терапевтом, затем вперёд в исходное положение. Двигайтесь плавно и не давите другой ногой. Не выполняйте при острой травме колена или противоречащем послеоперационном ограничении; остановитесь при боли или отёке.",
+        "uz-Latn": "Oyoq polga tayangan holda barqaror stulga o‘tiring. Terapevt ruxsat etgan oraliqda tizzani bukish uchun oyoqni sekin orqaga sirg‘ating, keyin oldinga boshlang‘ich holatga qaytaring. Harakatni ravon tuting, boshqa oyoq bilan majburlamang. Tizzaning o‘tkir jarohati yoki bunga zid operatsiyadan keyingi cheklovda bajarmang; og‘riq yoki shishda to‘xtang.",
+        "uz-Cyrl": "Оёқ полга таянган ҳолда барқарор стулга ўтиринг. Терапевт рухсат этган оралиқда тиззани букиш учун оёқни секин орқага сирғатинг, кейин олдинга бошланғич ҳолатга қайтаринг. Ҳаракатни равон тутинг, бошқа оёқ билан мажбурламанг. Тиззанинг ўткир жароҳати ёки бунга зид операциядан кейинги чекловда бажарманг; оғриқ ёки шишда тўхтанг."
+      }
+    },
+    {
+      "exercise_id": "NEURO_BRAIN_LL_STEP_LAT_001",
+      "canonical_name": "Lateral stepping",
+      "source_file": "app/services/registries/neuro_registry.py",
+      "source_line": 531,
+      "clinical_representation": {
+        "procedure": "Stand facing a stable counter or within parallel bars, holding the support and using the prescribed guarding. Step one foot sideways, then bring the other toward it without crossing the feet; repeat slowly in the assigned direction. Keep the feet clear of obstacles and the body upright. Do not practise if you cannot stand safely or have severe hip-abductor weakness; stop if the legs give way or balance is lost.",
+        "source_precautions": [
+          "Hold onto support",
+          "Go slowly"
+        ],
+        "source_contraindications": [
+          "Unable to stand",
+          "Severe hip abductor weakness"
+        ],
+        "dose_policy": "Individual prescription governs duration, repetitions and progression; registry defaults are not universal patient doses.",
+        "source_policy": "Exact-ID internal procedural facts plus targeted primary evidence where needed; no generated plan history.",
+        "primary_sources": [
+          "https://www.nhs.uk/live-well/exercise/balance-exercises/"
+        ]
+      },
+      "instructions": {
+        "en": "Stand facing a stable counter or within parallel bars, holding the support and using the prescribed guarding. Step one foot sideways, then bring the other toward it without crossing the feet; repeat slowly in the assigned direction. Keep the feet clear of obstacles and the body upright. Do not practise if you cannot stand safely or have severe hip-abductor weakness; stop if the legs give way or balance is lost.",
+        "ru": "Встаньте лицом к устойчивой стойке или между брусьями, держась за опору с назначенной страховкой. Шагните одной ногой в сторону, затем подведите другую без перекрещивания стоп; медленно повторяйте в назначенном направлении. Следите за препятствиями у ног и держите туловище прямо. Не выполняйте при невозможности безопасно стоять или тяжёлой слабости отводящих мышц бедра; остановитесь при подкашивании ног или потере равновесия.",
+        "uz-Latn": "Barqaror peshtaxtaga qarab yoki parallel tutqichlar orasida turing, tayanchni ushlab buyurilgan himoyani qo‘llang. Bir oyoq bilan yonga qadam qo‘ying, keyin oyoqlarni chalishtirmay boshqasini unga yaqinlashtiring; belgilangan yo‘nalishda sekin takrorlang. Oyoqlarni to‘siqlardan xoli, gavdani tik saqlang. Xavfsiz tura olmasangiz yoki sonni yonga olib chiquvchi mushaklar juda kuchsiz bo‘lsa bajarmang; oyoqlar bukilib ketsa yoki muvozanat yo‘qolsa to‘xtang.",
+        "uz-Cyrl": "Барқарор пештахтага қараб ёки параллел тутқичлар орасида туринг, таянчни ушлаб буюрилган ҳимояни қўлланг. Бир оёқ билан ёнга қадам қўйинг, кейин оёқларни чалиштирмай бошқасини унга яқинлаштиринг; белгиланган йўналишда секин такрорланг. Оёқларни тўсиқлардан холи, гавдани тик сақланг. Хавфсиз тура олмасангиз ёки сонни ёнга олиб чиқувчи мушаклар жуда кучсиз бўлса бажарманг; оёқлар букилиб кетса ёки мувозанат йўқолса тўхтанг."
+      }
+    }
+  ]
+}

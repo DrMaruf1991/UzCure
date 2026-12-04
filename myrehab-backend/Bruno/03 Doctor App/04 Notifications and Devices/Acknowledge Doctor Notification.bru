@@ -1,0 +1,64 @@
+meta {
+  name: Acknowledge Doctor Notification
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{baseUrl}}/api/doctor/notifications/{{notificationId}}/acknowledge
+  body: none
+  auth: bearer
+}
+
+params:path {
+  notification_id: {{notificationId}}
+}
+
+auth:bearer {
+  token: {{doctorAccessToken}}
+}
+
+docs {
+  # Acknowledge Doctor Notification
+
+  `POST /api/doctor/notifications/{notification_id}/acknowledge`
+
+  Acknowledge a clinical notification — §18.9 "delivered -> acknowledged".
+
+  `Notification.acknowledged_at` has existed since v978 and NO CODE PATH IN
+  THIS REPOSITORY EVER WROTE IT. That is why the escalation loop was open:
+  the sweeper needs a signal meaning "a clinician has seen this and owns
+  it", and reading is not that signal — a notification can be marked read
+  by a bell badge clearing itself.
+
+  Acknowledging is deliberately NOT resolving. Ack says "I have this";
+  resolve says "the clinical event is closed". Collapsing them would force
+  a doctor to either lie about the clinical state or leave the escalation
+  clock running while they work the case.
+
+  Idempotent: re-acknowledging keeps the FIRST timestamp, because
+  time-to-acknowledgement (§18.12) must measure the first response, not the
+  most recent tap.
+
+  Tenancy: a doctor may acknowledge a row addressed to them OR one escalated
+  to them — the second clause is what makes §18.9's hand-off usable, since
+  the escalated clinician is by definition not the original recipient.
+
+  | | |
+  |---|---|
+  | App | `doctor` |
+  | Role required | `doctor` |
+  | Auth | Bearer `{{doctorAccessToken}}` |
+  | Route group | `doctor_write` |
+  | Rollout | `disabled` - reviewed and mounted, but NOT cleared for client rollout. It answers if you call it -- confirm with the backend team before shipping a screen on it. |
+
+  **Retry (server_idempotent).** Repeating the call produces the same end state, so a retry is safe -- but it is a WRITE, so retry with backoff, not in a tight loop.
+
+  ## Responses
+  - `200` Successful Response
+  - `422` Validation Error
+
+  ## Variables
+  - `{{notificationId}}` - filled in by `GET /api/patient/notifications`
+
+}

@@ -1,0 +1,1248 @@
+{
+ "id": "2a3e109ac65d4159afb7b3d00ca78049",
+ "case": "[NAME REMOVED]. 72 yoshli ayol, 6 hafta oldin ishemik insult, chap tomonlama gemiparez. Chap qo'l va oyoqda kuch 3/5. Uy ichida to'rt oyoqli hassa bilan nazorat ostida 20 metr yuradi, bir hafta oldin uyda bir marta yiqilgan. Bo'lmachalar fibrillyatsiyasi, varfarin qabul qiladi (INR 2.4). Bisoprolol 5 mg, insulin glargin 18 birlik kechqurun. Qon bosimi 150/90, tinch holatda puls 64. Maqsad: uy ichida mustaqil va xavfsiz yurish, o'zi kiyinish. Shifokor: nazoratsiz zinadan yurmasin, yiqilishdan ehtiyot bo'lish. Reja 4 haftaga.",
+ "plan": {
+  "phases": [
+   {
+    "goal": "Xona ichida to‘rt tayanchli hassa bilan xavfsiz yurishni, muvozanatni, chap qo‘l va oyoq faoliyatini hamda ko‘chib o‘tirishni yaxshilash.",
+    "name": "To‘rt haftalik mashg‘ulot",
+    "to_day": 28,
+    "from_day": 1,
+    "exercises": [
+     {
+      "note": "Dastlabki yurish bo‘laklari bemor hozir yura oladigan 20 metrdan oshmasin; 20 daqiqalik mashg‘ulot davomida zaruricha o‘tirib dam olsin. To‘rt tayanchli hassa ishlatilsin. Fizioterapevt mustaqil mashq qilishga ruxsat bermaguncha o‘qitilgan oila a’zosi yoki fizioterapevt yonida bo‘lsin.",
+      "reps": null,
+      "sets": 1,
+      "side": "not_applicable",
+      "need_id": "n1",
+      "intensity": "Qulay sur’atda, tanaffuslar bilan",
+      "exercise_id": "NEURO_OVERGROUND_GAIT_001",
+      "hold_seconds": null,
+      "days_per_week": 5,
+      "duration_minutes": 20,
+      "sessions_per_day": 1
+     },
+     {
+      "note": "Vaznni ikki oyoq orasida asta ko‘chirsin; muvozanat taxtasi ishlatilmasin. Fizioterapevt mustaqil mashq qilishga ruxsat bermaguncha o‘qitilgan oila a’zosi yoki fizioterapevt yonida bo‘lsin.",
+      "reps": 10,
+      "sets": 3,
+      "side": "both",
+      "need_id": "n2",
+      "intensity": "Tayanchni ushlab, nazorat bilan",
+      "exercise_id": "PROPRIOCEPTION_WEIGHT_SHIFT_001",
+      "hold_seconds": 5,
+      "days_per_week": 5,
+      "duration_minutes": null,
+      "sessions_per_day": 1
+     },
+     {
+      "note": "Mustahkam stuldan turib-o‘tirishda chap oyoq ham harakatda qatnashsin. Fizioterapevt mustaqil mashq qilishga ruxsat bermaguncha o‘qitilgan oila a’zosi yoki fizioterapevt yonida bo‘lsin.",
+      "reps": 10,
+      "sets": 2,
+      "side": "both",
+      "need_id": "n3",
+      "intensity": "Sekin, zarur bo‘lsa qo‘l tayanchi bilan",
+      "exercise_id": "NEURO_BRAIN_LL_STS_001",
+      "hold_seconds": null,
+      "days_per_week": 5,
+      "duration_minutes": null,
+      "sessions_per_day": 1
+     },
+     {
+      "note": "Har bir takrorda kiyimni chap qo‘l bilan ushlash yoki yengini tortish kabi kiyinishga oid bitta harakatni mashq qilsin.",
+      "reps": 10,
+      "sets": 2,
+      "side": "left",
+      "need_id": "n4",
+      "intensity": "O‘tirgan holda, boshqariladigan harakat bilan",
+      "exercise_id": "STROKE_TASK_REP_001",
+      "hold_seconds": null,
+      "days_per_week": 5,
+      "duration_minutes": null,
+      "sessions_per_day": 1
+     },
+     {
+      "note": "Har bir takror — karavotdan stulga bitta ko‘chib o‘tirish. Stul sirpanmaydigan qilib joylashtirilsin. Fizioterapevt mustaqil mashq qilishga ruxsat bermaguncha o‘qitilgan oila a’zosi yoki fizioterapevt yonida bo‘lsin.",
+      "reps": 5,
+      "sets": 2,
+      "side": "not_applicable",
+      "need_id": "n5",
+      "intensity": "Sekin, zarur yordam bilan",
+      "exercise_id": "NEURO_BRAIN_TRANS_BED_CHAIR_001",
+      "hold_seconds": null,
+      "days_per_week": 5,
+      "duration_minutes": null,
+      "sessions_per_day": 1
+     }
+    ],
+    "progression": {
+     "text": "Fizioterapevt nazoratida to‘rt tayanchli hassa bilan 20 metrni muvozanatni yo‘qotmasdan yura olgach, fizioterapevt yurish bo‘lagi masofasini qayta belgilasin. Mustaqil yurishni boshlashga fizioterapevt ruxsat berishi kerak.",
+     "unsourced": true,
+     "source_ids": []
+    }
+   }
+  ],
+  "statements": [
+   {
+    "kind": "precaution",
+    "text": "Zinadan nazoratsiz foydalanmang.",
+    "channel": "PATIENT_FACT",
+    "source_ids": [
+     "R1"
+    ]
+   },
+   {
+    "kind": "precaution",
+    "text": "Yiqilishning oldini olish choralariga rioya qiling.",
+    "channel": "PATIENT_FACT",
+    "source_ids": [
+     "R2"
+    ]
+   },
+   {
+    "kind": "medication_consideration",
+    "text": "Varfarin qon ketish xavfini oshiradi; yiqilish ehtimoli yuqori mashqlardan saqlaning.",
+    "channel": "GENERAL_EVIDENCE",
+    "source_ids": [
+     "E3"
+    ]
+   },
+   {
+    "kind": "medication_consideration",
+    "text": "Beta-blokator gipoglikemiyada puls tezlashishini yashirishi mumkin; mashq paytida faqat pulsga suyanmang.",
+    "channel": "GENERAL_EVIDENCE",
+    "source_ids": [
+     "E1"
+    ]
+   }
+  ],
+  "uncovered_needs": [],
+  "doctor_questions": [
+   "Mashg‘ulotlarda yonida bo‘ladigan o‘qitilgan oila a’zosi bormi?",
+   "Bemorning yaqinda qondagi qandi pasayganmi va mashq vaqtida qandni tekshirish bo‘yicha ko‘rsatma bormi?",
+   "O‘rnidan turganda bosh aylanishi yoki yelka og‘rig‘i kuzatiladimi?"
+  ]
+ },
+ "fixes": {
+  "side_fixed": [],
+  "removed_duplicates": [],
+  "frequency_from_registry": []
+ },
+ "steps": [
+  {
+   "name": "0. PREPARE (kod: maxfiylik)",
+   "note": "1 identifikator olib tashlandi",
+   "model": "-",
+   "effort": "-",
+   "status": "done",
+   "seconds": 0.0,
+   "cost_usd": 0,
+   "input_tokens": 0,
+   "cached_tokens": 0,
+   "output_tokens": 0,
+   "reasoning_tokens": 0
+  },
+  {
+   "name": "1. ASSESS (LLM, call 1/3)",
+   "model": "gpt-6-sol",
+   "effort": "low",
+   "status": "done",
+   "seconds": 11.5,
+   "cost_usd": 0.06439,
+   "input_tokens": 6534,
+   "cached_tokens": 0,
+   "output_tokens": 1586,
+   "reasoning_tokens": 41
+  },
+  {
+   "name": "2. RETRIEVE (kod: registr + PubMed/openFDA)",
+   "note": "25 registr nomzodi / 5 ehtiyoj; 3 dalil parchasi (9 tegishli domen)",
+   "model": "-",
+   "effort": "-",
+   "status": "done",
+   "seconds": 6.55,
+   "cost_usd": 0,
+   "input_tokens": 0,
+   "cached_tokens": 0,
+   "output_tokens": 0,
+   "reasoning_tokens": 0
+  },
+  {
+   "name": "3. AUTHOR (LLM, call 2/3, maqsad tilida)",
+   "model": "gpt-6-sol",
+   "effort": "medium",
+   "status": "done",
+   "seconds": 18.8,
+   "cost_usd": 0.07148,
+   "input_tokens": 5328,
+   "cached_tokens": 0,
+   "output_tokens": 2242,
+   "reasoning_tokens": 793
+  },
+  {
+   "name": "4. CHECK (kod)",
+   "note": "0 xato, 0 takror, 0 chastota bazadan",
+   "model": "-",
+   "effort": "-",
+   "status": "done",
+   "seconds": 0.0,
+   "cost_usd": 0,
+   "input_tokens": 0,
+   "cached_tokens": 0,
+   "output_tokens": 0,
+   "reasoning_tokens": 0
+  },
+  {
+   "name": "5. VERIFY (LLM, call 3/3)",
+   "model": "gpt-6-sol",
+   "effort": "low",
+   "status": "done",
+   "seconds": 7.3,
+   "cost_usd": 0.02598,
+   "input_tokens": 2436,
+   "cached_tokens": 0,
+   "output_tokens": 690,
+   "reasoning_tokens": 105
+  },
+  {
+   "name": "5b. REPAIR (call 3 ichida)",
+   "model": "gpt-6-sol",
+   "effort": "low",
+   "status": "done",
+   "seconds": 7.3,
+   "cost_usd": 0.05837,
+   "input_tokens": 6753,
+   "cached_tokens": 0,
+   "output_tokens": 1230,
+   "reasoning_tokens": 58
+  },
+  {
+   "name": "5c. RECHECK (call 3 ichida)",
+   "model": "gpt-6-sol",
+   "effort": "low",
+   "status": "done",
+   "seconds": 5.9,
+   "cost_usd": 0.01115,
+   "input_tokens": 1002,
+   "cached_tokens": 0,
+   "output_tokens": 307,
+   "reasoning_tokens": 138
+  },
+  {
+   "name": "6. RENDER (kod: registr matni, tarjima chaqiruvisiz)",
+   "note": "maqsad tili uz-Latn; mashq nomi/ko'rsatmasi bazadan 4 tilda",
+   "model": "-",
+   "effort": "-",
+   "status": "done",
+   "seconds": 0.0,
+   "cost_usd": 0,
+   "input_tokens": 0,
+   "cached_tokens": 0,
+   "output_tokens": 0,
+   "reasoning_tokens": 0
+  }
+ ],
+ "assess": {
+  "facts": [
+   {
+    "id": "F1",
+    "kind": "history",
+    "status": "present",
+    "text_en": "72-year-old woman.",
+    "source_quote": "72 yoshli ayol"
+   },
+   {
+    "id": "F2",
+    "kind": "diagnosis",
+    "status": "present",
+    "text_en": "Ischemic stroke six weeks ago with left hemiparesis.",
+    "source_quote": "6 hafta oldin ishemik insult, chap tomonlama gemiparez"
+   },
+   {
+    "id": "F3",
+    "kind": "measurement",
+    "status": "present",
+    "text_en": "Left arm and leg strength is 3/5.",
+    "source_quote": "Chap qo'l va oyoqda kuch 3/5"
+   },
+   {
+    "id": "F4",
+    "kind": "function",
+    "status": "present",
+    "text_en": "Walks 20 meters indoors with a quad cane under supervision.",
+    "source_quote": "Uy ichida to'rt oyoqli hassa bilan nazorat ostida 20 metr yuradi"
+   },
+   {
+    "id": "F5",
+    "kind": "history",
+    "status": "present",
+    "text_en": "Fell once at home last week.",
+    "source_quote": "bir hafta oldin uyda bir marta yiqilgan"
+   },
+   {
+    "id": "F6",
+    "kind": "diagnosis",
+    "status": "present",
+    "text_en": "Atrial fibrillation.",
+    "source_quote": "Bo'lmachalar fibrillyatsiyasi"
+   },
+   {
+    "id": "F7",
+    "kind": "medication",
+    "status": "present",
+    "text_en": "Takes warfarin; INR is 2.4.",
+    "source_quote": "varfarin qabul qiladi (INR 2.4)"
+   },
+   {
+    "id": "F8",
+    "kind": "medication",
+    "status": "present",
+    "text_en": "Takes bisoprolol 5 mg and insulin glargine 18 units in the evening.",
+    "source_quote": "Bisoprolol 5 mg, insulin glargin 18 birlik kechqurun"
+   },
+   {
+    "id": "F9",
+    "kind": "measurement",
+    "status": "present",
+    "text_en": "Blood pressure is 150/90; resting pulse is 64.",
+    "source_quote": "Qon bosimi 150/90, tinch holatda puls 64"
+   },
+   {
+    "id": "F10",
+    "kind": "goal",
+    "status": "present",
+    "text_en": "Goals are safe, independent indoor walking and dressing herself.",
+    "source_quote": "Maqsad: uy ichida mustaqil va xavfsiz yurish, o'zi kiyinish"
+   },
+   {
+    "id": "F11",
+    "kind": "other",
+    "status": "present",
+    "text_en": "Four-week plan.",
+    "source_quote": "Reja 4 haftaga"
+   }
+  ],
+  "red_flags": [],
+  "summary_en": "A 72-year-old woman is six weeks post-ischemic stroke with left hemiparesis and 3/5 strength in the left arm and leg. She walks 20 meters indoors with a quad cane under supervision and fell at home once last week. She has atrial fibrillation, takes warfarin, bisoprolol, and insulin glargine, and wants to walk safely and independently indoors and dress herself. The plan is for four weeks.",
+  "medications": [
+   {
+    "source_quote": "varfarin",
+    "name_generic_en": "warfarin"
+   },
+   {
+    "source_quote": "Bisoprolol",
+    "name_generic_en": "bisoprolol"
+   },
+   {
+    "source_quote": "insulin glargin",
+    "name_generic_en": "insulin glargine"
+   }
+  ],
+  "acute_status": "stable",
+  "restrictions": [
+   {
+    "id": "R1",
+    "text_en": "Do not use stairs without supervision.",
+    "source_quote": "nazoratsiz zinadan yurmasin"
+   },
+   {
+    "id": "R2",
+    "text_en": "Take precautions against falls.",
+    "source_quote": "yiqilishdan ehtiyot bo'lish"
+   }
+  ],
+  "input_language": "uz-Latn",
+  "safety_domains": [
+   {
+    "drugs": [],
+    "domain": "contraindications",
+    "relevant": true,
+    "question_en": "What exercise contraindications or precautions apply six weeks after ischemic stroke?"
+   },
+   {
+    "drugs": [],
+    "domain": "red_flags",
+    "relevant": true,
+    "question_en": "What new symptoms during post-stroke rehabilitation require urgent assessment?"
+   },
+   {
+    "drugs": [],
+    "domain": "drug_interactions",
+    "relevant": false,
+    "question_en": null
+   },
+   {
+    "drugs": [
+     "warfarin",
+     "bisoprolol",
+     "insulin glargine"
+    ],
+    "domain": "medication_precautions",
+    "relevant": true,
+    "question_en": "What exercise precautions apply to patients taking warfarin, bisoprolol, and insulin glargine?"
+   },
+   {
+    "drugs": [],
+    "domain": "adverse_events",
+    "relevant": true,
+    "question_en": "What adverse events should be monitored during supervised post-stroke exercise?"
+   },
+   {
+    "drugs": [],
+    "domain": "comorbidity_precautions",
+    "relevant": true,
+    "question_en": "What rehabilitation precautions apply after ischemic stroke with atrial fibrillation and elevated blood pressure?"
+   },
+   {
+    "drugs": [
+     "warfarin"
+    ],
+    "domain": "fall_risk",
+    "relevant": true,
+    "question_en": "How should falls be prevented during gait training after stroke in a person with a recent fall who takes warfarin?"
+   },
+   {
+    "drugs": [
+     "bisoprolol"
+    ],
+    "domain": "cardiovascular_response",
+    "relevant": true,
+    "question_en": "How should blood pressure and exercise intensity be monitored after stroke in a patient taking bisoprolol?"
+   },
+   {
+    "drugs": [],
+    "domain": "progression_limits",
+    "relevant": true,
+    "question_en": "How should walking and balance exercise progress safely six weeks after ischemic stroke with hemiparesis?"
+   },
+   {
+    "drugs": [],
+    "domain": "return_to_activity",
+    "relevant": true,
+    "question_en": "What criteria support progression to independent indoor walking and dressing after stroke?"
+   },
+   {
+    "drugs": [],
+    "domain": "diet_supplements",
+    "relevant": false,
+    "question_en": null
+   }
+  ],
+  "condition_codes": [
+   "stroke",
+   "gait_instability",
+   "adl_deficit"
+  ],
+  "retrieval_needs": [
+   {
+    "id": "n1",
+    "goal_en": "Improve safe, supervised indoor walking with a quad cane.",
+    "search_query_en": "post-stroke gait training with quad cane",
+    "requested_by_doctor": false
+   },
+   {
+    "id": "n2",
+    "goal_en": "Improve balance and reduce falls during indoor mobility.",
+    "search_query_en": "supported post-stroke standing balance and weight shifting",
+    "requested_by_doctor": false
+   },
+   {
+    "id": "n3",
+    "goal_en": "Improve left leg strength for walking.",
+    "search_query_en": "post-stroke lower limb strengthening and sit-to-stand",
+    "requested_by_doctor": false
+   },
+   {
+    "id": "n4",
+    "goal_en": "Improve left arm function for dressing.",
+    "search_query_en": "post-stroke upper limb task-oriented reaching and dressing practice",
+    "requested_by_doctor": false
+   },
+   {
+    "id": "n5",
+    "goal_en": "Improve safe transfers needed for independent mobility.",
+    "search_query_en": "post-stroke supervised transfer and sit-to-stand practice",
+    "requested_by_doctor": false
+   }
+  ],
+  "comorbidity_codes": [
+   "atrial_fibrillation",
+   "history_of_falls"
+  ],
+  "phased_progression": {
+   "needed": false,
+   "reason_en": "A four-week post-stroke rehabilitation plan is requested, without a stated tissue-healing restriction requiring distinct phases."
+  },
+  "plan_duration_days": 28,
+  "missing_information": [
+   "Whether the fall involved a head strike or injury",
+   "Current assistance needed for dressing and transfers",
+   "Cognition, sensation, and visual status",
+   "Blood glucose monitoring and exercise-related hypoglycemia history"
+  ]
+ },
+ "checks": [
+  {
+   "text": "Barcha deterministik tekshiruvlar o'tdi",
+   "level": "ok"
+  }
+ ],
+ "repair": {
+  "flagged": [
+   "pr0"
+  ],
+  "recheck": {
+   "items": [
+    {
+     "ref": "pr0",
+     "reason": "Masofani oshirish mezoni uchun manba ko‘rsatilmagan. F4 va F5 nazorat ostida yurish hamda yiqilish xavfini tasdiqlaydi, lekin aynan shu mezonni asoslamaydi.",
+     "verdict": "UNSUPPORTED"
+    }
+   ],
+   "language_issues": [],
+   "missing_domains": [
+    "Yiqilishning oldini olish va zinadan faqat nazorat ostida foydalanish",
+    "Varfarin qabul qilayotganda yiqilish yoki qon ketish yuz bersa ko‘riladigan choralar",
+    "Insulin va bisoprolol fonida mashq paytida gipoglikemiyani kuzatish",
+    "Kiyinish maqsadiga qaratilgan mashqlar"
+   ]
+  }
+ },
+ "status": "done",
+ "verify": {
+  "items": [
+   {
+    "ref": "ex0_0",
+    "reason": "Insultdan keyingi yurish mashqi reyestrga mos; 20 daqiqalik mashg‘ulot tanaffuslar bilan, bemorning hozirgi 20 metr chegarasi va nazorat hisobga olingan.",
+    "verdict": "SUPPORTED"
+   },
+   {
+    "ref": "ex0_1",
+    "reason": "Insult uchun mos; tayanch va nazorat yiqilish xavfini hisobga oladi.",
+    "verdict": "SUPPORTED"
+   },
+   {
+    "ref": "ex0_2",
+    "reason": "Insult uchun mos; doza reyestrga mos va turib-o‘tirish nazorat ostida bajariladi.",
+    "verdict": "SUPPORTED"
+   },
+   {
+    "ref": "ex0_3",
+    "reason": "Chap qo‘lning ixtiyoriy harakati saqlangan; mashq kiyinish maqsadiga mos.",
+    "verdict": "SUPPORTED"
+   },
+   {
+    "ref": "ex0_4",
+    "reason": "Insult uchun mos; doza reyestrga mos, stul va yordam haqidagi ko‘rsatmalar yiqilish xavfini hisobga oladi.",
+    "verdict": "SUPPORTED"
+   },
+   {
+    "ref": "pr0",
+    "reason": "Masofani oshirish mezoni uchun manba ko‘rsatilmagan. F4 va F5 nazorat ostida yurish hamda yiqilish xavfini tasdiqlaydi, lekin aynan shu mezonni asoslamaydi.",
+    "verdict": "UNSUPPORTED"
+   },
+   {
+    "ref": "st0",
+    "reason": "R1 dagi zinadan nazoratsiz foydalanmaslik cheklovini to‘g‘ri ifodalaydi.",
+    "verdict": "SUPPORTED"
+   },
+   {
+    "ref": "st1",
+    "reason": "R2 dagi yiqilishdan ehtiyot bo‘lish talabiga mos.",
+    "verdict": "SUPPORTED"
+   },
+   {
+    "ref": "st2",
+    "reason": "E3 varfarin bilan jiddiy qon ketish xavfini tasdiqlaydi; yiqilish xavfi yuqori mashqlardan saqlanish bemorga mos ehtiyot chorasi.",
+    "verdict": "SUPPORTED"
+   },
+   {
+    "ref": "st3",
+    "reason": "E1 beta-blokator gipoglikemiyadagi taxikardiyani yashirishi mumkinligini tasdiqlaydi.",
+    "verdict": "SUPPORTED"
+   }
+  ],
+  "language_issues": [],
+  "missing_domains": [
+   "Insulin qabul qilishi sababli mashq atrofida qondagi glyukozani tekshirish va gipoglikemiya yuz berganda nima qilish bo‘yicha ko‘rsatma yetishmaydi; bisoprolol puls tezlashishini yashirishi mumkin.",
+   "Varfarin qabul qilayotgan bemor yiqilib boshini ursa, qon ketish belgilari bo‘lsa yoki yangi nevrologik alomatlar paydo bo‘lsa, shoshilinch tibbiy baholash kerakligi aytilmagan."
+  ]
+ },
+ "extract": {
+  "facts": [
+   {
+    "id": "F1",
+    "kind": "history",
+    "status": "present",
+    "text_en": "72-year-old woman.",
+    "source_quote": "72 yoshli ayol"
+   },
+   {
+    "id": "F2",
+    "kind": "diagnosis",
+    "status": "present",
+    "text_en": "Ischemic stroke six weeks ago with left hemiparesis.",
+    "source_quote": "6 hafta oldin ishemik insult, chap tomonlama gemiparez"
+   },
+   {
+    "id": "F3",
+    "kind": "measurement",
+    "status": "present",
+    "text_en": "Left arm and leg strength is 3/5.",
+    "source_quote": "Chap qo'l va oyoqda kuch 3/5"
+   },
+   {
+    "id": "F4",
+    "kind": "function",
+    "status": "present",
+    "text_en": "Walks 20 meters indoors with a quad cane under supervision.",
+    "source_quote": "Uy ichida to'rt oyoqli hassa bilan nazorat ostida 20 metr yuradi"
+   },
+   {
+    "id": "F5",
+    "kind": "history",
+    "status": "present",
+    "text_en": "Fell once at home last week.",
+    "source_quote": "bir hafta oldin uyda bir marta yiqilgan"
+   },
+   {
+    "id": "F6",
+    "kind": "diagnosis",
+    "status": "present",
+    "text_en": "Atrial fibrillation.",
+    "source_quote": "Bo'lmachalar fibrillyatsiyasi"
+   },
+   {
+    "id": "F7",
+    "kind": "medication",
+    "status": "present",
+    "text_en": "Takes warfarin; INR is 2.4.",
+    "source_quote": "varfarin qabul qiladi (INR 2.4)"
+   },
+   {
+    "id": "F8",
+    "kind": "medication",
+    "status": "present",
+    "text_en": "Takes bisoprolol 5 mg and insulin glargine 18 units in the evening.",
+    "source_quote": "Bisoprolol 5 mg, insulin glargin 18 birlik kechqurun"
+   },
+   {
+    "id": "F9",
+    "kind": "measurement",
+    "status": "present",
+    "text_en": "Blood pressure is 150/90; resting pulse is 64.",
+    "source_quote": "Qon bosimi 150/90, tinch holatda puls 64"
+   },
+   {
+    "id": "F10",
+    "kind": "goal",
+    "status": "present",
+    "text_en": "Goals are safe, independent indoor walking and dressing herself.",
+    "source_quote": "Maqsad: uy ichida mustaqil va xavfsiz yurish, o'zi kiyinish"
+   },
+   {
+    "id": "F11",
+    "kind": "other",
+    "status": "present",
+    "text_en": "Four-week plan.",
+    "source_quote": "Reja 4 haftaga"
+   }
+  ],
+  "red_flags": [],
+  "summary_en": "A 72-year-old woman is six weeks post-ischemic stroke with left hemiparesis and 3/5 strength in the left arm and leg. She walks 20 meters indoors with a quad cane under supervision and fell at home once last week. She has atrial fibrillation, takes warfarin, bisoprolol, and insulin glargine, and wants to walk safely and independently indoors and dress herself. The plan is for four weeks.",
+  "medications": [
+   {
+    "source_quote": "varfarin",
+    "name_generic_en": "warfarin"
+   },
+   {
+    "source_quote": "Bisoprolol",
+    "name_generic_en": "bisoprolol"
+   },
+   {
+    "source_quote": "insulin glargin",
+    "name_generic_en": "insulin glargine"
+   }
+  ],
+  "acute_status": "stable",
+  "restrictions": [
+   {
+    "id": "R1",
+    "text_en": "Do not use stairs without supervision.",
+    "source_quote": "nazoratsiz zinadan yurmasin"
+   },
+   {
+    "id": "R2",
+    "text_en": "Take precautions against falls.",
+    "source_quote": "yiqilishdan ehtiyot bo'lish"
+   }
+  ],
+  "input_language": "uz-Latn",
+  "safety_domains": [
+   {
+    "drugs": [],
+    "domain": "contraindications",
+    "relevant": true,
+    "question_en": "What exercise contraindications or precautions apply six weeks after ischemic stroke?"
+   },
+   {
+    "drugs": [],
+    "domain": "red_flags",
+    "relevant": true,
+    "question_en": "What new symptoms during post-stroke rehabilitation require urgent assessment?"
+   },
+   {
+    "drugs": [],
+    "domain": "drug_interactions",
+    "relevant": false,
+    "question_en": null
+   },
+   {
+    "drugs": [
+     "warfarin",
+     "bisoprolol",
+     "insulin glargine"
+    ],
+    "domain": "medication_precautions",
+    "relevant": true,
+    "question_en": "What exercise precautions apply to patients taking warfarin, bisoprolol, and insulin glargine?"
+   },
+   {
+    "drugs": [],
+    "domain": "adverse_events",
+    "relevant": true,
+    "question_en": "What adverse events should be monitored during supervised post-stroke exercise?"
+   },
+   {
+    "drugs": [],
+    "domain": "comorbidity_precautions",
+    "relevant": true,
+    "question_en": "What rehabilitation precautions apply after ischemic stroke with atrial fibrillation and elevated blood pressure?"
+   },
+   {
+    "drugs": [
+     "warfarin"
+    ],
+    "domain": "fall_risk",
+    "relevant": true,
+    "question_en": "How should falls be prevented during gait training after stroke in a person with a recent fall who takes warfarin?"
+   },
+   {
+    "drugs": [
+     "bisoprolol"
+    ],
+    "domain": "cardiovascular_response",
+    "relevant": true,
+    "question_en": "How should blood pressure and exercise intensity be monitored after stroke in a patient taking bisoprolol?"
+   },
+   {
+    "drugs": [],
+    "domain": "progression_limits",
+    "relevant": true,
+    "question_en": "How should walking and balance exercise progress safely six weeks after ischemic stroke with hemiparesis?"
+   },
+   {
+    "drugs": [],
+    "domain": "return_to_activity",
+    "relevant": true,
+    "question_en": "What criteria support progression to independent indoor walking and dressing after stroke?"
+   },
+   {
+    "drugs": [],
+    "domain": "diet_supplements",
+    "relevant": false,
+    "question_en": null
+   }
+  ],
+  "condition_codes": [
+   "stroke",
+   "gait_instability",
+   "adl_deficit"
+  ],
+  "retrieval_needs": [
+   {
+    "id": "n1",
+    "goal_en": "Improve safe, supervised indoor walking with a quad cane.",
+    "search_query_en": "post-stroke gait training with quad cane",
+    "requested_by_doctor": false
+   },
+   {
+    "id": "n2",
+    "goal_en": "Improve balance and reduce falls during indoor mobility.",
+    "search_query_en": "supported post-stroke standing balance and weight shifting",
+    "requested_by_doctor": false
+   },
+   {
+    "id": "n3",
+    "goal_en": "Improve left leg strength for walking.",
+    "search_query_en": "post-stroke lower limb strengthening and sit-to-stand",
+    "requested_by_doctor": false
+   },
+   {
+    "id": "n4",
+    "goal_en": "Improve left arm function for dressing.",
+    "search_query_en": "post-stroke upper limb task-oriented reaching and dressing practice",
+    "requested_by_doctor": false
+   },
+   {
+    "id": "n5",
+    "goal_en": "Improve safe transfers needed for independent mobility.",
+    "search_query_en": "post-stroke supervised transfer and sit-to-stand practice",
+    "requested_by_doctor": false
+   }
+  ],
+  "comorbidity_codes": [
+   "atrial_fibrillation",
+   "history_of_falls"
+  ],
+  "phased_progression": {
+   "needed": false,
+   "reason_en": "A four-week post-stroke rehabilitation plan is requested, without a stated tissue-healing restriction requiring distinct phases."
+  },
+  "plan_duration_days": 28,
+  "missing_information": [
+   "Whether the fall involved a head strike or injury",
+   "Current assistance needed for dressing and transfers",
+   "Cognition, sensation, and visual status",
+   "Blood glucose monitoring and exercise-related hypoglycemia history"
+  ]
+ },
+ "release": {
+  "state": "DOCTOR_REVIEW",
+  "reasons": []
+ },
+ "evidence": [
+  {
+   "id": "E1",
+   "text": "Caution should be exercised in such individuals. Diabetes and Hypoglycemia Beta-blockers may mask some of the manifestations of hypoglycemia, particularly tachycardia.",
+   "year": "",
+   "title": "",
+   "domain": "medication_precautions",
+   "source": "FDA label: bisoprolol"
+  },
+  {
+   "id": "E2",
+   "text": "( 5.1 ) Hyperglycemia or hypoglycemia with changes in insulin regimen: Make changes to a patient's insulin regimen (e.g., insulin strength, manufacturer, type, injection site or method of administration) under close medical supervision with increased frequency of blood glucose monitoring. ( 5.2 ) Hypoglycemia: May be life-threatening.",
+   "year": "",
+   "title": "",
+   "domain": "medication_precautions",
+   "source": "FDA label: insulin glargine"
+  },
+  {
+   "id": "E3",
+   "text": "( 5.7 ) 5.1 Hemorrhage Warfarin sodium can cause major or fatal bleeding. Bleeding is more likely to occur within the first month.",
+   "year": "",
+   "title": "",
+   "domain": "medication_precautions",
+   "source": "FDA label: warfarin"
+  }
+ ],
+ "localized": {
+  "en": {
+   "labels": {
+    "both": "both sides",
+    "days": "days",
+    "dose": [
+     "sets",
+     "repetitions",
+     "min",
+     "s hold",
+     "times a day",
+     "days a week"
+    ],
+    "goal": "Goal",
+    "left": "left",
+    "notes": "Important",
+    "phase": "Phase",
+    "right": "right",
+    "sources": "Sources",
+    "progress": "Move on when",
+    "withheld": "Withheld (not verified)",
+    "questions": "Questions for the doctor",
+    "uncovered": "Not covered — doctor to decide"
+   },
+   "phases": [
+    {
+     "goal": "",
+     "title": "Phase 1 (1–28 days)",
+     "exercises": [
+      {
+       "dose": "20 min; 1 times a day; 5 days a week",
+       "name": "Overground Gait Training",
+       "note": "",
+       "side": "",
+       "exercise_id": "NEURO_OVERGROUND_GAIT_001",
+       "instructions": "Walk over the agreed clear route using your prescribed aid and the therapist's or trained helper's guarding. Follow the verbal or touch cues for the step pattern and focus on controlled movement rather than distance alone. Reduce assistance only when your therapist confirms it is safe. Do not perform this while weight bearing is prohibited."
+      },
+      {
+       "dose": "3 sets × 10 repetitions; 5 s hold; 1 times a day; 5 days a week",
+       "name": "Weight Shift Training",
+       "note": "",
+       "side": "both sides",
+       "exercise_id": "PROPRIOCEPTION_WEIGHT_SHIFT_001",
+       "instructions": "Near a stable support, shift weight slowly in the direction demonstrated and use the mirror or other visual feedback to notice the change. Return to the centre under control; eyes-closed practice is a supervised progression only. Do not perform this with severe balance impairment."
+      },
+      {
+       "dose": "2 sets × 10 repetitions; 1 times a day; 5 days a week",
+       "name": "Sit to stand",
+       "note": "",
+       "side": "both sides",
+       "exercise_id": "NEURO_BRAIN_LL_STS_001",
+       "instructions": "Sit near the front of a stable chair with feet firmly on the floor. Lean forward, push through the feet and armrests if needed, and stand up; pause to balance, then lower slowly to sit. Keep support nearby. Do not perform if unable to bear weight or with severe orthostatic hypotension."
+      },
+      {
+       "dose": "2 sets × 10 repetitions; 1 times a day; 5 days a week",
+       "name": "Repetitive Task Training - Upper Limb",
+       "note": "",
+       "side": "left",
+       "exercise_id": "STROKE_TASK_REP_001",
+       "instructions": "Practise the meaningful arm task selected with your therapist. For a cup-moving task, sit supported, reach with the affected hand, grasp an empty cup, move it to the chosen place and release, then repeat with controlled movement. Adjust the cup or distance only as directed and rest before fatigue degrades the movement. Do not perform with no voluntary movement or severe pain."
+      },
+      {
+       "dose": "2 sets × 5 repetitions; 1 times a day; 5 days a week",
+       "name": "Bed to chair transfer",
+       "note": "",
+       "side": "",
+       "exercise_id": "NEURO_BRAIN_TRANS_BED_CHAIR_001",
+       "instructions": "Use the transfer method assessed and taught for you, with a trained helper guarding. For a seated board transfer, place the wheelchair close beside the bed, lock brakes, turn off power if applicable and move the near armrest and footplates away. Secure the board across both surfaces beneath the thigh or buttock. Lean forwards and lift the hips across in small supported moves, then settle fully before removing the board. Avoid dragging the skin. Do not perform if unable to sit or medically unstable."
+      }
+     ],
+     "progress_when": ""
+    }
+   ],
+   "target": false,
+   "sources": [
+    "[1] FDA label: bisoprolol",
+    "[2] FDA label: warfarin"
+   ],
+   "questions": [],
+   "uncovered": [],
+   "statements": []
+  },
+  "ru": {
+   "labels": {
+    "both": "обе стороны",
+    "days": "дни",
+    "dose": [
+     "подхода",
+     "повторений",
+     "мин",
+     "с удержания",
+     "раз в день",
+     "дней в неделю"
+    ],
+    "goal": "Цель",
+    "left": "левая",
+    "notes": "Важно",
+    "phase": "Этап",
+    "right": "правая",
+    "sources": "Источники",
+    "progress": "Переход дальше, когда",
+    "withheld": "Удержано (не подтверждено)",
+    "questions": "Вопросы врачу",
+    "uncovered": "Не охвачено — решает врач"
+   },
+   "phases": [
+    {
+     "goal": "",
+     "title": "Этап 1 (1–28 дни)",
+     "exercises": [
+      {
+       "dose": "20 мин; 1 раз в день; 5 дней в неделю",
+       "name": "Тренировка ходьбы по ровной поверхности",
+       "note": "",
+       "side": "",
+       "exercise_id": "NEURO_OVERGROUND_GAIT_001",
+       "instructions": "Идите по согласованному свободному маршруту с назначенным средством опоры и страховкой терапевта или обученного помощника. Следуйте словесным или тактильным подсказкам для рисунка шага и обращайте внимание на контроль движений, а не только расстояние. Уменьшайте помощь только после подтверждения безопасности терапевтом. Не выполняйте, пока опора на конечность запрещена."
+      },
+      {
+       "dose": "3 подхода × 10 повторений; 5 с удержания; 1 раз в день; 5 дней в неделю",
+       "name": "Тренировка переноса веса",
+       "note": "",
+       "side": "обе стороны",
+       "exercise_id": "PROPRIOCEPTION_WEIGHT_SHIFT_001",
+       "instructions": "Рядом с устойчивой опорой медленно переносите вес в показанную сторону, замечая изменение в зеркале или по другой зрительной обратной связи. Контролируемо возвращайтесь в центр; закрытые глаза — усложнение только под наблюдением. Не выполняйте при тяжёлом нарушении равновесия."
+      },
+      {
+       "dose": "2 подхода × 10 повторений; 1 раз в день; 5 дней в неделю",
+       "name": "Переход сидя-стоя",
+       "note": "",
+       "side": "обе стороны",
+       "exercise_id": "NEURO_BRAIN_LL_STS_001",
+       "instructions": "Сядьте ближе к переднему краю устойчивого стула, твёрдо поставив стопы на пол. Наклонитесь вперёд, оттолкнитесь стопами и при необходимости подлокотниками, встаньте; восстановите равновесие и медленно сядьте. Опора должна быть рядом. Не выполняйте при невозможности опоры на ноги или выраженной ортостатической гипотензии."
+      },
+      {
+       "dose": "2 подхода × 10 повторений; 1 раз в день; 5 дней в неделю",
+       "name": "Повторяющаяся тренировка задач — верхняя конечность",
+       "note": "",
+       "side": "левая",
+       "exercise_id": "STROKE_TASK_REP_001",
+       "instructions": "Практикуйте значимую задачу для руки, выбранную с терапевтом. Для перемещения чашки сядьте с опорой, дотянитесь поражённой рукой, возьмите пустую чашку, перенесите в выбранное место и отпустите, затем повторяйте контролируемо. Меняйте чашку или расстояние только по указанию и отдыхайте, прежде чем усталость ухудшит движение. Не выполняйте при отсутствии произвольных движений или сильной боли."
+      },
+      {
+       "dose": "2 подхода × 5 повторений; 1 раз в день; 5 дней в неделю",
+       "name": "Перемещение с кровати на стул",
+       "note": "",
+       "side": "",
+       "exercise_id": "NEURO_BRAIN_TRANS_BED_CHAIR_001",
+       "instructions": "Используйте оценённый и обученный способ пересаживания со страховкой обученного помощника. Для сидячего перемещения по доске поставьте коляску близко сбоку от кровати, включите тормоза, при наличии отключите электропривод, отведите ближний подлокотник и подножки. Надёжно уложите доску на обе поверхности под бедро или ягодицу. Наклонитесь вперёд и небольшими приподниманиями с опорой перенесите таз, полностью устройтесь перед удалением доски. Не волочите кожу. Не выполняйте при невозможности сидеть или медицинской нестабильности."
+      }
+     ],
+     "progress_when": ""
+    }
+   ],
+   "target": false,
+   "sources": [
+    "[1] FDA label: bisoprolol",
+    "[2] FDA label: warfarin"
+   ],
+   "questions": [],
+   "uncovered": [],
+   "statements": []
+  },
+  "uz-Cyrl": {
+   "labels": {
+    "both": "икки томон",
+    "days": "кунлар",
+    "dose": [
+     "сет",
+     "такрор",
+     "дақиқа",
+     "сония ушлаб туриш",
+     "марта кунига",
+     "кун ҳафтасига"
+    ],
+    "goal": "Мақсад",
+    "left": "чап",
+    "notes": "Муҳим",
+    "phase": "Босқич",
+    "right": "ўнг",
+    "sources": "Манбалар",
+    "progress": "Кейинги босқичга ўтиш шарти",
+    "withheld": "Ушлаб қолинди (тасдиқланмади)",
+    "questions": "Шифокорга саволлар",
+    "uncovered": "Қамраб олинмаган — шифокор ҳал қилади"
+   },
+   "phases": [
+    {
+     "goal": "",
+     "title": "Босқич 1 (1–28 кунлар)",
+     "exercises": [
+      {
+       "dose": "20 дақиқа; 1 марта кунига; 5 кун ҳафтасига",
+       "name": "Ер устида юриш машқи",
+       "note": "",
+       "side": "",
+       "exercise_id": "NEURO_OVERGROUND_GAIT_001",
+       "instructions": "Белгиланган ёрдамчи восита ва терапевт ёки ўргатилган ёрдамчи ҳимояси билан келишилган, тўсиқсиз йўлдан юринг. Қадам шакли ҳақидаги оғзаки ёки тегиниш ишораларига амал қилинг ва фақат масофага эмас, назоратли ҳаракатга эътибор беринг. Терапевт хавфсизлигини тасдиқлагандагина ёрдамни камайтиринг. Аъзога таяниш тақиқланган пайтда бажарманг."
+      },
+      {
+       "dose": "3 сет × 10 такрор; 5 сония ушлаб туриш; 1 марта кунига; 5 кун ҳафтасига",
+       "name": "Тана вазнини кўчириш машқи",
+       "note": "",
+       "side": "икки томон",
+       "exercise_id": "PROPRIOCEPTION_WEIGHT_SHIFT_001",
+       "instructions": "Барқарор таянч ёнида вазнни кўрсатилган томонга секин кўчириб, ойна ёки бошқа кўриш маълумоти билан ўзгаришни пайқанг. Марказга назорат билан қайтинг; кўзни юмиш фақат назоратли мураккаблаштиришдир. Оғир мувозанат бузилишида бажарманг."
+      },
+      {
+       "dose": "2 сет × 10 такрор; 1 марта кунига; 5 кун ҳафтасига",
+       "name": "Ўтирган ҳолатдан туриш",
+       "note": "",
+       "side": "икки томон",
+       "exercise_id": "NEURO_BRAIN_LL_STS_001",
+       "instructions": "Барқарор стулнинг олд қисмига яқин ўтириб панжаларни полга мустаҳкам қўйинг. Олдинга эгилиб, панжалар ва керак бўлса стул тирсак таянчларидан итарилиб туринг; мувозанатни топиб, секин ўтиринг. Таянч яқин бўлсин. Оёққа юк бера олмасангиз ёки оғир ортостатик гипотензия бўлса бажарманг."
+      },
+      {
+       "dose": "2 сет × 10 такрор; 1 марта кунига; 5 кун ҳафтасига",
+       "name": "Такрорий вазифа машқи - қўл",
+       "note": "",
+       "side": "чап",
+       "exercise_id": "STROKE_TASK_REP_001",
+       "instructions": "Терапевт билан танланган мазмунли қўл ишини машқ қилинг. Пиёла кўчиришда таянч билан ўтириб, зарарланган қўлни узатинг, бўш пиёлани ушлаб танланган жойга олиб боринг ва қўйиб юборинг, кейин назорат билан такрорланг. Пиёла ёки масофани фақат кўрсатмага кўра ўзгартиринг, чарчоқ ҳаракатни бузишидан олдин дам олинг. Ихтиёрий ҳаракат бўлмаса ёки кучли оғриқда бажарманг."
+      },
+      {
+       "dose": "2 сет × 5 такрор; 1 марта кунига; 5 кун ҳафтасига",
+       "name": "Каравотдан стулга ўтиш",
+       "note": "",
+       "side": "",
+       "exercise_id": "NEURO_BRAIN_TRANS_BED_CHAIR_001",
+       "instructions": "Сизга баҳоланиб ўргатилган кўчиш усулини ўргатилган ёрдамчи ҳимоясида бажаринг. Ўтириб тахта билан кўчишда аравачани каравот ёнига яқин қўйинг, тормозни ёқинг, электрли бўлса қувватини ўчиринг, яқин қўл ва оёқ таянчларини четга олинг. Тахтани сон ёки думба остидан иккала сиртга мустаҳкам таянг. Олдинга эгилиб, таянчли кичик кўтарилишларда думбани ўтказинг, тахтани олишдан олдин тўлиқ жойлашинг. Терини судраманг. Ўтира олмасангиз ёки тиббий ҳолат беқарор бўлса бажарманг."
+      }
+     ],
+     "progress_when": ""
+    }
+   ],
+   "target": false,
+   "sources": [
+    "[1] FDA label: bisoprolol",
+    "[2] FDA label: warfarin"
+   ],
+   "questions": [],
+   "uncovered": [],
+   "statements": []
+  },
+  "uz-Latn": {
+   "labels": {
+    "both": "ikki tomon",
+    "days": "kunlar",
+    "dose": [
+     "set",
+     "takror",
+     "daqiqa",
+     "soniya ushlab turish",
+     "marta kuniga",
+     "kun haftasiga"
+    ],
+    "goal": "Maqsad",
+    "left": "chap",
+    "notes": "Muhim",
+    "phase": "Bosqich",
+    "right": "o‘ng",
+    "sources": "Manbalar",
+    "progress": "Keyingi bosqichga o‘tish sharti",
+    "withheld": "Ushlab qolindi (tasdiqlanmadi)",
+    "questions": "Shifokorga savollar",
+    "uncovered": "Qamrab olinmagan — shifokor hal qiladi"
+   },
+   "phases": [
+    {
+     "goal": "Xona ichida to‘rt tayanchli hassa bilan xavfsiz yurishni, muvozanatni, chap qo‘l va oyoq faoliyatini hamda ko‘chib o‘tirishni yaxshilash.",
+     "title": "To‘rt haftalik mashg‘ulot (1–28 kunlar)",
+     "exercises": [
+      {
+       "dose": "20 daqiqa; 1 marta kuniga; 5 kun haftasiga; Qulay sur’atda, tanaffuslar bilan",
+       "name": "Yer ustida yurish mashqi",
+       "note": "Dastlabki yurish bo‘laklari bemor hozir yura oladigan 20 metrdan oshmasin; 20 daqiqalik mashg‘ulot davomida zaruricha o‘tirib dam olsin. To‘rt tayanchli hassa ishlatilsin. Fizioterapevt mustaqil mashq qilishga ruxsat bermaguncha o‘qitilgan oila a’zosi yoki fizioterapevt yonida bo‘lsin.",
+       "side": "",
+       "exercise_id": "NEURO_OVERGROUND_GAIT_001",
+       "instructions": "Belgilangan yordamchi vosita va terapevt yoki oʻrgatilgan yordamchi himoyasi bilan kelishilgan, toʻsiqsiz yoʻldan yuring. Qadam shakli haqidagi ogʻzaki yoki teginish ishoralariga amal qiling va faqat masofaga emas, nazoratli harakatga eʼtibor bering. Terapevt xavfsizligini tasdiqlagandagina yordamni kamaytiring. Aʼzoga tayanish taqiqlangan paytda bajarmang."
+      },
+      {
+       "dose": "3 set × 10 takror; 5 soniya ushlab turish; 1 marta kuniga; 5 kun haftasiga; Tayanchni ushlab, nazorat bilan",
+       "name": "Tana vaznini koʻchirish mashqi",
+       "note": "Vaznni ikki oyoq orasida asta ko‘chirsin; muvozanat taxtasi ishlatilmasin. Fizioterapevt mustaqil mashq qilishga ruxsat bermaguncha o‘qitilgan oila a’zosi yoki fizioterapevt yonida bo‘lsin.",
+       "side": "ikki tomon",
+       "exercise_id": "PROPRIOCEPTION_WEIGHT_SHIFT_001",
+       "instructions": "Barqaror tayanch yonida vaznni koʻrsatilgan tomonga sekin koʻchirib, oyna yoki boshqa koʻrish maʼlumoti bilan oʻzgarishni payqang. Markazga nazorat bilan qayting; koʻzni yumish faqat nazoratli murakkablashtirishdir. Ogʻir muvozanat buzilishida bajarmang."
+      },
+      {
+       "dose": "2 set × 10 takror; 1 marta kuniga; 5 kun haftasiga; Sekin, zarur bo‘lsa qo‘l tayanchi bilan",
+       "name": "Oʻtirgan holatdan turish",
+       "note": "Mustahkam stuldan turib-o‘tirishda chap oyoq ham harakatda qatnashsin. Fizioterapevt mustaqil mashq qilishga ruxsat bermaguncha o‘qitilgan oila a’zosi yoki fizioterapevt yonida bo‘lsin.",
+       "side": "ikki tomon",
+       "exercise_id": "NEURO_BRAIN_LL_STS_001",
+       "instructions": "Barqaror stulning old qismiga yaqin oʻtirib panjalarni polga mustahkam qoʻying. Oldinga egilib, panjalar va kerak boʻlsa stul tirsak tayanchlaridan itarilib turing; muvozanatni topib, sekin oʻtiring. Tayanch yaqin boʻlsin. Oyoqqa yuk bera olmasangiz yoki ogʻir ortostatik gipotenziya boʻlsa bajarmang."
+      },
+      {
+       "dose": "2 set × 10 takror; 1 marta kuniga; 5 kun haftasiga; O‘tirgan holda, boshqariladigan harakat bilan",
+       "name": "Takroriy vazifa mashqi - qoʻl",
+       "note": "Har bir takrorda kiyimni chap qo‘l bilan ushlash yoki yengini tortish kabi kiyinishga oid bitta harakatni mashq qilsin.",
+       "side": "chap",
+       "exercise_id": "STROKE_TASK_REP_001",
+       "instructions": "Terapevt bilan tanlangan mazmunli qoʻl ishini mashq qiling. Piyola koʻchirishda tayanch bilan oʻtirib, zararlangan qoʻlni uzating, boʻsh piyolani ushlab tanlangan joyga olib boring va qoʻyib yuboring, keyin nazorat bilan takrorlang. Piyola yoki masofani faqat koʻrsatmaga koʻra oʻzgartiring, charchoq harakatni buzishidan oldin dam oling. Ixtiyoriy harakat boʻlmasa yoki kuchli ogʻriqda bajarmang."
+      },
+      {
+       "dose": "2 set × 5 takror; 1 marta kuniga; 5 kun haftasiga; Sekin, zarur yordam bilan",
+       "name": "Karavotdan stulga oʻtish",
+       "note": "Har bir takror — karavotdan stulga bitta ko‘chib o‘tirish. Stul sirpanmaydigan qilib joylashtirilsin. Fizioterapevt mustaqil mashq qilishga ruxsat bermaguncha o‘qitilgan oila a’zosi yoki fizioterapevt yonida bo‘lsin.",
+       "side": "",
+       "exercise_id": "NEURO_BRAIN_TRANS_BED_CHAIR_001",
+       "instructions": "Sizga baholanib oʻrgatilgan koʻchish usulini oʻrgatilgan yordamchi himoyasida bajaring. Oʻtirib taxta bilan koʻchishda aravachani karavot yoniga yaqin qoʻying, tormozni yoqing, elektrli boʻlsa quvvatini oʻchiring, yaqin qoʻl va oyoq tayanchlarini chetga oling. Taxtani son yoki dumba ostidan ikkala sirtga mustahkam tayang. Oldinga egilib, tayanchli kichik koʻtarilishlarda dumbani oʻtkazing, taxtani olishdan oldin toʻliq joylashing. Terini sudramang. Oʻtira olmasangiz yoki tibbiy holat beqaror boʻlsa bajarmang."
+      }
+     ],
+     "progress_when": "Fizioterapevt nazoratida to‘rt tayanchli hassa bilan 20 metrni muvozanatni yo‘qotmasdan yura olgach, fizioterapevt yurish bo‘lagi masofasini qayta belgilasin. Mustaqil yurishni boshlashga fizioterapevt ruxsat berishi kerak."
+    }
+   ],
+   "target": true,
+   "sources": [
+    "[1] FDA label: bisoprolol",
+    "[2] FDA label: warfarin"
+   ],
+   "questions": [
+    "Mashg‘ulotlarda yonida bo‘ladigan o‘qitilgan oila a’zosi bormi?",
+    "Bemorning yaqinda qondagi qandi pasayganmi va mashq vaqtida qandni tekshirish bo‘yicha ko‘rsatma bormi?",
+    "O‘rnidan turganda bosh aylanishi yoki yelka og‘rig‘i kuzatiladimi?"
+   ],
+   "uncovered": [],
+   "statements": [
+    "Zinadan nazoratsiz foydalanmang.",
+    "Yiqilishning oldini olish choralariga rioya qiling.",
+    "Varfarin qon ketish xavfini oshiradi; yiqilish ehtimoli yuqori mashqlardan saqlaning. [2]",
+    "Beta-blokator gipoglikemiyada puls tezlashishini yashirishi mumkin; mashq paytida faqat pulsga suyanmang. [1]"
+   ]
+  }
+ },
+ "accounting": {
+  "seconds": 57.3,
+  "cost_usd": 0.23137,
+  "input_tokens": 22053,
+  "cached_tokens": 0,
+  "output_tokens": 6055,
+  "physical_calls": 5,
+  "reasoning_tokens": 1135
+ },
+ "created_at": "2026-11-17T08:36:13Z",
+ "finished_at": "2026-11-17T08:37:10Z",
+ "patient_ref": "synthetic-C1",
+ "request_key": "b710d74b30582713186391205082d373d629bfb1dfeb7d492acad9986d1e9109",
+ "total_seconds": 57.3,
+ "engine_version": "v4.0.0",
+ "physical_calls": 5,
+ "withheld_items": [],
+ "privacy_removed": [
+  {
+   "kind": "name"
+  }
+ ],
+ "target_language": "uz-Latn",
+ "evidence_searches": [
+  {
+   "query": "What exercise contraindications or precautions apply six weeks after ischemic stroke?",
+   "domain": "contraindications",
+   "status": "ok"
+  },
+  {
+   "query": "What new symptoms during post-stroke rehabilitation require urgent assessment?",
+   "domain": "red_flags",
+   "status": "gap"
+  },
+  {
+   "query": "What exercise precautions apply to patients taking warfarin, bisoprolol, and insulin glargine?",
+   "domain": "medication_precautions",
+   "status": "gap"
+  },
+  {
+   "query": "What adverse events should be monitored during supervised post-stroke exercise?",
+   "domain": "adverse_events",
+   "status": "gap"
+  },
+  {
+   "query": "What rehabilitation precautions apply after ischemic stroke with atrial fibrillation and elevated blood pressure?",
+   "domain": "comorbidity_precautions",
+   "status": "gap"
+  },
+  {
+   "query": "How should falls be prevented during gait training after stroke in a person with a recent fall who takes warfarin?",
+   "domain": "fall_risk",
+   "status": "gap"
+  },
+  {
+   "query": "How should blood pressure and exercise intensity be monitored after stroke in a patient taking bisoprolol?",
+   "domain": "cardiovascular_response",
+   "status": "gap"
+  },
+  {
+   "query": "How should walking and balance exercise progress safely six weeks after ischemic stroke with hemiparesis?",
+   "domain": "progression_limits",
+   "status": "gap"
+  },
+  {
+   "query": "What criteria support progression to independent indoor walking and dressing after stroke?",
+   "domain": "return_to_activity",
+   "status": "gap"
+  }
+ ],
+ "withheld_unquoted": [],
+ "missing_translations": [],
+ "target_language_requested": null
+}

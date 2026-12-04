@@ -1,0 +1,43 @@
+meta {
+  name: Read Education Card
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{baseUrl}}/api/patient/learning/cards/{{cardId}}/read
+  body: none
+  auth: bearer
+}
+
+params:path {
+  card_id: {{cardId}}
+}
+
+auth:bearer {
+  token: {{patientAccessToken}}
+}
+
+docs {
+  # Read Education Card
+
+  `POST /api/patient/learning/cards/{card_id}/read`
+
+  | | |
+  |---|---|
+  | App | `patient` |
+  | Role required | `patient` |
+  | Auth | Bearer `{{patientAccessToken}}` |
+  | Route group | `patient_write` |
+  | Rollout | `disabled` - reviewed and mounted, but NOT cleared for client rollout. It answers if you call it -- confirm with the backend team before shipping a screen on it. |
+
+  **Retry (server_idempotent).** Repeating the call produces the same end state, so a retry is safe -- but it is a WRITE, so retry with backoff, not in a tight loop.
+
+  ## Responses
+  - `200` Successful Response
+  - `422` Validation Error
+
+  ## Variables
+  - `{{cardId}}` - filled in by `GET /api/patient/learning/cards`
+
+}

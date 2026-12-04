@@ -1,0 +1,10 @@
+{
+  "_comment": "Terms allowed to appear in Latin script inside uz-Cyrl UI text, and vice versa, without being flagged as mixed-language leakage. Brand/product names and clinical abbreviations only.",
+  "allowedLatinInCyrillic": [
+    "UzCure", "MyHub", "MDT", "PDF", "SMS", "OTP", "URL", "ID", "API",
+    "COVID", "MRI", "CT", "ECG", "EKG", "ICU", "GP", "IV", "mg", "kg", "ml",
+    "WhatsApp", "Telegram", "iOS", "Android"
+  ],
+  "allowedCyrillicInLatin": [],
+  "_note": "en.json string values are treated as the 'English UI strings' reference set for detecting untranslated leakage into ru/uz/uz-Cyrl."
+}

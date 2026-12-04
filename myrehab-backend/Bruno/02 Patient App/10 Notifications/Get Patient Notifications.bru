@@ -1,0 +1,66 @@
+meta {
+  name: Get Patient Notifications
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/patient/notifications
+  body: none
+  auth: bearer
+}
+
+params:query {
+  ~filter_type: <string>
+  ~limit: 20
+  ~offset: 0
+  ~lang: {{lang}}
+}
+
+auth:bearer {
+  token: {{patientAccessToken}}
+}
+
+script:post-response {
+  const first = (v) => Array.isArray(v) ? v[0] : undefined;
+  const pick = (o, ...keys) => { for (const k of keys) { if (o && o[k] !== undefined && o[k] !== null) return o[k]; } };
+  const save = (name, value) => { if (value !== undefined && value !== null) bru.setEnvVar(name, String(value)); };
+
+  const b = res.getBody() || {};
+  const n = first(b.notifications) || first(b.items) || first(b);
+  save("notificationId", pick(n || {}, "id", "notification_id"));
+}
+
+docs {
+  # Get Patient Notifications
+
+  `GET /api/patient/notifications`
+
+  Get all data for patient notifications screen in a single call.
+
+  Query params:
+  - filter_type: "unread", "important", or "all" (default all)
+  - limit: Number of notifications to return (default 20)
+  - offset: Offset for pagination (default 0)
+
+  Returns:
+  - Unread count
+  - Important count
+  - Read count
+  - Notification list
+
+  | | |
+  |---|---|
+  | App | `patient` |
+  | Role required | `patient` |
+  | Auth | Bearer `{{patientAccessToken}}` |
+  | Route group | `patient_read` |
+  | Rollout | `shadow` - reviewed and mounted; the client may build against it. |
+
+  **Retry (safe_client_retry).** Safe to retry on timeout or 5xx with exponential backoff. Nothing changes server-side.
+
+  ## Responses
+  - `200` Successful Response
+  - `422` Validation Error
+
+}

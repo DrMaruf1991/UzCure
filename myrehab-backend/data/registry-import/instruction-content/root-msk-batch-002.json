@@ -1,0 +1,796 @@
+{
+  "schema_version": 1,
+  "source_file": "app/services/registries/msk_registry.py",
+  "dose_policy": "Patient-specific effort, load, hold time, sets and repetitions are prescribed separately; original numeric source suggestions remain in clinical_representation for audit, not automatic prescription.",
+  "records": [
+    {
+      "exercise_id": "ACL_WALL_SLIDE_001",
+      "canonical_name": "Wall Slides for Knee Flexion",
+      "source_file": "app\\services\\registries\\msk_registry.py",
+      "source_line": 6926,
+      "source_row_sha256": "cf412779ed60f3e10d9e8c9c1d0b70d1af714816140d34ff59bdfe13d61b09c6",
+      "clinical_representation": {
+        "canonical_instruction": "Lie on your back facing a wall, with your feet supported up the wall. Let the exercising foot slide down slowly so gravity bends the knee. Use the other leg to help return it upwards. Stay within your prescribed bending limit, especially after meniscus repair; do not force the knee down.",
+        "source_precautions": [
+          "Meniscus repair: limit ROM per protocol"
+        ],
+        "source_contraindications": [],
+        "patient_specific_dose_separate": true,
+        "evidence_role": "Movement mechanics checked against named primary or clinician-authored source; exact registry precautions retained with surgical clearance taking precedence. Source population does not establish eligibility for every registry indication."
+      },
+      "instructions": {
+        "en": "Lie on your back facing a wall, with your feet supported up the wall. Let the exercising foot slide down slowly so gravity bends the knee. Use the other leg to help return it upwards. Stay within your prescribed bending limit, especially after meniscus repair; do not force the knee down.",
+        "ru": "Лягте на спину лицом к стене, опираясь стопами на стену. Позвольте тренируемой стопе медленно скользить вниз, чтобы колено сгибалось под действием тяжести. Другой ногой помогите вернуть её вверх. Соблюдайте назначенный предел сгибания, особенно после сшивания мениска; не продавливайте колено вниз.",
+        "uz-Latn": "Panjalarni devorga yuqoriroq tirab, devorga qaragan holda chalqancha yoting. Mashq qilinadigan panjani asta pastga sirpantiring, shunda og‘irlik ta’sirida tizza bukiladi. Boshqa oyoq yordamida uni yuqoriga qaytaring. Ayniqsa menisk tikilgach, belgilangan bukilish chegarasiga amal qiling; tizzani kuch bilan pastga tushirmang.",
+        "uz-Cyrl": "Панжаларни деворга юқорироқ тираб, деворга қараган ҳолда чалқанча ётинг. Машқ қилинадиган панжани аста пастга сирпантиринг, шунда оғирлик таъсирида тизза букилади. Бошқа оёқ ёрдамида уни юқорига қайтаринг. Айниқса мениск тикилгач, белгиланган букилиш чегарасига амал қилинг; тиззани куч билан пастга туширманг."
+      },
+      "evidence_sources": [
+        "https://www.kneeguru.co.uk/knee-a-to-z/lying-wall-slides/"
+      ]
+    },
+    {
+      "exercise_id": "HIP_FLEXION_SUPINE_001",
+      "canonical_name": "Supine Hip Flexion (Knee to Chest)",
+      "source_file": "app\\services\\registries\\msk_registry.py",
+      "source_line": 7697,
+      "source_row_sha256": "9e7f5d1979c66abf723e5598e5c8eb544327e79e2a8381715f0e7a943f5ba0b6",
+      "clinical_representation": {
+        "canonical_instruction": "Lie on your back and bring the prescribed bent knee gently towards your chest, supporting the leg without pressing directly on the knee joint. Return slowly. Do not perform while posterior hip-replacement precautions apply; never exceed a prescribed 90-degree hip-flexion limit.",
+        "source_precautions": [
+          "THA posterior: AVOID flexion more than 90 deg"
+        ],
+        "source_contraindications": [
+          "total_hip_arthroplasty_posterior"
+        ],
+        "patient_specific_dose_separate": true,
+        "evidence_role": "Movement mechanics checked against named primary or clinician-authored source; exact registry precautions retained with surgical clearance taking precedence. Source population does not establish eligibility for every registry indication."
+      },
+      "instructions": {
+        "en": "Lie on your back and bring the prescribed bent knee gently towards your chest, supporting the leg without pressing directly on the knee joint. Return slowly. Do not perform while posterior hip-replacement precautions apply; never exceed a prescribed 90-degree hip-flexion limit.",
+        "ru": "Лягте на спину и мягко приблизьте назначенное согнутое колено к груди, поддерживая ногу без давления на сам коленный сустав. Медленно вернитесь. Не выполняйте, пока действуют ограничения после замены тазобедренного сустава задним доступом; не превышайте назначенный предел сгибания бедра 90 градусов.",
+        "uz-Latn": "Chalqancha yotib, belgilangan oyoq tizzasini bukkan holda ko‘krakka yengil yaqinlashtiring; tizza bo‘g‘imining o‘ziga bosmasdan oyoqni ushlang. Asta qaytaring. Son bo‘g‘imi orqa kirish yo‘li bilan almashtirilgandan keyingi cheklovlar davomida bajarmang; sonni bukishning belgilangan 90 daraja chegarasidan oshmang.",
+        "uz-Cyrl": "Чалқанча ётиб, белгиланган оёқ тиззасини буккан ҳолда кўкракка енгил яқинлаштиринг; тизза бўғимининг ўзига босмасдан оёқни ушланг. Аста қайтаринг. Сон бўғими орқа кириш йўли билан алмаштирилгандан кейинги чекловлар давомида бажарманг; сонни букишнинг белгиланган 90 даража чегарасидан ошманг."
+      },
+      "evidence_sources": [
+        "https://orthoinfo.aaos.org/globalassets/pdfs/hip-conditioning-program-2026.pdf"
+      ]
+    },
+    {
+      "exercise_id": "SHLD_PROM_ER_001",
+      "canonical_name": "Passive ROM - External Rotation",
+      "source_file": "app\\services\\registries\\msk_registry.py",
+      "source_line": 7818,
+      "source_row_sha256": "f93dc70b9886b238eadd0543de6a627ea48e779f4fa9a550a03a319b7781a94f",
+      "clinical_representation": {
+        "canonical_instruction": "Keep the exercising elbow bent beside your body and hold a light stick with both hands. Let the other arm gently guide that forearm outwards; the exercising shoulder stays relaxed. Return slowly within the permitted range. After subscapularis repair, follow the prescribed restriction, including no external rotation beyond 0 degrees for 6 weeks when required.",
+        "source_precautions": [
+          "Subscapularis repair: LIMIT ER to 0 deg for 6 weeks"
+        ],
+        "source_contraindications": [
+          "subscapularis_repair"
+        ],
+        "patient_specific_dose_separate": true,
+        "evidence_role": "Movement mechanics checked against named primary or clinician-authored source; exact registry precautions retained with surgical clearance taking precedence. Source population does not establish eligibility for every registry indication."
+      },
+      "instructions": {
+        "en": "Keep the exercising elbow bent beside your body and hold a light stick with both hands. Let the other arm gently guide that forearm outwards; the exercising shoulder stays relaxed. Return slowly within the permitted range. After subscapularis repair, follow the prescribed restriction, including no external rotation beyond 0 degrees for 6 weeks when required.",
+        "ru": "Держите согнутый локоть тренируемой руки возле туловища, удерживая лёгкую палку обеими руками. Другой рукой мягко направляйте предплечье наружу, расслабив тренируемое плечо. Медленно вернитесь в разрешённых пределах. После сшивания подлопаточной мышцы соблюдайте назначенный запрет, включая наружный поворот не дальше 0 градусов на 6 недель, если это требуется.",
+        "uz-Latn": "Mashq qilinadigan qo‘lning bukilgan tirsagini gavda yonida tutib, yengil tayoqni ikki qo‘lda ushlang. Boshqa qo‘l bilan bilakni yengil tashqariga yo‘naltiring; mashq qilinayotgan yelka bo‘sh tursin. Ruxsat etilgan oraliqda asta qayting. Kurak osti mushagi tikilgach, belgilangan cheklovga, talab qilinsa 6 hafta davomida tashqariga burilishni 0 darajadan oshirmaslikka amal qiling.",
+        "uz-Cyrl": "Машқ қилинадиган қўлнинг букилган тирсагини гавда ёнида тутиб, енгил таёқни икки қўлда ушланг. Бошқа қўл билан билакни енгил ташқарига йўналтиринг; машқ қилинаётган елка бўш турсин. Рухсат этилган оралиқда аста қайтинг. Курак ости мушаги тикилгач, белгиланган чекловга, талаб қилинса 6 ҳафта давомида ташқарига бурилишни 0 даражадан оширмасликка амал қилинг."
+      },
+      "evidence_sources": [
+        "https://www.orthoinfo.org/recovery/rotator-cuff-and-shoulder-conditioning-program/"
+      ]
+    },
+    {
+      "exercise_id": "SHLD_ER_SIDELYING_001",
+      "canonical_name": "Side-Lying External Rotation",
+      "source_file": "app\\services\\registries\\msk_registry.py",
+      "source_line": 7922,
+      "source_row_sha256": "d0170a07f40e3a745f6d73357987a3effcf99265b00d4fbce9761884b2bda511",
+      "clinical_representation": {
+        "canonical_instruction": "Lie on the other side with the exercising elbow bent beside your trunk. Keep that elbow in place as you turn the forearm upwards, then lower slowly. Do not roll your body backwards. Begin without added weight and increase resistance only as prescribed.",
+        "source_precautions": [
+          "Start with no weight",
+          "Progress gradually"
+        ],
+        "source_contraindications": [],
+        "patient_specific_dose_separate": true,
+        "evidence_role": "Movement mechanics checked against named primary or clinician-authored source; exact registry precautions retained with surgical clearance taking precedence. Source population does not establish eligibility for every registry indication."
+      },
+      "instructions": {
+        "en": "Lie on the other side with the exercising elbow bent beside your trunk. Keep that elbow in place as you turn the forearm upwards, then lower slowly. Do not roll your body backwards. Begin without added weight and increase resistance only as prescribed.",
+        "ru": "Лягте на другой бок, согнув локоть тренируемой руки возле туловища. Не сдвигая локоть, поверните предплечье вверх, затем медленно опустите. Не отклоняйте туловище назад. Начните без дополнительного веса и увеличивайте сопротивление только по назначению.",
+        "uz-Latn": "Boshqa yoningiz bilan yotib, mashq qilinadigan qo‘l tirsagini gavda yonida buking. Tirsakni joyidan siljitmay bilakni yuqoriga buring, keyin asta tushiring. Gavdani orqaga burmang. Qo‘shimcha vaznsiz boshlang va qarshilikni faqat ko‘rsatma bo‘yicha oshiring.",
+        "uz-Cyrl": "Бошқа ёнингиз билан ётиб, машқ қилинадиган қўл тирсагини гавда ёнида букинг. Тирсакни жойидан силжитмай билакни юқорига буринг, кейин аста туширинг. Гавдани орқага бурманг. Қўшимча вазнсиз бошланг ва қаршиликни фақат кўрсатма бўйича оширинг."
+      },
+      "evidence_sources": [
+        "https://www.orthoinfo.org/recovery/rotator-cuff-and-shoulder-conditioning-program/"
+      ]
+    },
+    {
+      "exercise_id": "TKA_SHORT_ARC_QUAD_001",
+      "canonical_name": "Short Arc Quadriceps",
+      "source_file": "app\\services\\registries\\msk_registry.py",
+      "source_line": 7390,
+      "source_row_sha256": "d9d71ff6c904f73348c0cda42adb72b30f61d3b5edd0163a1c177db22428b587",
+      "clinical_representation": {
+        "canonical_instruction": "Lie with a rolled towel supporting the knee. Tighten the front thigh muscle to lift the heel and straighten the knee while the knee stays on the roll. Lower the heel slowly. Use only the movement range and resistance allowed by your surgical protocol.",
+        "source_precautions": [
+          "Safe for ACL - terminal extension only"
+        ],
+        "source_contraindications": [],
+        "patient_specific_dose_separate": true,
+        "evidence_role": "Movement mechanics checked against named primary or clinician-authored source; exact registry precautions retained with surgical clearance taking precedence. Source population does not establish eligibility for every registry indication."
+      },
+      "instructions": {
+        "en": "Lie with a rolled towel supporting the knee. Tighten the front thigh muscle to lift the heel and straighten the knee while the knee stays on the roll. Lower the heel slowly. Use only the movement range and resistance allowed by your surgical protocol.",
+        "ru": "Лягте, подложив валик из полотенца под колено. Напрягите переднюю мышцу бедра, поднимая пятку и выпрямляя колено, которое остаётся на валике. Медленно опустите пятку. Используйте только амплитуду и сопротивление, разрешённые послеоперационным протоколом.",
+        "uz-Latn": "Tizza ostiga o‘ralgan sochiq qo‘yib yoting. Tizzani sochiq ustida tutgan holda sonning old mushagini taranglashtirib, tovonni ko‘taring va tizzani yozing. Tovonni asta tushiring. Faqat operatsiyadan keyingi protokol ruxsat etgan harakat oralig‘i va qarshilikdan foydalaning.",
+        "uz-Cyrl": "Тизза остига ўралган сочиқ қўйиб ётинг. Тиззани сочиқ устида тутган ҳолда соннинг олд мушагини таранглаштириб, товонни кўтаринг ва тиззани ёзинг. Товонни аста туширинг. Фақат операциядан кейинги протокол рухсат этган ҳаракат оралиғи ва қаршиликдан фойдаланинг."
+      },
+      "evidence_sources": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC8169034/",
+        "https://www.ulh.nhs.uk/wp-content/uploads/2026/01/Total-Knee-Replacement-Exercises.pdf"
+      ]
+    },
+    {
+      "exercise_id": "OA_KNEE_QUAD_STRENGTH_001",
+      "canonical_name": "Quadriceps Strengthening Program",
+      "source_file": "app\\services\\registries\\msk_registry.py",
+      "source_line": 8023,
+      "source_row_sha256": "49a4c6ccc928a92986d5392d8fbf731bbd54a97971162a9d9d189a12d76ac93d",
+      "clinical_representation": {
+        "canonical_instruction": "Use the quadriceps exercise selected for your current ability. For the seated knee-extension version, sit supported, tighten the front thigh and straighten the knee, then lower slowly. Follow the separately prescribed resistance and repetitions; progress gradually while keeping the movement controlled and monitoring joint symptoms.",
+        "source_precautions": [
+          "Strong evidence - first-line treatment",
+          "Progress gradually"
+        ],
+        "source_contraindications": [],
+        "patient_specific_dose_separate": true,
+        "evidence_role": "Movement mechanics checked against named primary or clinician-authored source; exact registry precautions retained with surgical clearance taking precedence. Source population does not establish eligibility for every registry indication."
+      },
+      "instructions": {
+        "en": "Use the quadriceps exercise selected for your current ability. For the seated knee-extension version, sit supported, tighten the front thigh and straighten the knee, then lower slowly. Follow the separately prescribed resistance and repetitions; progress gradually while keeping the movement controlled and monitoring joint symptoms.",
+        "ru": "Используйте упражнение для четырёхглавой мышцы, выбранное по вашим текущим возможностям. Для варианта разгибания колена сидя сядьте с опорой, напрягите переднюю мышцу бедра и выпрямите колено, затем медленно опустите ногу. Соблюдайте отдельно назначенные сопротивление и число повторений; увеличивайте постепенно, контролируя движение и симптомы сустава.",
+        "uz-Latn": "Hozirgi imkoniyatingizga mos tanlangan sonning to‘rt boshli mushagi mashqini bajaring. O‘tirib tizzani yozish variantida tayanch bilan o‘tiring, sonning old mushagini taranglashtirib tizzani yozing, keyin asta tushiring. Alohida belgilangan qarshilik va takrorlar soniga amal qiling; harakatni nazorat qilib va bo‘g‘im alomatlarini kuzatib, asta oshiring.",
+        "uz-Cyrl": "Ҳозирги имкониятингизга мос танланган соннинг тўрт бошли мушаги машқини бажаринг. Ўтириб тиззани ёзиш вариантида таянч билан ўтиринг, соннинг олд мушагини таранглаштириб тиззани ёзинг, кейин аста туширинг. Алоҳида белгиланган қаршилик ва такрорлар сонига амал қилинг; ҳаракатни назорат қилиб ва бўғим аломатларини кузатиб, аста оширинг."
+      },
+      "evidence_sources": [
+        "https://www.dynamichealth.nhs.uk/help-and-advice/osteoarthritis-oa/"
+      ]
+    },
+    {
+      "exercise_id": "OA_AEROBIC_WALKING_001",
+      "canonical_name": "Aerobic Walking Program",
+      "source_file": "app\\services\\registries\\msk_registry.py",
+      "source_line": 8050,
+      "source_row_sha256": "6a9c6732b79a2edaa14ebfcbdae233882149c39efdeb3584acac2185878f078d",
+      "clinical_representation": {
+        "canonical_instruction": "Walk on a safe level route in supportive footwear, using your prescribed walking aid or poles if needed. Start at a comfortable pace and build towards your prescribed moderate effort while remaining able to talk. Increase duration gradually; shorten the walk if joint symptoms rise and remain elevated afterwards.",
+        "source_precautions": [
+          "Moderate intensity",
+          "May use poles for support"
+        ],
+        "source_contraindications": [],
+        "patient_specific_dose_separate": true,
+        "evidence_role": "Movement mechanics checked against named primary or clinician-authored source; exact registry precautions retained with surgical clearance taking precedence. Source population does not establish eligibility for every registry indication."
+      },
+      "instructions": {
+        "en": "Walk on a safe level route in supportive footwear, using your prescribed walking aid or poles if needed. Start at a comfortable pace and build towards your prescribed moderate effort while remaining able to talk. Increase duration gradually; shorten the walk if joint symptoms rise and remain elevated afterwards.",
+        "ru": "Ходите по безопасному ровному маршруту в устойчивой обуви, при необходимости используя назначенную опору или палки. Начните в комфортном темпе и постепенно переходите к назначенной умеренной нагрузке, сохраняя возможность разговаривать. Увеличивайте длительность постепенно; сокращайте прогулку, если суставные симптомы усиливаются и остаются повышенными после неё.",
+        "uz-Latn": "Tayanchli poyabzalda xavfsiz, tekis yo‘ldan yuring; kerak bo‘lsa belgilangan yurish tayanchi yoki tayoqlardan foydalaning. Qulay sur’atda boshlang va gapira olishni saqlagan holda belgilangan o‘rtacha yuklamaga o‘ting. Davomiylikni asta oshiring; bo‘g‘im alomatlari kuchayib, yurishdan keyin ham saqlansa, yurishni qisqartiring.",
+        "uz-Cyrl": "Таянчли пойабзалда хавфсиз, текис йўлдан юринг; керак бўлса белгиланган юриш таянчи ёки таёқлардан фойдаланинг. Қулай суръатда бошланг ва гапира олишни сақлаган ҳолда белгиланган ўртача юкламага ўтинг. Давомийликни аста оширинг; бўғим аломатлари кучайиб, юришдан кейин ҳам сақланса, юришни қисқартиринг."
+      },
+      "evidence_sources": [
+        "https://www.dynamichealth.nhs.uk/help-and-advice/osteoarthritis-oa/",
+        "https://www.rnoh.nhs.uk/patients-and-visitors/patient-information-guides/functional-fitness-exercise-pack"
+      ]
+    },
+    {
+      "exercise_id": "TKA_ANKLE_PUMP_001",
+      "canonical_name": "Ankle Pumps",
+      "source_file": "app\\services\\registries\\msk_registry.py",
+      "source_line": 7306,
+      "source_row_sha256": "deab85be32365b3fb9a5c5df3efb1cab39d581fe17152c62b19f9f35aa795edc",
+      "clinical_representation": {
+        "canonical_instruction": "With your leg supported and still, move your foot at the ankle towards you and then away. Repeat smoothly through a comfortable range at the frequency prescribed after surgery. These movements support circulation; continue any separately prescribed clot-prevention treatment.",
+        "source_precautions": [
+          "Perform hourly for DVT prevention"
+        ],
+        "source_contraindications": [],
+        "patient_specific_dose_separate": true,
+        "evidence_role": "Movement mechanics checked against named primary or clinician-authored source; exact registry precautions retained with surgical clearance taking precedence. Source population does not establish eligibility for every registry indication."
+      },
+      "instructions": {
+        "en": "With your leg supported and still, move your foot at the ankle towards you and then away. Repeat smoothly through a comfortable range at the frequency prescribed after surgery. These movements support circulation; continue any separately prescribed clot-prevention treatment.",
+        "ru": "Поддерживая ногу неподвижно, двигайте стопу в голеностопе на себя и от себя. Повторяйте плавно в комфортной амплитуде с назначенной после операции частотой. Движения поддерживают кровообращение; продолжайте отдельно назначенное лечение для профилактики тромбов.",
+        "uz-Latn": "Oyoqni tayanchda qimirlatmay tutib, panjani to‘piqdan o‘zingizga va o‘zingizdan uzoqqa harakatlantiring. Qulay oraliqda, operatsiyadan keyin belgilangan takrorlash tartibida ravon takrorlang. Bu harakatlar qon aylanishiga yordam beradi; trombning oldini olish uchun alohida belgilangan davoni davom ettiring.",
+        "uz-Cyrl": "Оёқни таянчда қимирлатмай тутиб, панжани тўпиқдан ўзингизга ва ўзингиздан узоққа ҳаракатлантиринг. Қулай оралиқда, операциядан кейин белгиланган такрорлаш тартибида равон такрорланг. Бу ҳаракатлар қон айланишига ёрдам беради; тромбнинг олдини олиш учун алоҳида белгиланган давони давом эттиринг."
+      },
+      "evidence_sources": [
+        "https://www.ulh.nhs.uk/wp-content/uploads/2026/01/Total-Knee-Replacement-Exercises.pdf"
+      ]
+    },
+    {
+      "exercise_id": "TKA_GLUT_SET_001",
+      "canonical_name": "Gluteal Sets",
+      "source_file": "app\\services\\registries\\msk_registry.py",
+      "source_line": 7338,
+      "source_row_sha256": "1e4bc1a3cfdc86bf7b534cc429ce8676b4379751ca1c1d1e6b25139f12b9f582",
+      "clinical_representation": {
+        "canonical_instruction": "Lie comfortably with your legs supported. Squeeze your buttock muscles without lifting your pelvis or holding your breath. Hold for your prescribed time, then fully relax before repeating.",
+        "source_precautions": [],
+        "source_contraindications": [],
+        "patient_specific_dose_separate": true,
+        "evidence_role": "Movement mechanics checked against named primary or clinician-authored source; exact registry precautions retained with surgical clearance taking precedence. Source population does not establish eligibility for every registry indication."
+      },
+      "instructions": {
+        "en": "Lie comfortably with your legs supported. Squeeze your buttock muscles without lifting your pelvis or holding your breath. Hold for your prescribed time, then fully relax before repeating.",
+        "ru": "Лягте удобно, поддерживая ноги. Напрягите ягодицы, не поднимая таз и не задерживая дыхание. Удерживайте назначенное время, затем полностью расслабьтесь перед повторением.",
+        "uz-Latn": "Oyoqlarni tayanchga qo‘yib qulay yoting. Tosni ko‘tarmasdan va nafasni ushlamasdan dumba mushaklarini qising. Belgilangan vaqt ushlab turing, keyingi takrordan oldin to‘liq bo‘shashtiring.",
+        "uz-Cyrl": "Оёқларни таянчга қўйиб қулай ётинг. Тосни кўтармасдан ва нафасни ушламасдан думба мушакларини қисинг. Белгиланган вақт ушлаб туринг, кейинги такрордан олдин тўлиқ бўшаштиринг."
+      },
+      "evidence_sources": [
+        "https://plr.cht.nhs.uk/uploads/1054/csph0139%20v1%20review%20date%20May23%20Total%20hip%20replacement%20surgery%20A4.pdf?time=1632232144"
+      ]
+    },
+    {
+      "exercise_id": "TKA_CALF_STRETCH_001",
+      "canonical_name": "Calf Stretch (Gastrocnemius and Soleus)",
+      "source_file": "app\\services\\registries\\msk_registry.py",
+      "source_line": 7443,
+      "source_row_sha256": "a0faecd6d2dab6aea11e67aa4b748fe2d81164097975c8b8c43dbb3da1b38717",
+      "clinical_representation": {
+        "canonical_instruction": "Face a wall with hands supporting you and the stretching leg behind. Keep its heel down and lean forwards gently: a straight rear knee stretches the upper calf; a slightly bent knee targets the deeper calf. Do not bounce. After Achilles repair, avoid stretching before 12 weeks and follow your surgeon's specific clearance.",
+        "source_precautions": [
+          "Post-Achilles repair: wait 12 weeks"
+        ],
+        "source_contraindications": [
+          "achilles_repair_early"
+        ],
+        "patient_specific_dose_separate": true,
+        "evidence_role": "Movement mechanics checked against named primary or clinician-authored source; exact registry precautions retained with surgical clearance taking precedence. Source population does not establish eligibility for every registry indication."
+      },
+      "instructions": {
+        "en": "Face a wall with hands supporting you and the stretching leg behind. Keep its heel down and lean forwards gently: a straight rear knee stretches the upper calf; a slightly bent knee targets the deeper calf. Do not bounce. After Achilles repair, avoid stretching before 12 weeks and follow your surgeon's specific clearance.",
+        "ru": "Встаньте лицом к стене, опираясь руками, растягиваемую ногу поставьте сзади. Сохраняйте пятку на полу и мягко наклоняйтесь вперёд: прямое заднее колено растягивает верхнюю часть икры, слегка согнутое — глубокую мышцу голени. Не пружиньте. После сшивания ахиллова сухожилия не растягивайте до 12 недель и следуйте индивидуальному разрешению хирурга.",
+        "uz-Latn": "Devorga qarab, qo‘llar bilan tayaning va cho‘ziladigan oyoqni orqaga qo‘ying. Tovonni poldan uzmay yengil oldinga egiling: orqa tizza to‘g‘ri bo‘lsa boldirning yuqori qismi, sal bukilsa chuqur mushagi cho‘ziladi. Prujinasimon tebranmang. Axill payi tikilgach, 12 haftagacha cho‘zmang va jarrohning individual ruxsatiga amal qiling.",
+        "uz-Cyrl": "Деворга қараб, қўллар билан таянинг ва чўзиладиган оёқни орқага қўйинг. Товонни полдан узмай енгил олдинга эгилинг: орқа тизза тўғри бўлса болдирнинг юқори қисми, сал букилса чуқур мушаги чўзилади. Пружинасимон тебранманг. Ахилл пайи тикилгач, 12 ҳафтагача чўзманг ва жарроҳнинг индивидуал рухсатига амал қилинг."
+      },
+      "evidence_sources": [
+        "https://msk-bexley.nhs.uk/conditions/foot-and-ankle-pain/flat-feet"
+      ]
+    },
+    {
+      "exercise_id": "TKA_SIT_TO_STAND_001",
+      "canonical_name": "Sit to Stand",
+      "source_file": "app\\services\\registries\\msk_registry.py",
+      "source_line": 7470,
+      "source_row_sha256": "b636b849f52e0b8b50ab1237f9087d15ac9a962bb7e51b78d3ff5348979962c9",
+      "clinical_representation": {
+        "canonical_instruction": "Sit on a firm stable chair with feet on the floor. Lean forwards and push through your feet to stand; use the armrests initially if needed. Reach back for the chair and lower slowly to sit. Reduce hand assistance only when you can rise and sit safely with control.",
+        "source_precautions": [
+          "Use armrests initially",
+          "Progress to no hands"
+        ],
+        "source_contraindications": [],
+        "patient_specific_dose_separate": true,
+        "evidence_role": "Movement mechanics checked against named primary or clinician-authored source; exact registry precautions retained with surgical clearance taking precedence. Source population does not establish eligibility for every registry indication."
+      },
+      "instructions": {
+        "en": "Sit on a firm stable chair with feet on the floor. Lean forwards and push through your feet to stand; use the armrests initially if needed. Reach back for the chair and lower slowly to sit. Reduce hand assistance only when you can rise and sit safely with control.",
+        "ru": "Сядьте на твёрдый устойчивый стул, поставив стопы на пол. Наклонитесь вперёд и встаньте, отталкиваясь стопами; вначале при необходимости используйте подлокотники. Найдите стул руками и медленно сядьте. Уменьшайте помощь рук только при безопасном, контролируемом вставании и опускании.",
+        "uz-Latn": "Panjalarni polga qo‘yib, qattiq va mustahkam stulga o‘tiring. Oldinga engashib, oyoqlar bilan itarilib turing; dastlab kerak bo‘lsa stulning qo‘l qo‘yiladigan tayanchlaridan foydalaning. Qo‘llar bilan stulni topib, asta o‘tiring. Faqat xavfsiz va nazoratli turib-o‘tira olganda qo‘l yordamini kamaytiring.",
+        "uz-Cyrl": "Панжаларни полга қўйиб, қаттиқ ва мустаҳкам стулга ўтиринг. Олдинга энгашиб, оёқлар билан итарилиб туринг; дастлаб керак бўлса стулнинг қўл қўйиладиган таянчларидан фойдаланинг. Қўллар билан стулни топиб, аста ўтиринг. Фақат хавфсиз ва назоратли туриб-ўтира олганда қўл ёрдамини камайтиринг."
+      },
+      "evidence_sources": [
+        "https://www.rnoh.nhs.uk/patients-and-visitors/patient-information-guides/functional-fitness-exercise-pack"
+      ]
+    },
+    {
+      "exercise_id": "HIP_ABD_SIDELYING_001",
+      "canonical_name": "Side-Lying Hip Abduction",
+      "source_file": "app\\services\\registries\\msk_registry.py",
+      "source_line": 7576,
+      "source_row_sha256": "a7dea8abdd61d7563f649ea8c90568b4df18e0ec951f025d2101764b6a1e10c7",
+      "clinical_representation": {
+        "canonical_instruction": "Lie on your side with the lower knee bent for support and the upper leg straight in line with your body. Lift the upper leg sideways, keeping toes facing forwards and pelvis still. Lower slowly. Do not roll backwards or rotate the leg to lift it higher.",
+        "source_precautions": [
+          "Keep pelvis stable",
+          "Avoid rotation"
+        ],
+        "source_contraindications": [],
+        "patient_specific_dose_separate": true,
+        "evidence_role": "Movement mechanics checked against named primary or clinician-authored source; exact registry precautions retained with surgical clearance taking precedence. Source population does not establish eligibility for every registry indication."
+      },
+      "instructions": {
+        "en": "Lie on your side with the lower knee bent for support and the upper leg straight in line with your body. Lift the upper leg sideways, keeping toes facing forwards and pelvis still. Lower slowly. Do not roll backwards or rotate the leg to lift it higher.",
+        "ru": "Лягте на бок, согнув нижнее колено для опоры и выпрямив верхнюю ногу по линии туловища. Поднимите верхнюю ногу в сторону, сохраняя носок направленным вперёд и таз неподвижным. Медленно опустите. Не отклоняйтесь назад и не поворачивайте ногу ради большего подъёма.",
+        "uz-Latn": "Pastki tizzani tayanch uchun bukib, yuqoridagi oyoqni gavda chizig‘ida to‘g‘ri tutib yonboshlang. Oyoq uchini oldinga qaratib va tosni qimirlatmay, yuqoridagi oyoqni yon tomonga ko‘taring. Asta tushiring. Balandroq ko‘tarish uchun orqaga og‘mang yoki oyoqni burmang.",
+        "uz-Cyrl": "Пастки тиззани таянч учун букиб, юқоридаги оёқни гавда чизиғида тўғри тутиб ёнбошланг. Оёқ учини олдинга қаратиб ва тосни қимирлатмай, юқоридаги оёқни ён томонга кўтаринг. Аста туширинг. Баландроқ кўтариш учун орқага оғманг ёки оёқни бурманг."
+      },
+      "evidence_sources": [
+        "https://www.dynamichealth.nhs.uk/help-and-advice/osteoarthritis-oa/"
+      ]
+    },
+    {
+      "exercise_id": "ACL_SINGLE_LEG_SQUAT_001",
+      "canonical_name": "Single Leg Squat",
+      "source_file": "app\\services\\registries\\msk_registry.py",
+      "source_line": 7259,
+      "source_row_sha256": "f6cb565396843de7525d1e4944f556ad28268d3aca248ebe3f83b0a931d9cb5e",
+      "clinical_representation": {
+        "canonical_instruction": "Stand on the exercising leg beside a stable hand support. Bend the hip and knee a small amount, then straighten slowly. Keep the pelvis level and knee tracking over the foot, without falling inwards. Start with a partial squat and deepen only when permitted and controlled.",
+        "source_precautions": [
+          "Control knee valgus",
+          "Progress from partial to full depth"
+        ],
+        "source_contraindications": [],
+        "patient_specific_dose_separate": true,
+        "evidence_role": "Movement mechanics checked against named primary or clinician-authored source; exact registry precautions retained with surgical clearance taking precedence. Source population does not establish eligibility for every registry indication."
+      },
+      "instructions": {
+        "en": "Stand on the exercising leg beside a stable hand support. Bend the hip and knee a small amount, then straighten slowly. Keep the pelvis level and knee tracking over the foot, without falling inwards. Start with a partial squat and deepen only when permitted and controlled.",
+        "ru": "Встаньте на тренируемую ногу рядом с устойчивой опорой для руки. Немного согните тазобедренный сустав и колено, затем медленно выпрямитесь. Держите таз ровно, а колено над стопой, не заваливая его внутрь. Начинайте с неполного приседания, увеличивая глубину только при разрешении и контроле.",
+        "uz-Latn": "Qo‘l uchun mustahkam tayanch yonida mashq qilinadigan oyoqda turing. Son bo‘g‘imi va tizzani ozgina bukib, keyin asta yozing. Tosni tekis, tizzani panja ustida tuting, ichkariga og‘dirmang. Sayoz o‘tirishdan boshlang; faqat ruxsat va harakat nazorati bo‘lsa chuqurlashtiring.",
+        "uz-Cyrl": "Қўл учун мустаҳкам таянч ёнида машқ қилинадиган оёқда туринг. Сон бўғими ва тиззани озгина букиб, кейин аста ёзинг. Тосни текис, тиззани панжа устида тутинг, ичкарига оғдирманг. Саёз ўтиришдан бошланг; фақат рухсат ва ҳаракат назорати бўлса чуқурлаштиринг."
+      },
+      "evidence_sources": [
+        "https://www.rnoh.nhs.uk/patients-and-visitors/patient-information-guides/functional-fitness-exercise-pack"
+      ]
+    },
+    {
+      "exercise_id": "ACL_BALANCE_SINGLE_001",
+      "canonical_name": "Single Leg Balance",
+      "source_file": "app\\services\\registries\\msk_registry.py",
+      "source_line": 7112,
+      "source_row_sha256": "34121174ae9f4ee686b800456e52adbb2f0d09ceaaff99eae28ee3713a7b2b79",
+      "clinical_representation": {
+        "canonical_instruction": "Stand beside a stable support on the prescribed leg, lifting the other foot. Keep your pelvis level and knee controlled. Use your hands whenever needed to prevent a fall. Begin on a firm surface; progress only when you can remain steady and your therapist permits it.",
+        "source_precautions": [
+          "Start near support",
+          "Progress to unstable surfaces"
+        ],
+        "source_contraindications": [],
+        "patient_specific_dose_separate": true,
+        "evidence_role": "Movement mechanics checked against named primary or clinician-authored source; exact registry precautions retained with surgical clearance taking precedence. Source population does not establish eligibility for every registry indication."
+      },
+      "instructions": {
+        "en": "Stand beside a stable support on the prescribed leg, lifting the other foot. Keep your pelvis level and knee controlled. Use your hands whenever needed to prevent a fall. Begin on a firm surface; progress only when you can remain steady and your therapist permits it.",
+        "ru": "Встаньте возле устойчивой опоры на назначенную ногу, подняв другую стопу. Держите таз ровно и контролируйте колено. Пользуйтесь руками всякий раз, когда это нужно для предотвращения падения. Начните на твёрдой поверхности; усложняйте только при устойчивом равновесии и с разрешения специалиста.",
+        "uz-Latn": "Mustahkam tayanch yonida belgilangan oyoqda turib, boshqa panjani ko‘taring. Tosni tekis tuting va tizzani nazorat qiling. Yiqilmaslik uchun kerak bo‘lganda qo‘llar bilan tayanchni ushlang. Qattiq yuzada boshlang; faqat barqaror tura olganingizda va mutaxassis ruxsat berganda murakkablashtiring.",
+        "uz-Cyrl": "Мустаҳкам таянч ёнида белгиланган оёқда туриб, бошқа панжани кўтаринг. Тосни текис тутинг ва тиззани назорат қилинг. Йиқилмаслик учун керак бўлганда қўллар билан таянчни ушланг. Қаттиқ юзада бошланг; фақат барқарор тура олганингизда ва мутахассис рухсат берганда мураккаблаштиринг."
+      },
+      "evidence_sources": [
+        "https://www.rnoh.nhs.uk/patients-and-visitors/patient-information-guides/functional-fitness-exercise-pack"
+      ]
+    },
+    {
+      "exercise_id": "ACL_BOSU_BALANCE_001",
+      "canonical_name": "Balance on Unstable Surface",
+      "source_file": "app\\services\\registries\\msk_registry.py",
+      "source_line": 7144,
+      "source_row_sha256": "0a616bad2c4be1df79489778c08c5bc4b1767c602ef994326bd03b6ef2602a98",
+      "clinical_representation": {
+        "canonical_instruction": "First practise with your therapist. Stand on the prescribed balance cushion or platform, holding a stable support. Keep your trunk and pelvis controlled. Reduce hand support or use one leg only when safe. Master firm-surface balance before this progression.",
+        "source_precautions": [
+          "Progress from stable to unstable",
+          "Ensure safety"
+        ],
+        "source_contraindications": [],
+        "patient_specific_dose_separate": true,
+        "evidence_role": "Movement mechanics checked against named primary or clinician-authored source; exact registry precautions retained with surgical clearance taking precedence. Source population does not establish eligibility for every registry indication."
+      },
+      "instructions": {
+        "en": "First practise with your therapist. Stand on the prescribed balance cushion or platform, holding a stable support. Keep your trunk and pelvis controlled. Reduce hand support or use one leg only when safe. Master firm-surface balance before this progression.",
+        "ru": "Первое занятие проводите со специалистом. Встаньте на назначенную балансировочную подушку или платформу, держась за устойчивую опору. Контролируйте туловище и таз. Уменьшайте поддержку рук или переходите на одну ногу только когда это безопасно. Сначала освойте равновесие на твёрдой поверхности.",
+        "uz-Latn": "Avval mutaxassis bilan mashq qiling. Mustahkam tayanchni ushlab, belgilangan muvozanat yostiqchasi yoki platformaga turing. Gavda va tosni nazorat qiling. Qo‘l tayanchini kamaytirish yoki bir oyoqda turishga faqat xavfsiz bo‘lganda o‘ting. Oldin qattiq yuzada muvozanatni o‘zlashtiring.",
+        "uz-Cyrl": "Аввал мутахассис билан машқ қилинг. Мустаҳкам таянчни ушлаб, белгиланган мувозанат ёстиқчаси ёки платформага туринг. Гавда ва тосни назорат қилинг. Қўл таянчини камайтириш ёки бир оёқда туришга фақат хавфсиз бўлганда ўтинг. Олдин қаттиқ юзада мувозанатни ўзлаштиринг."
+      },
+      "evidence_sources": [
+        "https://www.rnoh.nhs.uk/patients-and-visitors/patient-information-guides/functional-fitness-exercise-pack"
+      ]
+    },
+    {
+      "exercise_id": "ACL_LATERAL_STEP_001",
+      "canonical_name": "Lateral Step-Ups",
+      "source_file": "app\\services\\registries\\msk_registry.py",
+      "source_line": 7006,
+      "source_row_sha256": "99317a242fb92477382fe014f257f968112906e93159bfdf7ecbc576016ff1fe",
+      "clinical_representation": {
+        "canonical_instruction": "Stand beside a low step with a rail available. Step up sideways using the prescribed leg, keeping the pelvis level and knee over the foot. Lower yourself slowly to the starting position. Do not let the knee collapse inwards; increase step height only when control is maintained.",
+        "source_precautions": [
+          "Start low",
+          "Control knee valgus"
+        ],
+        "source_contraindications": [],
+        "patient_specific_dose_separate": true,
+        "evidence_role": "Movement mechanics checked against named primary or clinician-authored source; exact registry precautions retained with surgical clearance taking precedence. Source population does not establish eligibility for every registry indication."
+      },
+      "instructions": {
+        "en": "Stand beside a low step with a rail available. Step up sideways using the prescribed leg, keeping the pelvis level and knee over the foot. Lower yourself slowly to the starting position. Do not let the knee collapse inwards; increase step height only when control is maintained.",
+        "ru": "Встаньте боком возле низкой ступеньки рядом с перилами. Поднимитесь боком назначенной ногой, сохраняя таз ровным и колено над стопой. Медленно опуститесь в исходное положение. Не допускайте заваливания колена внутрь; увеличивайте высоту только при сохранении контроля.",
+        "uz-Latn": "Tutqich bor past pog‘ona yonida yonlama turing. Tosni tekis, tizzani panja ustida tutib, belgilangan oyoq bilan yonlama ko‘tariling. Boshlang‘ich holatga asta tushing. Tizzani ichkariga og‘dirmang; balandlikni faqat harakat nazorati saqlanganda oshiring.",
+        "uz-Cyrl": "Тутқич бор паст поғона ёнида ёнлама туринг. Тосни текис, тиззани панжа устида тутиб, белгиланган оёқ билан ёнлама кўтарилинг. Бошланғич ҳолатга аста тушинг. Тиззани ичкарига оғдирманг; баландликни фақат ҳаракат назорати сақланганда оширинг."
+      },
+      "evidence_sources": [
+        "https://www.rnoh.nhs.uk/patients-and-visitors/patient-information-guides/functional-fitness-exercise-pack"
+      ]
+    },
+    {
+      "exercise_id": "ACL_LEG_PRESS_001",
+      "canonical_name": "Leg Press (0-90 degrees)",
+      "source_file": "app\\services\\registries\\msk_registry.py",
+      "source_line": 7059,
+      "source_row_sha256": "aded49e1e927f9ca03f39e71395656361a176816e167f73995bf21f44a6984e6",
+      "clinical_representation": {
+        "canonical_instruction": "Have the machine adjusted to your permitted range and prescribed load. Sit with your back supported and feet on the platform. Push through the feet to straighten the knees without locking them, then return slowly. Stay within 0–90 degrees or a narrower surgical limit; increase load gradually only as directed.",
+        "source_precautions": [
+          "0-90 deg range safe for ACL",
+          "Progress weight gradually"
+        ],
+        "source_contraindications": [],
+        "patient_specific_dose_separate": true,
+        "evidence_role": "Movement mechanics checked against named primary or clinician-authored source; exact registry precautions retained with surgical clearance taking precedence. Source population does not establish eligibility for every registry indication."
+      },
+      "instructions": {
+        "en": "Have the machine adjusted to your permitted range and prescribed load. Sit with your back supported and feet on the platform. Push through the feet to straighten the knees without locking them, then return slowly. Stay within 0–90 degrees or a narrower surgical limit; increase load gradually only as directed.",
+        "ru": "Настройте тренажёр с помощью специалиста под разрешённую амплитуду и назначенную нагрузку. Сядьте с опорой для спины, поставив стопы на платформу. Нажимайте стопами, выпрямляя колени без жёсткого замыкания, затем медленно вернитесь. Соблюдайте диапазон 0–90 градусов или более узкий послеоперационный предел; увеличивайте нагрузку постепенно только по назначению.",
+        "uz-Latn": "Trenajyorni mutaxassis yordamida ruxsat etilgan harakat chegarasi va belgilangan yuklamaga sozlang. Orqani tayanchga qo‘yib, panjalarni platformaga joylashtiring. Panjalar bilan bosib, tizzalarni qotirib yubormasdan yozing, keyin asta qayting. 0–90 daraja yoki undan torroq operatsiyadan keyingi chegaraga amal qiling; yuklamani faqat ko‘rsatma bo‘yicha asta oshiring.",
+        "uz-Cyrl": "Тренажёрни мутахассис ёрдамида рухсат этилган ҳаракат чегараси ва белгиланган юкламага созланг. Орқани таянчга қўйиб, панжаларни платформага жойлаштиринг. Панжалар билан босиб, тиззаларни қотириб юбормасдан ёзинг, кейин аста қайтинг. 0–90 даража ёки ундан торроқ операциядан кейинги чегарага амал қилинг; юкламани фақат кўрсатма бўйича аста оширинг."
+      },
+      "evidence_sources": [
+        "https://www.nasm.org/resource-center/exercise-library/leg-press"
+      ]
+    },
+    {
+      "exercise_id": "ACL_LUNGE_001",
+      "canonical_name": "Forward Lunges",
+      "source_file": "app\\services\\registries\\msk_registry.py",
+      "source_line": 7233,
+      "source_row_sha256": "110450d0a62a6e3e356649088a13727ca93916569ba3c18d4a31ce6d770fd4a0",
+      "clinical_representation": {
+        "canonical_instruction": "Step forwards into a split stance. Bend both knees through a shallow permitted range, keeping the front heel down and front knee aligned with the foot. Push through the front foot to rise and return. Deepen only with control. Do not begin during the protected early phase after knee replacement without clearance.",
+        "source_precautions": [
+          "Control knee tracking",
+          "Start shallow, progress depth"
+        ],
+        "source_contraindications": [
+          "total_knee_arthroplasty_early"
+        ],
+        "patient_specific_dose_separate": true,
+        "evidence_role": "Movement mechanics checked against named primary or clinician-authored source; exact registry precautions retained with surgical clearance taking precedence. Source population does not establish eligibility for every registry indication."
+      },
+      "instructions": {
+        "en": "Step forwards into a split stance. Bend both knees through a shallow permitted range, keeping the front heel down and front knee aligned with the foot. Push through the front foot to rise and return. Deepen only with control. Do not begin during the protected early phase after knee replacement without clearance.",
+        "ru": "Сделайте шаг вперёд в разножку. Неглубоко согните оба колена в разрешённых пределах, сохраняя переднюю пятку на полу и колено по направлению стопы. Оттолкнитесь передней стопой, поднимитесь и вернитесь. Увеличивайте глубину только при контроле. Не начинайте в ранней защитной фазе после замены колена без разрешения.",
+        "uz-Latn": "Bir oyoq bilan oldinga qadam tashlang. Oldingi tovonni polda, tizzani panja yo‘nalishida tutib, ikkala tizzani ruxsat etilgan kichik oraliqda buking. Oldingi panja bilan itarilib ko‘tariling va qayting. Chuqurlikni faqat nazorat saqlanganda oshiring. Tizza bo‘g‘imi almashtirilgach, dastlabki himoya bosqichida ruxsatsiz boshlamang.",
+        "uz-Cyrl": "Бир оёқ билан олдинга қадам ташланг. Олдинги товонни полда, тиззани панжа йўналишида тутиб, иккала тиззани рухсат этилган кичик оралиқда букинг. Олдинги панжа билан итарилиб кўтарилинг ва қайтинг. Чуқурликни фақат назорат сақланганда оширинг. Тизза бўғими алмаштирилгач, дастлабки ҳимоя босқичида рухсатсиз бошламанг."
+      },
+      "evidence_sources": [
+        "https://www.rnoh.nhs.uk/patients-and-visitors/patient-information-guides/total-knee-replacement-exercise-pack"
+      ]
+    },
+    {
+      "exercise_id": "ACL_SLR_ADD_001",
+      "canonical_name": "Straight Leg Raise - Adduction",
+      "source_file": "app\\services\\registries\\msk_registry.py",
+      "source_line": 6805,
+      "source_row_sha256": "a39fb24e9f7f7e361859da1083ba156991019299adf0300aa0007d8c49e1ee31",
+      "clinical_representation": {
+        "canonical_instruction": "Lie on the exercising side. Bend the upper leg and place it in front of the straight lower leg. Lift the lower leg gently, then lower slowly without rolling your trunk. Do not use this position while posterior hip-replacement precautions prohibit crossing the midline.",
+        "source_precautions": [
+          "THA posterior: avoid past midline"
+        ],
+        "source_contraindications": [
+          "total_hip_arthroplasty_posterior"
+        ],
+        "patient_specific_dose_separate": true,
+        "evidence_role": "Movement mechanics checked against named primary or clinician-authored source; exact registry precautions retained with surgical clearance taking precedence. Source population does not establish eligibility for every registry indication."
+      },
+      "instructions": {
+        "en": "Lie on the exercising side. Bend the upper leg and place it in front of the straight lower leg. Lift the lower leg gently, then lower slowly without rolling your trunk. Do not use this position while posterior hip-replacement precautions prohibit crossing the midline.",
+        "ru": "Лягте на тренируемый бок. Согните верхнюю ногу и поставьте её перед прямой нижней ногой. Плавно поднимите нижнюю ногу и медленно опустите, не поворачивая туловище. Не используйте это положение, пока ограничения после замены тазобедренного сустава задним доступом запрещают пересекать среднюю линию.",
+        "uz-Latn": "Mashq qilinadigan tomon bilan yonboshlang. Yuqoridagi oyoqni bukib, to‘g‘ri pastki oyoq oldiga qo‘ying. Gavdani burmasdan pastki oyoqni yengil ko‘taring va asta tushiring. Son bo‘g‘imi orqa kirish yo‘li bilan almashtirilgach, o‘rta chiziqdan o‘tish taqiqlangan davrda bu holatni qo‘llamang.",
+        "uz-Cyrl": "Машқ қилинадиган томон билан ёнбошланг. Юқоридаги оёқни букиб, тўғри пастки оёқ олдига қўйинг. Гавдани бурмасдан пастки оёқни енгил кўтаринг ва аста туширинг. Сон бўғими орқа кириш йўли билан алмаштирилгач, ўрта чизиқдан ўтиш тақиқланган даврда бу ҳолатни қўлламанг."
+      },
+      "evidence_sources": [
+        "https://orthoinfo.aaos.org/globalassets/pdfs/hip-conditioning-program-2026.pdf"
+      ]
+    },
+    {
+      "exercise_id": "HIP_CLAMSHELL_001",
+      "canonical_name": "Clamshells",
+      "source_file": "app\\services\\registries\\msk_registry.py",
+      "source_line": 7626,
+      "source_row_sha256": "5e9f560c23f0cc8b6644afc58d39a89d0dd6ae33ee00420427972f529c6f21e4",
+      "clinical_representation": {
+        "canonical_instruction": "Lie on your side with knees bent and feet together. Open the upper knee while keeping your feet touching and pelvis still. Lower it slowly. Stop the opening before your trunk rolls backwards.",
+        "source_precautions": [
+          "Keep feet together",
+          "Do not rotate pelvis"
+        ],
+        "source_contraindications": [],
+        "patient_specific_dose_separate": true,
+        "evidence_role": "Movement mechanics checked against named primary or clinician-authored source; exact registry precautions retained with surgical clearance taking precedence. Source population does not establish eligibility for every registry indication."
+      },
+      "instructions": {
+        "en": "Lie on your side with knees bent and feet together. Open the upper knee while keeping your feet touching and pelvis still. Lower it slowly. Stop the opening before your trunk rolls backwards.",
+        "ru": "Лягте на бок, согнув колени и соединив стопы. Поднимайте верхнее колено, сохраняя соприкосновение стоп и неподвижность таза. Медленно опустите. Не открывайте колено дальше, если туловище начинает отклоняться назад.",
+        "uz-Latn": "Tizzalarni bukib, oyoq panjalarini birlashtirib yonboshlang. Panjalarni ajratmasdan va tosni qimirlatmasdan yuqoridagi tizzani oching. Asta tushiring. Gavda orqaga burila boshlashidan oldin ochish harakatini to‘xtating.",
+        "uz-Cyrl": "Тиззаларни букиб, оёқ панжаларини бирлаштириб ёнбошланг. Панжаларни ажратмасдан ва тосни қимирлатмасдан юқоридаги тиззани очинг. Аста туширинг. Гавда орқага бурила бошлашидан олдин очиш ҳаракатини тўхтатинг."
+      },
+      "evidence_sources": [
+        "https://orthoinfo.aaos.org/globalassets/pdfs/hip-conditioning-program-2026.pdf"
+      ]
+    },
+    {
+      "exercise_id": "HIP_STANDING_EXT_001",
+      "canonical_name": "Standing Hip Extension",
+      "source_file": "app\\services\\registries\\msk_registry.py",
+      "source_line": 7649,
+      "source_row_sha256": "be0599c1554bb0c6aa62c88bd0e9ea8f4dac3e92ec0bc1fbebc9bf6c850e9acb",
+      "clinical_representation": {
+        "canonical_instruction": "Stand upright holding a stable support. Move the straight exercising leg backwards without leaning forwards or arching your back, then return slowly. Keep your pelvis facing ahead. Do not perform during early protection after an anterior hip replacement until your surgical team clears extension.",
+        "source_precautions": [
+          "THA anterior: limit extension early",
+          "Keep trunk upright"
+        ],
+        "source_contraindications": [
+          "total_hip_arthroplasty_anterior_early"
+        ],
+        "patient_specific_dose_separate": true,
+        "evidence_role": "Movement mechanics checked against named primary or clinician-authored source; exact registry precautions retained with surgical clearance taking precedence. Source population does not establish eligibility for every registry indication."
+      },
+      "instructions": {
+        "en": "Stand upright holding a stable support. Move the straight exercising leg backwards without leaning forwards or arching your back, then return slowly. Keep your pelvis facing ahead. Do not perform during early protection after an anterior hip replacement until your surgical team clears extension.",
+        "ru": "Стойте прямо, держась за устойчивую опору. Отведите прямую тренируемую ногу назад, не наклоняясь вперёд и не прогибая поясницу, затем медленно верните. Держите таз направленным вперёд. В раннем защитном периоде после замены тазобедренного сустава передним доступом не выполняйте до разрешения разгибания хирургической командой.",
+        "uz-Latn": "Mustahkam tayanchni ushlab tik turing. Oldinga egilmasdan va belni ortiqcha qayirmasdan to‘g‘ri oyoqni orqaga olib boring, keyin asta qaytaring. Tos oldinga qarasin. Son bo‘g‘imi oldingi kirish yo‘li bilan almashtirilgach, dastlabki himoya davrida jarrohlik jamoasi oyoqni orqaga uzatishga ruxsat bermaguncha bajarmang.",
+        "uz-Cyrl": "Мустаҳкам таянчни ушлаб тик туринг. Олдинга эгилмасдан ва белни ортиқча қайирмасдан тўғри оёқни орқага олиб боринг, кейин аста қайтаринг. Тос олдинга қарасин. Сон бўғими олдинги кириш йўли билан алмаштирилгач, дастлабки ҳимоя даврида жарроҳлик жамоаси оёқни орқага узатишга рухсат бермагунча бажарманг."
+      },
+      "evidence_sources": [
+        "https://www.nbt.nhs.uk/our-services/a-z-services/orthopaedic-planned-elective/orthopaedic-planned-patient-information-leaflets/preparation-your-short-stay-hip-replacement"
+      ]
+    },
+    {
+      "exercise_id": "HIP_STANDING_ABD_001",
+      "canonical_name": "Standing Hip Abduction",
+      "source_file": "app\\services\\registries\\msk_registry.py",
+      "source_line": 7671,
+      "source_row_sha256": "ce130bac64c1db5975a6d5672c555329263e36ab050905f5622fb61d9538f60e",
+      "clinical_representation": {
+        "canonical_instruction": "Stand upright holding a stable support. Move the straight leg sideways, keeping your pelvis level and trunk upright. Return slowly to the starting position without swinging or crossing the leg past the midline.",
+        "source_precautions": [
+          "Hold support for balance",
+          "Keep pelvis level"
+        ],
+        "source_contraindications": [],
+        "patient_specific_dose_separate": true,
+        "evidence_role": "Movement mechanics checked against named primary or clinician-authored source; exact registry precautions retained with surgical clearance taking precedence. Source population does not establish eligibility for every registry indication."
+      },
+      "instructions": {
+        "en": "Stand upright holding a stable support. Move the straight leg sideways, keeping your pelvis level and trunk upright. Return slowly to the starting position without swinging or crossing the leg past the midline.",
+        "ru": "Стойте прямо, держась за устойчивую опору. Отведите прямую ногу в сторону, сохраняя таз ровным и туловище вертикальным. Медленно верните в исходное положение без маха и без пересечения средней линии.",
+        "uz-Latn": "Mustahkam tayanchni ushlab tik turing. Tosni tekis va gavdani tik tutib, to‘g‘ri oyoqni yon tomonga olib boring. Siltamasdan va oyoqni o‘rta chiziqdan o‘tkazmasdan boshlang‘ich holatga asta qaytaring.",
+        "uz-Cyrl": "Мустаҳкам таянчни ушлаб тик туринг. Тосни текис ва гавдани тик тутиб, тўғри оёқни ён томонга олиб боринг. Силтамасдан ва оёқни ўрта чизиқдан ўтказмасдан бошланғич ҳолатга аста қайтаринг."
+      },
+      "evidence_sources": [
+        "https://www.nbt.nhs.uk/our-services/a-z-services/orthopaedic-planned-elective/orthopaedic-planned-patient-information-leaflets/preparation-your-short-stay-hip-replacement"
+      ]
+    },
+    {
+      "exercise_id": "ACL_PATELLAR_MOB_001",
+      "canonical_name": "Patellar Mobilization",
+      "source_file": "app\\services\\registries\\msk_registry.py",
+      "source_line": 6857,
+      "source_row_sha256": "62a3d92b92a1fdf62fab75a3c0fd00f6c102aa97a9ba1eca6087431c57cb844b",
+      "clinical_representation": {
+        "canonical_instruction": "With the leg straight and thigh relaxed, gently guide the kneecap from side to side using the technique your therapist showed you. Move the kneecap rather than only the skin; never force against swelling. Do not perform over a patellar fracture or after patellar tendon repair without explicit surgical clearance.",
+        "source_precautions": [
+          "Gentle pressure",
+          "Avoid if excessive swelling"
+        ],
+        "source_contraindications": [
+          "patellar_fracture",
+          "patellar_tendon_repair"
+        ],
+        "patient_specific_dose_separate": true,
+        "evidence_role": "Movement mechanics checked against named primary or clinician-authored source; exact registry precautions retained with surgical clearance taking precedence. Source population does not establish eligibility for every registry indication."
+      },
+      "instructions": {
+        "en": "With the leg straight and thigh relaxed, gently guide the kneecap from side to side using the technique your therapist showed you. Move the kneecap rather than only the skin; never force against swelling. Do not perform over a patellar fracture or after patellar tendon repair without explicit surgical clearance.",
+        "ru": "Выпрямите ногу и расслабьте бедро. Мягко сдвигайте надколенник из стороны в сторону по показанной специалистом технике. Двигайте сам надколенник, а не только кожу; не преодолевайте отёк силой. Не выполняйте при переломе надколенника или после сшивания его сухожилия без прямого разрешения хирурга.",
+        "uz-Latn": "Oyoqni to‘g‘ri tutib, son mushagini bo‘shashtiring. Mutaxassis ko‘rsatgan usulda tizza qopqog‘ini yon tomonlarga yengil siljiting. Faqat terini emas, qopqoqning o‘zini siljiting; shish tufayli qarshilikni kuch bilan yengmang. Tizza qopqog‘i singanda yoki uning payi tikilgach jarrohning aniq ruxsatisiz bajarmang.",
+        "uz-Cyrl": "Оёқни тўғри тутиб, сон мушагини бўшаштиринг. Мутахассис кўрсатган усулда тизза қопқоғини ён томонларга енгил силжитинг. Фақат терини эмас, қопқоқнинг ўзини силжитинг; шиш туфайли қаршиликни куч билан енгманг. Тизза қопқоғи синганда ёки унинг пайи тикилгач жарроҳнинг аниқ рухсатисиз бажарманг."
+      },
+      "evidence_sources": [
+        "https://www.uhcw.nhs.uk/download/clientfiles/files/Patient%20Information%20Leaflets/Clinical%20Support%20Services/Therapies/Physiotherapy/Tibial%20tubercle%20osteotomy%20%28TTO%29.pdf"
+      ]
+    },
+    {
+      "exercise_id": "SHLD_AAROM_FLEX_001",
+      "canonical_name": "Active-Assisted ROM - Flexion (Pulley)",
+      "source_file": "app\\services\\registries\\msk_registry.py",
+      "source_line": 7844,
+      "source_row_sha256": "3b62f4d4d79174f4caa70c448cc139c07c5afb17bad61c97209171b2ec4a78a1",
+      "clinical_representation": {
+        "canonical_instruction": "Sit or stand beneath a securely fixed overhead pulley, holding a handle in each hand. Pull down with the unaffected arm to help raise the exercising arm in front, then lower it slowly. Stay within the permitted range. Begin this assisted movement only when your plan allows progression from passive movement.",
+        "source_precautions": [
+          "Progress from PROM when tolerated"
+        ],
+        "source_contraindications": [],
+        "patient_specific_dose_separate": true,
+        "evidence_role": "Movement mechanics checked against named primary or clinician-authored source; exact registry precautions retained with surgical clearance taking precedence. Source population does not establish eligibility for every registry indication."
+      },
+      "instructions": {
+        "en": "Sit or stand beneath a securely fixed overhead pulley, holding a handle in each hand. Pull down with the unaffected arm to help raise the exercising arm in front, then lower it slowly. Stay within the permitted range. Begin this assisted movement only when your plan allows progression from passive movement.",
+        "ru": "Сядьте или встаньте под надёжно закреплённым верхним блоком, взяв по рукоятке в каждую руку. Здоровой рукой тяните вниз, помогая тренируемой руке подняться впереди, затем медленно опустите её. Соблюдайте разрешённую амплитуду. Начинайте только когда план допускает переход от пассивного движения к движению с помощью.",
+        "uz-Latn": "Tepada mustahkam o‘rnatilgan blok ostida o‘tiring yoki turing, har qo‘lda bittadan tutqichni ushlang. Sog‘lom qo‘l bilan pastga tortib, mashq qilinayotgan qo‘lni oldindan ko‘tarishga yordam bering, keyin asta tushiring. Ruxsat etilgan chegaradan chiqmang. Reja passiv harakatdan yordamli harakatga o‘tishga ruxsat bergandagina boshlang.",
+        "uz-Cyrl": "Тепада мустаҳкам ўрнатилган блок остида ўтиринг ёки туринг, ҳар қўлда биттадан тутқични ушланг. Соғлом қўл билан пастга тортиб, машқ қилинаётган қўлни олдиндан кўтаришга ёрдам беринг, кейин аста туширинг. Рухсат этилган чегарадан чиқманг. Режа пассив ҳаракатдан ёрдамли ҳаракатга ўтишга рухсат бергандагина бошланг."
+      },
+      "evidence_sources": [
+        "https://www.ouh.nhs.uk/patient-guide/leaflets/files/86594shoulder.pdf"
+      ]
+    },
+    {
+      "exercise_id": "SHLD_ISOMETRIC_ER_001",
+      "canonical_name": "Isometric External Rotation",
+      "source_file": "app\\services\\registries\\msk_registry.py",
+      "source_line": 7870,
+      "source_row_sha256": "f1e6d553a0504e5f9847b4550bf5fad6849b3d5cbe50c065b9e5193d7ed37adf",
+      "clinical_representation": {
+        "canonical_instruction": "Keep your bent elbow beside your trunk. Gently press the outside of your hand against a wall as if turning the forearm outwards, without moving the shoulder. Release slowly. Use submaximal, pain-free effort. Do not perform during the protected early phase after infraspinatus repair unless your surgical team permits it.",
+        "source_precautions": [
+          "Submaximal effort initially",
+          "No pain with contraction"
+        ],
+        "source_contraindications": [
+          "infraspinatus_repair_early"
+        ],
+        "patient_specific_dose_separate": true,
+        "evidence_role": "Movement mechanics checked against named primary or clinician-authored source; exact registry precautions retained with surgical clearance taking precedence. Source population does not establish eligibility for every registry indication."
+      },
+      "instructions": {
+        "en": "Keep your bent elbow beside your trunk. Gently press the outside of your hand against a wall as if turning the forearm outwards, without moving the shoulder. Release slowly. Use submaximal, pain-free effort. Do not perform during the protected early phase after infraspinatus repair unless your surgical team permits it.",
+        "ru": "Держите согнутый локоть возле туловища. Мягко давите наружной стороной кисти на стену, словно поворачивая предплечье наружу, без движения в плече. Медленно расслабьтесь. Усилие должно быть неполным и безболезненным. После сшивания подостной мышцы не выполняйте в ранней защитной фазе без разрешения хирургической команды.",
+        "uz-Latn": "Bukilgan tirsakni gavda yonida tuting. Yelkani qimirlatmasdan, bilakni tashqariga burayotgandek qo‘l panjasining tashqi tomonini devorga yengil bosing. Asta bo‘shashtiring. To‘liq kuch ishlatmang va og‘riq chaqirmang. Kurak qirrasi ostidagi mushak tikilgach, dastlabki himoya bosqichida jarrohlik jamoasi ruxsatisiz bajarmang.",
+        "uz-Cyrl": "Букилган тирсакни гавда ёнида тутинг. Елкани қимирлатмасдан, билакни ташқарига бураётгандек қўл панжасининг ташқи томонини деворга енгил босинг. Аста бўшаштиринг. Тўлиқ куч ишлатманг ва оғриқ чақирманг. Курак қирраси остидаги мушак тикилгач, дастлабки ҳимоя босқичида жарроҳлик жамоаси рухсатисиз бажарманг."
+      },
+      "evidence_sources": [
+        "https://msk-bexley.nhs.uk/conditions/shoulder-pain/rotator-cuff-tears"
+      ]
+    },
+    {
+      "exercise_id": "SHLD_ISOMETRIC_IR_001",
+      "canonical_name": "Isometric Internal Rotation",
+      "source_file": "app\\services\\registries\\msk_registry.py",
+      "source_line": 7896,
+      "source_row_sha256": "8034cc40868b56b344c20ac0627c24c47d0c01f126d2381dcaa9627ccce570c4",
+      "clinical_representation": {
+        "canonical_instruction": "Keep your bent elbow beside your trunk. Gently press your palm against a doorframe as if turning your hand towards your abdomen, without moving the shoulder. Release slowly. After subscapularis repair, avoid this during the initial 6 weeks and resume only when your surgical protocol permits.",
+        "source_precautions": [
+          "Subscap repair: delay 6 weeks"
+        ],
+        "source_contraindications": [
+          "subscapularis_repair_early"
+        ],
+        "patient_specific_dose_separate": true,
+        "evidence_role": "Movement mechanics checked against named primary or clinician-authored source; exact registry precautions retained with surgical clearance taking precedence. Source population does not establish eligibility for every registry indication."
+      },
+      "instructions": {
+        "en": "Keep your bent elbow beside your trunk. Gently press your palm against a doorframe as if turning your hand towards your abdomen, without moving the shoulder. Release slowly. After subscapularis repair, avoid this during the initial 6 weeks and resume only when your surgical protocol permits.",
+        "ru": "Держите согнутый локоть возле туловища. Мягко давите ладонью на дверной косяк, словно поворачивая кисть к животу, без движения в плече. Медленно расслабьтесь. После сшивания подлопаточной мышцы не выполняйте первые 6 недель; возобновляйте только по разрешению послеоперационного протокола.",
+        "uz-Latn": "Bukilgan tirsakni gavda yonida tuting. Yelkani qimirlatmasdan, panjani qoringa burayotgandek kaftni eshik romiga yengil bosing. Asta bo‘shashtiring. Kurak osti mushagi tikilgach, dastlabki 6 hafta bajarmang; faqat operatsiyadan keyingi protokol ruxsat berganda qayta boshlang.",
+        "uz-Cyrl": "Букилган тирсакни гавда ёнида тутинг. Елкани қимирлатмасдан, панжани қоринга бураётгандек кафтни эшик ромига енгил босинг. Аста бўшаштиринг. Курак ости мушаги тикилгач, дастлабки 6 ҳафта бажарманг; фақат операциядан кейинги протокол рухсат берганда қайта бошланг."
+      },
+      "evidence_sources": [
+        "https://msk-bexley.nhs.uk/conditions/shoulder-pain/rotator-cuff-tears"
+      ]
+    },
+    {
+      "exercise_id": "SHLD_ROWS_001",
+      "canonical_name": "Rows (Scapular Strengthening)",
+      "source_file": "app\\services\\registries\\msk_registry.py",
+      "source_line": 7975,
+      "source_row_sha256": "14d6932eb3399d3c6ef43c99d4a60bc465d7157387d6101b17b0a2be6e1ed508",
+      "clinical_representation": {
+        "canonical_instruction": "Secure the resistance band to a stable anchor. Keep elbows close to your sides; pull them backwards while drawing shoulder blades together. Return slowly without shrugging or jerking. Use the resistance prescribed for you.",
+        "source_precautions": [
+          "Squeeze scapulae together",
+          "Keep elbows close to body"
+        ],
+        "source_contraindications": [],
+        "patient_specific_dose_separate": true,
+        "evidence_role": "Movement mechanics checked against named primary or clinician-authored source; exact registry precautions retained with surgical clearance taking precedence. Source population does not establish eligibility for every registry indication."
+      },
+      "instructions": {
+        "en": "Secure the resistance band to a stable anchor. Keep elbows close to your sides; pull them backwards while drawing shoulder blades together. Return slowly without shrugging or jerking. Use the resistance prescribed for you.",
+        "ru": "Закрепите эластичную ленту на устойчивой опоре. Держите локти возле туловища и отводите их назад, сводя лопатки. Медленно вернитесь, не поднимая плечи и не делая рывков. Используйте назначенное сопротивление.",
+        "uz-Latn": "Elastik tasmani mustahkam tayanchga mahkamlang. Tirsaklarni gavda yonida tutib, kuraklarni yaqinlashtirgan holda orqaga torting. Yelkalarni ko‘tarmasdan va siltanmasdan asta qayting. Sizga belgilangan qarshilikdan foydalaning.",
+        "uz-Cyrl": "Эластик тасмани мустаҳкам таянчга маҳкамланг. Тирсакларни гавда ёнида тутиб, куракларни яқинлаштирган ҳолда орқага тортинг. Елкаларни кўтармасдан ва силтанмасдан аста қайтинг. Сизга белгиланган қаршиликдан фойдаланинг."
+      },
+      "evidence_sources": [
+        "https://www.orthoinfo.org/recovery/rotator-cuff-and-shoulder-conditioning-program/"
+      ]
+    },
+    {
+      "exercise_id": "SHLD_CAPSULAR_STRETCH_001",
+      "canonical_name": "Cross-Body Stretch (Posterior Capsule)",
+      "source_file": "app\\services\\registries\\msk_registry.py",
+      "source_line": 7997,
+      "source_row_sha256": "f52cc43e25459ca1681eef2e8a74584cac2ded5fb13645eb435a6bca4b4480ba",
+      "clinical_representation": {
+        "canonical_instruction": "Bring the arm across your chest, supporting the upper arm with your other hand. Gently draw it closer until a comfortable stretch is felt behind the shoulder; release gradually. Do not press on the elbow. Do not use this stretch with posterior shoulder instability or during protection after posterior labral repair.",
+        "source_precautions": [
+          "Avoid if posterior instability"
+        ],
+        "source_contraindications": [
+          "posterior_labral_repair"
+        ],
+        "patient_specific_dose_separate": true,
+        "evidence_role": "Movement mechanics checked against named primary or clinician-authored source; exact registry precautions retained with surgical clearance taking precedence. Source population does not establish eligibility for every registry indication."
+      },
+      "instructions": {
+        "en": "Bring the arm across your chest, supporting the upper arm with your other hand. Gently draw it closer until a comfortable stretch is felt behind the shoulder; release gradually. Do not press on the elbow. Do not use this stretch with posterior shoulder instability or during protection after posterior labral repair.",
+        "ru": "Проведите руку перед грудью, поддерживая другой рукой плечо выше локтя. Мягко притяните до комфортного растяжения сзади плеча, затем постепенно отпустите. Не давите на локоть. Не выполняйте при задней нестабильности плеча или в защитный период после сшивания задней части суставной губы.",
+        "uz-Latn": "Qo‘lni ko‘krak oldidan o‘tkazib, boshqa qo‘l bilan tirsakdan yuqorisini ushlang. Yelka orqasida qulay cho‘zilish sezilguncha yengil yaqinlashtiring, so‘ng asta qo‘yib yuboring. Tirsakka bosmang. Yelkaning orqa beqarorligida yoki bo‘g‘im labining orqa qismi tikilgandan keyingi himoya davrida bajarmang.",
+        "uz-Cyrl": "Қўлни кўкрак олдидан ўтказиб, бошқа қўл билан тирсакдан юқорисини ушланг. Елка орқасида қулай чўзилиш сезилгунча енгил яқинлаштиринг, сўнг аста қўйиб юборинг. Тирсакка босманг. Елканинг орқа беқарорлигида ёки бўғим лабининг орқа қисми тикилгандан кейинги ҳимоя даврида бажарманг."
+      },
+      "evidence_sources": [
+        "https://www.orthoinfo.org/recovery/rotator-cuff-and-shoulder-conditioning-program/"
+      ]
+    },
+    {
+      "exercise_id": "SHLD_SCAPULAR_SQUEEZE_001",
+      "canonical_name": "Scapular Retraction (Squeezes)",
+      "source_file": "app\\services\\registries\\msk_registry.py",
+      "source_line": 7948,
+      "source_row_sha256": "e0ea556f567a398151751bc3081ca8985975de154d0f9471d50a77e356f86c1a",
+      "clinical_representation": {
+        "canonical_instruction": "Sit or stand upright with relaxed arms. Gently draw your shoulder blades towards each other and down, keeping your neck relaxed. Hold for the prescribed time, then release. Avoid lifting your shoulders towards your ears or forcing the movement.",
+        "source_precautions": [
+          "Safe for most shoulder conditions"
+        ],
+        "source_contraindications": [],
+        "patient_specific_dose_separate": true,
+        "evidence_role": "Movement mechanics checked against named primary or clinician-authored source; exact registry precautions retained with surgical clearance taking precedence. Source population does not establish eligibility for every registry indication."
+      },
+      "instructions": {
+        "en": "Sit or stand upright with relaxed arms. Gently draw your shoulder blades towards each other and down, keeping your neck relaxed. Hold for the prescribed time, then release. Avoid lifting your shoulders towards your ears or forcing the movement.",
+        "ru": "Сядьте или встаньте прямо, расслабив руки. Мягко сведите лопатки и опустите их, сохраняя шею расслабленной. Удерживайте назначенное время, затем расслабьтесь. Не поднимайте плечи к ушам и не форсируйте движение.",
+        "uz-Latn": "Qo‘llarni bo‘sh qo‘yib tik o‘tiring yoki turing. Bo‘yinni bo‘sh tutib, kuraklarni yengil bir-biriga yaqinlashtiring va pastga tushiring. Belgilangan vaqt ushlab, keyin bo‘shashtiring. Yelkalarni quloqlarga ko‘tarmang va harakatni zo‘rlamang.",
+        "uz-Cyrl": "Қўлларни бўш қўйиб тик ўтиринг ёки туринг. Бўйинни бўш тутиб, куракларни енгил бир-бирига яқинлаштиринг ва пастга туширинг. Белгиланган вақт ушлаб, кейин бўшаштиринг. Елкаларни қулоқларга кўтарманг ва ҳаракатни зўрламанг."
+      },
+      "evidence_sources": [
+        "https://msk-bexley.nhs.uk/conditions/shoulder-pain/rotator-cuff-tears"
+      ]
+    },
+    {
+      "exercise_id": "ACL_STEP_DOWN_001",
+      "canonical_name": "Step-Downs (Eccentric Control)",
+      "source_file": "app\\services\\registries\\msk_registry.py",
+      "source_line": 7032,
+      "source_row_sha256": "c755e5cb6a2f3a81ad8df198969794a7677c1b8c0a9a41477c6e89c645eb7936",
+      "clinical_representation": {
+        "canonical_instruction": "Stand on a low step with support nearby. Bend the supporting knee to lower the other heel towards the floor over 3–4 seconds, then return under control. Keep the pelvis level and the knee aligned with the foot rather than falling inwards. Use the step height allowed by your rehabilitation plan.",
+        "source_precautions": [
+          "Control knee tracking",
+          "Slow descent 3-4 seconds"
+        ],
+        "source_contraindications": [],
+        "patient_specific_dose_separate": true,
+        "evidence_role": "Movement mechanics checked against named primary or clinician-authored source; exact registry precautions retained with surgical clearance taking precedence. Source population does not establish eligibility for every registry indication."
+      },
+      "instructions": {
+        "en": "Stand on a low step with support nearby. Bend the supporting knee to lower the other heel towards the floor over 3–4 seconds, then return under control. Keep the pelvis level and the knee aligned with the foot rather than falling inwards. Use the step height allowed by your rehabilitation plan.",
+        "ru": "Встаньте на невысокую ступеньку рядом с опорой. Сгибая опорное колено, опускайте пятку другой ноги к полу за 3–4 секунды, затем контролируемо вернитесь. Держите таз ровно, а колено на одной линии со стопой, не заваливая внутрь. Высота ступеньки должна соответствовать плану реабилитации.",
+        "uz-Latn": "Yaqinda tayanch bo‘lgan past pog‘onaga turing. Tayanch oyoq tizzasini bukib, boshqa oyoq tovonini 3–4 soniyada pol tomon tushiring, so‘ng nazorat bilan qayting. Tosni tekis, tizzani esa oyoq panjasi yo‘nalishida tuting; ichkariga og‘dirmang. Pog‘ona balandligi reabilitatsiya rejangizga mos bo‘lsin.",
+        "uz-Cyrl": "Яқинда таянч бўлган паст поғонага туринг. Таянч оёқ тиззасини букиб, бошқа оёқ товонини 3–4 сонияда пол томон туширинг, сўнг назорат билан қайтинг. Тосни текис, тиззани эса оёқ панжаси йўналишида тутинг; ичкарига оғдирманг. Поғона баландлиги реабилитация режангизга мос бўлсин."
+      },
+      "evidence_sources": [
+        "https://www.rnoh.nhs.uk/patients-and-visitors/patient-information-guides/total-knee-replacement-exercise-pack"
+      ]
+    }
+  ]
+}

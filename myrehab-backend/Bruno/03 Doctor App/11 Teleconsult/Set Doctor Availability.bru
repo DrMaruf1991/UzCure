@@ -1,0 +1,43 @@
+meta {
+  name: Set Doctor Availability
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/api/teleconsult/doctor/availability?day_of_week=1&start_time=<Start Time>&end_time=<End Time>
+  body: none
+  auth: bearer
+}
+
+params:query {
+  day_of_week: 1
+  start_time: <Start Time>
+  end_time: <End Time>
+  ~slot_duration_minutes: 30
+}
+
+auth:bearer {
+  token: {{doctorAccessToken}}
+}
+
+docs {
+  # Set Doctor Availability
+
+  `POST /api/teleconsult/doctor/availability`
+
+  | | |
+  |---|---|
+  | App | `doctor` |
+  | Role required | `doctor` |
+  | Auth | Bearer `{{doctorAccessToken}}` |
+  | Route group | `doctor_write` |
+  | Rollout | `disabled` - reviewed and mounted, but NOT cleared for client rollout. It answers if you call it -- confirm with the backend team before shipping a screen on it. |
+
+  **Retry (server_idempotent).** Repeating the call produces the same end state, so a retry is safe -- but it is a WRITE, so retry with backoff, not in a tight loop.
+
+  ## Responses
+  - `200` Successful Response
+  - `422` Validation Error
+
+}

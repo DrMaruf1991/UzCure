@@ -1,0 +1,11 @@
+#!/bin/sh
+# Block AI co-author / signature trailers in commit messages.
+# Enable: git config core.hooksPath .githooks
+msg_file="$1"
+if grep -iE "^[[:space:]]*Co-[Aa]uthored-[Bb]y:.*([Cc]laude|noreply@anthropic|[Cc]hatgpt|[Gg]pt-[0-9]|[Aa]ssistant)" "$msg_file" >/dev/null \
+  || grep -iE "(🤖[[:space:]]*Generated|Generated with[[:space:]]+\[?[Cc]laude|--[[:space:]]*[Cc]laude Code|AI-assisted)" "$msg_file" >/dev/null; then
+  echo "commit-msg: blocked AI signature trailer in commit message"
+  echo "Strip 'Co-Authored-By: Claude...' / 'Generated with Claude Code' / '🤖' and try again."
+  exit 1
+fi
+exit 0

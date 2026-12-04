@@ -1,0 +1,47 @@
+meta {
+  name: Book Teleconsult Session
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/api/teleconsult/book
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{patientAccessToken}}
+}
+
+body:json {
+  {
+    "doctor_id": 1,
+    "scheduled_at": "2026-09-05T09:00:00Z",
+    "duration_minutes": 30,
+    "title": "<string>"
+  }
+}
+
+docs {
+  # Book Teleconsult Session
+
+  `POST /api/teleconsult/book`
+
+  Patient requests a teleconsult session with assigned doctor.
+
+  | | |
+  |---|---|
+  | App | `patient` |
+  | Role required | `patient` |
+  | Auth | Bearer `{{patientAccessToken}}` |
+  | Route group | `patient_write` |
+  | Rollout | `shadow` - reviewed and mounted; the client may build against it. |
+
+  **Retry (no_automatic_retry).** Never retry automatically. A repeat has a consequence outside the database -- an alert fires, a lockout counter increments, somebody's phone rings.
+
+  ## Responses
+  - `200` Successful Response
+  - `422` Validation Error
+
+}

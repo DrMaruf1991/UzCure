@@ -1,0 +1,42 @@
+meta {
+  name: Get Patient Unread Count
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/api/patient/notifications/unread-count
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{patientAccessToken}}
+}
+
+docs {
+  # Get Patient Unread Count
+
+  `GET /api/patient/notifications/unread-count`
+
+  Single-COUNT unread badge feed for the header bell.
+
+  Mirrors the list endpoint's visibility filters (doctor-only types hidden,
+  stale ephemeral rows aged out) but runs one COUNT instead of the full
+  list + 3 count cards the bell previously polled.
+
+  | | |
+  |---|---|
+  | App | `patient` |
+  | Role required | `patient` |
+  | Auth | Bearer `{{patientAccessToken}}` |
+  | Route group | `patient_read` |
+  | Rollout | `shadow` - reviewed and mounted; the client may build against it. |
+
+  **Retry (safe_client_retry).** Safe to retry on timeout or 5xx with exponential backoff. Nothing changes server-side.
+
+  ## Responses
+  - `200` Successful Response
+  - `422` Validation Error
+
+}

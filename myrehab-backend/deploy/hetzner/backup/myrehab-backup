@@ -1,0 +1,130 @@
+#!/usr/bin/env bash
+# MyRehab backups on the Hetzner host.
+#
+#   myrehab-backup <env> <action>      or      myrehab-backup <env>:<action>
+#
+#   env      prod | staging
+#   action   full          pgBackRest full backup (the base for point-in-time recovery)
+#            diff          pgBackRest differential backup
+#            dump          pg_dump of every database + roles, independent of pgBackRest
+#            files         uploads, this environment's configuration and the infra tree
+#            check         fails when any backup is older than it should be
+#            restore-test  restores the latest pgBackRest backup into a throwaway
+#                          server and checks the data is there
+#
+# Everything lands under /srv/myrehab/backups/<env>/ on the RAID1 array. That
+# survives a failed disk, not the loss of the server: copy a dump off the host
+# regularly. Each run writes a status file under /srv/myrehab/status/.
+set -euo pipefail
+
+if [[ $# -eq 1 && $1 == *:* ]]; then set -- "${1%%:*}" "${1#*:}"; fi
+ENV=${1:?usage: myrehab-backup <env> <action>}
+ACTION=${2:?usage: myrehab-backup <env> <action>}
+[[ $ENV == prod || $ENV == staging ]] || { echo "unknown env: $ENV" >&2; exit 2; }
+
+ROOT=/srv/myrehab
+BK=$ROOT/backups/$ENV
+PG=myrehab-$ENV-postgres-1
+IMAGE=myrehab-postgres:16-pgbackrest
+STATUS_DIR=$ROOT/status
+KEEP_DAYS=14
+mkdir -p "$STATUS_DIR"
+umask 077
+
+log() { echo "[$(date -u +%FT%TZ)] $ENV/$ACTION: $*"; }
+stamp() { date -u +%Y%m%dT%H%M%SZ; }
+status() {  # status <ok|failed> <detail>
+  printf '{"env":"%s","action":"%s","result":"%s","at":"%s","detail":%s}\n' \
+    "$ENV" "$ACTION" "$1" "$(date -u +%FT%TZ)" "$(jq -Rn --arg d "$2" '$d')" \
+    > "$STATUS_DIR/backup-$ENV-$ACTION.json"
+}
+trap 'status failed "exit $? at line $LINENO"' ERR
+
+# shellcheck disable=SC1090
+set -a; . "$ROOT/env/$ENV/db.env"; set +a
+pgexec() { docker exec -u postgres "$PG" "$@"; }
+
+case $ACTION in
+  full|diff)
+    pgexec pgbackrest --stanza="$ENV" --type="$ACTION" backup
+    status ok "$(pgexec pgbackrest --stanza="$ENV" --output=json info | jq -r '.[0].backup[-1].label')"
+    ;;
+
+  dump)
+    out=$BK/dumps; mkdir -p "$out"; ts=$(stamp)
+    dbs=$(pgexec psql -U "$POSTGRES_USER" -d postgres -Atc \
+      "select datname from pg_database where not datistemplate and datname <> 'postgres' order by 1")
+    for db in $dbs; do
+      f=$out/$db-$ts.dump
+      pgexec pg_dump -U "$POSTGRES_USER" --format=custom --compress=zstd:3 "$db" > "$f.part"
+      mv "$f.part" "$f"
+      (cd "$out" && sha256sum "$(basename "$f")" > "$(basename "$f").sha256")
+    done
+    pgexec pg_dumpall -U "$POSTGRES_USER" --globals-only --no-role-passwords > "$out/globals-$ts.sql"
+    find "$out" -type f -mtime +$KEEP_DAYS -delete
+    status ok "$(echo "$dbs" | wc -w | tr -d ' ') database(s) at $ts"
+    ;;
+
+  files)
+    out=$BK/files; mkdir -p "$out"; ts=$(stamp)
+    f=$out/files-$ts.tar.zst
+    tar --zstd -cf "$f.part" -C "$ROOT" "data/$ENV/uploads" "env/$ENV" infra
+    mv "$f.part" "$f"
+    (cd "$out" && sha256sum "$(basename "$f")" > "$(basename "$f").sha256")
+    find "$out" -type f -mtime +$KEEP_DAYS -delete
+    status ok "$(du -h "$f" | cut -f1) at $ts"
+    ;;
+
+  check)
+    problems=()
+    # WAL archiving works end to end (forces a segment switch and waits for it).
+    pgexec pgbackrest --stanza="$ENV" check >/dev/null 2>&1 || problems+=("wal archiving")
+    last=$(pgexec pgbackrest --stanza="$ENV" --output=json info | jq -r '.[0].backup[-1].timestamp.stop // 0')
+    (( $(date +%s) - last < 26*3600 )) || problems+=("pgbackrest backup older than 26h")
+    newest_dump=$(find "$BK/dumps" -name '*.dump' -mmin -$((26*60)) 2>/dev/null | head -1)
+    [[ -n $newest_dump ]] || problems+=("no dump in 26h")
+    if [[ $ENV == prod ]]; then
+      newest_files=$(find "$BK/files" -name '*.tar.zst' -mmin -$((26*60)) 2>/dev/null | head -1)
+      [[ -n $newest_files ]] || problems+=("no files backup in 26h")
+    fi
+    free=$(df --output=pcent "$ROOT" | tail -1 | tr -dc 0-9)
+    (( free < 85 )) || problems+=("disk ${free}% used")
+    if (( ${#problems[@]} )); then
+      status failed "$(IFS=';'; echo "${problems[*]}")"; log "FAILED: ${problems[*]}"; exit 1
+    fi
+    status ok "backups fresh; disk ${free}% used"
+    ;;
+
+  restore-test)
+    work=$BK/restore-test
+    name=myrehab-restoretest-$ENV
+    docker rm -f "$name" >/dev/null 2>&1 || true
+    rm -rf "$work"; install -d -m 0700 "$work"; chown 999:999 "$work"
+    cleanup() { docker rm -f "$name" >/dev/null 2>&1 || true; rm -rf "$work"; }
+    trap 'status failed "exit $? at line $LINENO"; cleanup' ERR
+    common=(-u postgres -v "$BK/pgbackrest:/var/lib/pgbackrest"
+            -v "$ROOT/env/$ENV/pgbackrest.conf:/etc/pgbackrest/pgbackrest.conf:ro"
+            -v "$work:/restore")
+    docker run --rm "${common[@]}" "$IMAGE" \
+      pgbackrest --stanza="$ENV" --pg1-path=/restore/data --type=immediate \
+        --target-action=promote --archive-mode=off restore
+    # WAL replay refuses a max_connections lower than the primary's.
+    maxconn=$(sed -n 's/^max_connections *= *\([0-9]*\).*/\1/p' "$ROOT/infra/postgres/$ENV.conf")
+    docker run -d --name "$name" --network none "${common[@]}" -e PGDATA=/restore/data "$IMAGE" \
+      postgres -c archive_mode=off -c listen_addresses='' -c max_connections="${maxconn:-300}" >/dev/null
+    for _ in $(seq 1 60); do
+      docker exec -u postgres "$name" pg_isready -q && \
+        docker exec -u postgres "$name" psql -Atqc "select not pg_is_in_recovery()" 2>/dev/null | grep -q t && break
+      sleep 2
+    done
+    q() { docker exec -u postgres "$name" psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -Atqc "$1"; }
+    head=$(q "select version_num from alembic_version limit 1")
+    tables=$(q "select count(*) from information_schema.tables where table_schema='public'")
+    [[ -n $head && $tables -gt 50 ]]
+    cleanup; trap - ERR
+    status ok "restored; alembic head $head; $tables public tables"
+    log "restored; alembic head $head; $tables public tables"
+    ;;
+
+  *) echo "unknown action: $ACTION" >&2; exit 2 ;;
+esac

@@ -1,0 +1,1770 @@
+{
+  "schema_version": 1,
+  "records": [
+    {
+      "exercise_id": "SPINCORDINJU_015",
+      "canonical_name": "SCI Respiratory Muscle Training",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2377,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Imported identity reconciled to native procedure SCI_RESP_IMT_001; same movement and safety scope, distinct ID retained.",
+          "generated_plan_histories_used": false
+        },
+        "procedural_sources": [
+          {
+            "path": "app/services/registries/neuro_registry.py",
+            "line": 3472,
+            "exercise_id": "SCI_RESP_IMT_001",
+            "precautions": [
+              "Especially important for cervical/high thoracic",
+              "Progress resistance gradually"
+            ],
+            "contraindications": [
+              "Severe respiratory failure",
+              "Recent thoracic surgery"
+            ]
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "After your respiratory clinician has set the device, seal your lips around its mouthpiece and breathe in against the prescribed resistance as taught. Rest between breaths as instructed and let the clinician increase resistance gradually. Do not use this with severe respiratory failure or recent chest surgery without a replacement specialist plan.",
+        "canonical_english_before_localization": "After your respiratory clinician has set the device, seal your lips around its mouthpiece and breathe in against the prescribed resistance as taught. Rest between breaths as instructed and let the clinician increase resistance gradually. Do not use this with severe respiratory failure or recent chest surgery without a replacement specialist plan.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "After your respiratory clinician has set the device, seal your lips around its mouthpiece and breathe in against the prescribed resistance as taught. Rest between breaths as instructed and let the clinician increase resistance gradually. Do not use this with severe respiratory failure or recent chest surgery without a replacement specialist plan.",
+        "ru": "После настройки устройства дыхательным специалистом плотно обхватите мундштук губами и вдыхайте против назначенного сопротивления, как обучены. Отдыхайте между вдохами по инструкции; сопротивление постепенно повышает специалист. Не используйте при тяжёлой дыхательной недостаточности или недавней операции на грудной клетке без заменяющего специального плана.",
+        "uz-Latn": "Nafas mutaxassisi qurilmani sozlagach, lab bilan mundshtukni zich ushlab, o‘rgatilganidek belgilangan qarshilikka qarshi nafas oling. Ko‘rsatmaga ko‘ra nafaslar orasida dam oling, qarshilikni mutaxassis asta oshirsin. Og‘ir nafas yetishmovchiligi yoki yaqindagi ko‘krak operatsiyasida o‘rnini bosuvchi maxsus rejasiz foydalanmang.",
+        "uz-Cyrl": "Нафас мутахассиси қурилмани созлагач, лаб билан мундштукни зич ушлаб, ўргатилганидек белгиланган қаршиликка қарши нафас олинг. Кўрсатмага кўра нафаслар орасида дам олинг, қаршиликни мутахассис аста оширсин. Оғир нафас етишмовчилиги ёки яқиндаги кўкрак операциясида ўрнини босувчи махсус режасиз фойдаланманг."
+      }
+    },
+    {
+      "exercise_id": "SPINCORDINJU_016",
+      "canonical_name": "SCI Assisted Cough Training",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2378,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Imported identity reconciled to native procedure NEURO_SCI_RESP_ASSIST_COUGH_001; same movement and safety scope, distinct ID retained.",
+          "generated_plan_histories_used": false
+        },
+        "procedural_sources": [
+          {
+            "path": "app/services/registries/neuro_registry.py",
+            "line": 1821,
+            "exercise_id": "NEURO_SCI_RESP_ASSIST_COUGH_001",
+            "precautions": [
+              "Proper hand placement",
+              "Coordinate with breathing"
+            ],
+            "contraindications": [
+              "Abdominal surgery",
+              "Rib fractures"
+            ]
+          }
+        ],
+        "external_support": [
+          {
+            "url": "https://www.uhs.nhs.uk/Media/UHS-website-2019/Patientinformation/Respiratory/Manual-assisted-cough-752-PIL.pdf",
+            "supports": "Imported identity reconciled to native procedure NEURO_SCI_RESP_ASSIST_COUGH_001; same movement and safety scope, distinct ID retained.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "A respiratory therapist must first assess and teach the technique and hand placement. In the selected supported position, the trained helper places hands below the rib cage and times inward-and-upward abdominal assistance with your cough, then releases. It must not hurt. Do not perform after abdominal surgery or with rib fractures; further abdominal risks must be screened before use.",
+        "canonical_english_before_localization": "A respiratory therapist must first assess and teach the technique and hand placement. In the selected supported position, the trained helper places hands below the rib cage and times inward-and-upward abdominal assistance with your cough, then releases. It must not hurt. Do not perform after abdominal surgery or with rib fractures; further abdominal risks must be screened before use.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "A respiratory therapist must first assess and teach the technique and hand placement. In the selected supported position, the trained helper places hands below the rib cage and times inward-and-upward abdominal assistance with your cough, then releases. It must not hurt. Do not perform after abdominal surgery or with rib fractures; further abdominal risks must be screened before use.",
+        "ru": "Респираторный специалист сначала оценивает состояние и обучает технике и расположению рук. В выбранном положении с опорой обученный помощник располагает руки ниже рёбер и синхронизирует помощь давлением на живот внутрь и вверх с вашим кашлем, затем отпускает. Это не должно причинять боль. Не выполняйте после операции на животе или при переломах рёбер; перед применением исключают другие риски со стороны живота.",
+        "uz-Latn": "Nafas terapevti avval baholab, usul va qo'l joylashuvini o'rgatishi kerak. Tanlangan tayanchli holatda tayyorlangan yordamchi qo'llarini qovurg'alardan pastga qo'yib, qoringa ichkariga va yuqoriga yordamchi bosimni yo'talingiz bilan bir vaqtda beradi, keyin bo'shatadi. Og'ritmasligi kerak. Qorin operatsiyasidan keyin yoki qovurg'a sinishida bajarmang; qo'llashdan oldin boshqa qorin xavflari ham tekshirilishi kerak.",
+        "uz-Cyrl": "Нафас терапевти аввал баҳолаб, усул ва қўл жойлашувини ўргатиши керак. Танланган таянчли ҳолатда тайёрланган ёрдамчи қўлларини қовурғалардан пастга қўйиб, қоринга ичкарига ва юқорига ёрдамчи босимни йўталингиз билан бир вақтда беради, кейин бўшатади. Оғритмаслиги керак. Қорин операциясидан кейин ёки қовурға синишида бажарманг; қўллашдан олдин бошқа қорин хавфлари ҳам текширилиши керак."
+      }
+    },
+    {
+      "exercise_id": "SPINCORDINJU_023",
+      "canonical_name": "SCI Locomotor Training",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2385,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Imported identity reconciled to native procedure SCI_LOCOMOTOR_001; same movement and safety scope, distinct ID retained.",
+          "generated_plan_histories_used": false
+        },
+        "procedural_sources": [
+          {
+            "path": "app/services/registries/neuro_registry.py",
+            "line": 6581,
+            "exercise_id": "SCI_LOCOMOTOR_001",
+            "precautions": [
+              "Activity-based therapy",
+              "Harness support",
+              "Manual facilitation"
+            ],
+            "contraindications": [
+              "Unstable spine",
+              "Complete injury with no motor function below"
+            ]
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "With the trained team fitting the harness and assisting limb placement, practise the prescribed stepping pattern. Contribute the movement you can control and follow the team's support and loading limits. Do not use this active protocol with an unstable spine or complete injury without motor function below the lesion.",
+        "canonical_english_before_localization": "With the trained team fitting the harness and assisting limb placement, practise the prescribed stepping pattern. Contribute the movement you can control and follow the team's support and loading limits. Do not use this active protocol with an unstable spine or complete injury without motor function below the lesion.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "With the trained team fitting the harness and assisting limb placement, practise the prescribed stepping pattern. Contribute the movement you can control and follow the team's support and loading limits. Do not use this active protocol with an unstable spine or complete injury without motor function below the lesion.",
+        "ru": "С обученной командой, устанавливающей страховку и помогающей постановке ног, отрабатывайте назначенные шаги. Активно включайте доступное движение и соблюдайте пределы поддержки и нагрузки. Не используйте активный протокол при нестабильном позвоночнике или полной травме без двигательной функции ниже поражения.",
+        "uz-Latn": "O‘rgatilgan jamoa kamarni moslab oyoq joylashuviga yordam berganda belgilangan qadamni mashq qiling. Nazorat qila oladigan harakatni qo‘shib, jamoaning tayanch va yuk chegarasiga amal qiling. Umurtqa beqarorligi yoki shikastdan pastda harakat yo‘q to‘liq jarohatda bu faol usulni ishlatmang.",
+        "uz-Cyrl": "Ўргатилган жамоа камарни мослаб оёқ жойлашувига ёрдам берганда белгиланган қадамни машқ қилинг. Назорат қила оладиган ҳаракатни қўшиб, жамоанинг таянч ва юк чегарасига амал қилинг. Умуртқа беқарорлиги ёки шикастдан пастда ҳаракат йўқ тўлиқ жароҳатда бу фаол усулни ишлатманг."
+      }
+    },
+    {
+      "exercise_id": "SPINCORDINJU_024",
+      "canonical_name": "SCI Functional Electrical Stimulation Cycling",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2386,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Imported identity reconciled to native procedure SCI_FES_CYCLING_001; same movement and safety scope, distinct ID retained.",
+          "generated_plan_histories_used": false
+        },
+        "procedural_sources": [
+          {
+            "path": "app/services/registries/neuro_registry.py",
+            "line": 3445,
+            "exercise_id": "SCI_FES_CYCLING_001",
+            "precautions": [
+              "Skin checks before/after",
+              "Monitor for AD",
+              "Bone density screening"
+            ],
+            "contraindications": [
+              "Pacemaker",
+              "Pregnancy",
+              "Active DVT",
+              "Severe osteoporosis"
+            ]
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "After the team checks bone health and fits the electrodes and cycle, follow the prescribed assisted leg-cycling session under supervision. Check skin before and after and stop immediately for autonomic-dysreflexia symptoms, following your emergency plan. Do not use this with a pacemaker, pregnancy, active deep-vein clot or severe osteoporosis.",
+        "canonical_english_before_localization": "After the team checks bone health and fits the electrodes and cycle, follow the prescribed assisted leg-cycling session under supervision. Check skin before and after and stop immediately for autonomic-dysreflexia symptoms, following your emergency plan. Do not use this with a pacemaker, pregnancy, active deep-vein clot or severe osteoporosis.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "After the team checks bone health and fits the electrodes and cycle, follow the prescribed assisted leg-cycling session under supervision. Check skin before and after and stop immediately for autonomic-dysreflexia symptoms, following your emergency plan. Do not use this with a pacemaker, pregnancy, active deep-vein clot or severe osteoporosis.",
+        "ru": "После проверки костей и установки электродов и тренажёра командой выполняйте назначенное велодвижение ногами с помощью под наблюдением. Проверяйте кожу до и после; при симптомах автономной дисрефлексии немедленно остановитесь и следуйте экстренному плану. Не используйте при кардиостимуляторе, беременности, активном тромбозе глубоких вен или тяжёлом остеопорозе.",
+        "uz-Latn": "Jamoa suyak holatini tekshirib elektrod va velosipedni moslagach, belgilangan yordamli oyoq pedal mashg‘ulotini nazoratda bajaring. Oldin-keyin terini tekshiring; avtonom disrefleksiya alomatida darhol to‘xtab shoshilinch rejaga amal qiling. Yurak stimulyatori, homiladorlik, faol chuqur vena trombi yoki og‘ir osteoporozda ishlatmang.",
+        "uz-Cyrl": "Жамоа суяк ҳолатини текшириб электрод ва велосипедни мослагач, белгиланган ёрдамли оёқ педал машғулотини назоратда бажаринг. Олдин-кейин терини текширинг; автоном дисрефлексия аломатида дарҳол тўхтаб шошилинч режага амал қилинг. Юрак стимулятори, ҳомиладорлик, фаол чуқур вена тромби ёки оғир остеопорозда ишлатманг."
+      }
+    },
+    {
+      "exercise_id": "SPINCORDINJU_025",
+      "canonical_name": "SCI Caregiver Transfer Training",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2387,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Imported identity reconciled to native procedure NEURO_SCI_TRANS_DEP_001; same movement and safety scope, distinct ID retained.",
+          "generated_plan_histories_used": false
+        },
+        "procedural_sources": [
+          {
+            "path": "app/services/registries/neuro_registry.py",
+            "line": 1656,
+            "exercise_id": "NEURO_SCI_TRANS_DEP_001",
+            "precautions": [
+              "Proper body mechanics",
+              "Adequate personnel"
+            ],
+            "contraindications": [
+              "Spinal instability",
+              "Medical instability"
+            ]
+          }
+        ],
+        "external_support": [
+          {
+            "url": "https://www.rdash.nhs.uk/policies/hoist-and-sling-for-safer-patient-use-policy/",
+            "supports": "Imported identity reconciled to native procedure NEURO_SCI_TRANS_DEP_001; same movement and safety scope, distinct ID retained.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Use the individually assessed assisted-transfer plan with the required trained staff and prescribed lifting equipment. Staff check the hoist, compatible sling and attachments, explain the move, support the body in the sling and raise only enough to clear the surface before moving and lowering onto the prepared destination. Follow equipment instructions and protect skin; do not attempt an improvised manual lift. Do not perform with spinal or medical instability.",
+        "canonical_english_before_localization": "Use the individually assessed assisted-transfer plan with the required trained staff and prescribed lifting equipment. Staff check the hoist, compatible sling and attachments, explain the move, support the body in the sling and raise only enough to clear the surface before moving and lowering onto the prepared destination. Follow equipment instructions and protect skin; do not attempt an improvised manual lift. Do not perform with spinal or medical instability.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "Use the individually assessed assisted-transfer plan with the required trained staff and prescribed lifting equipment. Staff check the hoist, compatible sling and attachments, explain the move, support the body in the sling and raise only enough to clear the surface before moving and lowering onto the prepared destination. Follow equipment instructions and protect skin; do not attempt an improvised manual lift. Do not perform with spinal or medical instability.",
+        "ru": "Используйте индивидуально оценённый план перемещения с необходимым числом обученных сотрудников и назначенным подъёмным оборудованием. Сотрудники проверяют подъёмник, совместимую подвеску и крепления, объясняют перемещение, поддерживают тело в подвеске и поднимают лишь настолько, чтобы отделить от поверхности, затем перемещают и опускают на подготовленное место. Соблюдайте инструкции оборудования и берегите кожу; не импровизируйте ручной подъём. Не выполняйте при нестабильности позвоночника или медицинского состояния.",
+        "uz-Latn": "Kerakli o'rgatilgan xodimlar va belgilangan ko'tarish uskunasi bilan individual baholangan ko'chirish rejasidan foydalaning. Xodimlar ko'targich, mos osma va mahkamlagichlarni tekshiradi, harakatni tushuntiradi, tanani osmada tutib, sirtdan ajratishga yetadigan darajada ko'taradi va tayyorlangan joyga olib borib tushiradi. Uskuna yo'riqnomasiga rioya qiling, terini asrang; o'zboshimchalik bilan qo'lda ko'tarmang. Umurtqa yoki umumiy tibbiy holat beqaror bo'lsa bajarmang.",
+        "uz-Cyrl": "Керакли ўргатилган ходимлар ва белгиланган кўтариш ускунаси билан индивидуал баҳоланган кўчириш режасидан фойдаланинг. Ходимлар кўтаргич, мос осма ва маҳкамлагичларни текширади, ҳаракатни тушунтиради, танани осмада тутиб, сиртдан ажратишга етадиган даражада кўтаради ва тайёрланган жойга олиб бориб туширади. Ускуна йўриқномасига риоя қилинг, терини асранг; ўзбошимчалик билан қўлда кўтарманг. Умуртқа ёки умумий тиббий ҳолат беқарор бўлса бажарманг."
+      }
+    },
+    {
+      "exercise_id": "SPINCORDINJU_014",
+      "canonical_name": "SCI Shoulder Preservation Exercise",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2376,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Individually selected scapular stabilizer strengthening and shoulder-load management for SCI.",
+          "generated_plan_histories_used": false
+        },
+        "external_support": [
+          {
+            "url": "https://msktc.org/pain-activity-modification-musculoskeletal-pain",
+            "supports": "Individually selected scapular stabilizer strengthening and shoulder-load management for SCI.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Have your therapist select shoulder-stabilising exercises that balance the muscles used for wheeling and transfers. In the supported position taught, perform each prescribed band or weight movement smoothly without shrugging or forcing the shoulder. Rest between exercises and review transfer and propulsion technique to reduce repeated strain. Stop for new or increasing shoulder pain rather than adding load.",
+        "canonical_english_before_localization": "Have your therapist select shoulder-stabilising exercises that balance the muscles used for wheeling and transfers. In the supported position taught, perform each prescribed band or weight movement smoothly without shrugging or forcing the shoulder. Rest between exercises and review transfer and propulsion technique to reduce repeated strain. Stop for new or increasing shoulder pain rather than adding load.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "Have your therapist select shoulder-stabilising exercises that balance the muscles used for wheeling and transfers. In the supported position taught, perform each prescribed band or weight movement smoothly without shrugging or forcing the shoulder. Rest between exercises and review transfer and propulsion technique to reduce repeated strain. Stop for new or increasing shoulder pain rather than adding load.",
+        "ru": "Попросите терапевта выбрать упражнения стабилизации плеча для баланса мышц, используемых при движении коляски и пересадках. В обученном положении с опорой плавно выполняйте назначенные движения с лентой или весом, не пожимая плечами и не форсируя сустав. Отдыхайте между упражнениями, пересмотрите технику пересадок и толчков для уменьшения повторной нагрузки. При новой или усиливающейся боли прекратите, не добавляйте вес.",
+        "uz-Latn": "Terapevt aravacha surish va ko'chishda ishlatiladigan mushaklarni muvozanatlash uchun yelka barqarorlashtirish mashqlarini tanlasin. O'rgatilgan tayanchli holatda belgilangan lenta yoki og'irlik harakatini yelkani ko'tarmay yoki zo'rlamay ravon bajaring. Mashqlar orasida dam olib, takroriy zo'riqishni kamaytirish uchun ko'chish va surish usulini ko'rib chiqing. Yangi yoki kuchaygan yelka og'rig'ida yuk qo'shmay to'xtang.",
+        "uz-Cyrl": "Терапевт аравача суриш ва кўчишда ишлатиладиган мушакларни мувозанатлаш учун елка барқарорлаштириш машқларини танласин. Ўргатилган таянчли ҳолатда белгиланган лента ёки оғирлик ҳаракатини елкани кўтармай ёки зўрламай равон бажаринг. Машқлар орасида дам олиб, такрорий зўриқишни камайтириш учун кўчиш ва суриш усулини кўриб чиқинг. Янги ёки кучайган елка оғриғида юк қўшмай тўхтанг."
+      }
+    },
+    {
+      "exercise_id": "SPINCORDINJU_017",
+      "canonical_name": "SCI Bowel Routine Training",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2379,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Individual scheduled bowel program and trained technique, not an unassessed invasive procedure.",
+          "generated_plan_histories_used": false
+        },
+        "external_support": [
+          {
+            "url": "https://msktc.org/sci/factsheets/bowel-function-after-spinal-cord-injury",
+            "supports": "Individual scheduled bowel program and trained technique, not an unassessed invasive procedure.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Follow the bowel program chosen for your injury and bowel pattern at the agreed time. Prepare supplies and the safe position or transfer, use only the prescribed medicines and techniques you or your caregiver have been taught, and record stool consistency, emptying and accidents. Do not strain or add rectal procedures yourself. Report bleeding, constipation or failed emptying; stop and follow your emergency plan for autonomic-dysreflexia symptoms.",
+        "canonical_english_before_localization": "Follow the bowel program chosen for your injury and bowel pattern at the agreed time. Prepare supplies and the safe position or transfer, use only the prescribed medicines and techniques you or your caregiver have been taught, and record stool consistency, emptying and accidents. Do not strain or add rectal procedures yourself. Report bleeding, constipation or failed emptying; stop and follow your emergency plan for autonomic-dysreflexia symptoms.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "Follow the bowel program chosen for your injury and bowel pattern at the agreed time. Prepare supplies and the safe position or transfer, use only the prescribed medicines and techniques you or your caregiver have been taught, and record stool consistency, emptying and accidents. Do not strain or add rectal procedures yourself. Report bleeding, constipation or failed emptying; stop and follow your emergency plan for autonomic-dysreflexia symptoms.",
+        "ru": "В согласованное время выполняйте программу кишечника, выбранную по травме и характеру стула. Подготовьте средства, безопасное положение или пересадку; используйте лишь назначенные лекарства и обученные вам или помощнику приёмы, записывайте консистенцию, опорожнение и эпизоды недержания. Не тужьтесь и не добавляйте ректальные процедуры самостоятельно. Сообщайте о крови, запоре или неудачном опорожнении; при симптомах автономной дисрефлексии остановитесь и выполняйте экстренный план.",
+        "uz-Latn": "Jarohat va ich kelishiga mos tanlangan ichak dasturini kelishilgan vaqtda bajaring. Anjomlar, xavfsiz holat yoki ko'chishni tayyorlab, faqat belgilangan dori va siz yoki parvarishchiga o'rgatilgan usullarni ishlating; najas quyuqligi, bo'shash va tutolmaslikni qayd eting. Kuchanmang yoki o'zingiz rektal muolaja qo'shmang. Qon, qabziyat yoki bo'shamaslikni ayting; avtonom disrefleksiya belgilarida to'xtab favqulodda rejaga amal qiling.",
+        "uz-Cyrl": "Жароҳат ва ич келишига мос танланган ичак дастурини келишилган вақтда бажаринг. Анжомлар, хавфсиз ҳолат ёки кўчишни тайёрлаб, фақат белгиланган дори ва сиз ёки парваришчига ўргатилган усулларни ишлатинг; нажас қуюқлиги, бўшаш ва тутолмасликни қайд этинг. Кучанманг ёки ўзингиз ректал муолажа қўшманг. Қон, қабзият ёки бўшамасликни айтинг; автоном дисрефлексия белгиларида тўхтаб фавқулодда режага амал қилинг."
+      }
+    },
+    {
+      "exercise_id": "SPINCORDINJU_018",
+      "canonical_name": "SCI Bladder Routine Education",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2380,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Individual bladder emptying plan, catheter drainage checks and prompt escalation without untrained manipulation.",
+          "generated_plan_histories_used": false
+        },
+        "external_support": [
+          {
+            "url": "https://msktc.org/sci/factsheets/bladder-management-options-following-sci",
+            "supports": "Individual bladder emptying plan, catheter drainage checks and prompt escalation without untrained manipulation.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Follow the emptying method and schedule prescribed by your bladder team. Use the hygiene and catheter technique taught to you; with an indwelling catheter, keep the drainage tubing unkinked and the bag below bladder level. Track leakage or changes in urine output. Do not clamp, force or flush a catheter without training and instructions. Seek prompt help for absent drainage, fever, blood or autonomic-dysreflexia symptoms.",
+        "canonical_english_before_localization": "Follow the emptying method and schedule prescribed by your bladder team. Use the hygiene and catheter technique taught to you; with an indwelling catheter, keep the drainage tubing unkinked and the bag below bladder level. Track leakage or changes in urine output. Do not clamp, force or flush a catheter without training and instructions. Seek prompt help for absent drainage, fever, blood or autonomic-dysreflexia symptoms.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "Follow the emptying method and schedule prescribed by your bladder team. Use the hygiene and catheter technique taught to you; with an indwelling catheter, keep the drainage tubing unkinked and the bag below bladder level. Track leakage or changes in urine output. Do not clamp, force or flush a catheter without training and instructions. Seek prompt help for absent drainage, fever, blood or autonomic-dysreflexia symptoms.",
+        "ru": "Соблюдайте метод и график опорожнения, назначенные урологической командой. Используйте обученную гигиену и технику катетера; при постоянном катетере трубка без перегибов, мешок ниже мочевого пузыря. Отмечайте подтекание и изменение количества мочи. Не пережимайте, не проталкивайте и не промывайте катетер без обучения и указаний. Быстро обращайтесь за помощью при отсутствии оттока, температуре, крови или симптомах автономной дисрефлексии.",
+        "uz-Latn": "Siydik pufagi jamoasi belgilagan bo'shatish usuli va jadvaliga amal qiling. O'rgatilgan gigiyena va kateter usulini ishlating; doimiy kateterda naycha bukilmasin, xalta pufakdan pastda bo'lsin. Sizish yoki siydik miqdori o'zgarishini qayd eting. Ta'lim va ko'rsatmasiz kateterni qismang, kuch bilan tiqmang yoki yuvmang. Oqim yo'qligi, isitma, qon yoki avtonom disrefleksiya belgilarida tez yordam so'rang.",
+        "uz-Cyrl": "Сийдик пуфаги жамоаси белгилаган бўшатиш усули ва жадвалига амал қилинг. Ўргатилган гигиена ва катетер усулини ишлатинг; доимий катетерда найча букилмасин, халта пуфакдан пастда бўлсин. Сизиш ёки сийдик миқдори ўзгаришини қайд этинг. Таълим ва кўрсатмасиз катетерни қисманг, куч билан тиқманг ёки ювманг. Оқим йўқлиги, иситма, қон ёки автоном дисрефлексия белгиларида тез ёрдам сўранг."
+      }
+    },
+    {
+      "exercise_id": "SPINCORDINJU_019",
+      "canonical_name": "SCI Skin Inspection",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2381,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Daily systematic skin inspection with mirror or helper, pressure protection and escalation of changes.",
+          "generated_plan_histories_used": false
+        },
+        "external_support": [
+          {
+            "url": "https://www.rightdecisions.scot.nhs.uk/the-queen-elizabeth-national-spinal-injuries-unit/education/skin-management/",
+            "supports": "Daily systematic skin inspection with mirror or helper, pressure protection and escalation of changes.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Inspect your skin every day and after new equipment or prolonged sitting, using a mirror or trained helper for areas you cannot see. Check the buttocks, hips, heels and other contact points for redness or darker discoloration, warmth, swelling, blisters or breaks. Remove pressure from a changed area and contact your team. Do not rub it or wait for pain, because sensation may be reduced.",
+        "canonical_english_before_localization": "Inspect your skin every day and after new equipment or prolonged sitting, using a mirror or trained helper for areas you cannot see. Check the buttocks, hips, heels and other contact points for redness or darker discoloration, warmth, swelling, blisters or breaks. Remove pressure from a changed area and contact your team. Do not rub it or wait for pain, because sensation may be reduced.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "Inspect your skin every day and after new equipment or prolonged sitting, using a mirror or trained helper for areas you cannot see. Check the buttocks, hips, heels and other contact points for redness or darker discoloration, warmth, swelling, blisters or breaks. Remove pressure from a changed area and contact your team. Do not rub it or wait for pain, because sensation may be reduced.",
+        "ru": "Осматривайте кожу ежедневно и после нового оборудования или долгого сидения, используя зеркало или обученного помощника для невидимых зон. Проверяйте ягодицы, таз, пятки и другие точки контакта на красноту или потемнение, тепло, отёк, пузыри и повреждения. Разгрузите изменённую область и свяжитесь с командой. Не растирайте и не ждите боли, чувствительность может быть снижена.",
+        "uz-Latn": "Terini har kuni va yangi uskuna yoki uzoq o'tirishdan keyin tekshiring; ko'rinmaydigan joylar uchun oyna yoki o'rgatilgan yordamchidan foydalaning. Dumba, tos, tovon va boshqa tegish nuqtalarida qizarish yoki qorayish, issiqlik, shish, pufak yoki yara borligini ko'ring. O'zgargan joy bosimini olib, jamoaga murojaat qiling. Ishqalamang yoki og'riqni kutmang, sezgi kamaygan bo'lishi mumkin.",
+        "uz-Cyrl": "Терини ҳар куни ва янги ускуна ёки узоқ ўтиришдан кейин текширинг; кўринмайдиган жойлар учун ойна ёки ўргатилган ёрдамчидан фойдаланинг. Думба, тос, товон ва бошқа тегиш нуқталарида қизариш ёки қорайиш, иссиқлик, шиш, пуфак ёки яра борлигини кўринг. Ўзгарган жой босимини олиб, жамоага мурожаат қилинг. Ишқаламанг ёки оғриқни кутманг, сезги камайган бўлиши мумкин."
+      }
+    },
+    {
+      "exercise_id": "SPINCORDINJU_020",
+      "canonical_name": "SCI Autonomic Dysreflexia Education",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2382,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Autonomic dysreflexia recognition and immediate upright response with trigger check and emergency escalation.",
+          "generated_plan_histories_used": false
+        },
+        "external_support": [
+          {
+            "url": "https://msktc.org/sci/factsheets/autonomic-dysreflexia",
+            "supports": "Autonomic dysreflexia recognition and immediate upright response with trigger check and emergency escalation.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Know your usual blood pressure and your written autonomic-dysreflexia plan. A sudden pounding headache, flushing or sweating with raised pressure can be an emergency. Stop activity, sit upright with legs lowered if safe, loosen tight clothing and call for help; check pressure and obvious triggers such as kinked catheter tubing as trained. Do not lie flat or perform untrained bowel or catheter procedures. Seek emergency care if symptoms or raised pressure persist.",
+        "canonical_english_before_localization": "Know your usual blood pressure and your written autonomic-dysreflexia plan. A sudden pounding headache, flushing or sweating with raised pressure can be an emergency. Stop activity, sit upright with legs lowered if safe, loosen tight clothing and call for help; check pressure and obvious triggers such as kinked catheter tubing as trained. Do not lie flat or perform untrained bowel or catheter procedures. Seek emergency care if symptoms or raised pressure persist.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "Know your usual blood pressure and your written autonomic-dysreflexia plan. A sudden pounding headache, flushing or sweating with raised pressure can be an emergency. Stop activity, sit upright with legs lowered if safe, loosen tight clothing and call for help; check pressure and obvious triggers such as kinked catheter tubing as trained. Do not lie flat or perform untrained bowel or catheter procedures. Seek emergency care if symptoms or raised pressure persist.",
+        "ru": "Знайте своё обычное давление и письменный план при автономной дисрефлексии. Внезапная пульсирующая головная боль, прилив или пот с повышением давления могут быть экстренной ситуацией. Прекратите активность, сядьте вертикально с опущенными ногами если безопасно, ослабьте тесную одежду и зовите помощь; проверяйте давление и явные причины вроде перегиба катетера как обучены. Не ложитесь горизонтально и не выполняйте необученные процедуры кишечника или катетера. При сохранении симптомов или высокого давления нужна экстренная помощь.",
+        "uz-Latn": "Odatdagi qon bosimingiz va avtonom disrefleksiya yozma rejasini biling. Birdan urib og'rigan bosh, qizarish yoki terlash va yuqori bosim favqulodda holat bo'lishi mumkin. Faoliyatni to'xtatib, xavfsiz bo'lsa oyoqlarni pastga tushirgan holda tik o'tiring, tor kiyimni bo'shatib yordam chaqiring; bosim va bukilgan kateter naychasi kabi sabablarni o'rgatilgandek tekshiring. Tekis yotmang yoki o'rganilmagan ichak-kateter muolajasini bajarmang. Belgilar yoki yuqori bosim saqlansa tez yordam kerak.",
+        "uz-Cyrl": "Одатдаги қон босимингиз ва автоном дисрефлексия ёзма режасини билинг. Бирдан уриб оғриган бош, қизариш ёки терлаш ва юқори босим фавқулодда ҳолат бўлиши мумкин. Фаолиятни тўхтатиб, хавфсиз бўлса оёқларни пастга туширган ҳолда тик ўтиринг, тор кийимни бўшатиб ёрдам чақиринг; босим ва букилган катетер найчаси каби сабабларни ўргатилгандек текширинг. Текис ётманг ёки ўрганилмаган ичак-катетер муолажасини бажарманг. Белгилар ёки юқори босим сақланса тез ёрдам керак."
+      }
+    },
+    {
+      "exercise_id": "SPINCORDINJU_021",
+      "canonical_name": "SCI Spasticity Management Positioning",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2383,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Slow supported positioning and trigger review for SCI spasticity, avoiding force through spasms.",
+          "generated_plan_histories_used": false
+        },
+        "external_support": [
+          {
+            "url": "https://msktc.org/sci/factsheets/spasticity-and-spinal-cord-injury",
+            "supports": "Slow supported positioning and trigger review for SCI spasticity, avoiding force through spasms.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Use the bed or chair alignment selected by your therapist, with supports keeping the limbs comfortable and skin free of excessive pressure. Move slowly into the position and allow a spasm to settle rather than forcing against it. Follow the prescribed gentle range or stretching routine. Check for skin irritation, tight clothing or bladder and bowel problems if spasms increase, and report a new unexplained change.",
+        "canonical_english_before_localization": "Use the bed or chair alignment selected by your therapist, with supports keeping the limbs comfortable and skin free of excessive pressure. Move slowly into the position and allow a spasm to settle rather than forcing against it. Follow the prescribed gentle range or stretching routine. Check for skin irritation, tight clothing or bladder and bowel problems if spasms increase, and report a new unexplained change.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "Use the bed or chair alignment selected by your therapist, with supports keeping the limbs comfortable and skin free of excessive pressure. Move slowly into the position and allow a spasm to settle rather than forcing against it. Follow the prescribed gentle range or stretching routine. Check for skin irritation, tight clothing or bladder and bowel problems if spasms increase, and report a new unexplained change.",
+        "ru": "Используйте выбранное терапевтом положение в кровати или кресле с удобной поддержкой конечностей без избыточного давления на кожу. Переходите медленно, дайте спазму пройти, не преодолевайте силой. Соблюдайте назначенные мягкие движения или растяжение. При усилении спазмов проверьте раздражение кожи, тесную одежду, проблемы мочевого пузыря и кишечника; сообщайте о новом необъяснимом изменении.",
+        "uz-Latn": "Terapevt tanlagan karavot yoki kreslo holatidan foydalaning, tayanchlar qo'l-oyoqlarni qulay tutib teriga ortiqcha bosmasin. Holatga sekin o'tib, spazmga kuch bilan qarshi turmay tinchlanishini kuting. Belgilangan yengil harakat yoki cho'zishni bajaring. Spazm oshsa teri ta'sirlanishi, tor kiyim, pufak va ichak muammolarini tekshiring, yangi izohsiz o'zgarishni ayting.",
+        "uz-Cyrl": "Терапевт танлаган каравот ёки кресло ҳолатидан фойдаланинг, таянчлар қўл-оёқларни қулай тутиб терига ортиқча босмасин. Ҳолатга секин ўтиб, спазмга куч билан қарши турмай тинчланишини кутинг. Белгиланган енгил ҳаракат ёки чўзишни бажаринг. Спазм ошса тери таъсирланиши, тор кийим, пуфак ва ичак муаммоларини текширинг, янги изоҳсиз ўзгаришни айтинг."
+      }
+    },
+    {
+      "exercise_id": "SPINCORDINJU_022",
+      "canonical_name": "SCI Orthostatic Tolerance Training",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2384,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Gradual supported upright tolerance with blood pressure monitoring, individualized compression and lowering for symptoms.",
+          "generated_plan_histories_used": false
+        },
+        "external_support": [
+          {
+            "url": "https://cce.upmc.com/sites/default/files/media/2022-10/Dr.%20Harrington%20Pressure%20Injury%20Panel%20_Sitting%20Protocols_%20Harrington.pdf",
+            "supports": "Gradual supported upright tolerance with blood pressure monitoring, individualized compression and lowering for symptoms.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Practise gradual upright positioning with your rehabilitation team monitoring blood pressure and symptoms. Move from lying toward supported sitting in the prescribed stages, pausing at each stage. Use compression or an abdominal binder only if prescribed. If dizzy, faint or visually blurred, stop and have staff lower you safely; do not push through symptoms or increase the angle alone.",
+        "canonical_english_before_localization": "Practise gradual upright positioning with your rehabilitation team monitoring blood pressure and symptoms. Move from lying toward supported sitting in the prescribed stages, pausing at each stage. Use compression or an abdominal binder only if prescribed. If dizzy, faint or visually blurred, stop and have staff lower you safely; do not push through symptoms or increase the angle alone.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "Practise gradual upright positioning with your rehabilitation team monitoring blood pressure and symptoms. Move from lying toward supported sitting in the prescribed stages, pausing at each stage. Use compression or an abdominal binder only if prescribed. If dizzy, faint or visually blurred, stop and have staff lower you safely; do not push through symptoms or increase the angle alone.",
+        "ru": "Постепенно осваивайте вертикальное положение с контролем давления и симптомов командой. Переходите от лёжа к сидению с опорой назначенными этапами, делая паузу на каждом. Компрессию или бандаж живота используйте только по назначению. При головокружении, предобмороке или затуманивании зрения остановитесь, персонал безопасно опускает вас; не преодолевайте симптомы и не увеличивайте угол один.",
+        "uz-Latn": "Reabilitatsiya jamoasi qon bosimi va belgilarni kuzatganda asta tik holatni mashq qiling. Yotishdan tayanchli o'tirishga belgilangan bosqichlarda o'tib, har bosqichda kuting. Kompressiya yoki qorin bandajini faqat belgilansa ishlating. Bosh aylanishi, hushdan ketgudek holat yoki ko'rish xiralashsa to'xtang, xodim xavfsiz pastlatsin; belgilarni yengib davom etmang yoki burchakni yolg'iz oshirmang.",
+        "uz-Cyrl": "Реабилитация жамоаси қон босими ва белгиларни кузатганда аста тик ҳолатни машқ қилинг. Ётишдан таянчли ўтиришга белгиланган босқичларда ўтиб, ҳар босқичда кутинг. Компрессия ёки қорин бандажини фақат белгиланса ишлатинг. Бош айланиши, ҳушдан кетгудек ҳолат ёки кўриш хиралашса тўхтанг, ходим хавфсиз пастлатсин; белгиларни енгиб давом этманг ёки бурчакни ёлғиз оширманг."
+      }
+    },
+    {
+      "exercise_id": "SEXUFERT_001",
+      "canonical_name": "Sexual Positioning After Mobility Loss",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2388,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Individual clothed positioning rehearsal with therapist, respecting joint range, skin and spinal restrictions.",
+          "generated_plan_histories_used": false
+        },
+        "external_support": [
+          {
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2941243/",
+            "supports": "Individual clothed positioning rehearsal with therapist, respecting joint range, skin and spinal restrictions.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "With your rehabilitation therapist, practise a comfortable supported position while fully clothed, using pillows or equipment chosen for your mobility. Plan the transfer and any adult assistance beforehand. Keep joints within their allowed range and protect areas with reduced sensation from pressure or friction. During intimacy, communicate comfort and stop for pain, skin stress or autonomic symptoms.",
+        "canonical_english_before_localization": "With your rehabilitation therapist, practise a comfortable supported position while fully clothed, using pillows or equipment chosen for your mobility. Plan the transfer and any adult assistance beforehand. Keep joints within their allowed range and protect areas with reduced sensation from pressure or friction. During intimacy, communicate comfort and stop for pain, skin stress or autonomic symptoms.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "With your rehabilitation therapist, practise a comfortable supported position while fully clothed, using pillows or equipment chosen for your mobility. Plan the transfer and any adult assistance beforehand. Keep joints within their allowed range and protect areas with reduced sensation from pressure or friction. During intimacy, communicate comfort and stop for pain, skin stress or autonomic symptoms.",
+        "ru": "С реабилитационным терапевтом полностью одетыми отработайте удобное положение с опорой, подушками или оборудованием по вашей подвижности. Заранее спланируйте пересадку и помощь взрослого. Соблюдайте разрешённую амплитуду суставов, защищайте зоны сниженной чувствительности от давления и трения. Во время близости обсуждайте комфорт, прекращайте при боли, нагрузке на кожу или автономных симптомах.",
+        "uz-Latn": "Reabilitatsiya terapevti bilan to'liq kiyingan holda harakatingizga mos yostiq yoki uskuna bilan qulay tayanchli holatni mashq qiling. Ko'chish va katta yoshli yordamni oldindan rejalang. Bo'g'imlarni ruxsat etilgan oraliqda tutib, sezgisi pasaygan joylarni bosim va ishqalanishdan asrang. Yaqinlikda qulaylikni ayting, og'riq, teri zo'riqishi yoki avtonom belgida to'xtang.",
+        "uz-Cyrl": "Реабилитация терапевти билан тўлиқ кийинган ҳолда ҳаракатингизга мос ёстиқ ёки ускуна билан қулай таянчли ҳолатни машқ қилинг. Кўчиш ва катта ёшли ёрдамни олдиндан режаланг. Бўғимларни рухсат этилган оралиқда тутиб, сезгиси пасайган жойларни босим ва ишқаланишдан асранг. Яқинликда қулайликни айтинг, оғриқ, тери зўриқиши ёки автоном белгида тўхтанг."
+      }
+    },
+    {
+      "exercise_id": "SEXUFERT_002",
+      "canonical_name": "Energy Conservation for Sexual Activity",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2389,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Low-effort comfortable intimate activity with rest and symptom-guided stopping, within medical clearance.",
+          "generated_plan_histories_used": false
+        },
+        "external_support": [
+          {
+            "url": "https://www.cuh.nhs.uk/patient-information/cardiac-rehabilitation-sexual-advice-information/",
+            "supports": "Low-effort comfortable intimate activity with rest and symptom-guided stopping, within medical clearance.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Choose a time when you feel rested and a comfortable room temperature. Agree with your partner on a supported position and a less physically demanding role, beginning with gentle affectionate contact and taking breaks. Stop if fatigue, breathlessness, dizziness or chest discomfort develops. Follow any medical restrictions on returning to sexual activity and do not use medication to push through symptoms.",
+        "canonical_english_before_localization": "Choose a time when you feel rested and a comfortable room temperature. Agree with your partner on a supported position and a less physically demanding role, beginning with gentle affectionate contact and taking breaks. Stop if fatigue, breathlessness, dizziness or chest discomfort develops. Follow any medical restrictions on returning to sexual activity and do not use medication to push through symptoms.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "Choose a time when you feel rested and a comfortable room temperature. Agree with your partner on a supported position and a less physically demanding role, beginning with gentle affectionate contact and taking breaks. Stop if fatigue, breathlessness, dizziness or chest discomfort develops. Follow any medical restrictions on returning to sexual activity and do not use medication to push through symptoms.",
+        "ru": "Выберите время после отдыха и комфортную температуру. Согласуйте с партнёром положение с опорой и менее нагрузочную роль, начните с мягкого нежного контакта и делайте паузы. Прекратите при усталости, одышке, головокружении или дискомфорте в груди. Соблюдайте медицинские ограничения возвращения к сексуальной активности, не используйте лекарства для преодоления симптомов.",
+        "uz-Latn": "Dam olgan vaqt va qulay xona haroratini tanlang. Sherik bilan tayanchli holat va kamroq kuch talab qiluvchi rolni kelishib, yengil mehrli tegishdan boshlang, tanaffus qiling. Charchoq, hansirash, bosh aylanishi yoki ko'krak noqulayligida to'xtang. Jinsiy faoliyatga qaytishdagi tibbiy cheklovlarga amal qiling, belgilarni yengib o'tish uchun dori ishlatmang.",
+        "uz-Cyrl": "Дам олган вақт ва қулай хона ҳароратини танланг. Шерик билан таянчли ҳолат ва камроқ куч талаб қилувчи ролни келишиб, енгил меҳрли тегишдан бошланг, танаффус қилинг. Чарчоқ, ҳансираш, бош айланиши ёки кўкрак ноқулайлигида тўхтанг. Жинсий фаолиятга қайтишдаги тиббий чекловларга амал қилинг, белгиларни енгиб ўтиш учун дори ишлатманг."
+      }
+    },
+    {
+      "exercise_id": "SEXUFERT_003",
+      "canonical_name": "Communication About Intimacy",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2390,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Communication of intimacy concerns, comfort and boundaries without performance pressure.",
+          "generated_plan_histories_used": false
+        },
+        "external_support": [
+          {
+            "url": "https://www.christie.nhs.uk/media/ir1mlxnv/1364-changes-to-your-body-after-cancer-treatment-vulval-and-vaginal-health-psy-nov-2019.pdf",
+            "supports": "Communication of intimacy concerns, comfort and boundaries without performance pressure.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Choose a private calm time to talk with your partner about closeness, changes in your body and any worries about pain. Take turns describing what feels comfortable and what you want to avoid, and agree on a clear pause or stop signal. Choose one mutually welcome way to be close without a performance goal. Seek a sexual-health clinician or counsellor if concerns remain difficult to discuss.",
+        "canonical_english_before_localization": "Choose a private calm time to talk with your partner about closeness, changes in your body and any worries about pain. Take turns describing what feels comfortable and what you want to avoid, and agree on a clear pause or stop signal. Choose one mutually welcome way to be close without a performance goal. Seek a sexual-health clinician or counsellor if concerns remain difficult to discuss.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "Choose a private calm time to talk with your partner about closeness, changes in your body and any worries about pain. Take turns describing what feels comfortable and what you want to avoid, and agree on a clear pause or stop signal. Choose one mutually welcome way to be close without a performance goal. Seek a sexual-health clinician or counsellor if concerns remain difficult to discuss.",
+        "ru": "Выберите спокойное уединённое время для разговора о близости, изменениях тела и страхе боли. По очереди опишите комфортное и то, чего хотите избегать; согласуйте ясный сигнал паузы или остановки. Выберите один взаимно желанный способ близости без цели результата. Если обсуждать трудно, обратитесь к специалисту сексуального здоровья или консультанту.",
+        "uz-Latn": "Sherik bilan yaqinlik, tana o'zgarishi va og'riq xavotiri haqida gaplashish uchun xoli, tinch vaqt tanlang. Navbat bilan qulay narsalar va nimadan saqlanishni aytib, aniq tanaffus yoki to'xtash ishorasini kelishing. Natija talab qilmay, ikkingiz ham xohlagan bitta yaqinlik usulini tanlang. Gaplashish qiyin qolsa jinsiy salomatlik mutaxassisi yoki maslahatchiga murojaat qiling.",
+        "uz-Cyrl": "Шерик билан яқинлик, тана ўзгариши ва оғриқ хавотири ҳақида гаплашиш учун холи, тинч вақт танланг. Навбат билан қулай нарсалар ва нимадан сақланишни айтиб, аниқ танаффус ёки тўхташ ишорасини келишинг. Натижа талаб қилмай, иккингиз ҳам хоҳлаган битта яқинлик усулини танланг. Гаплашиш қийин қолса жинсий саломатлик мутахассиси ёки маслаҳатчига мурожаат қилинг."
+      }
+    },
+    {
+      "exercise_id": "SEXUFERT_004",
+      "canonical_name": "Adaptive Equipment for Sexual Activity",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2391,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Therapist-assessed positioning and access equipment, pressure and autonomic risk screening.",
+          "generated_plan_histories_used": false
+        },
+        "external_support": [
+          {
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2941243/",
+            "supports": "Therapist-assessed positioning and access equipment, pressure and autonomic risk screening.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Ask your occupational therapist to assess the positioning aid or adaptive equipment for your movement, sensation and skin needs. Practise setup and safe entry or exit fully clothed, following the device instructions. Check contact areas before and after use and stop if pressure, friction or autonomic symptoms occur. Do not improvise restraints or use an unfamiliar device without appropriate instruction.",
+        "canonical_english_before_localization": "Ask your occupational therapist to assess the positioning aid or adaptive equipment for your movement, sensation and skin needs. Practise setup and safe entry or exit fully clothed, following the device instructions. Check contact areas before and after use and stop if pressure, friction or autonomic symptoms occur. Do not improvise restraints or use an unfamiliar device without appropriate instruction.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "Ask your occupational therapist to assess the positioning aid or adaptive equipment for your movement, sensation and skin needs. Practise setup and safe entry or exit fully clothed, following the device instructions. Check contact areas before and after use and stop if pressure, friction or autonomic symptoms occur. Do not improvise restraints or use an unfamiliar device without appropriate instruction.",
+        "ru": "Попросите эрготерапевта оценить позиционирующее или адаптивное оборудование по движению, чувствительности и коже. Полностью одетыми отработайте настройку и безопасное размещение и выход по инструкции устройства. Проверяйте места контакта до и после; при давлении, трении или автономных симптомах прекратите. Не импровизируйте фиксацию и не используйте незнакомое устройство без обучения.",
+        "uz-Latn": "Ergoterapevtdan holat tayanchi yoki moslashtirilgan uskunani harakat, sezgi va teri ehtiyojlaringizga baholashni so'rang. To'liq kiyingan holda moslama yo'riqnomasiga amal qilib, sozlash va xavfsiz kirib-chiqishni mashq qiling. Tegish joylarini oldin-keyin tekshiring, bosim, ishqalanish yoki avtonom belgida to'xtang. O'zingizcha bog'lash vositasini qilmang yoki notanish uskunani ta'limsiz ishlatmang.",
+        "uz-Cyrl": "Эрготерапевтдан ҳолат таянчи ёки мослаштирилган ускунани ҳаракат, сезги ва тери эҳтиёжларингизга баҳолашни сўранг. Тўлиқ кийинган ҳолда мослама йўриқномасига амал қилиб, созлаш ва хавфсиз кириб-чиқишни машқ қилинг. Тегиш жойларини олдин-кейин текширинг, босим, ишқаланиш ёки автоном белгида тўхтанг. Ўзингизча боғлаш воситасини қилманг ёки нотаниш ускунани таълимсиз ишлатманг."
+      }
+    },
+    {
+      "exercise_id": "SEXUFERT_005",
+      "canonical_name": "Pelvic Floor Relaxation for Dyspareunia",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2392,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Pelvic floor down-training for assessed painful overactivity; relaxed release without bearing down.",
+          "generated_plan_histories_used": false
+        },
+        "procedural_sources": [
+          {
+            "path": "app/services/registries/womens_health_registry.py",
+            "line": 200,
+            "exercise_id": "WH_PF_RELAXATION_001",
+            "precautions": [
+              "Opposite of Kegel",
+              "Key for hypertonic PFM",
+              "Coordinate with diaphragmatic breathing"
+            ],
+            "contraindications": [
+              "SUI without concurrent strengthening plan"
+            ]
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "After pelvic-health assessment, lie or sit supported and relax your jaw, abdomen and buttocks. Breathe gently with the abdomen and consciously let the pelvic floor soften as you breathe out; do not squeeze or bear down. Pause if pain increases. If you also have stress leakage, coordinate this with your clinician's strengthening plan rather than replacing it yourself.",
+        "canonical_english_before_localization": "After pelvic-health assessment, lie or sit supported and relax your jaw, abdomen and buttocks. Breathe gently with the abdomen and consciously let the pelvic floor soften as you breathe out; do not squeeze or bear down. Pause if pain increases. If you also have stress leakage, coordinate this with your clinician's strengthening plan rather than replacing it yourself.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "After pelvic-health assessment, lie or sit supported and relax your jaw, abdomen and buttocks. Breathe gently with the abdomen and consciously let the pelvic floor soften as you breathe out; do not squeeze or bear down. Pause if pain increases. If you also have stress leakage, coordinate this with your clinician's strengthening plan rather than replacing it yourself.",
+        "ru": "После оценки тазового здоровья лягте или сядьте с опорой, расслабьте челюсть, живот и ягодицы. Мягко дышите животом и сознательно отпускайте тазовое дно на выдохе; не сжимайте и не тужьтесь. При усилении боли сделайте паузу. При сопутствующем стрессовом подтекании согласуйте это с назначенным укреплением, не заменяйте его самостоятельно.",
+        "uz-Latn": "Tos salomatligi baholangach, tayanchli yoting yoki o'tiring, jag', qorin va dumbani bo'shating. Qorin bilan yengil nafas olib, chiqarganda tos tubini ongli yumshating; siqmang yoki pastga kuchanmang. Og'riq oshsa tanaffus qiling. Zo'riqishda siydik sizishi ham bo'lsa, buni klinitsistning kuchaytirish rejasi bilan moslang, o'zingiz almashtirmang.",
+        "uz-Cyrl": "Тос саломатлиги баҳолангач, таянчли ётинг ёки ўтиринг, жағ, қорин ва думбани бўшатинг. Қорин билан енгил нафас олиб, чиқарганда тос тубини онгли юмшатинг; сиқманг ёки пастга кучанманг. Оғриқ ошса танаффус қилинг. Зўриқишда сийдик сизиши ҳам бўлса, буни клиницистнинг кучайтириш режаси билан мосланг, ўзингиз алмаштирманг."
+      }
+    },
+    {
+      "exercise_id": "SEXUFERT_006",
+      "canonical_name": "Pelvic Floor Strengthening for Sexual Function",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2393,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Assessed pelvic floor squeeze-and-lift with full relaxation, no urinary flow interruption or universal dose.",
+          "generated_plan_histories_used": false
+        },
+        "procedural_sources": [
+          {
+            "path": "app/services/registries/womens_health_registry.py",
+            "line": 39,
+            "exercise_id": "WH_PF_KEGEL_BASIC_001",
+            "precautions": [
+              "Correct technique essential (40% do incorrectly)",
+              "No breath holding",
+              "No bearing down"
+            ],
+            "contraindications": [
+              "Active UTI with pain",
+              "Immediately post pelvic surgery (per surgeon)"
+            ]
+          }
+        ],
+        "external_support": [
+          {
+            "url": "https://leaflets.ekhuft.nhs.uk/pelvic-floor-exercises-for-men-undergoing-radical-prostatectomy/html/",
+            "supports": "Assessed pelvic floor squeeze-and-lift with full relaxation, no urinary flow interruption or universal dose.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Use this only when strengthening is appropriate after pelvic-health assessment. In a comfortable position, gently squeeze and lift the muscles around the pelvic openings as if preventing wind and urine, while breathing normally. Hold only as prescribed, then release fully before repeating. Do not bear down or practise by stopping urine flow; pause with painful urinary infection or until your surgeon clears you after pelvic surgery.",
+        "canonical_english_before_localization": "Use this only when strengthening is appropriate after pelvic-health assessment. In a comfortable position, gently squeeze and lift the muscles around the pelvic openings as if preventing wind and urine, while breathing normally. Hold only as prescribed, then release fully before repeating. Do not bear down or practise by stopping urine flow; pause with painful urinary infection or until your surgeon clears you after pelvic surgery.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "Use this only when strengthening is appropriate after pelvic-health assessment. In a comfortable position, gently squeeze and lift the muscles around the pelvic openings as if preventing wind and urine, while breathing normally. Hold only as prescribed, then release fully before repeating. Do not bear down or practise by stopping urine flow; pause with painful urinary infection or until your surgeon clears you after pelvic surgery.",
+        "ru": "Используйте только если укрепление подходит после оценки тазового здоровья. В удобной позе мягко сожмите и приподнимите мышцы вокруг тазовых отверстий, словно удерживая газ и мочу, дышите нормально. Удерживайте лишь назначенное время, затем полностью расслабьте перед повтором. Не тужьтесь и не тренируйтесь остановкой мочи; отложите при болезненной мочевой инфекции или до разрешения хирурга после операции на тазу.",
+        "uz-Latn": "Tos salomatligi bahosidan keyin kuchaytirish mos bo'lsagina bajaring. Qulay holatda gaz va siydikni tutgandek tos teshiklari atrofidagi mushaklarni yengil siqib ko'taring, odatiy nafas oling. Faqat belgilangan muddat tutib, takrordan oldin to'liq bo'shating. Pastga kuchanmang yoki siydik oqimini to'xtatib mashq qilmang; og'riqli siydik infeksiyasi yoki tos operatsiyasidan keyin jarroh ruxsatigacha kuting.",
+        "uz-Cyrl": "Тос саломатлиги баҳосидан кейин кучайтириш мос бўлсагина бажаринг. Қулай ҳолатда газ ва сийдикни тутгандек тос тешиклари атрофидаги мушакларни енгил сиқиб кўтаринг, одатий нафас олинг. Фақат белгиланган муддат тутиб, такрордан олдин тўлиқ бўшатинг. Пастга кучанманг ёки сийдик оқимини тўхтатиб машқ қилманг; оғриқли сийдик инфексияси ёки тос операциясидан кейин жарроҳ рухсатигача кутинг."
+      }
+    },
+    {
+      "exercise_id": "SEXUFERT_007",
+      "canonical_name": "Body Image Rehabilitation After Cancer",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2394,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Supported adjustment to body changes using patient-chosen steps and psychological support.",
+          "generated_plan_histories_used": false
+        },
+        "external_support": [
+          {
+            "url": "https://www.nhsinform.scot/illnesses-and-conditions/cancer/practical-issues/body-changes-and-cancer",
+            "supports": "Supported adjustment to body changes using patient-chosen steps and psychological support.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Name the body change that concerns you and discuss its practical and emotional effects with your cancer nurse or counsellor. Choose a small manageable step toward an activity or relationship you value, using clothing, aids or support that help you feel comfortable. Allow time and review how the step felt. Do not force exposure to scars or touch that feels distressing; ask for psychological support if worries limit daily life.",
+        "canonical_english_before_localization": "Name the body change that concerns you and discuss its practical and emotional effects with your cancer nurse or counsellor. Choose a small manageable step toward an activity or relationship you value, using clothing, aids or support that help you feel comfortable. Allow time and review how the step felt. Do not force exposure to scars or touch that feels distressing; ask for psychological support if worries limit daily life.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "Name the body change that concerns you and discuss its practical and emotional effects with your cancer nurse or counsellor. Choose a small manageable step toward an activity or relationship you value, using clothing, aids or support that help you feel comfortable. Allow time and review how the step felt. Do not force exposure to scars or touch that feels distressing; ask for psychological support if worries limit daily life.",
+        "ru": "Назовите беспокоящее изменение тела и обсудите его практические и эмоциональные последствия с онкологической медсестрой или консультантом. Выберите небольшой посильный шаг к важному занятию или отношениям, используя комфортную одежду, приспособления или поддержку. Дайте время и оцените ощущения. Не заставляйте себя показывать рубцы или принимать вызывающее стресс прикосновение; при ограничении жизни тревогой просите психологическую помощь.",
+        "uz-Latn": "Xavotir qilgan tana o'zgarishini nomlab, amaliy va hissiy ta'sirini onkologiya hamshirasi yoki maslahatchi bilan muhokama qiling. Siz qadrlagan faoliyat yoki munosabatga kichik uddalanadigan qadam tanlab, qulaylik beruvchi kiyim, moslama yoki yordamdan foydalaning. Vaqt bering, qadam qanday kechganini ko'ring. Chandiqni ko'rsatish yoki bezovta qiluvchi tegishga majburlamang; xavotir hayotni cheklasa psixologik yordam so'rang.",
+        "uz-Cyrl": "Хавотир қилган тана ўзгаришини номлаб, амалий ва ҳиссий таъсирини онкология ҳамшираси ёки маслаҳатчи билан муҳокама қилинг. Сиз қадрлаган фаолият ёки муносабатга кичик уддаланадиган қадам танлаб, қулайлик берувчи кийим, мослама ёки ёрдамдан фойдаланинг. Вақт беринг, қадам қандай кечганини кўринг. Чандиқни кўрсатиш ёки безовта қилувчи тегишга мажбурламанг; хавотир ҳаётни чекласа психологик ёрдам сўранг."
+      }
+    },
+    {
+      "exercise_id": "SEXUFERT_008",
+      "canonical_name": "Intimacy After Spinal Cord Injury Education",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2395,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "SCI intimacy education includes altered sensation, skin, bladder/bowel preparation and autonomic risks.",
+          "generated_plan_histories_used": false
+        },
+        "external_support": [
+          {
+            "url": "https://msktc.org/sci/factsheets/sexuality-sexual-functioning-after-sci",
+            "supports": "SCI intimacy education includes altered sensation, skin, bladder/bowel preparation and autonomic risks.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Discuss your questions about sensation, arousal, fertility and safety with the spinal rehabilitation team. Plan comfortable positioning, skin protection and your usual bladder and bowel routine before intimacy. Explore mutually agreed forms of closeness without assuming absent sensation means no injury risk. Know the autonomic-dysreflexia response plan and stop for its symptoms; seek advice before using sexual devices or medicines.",
+        "canonical_english_before_localization": "Discuss your questions about sensation, arousal, fertility and safety with the spinal rehabilitation team. Plan comfortable positioning, skin protection and your usual bladder and bowel routine before intimacy. Explore mutually agreed forms of closeness without assuming absent sensation means no injury risk. Know the autonomic-dysreflexia response plan and stop for its symptoms; seek advice before using sexual devices or medicines.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "Discuss your questions about sensation, arousal, fertility and safety with the spinal rehabilitation team. Plan comfortable positioning, skin protection and your usual bladder and bowel routine before intimacy. Explore mutually agreed forms of closeness without assuming absent sensation means no injury risk. Know the autonomic-dysreflexia response plan and stop for its symptoms; seek advice before using sexual devices or medicines.",
+        "ru": "Обсудите с командой вопросы чувствительности, возбуждения, фертильности и безопасности. До близости спланируйте удобную позу, защиту кожи и обычный режим мочевого пузыря и кишечника. Исследуйте взаимно согласованные формы близости, не считая отсутствие чувствительности отсутствием риска травмы. Знайте план при автономной дисрефлексии и прекращайте при симптомах; перед устройствами или лекарствами получите совет.",
+        "uz-Latn": "Sezgi, qo'zg'alish, farzand ko'rish va xavfsizlik savollarini umurtqa reabilitatsiya jamoasi bilan muhokama qiling. Yaqinlikdan oldin qulay holat, teri himoyasi va odatdagi pufak-ichak tartibini rejalang. Sezgi yo'qligini jarohat xavfi yo'q deb bilmay, kelishilgan yaqinlik shakllarini o'rganing. Avtonom disrefleksiya javob rejasini biling va belgisida to'xtang; jinsiy moslama yoki doridan oldin maslahat oling.",
+        "uz-Cyrl": "Сезги, қўзғалиш, фарзанд кўриш ва хавфсизлик саволларини умуртқа реабилитация жамоаси билан муҳокама қилинг. Яқинликдан олдин қулай ҳолат, тери ҳимояси ва одатдаги пуфак-ичак тартибини режаланг. Сезги йўқлигини жароҳат хавфи йўқ деб билмай, келишилган яқинлик шаклларини ўрганинг. Автоном дисрефлексия жавоб режасини билинг ва белгисида тўхтанг; жинсий мослама ёки доридан олдин маслаҳат олинг."
+      }
+    },
+    {
+      "exercise_id": "SEXUFERT_009",
+      "canonical_name": "Fertility Preservation Education After Cancer",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2396,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Timely oncology-fertility referral and informed choice before gonadotoxic treatment where feasible.",
+          "generated_plan_histories_used": false
+        },
+        "external_support": [
+          {
+            "url": "https://www.uclh.nhs.uk/our-services/find-service/womens-health-1/gynaecology/reproductive-medicine-unit/fertility-preservation",
+            "supports": "Timely oncology-fertility referral and informed choice before gonadotoxic treatment where feasible.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Tell your oncology team promptly if future biological parenthood matters to you or you are unsure. Ask for fertility-specialist advice about options suitable for your treatment, such as sperm, egg, embryo or tissue storage, ideally before treatment begins. Discuss time available, risks, storage and future use. Do not delay cancer treatment yourself; after treatment, request an individual fertility review rather than assuming fertility is absent or preserved.",
+        "canonical_english_before_localization": "Tell your oncology team promptly if future biological parenthood matters to you or you are unsure. Ask for fertility-specialist advice about options suitable for your treatment, such as sperm, egg, embryo or tissue storage, ideally before treatment begins. Discuss time available, risks, storage and future use. Do not delay cancer treatment yourself; after treatment, request an individual fertility review rather than assuming fertility is absent or preserved.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "Tell your oncology team promptly if future biological parenthood matters to you or you are unsure. Ask for fertility-specialist advice about options suitable for your treatment, such as sperm, egg, embryo or tissue storage, ideally before treatment begins. Discuss time available, risks, storage and future use. Do not delay cancer treatment yourself; after treatment, request an individual fertility review rather than assuming fertility is absent or preserved.",
+        "ru": "Быстро сообщите онкологической команде, если важно будущее биологическое родительство или вы не уверены. Попросите консультацию репродуктолога о вариантах для вашего лечения: хранение спермы, яйцеклеток, эмбрионов или ткани, желательно до начала терапии. Обсудите время, риски, хранение и использование. Не откладывайте лечение рака самостоятельно; после него просите индивидуальную оценку, не предполагая ни утрату, ни сохранение фертильности.",
+        "uz-Latn": "Kelajakda biologik ota-ona bo'lish muhim bo'lsa yoki ikkilansangiz onkologiya jamoasiga tez ayting. Davoga mos sperma, tuxum hujayra, embrion yoki to'qima saqlash variantlari haqida, imkon qadar davo boshlanishidan oldin reproduktiv mutaxassis maslahatini so'rang. Vaqt, xavf, saqlash va kelajakda foydalanishni muhokama qiling. Saraton davosini o'zingiz kechiktirmang; keyin fertillik yo'q yoki saqlangan deb taxmin qilmay individual baho so'rang.",
+        "uz-Cyrl": "Келажакда биологик ота-она бўлиш муҳим бўлса ёки иккилансангиз онкология жамоасига тез айтинг. Давога мос сперма, тухум ҳужайра, эмбрион ёки тўқима сақлаш вариантлари ҳақида, имкон қадар даво бошланишидан олдин репродуктив мутахассис маслаҳатини сўранг. Вақт, хавф, сақлаш ва келажакда фойдаланишни муҳокама қилинг. Саратон давосини ўзингиз кечиктирманг; кейин фертиллик йўқ ёки сақланган деб тахмин қилмай индивидуал баҳо сўранг."
+      }
+    },
+    {
+      "exercise_id": "SEXUFERT_010",
+      "canonical_name": "Sexual Health After Prostate Surgery",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2397,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Urology-guided return to intimacy and erectile rehabilitation after prostatectomy without self-prescribing devices or drugs.",
+          "generated_plan_histories_used": false
+        },
+        "external_support": [
+          {
+            "url": "https://www.uclh.nhs.uk/patients-and-visitors/patient-information-pages/robotic-prostatectomy",
+            "supports": "Urology-guided return to intimacy and erectile rehabilitation after prostatectomy without self-prescribing devices or drugs.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Review with your urology team when sexual activity is safe after surgery and what changes to erections, orgasm or ejaculation to expect. Begin with comfortable mutually agreed closeness and follow only the erectile-rehabilitation treatment prescribed for you. Ask for device training if a vacuum device is offered. Report pain, bleeding or treatment problems; do not combine erection medicines with nitrates or change doses yourself.",
+        "canonical_english_before_localization": "Review with your urology team when sexual activity is safe after surgery and what changes to erections, orgasm or ejaculation to expect. Begin with comfortable mutually agreed closeness and follow only the erectile-rehabilitation treatment prescribed for you. Ask for device training if a vacuum device is offered. Report pain, bleeding or treatment problems; do not combine erection medicines with nitrates or change doses yourself.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "Review with your urology team when sexual activity is safe after surgery and what changes to erections, orgasm or ejaculation to expect. Begin with comfortable mutually agreed closeness and follow only the erectile-rehabilitation treatment prescribed for you. Ask for device training if a vacuum device is offered. Report pain, bleeding or treatment problems; do not combine erection medicines with nitrates or change doses yourself.",
+        "ru": "Уточните у урологической команды безопасное время возвращения после операции и ожидаемые изменения эрекции, оргазма и эякуляции. Начните с комфортной согласованной близости и выполняйте только назначенную реабилитацию эрекции. Если предлагают вакуумное устройство, попросите обучение. Сообщайте о боли, крови или проблемах лечения; не сочетайте препараты эрекции с нитратами и не меняйте дозы самостоятельно.",
+        "uz-Latn": "Urologiya jamoasi bilan operatsiyadan keyin jinsiy faoliyat qachon xavfsizligi va ereksiya, orgazm yoki eyakulyatsiya o'zgarishlarini ko'rib chiqing. Qulay kelishilgan yaqinlikdan boshlang, faqat sizga belgilangan ereksiya reabilitatsiyasini bajaring. Vakuum moslamasi taklif qilinsa o'rgatishni so'rang. Og'riq, qon yoki davo muammosini ayting; ereksiya dorisini nitrat bilan qo'shmang yoki dozani o'zingiz o'zgartirmang.",
+        "uz-Cyrl": "Урология жамоаси билан операциядан кейин жинсий фаолият қачон хавфсизлиги ва эрексия, оргазм ёки эякуляция ўзгаришларини кўриб чиқинг. Қулай келишилган яқинликдан бошланг, фақат сизга белгиланган эрексия реабилитациясини бажаринг. Вакуум мосламаси таклиф қилинса ўргатишни сўранг. Оғриқ, қон ёки даво муаммосини айтинг; эрексия дорисини нитрат билан қўшманг ёки дозани ўзингиз ўзгартирманг."
+      }
+    },
+    {
+      "exercise_id": "SEXUFERT_011",
+      "canonical_name": "Sexual Health After Stroke",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2398,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Post-stroke intimacy adaptation with supported weaker side, fatigue breaks and communication.",
+          "generated_plan_histories_used": false
+        },
+        "external_support": [
+          {
+            "url": "https://www.stroke.org/en/about-stroke/effects-of-stroke/emotional-effects/intimacy-after-stroke",
+            "supports": "Post-stroke intimacy adaptation with supported weaker side, fatigue breaks and communication.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Talk with your stroke team about readiness and any movement or medication concerns. Choose a comfortable supported position that protects the weaker arm and leg, using pillows as needed, and allow the more mobile partner to take the more active role if both agree. Communicate comfort and take breaks for fatigue. Stop for pain or distress; discuss persistent sexual difficulties rather than stopping prescribed medicines yourself.",
+        "canonical_english_before_localization": "Talk with your stroke team about readiness and any movement or medication concerns. Choose a comfortable supported position that protects the weaker arm and leg, using pillows as needed, and allow the more mobile partner to take the more active role if both agree. Communicate comfort and take breaks for fatigue. Stop for pain or distress; discuss persistent sexual difficulties rather than stopping prescribed medicines yourself.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "Talk with your stroke team about readiness and any movement or medication concerns. Choose a comfortable supported position that protects the weaker arm and leg, using pillows as needed, and allow the more mobile partner to take the more active role if both agree. Communicate comfort and take breaks for fatigue. Stop for pain or distress; discuss persistent sexual difficulties rather than stopping prescribed medicines yourself.",
+        "ru": "Обсудите с командой инсульта готовность и вопросы движения или лекарств. Выберите удобную позу с опорой для слабой руки и ноги, при необходимости подушки; более подвижный партнёр может быть активнее по взаимному согласию. Обсуждайте комфорт и отдыхайте при усталости. При боли или стрессе прекратите; стойкие трудности обсуждайте, не отменяя лекарства самостоятельно.",
+        "uz-Latn": "Insult jamoasi bilan tayyorlik, harakat yoki dori savollarini muhokama qiling. Kuchsiz qo'l-oyoqni asraydigan qulay tayanchli holat tanlab, kerakda yostiq ishlating; ikkingiz rozi bo'lsangiz harakatchanroq sherik faolroq rol olsin. Qulaylikni aytib, charchoqda dam oling. Og'riq yoki stressda to'xtang; davomli jinsiy qiyinchilikni dorini o'zingiz to'xtatmay muhokama qiling.",
+        "uz-Cyrl": "Инсулт жамоаси билан тайёрлик, ҳаракат ёки дори саволларини муҳокама қилинг. Кучсиз қўл-оёқни асрайдиган қулай таянчли ҳолат танлаб, керакда ёстиқ ишлатинг; иккингиз рози бўлсангиз ҳаракатчанроқ шерик фаолроқ рол олсин. Қулайликни айтиб, чарчоқда дам олинг. Оғриқ ёки стрессда тўхтанг; давомли жинсий қийинчиликни дорини ўзингиз тўхтатмай муҳокама қилинг."
+      }
+    },
+    {
+      "exercise_id": "SEXUFERT_012",
+      "canonical_name": "Sexual Health After Cardiac Event",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2399,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Return after clinical stability with symptom response and nitrate-erectile-drug interaction warning.",
+          "generated_plan_histories_used": false
+        },
+        "external_support": [
+          {
+            "url": "https://www.cuh.nhs.uk/patient-information/cardiac-rehabilitation-sexual-advice-information/",
+            "supports": "Return after clinical stability with symptom response and nitrate-erectile-drug interaction warning.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Resume sexual activity only when your cardiac team confirms medical stability and you feel ready. Start in a familiar comfortable position with a less demanding role and pauses. Stop for chest pain, breathlessness, dizziness or palpitations and follow your cardiac emergency plan. Do not combine nitrate medication with erection medicines; if chest pain follows an erection medicine, seek emergency help and tell responders rather than taking nitrate yourself.",
+        "canonical_english_before_localization": "Resume sexual activity only when your cardiac team confirms medical stability and you feel ready. Start in a familiar comfortable position with a less demanding role and pauses. Stop for chest pain, breathlessness, dizziness or palpitations and follow your cardiac emergency plan. Do not combine nitrate medication with erection medicines; if chest pain follows an erection medicine, seek emergency help and tell responders rather than taking nitrate yourself.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "Resume sexual activity only when your cardiac team confirms medical stability and you feel ready. Start in a familiar comfortable position with a less demanding role and pauses. Stop for chest pain, breathlessness, dizziness or palpitations and follow your cardiac emergency plan. Do not combine nitrate medication with erection medicines; if chest pain follows an erection medicine, seek emergency help and tell responders rather than taking nitrate yourself.",
+        "ru": "Возвращайтесь только после подтверждения сердечной стабильности и собственной готовности. Начните в привычной удобной позе с меньшей нагрузкой и паузами. При боли в груди, одышке, головокружении или сердцебиении прекратите и выполняйте кардиологический экстренный план. Не сочетайте нитраты с препаратами эрекции; при боли в груди после такого препарата зовите экстренную помощь и сообщите об этом, не принимая нитрат самостоятельно.",
+        "uz-Latn": "Faqat kardiologik jamoa holat barqarorligini tasdiqlab, o'zingiz tayyor bo'lganda qayting. Tanish qulay holatda kamroq yukli rol va tanaffus bilan boshlang. Ko'krak og'rig'i, hansirash, bosh aylanishi yoki yurak urishida to'xtab yurak favqulodda rejasiga amal qiling. Nitratni ereksiya dorisi bilan qo'shmang; shunday doridan keyin ko'krak og'risa nitratni o'zingiz olmay tez yordam chaqirib xodimga ayting.",
+        "uz-Cyrl": "Фақат кардиологик жамоа ҳолат барқарорлигини тасдиқлаб, ўзингиз тайёр бўлганда қайтинг. Таниш қулай ҳолатда камроқ юкли рол ва танаффус билан бошланг. Кўкрак оғриғи, ҳансираш, бош айланиши ёки юрак уришида тўхтаб юрак фавқулодда режасига амал қилинг. Нитратни эрексия дориси билан қўшманг; шундай доридан кейин кўкрак оғриса нитратни ўзингиз олмай тез ёрдам чақириб ходимга айтинг."
+      }
+    },
+    {
+      "exercise_id": "SEXUFERT_013",
+      "canonical_name": "Pain Management During Sexual Activity",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2400,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Pain-aware consensual intimacy adaptation, relaxation and appropriate lubricant after assessment, without forced penetration.",
+          "generated_plan_histories_used": false
+        },
+        "external_support": [
+          {
+            "url": "https://dynamichealth.nhs.uk/help-and-advice/pelvic-health/female-genital-pain/",
+            "supports": "Pain-aware consensual intimacy adaptation, relaxation and appropriate lubricant after assessment, without forced penetration.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Tell your partner where discomfort starts and agree to stop or change activity before pain increases. Use a supported position, gentle relaxed breathing and an appropriate lubricant if dryness contributes. Choose non-penetrative closeness when penetration hurts; do not force through pain. Arrange assessment for persistent or new pain, bleeding or infection symptoms rather than masking them to continue.",
+        "canonical_english_before_localization": "Tell your partner where discomfort starts and agree to stop or change activity before pain increases. Use a supported position, gentle relaxed breathing and an appropriate lubricant if dryness contributes. Choose non-penetrative closeness when penetration hurts; do not force through pain. Arrange assessment for persistent or new pain, bleeding or infection symptoms rather than masking them to continue.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "Tell your partner where discomfort starts and agree to stop or change activity before pain increases. Use a supported position, gentle relaxed breathing and an appropriate lubricant if dryness contributes. Choose non-penetrative closeness when penetration hurts; do not force through pain. Arrange assessment for persistent or new pain, bleeding or infection symptoms rather than masking them to continue.",
+        "ru": "Скажите партнёру, где начинается дискомфорт, договоритесь остановиться или сменить действие до усиления боли. Используйте опорную позу, мягкое спокойное дыхание и подходящую смазку при сухости. При болезненном проникновении выбирайте близость без него, не преодолевайте боль силой. При стойкой или новой боли, крови либо признаках инфекции пройдите обследование, не маскируйте их ради продолжения.",
+        "uz-Latn": "Sherikka noqulaylik qayerda boshlanishini aytib, og'riq oshishidan oldin to'xtash yoki faoliyatni almashtirishni kelishing. Tayanchli holat, yengil tinch nafas va quruqlik bo'lsa mos lubrikantdan foydalaning. Kirish og'ritsa kirishsiz yaqinlikni tanlang, og'riqqa qarshi kuchlamang. Davomli yoki yangi og'riq, qon yoxud infeksiya belgisini yashirib davom etmay tekshirtiring.",
+        "uz-Cyrl": "Шерикка ноқулайлик қаерда бошланишини айтиб, оғриқ ошишидан олдин тўхташ ёки фаолиятни алмаштиришни келишинг. Таянчли ҳолат, енгил тинч нафас ва қуруқлик бўлса мос лубрикантдан фойдаланинг. Кириш оғритса киришсиз яқинликни танланг, оғриққа қарши кучламанг. Давомли ёки янги оғриқ, қон ёхуд инфексия белгисини яшириб давом этмай текширтиринг."
+      }
+    },
+    {
+      "exercise_id": "SEXUFERT_014",
+      "canonical_name": "Sensate Focus Practice",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2401,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Initial non-genital sensate-focus stage, consensual turn-taking and sensory awareness without performance goal.",
+          "generated_plan_histories_used": false
+        },
+        "external_support": [
+          {
+            "url": "https://www.leicspart.nhs.uk/wp-content/uploads/2022/07/505-Couples-sensate-focus.pdf",
+            "supports": "Initial non-genital sensate-focus stage, consensual turn-taking and sensory awareness without performance goal.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Agree on a private time and comfortable clothing, with either partner free to pause. Begin the non-genital stage by taking turns giving and receiving gentle touch to areas such as hands, arms or face, avoiding breasts and genitals. Notice texture, warmth and pressure and say what feels comfortable. The task is shared sensory attention, not intercourse or orgasm; progress only when both agree and stop for pain or distress.",
+        "canonical_english_before_localization": "Agree on a private time and comfortable clothing, with either partner free to pause. Begin the non-genital stage by taking turns giving and receiving gentle touch to areas such as hands, arms or face, avoiding breasts and genitals. Notice texture, warmth and pressure and say what feels comfortable. The task is shared sensory attention, not intercourse or orgasm; progress only when both agree and stop for pain or distress.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "Agree on a private time and comfortable clothing, with either partner free to pause. Begin the non-genital stage by taking turns giving and receiving gentle touch to areas such as hands, arms or face, avoiding breasts and genitals. Notice texture, warmth and pressure and say what feels comfortable. The task is shared sensory attention, not intercourse or orgasm; progress only when both agree and stop for pain or distress.",
+        "ru": "Согласуйте уединённое время и удобную одежду, любой партнёр может сделать паузу. Начните негенитальный этап: по очереди мягко касайтесь и принимайте прикосновения к кистям, рукам или лицу, избегая груди и гениталий. Замечайте текстуру, тепло и давление, говорите о комфорте. Задача — совместное внимание к ощущениям, не половой акт или оргазм; переходите дальше лишь по согласию обоих, прекращайте при боли или стрессе.",
+        "uz-Latn": "Xoli vaqt va qulay kiyimni kelishing, har sherik tanaffus qila olsin. Nogenital bosqichda ko'krak va jinsiy a'zolarga tegmay, qo'l, bilak yoki yuzga yengil tegishni navbat bilan bering va qabul qiling. Tekstura, iliqlik va bosimni sezib, qulay narsani ayting. Vazifa jinsiy aloqa yoki orgazm emas, birgalikda sezgilarga e'tibor; faqat ikkingiz rozi bo'lsangiz rivojlantiring, og'riq yoki stressda to'xtang.",
+        "uz-Cyrl": "Холи вақт ва қулай кийимни келишинг, ҳар шерик танаффус қила олсин. Ногенитал босқичда кўкрак ва жинсий аъзоларга тегмай, қўл, билак ёки юзга енгил тегишни навбат билан беринг ва қабул қилинг. Текстура, илиқлик ва босимни сезиб, қулай нарсани айтинг. Вазифа жинсий алоқа ёки оргазм эмас, биргаликда сезгиларга эътибор; фақат иккингиз рози бўлсангиз ривожлантиринг, оғриқ ёки стрессда тўхтанг."
+      }
+    },
+    {
+      "exercise_id": "SEXUFERT_015",
+      "canonical_name": "Intimacy Goal-Setting for Couples",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2402,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Mutual manageable intimacy goals with communication, consent and review of comfort.",
+          "generated_plan_histories_used": false
+        },
+        "external_support": [
+          {
+            "url": "https://www.christie.nhs.uk/media/ir1mlxnv/1364-changes-to-your-body-after-cancer-treatment-vulval-and-vaginal-health-psy-nov-2019.pdf",
+            "supports": "Mutual manageable intimacy goals with communication, consent and review of comfort.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Each partner describes one form of closeness they value and one concern or limit. Agree on a small achievable shared goal, such as unhurried affectionate time, and choose a comfortable time and setting. Afterwards discuss what felt supportive and what needs changing, without judging success by intercourse. Revise the goal together and seek counselling if expectations or worries remain hard to reconcile.",
+        "canonical_english_before_localization": "Each partner describes one form of closeness they value and one concern or limit. Agree on a small achievable shared goal, such as unhurried affectionate time, and choose a comfortable time and setting. Afterwards discuss what felt supportive and what needs changing, without judging success by intercourse. Revise the goal together and seek counselling if expectations or worries remain hard to reconcile.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "Each partner describes one form of closeness they value and one concern or limit. Agree on a small achievable shared goal, such as unhurried affectionate time, and choose a comfortable time and setting. Afterwards discuss what felt supportive and what needs changing, without judging success by intercourse. Revise the goal together and seek counselling if expectations or worries remain hard to reconcile.",
+        "ru": "Каждый партнёр называет важную форму близости и одно опасение или ограничение. Согласуйте небольшую достижимую цель, например неспешное время нежности, выберите удобное время и место. После обсудите поддержку и нужные изменения, не оценивая успех половым актом. Вместе пересматривайте цель; при трудностях согласования ожиданий или страхов обратитесь к консультанту.",
+        "uz-Latn": "Har sherik qadrlagan bitta yaqinlik shakli va bitta xavotir yoki chegarani aytsin. Shoshilmasdan mehrli vaqt kabi kichik erishiladigan umumiy maqsadni kelishib, qulay vaqt va joy tanlang. Keyin muvaffaqiyatni jinsiy aloqa bilan o'lchamay, nima qo'llab-quvvatlagani va nimani o'zgartirishni muhokama qiling. Maqsadni birga yangilang, kutish yoki xavotirlarni moslash qiyin qolsa maslahatchiga murojaat qiling.",
+        "uz-Cyrl": "Ҳар шерик қадрлаган битта яқинлик шакли ва битта хавотир ёки чегарани айтсин. Шошилмасдан меҳрли вақт каби кичик эришиладиган умумий мақсадни келишиб, қулай вақт ва жой танланг. Кейин муваффақиятни жинсий алоқа билан ўлчамай, нима қўллаб-қувватлагани ва нимани ўзгартиришни муҳокама қилинг. Мақсадни бирга янгиланг, кутиш ёки хавотирларни мослаш қийин қолса маслаҳатчига мурожаат қилинг."
+      }
+    },
+    {
+      "exercise_id": "PALLV3_001",
+      "canonical_name": "Bed Mobility With Minimal Exertion",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2423,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Assessed low-effort bed repositioning with trained help and prescribed slide aids.",
+          "generated_plan_histories_used": false
+        },
+        "external_support": [
+          {
+            "url": "https://www.nhs.uk/social-care-and-support/practical-tips-if-you-care-for-someone/how-to-move-lift-and-handle-someone-else/",
+            "supports": "Assessed low-effort bed repositioning with trained help and prescribed slide aids.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Ask the therapist to choose the easiest safe bed movement for you and teach your helper. Arrange pillows, lines and the prescribed slide aid before starting, then make one small coordinated move on the agreed cue and pause to recover. Let the helper support the parts you cannot move without dragging the skin. Stop if the movement causes pain or breathlessness and request a different method.",
+        "canonical_english_before_localization": "Ask the therapist to choose the easiest safe bed movement for you and teach your helper. Arrange pillows, lines and the prescribed slide aid before starting, then make one small coordinated move on the agreed cue and pause to recover. Let the helper support the parts you cannot move without dragging the skin. Stop if the movement causes pain or breathlessness and request a different method.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "Ask the therapist to choose the easiest safe bed movement for you and teach your helper. Arrange pillows, lines and the prescribed slide aid before starting, then make one small coordinated move on the agreed cue and pause to recover. Let the helper support the parts you cannot move without dragging the skin. Stop if the movement causes pain or breathlessness and request a different method.",
+        "ru": "Попросите терапевта выбрать самый лёгкий безопасный способ движения в кровати и обучить помощника. До начала расположите подушки, линии и назначенное скользящее средство, затем по сигналу сделайте одно небольшое согласованное движение и отдохните. Помощник поддерживает неподвижные части без волочения кожи. При боли или одышке остановитесь и попросите другой способ.",
+        "uz-Latn": "Terapevtdan sizga eng yengil xavfsiz yotoq harakatini tanlab, yordamchiga o'rgatishni so'rang. Avval yostiq, liniya va belgilangan sirpanish vositasini joylab, kelishilgan ishorada bitta kichik uyg'un harakat qiling va dam oling. Yordamchi siljita olmaydigan qismlarni terini sudramay tutsin. Harakat og'riq yoki hansirash bersa to'xtab boshqa usul so'rang.",
+        "uz-Cyrl": "Терапевтдан сизга энг енгил хавфсиз ётоқ ҳаракатини танлаб, ёрдамчига ўргатишни сўранг. Аввал ёстиқ, линия ва белгиланган сирпаниш воситасини жойлаб, келишилган ишорада битта кичик уйғун ҳаракат қилинг ва дам олинг. Ёрдамчи силжита олмайдиган қисмларни терини судрамай тутсин. Ҳаракат оғриқ ёки ҳансираш берса тўхтаб бошқа усул сўранг."
+      }
+    },
+    {
+      "exercise_id": "PALLV3_002",
+      "canonical_name": "Pressure Relief Positioning",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2424,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Comfort-prioritised individualized pressure redistribution, not a fixed turning timetable.",
+          "generated_plan_histories_used": false
+        },
+        "external_support": [
+          {
+            "url": "https://www.rightdecisions.scot.nhs.uk/nhs-ayrshire-arran-guidelines/clinical-guidelines/patient-care/pressure-ulcers-reference-guide-for-their-prevention-and-management-g075/",
+            "supports": "Comfort-prioritised individualized pressure redistribution, not a fixed turning timetable.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Agree a repositioning plan with the nurse that balances skin protection with your comfort and wishes. Use the prescribed mattress or cushion and gentle supported position changes to unload sore contact points. Check skin and avoid wrinkles or trapped tubing beneath you. Ask for smaller changes or a revised plan if turning is painful or exhausting; do not rub reddened skin.",
+        "canonical_english_before_localization": "Agree a repositioning plan with the nurse that balances skin protection with your comfort and wishes. Use the prescribed mattress or cushion and gentle supported position changes to unload sore contact points. Check skin and avoid wrinkles or trapped tubing beneath you. Ask for smaller changes or a revised plan if turning is painful or exhausting; do not rub reddened skin.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "Agree a repositioning plan with the nurse that balances skin protection with your comfort and wishes. Use the prescribed mattress or cushion and gentle supported position changes to unload sore contact points. Check skin and avoid wrinkles or trapped tubing beneath you. Ask for smaller changes or a revised plan if turning is painful or exhausting; do not rub reddened skin.",
+        "ru": "Согласуйте с медсестрой план поворотов, сочетающий защиту кожи с комфортом и вашими пожеланиями. Используйте назначенный матрас или подушку и мягкие поддержанные смены положения для разгрузки болезненных точек. Осматривайте кожу, избегайте складок и трубок под телом. При болезненных или истощающих поворотах просите меньшие изменения или новый план; покрасневшую кожу не растирайте.",
+        "uz-Latn": "Hamshira bilan teri himoyasini qulaylik va xohishingizga moslaydigan holat almashtirish rejasini kelishing. Belgilangan matras yoki yostiq va yengil tayanchli o'zgarish bilan og'riqli tegish nuqtalarini bo'shating. Teri, ostingizdagi burma yoki qolib ketgan naychani tekshiring. Ag'darilish og'riqli yoki holdan toydirsa kichikroq o'zgarish yoki yangi reja so'rang; qizargan terini ishqalamang.",
+        "uz-Cyrl": "Ҳамшира билан тери ҳимоясини қулайлик ва хоҳишингизга мослайдиган ҳолат алмаштириш режасини келишинг. Белгиланган матрас ёки ёстиқ ва енгил таянчли ўзгариш билан оғриқли тегиш нуқталарини бўшатинг. Тери, остингиздаги бурма ёки қолиб кетган найчани текширинг. Ағдарилиш оғриқли ёки ҳолдан тойдирса кичикроқ ўзгариш ёки янги режа сўранг; қизарган терини ишқаламанг."
+      }
+    },
+    {
+      "exercise_id": "PALLV3_003",
+      "canonical_name": "Comfort-Focused Range of Motion",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2425,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Active or assisted gentle joint movement within pain limits after stability and fracture risk assessment.",
+          "generated_plan_histories_used": false
+        },
+        "external_support": [
+          {
+            "url": "https://wessexcanceralliance.nhs.uk/rehabilitation-toolkit/rehabilitation-2/",
+            "supports": "Active or assisted gentle joint movement within pain limits after stability and fracture risk assessment.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Choose the joint movements your physiotherapist has cleared for comfort. Support the limb above and below the joint and move slowly through an easy range, helping only as much as needed. Pause between movements and stop before pain or resistance increases. Do not force a stiff joint or move an area with suspected fracture or unstable bone disease until assessed; comfort determines whether to continue.",
+        "canonical_english_before_localization": "Choose the joint movements your physiotherapist has cleared for comfort. Support the limb above and below the joint and move slowly through an easy range, helping only as much as needed. Pause between movements and stop before pain or resistance increases. Do not force a stiff joint or move an area with suspected fracture or unstable bone disease until assessed; comfort determines whether to continue.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "Choose the joint movements your physiotherapist has cleared for comfort. Support the limb above and below the joint and move slowly through an easy range, helping only as much as needed. Pause between movements and stop before pain or resistance increases. Do not force a stiff joint or move an area with suspected fracture or unstable bone disease until assessed; comfort determines whether to continue.",
+        "ru": "Выберите движения суставов, разрешённые физиотерапевтом для комфорта. Поддерживайте конечность выше и ниже сустава, двигайте медленно в лёгкой амплитуде, помогая лишь по необходимости. Делайте паузы, прекращайте до усиления боли или сопротивления. Не форсируйте тугой сустав и не двигайте область с подозрением на перелом или нестабильное поражение кости до оценки; продолжение определяется комфортом.",
+        "uz-Latn": "Fizioterapevt qulaylik uchun ruxsat bergan bo'g'im harakatlarini tanlang. Qo'l-oyoqni bo'g'im yuqorisi va pastidan tutib, yengil oraliqda sekin siljiting, faqat kerakli yordamni bering. Harakatlar orasida dam olib, og'riq yoki qarshilik oshishidan oldin to'xtang. Qotgan bo'g'imni kuchlamang, sinish yoki beqaror suyak kasalligi gumonidagi joyni bahosiz qimirlatmang; davom etishni qulaylik belgilaydi.",
+        "uz-Cyrl": "Физиотерапевт қулайлик учун рухсат берган бўғим ҳаракатларини танланг. Қўл-оёқни бўғим юқориси ва пастидан тутиб, енгил оралиқда секин силжитинг, фақат керакли ёрдамни беринг. Ҳаракатлар орасида дам олиб, оғриқ ёки қаршилик ошишидан олдин тўхтанг. Қотган бўғимни кучламанг, синиш ёки беқарор суяк касаллиги гумонидаги жойни баҳосиз қимирлатманг; давом этишни қулайлик белгилайди."
+      }
+    },
+    {
+      "exercise_id": "PALLV3_004",
+      "canonical_name": "Supported Sitting Tolerance",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2426,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Assessed supported seating with symptom-limited duration and assistance for safe positioning.",
+          "generated_plan_histories_used": false
+        },
+        "external_support": [
+          {
+            "url": "https://www.hey.nhs.uk/queens/services/occupational-therapy/",
+            "supports": "Assessed supported seating with symptom-limited duration and assistance for safe positioning.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "With the agreed assistance, move into the chair or raised-bed position selected for you. Support the back, arms and feet so you do not have to hold yourself upright by effort. Begin with a brief comfortable period and keep help within reach. Return to rest if dizziness, pain, breathlessness or fatigue increases; extend sitting only if it helps your chosen activity and comfort.",
+        "canonical_english_before_localization": "With the agreed assistance, move into the chair or raised-bed position selected for you. Support the back, arms and feet so you do not have to hold yourself upright by effort. Begin with a brief comfortable period and keep help within reach. Return to rest if dizziness, pain, breathlessness or fatigue increases; extend sitting only if it helps your chosen activity and comfort.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "With the agreed assistance, move into the chair or raised-bed position selected for you. Support the back, arms and feet so you do not have to hold yourself upright by effort. Begin with a brief comfortable period and keep help within reach. Return to rest if dizziness, pain, breathlessness or fatigue increases; extend sitting only if it helps your chosen activity and comfort.",
+        "ru": "С согласованной помощью примите выбранное положение в кресле или приподнятой кровати. Поддержите спину, руки и стопы, чтобы не удерживать себя усилием. Начните с краткого комфортного периода, помощь рядом. Вернитесь к отдыху при усилении головокружения, боли, одышки или усталости; увеличивайте сидение только ради выбранного занятия и комфорта.",
+        "uz-Latn": "Kelishilgan yordam bilan tanlangan kreslo yoki ko'tarilgan karavot holatiga o'ting. Tik turishni kuch bilan saqlamaslik uchun orqa, qo'l va oyoqlarni tayang. Qisqa qulay muddatdan boshlang, yordam yaqin bo'lsin. Bosh aylanishi, og'riq, hansirash yoki charchoq oshsa damga qayting; o'tirishni faqat tanlangan faoliyat va qulaylikka foyda bo'lsa uzaytiring.",
+        "uz-Cyrl": "Келишилган ёрдам билан танланган кресло ёки кўтарилган каравот ҳолатига ўтинг. Тик туришни куч билан сақламаслик учун орқа, қўл ва оёқларни таянг. Қисқа қулай муддатдан бошланг, ёрдам яқин бўлсин. Бош айланиши, оғриқ, ҳансираш ёки чарчоқ ошса дамга қайтинг; ўтиришни фақат танланган фаолият ва қулайликка фойда бўлса узайтиринг."
+      }
+    },
+    {
+      "exercise_id": "PALLV3_005",
+      "canonical_name": "Short-Bout Walking for Symptom Relief",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2427,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Short gentle symptom-led mobility applied to assessed walking, comfort and consent prioritized.",
+          "generated_plan_histories_used": false
+        },
+        "procedural_sources": [
+          {
+            "path": "app/services/registries/cardiac_registry.py",
+            "line": 10314,
+            "exercise_id": "CR_EXT_COMFORT_001",
+            "precautions": [
+              "Symptom-led pacing",
+              "Comfort over performance",
+              "Short gentle sessions"
+            ],
+            "contraindications": [
+              "Patient declines"
+            ]
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "If you want to walk and the team confirms it is safe, choose a short level route with your usual aid and a rest chair nearby. Walk gently at a pace that allows comfortable breathing, with the agreed assistance. Stop before fatigue, pain or breathlessness builds and rest in a supported position. The purpose is comfort or a valued activity; there is no requirement to increase distance.",
+        "canonical_english_before_localization": "If you want to walk and the team confirms it is safe, choose a short level route with your usual aid and a rest chair nearby. Walk gently at a pace that allows comfortable breathing, with the agreed assistance. Stop before fatigue, pain or breathlessness builds and rest in a supported position. The purpose is comfort or a valued activity; there is no requirement to increase distance.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "If you want to walk and the team confirms it is safe, choose a short level route with your usual aid and a rest chair nearby. Walk gently at a pace that allows comfortable breathing, with the agreed assistance. Stop before fatigue, pain or breathlessness builds and rest in a supported position. The purpose is comfort or a valued activity; there is no requirement to increase distance.",
+        "ru": "Если вы хотите ходить и команда подтверждает безопасность, выберите короткий ровный путь с обычной опорой и креслом рядом. Идите спокойно, в темпе комфортного дыхания, с согласованной помощью. Остановитесь до нарастания усталости, боли или одышки, отдохните с опорой. Цель — комфорт или важное занятие, увеличивать расстояние не обязательно.",
+        "uz-Latn": "Yurishni xohlasangiz va jamoa xavfsiz desa, odatdagi tayanch va yaqin dam kursisi bilan qisqa tekis yo'l tanlang. Qulay nafas olishga imkon beradigan sur'atda, kelishilgan yordam bilan yengil yuring. Charchoq, og'riq yoki hansirash kuchayishidan oldin to'xtab tayanchli dam oling. Maqsad qulaylik yoki qadrlangan faoliyat; masofani oshirish shart emas.",
+        "uz-Cyrl": "Юришни хоҳласангиз ва жамоа хавфсиз деса, одатдаги таянч ва яқин дам курсиси билан қисқа текис йўл танланг. Қулай нафас олишга имкон берадиган суръатда, келишилган ёрдам билан енгил юринг. Чарчоқ, оғриқ ёки ҳансираш кучайишидан олдин тўхтаб таянчли дам олинг. Мақсад қулайлик ёки қадрланган фаолият; масофани ошириш шарт эмас."
+      }
+    },
+    {
+      "exercise_id": "PALLV3_006",
+      "canonical_name": "Breathlessness Recovery Positioning",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2428,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Supported forward-lean recovery position and relaxed breathing for breathlessness.",
+          "generated_plan_histories_used": false
+        },
+        "external_support": [
+          {
+            "url": "https://www.uclh.nhs.uk/patients-and-visitors/patient-information-pages/uclh-respiratory-outpatient-physiotherapy-breathlessness",
+            "supports": "Supported forward-lean recovery position and relaxed breathing for breathlessness.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Stop the activity and sit with feet supported, leaning slightly forward with forearms resting on thighs or a table and pillows. Relax the shoulders and let breathing settle gently without forcing deep breaths. Use another position taught by your team if leaning is uncomfortable. Follow your symptom plan and seek help for new, severe or unrelieved breathlessness.",
+        "canonical_english_before_localization": "Stop the activity and sit with feet supported, leaning slightly forward with forearms resting on thighs or a table and pillows. Relax the shoulders and let breathing settle gently without forcing deep breaths. Use another position taught by your team if leaning is uncomfortable. Follow your symptom plan and seek help for new, severe or unrelieved breathlessness.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "Stop the activity and sit with feet supported, leaning slightly forward with forearms resting on thighs or a table and pillows. Relax the shoulders and let breathing settle gently without forcing deep breaths. Use another position taught by your team if leaning is uncomfortable. Follow your symptom plan and seek help for new, severe or unrelieved breathlessness.",
+        "ru": "Прекратите занятие, сядьте с опорой стоп, слегка наклонитесь вперёд, предплечья на бёдрах или столе с подушками. Расслабьте плечи, дайте дыханию спокойно восстановиться без форсированных глубоких вдохов. При неудобстве используйте другое обученное положение. Следуйте плану симптомов, обращайтесь за помощью при новой, тяжёлой или неослабевающей одышке.",
+        "uz-Latn": "Faoliyatni to'xtatib, oyoqlar tayanchda o'tiring, bilaklarni son yoki yostiqli stolga qo'yib biroz oldinga egiling. Yelkalarni bo'shatib, chuqur nafasni kuchlamay nafas tinchlanishiga imkon bering. Egilish noqulay bo'lsa jamoa o'rgatgan boshqa holatni tanlang. Belgilar rejasiga amal qiling; yangi, og'ir yoki bosilmaydigan hansirashda yordam so'rang.",
+        "uz-Cyrl": "Фаолиятни тўхтатиб, оёқлар таянчда ўтиринг, билакларни сон ёки ёстиқли столга қўйиб бироз олдинга эгилинг. Елкаларни бўшатиб, чуқур нафасни кучламай нафас тинчланишига имкон беринг. Эгилиш ноқулай бўлса жамоа ўргатган бошқа ҳолатни танланг. Белгилар режасига амал қилинг; янги, оғир ёки босилмайдиган ҳансирашда ёрдам сўранг."
+      }
+    },
+    {
+      "exercise_id": "PALLV3_007",
+      "canonical_name": "Energy Conservation for Advanced Illness",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2429,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Prioritise, plan, pace and sit for tasks to conserve energy in advanced illness.",
+          "generated_plan_histories_used": false
+        },
+        "procedural_sources": [
+          {
+            "path": "app/services/registries/cardiac_registry.py",
+            "line": 10349,
+            "exercise_id": "CR_EXT_ENERGY_CONSERV_001",
+            "precautions": [
+              "Prioritize tasks",
+              "Rest-activity balance",
+              "Seated alternatives for ADLs"
+            ],
+            "contraindications": [
+              "None"
+            ]
+          }
+        ],
+        "external_support": [
+          {
+            "url": "https://www.fhft.nhs.uk/patients-and-visitors/patient-information-library/energy-conservation",
+            "supports": "Prioritise, plan, pace and sit for tasks to conserve energy in advanced illness.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Choose the activities that matter most today and leave or delegate less important tasks. Gather items before starting, sit where possible and divide the activity into smaller parts with rest planned between them. Breathe out during effort and avoid rushing. Adjust the plan to how you feel that day; saving energy for something meaningful is a valid goal.",
+        "canonical_english_before_localization": "Choose the activities that matter most today and leave or delegate less important tasks. Gather items before starting, sit where possible and divide the activity into smaller parts with rest planned between them. Breathe out during effort and avoid rushing. Adjust the plan to how you feel that day; saving energy for something meaningful is a valid goal.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "Choose the activities that matter most today and leave or delegate less important tasks. Gather items before starting, sit where possible and divide the activity into smaller parts with rest planned between them. Breathe out during effort and avoid rushing. Adjust the plan to how you feel that day; saving energy for something meaningful is a valid goal.",
+        "ru": "Выберите важнейшие сегодня занятия, менее важные отложите или поручите. Соберите предметы заранее, по возможности сидите, разделите занятие на части с запланированным отдыхом. Выдыхайте при усилии, не спешите. Меняйте план по сегодняшнему самочувствию; сбережение сил для значимого дела — полноценная цель.",
+        "uz-Latn": "Bugun eng muhim faoliyatlarni tanlab, kamroq muhimlarini qoldiring yoki boshqaga bering. Narsalarni avval yig'ing, imkon bo'lsa o'tiring, ishni dam oralig'i bor kichik qismlarga ajrating. Kuch payti nafas chiqaring, shoshilmang. Rejani bugungi holatingizga moslang; muhim narsaga kuch saqlash ham to'g'ri maqsad.",
+        "uz-Cyrl": "Бугун энг муҳим фаолиятларни танлаб, камроқ муҳимларини қолдиринг ёки бошқага беринг. Нарсаларни аввал йиғинг, имкон бўлса ўтиринг, ишни дам оралиғи бор кичик қисмларга ажратинг. Куч пайти нафас чиқаринг, шошилманг. Режани бугунги ҳолатингизга мосланг; муҳим нарсага куч сақлаш ҳам тўғри мақсад."
+      }
+    },
+    {
+      "exercise_id": "PALLV3_008",
+      "canonical_name": "Caregiver-Assisted Transfer Training",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2430,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Caregiver-assisted transfer follows assessment, demonstrated technique and suitable lifting aids.",
+          "generated_plan_histories_used": false
+        },
+        "external_support": [
+          {
+            "url": "https://www.nhs.uk/social-care-and-support/practical-tips-if-you-care-for-someone/how-to-move-lift-and-handle-someone-else/",
+            "supports": "Caregiver-assisted transfer follows assessment, demonstrated technique and suitable lifting aids.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Ask the therapist to demonstrate the transfer and confirm the number of helpers and equipment needed. Prepare the destination, secure the chair as instructed and agree a cue before moving. Use the taught aid and support rather than lifting under the arms or dragging. Stop if the person cannot contribute as expected, has pain or becomes breathless, and request reassessment instead of forcing the transfer.",
+        "canonical_english_before_localization": "Ask the therapist to demonstrate the transfer and confirm the number of helpers and equipment needed. Prepare the destination, secure the chair as instructed and agree a cue before moving. Use the taught aid and support rather than lifting under the arms or dragging. Stop if the person cannot contribute as expected, has pain or becomes breathless, and request reassessment instead of forcing the transfer.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "Ask the therapist to demonstrate the transfer and confirm the number of helpers and equipment needed. Prepare the destination, secure the chair as instructed and agree a cue before moving. Use the taught aid and support rather than lifting under the arms or dragging. Stop if the person cannot contribute as expected, has pain or becomes breathless, and request reassessment instead of forcing the transfer.",
+        "ru": "Попросите терапевта показать пересадку и подтвердить число помощников и оборудование. Подготовьте место, закрепите кресло по инструкции, согласуйте сигнал. Используйте обученное приспособление и поддержку, не поднимайте под мышки и не волочите. Если человек не может участвовать как ожидалось, появилась боль или одышка, остановитесь и просите переоценку вместо принуждения.",
+        "uz-Latn": "Terapevt ko'chirishni ko'rsatib, yordamchilar soni va uskunani aniqlasin. Manzilni tayyorlab, kursini ko'rsatilgandek mahkamlang va ishorani kelishing. Qo'ltiqdan ko'tarish yoki sudrash o'rniga o'rgatilgan moslama va tayanchni ishlating. Odam kutilgandek yordam bera olmasa, og'risa yoki hansirasa to'xtab, kuchlash o'rniga qayta baho so'rang.",
+        "uz-Cyrl": "Терапевт кўчиришни кўрсатиб, ёрдамчилар сони ва ускунани аниқласин. Манзилни тайёрлаб, курсини кўрсатилгандек маҳкамланг ва ишорани келишинг. Қўлтиқдан кўтариш ёки судраш ўрнига ўргатилган мослама ва таянчни ишлатинг. Одам кутилгандек ёрдам бера олмаса, оғриса ёки ҳансираса тўхтаб, кучлаш ўрнига қайта баҳо сўранг."
+      }
+    },
+    {
+      "exercise_id": "PALLV3_009",
+      "canonical_name": "Adaptive Equipment for Comfort",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2431,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Individual comfort equipment assessment, setup and trial for a chosen daily activity.",
+          "generated_plan_histories_used": false
+        },
+        "external_support": [
+          {
+            "url": "https://www.hey.nhs.uk/queens/services/occupational-therapy/",
+            "supports": "Individual comfort equipment assessment, setup and trial for a chosen daily activity.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Identify the activity or position causing discomfort and ask the occupational therapist to assess an aid such as a supportive chair, cushion or adjustable bed. Have it fitted and demonstrated, then try the activity briefly with the agreed help. Check skin pressure, breathing and ease of use. Report discomfort or equipment problems and do not add unassessed cushions or attachments that change the fit.",
+        "canonical_english_before_localization": "Identify the activity or position causing discomfort and ask the occupational therapist to assess an aid such as a supportive chair, cushion or adjustable bed. Have it fitted and demonstrated, then try the activity briefly with the agreed help. Check skin pressure, breathing and ease of use. Report discomfort or equipment problems and do not add unassessed cushions or attachments that change the fit.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "Identify the activity or position causing discomfort and ask the occupational therapist to assess an aid such as a supportive chair, cushion or adjustable bed. Have it fitted and demonstrated, then try the activity briefly with the agreed help. Check skin pressure, breathing and ease of use. Report discomfort or equipment problems and do not add unassessed cushions or attachments that change the fit.",
+        "ru": "Определите неудобное занятие или положение, попросите эрготерапевта подобрать кресло, подушку или регулируемую кровать. После подгонки и показа кратко попробуйте занятие с согласованной помощью. Проверьте давление на кожу, дыхание и удобство использования. Сообщайте о дискомфорте или неисправности, не добавляйте непроверенные подушки и детали, меняющие посадку.",
+        "uz-Latn": "Noqulaylik beradigan faoliyat yoki holatni aniqlab, ergoterapevtdan tayanchli kursi, yostiq yoki sozlanadigan karavotni baholashni so'rang. Moslab ko'rsatgach, kelishilgan yordam bilan qisqa sinab ko'ring. Teri bosimi, nafas va foydalanish qulayligini tekshiring. Noqulaylik yoki uskuna muammosini ayting, moslikni o'zgartiradigan baholanmagan yostiq yoki qo'shimcha qo'shmang.",
+        "uz-Cyrl": "Ноқулайлик берадиган фаолият ёки ҳолатни аниқлаб, эрготерапевтдан таянчли курси, ёстиқ ёки созланадиган каравотни баҳолашни сўранг. Мослаб кўрсатгач, келишилган ёрдам билан қисқа синаб кўринг. Тери босими, нафас ва фойдаланиш қулайлигини текширинг. Ноқулайлик ёки ускуна муаммосини айтинг, мосликни ўзгартирадиган баҳоланмаган ёстиқ ёки қўшимча қўшманг."
+      }
+    },
+    {
+      "exercise_id": "PALLV3_010",
+      "canonical_name": "Fatigue-Paced Self-Care",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2432,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Seated, staged personal care with supplies in reach and rest before fatigue.",
+          "generated_plan_histories_used": false
+        },
+        "external_support": [
+          {
+            "url": "https://www.fhft.nhs.uk/patients-and-visitors/patient-information-library/energy-conservation",
+            "supports": "Seated, staged personal care with supplies in reach and rest before fatigue.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Choose one self-care task, such as washing your face or changing a top, and place supplies within easy reach. Sit supported and complete a small part at a time, accepting help for the most tiring steps. Rest before exhaustion rather than finishing at any cost. Shorten or postpone the task if symptoms increase and preserve energy for what matters to you.",
+        "canonical_english_before_localization": "Choose one self-care task, such as washing your face or changing a top, and place supplies within easy reach. Sit supported and complete a small part at a time, accepting help for the most tiring steps. Rest before exhaustion rather than finishing at any cost. Shorten or postpone the task if symptoms increase and preserve energy for what matters to you.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "Choose one self-care task, such as washing your face or changing a top, and place supplies within easy reach. Sit supported and complete a small part at a time, accepting help for the most tiring steps. Rest before exhaustion rather than finishing at any cost. Shorten or postpone the task if symptoms increase and preserve energy for what matters to you.",
+        "ru": "Выберите одну задачу ухода, например умыться или сменить верх одежды, расположите средства близко. Сядьте с опорой, выполняйте по небольшой части, принимайте помощь в утомительных шагах. Отдыхайте до истощения, не завершайте любой ценой. При усилении симптомов сократите или отложите задачу, сохраняя силы для важного.",
+        "uz-Latn": "Yuz yuvish yoki ustki kiyimni almashtirish kabi bitta parvarish ishini tanlab, anjomlarni yaqin qo'ying. Tayanchli o'tirib, kichik qismlarda bajaring, eng charchatadigan bosqichda yordam oling. Har qanday narxda tugatmay, holdan toyishdan oldin dam oling. Belgilar oshsa qisqartiring yoki qoldiring, muhim narsaga kuch saqlang.",
+        "uz-Cyrl": "Юз ювиш ёки устки кийимни алмаштириш каби битта парвариш ишини танлаб, анжомларни яқин қўйинг. Таянчли ўтириб, кичик қисмларда бажаринг, энг чарчатадиган босқичда ёрдам олинг. Ҳар қандай нархда тугатмай, ҳолдан тойишдан олдин дам олинг. Белгилар ошса қисқартиринг ёки қолдиринг, муҳим нарсага куч сақланг."
+      }
+    },
+    {
+      "exercise_id": "PALLV3_011",
+      "canonical_name": "Lymphedema Comfort Exercise",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2433,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Comfortable supported limb pumping tailored to affected region and palliative goals, not curative claims.",
+          "generated_plan_histories_used": false
+        },
+        "external_support": [
+          {
+            "url": "https://www.nhs.uk/conditions/lymphoedema/treatment/",
+            "supports": "Comfortable supported limb pumping tailored to affected region and palliative goals, not curative claims.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Support the swollen limb comfortably and use the gentle movements selected by your lymphoedema therapist, such as opening and closing the hand or slowly moving the ankle. Keep the range easy and combine it with relaxed breathing. Use compression only as prescribed and stop if pain or swelling increases. New heat, redness or fever needs assessment; do not exercise or massage through suspected infection.",
+        "canonical_english_before_localization": "Support the swollen limb comfortably and use the gentle movements selected by your lymphoedema therapist, such as opening and closing the hand or slowly moving the ankle. Keep the range easy and combine it with relaxed breathing. Use compression only as prescribed and stop if pain or swelling increases. New heat, redness or fever needs assessment; do not exercise or massage through suspected infection.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "Support the swollen limb comfortably and use the gentle movements selected by your lymphoedema therapist, such as opening and closing the hand or slowly moving the ankle. Keep the range easy and combine it with relaxed breathing. Use compression only as prescribed and stop if pain or swelling increases. New heat, redness or fever needs assessment; do not exercise or massage through suspected infection.",
+        "ru": "Удобно поддержите отёчную конечность, используйте выбранные специалистом мягкие движения, например раскрытие и сжатие кисти или медленное движение голеностопа. Амплитуда лёгкая, дыхание спокойное. Компрессия только по назначению, при усилении боли или отёка прекратите. Новый жар кожи, краснота или температура требуют оценки; при подозрении на инфекцию не продолжайте упражнения и массаж.",
+        "uz-Latn": "Shishgan qo'l-oyoqni qulay tayab, limfedema terapevti tanlagan kaftni ochib-yopish yoki to'piqni sekin harakatlantirish kabi yengil harakatni bajaring. Oraliq erkin, nafas tinch bo'lsin. Kompressiyani faqat belgilansa ishlating, og'riq yoki shish oshsa to'xtang. Yangi issiqlik, qizarish yoki isitma tekshiruv talab qiladi; infeksiya gumonida mashq yoki massajni davom ettirmang.",
+        "uz-Cyrl": "Шишган қўл-оёқни қулай таяб, лимфедема терапевти танлаган кафтни очиб-ёпиш ёки тўпиқни секин ҳаракатлантириш каби енгил ҳаракатни бажаринг. Оралиқ эркин, нафас тинч бўлсин. Компрессияни фақат белгиланса ишлатинг, оғриқ ёки шиш ошса тўхтанг. Янги иссиқлик, қизариш ёки иситма текширув талаб қилади; инфексия гумонида машқ ёки массажни давом эттирманг."
+      }
+    },
+    {
+      "exercise_id": "PALLV3_012",
+      "canonical_name": "Contracture Prevention Positioning",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2434,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Supported alignment and comfortable movement to limit sustained shortened positions, not forced contracture correction.",
+          "generated_plan_histories_used": false
+        },
+        "external_support": [
+          {
+            "url": "https://wessexcanceralliance.nhs.uk/rehabilitation-toolkit/rehabilitation-2/",
+            "supports": "Supported alignment and comfortable movement to limit sustained shortened positions, not forced contracture correction.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Ask the therapist to show comfortable limb alignment and supports that avoid staying tightly bent in one position. Change position gently according to the agreed comfort plan and perform only the easy joint movement allowed for you. Check skin beneath supports or prescribed splints. Do not force a fixed joint straight or continue if pain, breathing difficulty or pressure marks develop.",
+        "canonical_english_before_localization": "Ask the therapist to show comfortable limb alignment and supports that avoid staying tightly bent in one position. Change position gently according to the agreed comfort plan and perform only the easy joint movement allowed for you. Check skin beneath supports or prescribed splints. Do not force a fixed joint straight or continue if pain, breathing difficulty or pressure marks develop.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "Ask the therapist to show comfortable limb alignment and supports that avoid staying tightly bent in one position. Change position gently according to the agreed comfort plan and perform only the easy joint movement allowed for you. Check skin beneath supports or prescribed splints. Do not force a fixed joint straight or continue if pain, breathing difficulty or pressure marks develop.",
+        "ru": "Попросите показать удобное положение конечностей и опоры, чтобы не оставаться постоянно сильно согнутым. Мягко меняйте положение по плану комфорта, выполняйте лишь разрешённые лёгкие движения суставов. Проверяйте кожу под опорами или назначенными шинами. Не выпрямляйте фиксированный сустав силой, не продолжайте при боли, затруднении дыхания или следах давления.",
+        "uz-Latn": "Terapevtdan bir holatda qattiq bukilib qolmaslik uchun qulay qo'l-oyoq joylashuvi va tayanchni ko'rsatishni so'rang. Qulaylik rejasi bo'yicha holatni yengil almashtirib, faqat ruxsat etilgan erkin bo'g'im harakatini bajaring. Tayanch yoki belgilangan shina osti terisini tekshiring. Qotib qolgan bo'g'imni kuch bilan to'g'rilamang, og'riq, nafas qiyinligi yoki bosim izi bo'lsa davom etmang.",
+        "uz-Cyrl": "Терапевтдан бир ҳолатда қаттиқ букилиб қолмаслик учун қулай қўл-оёқ жойлашуви ва таянчни кўрсатишни сўранг. Қулайлик режаси бўйича ҳолатни енгил алмаштириб, фақат рухсат этилган эркин бўғим ҳаракатини бажаринг. Таянч ёки белгиланган шина ости терисини текширинг. Қотиб қолган бўғимни куч билан тўғриламанг, оғриқ, нафас қийинлиги ёки босим изи бўлса давом этманг."
+      }
+    },
+    {
+      "exercise_id": "PALLV3_013",
+      "canonical_name": "Secretion Clearance Support",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2435,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Comfort-focused supported positioning for secretions and clinician-selected clearance, avoiding burdensome forced cough or untrained suction.",
+          "generated_plan_histories_used": false
+        },
+        "external_support": [
+          {
+            "url": "https://www.yorkhospitals.nhs.uk/seecmsfile/?id=1206",
+            "supports": "Comfort-focused supported positioning for secretions and clinician-selected clearance, avoiding burdensome forced cough or untrained suction.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Ask the nurse or physiotherapist to help you into a comfortable supported side-lying or upright position that makes secretions easier to manage. If you are alert and able, use only the gentle huff or cough technique they taught, resting between attempts. If clearing becomes tiring or distressing, stop and ask the team for symptom relief. Do not force coughing or perform suction without training and a specific plan.",
+        "canonical_english_before_localization": "Ask the nurse or physiotherapist to help you into a comfortable supported side-lying or upright position that makes secretions easier to manage. If you are alert and able, use only the gentle huff or cough technique they taught, resting between attempts. If clearing becomes tiring or distressing, stop and ask the team for symptom relief. Do not force coughing or perform suction without training and a specific plan.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "Ask the nurse or physiotherapist to help you into a comfortable supported side-lying or upright position that makes secretions easier to manage. If you are alert and able, use only the gentle huff or cough technique they taught, resting between attempts. If clearing becomes tiring or distressing, stop and ask the team for symptom relief. Do not force coughing or perform suction without training and a specific plan.",
+        "ru": "Попросите медсестру или физиотерапевта помочь принять удобное положение на боку или вертикально с опорой для облегчения секрета. Если бодрствуете и можете, используйте только обученный мягкий хафф или кашель, отдыхая между попытками. При утомлении или стрессе прекратите и просите облегчение симптомов. Не форсируйте кашель и не выполняйте отсасывание без обучения и специального плана.",
+        "uz-Latn": "Hamshira yoki fizioterapevt sekretsiyani yengillashtiradigan qulay tayanchli yonbosh yoki tik holatga yordam bersin. Hushyor va qodir bo'lsangiz, faqat o'rgatilgan yengil huff yoki yo'talni bajaring, urinishlar orasida dam oling. Tozalash charchatsa yoki bezovta qilsa to'xtab simptomni yengillashtirishni so'rang. Yo'talni kuchlamang yoki ta'lim va maxsus rejasiz so'rib olishni bajarmang.",
+        "uz-Cyrl": "Ҳамшира ёки физиотерапевт секрецияни енгиллаштирадиган қулай таянчли ёнбош ёки тик ҳолатга ёрдам берсин. Ҳушёр ва қодир бўлсангиз, фақат ўргатилган енгил ҳуфф ёки йўтални бажаринг, уринишлар орасида дам олинг. Тозалаш чарчатса ёки безовта қилса тўхтаб симптомни енгиллаштиришни сўранг. Йўтални кучламанг ёки таълим ва махсус режасиз сўриб олишни бажарманг."
+      }
+    },
+    {
+      "exercise_id": "PALLV3_014",
+      "canonical_name": "Relaxation Breathing for Distress",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2436,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Relaxed comfortable breathing attention with supported posture, no imposed deep-breathing effort.",
+          "generated_plan_histories_used": false
+        },
+        "external_support": [
+          {
+            "url": "https://www.uclh.nhs.uk/patients-and-visitors/patient-information-pages/uclh-respiratory-outpatient-physiotherapy-breathlessness",
+            "supports": "Relaxed comfortable breathing attention with supported posture, no imposed deep-breathing effort.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Settle in a comfortable supported position and soften your shoulders and jaw. Notice the breath and allow a gentle breath in followed by an easy unforced breath out. Return attention to this quiet rhythm when worries distract you, without trying to fill the lungs maximally. Stop if dizzy or more breathless and ask for help if distress does not settle.",
+        "canonical_english_before_localization": "Settle in a comfortable supported position and soften your shoulders and jaw. Notice the breath and allow a gentle breath in followed by an easy unforced breath out. Return attention to this quiet rhythm when worries distract you, without trying to fill the lungs maximally. Stop if dizzy or more breathless and ask for help if distress does not settle.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "Settle in a comfortable supported position and soften your shoulders and jaw. Notice the breath and allow a gentle breath in followed by an easy unforced breath out. Return attention to this quiet rhythm when worries distract you, without trying to fill the lungs maximally. Stop if dizzy or more breathless and ask for help if distress does not settle.",
+        "ru": "Устройтесь удобно с опорой, расслабьте плечи и челюсть. Заметьте дыхание: мягкий вдох, затем лёгкий нефорсированный выдох. Возвращайте внимание к спокойному ритму, когда отвлекают тревоги, не пытаясь максимально наполнить лёгкие. При головокружении или усилении одышки прекратите, при неослабевающем стрессе просите помощь.",
+        "uz-Latn": "Qulay tayanchli joylashib, yelka va jag'ni bo'shating. Nafasga e'tibor bering: yengil nafas oling, keyin zo'riqtirmay erkin chiqaring. Xavotir chalg'itsa o'pkani maksimal to'ldirishga urinmay tinch ritmga qayting. Bosh aylansa yoki hansirash oshsa to'xtang, bezovtalik bosilmasa yordam so'rang.",
+        "uz-Cyrl": "Қулай таянчли жойлашиб, елка ва жағни бўшатинг. Нафасга эътибор беринг: енгил нафас олинг, кейин зўриқтирмай эркин чиқаринг. Хавотир чалғитса ўпкани максимал тўлдиришга уринмай тинч ритмга қайтинг. Бош айланса ёки ҳансираш ошса тўхтанг, безовталик босилмаса ёрдам сўранг."
+      }
+    },
+    {
+      "exercise_id": "PALLV3_015",
+      "canonical_name": "Meaningful Activity Participation Planning",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2437,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Patient-valued participation planning with adaptations and rest rather than performance targets.",
+          "generated_plan_histories_used": false
+        },
+        "external_support": [
+          {
+            "url": "https://www.england.nhs.uk/improvement-hub/wp-content/uploads/sites/44/2017/11/End-of-Life-Care-Route-to-Success-Occupational-Therapy.pdf",
+            "supports": "Patient-valued participation planning with adaptations and rest rather than performance targets.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Choose an activity that gives you meaning, enjoyment or connection, and tell the occupational therapist what part matters most. Plan a smaller or seated version, the help and equipment needed, and a time when symptoms are easier. Try only as long as it remains worthwhile and comfortable. Review and adapt the plan as your energy or wishes change; choosing rest is also acceptable.",
+        "canonical_english_before_localization": "Choose an activity that gives you meaning, enjoyment or connection, and tell the occupational therapist what part matters most. Plan a smaller or seated version, the help and equipment needed, and a time when symptoms are easier. Try only as long as it remains worthwhile and comfortable. Review and adapt the plan as your energy or wishes change; choosing rest is also acceptable.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "Choose an activity that gives you meaning, enjoyment or connection, and tell the occupational therapist what part matters most. Plan a smaller or seated version, the help and equipment needed, and a time when symptoms are easier. Try only as long as it remains worthwhile and comfortable. Review and adapt the plan as your energy or wishes change; choosing rest is also acceptable.",
+        "ru": "Выберите занятие, дающее смысл, удовольствие или общение, объясните эрготерапевту важнейшую часть. Спланируйте сокращённый или сидячий вариант, помощь, оборудование и время меньших симптомов. Пробуйте лишь пока это ценно и комфортно. Меняйте план с изменением сил или желаний; выбрать отдых тоже допустимо.",
+        "uz-Latn": "Ma'no, zavq yoki muloqot beradigan faoliyatni tanlab, ergoterapevtga eng muhim qismini ayting. Kichikroq yoki o'tirib bajariladigan variant, yordam, uskuna va belgilar yengil vaqtni rejalang. Faqat foydali va qulay bo'lib turguncha sinang. Kuch yoki xohish o'zgarsa rejani moslang; dam tanlash ham mumkin.",
+        "uz-Cyrl": "Маъно, завқ ёки мулоқот берадиган фаолиятни танлаб, эрготерапевтга энг муҳим қисмини айтинг. Кичикроқ ёки ўтириб бажариладиган вариант, ёрдам, ускуна ва белгилар енгил вақтни режаланг. Фақат фойдали ва қулай бўлиб тургунча синанг. Куч ёки хоҳиш ўзгарса режани мосланг; дам танлаш ҳам мумкин."
+      }
+    },
+    {
+      "exercise_id": "PALLV3_016",
+      "canonical_name": "Home Safety for Advanced Illness",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2438,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Home hazard review with accessible essentials, lighting, clear routes and assessed equipment.",
+          "generated_plan_histories_used": false
+        },
+        "external_support": [
+          {
+            "url": "https://www.wchc.nhs.uk/resources/rehabilitation-at-home-service-falls-home-hazard-checklist/",
+            "supports": "Home hazard review with accessible essentials, lighting, clear routes and assessed equipment.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "With a helper, check the routes you use between bed, chair and toilet. Remove loose rugs and trailing cables, improve lighting and keep the walking aid, phone or call bell and essential items within reach. Ask the occupational therapist about rails or equipment rather than using unstable furniture. Recheck the arrangement when your mobility or care needs change.",
+        "canonical_english_before_localization": "With a helper, check the routes you use between bed, chair and toilet. Remove loose rugs and trailing cables, improve lighting and keep the walking aid, phone or call bell and essential items within reach. Ask the occupational therapist about rails or equipment rather than using unstable furniture. Recheck the arrangement when your mobility or care needs change.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "With a helper, check the routes you use between bed, chair and toilet. Remove loose rugs and trailing cables, improve lighting and keep the walking aid, phone or call bell and essential items within reach. Ask the occupational therapist about rails or equipment rather than using unstable furniture. Recheck the arrangement when your mobility or care needs change.",
+        "ru": "С помощником проверьте пути между кроватью, креслом и туалетом. Уберите свободные коврики и провода, улучшите свет, держите опору, телефон или кнопку вызова и нужные предметы рядом. Просите эрготерапевта подобрать поручни и оборудование вместо опоры на неустойчивую мебель. Перепроверяйте при изменении подвижности или ухода.",
+        "uz-Latn": "Yordamchi bilan karavot, kursi va hojatxona orasidagi yo'llarni tekshiring. Bo'sh gilam va simlarni olib, yoritishni yaxshilang, yurish tayanchi, telefon yoki chaqirish tugmasi va zarur narsalarni yaqin tuting. Beqaror mebelga tayanmay, ergoterapevtdan tutqich yoki uskuna haqida so'rang. Harakat yoki parvarish ehtiyoji o'zgarsa qayta tekshiring.",
+        "uz-Cyrl": "Ёрдамчи билан каравот, курси ва ҳожатхона орасидаги йўлларни текширинг. Бўш гилам ва симларни олиб, ёритишни яхшиланг, юриш таянчи, телефон ёки чақириш тугмаси ва зарур нарсаларни яқин тутинг. Беқарор мебелга таянмай, эрготерапевтдан тутқич ёки ускуна ҳақида сўранг. Ҳаракат ёки парвариш эҳтиёжи ўзгарса қайта текширинг."
+      }
+    },
+    {
+      "exercise_id": "PALLV3_017",
+      "canonical_name": "Falls Prevention in Palliative Care",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2439,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Falls prevention through assistance, appropriate aids, slow position changes and review of dizziness or falls.",
+          "generated_plan_histories_used": false
+        },
+        "external_support": [
+          {
+            "url": "https://www.nhs.uk/conditions/falls/",
+            "supports": "Falls prevention through assistance, appropriate aids, slow position changes and review of dizziness or falls.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Use the walking aid and level of help prescribed for your current strength. Sit briefly after rising from lying, stand only when steady and avoid rushing to the toilet. Wear secure footwear and keep the route clear with a rest seat nearby. Ask the team to review new dizziness, weakness or a fall; do not attempt to walk alone when your usual ability has changed.",
+        "canonical_english_before_localization": "Use the walking aid and level of help prescribed for your current strength. Sit briefly after rising from lying, stand only when steady and avoid rushing to the toilet. Wear secure footwear and keep the route clear with a rest seat nearby. Ask the team to review new dizziness, weakness or a fall; do not attempt to walk alone when your usual ability has changed.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "Use the walking aid and level of help prescribed for your current strength. Sit briefly after rising from lying, stand only when steady and avoid rushing to the toilet. Wear secure footwear and keep the route clear with a rest seat nearby. Ask the team to review new dizziness, weakness or a fall; do not attempt to walk alone when your usual ability has changed.",
+        "ru": "Используйте опору и помощь, назначенные по нынешним силам. После подъёма из лёжа немного посидите, вставайте лишь устойчиво, не спешите в туалет. Носите надёжную обувь, путь свободен, кресло отдыха рядом. Просите оценить новое головокружение, слабость или падение; при изменении обычных возможностей не идите один.",
+        "uz-Latn": "Hozirgi kuchingizga belgilangan yurish tayanchi va yordamdan foydalaning. Yotishdan ko'tarilgach biroz o'tiring, faqat barqaror bo'lganda turing, hojatxonaga shoshilmang. Mustahkam poyabzal kiying, yo'l ochiq va dam kursisi yaqin bo'lsin. Yangi bosh aylanishi, kuchsizlik yoki yiqilishni jamoa baholasin; odatdagi qobiliyat o'zgarsa yolg'iz yurmang.",
+        "uz-Cyrl": "Ҳозирги кучингизга белгиланган юриш таянчи ва ёрдамдан фойдаланинг. Ётишдан кўтарилгач бироз ўтиринг, фақат барқарор бўлганда туринг, ҳожатхонага шошилманг. Мустаҳкам поябзал кийинг, йўл очиқ ва дам курсиси яқин бўлсин. Янги бош айланиши, кучсизлик ёки йиқилишни жамоа баҳоласин; одатдаги қобилият ўзгарса ёлғиз юрманг."
+      }
+    },
+    {
+      "exercise_id": "PALLV3_018",
+      "canonical_name": "Wheelchair Positioning for Comfort",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2440,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Assessed wheelchair seating supports comfort, pressure distribution and changing tolerance.",
+          "generated_plan_histories_used": false
+        },
+        "external_support": [
+          {
+            "url": "https://www.hey.nhs.uk/queens/services/occupational-therapy/",
+            "supports": "Assessed wheelchair seating supports comfort, pressure distribution and changing tolerance.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Have the therapist fit the wheelchair cushion, back and foot supports for your comfort. Sit with the pelvis supported at the back of the seat and the arms and feet resting on their supports, using only the prescribed extra positioning aids. Check breathing, skin contact and fatigue, and use the agreed pressure-relief or tilt plan. Ask for adjustment if you slide, lean painfully or cannot remain comfortable.",
+        "canonical_english_before_localization": "Have the therapist fit the wheelchair cushion, back and foot supports for your comfort. Sit with the pelvis supported at the back of the seat and the arms and feet resting on their supports, using only the prescribed extra positioning aids. Check breathing, skin contact and fatigue, and use the agreed pressure-relief or tilt plan. Ask for adjustment if you slide, lean painfully or cannot remain comfortable.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "Have the therapist fit the wheelchair cushion, back and foot supports for your comfort. Sit with the pelvis supported at the back of the seat and the arms and feet resting on their supports, using only the prescribed extra positioning aids. Check breathing, skin contact and fatigue, and use the agreed pressure-relief or tilt plan. Ask for adjustment if you slide, lean painfully or cannot remain comfortable.",
+        "ru": "Попросите подогнать подушку, спинку и опоры стоп коляски для комфорта. Сядьте с поддержкой таза у спинки, руки и стопы на опорах, дополнительные средства только назначенные. Проверяйте дыхание, контакт кожи и усталость, выполняйте согласованный план разгрузки или наклона. При сползании, болезненном наклоне или отсутствии комфорта просите перенастройку.",
+        "uz-Latn": "Terapevt aravacha yostig'i, suyanchiq va oyoq tayanchini qulaylikka moslasin. Tosni o'rindiq orqasida tayab, qo'l-oyoqlarni tayanchga qo'ying, faqat belgilangan qo'shimcha holat vositalarini ishlating. Nafas, teri tegishi va charchoqni tekshirib, kelishilgan bosimdan bo'shatish yoki qiyalatish rejasini bajaring. Sirpansangiz, og'riqli egilsangiz yoki qulay bo'lmasa qayta moslashni so'rang.",
+        "uz-Cyrl": "Терапевт аравача ёстиғи, суянчиқ ва оёқ таянчини қулайликка мосласин. Тосни ўриндиқ орқасида таяб, қўл-оёқларни таянчга қўйинг, фақат белгиланган қўшимча ҳолат воситаларини ишлатинг. Нафас, тери тегиши ва чарчоқни текшириб, келишилган босимдан бўшатиш ёки қиялатиш режасини бажаринг. Сирпансангиз, оғриқли эгилсангиз ёки қулай бўлмаса қайта мослашни сўранг."
+      }
+    },
+    {
+      "exercise_id": "PALLV3_019",
+      "canonical_name": "Pain-Limited Mobility Plan",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2441,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "Patient-selected comfort mobility within assessed stability and pain limits, no forced progression.",
+          "generated_plan_histories_used": false
+        },
+        "procedural_sources": [
+          {
+            "path": "app/services/registries/cardiac_registry.py",
+            "line": 10314,
+            "exercise_id": "CR_EXT_COMFORT_001",
+            "precautions": [
+              "Symptom-led pacing",
+              "Comfort over performance",
+              "Short gentle sessions"
+            ],
+            "contraindications": [
+              "Patient declines"
+            ]
+          }
+        ],
+        "external_support": [
+          {
+            "url": "https://wessexcanceralliance.nhs.uk/rehabilitation-toolkit/rehabilitation-2/",
+            "supports": "Patient-selected comfort mobility within assessed stability and pain limits, no forced progression.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Agree with the team which movement helps your comfort and what pain limit or stop signal to use. Arrange support and, if prescribed, time the activity around your symptom medicines. Start with a small easy movement and reassess before doing more. Stop for new sharp pain, weakness or worsening symptoms and seek review; do not push through pain or progress against your wishes.",
+        "canonical_english_before_localization": "Agree with the team which movement helps your comfort and what pain limit or stop signal to use. Arrange support and, if prescribed, time the activity around your symptom medicines. Start with a small easy movement and reassess before doing more. Stop for new sharp pain, weakness or worsening symptoms and seek review; do not push through pain or progress against your wishes.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "Agree with the team which movement helps your comfort and what pain limit or stop signal to use. Arrange support and, if prescribed, time the activity around your symptom medicines. Start with a small easy movement and reassess before doing more. Stop for new sharp pain, weakness or worsening symptoms and seek review; do not push through pain or progress against your wishes.",
+        "ru": "Согласуйте с командой движение для комфорта и предел боли или сигнал остановки. Подготовьте опоры и, если назначено, согласуйте время с симптоматическими лекарствами. Начните небольшим лёгким движением, оцените состояние перед продолжением. При новой резкой боли, слабости или ухудшении остановитесь и просите оценку; не преодолевайте боль и не прогрессируйте против желания.",
+        "uz-Latn": "Jamoa bilan qulaylikka yordam beradigan harakat va og'riq chegarasi yoki to'xtash ishorasini kelishing. Tayanchni tayyorlab, belgilangan bo'lsa faoliyatni simptom dorisi vaqtiga moslang. Kichik erkin harakatdan boshlab, ko'paytirishdan oldin qayta baholang. Yangi o'tkir og'riq, kuchsizlik yoki yomonlashishda to'xtab ko'rik so'rang; og'riqni yengib yoki xohishingizga qarshi oshirmang.",
+        "uz-Cyrl": "Жамоа билан қулайликка ёрдам берадиган ҳаракат ва оғриқ чегараси ёки тўхташ ишорасини келишинг. Таянчни тайёрлаб, белгиланган бўлса фаолиятни симптом дориси вақтига мосланг. Кичик эркин ҳаракатдан бошлаб, кўпайтиришдан олдин қайта баҳоланг. Янги ўткир оғриқ, кучсизлик ёки ёмонлашишда тўхтаб кўрик сўранг; оғриқни енгиб ёки хоҳишингизга қарши оширманг."
+      }
+    },
+    {
+      "exercise_id": "PALLV3_020",
+      "canonical_name": "End-of-Life Caregiver Handling Education",
+      "source": {
+        "path": "data/registry-import/exercise_registry_v5_2461.csv",
+        "line": 2442,
+        "fields": [
+          "ExerciseID",
+          "CanonicalName"
+        ],
+        "reconciliation": {
+          "scope": "End-of-life repositioning for comfort and dignity, trained assistance and symptom monitoring.",
+          "generated_plan_histories_used": false
+        },
+        "external_support": [
+          {
+            "url": "https://www.cuh.nhs.uk/patient-information/last-days-of-life-information-for-families-and-carers/",
+            "supports": "End-of-life repositioning for comfort and dignity, trained assistance and symptom monitoring.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Ask the nurse to show the gentle handling and number of helpers needed for the person's current condition. Explain each move, respect their wishes and use the prescribed slide or lifting aid to make small supported position changes without dragging skin. Pause for grimacing, restlessness or breathing distress and ask staff to review comfort. Do not force a turn or attempt an untrained lift simply to follow a timetable.",
+        "canonical_english_before_localization": "Ask the nurse to show the gentle handling and number of helpers needed for the person's current condition. Explain each move, respect their wishes and use the prescribed slide or lifting aid to make small supported position changes without dragging skin. Pause for grimacing, restlessness or breathing distress and ask staff to review comfort. Do not force a turn or attempt an untrained lift simply to follow a timetable.",
+        "patient_specific_dose": "Individual prescription; no universal dose is inferred.",
+        "source_resolution_status": "procedure_reconciled_with_cited_support"
+      },
+      "instructions": {
+        "en": "Ask the nurse to show the gentle handling and number of helpers needed for the person's current condition. Explain each move, respect their wishes and use the prescribed slide or lifting aid to make small supported position changes without dragging skin. Pause for grimacing, restlessness or breathing distress and ask staff to review comfort. Do not force a turn or attempt an untrained lift simply to follow a timetable.",
+        "ru": "Попросите медсестру показать мягкое перемещение и нужное число помощников по текущему состоянию. Объясняйте движение, уважайте пожелания, используйте назначенное скользящее или подъёмное средство для небольших поддержанных смен положения без волочения кожи. При гримасе, беспокойстве или дыхательном стрессе делайте паузу и просите оценить комфорт. Не заставляйте поворачиваться и не выполняйте необученный подъём только ради расписания.",
+        "uz-Latn": "Hamshiradan hozirgi holatga kerakli yengil tutish va yordamchilar sonini ko'rsatishni so'rang. Har harakatni tushuntirib, xohishni hurmat qiling, terini sudramay kichik tayanchli holat o'zgarishi uchun belgilangan sirpanish yoki ko'tarish vositasini ishlating. Yuz tirishishi, bezovtalik yoki nafas qiynalishida kutib, xodimdan qulaylikni tekshirishni so'rang. Faqat jadval uchun ag'darilishga majburlamang yoki o'rganilmagan ko'tarishni bajarmang.",
+        "uz-Cyrl": "Ҳамширадан ҳозирги ҳолатга керакли енгил тутиш ва ёрдамчилар сонини кўрсатишни сўранг. Ҳар ҳаракатни тушунтириб, хоҳишни ҳурмат қилинг, терини судрамай кичик таянчли ҳолат ўзгариши учун белгиланган сирпаниш ёки кўтариш воситасини ишлатинг. Юз тиришиши, безовталик ёки нафас қийналишида кутиб, ходимдан қулайликни текширишни сўранг. Фақат жадвал учун ағдарилишга мажбурламанг ёки ўрганилмаган кўтаришни бажарманг."
+      }
+    }
+  ]
+}

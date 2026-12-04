@@ -1,0 +1,29 @@
+{
+  "contract": "registry-dosage-range-alignment/3",
+  "clinical_approval": false,
+  "label": "source_preserving_alignment_not_clinical_approval",
+  "manifests": {
+    "A": {
+      "file": "alignment_v3_A_matched_mounted_1341.json",
+      "rows": 1341,
+      "sha256": "d60a624102eca970a905b163b61bf9d15fbec5a35c2edcab2b27180a6519eb74"
+    },
+    "B": {
+      "file": "alignment_v3_B_missing_engine_118.json",
+      "rows": 118,
+      "sha256": "a61b8d157efe7422c4af22e4935b7ac8ab4ce97cbdc8a50e5b67bae7f1e4449b",
+      "notes": "22 rows flagged in c14 for engine free-text duration parsing (tracked separately in uzcure_v4/dose.py)"
+    }
+  },
+  "repo_sources": {
+    "exercise_registry_clinical_metadata.csv": "26aa2fa37f12b95178ad494d570cbd6e08c93361f399dbd203363a22cd318541",
+    "exercise_registry_clinical_metadata_pending.csv": "ff88114aa420de31906b038a7c8913f9a2dc3b64b398d61a13abfccbd02115ff",
+    "registry_consistency_repairs.json": "90c468de592a02c7e7e0c249e32f819b8a197f6d4f4a179545529e9ea8579b1e",
+    "registry_consistency_repairs_v2.json": "867e64b91554d28ddfcd48042f35365565ce2f5540abf84d8b34cbacdbcaa80e",
+    "exercise_registry_v5_2461.csv": "f4d4d8e07cc40f09202f15e351299131832cf3f38457ba5859eea749ad507753"
+  },
+  "live_audit_gate": {
+    "ids_checked": 1459,
+    "edit_or_review_audit_events": []
+  }
+}

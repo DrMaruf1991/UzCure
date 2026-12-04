@@ -1,0 +1,57 @@
+{
+ "area": "api contract gaps found by the frontend audit (receipt, refusal reasons, finding severity, uz-Cyrl notifications, self-check read)",
+ "branch": "fix/v2-api-contract",
+ "base": "0a64c38",
+ "resolutions": [
+  {
+   "ids": ["V2-API-1 (receipt drops reused)"],
+   "status": "ELIMINATED",
+   "root": "app/features/plan_generation/infrastructure/request_receipts.py enqueue_submission persisted a reused answer's receipt with the reused job's own request_hash, so _receipt (POST replay) and read_submission_receipt classified it exactly like the receipt of a job the key created; app/features/plan_generation/api/routes.py get_submission_receipt (:864-869 at 0a64c38) built JobEnqueuedResponse without reused or documents_not_attached",
+   "fix_commit": "6c3824d",
+   "test": "tests/features/plan_generation/api/test_a_receipt_answers_as_the_original_did.py",
+   "fail_before": "HEAD 66d66b6 with the app/ changes of 6c3824d reverted (tests at HEAD): 3 failed, 1 passed",
+   "pass_after": "HEAD 66d66b6: 4 passed",
+   "note": "A reused answer's receipt records request_hash 'reused-plan-from-same-input' (fits String(64), like the existing 'joined-before-preparation' marker); _receipt_answer classifies (joined, reused) for both the POST replay and GET /job-receipts. The receipt also returns the creating answer's documents_not_attached (from the job's request payload). Receipts written before this commit for reused answers still read as replays (v2 is not deployed; no such rows on staging)."
+  },
+  {
+   "ids": ["V2-API-2 (one refusal code for every review precondition)"],
+   "status": "ELIMINATED",
+   "root": "app/features/plan_generation/application/approval_use_case.py (:665-868, :957, :994-1296 at 0a64c38), canonical_plan_edit.py, activate_use_case.py, infrastructure/activation_transaction.py, job_repo.py mark_approved/mark_rejected and plan_writer._prepare_media_authority raised every precondition as JobNotApprovable(<English>), and api/exception_handlers.py answered 409 {code: JOB_NOT_APPROVABLE, message: <English>}",
+   "fix_commit": "b68b240",
+   "test": "tests/features/plan_generation/api/test_every_approval_refusal_names_its_reason.py",
+   "fail_before": "HEAD 66d66b6 with the app/ changes of b68b240 reverted: 51 failed",
+   "pass_after": "HEAD 66d66b6: 51 passed",
+   "note": "domain/approval_refusals.ApprovalRefusal is the one catalogue (43 reasons + UNSPECIFIED for raises outside app/, e.g. host test fakes). Body: {code: JOB_NOT_APPROVABLE, reason, message: reason, details}; status 409 unchanged. details carry machine values only (paths, finding_ids, revisions, status, codes, pydantic loc/type). An AST guard requires reason= on every JobNotApprovable(...) in app/; JobNotApprovable refuses an uncatalogued reason. Media questions never refuse approval (RG-5), so no reason exists for them. Updated pins of the old English message: test_approval_gates_do_not_depend_on_the_producer_label.py, test_an_edited_dose_time_is_a_clock.py, test_a_superseded_job_refuses_edits_sqlite.py, test_identical_findings_are_decided_separately.py."
+  },
+  {
+   "ids": ["V2-API-3 (findings carry no severity)"],
+   "status": "ELIMINATED",
+   "root": "app/features/plan_generation/application/candidate_runner.py c4_findings built PlanFinding without the pipeline finding's outcome; policy/engine.py Finding.as_dict dropped the disposition each evaluate_* function computes per finding; application/alert_severity.py annotate_alert_severity (:51-91 at 0a64c38) annotated safety_alerts, drug_interactions, escalation_reasons and the acute review, never findings",
+   "fix_commit": "53db067",
+   "test": "tests/unit/test_every_finding_carries_the_engines_severity.py",
+   "fail_before": "HEAD 66d66b6 with the app/ changes of 53db067 reverted: 6 failed, 1 passed",
+   "pass_after": "HEAD 66d66b6: 7 passed",
+   "note": "engine.Finding.disposition = the bundle grade (required facts, contradictions via contradiction_grade, acute, privacy; disclosed self/clinician conflicts PROCEED); the model's own HOLD/BLOCK finding carries its proposed disposition. PlanFinding.outcome = the pipeline outcome or that disposition. Read projection: alert_severity critical for HOLD/BLOCK and ACUTE_SIGNAL_PRESENT (as the acute review's concerns), attention otherwise; never none. strip_alert_severity covers findings. Pin updated: test_the_job_record_carries_the_c4_hold.py (gate finding dict gains disposition)."
+  },
+  {
+   "ids": ["V2-API-4 (notification templates without uz-Cyrl)"],
+   "status": "ELIMINATED",
+   "root": "app/services/notification_templates.py: 241 of 251 localized blocks (every template title/body except 3 templates, ACTION_LABELS, 19 escalation labels, all event labels; incl. plan_pending_ai_approval :888-901 and plan_requires_review :1050-1061 at 0a64c38) had no uz-Cyrl, so render/_localized_param_label converted the Latin letter by letter (MyRehab -> МйРеҳаб, Adherence -> a mixed-script word, siklida for циклида); _localize_params read per-template labels with .get('uz-cyrl') against 'uz-Cyrl' keys and put the Latin label into the Cyrillic sentence",
+   "fix_commit": "b8ec4da",
+   "test": "tests/services/test_every_notification_is_authored_in_four_locales.py",
+   "fail_before": "HEAD 66d66b6 with the app/ changes of b8ec4da reverted: 493 failed, 12 passed",
+   "pass_after": "HEAD 66d66b6: 505 passed",
+   "note": "Reviewed uz-Cyrl for all 241 blocks: brands/symbols kept (MyRehab, MDT, SpO2, USD; MDT as the web uz-Cyrl corpus writes it), loanwords in Cyrillic spelling (пульс, цикл, реабилитация); English words in the Uzbek replaced in both scripts by the product's own terms (Adherence -> rioya/риоя, AI -> SI/СИ as the web corpus); Latin 'o'tkazilgan dorilar/mashqlar' (conducted) for 'missed' corrected to 'o'tkazib yuborilgan'; all Uzbek Latin normalised to U+02BB/U+02BC. Guard reuses app.core.exercise_locale.uzbek_parity_problems and cyrillic_loanword_misspellings and language_check.mixed_script_words, and renders every template and label in uz-Cyrl with latin_to_cyrillic patched to fail. Not reviewed by a native Uzbek clinician. Pin updated: tests/api/test_drug_warning_localized.py (U+02BB)."
+  },
+  {
+   "ids": ["V2-API-5 (doctor read strips __meta.self_check)"],
+   "status": "ELIMINATED",
+   "root": "app/features/plan_generation/api/routes.py _META_GENERATION_RECORD (:1078 at 0a64c38) listed self_check and _meta_for_doctor popped it (:1093), while approval_use_case.self_check_awaiting_doctor (:777) refuses on it",
+   "fix_commit": "66d66b6",
+   "test": "tests/features/plan_generation/api/test_the_doctor_reads_the_self_check_approval_waits_on.py",
+   "fail_before": "HEAD 66d66b6 with the app/ changes of 66d66b6 reverted: 5 failed",
+   "pass_after": "HEAD 66d66b6: 5 passed",
+   "note": "approval_use_case.self_check_projection: {ok, checked, violations: [{code, paths, words}], awaiting_doctor}; paths/words from the checked report (__meta.language field mismatches, foreign/mixed-script words); the violation's English detail (operator diagnostic, model names for budget checks) is not served. awaiting_doctor == approval's SELF_CHECK_UNREVIEWED details.violations (tested through the routes). Pins updated: test_no_operator_data_reaches_a_doctor_at_any_depth.py, test_a_legacy_result_shows_no_retired_section.py."
+  }
+ ]
+}

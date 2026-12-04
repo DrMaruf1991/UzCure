@@ -1,0 +1,47 @@
+meta {
+  name: Start registration (Step 1)
+  type: http
+  seq: 11
+}
+
+post {
+  url: {{baseUrl}}/api/auth/register
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "phone": "<Phone>",
+    "password": "<Password>",
+    "confirm_password": "<string>",
+    "full_name": "<Full Name>",
+    "role": "patient"
+  }
+}
+
+docs {
+  # Start registration (Step 1)
+
+  `POST /api/auth/register`
+
+  Initiate phone-based registration. Sends an OTP to the provided phone number. Use /register/verify with the registration_id and OTP to complete. Rate limited to 3 requests per minute.
+
+  | | |
+  |---|---|
+  | App | `shared` |
+  | Role required | `public` |
+  | Auth | public - no token |
+  | Route group | `shared_auth` |
+  | Rollout | `shadow` - reviewed and mounted; the client may build against it. |
+
+  **Retry (no_automatic_retry).** Never retry automatically. A repeat has a consequence outside the database -- an alert fires, a lockout counter increments, somebody's phone rings.
+
+  ## Responses
+  - `200` Successful Response
+  - `400` Phone already registered
+  - `422` Validation Error
+  - `429` Rate limit exceeded
+  - `503` OTP delivery failed
+
+}

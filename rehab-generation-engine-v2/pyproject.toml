@@ -1,0 +1,43 @@
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+# Shipped Alembic migrations are immutable — never reformat/edit them.
+# venv, uploads, and static assets are not part of the linted source.
+extend-exclude = [
+    "alembic/versions",
+    "venv",
+    ".venv",
+    "app/uploads",
+    "app/static",
+]
+
+[tool.ruff.lint]
+# Default rule set (E4/E7/E9 + F). The four ignores below are deliberate:
+#   E402 — module import not at top: this codebase sets sys.path / env before
+#          importing app modules (conftest, scripts); reordering breaks them.
+#   E711/E712 — `== None` / `== True`: in SQLAlchemy filters these compile to
+#          `IS NULL` / `= true`; rewriting to `is`/truthy corrupts the query.
+#   E741 — ambiguous variable name: cosmetic rename, high churn / low value.
+ignore = ["E402", "E711", "E712", "E741"]
+# DTZ003 bans naive `datetime.utcnow()` (use `datetime.now(timezone.utc)`).
+# Added after the v1010 tz-awareness fix so naive UTC cannot creep back into
+# DB-column writes (nurse_visits, messages.read_at, ...).
+extend-select = ["DTZ003"]
+
+[tool.ruff.lint.per-file-ignores]
+# Package __init__ files re-export symbols; unused-import there is intentional.
+"__init__.py" = ["F401"]
+# Alembic env.py imports every model so target_metadata is complete and
+# autogenerate can detect all tables. Required side effects, not dead code.
+"alembic/env.py" = ["F401"]
+
+[tool.ruff.format]
+# Defaults (double quotes, trailing commas, 100-col reflow).
+
+[tool.mypy]
+python_version = "3.12"
+ignore_missing_imports = true
+# Lenient baseline gate: the full app has ~2400 type errors (legacy, never
+# type-checked). Start by enforcing the DTO + domain layers (the boundary that
+# most benefits from typing) and tighten outward over time.
+files = ["app/schemas", "app/domain"]

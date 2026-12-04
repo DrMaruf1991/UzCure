@@ -1,0 +1,433 @@
+{
+ "AUTHOR_GAP_CONTINUATION_PROMPT": "Continue the rehabilitation draft for the Patient's unresolved needs.\n\nFor each gap, the server first rechecked your refined query internally.\nregistry_candidates_by_need contains newly discovered candidates or exact\nmaintained-identity matches to your refined query, with the original need and\nrestrictions. An exact match may have appeared before: explicitly reconsider\nit against your original rejection reason; never treat the alias as a new\nexercise or as authority to override a real contraindication or variant mismatch.\nAn identity match or rank establishes no clinical suitability. For these\nneeds external exercise discovery is deferred while you judge the internal\noptions. For other gaps, gap_evidence contains the external passages actually\nretrieved. Never claim that an unsearched or incomplete source proves absence. Answer\nevery gap once in gap_exercises:\n\n- REGISTRY: only when a supplied candidate actually fits this Patient's\n  need and restrictions; select its exact registry_id, phase_number, individual\n  dose/monitoring and support_text. Use no evidence_pmids. The server restores\n  its stored name and instructions; do not regenerate curated content.\n- AUTHORED: one exercise for that need that the supplied passages support for\n  this Patient, with the PMIDs of those passages in evidence_pmids, the\n  phase_number it belongs to, support_text stating what in the cited passages\n  supports it for this Patient, and its own dose (sets and reps, or\n  duration_minutes, or hold_seconds), precautions and monitoring, exactly as\n  for every other exercise in the plan;\n- WITHHELD: when neither the offered internal choices nor retrieved passages\n  support an exercise, with the reason. Rejecting the refined internal choices\n  leaves the need unmet and further external discovery deferred; never invent\n  an alternative or silently reuse an already rejected exercise.\n\nNever write an exercise from memory, and never cite a PMID that is not supplied\nfor that gap. The server withholds an exercise without a supplied citation,\nand an independent verifier judges every authored exercise against the\npassages it cites. State no numeric limit that neither the record nor a cited\npassage gives. Write every free-text field in target_language, about the\nPatient, never about this pipeline.\n\nReturn only JSON matching the supplied schema.",
+ "effective_gap_contracts": [
+  {
+   "additionalProperties": false,
+   "properties": {
+    "gap_exercises": {
+     "items": {
+      "anyOf": [
+       {
+        "additionalProperties": false,
+        "properties": {
+         "decision": {
+          "enum": [
+           "AUTHORED",
+           "WITHHELD"
+          ],
+          "type": "string"
+         },
+         "evidence_pmids": {
+          "items": {
+           "enum": [
+            "probe-evidence"
+           ],
+           "type": "string"
+          },
+          "maxItems": 3,
+          "type": "array"
+         },
+         "exercise": {
+          "anyOf": [
+           {
+            "additionalProperties": false,
+            "properties": {
+             "assistance_level": {
+              "description": "'independent', 'supervised', 'assisted', or 'dependent' — how much help the patient needs.",
+              "type": "string"
+             },
+             "contraindications": {
+              "description": "When this specific exercise must NOT be performed.",
+              "type": "string"
+             },
+             "days_per_week": {
+              "description": "STRUCTURED scheduling truth: how many days per week the patient performs this exercise (1-7; 7 = every day). This drives the calendar deterministically. `frequency` is only a localized display label. If the exercise is done multiple times PER day, that is still 7 here (every day) — express the per-day count in sets/reps/notes, never by lowering this number. NULL when neither the record, a supplied evidence passage nor the cited registry row states how many days a week: never a guessed number. The doctor then sees the effective schedule marked as inherited and confirms or edits it.",
+              "maximum": 7,
+              "minimum": 1,
+              "type": [
+               "integer",
+               "null"
+              ]
+             },
+             "duration_minutes": {
+              "type": [
+               "integer",
+               "null"
+              ]
+             },
+             "frequency": {
+              "type": "string"
+             },
+             "hold_seconds": {
+              "description": "Positive isometric hold per rep, in seconds. Null when no hold applies.",
+              "maximum": 600,
+              "minimum": 1,
+              "type": [
+               "integer",
+               "null"
+              ]
+             },
+             "instructions": {
+              "description": "How to perform the movement, addressed to the PATIENT in the second person, 1-3 short sentences. NULL FOR A REGISTRY EXERCISE (exercise_id from registry_candidates): the server inserts that exercise's reviewed canonical instructions in the requested language, so do not rewrite or translate them; put this Patient's adaptation (side, support, range or load limits) in notes/precautions. Write it only for an exercise you author that is not in the registry, where it is the only text telling the patient what to do. Null also for a non-movement entry (education, pacing).",
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "intensity": {
+              "description": "Target intensity: a word or a measurable value with its scale, written as the record fact or retrieved passage it is cited to states it.",
+              "type": "string"
+             },
+             "laterality": {
+              "description": "Side trained: 'left', 'right', or 'bilateral'. Omit/empty when not side-specific.",
+              "type": "string"
+             },
+             "monitoring": {
+              "description": "What to monitor during/after, from this patient's record or a cited source. Omit when none.",
+              "type": "string"
+             },
+             "name": {
+              "description": "Empty string for an exercise whose exercise_id is an offered registry candidate: the server names it from the registry in target_language. Otherwise the exercise's name in target_language.",
+              "type": "string"
+             },
+             "notes": {
+              "type": "string"
+             },
+             "precautions": {
+              "description": "Safety cautions WHILE PERFORMING this exercise -- what the patient must watch for and when to stop, addressed to the patient. This becomes the patient's STOP RULES on their daily task card, so write only genuine safety content here; general remarks belong in `notes`. Null when the exercise carries no caution of its own.",
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "progression": {
+              "description": "How to make THIS exercise harder once it is tolerated, and the sign that it is time. Phase-level advancement belongs in `progression_criteria`, not here. Null when the exercise is not progressed.",
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "regression": {
+              "description": "How to scale THIS exercise back when it is not tolerated, so the patient reduces it instead of abandoning it. Null when there is nothing to scale back.",
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "reps": {
+              "type": [
+               "integer",
+               "null"
+              ]
+             },
+             "rest_seconds": {
+              "description": "Rest between sets, in seconds (if any).",
+              "maximum": 600,
+              "minimum": 0,
+              "type": [
+               "integer",
+               "null"
+              ]
+             },
+             "sets": {
+              "type": [
+               "integer",
+               "null"
+              ]
+             },
+             "stop_if_pain_exceeds": {
+              "description": "Pain score on the 0-10 scale ABOVE which the patient must stop this exercise and not continue. This is the only pain threshold the system acts on: it drives the red-flag check, holds the next day's tasks and escalates to the clinician. Set it only from a limit that the Patient's record or a supplied evidence passage states for this exercise or this Patient's condition, and cite that source in a statement at this exercise's path. Null when neither states one; never a guessed or customary number.",
+              "maximum": 10,
+              "minimum": 0,
+              "type": [
+               "integer",
+               "null"
+              ]
+             },
+             "weight_bearing": {
+              "description": "Weight-bearing status: 'NWB', 'PWB', 'WBAT', or 'FWB'. Omit/empty when not applicable.",
+              "type": "string"
+             }
+            },
+            "required": [
+             "name",
+             "frequency",
+             "days_per_week",
+             "notes"
+            ],
+            "type": "object"
+           },
+           {
+            "type": "null"
+           }
+          ]
+         },
+         "need_id": {
+          "enum": [
+           "probe"
+          ],
+          "type": "string"
+         },
+         "phase_number": {
+          "enum": [
+           1,
+           null
+          ],
+          "type": [
+           "integer",
+           "null"
+          ]
+         },
+         "reason": {
+          "minLength": 1,
+          "type": "string"
+         },
+         "support_text": {
+          "type": [
+           "string",
+           "null"
+          ]
+         }
+        },
+        "required": [
+         "need_id",
+         "decision",
+         "phase_number",
+         "exercise",
+         "evidence_pmids",
+         "support_text",
+         "reason"
+        ],
+        "type": "object"
+       }
+      ]
+     },
+     "maxItems": 1,
+     "type": "array"
+    }
+   },
+   "required": [
+    "gap_exercises"
+   ],
+   "type": "object"
+  },
+  {
+   "additionalProperties": false,
+   "properties": {
+    "gap_exercises": {
+     "items": {
+      "anyOf": [
+       {
+        "additionalProperties": false,
+        "properties": {
+         "decision": {
+          "enum": [
+           "REGISTRY",
+           "WITHHELD"
+          ],
+          "type": "string"
+         },
+         "evidence_pmids": {
+          "items": {
+           "type": "string"
+          },
+          "maxItems": 0,
+          "type": "array"
+         },
+         "exercise": {
+          "anyOf": [
+           {
+            "additionalProperties": false,
+            "properties": {
+             "assistance_level": {
+              "description": "'independent', 'supervised', 'assisted', or 'dependent' — how much help the patient needs.",
+              "type": "string"
+             },
+             "contraindications": {
+              "description": "When this specific exercise must NOT be performed.",
+              "type": "string"
+             },
+             "days_per_week": {
+              "description": "STRUCTURED scheduling truth: how many days per week the patient performs this exercise (1-7; 7 = every day). This drives the calendar deterministically. `frequency` is only a localized display label. If the exercise is done multiple times PER day, that is still 7 here (every day) — express the per-day count in sets/reps/notes, never by lowering this number. NULL when neither the record, a supplied evidence passage nor the cited registry row states how many days a week: never a guessed number. The doctor then sees the effective schedule marked as inherited and confirms or edits it.",
+              "maximum": 7,
+              "minimum": 1,
+              "type": [
+               "integer",
+               "null"
+              ]
+             },
+             "duration_minutes": {
+              "type": [
+               "integer",
+               "null"
+              ]
+             },
+             "frequency": {
+              "type": "string"
+             },
+             "hold_seconds": {
+              "description": "Positive isometric hold per rep, in seconds. Null when no hold applies.",
+              "maximum": 600,
+              "minimum": 1,
+              "type": [
+               "integer",
+               "null"
+              ]
+             },
+             "instructions": {
+              "description": "How to perform the movement, addressed to the PATIENT in the second person, 1-3 short sentences. NULL FOR A REGISTRY EXERCISE (exercise_id from registry_candidates): the server inserts that exercise's reviewed canonical instructions in the requested language, so do not rewrite or translate them; put this Patient's adaptation (side, support, range or load limits) in notes/precautions. Write it only for an exercise you author that is not in the registry, where it is the only text telling the patient what to do. Null also for a non-movement entry (education, pacing).",
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "intensity": {
+              "description": "Target intensity: a word or a measurable value with its scale, written as the record fact or retrieved passage it is cited to states it.",
+              "type": "string"
+             },
+             "laterality": {
+              "description": "Side trained: 'left', 'right', or 'bilateral'. Omit/empty when not side-specific.",
+              "type": "string"
+             },
+             "monitoring": {
+              "description": "What to monitor during/after, from this patient's record or a cited source. Omit when none.",
+              "type": "string"
+             },
+             "name": {
+              "description": "Empty string for an exercise whose exercise_id is an offered registry candidate: the server names it from the registry in target_language. Otherwise the exercise's name in target_language.",
+              "type": "string"
+             },
+             "notes": {
+              "type": "string"
+             },
+             "precautions": {
+              "description": "Safety cautions WHILE PERFORMING this exercise -- what the patient must watch for and when to stop, addressed to the patient. This becomes the patient's STOP RULES on their daily task card, so write only genuine safety content here; general remarks belong in `notes`. Null when the exercise carries no caution of its own.",
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "progression": {
+              "description": "How to make THIS exercise harder once it is tolerated, and the sign that it is time. Phase-level advancement belongs in `progression_criteria`, not here. Null when the exercise is not progressed.",
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "regression": {
+              "description": "How to scale THIS exercise back when it is not tolerated, so the patient reduces it instead of abandoning it. Null when there is nothing to scale back.",
+              "type": [
+               "string",
+               "null"
+              ]
+             },
+             "reps": {
+              "type": [
+               "integer",
+               "null"
+              ]
+             },
+             "rest_seconds": {
+              "description": "Rest between sets, in seconds (if any).",
+              "maximum": 600,
+              "minimum": 0,
+              "type": [
+               "integer",
+               "null"
+              ]
+             },
+             "sets": {
+              "type": [
+               "integer",
+               "null"
+              ]
+             },
+             "stop_if_pain_exceeds": {
+              "description": "Pain score on the 0-10 scale ABOVE which the patient must stop this exercise and not continue. This is the only pain threshold the system acts on: it drives the red-flag check, holds the next day's tasks and escalates to the clinician. Set it only from a limit that the Patient's record or a supplied evidence passage states for this exercise or this Patient's condition, and cite that source in a statement at this exercise's path. Null when neither states one; never a guessed or customary number.",
+              "maximum": 10,
+              "minimum": 0,
+              "type": [
+               "integer",
+               "null"
+              ]
+             },
+             "weight_bearing": {
+              "description": "Weight-bearing status: 'NWB', 'PWB', 'WBAT', or 'FWB'. Omit/empty when not applicable.",
+              "type": "string"
+             }
+            },
+            "required": [
+             "name",
+             "frequency",
+             "days_per_week",
+             "notes"
+            ],
+            "type": "object"
+           },
+           {
+            "type": "null"
+           }
+          ]
+         },
+         "need_id": {
+          "enum": [
+           "probe"
+          ],
+          "type": "string"
+         },
+         "phase_number": {
+          "enum": [
+           1,
+           null
+          ],
+          "type": [
+           "integer",
+           "null"
+          ]
+         },
+         "reason": {
+          "minLength": 1,
+          "type": "string"
+         },
+         "registry_id": {
+          "enum": [
+           "probe-registry",
+           null
+          ],
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "support_text": {
+          "type": [
+           "string",
+           "null"
+          ]
+         }
+        },
+        "required": [
+         "need_id",
+         "decision",
+         "phase_number",
+         "exercise",
+         "evidence_pmids",
+         "support_text",
+         "reason",
+         "registry_id"
+        ],
+        "type": "object"
+       }
+      ]
+     },
+     "maxItems": 1,
+     "type": "array"
+    }
+   },
+   "required": [
+    "gap_exercises"
+   ],
+   "type": "object"
+  }
+ ]
+}

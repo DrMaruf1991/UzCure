@@ -1,0 +1,47 @@
+meta {
+  name: Sync Card Read State
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/api/patient/learning/cards/read-state/sync
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{patientAccessToken}}
+}
+
+body:json {
+  {
+    "items": [
+      {
+        "card_id": 1,
+        "is_read": false
+      }
+    ]
+  }
+}
+
+docs {
+  # Sync Card Read State
+
+  `POST /api/patient/learning/cards/read-state/sync`
+
+  | | |
+  |---|---|
+  | App | `patient` |
+  | Role required | `patient` |
+  | Auth | Bearer `{{patientAccessToken}}` |
+  | Route group | `patient_write` |
+  | Rollout | `disabled` - reviewed and mounted, but NOT cleared for client rollout. It answers if you call it -- confirm with the backend team before shipping a screen on it. |
+
+  **Retry (requires_idempotency_key).** Repeating the call can create a DUPLICATE row. The server does not de-duplicate these today, so never retry automatically -- surface the failure and let the person decide.
+
+  ## Responses
+  - `200` Successful Response
+  - `422` Validation Error
+
+}

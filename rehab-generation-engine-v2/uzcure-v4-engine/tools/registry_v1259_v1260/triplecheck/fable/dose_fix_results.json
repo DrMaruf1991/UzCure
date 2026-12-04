@@ -1,0 +1,225 @@
+{
+ "offerable": {
+  "rows": 8259,
+  "field_changes": {
+   "hold_s": 2457,
+   "quality": 43,
+   "schedule": 8,
+   "type": 35,
+   "reps": 35,
+   "sets": 51
+  },
+  "null_to_value_recovered": {
+   "schedule": 8,
+   "hold_s": 1601,
+   "type": 35,
+   "reps": 35,
+   "sets": 51
+  },
+  "hold_ranges_widened_to_reviewed_min": 856,
+  "quality_transitions": {
+   "incomplete->ok": 43
+  },
+  "illegal_changes": 0,
+  "illegal_examples": [],
+  "examples": {
+   "hold_widened": [
+    "NEURO_BRAIN_BALANCE_SITTING_001: [30, 30] -> [20, 30]",
+    "NEURO_BRAIN_UL_CIMT_001: [3, 3] -> [2, 3]",
+    "NEURO_BRAIN_BAL_SIT_STATIC_001: [30, 30] -> [20, 30]",
+    "NEURO_BRAIN_BAL_SIT_DYNAMIC_001: [30, 30] -> [0, 30]",
+    "NEURO_BRAIN_BAL_STAND_STATIC_001: [30, 30] -> [20, 30]"
+   ],
+   "schedule": [
+    "ANKLE_SPRAIN_RICE_001: 'first 48-72 hours' -> protocol spd=None dpw=None",
+    "V1259_OT_028: 'Nightly habit' -> scheduled spd=[1, 1] dpw=[7, 7]",
+    "V1259_PREHAB_014: 'Evening daily pre-op' -> scheduled spd=[1, 1] dpw=[7, 7]",
+    "V1259_W7_PULM_OHS_12: 'nightly' -> scheduled spd=[1, 1] dpw=[7, 7]",
+    "V1259_W7_PELV_M_TURP_07: 'nightly_pre_bed' -> scheduled spd=[1, 1] dpw=[7, 7]",
+    "V1259_W7_PELV_M_TURP_10: 'nightly' -> scheduled spd=[1, 1] dpw=[7, 7]",
+    "V1259_W7_OT_WH_17: '3x/workday' -> scheduled spd=[3, 3] dpw=[5, 5]",
+    "V1259_W7_SENS_MP_HRVB_05: 'nightly' -> scheduled spd=[1, 1] dpw=[7, 7]"
+   ],
+   "hold_s": [
+    "V1259_W12_GERI_002: None -> [3, 5]",
+    "V1259_W12_GERI_003: None -> [2, 3]",
+    "V1259_W12_GERI_006: None -> [4, 5]",
+    "V1259_W12_GERI_007: None -> [1, 2]",
+    "V1259_W12_GERI_008: None -> [2, 2]"
+   ],
+   "type": [
+    "V1259_W14_WH_017: unknown -> reps",
+    "V1259_W14_WH_018: unknown -> reps",
+    "V1259_W14_WH_029: unknown -> reps",
+    "V1259_W14_WH_042: unknown -> reps",
+    "V1259_W14_WH_076: unknown -> reps"
+   ],
+   "reps": [
+    "V1259_W14_WH_017: None -> [8, 8]",
+    "V1259_W14_WH_018: None -> [8, 8]",
+    "V1259_W14_WH_029: None -> [6, 6]",
+    "V1259_W14_WH_042: None -> [8, 8]",
+    "V1259_W14_WH_076: None -> [8, 8]"
+   ],
+   "sets": [
+    "V1259_W6_TRAUMA_PELV_18: None -> [1, 1]",
+    "V1259_W6_TRAUMA_PELV_19: None -> [1, 1]",
+    "V1259_W6_TRAUMA_PELV_26: None -> [1, 1]",
+    "V1259_W6_TRAUMA_TPLAT_08: None -> [1, 1]",
+    "V1259_W6_TRAUMA_CALC_08: None -> [1, 1]"
+   ]
+  },
+  "quality_before": {
+   "ok": 7997,
+   "incomplete": 262
+  },
+  "quality_after": {
+   "ok": 8040,
+   "incomplete": 219
+  },
+  "type_before": {
+   "reps": 6736,
+   "time": 1290,
+   "unknown": 233
+  },
+  "type_after": {
+   "reps": 6771,
+   "time": 1290,
+   "unknown": 198
+  },
+  "owner_verified_rows_changed": 361
+ },
+ "all_active": {
+  "rows": 10221,
+  "field_changes": {
+   "hold_s": 2919,
+   "quality": 56,
+   "schedule": 10,
+   "type": 46,
+   "reps": 46,
+   "sets": 56
+  },
+  "null_to_value_recovered": {
+   "schedule": 10,
+   "hold_s": 1979,
+   "type": 46,
+   "reps": 46,
+   "sets": 56
+  },
+  "hold_ranges_widened_to_reviewed_min": 940,
+  "quality_transitions": {
+   "incomplete->ok": 56
+  },
+  "illegal_changes": 0,
+  "illegal_examples": [],
+  "examples": {
+   "hold_widened": [
+    "NEURO_BRAIN_BALANCE_SITTING_001: [30, 30] -> [20, 30]",
+    "NEURO_BRAIN_UL_CIMT_001: [3, 3] -> [2, 3]",
+    "NEURO_BRAIN_BAL_SIT_STATIC_001: [30, 30] -> [20, 30]",
+    "NEURO_BRAIN_BAL_SIT_DYNAMIC_001: [30, 30] -> [0, 30]",
+    "NEURO_BRAIN_BAL_STAND_STATIC_001: [30, 30] -> [20, 30]"
+   ],
+   "schedule": [
+    "ANKLE_SPRAIN_RICE_001: 'first 48-72 hours' -> protocol spd=None dpw=None",
+    "V1259_ICU_078: 'Nightly' -> scheduled spd=[1, 1] dpw=[7, 7]",
+    "V1259_WH_043: 'Evening daily' -> scheduled spd=[1, 1] dpw=[7, 7]",
+    "V1259_OT_028: 'Nightly habit' -> scheduled spd=[1, 1] dpw=[7, 7]",
+    "V1259_PREHAB_014: 'Evening daily pre-op' -> scheduled spd=[1, 1] dpw=[7, 7]",
+    "V1259_W7_PULM_OHS_12: 'nightly' -> scheduled spd=[1, 1] dpw=[7, 7]",
+    "V1259_W7_PELV_M_TURP_07: 'nightly_pre_bed' -> scheduled spd=[1, 1] dpw=[7, 7]",
+    "V1259_W7_PELV_M_TURP_10: 'nightly' -> scheduled spd=[1, 1] dpw=[7, 7]"
+   ],
+   "hold_s": [
+    "V1259_W12_GERI_002: None -> [3, 5]",
+    "V1259_W12_GERI_003: None -> [2, 3]",
+    "V1259_W12_GERI_006: None -> [4, 5]",
+    "V1259_W12_GERI_007: None -> [1, 2]",
+    "V1259_W12_GERI_008: None -> [2, 2]"
+   ],
+   "type": [
+    "V1259_W14_WH_017: unknown -> reps",
+    "V1259_W14_WH_018: unknown -> reps",
+    "V1259_W14_WH_029: unknown -> reps",
+    "V1259_W14_WH_042: unknown -> reps",
+    "V1259_W14_WH_051: unknown -> reps"
+   ],
+   "reps": [
+    "V1259_W14_WH_017: None -> [8, 8]",
+    "V1259_W14_WH_018: None -> [8, 8]",
+    "V1259_W14_WH_029: None -> [6, 6]",
+    "V1259_W14_WH_042: None -> [8, 8]",
+    "V1259_W14_WH_051: None -> [10, 12]"
+   ],
+   "sets": [
+    "V1259_W6_TRAUMA_PELV_08: None -> [1, 1]",
+    "V1259_W6_TRAUMA_PELV_18: None -> [1, 1]",
+    "V1259_W6_TRAUMA_PELV_19: None -> [1, 1]",
+    "V1259_W6_TRAUMA_PELV_26: None -> [1, 1]",
+    "V1259_W6_TRAUMA_TPLAT_08: None -> [1, 1]"
+   ]
+  },
+  "quality_before": {
+   "ok": 9862,
+   "incomplete": 359
+  },
+  "quality_after": {
+   "ok": 9918,
+   "incomplete": 303
+  },
+  "type_before": {
+   "reps": 8143,
+   "time": 1754,
+   "unknown": 324
+  },
+  "type_after": {
+   "reps": 8189,
+   "time": 1754,
+   "unknown": 278
+  },
+  "owner_verified_rows_changed": 361
+ },
+ "input_rows_unmutated": true,
+ "fingerprints_unchanged": true,
+ "owner_example_parsing": {
+  "8/side": [
+   8,
+   8
+  ],
+  "10-12 reps/side": [
+   10,
+   12
+  ],
+  "12-15 catches": null,
+  "20-30 sec": [
+   20,
+   30
+  ],
+  "60s rest": null,
+  "na": "unknown",
+  "progressive": "unknown",
+  "first 48-72 hours": "protocol",
+  "nightly": [
+   "scheduled",
+   [
+    1,
+    1
+   ],
+   [
+    7,
+    7
+   ]
+  ],
+  "3x/workday": [
+   "scheduled",
+   [
+    3,
+    3
+   ],
+   [
+    5,
+    5
+   ]
+  ]
+ }
+}

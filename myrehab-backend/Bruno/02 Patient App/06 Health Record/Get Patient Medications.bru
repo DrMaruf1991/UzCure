@@ -1,0 +1,49 @@
+meta {
+  name: Get Patient Medications
+  type: http
+  seq: 13
+}
+
+get {
+  url: {{baseUrl}}/api/patient-medications/{{patientId}}
+  body: none
+  auth: bearer
+}
+
+params:query {
+  ~active_only: True
+}
+
+params:path {
+  patient_id: {{patientId}}
+}
+
+auth:bearer {
+  token: {{patientAccessToken}}
+}
+
+docs {
+  # Get Patient Medications
+
+  `GET /api/patient-medications/{patient_id}`
+
+  Get patient medications scoped to the active clinic.
+
+  | | |
+  |---|---|
+  | App | `patient` |
+  | Role required | `patient` |
+  | Auth | Bearer `{{patientAccessToken}}` |
+  | Route group | `patient_read` |
+  | Rollout | `shadow` - reviewed and mounted; the client may build against it. |
+
+  **Retry (safe_client_retry).** Safe to retry on timeout or 5xx with exponential backoff. Nothing changes server-side.
+
+  ## Responses
+  - `200` Successful Response
+  - `422` Validation Error
+
+  ## Variables
+  - `{{patientId}}` - filled in by `GET /api/patient/home`
+
+}

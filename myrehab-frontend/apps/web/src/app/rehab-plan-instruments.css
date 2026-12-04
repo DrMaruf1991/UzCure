@@ -1,0 +1,793 @@
+/* ===========================================================================
+   GENERATED PLAN — the visual instruments.
+
+   The plan screen already had the right information architecture (Overview ·
+   Phases · Exercises · Medications · Monitoring · Safety · Evidence) and
+   rendered 78 of the 92 fields the backend sends. It still read as a stack of
+   prose cards, because nothing on it was DRAWN: a doctor could not see the
+   shape of the programme without reading every line of it.
+
+   What is added here is measurement made visible, each piece bound to a field
+   the backend already sends and to nothing invented:
+
+     rg-tiles   the plan in numbers                  counts, plan_metadata
+     rg-tl      phase timeline PROPORTIONAL to the   phases[].duration_days
+                real phase lengths, with a week
+                axis and a legend
+     rg-days    weekly frequency as seven marks      exercise.days_per_week
+     rg-pmids   the evidence behind one exercise     exercise.evidence_pmids
+
+   COLOUR. The phase ramp is SEQUENTIAL, because phases are an ordered
+   progression and not four identities. Every step is a real colour chosen for
+   its own surface and monotonic in lightness — never an opacity of one hue,
+   which collapses on the dark surface and stops being ordered. The status
+   colours (ok / caution / danger) are reserved and never appear as a phase
+   step, so "which phase" and "how urgent" cannot be confused with each other.
+
+   TYPE. Every number that is compared with another number is tabular. Nothing
+   here is monospace, and nothing here introduces a hue the UzCure tokens in
+   uzcure-theme.css do not already carry.
+   =========================================================================== */
+
+.uz-app {
+  --rg-p1: hsl(219deg 72% 66%);
+  --rg-p2: hsl(219deg 72% 57%);
+  --rg-p3: hsl(219deg 68% 47%);
+  --rg-p4: hsl(219deg 64% 37%);
+  --rg-on-phase: hsl(var(--uz-on-brand));
+  --rg-track: hsl(var(--uz-border-c));
+}
+
+/* Selected FOR the dark surface, not inverted from the light ramp: an inverted
+   ramp puts its lightest step on the darkest ground and loses the order it
+   exists to carry. */
+[data-theme='dark'] .uz-app {
+  --rg-p1: hsl(219deg 68% 42%);
+  --rg-p2: hsl(219deg 70% 52%);
+  --rg-p3: hsl(219deg 76% 64%);
+  --rg-p4: hsl(219deg 62% 76%);
+  --rg-on-phase: hsl(222deg 34% 9%);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']):not([data-theme='dark']) .uz-app {
+    --rg-p1: hsl(219deg 68% 42%);
+    --rg-p2: hsl(219deg 70% 52%);
+    --rg-p3: hsl(219deg 76% 64%);
+    --rg-p4: hsl(219deg 62% 76%);
+    --rg-on-phase: hsl(222deg 34% 9%);
+  }
+}
+
+/* --------------------------------------------------------------- the numbers */
+
+.uz-app .rg-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(122px, 1fr));
+  gap: var(--rg-s2);
+  margin-bottom: var(--rg-s3);
+}
+
+.uz-app .rg-tile {
+  /* The value reads first and the label explains it, which is the order a
+     clinician scans in. */
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 2px;
+  min-width: 0;
+  padding: var(--rg-s3) var(--rg-s4);
+  border: 1px solid var(--rg-line);
+  border-radius: var(--radius-lg);
+  background: var(--rg-surface);
+}
+
+.uz-app .rg-tile-v {
+  font-variant-numeric: tabular-nums;
+  font-size: 1.65rem;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--rg-ink);
+}
+
+.uz-app .rg-tile-v.is-text {
+  font-size: 1rem;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.uz-app .rg-tile-k {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--rg-muted);
+}
+
+.uz-app .rg-tile.is-attention {
+  background: hsl(var(--uz-warning-soft));
+  border-color: hsl(var(--uz-warning) / 0.45);
+}
+
+.uz-app .rg-tile.is-danger {
+  background: hsl(var(--uz-danger-soft));
+  border-color: hsl(var(--uz-danger) / 0.45);
+}
+
+.uz-app .rg-tile.is-danger .rg-tile-v,
+.uz-app .rg-tile.is-danger .rg-tile-k {
+  color: hsl(var(--uz-danger-soft-foreground));
+}
+
+/* ---------------------------------------------------- proportional timeline */
+
+.uz-app .rg-viz {
+  margin: var(--rg-s4) 0 var(--rg-s2);
+}
+
+.uz-app .rg-viz-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--rg-s2);
+  margin-bottom: var(--rg-s2);
+}
+
+.uz-app .rg-viz-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.uz-app .rg-viz-note {
+  margin-left: auto;
+  font-size: 0.78rem;
+  color: var(--rg-muted);
+}
+
+.uz-app .rg-tl {
+  display: flex;
+  width: 100%;
+  height: 40px;
+  border: 1px solid var(--rg-line);
+  border-radius: var(--radius-md);
+  background: var(--rg-track);
+  overflow: hidden;
+}
+
+.uz-app .rg-tl-seg {
+  display: grid;
+  place-content: center;
+  min-width: 0;
+  padding-inline: 6px;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--rg-on-phase);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.uz-app .rg-tl-seg[data-phase='1'] { background: var(--rg-p1); }
+.uz-app .rg-tl-seg[data-phase='2'] { background: var(--rg-p2); }
+.uz-app .rg-tl-seg[data-phase='3'] { background: var(--rg-p3); }
+.uz-app .rg-tl-seg[data-phase='4'] { background: var(--rg-p4); }
+/* A fifth phase and beyond reuses the deepest validated step rather than
+   inventing a colour outside the ramp. */
+.uz-app .rg-tl-seg[data-phase='5'],
+.uz-app .rg-tl-seg[data-phase='6'],
+.uz-app .rg-tl-seg[data-phase='7'] { background: var(--rg-p4); }
+
+.uz-app .rg-tl-axis {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 5px;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.75rem;
+  color: var(--rg-muted);
+}
+
+.uz-app .rg-tl-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--rg-s2) var(--rg-s4);
+  margin-top: var(--rg-s3);
+}
+
+.uz-app .rg-tl-key {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 7px;
+  min-width: 0;
+  font-size: 0.8rem;
+  color: var(--rg-ink);
+}
+
+.uz-app .rg-tl-swatch {
+  width: 11px;
+  height: 11px;
+  flex: none;
+  border-radius: var(--radius-xs);
+  translate: 0 1px;
+}
+
+.uz-app .rg-tl-swatch[data-phase='1'] { background: var(--rg-p1); }
+.uz-app .rg-tl-swatch[data-phase='2'] { background: var(--rg-p2); }
+.uz-app .rg-tl-swatch[data-phase='3'] { background: var(--rg-p3); }
+.uz-app .rg-tl-swatch[data-phase='4'] { background: var(--rg-p4); }
+
+.uz-app .rg-tl-key b { font-weight: 600; }
+.uz-app .rg-tl-key span { color: var(--rg-muted); }
+
+/* ------------------------------------------------------- weekly frequency */
+
+.uz-app .rg-days {
+  display: inline-flex;
+  gap: 3px;
+  vertical-align: middle;
+}
+
+.uz-app .rg-days i {
+  display: block;
+  width: 7px;
+  height: 7px;
+  border-radius: var(--radius-xs);
+  background: var(--rg-track);
+}
+
+.uz-app .rg-days i.is-on { background: var(--rg-p3); }
+
+/* ------------------------------------------------------------- evidence ids */
+
+.uz-app .rg-pmids {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.uz-app .rg-pmid {
+  font-variant-numeric: tabular-nums;
+  font-size: 0.75rem;
+  line-height: 1.6;
+  padding: 0 6px;
+  border: 1px solid var(--rg-line);
+  border-radius: 999px;
+  background: var(--rg-surface-2);
+  color: var(--rg-ink);
+  text-decoration: none;
+}
+
+.uz-app .rg-pmid:hover { border-color: var(--rg-brand); }
+
+/* An instrument that cannot be read in ink is worse than no instrument: on
+   paper the ramp becomes an outline and the marks become solid. */
+@media print {
+  .uz-app .rg-tl { border-color: hsl(var(--uz-print-line)); }
+  .uz-app .rg-tl-seg {
+    color: hsl(var(--uz-ink-black));
+    background: hsl(var(--uz-on-brand)) !important;
+    border-right: 1px solid hsl(var(--uz-print-line));
+  }
+  .uz-app .rg-days i.is-on { background: hsl(var(--uz-print-mark)); }
+}
+
+@media (max-width: 767px) {
+  .uz-app .rg-tiles { grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)); }
+  .uz-app .rg-tile-v { font-size: 1.35rem; }
+}
+
+/* ============================================================== the workspace
+
+   TWO COLUMNS FROM 1200px, ONE BELOW IT.
+
+   `rg-plan-grid` was `grid-template-columns: minmax(0, 1fr)` at every width, so
+   there was nowhere to put anything beside the document and a wide display
+   carried a 973px column of text with the rest empty. Measured on the deployed
+   screen (production job 28bcc48c at 1280x625): 7,409px of page — 11.9 screens
+   of scrolling — with the "at a glance" strip 1,127px tall and one accordion
+   3,447px tall.
+
+   The second column holds what the doctor must not scroll away from, and it is
+   a second VIEW of state the main column still carries, never a second source
+   of it. Below 1200px it becomes an ordinary block in the reading order, so a
+   laptop and a Chromebook keep the single-column document they have now.
+   ========================================================================== */
+
+/* THE BREAKPOINT IS WHERE THE DOCUMENT KEEPS ITS WIDTH, and it was measured
+   rather than chosen. The app shell takes 307px of any viewport (measured on
+   the running build: innerWidth 1280, grid 973). A second column of 304px plus
+   the 24px gap therefore needs 973 + 24 + 304 + 307 = 1,608px before the
+   document is as wide as it is today.
+
+   At 1200px it was NOT: the reading column fell from 973px to 645px, a third of
+   it gone, which is a worse screen than the one this replaces. A doctor on a
+   1366 or 1440 laptop keeps the full-width document; the inspector arrives when
+   there is genuinely room beside it. */
+/* AND THE BREAKPOINT IS WHERE THE COLUMN STOPS SHRINKING, which 1600 was not.
+   Measured on production build c0f4674 across the five viewports:
+
+       1366  column 1059      1440  column 1133      1536  column 1229
+       1600  column  965  <-- NARROWER THAN 1536     1920  column 1285
+
+   Widening the window made the document narrower, because at 1600 the
+   inspector engaged and took 304px plus the gap out of a container that had
+   only just reached 1293. A reader who maximises their window should never get
+   less of the document than they had before.
+
+   The column must be monotonic in viewport width. Keeping at least the 1,229px
+   that 1536 already gives needs 1229 + 24 + 304 + 307 = 1,864px, so that is the
+   breakpoint: below it the document has the full width and grows steadily;
+   at and above it the two columns start from exactly the width the reader
+   already had and both grow from there. */
+@media (min-width: 1864px) {
+  .uz-app .rg-plan-grid {
+    grid-template-columns: minmax(0, 1fr) 19rem;
+    column-gap: var(--rg-s6);
+  }
+  /* The section bar belongs to both columns, not to the first one. */
+  .uz-app .rg-plan-grid > .rg-outline { grid-column: 1 / -1; }
+  .uz-app .rg-plan-grid > .rg-outline { padding-right: 0; }
+  .uz-app .rg-inspector { grid-column: 2; grid-row: 2; }
+  .uz-app .rg-inspector-in {
+    position: sticky;
+    /* Clears the section bar, which is itself sticky under the top bar. */
+    top: calc(var(--uz-topbar-height) + 5.5rem);
+    max-height: calc(100vh - var(--uz-topbar-height) - 11rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
+
+.uz-app .rg-inspector-in {
+  display: grid;
+  align-content: start;
+  gap: var(--rg-s3);
+  padding: var(--rg-s4);
+  border: 1px solid var(--rg-line);
+  border-radius: var(--radius-lg);
+  background: var(--rg-surface);
+}
+
+.uz-app .rg-inspector .rg-eyebrow { color: var(--rg-muted); }
+
+.uz-app .rg-inspector-list {
+  display: grid;
+  gap: var(--rg-s3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.uz-app .rg-inspector-list > li {
+  display: grid;
+  gap: 2px;
+  padding-left: var(--rg-s3);
+  border-left: 2px solid var(--rg-line);
+}
+
+.uz-app .rg-inspector-list > li.is-urgent { border-left-color: hsl(var(--uz-danger)); }
+
+.uz-app .rg-inspector-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--rg-ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+.uz-app .rg-inspector-link:hover { color: var(--rg-brand); text-decoration: underline; }
+
+.uz-app .rg-inspector-detail {
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  color: var(--rg-muted);
+}
+
+.uz-app .rg-inspector-clear,
+.uz-app .rg-inspector-foot {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--rg-muted);
+}
+
+.uz-app .rg-inspector-foot {
+  padding-top: var(--rg-s3);
+  border-top: 1px solid var(--rg-line);
+}
+
+/* A sticky panel is a screen artefact: on paper it would repeat what the
+   document already says. */
+@media print { .uz-app .rg-inspector { display: none; } }
+
+/* =========================================================== schedule tables
+
+   The medication schedule and the interaction list were stacks of cards: five
+   medications made five blocks a doctor had to read in turn to compare two
+   doses, and eight interactions made eight identically-sized cards with the
+   severity badge after the title. Both are rows now, sharing the exercise
+   table's density.
+   ========================================================================== */
+
+.uz-app .rg-medtbl td,
+.uz-app .rg-ddi td { vertical-align: top; }
+
+/* The severity IS the first column, so the shape of the list is the shape of
+   the risk. Rows are ordered by the `severity` field the backend sends. */
+.uz-app .rg-ddi td:first-child { white-space: nowrap; width: 1%; }
+
+.uz-app .rg-medtbl .plan-ex-howto { margin-top: 4px; }
+
+/* A dose and a time are read against the dose and time above them. */
+.uz-app .rg-medtbl .tabular,
+.uz-app .rg-medtbl td:nth-child(2),
+.uz-app .rg-medtbl td:nth-child(4) { font-variant-numeric: tabular-nums; }
+
+/* BELOW THAT WIDTH IT IS A SUMMARY, NOT A FOOTNOTE. As the grid's last child it
+   fell to the bottom of a 9,000px page — measured at y=1833 and below
+   everything that matters — where a list of what still needs the doctor's
+   decision is of no use. In one column it sits directly under the section bar,
+   which is where a reviewer looks first. */
+@media (max-width: 1863px) {
+  .uz-app .rg-plan-grid > .rg-outline { order: 0; }
+  .uz-app .rg-inspector { order: 1; }
+  .uz-app .rg-plan-grid > div { order: 2; }
+  .uz-app .rg-plan-grid { display: flex; flex-direction: column; align-items: stretch; }
+}
+
+/* ===================================================== the badge row overflows
+
+   MEASURED ON PRODUCTION, build a322f263, job 05d87aca (Uzbek Cyrillic), real
+   Chrome at 1280: `.plan-ex-name` reported scrollWidth 427 against clientWidth
+   248, and the single offending child was `.plan-ex-side` at 417 in 228.
+
+   The row already had `flex-wrap: wrap`, which wraps ITEMS — it cannot help
+   when ONE item is wider than the line. The item was the evidence badge
+   carrying "Evidence A · AHA/ASA 2016 (Winstein...)", a single unbreakable
+   flex item, and the PMID chips added beside it made the line longer still.
+
+   A flex item does not shrink below its content unless it is told it may:
+   `min-width: 0` is what lets the badge wrap inside a fixed table column, and
+   `max-width: 100%` keeps any single child inside the cell. This is the shared
+   root for every long label on that row, not a width for this one badge.
+   ========================================================================== */
+
+.uz-app .plan-ex-side > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* break-word, not anywhere: "anywhere" also lets the box shrink to one
+   letter's width, so a narrow cell split words that fit ("Evidenc / e A",
+   then "identi / fiers" in "No PubMed identifiers recorded"). A word breaks
+   only when it alone is wider than the cell, for every text in the column. */
+.uz-app .plan-ex-side > *:not(button) {
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+
+/* The chips are already short; they wrap as a group rather than stretching the
+   line they sit on. */
+.uz-app .plan-ex-side .rg-pmids { max-width: 100%; }
+
+/* THE GRADE BADGE IS ONE LINE OF TEXT, NOT A ROW OF BOXES. As an inline-flex
+   badge, "Evidence A" was a flex item beside its source, and under the rule
+   above that item shrank to a letter's width: "Evidenc / e A ·" at 1366 px and
+   below. Inside, it flows as text now: the grade is one unbreakable unit, the
+   source wraps between its words, and a word breaks only when it alone is
+   wider than the cell. */
+.uz-app .plan-ex-side > .plan-ex-grade { display: block; overflow-wrap: break-word; }
+.uz-app .plan-ex-grade-k { white-space: nowrap; }
+
+/* The media cell is the same root again, one column over. Measured on
+   production build 0efe5fc, job ac2f01a7 (Russian): `.td-vid` scrollWidth 167
+   against clientWidth 137, and the offending child `.plan-ex-vask` 157 in 117 —
+   a grid holding "No demonstration available" and two controls whose Button
+   base sets `whitespace-nowrap`, so neither could shrink below its label.
+
+   A grid item, like a flex item, does not shrink below its content unless told
+   it may. In this narrow column the control labels wrap; everywhere else the
+   Button keeps the nowrap it is built with. */
+.uz-app .plan-ex-vask { min-width: 0; }
+
+.uz-app .plan-ex-vask > *,
+.uz-app .plan-ex-vgap {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.uz-app .plan-ex-vask button { white-space: normal; }
+
+/* The heading rule that belonged here now lives beside the declaration it
+   corrects, in uzcure-theme.css: a second rule in a second file competing with
+   the first is how a cascade becomes unreadable. */
+
+/* ==================================================== the generation mechanism
+
+   The instrument was three geometric parts, one per logical model call, that
+   drew together as each finished. Honest, and the wrong picture: it showed the
+   doctor the ARCHITECTURE — three parts, three labels, a vocabulary that was
+   the number of provider calls the backend happens to make.
+
+   It is one mechanism now: a lifecycle ring whose resolved arc is the share of
+   MILESTONES THE SERVER REPORTED, three layer arcs that resolve in place and
+   never un-draw, one facet per reported step spaced along its own layer's arc,
+   a tick ring carrying ambient liveness, and a core holding the state and the
+   counted number of settled milestones.
+
+   NOTHING HERE MOVES ON TIME. Every transition is a state change from the
+   record. The only animation is the ambient sweep, which is rotated on the
+   compositor and says the run is being watched — never that anything advanced.
+   ========================================================================== */
+
+.uz-app .rg-inst-track {
+  fill: none;
+  stroke: var(--rg-line);
+  stroke-width: 2;
+}
+
+/* THE ONE SPECULAR PASS, AND IT TRAVELS THE RESOLVED ARC ONLY. A finish that
+   ran the whole track would be claiming the whole track. */
+.uz-app .rg-inst-life {
+  fill: none;
+  stroke: url(#rgInstLife);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  transition: d 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.uz-app .rg-inst-life-a { stop-color: var(--rg-brand); stop-opacity: 0.85; }
+.uz-app .rg-inst-life-b { stop-color: hsl(var(--uz-primary-active)); stop-opacity: 1; }
+.uz-app .rg-inst-life-c { stop-color: var(--rg-brand); stop-opacity: 0.85; }
+.uz-app .rg-inst-space[data-complete='true'] .rg-inst-life-a,
+.uz-app .rg-inst-space[data-complete='true'] .rg-inst-life-c { stop-color: hsl(var(--uz-success) / 0.85); }
+.uz-app .rg-inst-space[data-complete='true'] .rg-inst-life-b { stop-color: hsl(var(--uz-success)); }
+.uz-app .rg-inst-space[data-tone='hold'] .rg-inst-life-a,
+.uz-app .rg-inst-space[data-tone='hold'] .rg-inst-life-b,
+.uz-app .rg-inst-space[data-tone='hold'] .rg-inst-life-c { stop-color: hsl(var(--uz-caution)); }
+
+.uz-app .rg-inst-space[data-tone='neutral'] .rg-inst-life-a,
+.uz-app .rg-inst-space[data-tone='neutral'] .rg-inst-life-b,
+.uz-app .rg-inst-space[data-tone='neutral'] .rg-inst-life-c { stop-color: var(--rg-muted); }
+
+.uz-app .rg-inst-layer-track {
+  fill: none;
+  stroke: var(--rg-line);
+  stroke-width: 6;
+  stroke-linecap: round;
+  opacity: 0.6;
+}
+
+.uz-app .rg-inst-layer-fill {
+  fill: none;
+  stroke: var(--rg-p2);
+  stroke-width: 6;
+  stroke-linecap: round;
+  transition: stroke 500ms ease, opacity 500ms ease;
+}
+
+/* A layer keeps its place and resolves where it is. The three steps of the
+   sequential phase ramp say WHICH layer without a label; the status colours
+   stay reserved for what the run ended as. */
+.uz-app .rg-inst-layer[data-index='1'] .rg-inst-layer-fill { stroke: var(--rg-p1); }
+.uz-app .rg-inst-layer[data-index='2'] .rg-inst-layer-fill { stroke: var(--rg-p2); }
+.uz-app .rg-inst-layer[data-index='3'] .rg-inst-layer-fill { stroke: var(--rg-p3); }
+.uz-app .rg-inst-layer[data-state='active'] .rg-inst-layer-fill { opacity: 0.55; }
+.uz-app .rg-inst-layer[data-state='stopped'] .rg-inst-layer-fill { stroke: hsl(var(--uz-caution)); }
+.uz-app .rg-inst-layer[data-state='failed'] .rg-inst-layer-fill { stroke: hsl(var(--uz-danger)); }
+
+.uz-app .rg-inst-node {
+  fill: var(--rg-surface);
+  stroke: var(--rg-line-strong);
+  stroke-width: 1.5;
+  transition: fill 400ms ease, stroke 400ms ease;
+}
+
+/* A settled facet rides on a higher plane; the shadow is what says so on a
+   flat screen, and it is the reason the lift reads as a lift. */
+.uz-app .rg-inst-node[data-settled='true'] {
+  fill: hsl(var(--uz-success));
+  stroke: hsl(var(--uz-success));
+  filter: drop-shadow(0 2px 2px hsl(220deg 43% 11% / 0.28));
+}
+@media (prefers-reduced-motion: reduce) {
+  .uz-app .rg-inst-node[data-settled='true'] { filter: none; }
+}
+
+.uz-app .rg-inst-tick {
+  stroke: var(--rg-line);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.uz-app .rg-inst-ticks { transform-origin: 120px 120px; }
+
+.uz-app .rg-inst-count {
+  fill: var(--rg-ink);
+  font-size: 22px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+}
+
+.uz-app .rg-inst-space[data-complete='true'] .rg-inst-core {
+  fill: hsl(var(--uz-success) / 0.14);
+  stroke: hsl(var(--uz-success));
+  opacity: 1;
+  transform: none;
+}
+
+.uz-app .rg-inst-core {
+  fill: hsl(var(--uz-primary) / 0.07);
+  stroke: var(--rg-line-strong);
+  stroke-width: 1.5;
+  opacity: 1;
+  transform: none;
+  transition: fill 500ms ease, stroke 500ms ease;
+}
+
+.uz-app .rg-inst-space[data-tone='hold'] .rg-inst-core {
+  fill: hsl(var(--uz-caution) / 0.12);
+  stroke: hsl(var(--uz-caution));
+}
+
+/* A run whose worker is being picked up again is NOT reset and NOT an error:
+   the mechanism holds every resolved arc and only softens. */
+.uz-app .rg-inst-space[data-restoring='true'] .rg-inst-ticks,
+.uz-app .rg-inst-space[data-restoring='true'] .rg-inst-core { opacity: 0.55; }
+
+.uz-app .rg-inst-sweep {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--rg-inst-r, 48%);
+  height: var(--rg-inst-r, 48%);
+}
+
+/* MOTION IS A PREFERENCE, AND THE INSTRUMENT IS READABLE WITHOUT IT. Every
+   state above is carried by geometry and colour; the sweep only says the run is
+   being watched. */
+@media (prefers-reduced-motion: reduce) {
+  .uz-app .rg-inst-sweep { animation: none; opacity: 0.5; }
+  .uz-app .rg-inst-life,
+  .uz-app .rg-inst-layer-fill,
+  .uz-app .rg-inst-node,
+  .uz-app .rg-inst-core { transition: none; }
+}
+
+
+/* ── WHAT IS HAPPENING NOW ─────────────────────────────────────────────────
+   The running layer's own work, in the present tense. It is deliberately NOT a
+   checklist: production reports one step per layer and nothing inside one, so a
+   tick here would be inventing progress.
+
+   THE BAND MAY NOT MOVE THE INSTRUMENT ABOVE IT. Its height is reserved from
+   the longest agenda any layer has (five items), so the frame is identical
+   whichever layer is running and in whichever of the four languages; a line too
+   long for its row wraps inside the row. */
+.uz-app .rg-work {
+  grid-column: 1 / -1;
+  display: grid;
+  justify-items: center;
+  gap: var(--rg-s1);
+  margin: 0;
+  /* NOT `min-block-size: 0`. On a grid item that overrides `min-height: auto`
+     and lets the row collapse below its content -- and the stage sits inside
+     the height-constrained frame the screen-fit contract creates, so the row
+     WAS collapsed: measured 17px tall on the deployed build while holding five
+     lines, which then painted straight over the patient's name and the
+     headline beneath it. Every fit measurement passed while the screen was
+     unreadable, because overflow does not change page height. `overflow:
+     hidden` belongs on the LIST, not here: `overflow` other than `visible`
+     makes a grid item's automatic minimum size zero, so putting it on this
+     element re-created the very collapse it was meant to prevent -- measured
+     again on the deployed build, the band hiding 3 to 35px of itself while the
+     stage had room. The item sizes to its content; the list inside it is what
+     clips, and only if it ever has to. */
+}
+.uz-app .rg-work-list {
+  overflow: hidden;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 var(--rg-s4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.uz-app .rg-work-item {
+  display: flex;
+  align-items: baseline;
+  gap: var(--rg-s2);
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+  color: var(--rg-muted);
+  font-weight: 500;
+  white-space: nowrap;
+}
+/* Russian and Cyrillic Uzbek run long — a line that cannot fit the row wraps
+   inside its own item rather than pushing the row, and the row's height is the
+   same in all four languages because the list wraps as a whole. */
+@media (max-width: 1200px) {
+  .uz-app .rg-work-item { white-space: normal; }
+}
+/* A mark, not a tick. It states that this is work in hand; it never states
+   that the work finished, because the record does not say so. */
+.uz-app .rg-work-item::before {
+  content: '';
+  inline-size: 4px;
+  block-size: 4px;
+  border-radius: 50%;
+  background: hsl(var(--uz-primary) / 0.55);
+  flex: none;
+  transform: translateY(-2px);
+}
+/* THE BAND FITS; IT DOES NOT HIDE. `overflow: hidden` is the belt that stops it
+   ever painting over the headline, but content it has to hide is content the
+   doctor cannot read, which is the thing this whole session has been removing.
+   The labels are terse and the row is wide, so two lines hold every layer's
+   agenda in all four languages. */
+.uz-app .rg-work-list { max-inline-size: min(100%, 96ch); }
+@media (max-height: 820px) {
+  .uz-app .rg-work-list { gap: 0 var(--rg-s3); }
+  .uz-app .rg-work-item { font-size: 0.75rem; line-height: 1.125rem; }
+}
+
+
+/* THE BAND STANDS DOWN ON A SHORT SCREEN, AND IT HAS TO BE SAID HERE.
+   This rule lived in rehab-generation.css, which globals.css imports BEFORE
+   this file. A media query adds no specificity, so `.uz-app .rg-work { display:
+   grid }` in this file beat `.uz-app .rg-work { display: none }` in that one
+   and the band rendered at every height. Measured on the deployed build at
+   1093x614 and 911x512: the band was still 56px and 38px tall inside a stage
+   that was already over by 144px and 186px. */
+@media (max-height: 740px) {
+  .uz-app .rg-work { display: none; }
+}
+
+/* NOTHING IS CUT. WHERE IT CANNOT FIT, IT SCROLLS.
+   The screen-fit contract gives the stage a frame with `overflow: hidden`, so
+   content taller than the frame is silently cut rather than reachable -- which
+   is how the elapsed time and the per-phase timings disappeared at 1093x614
+   and 911x512 without any measurement noticing.
+
+   Those two are a 1366x768 panel at 125% and 150% browser zoom: an
+   accessibility accommodation, not a normal panel, and 284px of stage cannot
+   hold an instrument, a headline, three phase names and a timing row however
+   the spacing is tuned. Every normal panel -- 1366x768 and every size above it,
+   in all four languages -- fits with nothing cut and nothing scrolling. Below
+   that the stage scrolls INSIDE ITSELF, so the page is still stable, the
+   instrument stays put, and no fact the record states is unreachable.
+
+   Cutting a doctor's information to preserve a no-scroll rule is the wrong way
+   round. */
+/* AT EVERY HEIGHT, NOT JUST SHORT ONES. There is no viewport at which cutting a
+   fact off the bottom of the stage beats letting the reader scroll to it, and
+   tuning spacing until the tallest language happens to fit is a race that the
+   next translation loses. When the content fits -- which it does on every
+   normal panel from 1366x768 up, in all four languages -- `auto` shows no
+   scrollbar and behaves exactly as `hidden` did. When it does not, the doctor
+   reaches the elapsed time instead of never seeing it.
+
+   The attribute is carried because `.uz-app .rg-stage[data-screen="progress"]
+   { overflow: hidden }` is three selectors, and a two-selector rule in a later
+   file lost to it silently: not one cell scrolled until this was written. */
+.uz-app .rg-stage[data-screen="progress"],
+.uz-app .rg-stage {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  min-block-size: 0;
+}
+
+
+/* THE THREE CARDS ARE A STRIP, NOT THREE PANELS. While a run is live they carry
+   a name and a state and nothing else -- what is happening is said once, in the
+   band above -- so they are the same height by content rather than one of them
+   being tall and the other two stretched around dead space. Captured on the
+   deployed build at 1440x900: the active card held three lines of description
+   and the two beside it were empty boxes of the same height. */
+.uz-app .rg-stage[data-progression-state="live"] .rg-timeline { align-items: start; }

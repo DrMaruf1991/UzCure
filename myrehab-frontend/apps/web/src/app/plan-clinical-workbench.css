@@ -1,0 +1,108 @@
+/* Clinical composition: one full-width command context, then prescription and
+   review. Shared controls, semantic colours and clinical data keep their owners. */
+.uz-app .dashboard-state-wide.rehab-review-shell { max-width: none; width: 100%; }
+.uz-app .plan-doc.plan-ws {
+  max-width: none;
+  padding: var(--rg-s3) var(--rg-s4) var(--rg-s6);
+  --pw-rail-w: 18rem;
+}
+.uz-app .plan-ws .prw-top { margin-bottom: var(--rg-s4); gap: 8px; }
+.uz-app .plan-ws .prw-head {
+  padding: var(--rg-s3) var(--rg-s4);
+  border-radius: var(--rg-r-control);
+  gap: var(--rg-s2);
+  border-top: 2px solid var(--rg-brand);
+}
+.uz-app .plan-ws .prw-head-main { align-items: center; gap: var(--rg-s3); }
+.uz-app .plan-ws .prw-head-who { flex: 1 1 28rem; }
+.uz-app .plan-ws .prw-head-patient { color: var(--rg-ink); font-size: 15px; }
+.uz-app .plan-ws .prw-head .prw-head-dx { font-size: 20px; line-height: 1.35; margin-top: 4px; max-width: none; }
+.uz-app .plan-ws .prw-head-row { display: block; }
+.uz-app .plan-ws .prw-head-facts { gap: 6px 20px; padding-top: 8px; }
+.uz-app .plan-ws .prw-head-facts dt { font-size: 13px; }
+.uz-app .plan-ws .prw-head-facts dd { font-size: 13px; }
+.uz-app .plan-ws .prw-command-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.uz-app .plan-ws .prw-head-tools { margin-inline-start: auto; gap: 8px; }
+.uz-app .plan-ws .prw-head-tools button { min-height: 32px; }
+.uz-app .plan-ws .prw-state { font-size: 13px; border-radius: var(--rg-r-control); }
+.uz-app .plan-ws .prw-glance {
+  padding: 0 var(--rg-s4);
+  border: 0;
+  border-bottom: 1px solid var(--rg-line);
+  border-radius: 0;
+  margin-top: 0;
+  background: var(--rg-surface);
+}
+.uz-app .plan-ws .prw-glance dl { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; }
+.uz-app .plan-ws .prw-glance-row { grid-template-columns: 7.5rem minmax(0, 1fr); padding: 8px 0; gap: 12px; }
+.uz-app .plan-ws .prw-glance-v {
+  display: block;
+  overflow: visible;
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-line-clamp: unset;
+}
+.uz-app .plan-ws .prw-glance-row:last-child { border-bottom: 0; }
+.uz-app .plan-ws .prw-glance-row[data-glance="objective"] { grid-column: 1 / -1; }
+.uz-app .plan-ws .prw-strategy-details summary { padding: 8px 0; min-height: 36px; font-size: 14px; color: var(--rg-brand); cursor: pointer; }
+.uz-app .plan-ws .prw-strategy-details summary:focus-visible { outline: 2px solid var(--rg-brand); outline-offset: 2px; }
+.uz-app .plan-ws .prw-glance-go { width: 28px; height: 28px; }
+.uz-app .plan-ws .prw-phase-map { margin-top: 12px; }
+.uz-app .plan-ws .prw-phase-map ol { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.uz-app .plan-ws .prw-phase-map li { flex: 1 1 220px; min-width: 0; }
+.uz-app .plan-ws .prw-phase-map button {
+  display: flex; align-items: center; gap: 12px; width: 100%; height: 100%;
+  padding: 12px; text-align: start; font: inherit; cursor: pointer;
+  border: 1px solid var(--rg-line); border-radius: var(--rg-r-control);
+  background: var(--rg-surface); color: var(--rg-ink);
+}
+.uz-app .plan-ws .prw-phase-map button[aria-current] { background: var(--rg-brand-soft); border-color: var(--rg-brand); }
+.uz-app .plan-ws .prw-phase-map button:hover { border-color: var(--rg-brand); }
+.uz-app .plan-ws .prw-phase-map button:focus-visible { outline: 2px solid var(--rg-brand); outline-offset: 2px; }
+.uz-app .plan-ws .prw-phase-map svg { width: 16px; height: 16px; flex: none; color: var(--rg-brand); }
+.uz-app .plan-ws .prw-phase-index { font-variant-numeric: tabular-nums; font-size: 18px; font-weight: 650; color: var(--rg-brand-strong); }
+.uz-app .plan-ws .prw-phase-copy { display: grid; gap: 4px; flex: 1; min-width: 0; }
+.uz-app .plan-ws .prw-phase-copy strong { font-size: 14px; line-height: 1.4; overflow-wrap: anywhere; }
+.uz-app .plan-ws .prw-phase-copy > span { font-size: 13px; color: var(--rg-muted); }
+.uz-app .plan-doc.plan-ws .pw-grid { gap: 20px; }
+.uz-app .plan-doc.plan-ws .pw-chapters { border-radius: var(--rg-r-control); box-shadow: none; margin-bottom: 12px; }
+.uz-app .plan-doc.plan-ws .pw-chapters nav { scrollbar-width: thin; scrollbar-color: var(--rg-line-strong) transparent; }
+.uz-app .plan-doc.plan-ws .pw-chapters nav::-webkit-scrollbar { display: block; height: 5px; }
+.uz-app .plan-doc.plan-ws .pw-chapters .rg-outline-link { padding-inline: 10px; font-size: 13px; }
+.uz-app .plan-doc.plan-ws .plan-body { gap: 10px; }
+.uz-app .plan-doc.plan-ws .plan-acc { border-radius: var(--rg-r-control); box-shadow: none; }
+.uz-app .plan-doc.plan-ws .plan-acc-btn { min-height: 48px; padding: 12px 16px; gap: 10px; }
+.uz-app .plan-doc.plan-ws .plan-acc-title { font-size: 16px; line-height: 1.4; }
+.uz-app .plan-doc.plan-ws .plan-acc-ic { width: 24px; height: 24px; background: transparent; }
+.uz-app .plan-doc.plan-ws .plan-acc-body { padding: 16px; }
+.uz-app .plan-doc.plan-ws .plan-phase-body { padding: 0; background: var(--rg-surface); border: 0; }
+.uz-app .plan-doc.plan-ws .plan-phase-h { padding-block: 10px; border-bottom: 1px solid var(--rg-line); margin-bottom: 12px; }
+.uz-app .plan-doc.plan-ws .plan-phase-name { font-size: 17px; }
+.uz-app .plan-doc.plan-ws .plan-phase-goal { font-size: 15px; max-width: 80ch; }
+.uz-app .plan-doc.plan-ws .plan-twrap { border-radius: var(--rg-r-control); }
+.uz-app .plan-doc.plan-ws .plan-etbl th { font-size: 13px; text-transform: none; letter-spacing: normal; }
+.uz-app .plan-doc.plan-ws .plan-etbl td { font-size: 14px; line-height: 1.5; padding: 12px; }
+.uz-app .plan-doc.plan-ws .pw-ex-title { font-size: 15px; line-height: 1.45; }
+.uz-app .plan-doc.plan-ws .pw-card { border-radius: var(--rg-r-control); box-shadow: none; padding: 14px; }
+.uz-app .plan-doc.plan-ws .pw-card-h { text-transform: none; font-size: 15px; letter-spacing: normal; color: var(--rg-ink); }
+.uz-app .plan-doc.plan-ws .pw-card-status { border: 0; padding: 0 0 12px; border-bottom: 1px solid var(--rg-line); border-radius: 0; }
+.uz-app .plan-doc.plan-ws .pw-attention { border-top-width: 1px; }
+.uz-app .plan-doc.plan-ws .prw-attn { padding-block: 12px; }
+.uz-app .plan-doc.plan-ws .prw-attn-go { justify-self: start; }
+.uz-app .plan-doc.plan-ws .pw-rail .plan-decision-panel { box-shadow: none; border-radius: var(--rg-r-control); }
+@media (max-width: 1259px) {
+  .uz-app .plan-doc.plan-ws .pw-grid { grid-template-columns: minmax(0, 1fr) 16rem; }
+  .uz-app .plan-doc.plan-ws .pw-grid > .pw-main { grid-column: 1; grid-row: 1; order: 0; }
+  .uz-app .plan-doc.plan-ws .pw-rail { display: flex; grid-column: 2; grid-row: 1; position: sticky; top: 0; max-height: calc(100dvh - 80px); overflow-y: auto; }
+}
+/* Desktop zoom is a reflow case, not a separate mobile product. */
+@media (max-width: 1000px) {
+  .uz-app .plan-doc.plan-ws .pw-grid { grid-template-columns: minmax(0, 1fr); }
+  .uz-app .plan-doc.plan-ws .pw-rail { grid-column: 1; grid-row: 2; position: static; max-height: none; overflow: visible; }
+  .uz-app .plan-ws .prw-glance dl { grid-template-columns: minmax(0, 1fr); }
+  .uz-app .plan-ws .prw-head-who { flex-basis: 100%; }
+}
+@media print {
+  .uz-app .plan-doc.plan-ws .prw-phase-map { display: none; }
+  .uz-app .plan-doc.plan-ws .pw-grid { display: block; }
+}

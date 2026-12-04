@@ -1,0 +1,48 @@
+meta {
+  name: Register Patient Push Device
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/api/patient/notifications/device
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{patientAccessToken}}
+}
+
+body:json {
+  {
+    "token": "<Token>",
+    "platform": "fcm"
+  }
+}
+
+docs {
+  # Register Patient Push Device
+
+  `POST /api/patient/notifications/device`
+
+  Register this handset's push token.
+
+  Call on every app start, not only at login: FCM rotates tokens on its own
+  schedule and a stale one delivers nothing.
+
+  | | |
+  |---|---|
+  | App | `patient` |
+  | Role required | `patient` |
+  | Auth | Bearer `{{patientAccessToken}}` |
+  | Route group | `patient_write` |
+  | Rollout | `disabled` - reviewed and mounted, but NOT cleared for client rollout. It answers if you call it -- confirm with the backend team before shipping a screen on it. |
+
+  **Retry (server_idempotent).** Repeating the call produces the same end state, so a retry is safe -- but it is a WRITE, so retry with backoff, not in a tight loop.
+
+  ## Responses
+  - `200` Successful Response
+  - `422` Validation Error
+
+}

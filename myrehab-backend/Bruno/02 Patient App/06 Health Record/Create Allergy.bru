@@ -1,0 +1,53 @@
+meta {
+  name: Create Allergy
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/api/patient-allergies/{{patientId}}
+  body: json
+  auth: bearer
+}
+
+params:path {
+  patient_id: {{patientId}}
+}
+
+auth:bearer {
+  token: {{patientAccessToken}}
+}
+
+body:json {
+  {
+    "allergy_type": "DRUG",
+    "allergen": "<Allergen>",
+    "severity": "MODERATE"
+  }
+}
+
+docs {
+  # Create Allergy
+
+  `POST /api/patient-allergies/{patient_id}`
+
+  Record a patient allergy (verified doctor / admin only).
+
+  | | |
+  |---|---|
+  | App | `patient` |
+  | Role required | `patient` |
+  | Auth | Bearer `{{patientAccessToken}}` |
+  | Route group | `patient_write` |
+  | Rollout | `disabled` - reviewed and mounted, but NOT cleared for client rollout. It answers if you call it -- confirm with the backend team before shipping a screen on it. |
+
+  **Retry (requires_idempotency_key).** Repeating the call can create a DUPLICATE row. The server does not de-duplicate these today, so never retry automatically -- surface the failure and let the person decide.
+
+  ## Responses
+  - `201` Successful Response
+  - `422` Validation Error
+
+  ## Variables
+  - `{{patientId}}` - filled in by `GET /api/patient/home`
+
+}

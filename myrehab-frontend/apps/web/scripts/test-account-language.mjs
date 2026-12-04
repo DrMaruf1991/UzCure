@@ -1,0 +1,32 @@
+import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
+
+const data = new Map();
+const localStorage = { getItem: k => data.get(k) ?? null, setItem: (k, v) => void data.set(k, String(v)), removeItem: k => void data.delete(k) };
+const window = { localStorage, addEventListener() {}, removeEventListener() {}, dispatchEvent() {} };
+const documentElement = { lang: '' };
+const { createLoader } = createRequire(import.meta.url)('./support/tsx-harness.cjs');
+const loader = createLoader({}, { window, document: { documentElement, cookie: '' } });
+const { adoptAccountLanguage, restoreStoredLanguage, setLanguage } = loader.load('src/lib/i18n/index.ts');
+const KEY = loader.load('src/lib/storage-keys.ts').STORAGE_KEYS.language;
+
+assert.equal(typeof adoptAccountLanguage, 'function', 'adoptAccountLanguage is exported');
+assert.equal(adoptAccountLanguage('uz'), true, 'empty storage adopts the account language');
+assert.equal(documentElement.lang, 'uz');
+assert.equal(data.size, 0, 'adopting never persists');
+setLanguage('ru');
+assert.equal(data.get(KEY), 'ru', 'an explicit choice persists');
+assert.equal(adoptAccountLanguage('uz'), false, 'a reader choice wins');
+assert.equal(documentElement.lang, 'ru');
+data.clear();
+assert.equal(adoptAccountLanguage('uz-cyrl'), true);
+assert.equal(documentElement.lang, 'uz-Cyrl', 'the host spelling maps to the UI spelling');
+assert.equal(data.size, 0);
+restoreStoredLanguage('workspace');
+assert.equal(documentElement.lang, 'uz-Cyrl', 'navigating keeps the account language');
+documentElement.lang = '';
+assert.equal(adoptAccountLanguage('xx'), false);
+assert.equal(adoptAccountLanguage(undefined), false);
+assert.equal(documentElement.lang, '');
+assert.equal(data.size, 0);
+console.log('account language ok');

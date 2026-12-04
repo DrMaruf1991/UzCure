@@ -1,0 +1,244 @@
+{
+ "resolutions": [
+  {
+   "ids": [
+    "C2-2",
+    "C2-4",
+    "C2-5"
+   ],
+   "status": "ELIMINATED",
+   "root": "C2-2: application/candidate_delivery.py:165-201 may_deliver's emptied-safety branch reads plan.<section> and `withheld`, which the production delivery view (infrastructure/plan_writer.py:178-227 delivery_view, phases only) never carries, so it cannot fire at delivery; the lock that holds is approval_use_case.py:189-219 _blank_required_leaves (called at :742) refusing an empty DOCTOR_COMPLETABLE_SECTIONS section. The comment claimed a delivery lock; corrected. C2-4: pipeline/sources.py:178-190 the PMID merge kept the first asking domain only; it now joins every label. C2-5: candidate_pipeline.py repair-branch comment claimed prune_plan removes dependent prose; pipeline/plan_body.py:220 prune_plan removes only enumerated leaves and the medication-identity closure.",
+   "fix_commit": "419a678",
+   "test": "tests/unit/test_shared_evidence_keeps_every_asking_domain.py; tests/unit/test_c2_safety_and_prune_claims_match_behaviour.py",
+   "fail_before": "b8aec5e (parent of 419a678) with HEAD tests copied: 4 failed (C2-4 domain label; the two claim checks; the approval case fails there on the then-blocking media question, so its own fail-before is the mutation: approval_use_case._blank_required_leaves without the DOCTOR_COMPLETABLE_SECTIONS check -> test_c2_2_an_emptied_safety_section_is_refused_at_approval_until_the_doctor_writes_it FAILED, 1 failed / 2 passed)",
+   "pass_after": "HEAD: 1 + 3 passed",
+   "note": "The may_deliver branch stays as a check for a caller that hands over the full artifact; it is not on the delivery path and the comment says so. Approval is the enforced lock and is on the running path."
+  },
+  {
+   "ids": [
+    "RC-5"
+   ],
+   "status": "ELIMINATED",
+   "root": "infrastructure/admission.py:59-77 note_daily_budget wrote only a WARNING line at the budget; the decision's four-language alert to the clinic's administrators (ledger/decisions.md RC-5) had no sender (MessageKey.GENERATION_DAILY_BUDGET_REACHED had no caller) and log alerting keys on the operator-alert prefix, which the line did not carry. Fix: note_daily_budget raises operator_alert GENERATION_DAILY_BUDGET_REACHED and stages generation_notifications.queue_daily_budget_notice: one in-app notice per active clinic_admin of the clinic per clinic day (template generation_daily_budget_reached, en/ru/uz/uz-Cyrl; router rule tier 2, dedup 1440 min; surface system/review), in the caller's transaction behind savepoints; generation is never refused.",
+   "fix_commit": "ac7b9fd",
+   "test": "tests/features/plan_generation/api/test_a_clinics_daily_spend_is_watched_never_refused.py",
+   "fail_before": "3ba123c (parent of ac7b9fd) / 61c08ba with HEAD test copied: 2 failed (no administrator notice, no operator alert, template missing), 6 passed",
+   "pass_after": "HEAD: 8 passed",
+   "note": "Previous resolution (approval-policy e669183) named a test file that df3fe92 renamed, so it was never measured. Only this clinic's ACTIVE clinic_admin members are told (an inactive admin, a doctor and another clinic's admin are not); a second over-budget generation the same day adds no notice. Frontend: render the generation_daily_budget_reached notification type (title/body come from the server template)."
+  },
+  {
+   "ids": [
+    "ER-T1"
+   ],
+   "status": "ELIMINATED",
+   "root": "tests/features/plan_generation/jobs/test_displaced_worker_abandons_run.py:234 the completed-run case was a stale xfail, so the path 'a run is not cancelled by its own terminal write' was unasserted (test-only defect, fixed in v2 3a99059). The assertion guards worker.py:2502-2504 (the paid-work heartbeat is cancelled before the bookkeeping).",
+   "fix_commit": "",
+   "test": "tests/features/plan_generation/jobs/test_displaced_worker_abandons_run.py",
+   "fail_before": "mutation on 61c08ba: worker.py:2503 heartbeat.cancel() -> pass: test_a_run_that_completes_is_not_cancelled_by_its_own_terminal_write FAILED (1 failed, 3 passed)",
+   "pass_after": "HEAD: 4 passed",
+   "note": "fix_commit left empty on purpose: the v2 fix 3a99059 changed only the test, and its parent's own file xfails (measured e669183: 3 passed / 1 xfailed), so the parent cannot show a failure; the mutation is the fail-before."
+  },
+  {
+   "ids": [
+    "DD-7",
+    "OM-31"
+   ],
+   "status": "ELIMINATED",
+   "root": "app/models/evidence_ledger.py did not declare clinic_id, which alembic v946 added (FK, index) and left NULL for old rows (_BACKFILL_BLOCKED by the immutability trigger), requiring new rows to carry it at INSERT; SQLAlchemy omitted it, so infrastructure/ledger_writer.py:196 wrote every engine row with clinic_id NULL. Fix: the model declares clinic_id (FK clinics.id ON DELETE CASCADE, index, nullable for history); the writer sets cmd.clinic_id; tests/migrations/test_schema_drift_gate.py no longer lists it as migration-only.",
+   "fix_commit": "3ba123c",
+   "test": "tests/features/plan_generation/infrastructure/test_the_ledger_row_names_its_clinic.py",
+   "fail_before": "61c08ba (parent of 3ba123c) with HEAD test copied, on TEST_DATABASE_URL=<dedicated pgvector/pg16> TEST_SCHEMA_SOURCE=migrated (alembic upgrade head from empty): 4 failed (row has no clinic_id; inserted row holds NULL)",
+   "pass_after": "HEAD: SQLite 3 passed 1 skipped; PostgreSQL migrated schema 4 passed; drift gate test_column_drift_is_exactly_the_known_migration_only_set passed on the migrated schema",
+   "note": "Existing rows stay NULL (an UPDATE is forbidden by the immutability trigger; v946 decided this). Tenancy reads of evidence_ledger are patient-scoped (v1132), unchanged."
+  },
+  {
+   "ids": [
+    "DD-6",
+    "OM-29"
+   ],
+   "status": "ELIMINATED",
+   "root": "A NULL-clinic plan escapes both halves of the one-current-plan invariant: the partial unique index uq_rehab_plans_one_current_per_patient_clinic (v1100:53-57, NULLs distinct) and the delivery supersede (plan_writer.py:1269-1285, `clinic_id = :clinic_id`). The engine never writes one: plan_writer._write_sync (plan_writer.py:458, 516-551) resolves the patient through the job WITH the request's clinic and inserts that clinic; no default exists in the engine (the 'defaults to 1' reading is the host tenant resolver's `default` clinic slug, app/api/deps/tenant.py resolve_clinic, outside the engine).",
+   "fix_commit": "",
+   "test": "tests/features/plan_generation/api/test_one_current_plan_per_patient_and_clinic.py",
+   "fail_before": "mutation on 61c08ba, TEST_DATABASE_URL=<dedicated pgvector/pg16> TEST_SCHEMA_SOURCE=migrated (alembic upgrade head from empty): plan_writer._write_sync INSERT with clinic_id None -> 2 failed (test_a_delivered_engine_plan_names_the_jobs_clinic, test_a_second_delivery_leaves_exactly_one_current_plan)",
+   "pass_after": "HEAD on TEST_DATABASE_URL=<dedicated pgvector/pg16> TEST_SCHEMA_SOURCE=migrated (alembic upgrade head from empty): 2 passed (one current plan after two deliveries, superseding parent recorded, index valid)",
+   "note": "PostgreSQL-only test (the writer uses pg_advisory_xact_lock and the real index); it skips on SQLite, so the ledger's SQLite measurement shows it skip-only: run it with TEST_DATABASE_URL and TEST_SCHEMA_SOURCE=migrated. Residual outside the engine: NULL-clinic rows written by host writers stay outside the index; a schema CHECK (current plan => clinic_id NOT NULL) is a host/schema decision."
+  },
+  {
+   "ids": [
+    "D-3"
+   ],
+   "status": "ELIMINATED",
+   "root": "decision 'video binding stays after verify': pipeline/sources.py:352-382 _candidate_row (the Call 2 payload) carries no media field; candidate_pipeline.py:3738-3760 binds media after verification (progress order: bind_demonstrations follows verify/repair/recheck).",
+   "fix_commit": "",
+   "test": "tests/unit/test_video_binds_after_verification.py",
+   "fail_before": "mutation on 61c08ba: video_url added to _candidate_row -> test_the_row_offered_to_the_author_carries_no_media FAILED (1 failed, 1 passed)",
+   "pass_after": "HEAD: 2 passed",
+   "note": "fix_commit empty: the behaviour predates v2 (4ca0b1f added the test only), so the parent of 4ca0b1f passes (measured 39e24a4: 2 passed); the mutation is the fail-before."
+  },
+  {
+   "ids": [
+    "OM-92"
+   ],
+   "status": "ELIMINATED",
+   "root": "candidate_pipeline.py:3738 report('bind_demonstrations') precedes the post-verification checks (disclosure contract :3814-3824, delivered-coverage identity :3984-4000); a stop there failed the job and mark_failed kept that step (job_repo.py:1259), so a coverage stop was stored as a binding failure. Since NEVER-FAIL b9d509f every such stop goes through doctor_draft.deliver_stop_as_draft (candidate_pipeline.py:539): the job succeeds with step `done` and the draft's stop record names the judged layer (`verify`) and the stop kind.",
+   "fix_commit": "b9d509f",
+   "test": "tests/features/plan_generation/jobs/test_a_stop_after_binding_is_not_recorded_as_binding.py",
+   "fail_before": "3c0ed50 (parent of b9d509f) with HEAD test copied: 2 failed, each ('failed', 'bind_demonstrations', 'CANDIDATE_TECHNICAL_FAILURE:missing_required_fields') - the defect itself",
+   "pass_after": "HEAD: 2 passed (disclosure-contract stop and typed-v1 coverage-identity stop through the real worker)",
+   "note": "Self-contained real-worker harness (offline schema-driven answers), so the same file runs on the pre-fix commit."
+  },
+  {
+   "ids": [
+    "OM-88"
+   ],
+   "status": "OPEN-NEEDS-FIX — remaining step: (1) a paid milestone run measuring Call 1's recall of current acute conditions on a labelled four-language acute set (tests/integration/golden_cases/acute_judgement_milestone_2026-10.json holds 3 synthetic cases x 4 languages, too few for a recall figure; the set must be extended first); (2) an owner decision whether the verifier (Call 3) should judge acute status independently - its contract (llm_functions.py:1961 ARTIFACT_VERIFICATION_SCHEMA) has no acute verdict, so there is nothing to read back today.",
+   "root": "application/safety_review.py:126-160 classify/build_safety_review: Call 1's required current_acute_status and each finding's currency are the only inputs to the acute state; the verifier contract carries claim verdicts and possibly_missing_domains only.",
+   "fix_commit": "",
+   "test": "tests/unit/test_acute_state_follows_currency_not_certainty.py; tests/unit/test_a_doctor_attention_plan_needs_a_decision.py",
+   "fail_before": "offline parts proven: the currency invariant (mutation on 61c08ba: safety_review._current/_dismissed by certainty -> 5 failed) and the decision/escalation half (cf619ae, see the C7-3 row)",
+   "pass_after": "HEAD: 5 + 6 passed",
+   "note": "Cannot be closed offline: recall is a property of the live model's answers; no recorded answer set with labels exists to replay."
+  },
+  {
+   "ids": [
+    "C7-3",
+    "N2",
+    "E2-10",
+    "W7-3",
+    "OM-88(part)",
+    "B§3.3"
+   ],
+   "status": "ELIMINATED",
+   "root": "domain/findings.py reconcile_dispositions required decisions only when requires_verification_findings_review (set by the clinician-draft policy alone); the clinical_safety_review row was written only for a HOLD/BLOCK gate; build_safety_review counted an ABSENT finding as current; candidate_runner keyed escalation to the concerns list. Fixed in v2 cf619ae: findings.DECISION_REQUIRED_CODES need a disposition under every policy, the review-state row is written for every non-NORMAL run, dismissed findings are ignored, escalation (critical push) follows the state.",
+   "fix_commit": "cf619ae",
+   "test": "tests/unit/test_a_doctor_attention_plan_needs_a_decision.py",
+   "fail_before": "8a142e8 (parent of cf619ae) with HEAD test copied: 4 failed, 2 passed (the 2 are controls)",
+   "pass_after": "HEAD: 6 passed",
+   "note": "The prompts-verifier wave filed this row under OM-88's open note (recall); the recall half is the OM-88 row."
+  },
+  {
+   "ids": [
+    "V2-T2",
+    "V2-T3"
+   ],
+   "status": "NOT APPLICABLE — host integration test, proven: it boots gunicorn with the host's app.asgi_worker.UzCureUvicornWorker, a module v2 does not carry; it passes wherever the host module exists.",
+   "root": "tests/unit/test_health_only_worker_boot.py starts gunicorn (POSIX-only: imports fcntl, so it cannot run on Windows) with worker class app.asgi_worker.UzCureUvicornWorker; app/asgi_worker.py exists in the host (myrehab-backend 6a240767) and not in v2. Deselected in v2 by tests/v2_non_engine_tests.txt:211-212 (6885c7a); assemble.sh empties that list, so the assembled gate runs it.",
+   "fix_commit": "",
+   "test": "tests/unit/test_health_only_worker_boot.py",
+   "fail_before": "Linux (python:3.12-slim with the backend dependencies, --network none), v2-only tree 61c08ba with the deselection list emptied: both cases fail, 'class uri app.asgi_worker.UzCureUvicornWorker invalid or not found: ModuleNotFoundError: No module named app.asgi_worker'",
+   "pass_after": "Linux, assembled tree host 6a240767 + v2 61c08ba (host-integration/assemble.sh, patches as in ASSEMBLY.txt): 2 passed in 43.59 s; v2 alone: 2 deselected",
+   "note": "Re-measured 2026-10-05 in this session (the lead's earlier measurement was on a4c68f0)."
+  },
+  {
+   "ids": [
+    "HX CG C-11"
+   ],
+   "status": "ELIMINATED",
+   "root": "application/context_estimator.py:58-83 MODEL_LIMITS (per model id; unknown ids get the conservative row) and limits_for:130; infrastructure/openai_provider.py:417-458 estimates every request against ITS model and raises ContextOverflowError before dispatch. Old fix (table + ContextOverflowError) predates the v2 baseline.",
+   "fix_commit": "",
+   "test": "tests/unit/test_each_model_is_measured_against_its_own_window.py",
+   "fail_before": "mutation on 61c08ba: limits_for returns one row for every model -> 3 failed",
+   "pass_after": "HEAD: 3 passed (one ~240k-token request refused before dispatch on gpt-5.5, limit 204,000, sent whole to gpt-5.6-terra; unknown model measured at 75,000)",
+   "note": ""
+  },
+  {
+   "ids": [
+    "HX R1-08"
+   ],
+   "status": "ELIMINATED",
+   "root": "infrastructure/call_recorder.py:239-243 a reservation token is chosen before the first write and _insert_pending (:466-505) reuses the row carrying it when the COMMIT acknowledgement was lost; before v1148 the retried insert wrote a second reservation (old call_recorder.py:226). Predates the v2 baseline.",
+   "fix_commit": "",
+   "test": "tests/unit/test_a_lost_commit_ack_reuses_its_reservation.py; tests/features/plan_generation/infrastructure/test_paid_reservation_durability.py",
+   "fail_before": "mutation on 61c08ba (no token lookup, a fresh token per insert): SQLite test 2 failed; on TEST_DATABASE_URL=<dedicated pgvector/pg16> TEST_SCHEMA_SOURCE=migrated (alembic upgrade head from empty): test_paid_reservation_durability 5 failed (incl. test_commit_ack_loss_does_not_duplicate_a_paid_call_reservation x2)",
+   "pass_after": "HEAD: SQLite 2 passed; PostgreSQL migrated 5 passed",
+   "note": "The SQLite reproduction is new: the PostgreSQL file is skip-only without a dedicated database."
+  },
+  {
+   "ids": [
+    "HX D T-1",
+    "H2-1.1",
+    "H2-5.3"
+   ],
+   "status": "ELIMINATED",
+   "root": "T-1/H2-1.1: services/generation_episode.py:132-139 _next_sequence reads then writes; _lock_patient_for_episode (:114-129, pg_advisory_xact_lock per patient) taken first in open_or_join (:156) serialises it (called from job_repo.py:522). H2-5.3: uq_plan_job_patient_single_flight (models/plan_generation_job.py:66-73, v1130) keeps one queued/running generation per patient and clinic. Both predate the v2 baseline.",
+   "fix_commit": "",
+   "test": "tests/features/plan_generation/infrastructure/test_a_patients_generations_are_serialised.py",
+   "fail_before": "mutations on 61c08ba: (a) _lock_patient_for_episode returns at once -> on TEST_DATABASE_URL=<dedicated pgvector/pg16> TEST_SCHEMA_SOURCE=migrated (alembic upgrade head from empty) test_two_first_submissions_for_one_patient_are_serialised FAILED (both read sequence 1); (b) the single-flight index not unique -> SQLite test_a_second_active_generation_for_one_patient_is_refused_by_the_database FAILED",
+   "pass_after": "HEAD: SQLite 1 passed 1 skipped; PostgreSQL migrated 2 passed",
+   "note": "The race is forced with a barrier inside the read-then-write window; with the lock the second session never reaches it until the first commits."
+  },
+  {
+   "ids": [
+    "HX RL 7d61e743"
+   ],
+   "status": "ELIMINATED",
+   "root": "infrastructure/exercise_repo.py:317-340 pool_for resolves an exact name by identity, canonical name, then every owned alias and the four authored labels (by_label); the old engine read canonical_name only (fixed there by 7d61e743, before v2).",
+   "fix_commit": "",
+   "test": "tests/unit/test_registry_exact_lookup_reads_every_owned_name.py",
+   "fail_before": "mutation on 61c08ba: exercise_repo.py:340 `by_name.get(key) or by_label.get(key)` -> `by_name.get(key)`: 5 failed, 2 passed (alias and en/ru/uz-Latn/uz-Cyrl labels unmatched)",
+   "pass_after": "HEAD: 7 passed",
+   "note": "fix_commit empty: 9bf87c6 only added the test; its parent passes (measured 269fc8b: 7 passed)."
+  },
+  {
+   "ids": [
+    "HX RL 09-30 currency"
+   ],
+   "status": "ELIMINATED",
+   "root": "application/safety_review.py:69-89 _dismissed/_current read each acute finding's `currency`, and classify (:144) holds activation for any finding read as CURRENT_UNRESOLVED whatever its certainty. The old engine's fix 9f1854fb predates v2; its regression (test_g2d_currency_invariants.py) was not carried.",
+   "fix_commit": "",
+   "test": "tests/unit/test_acute_state_follows_currency_not_certainty.py",
+   "fail_before": "mutation on 61c08ba: _current and _dismissed judged by certainty (state) instead of currency -> 5 failed",
+   "pass_after": "HEAD: 5 passed (UNCERTAIN + CURRENT_UNRESOLVED chest pain / calf swelling -> ACUTE_ACTIVATION_REVIEW with Call 1's status UNCERTAIN; PRESENT + RESOLVED_OR_HISTORICAL / NEGATED -> not held)",
+   "note": "The existing test_an_acute_or_held_case_still_gets_a_plan_with_its_review_state.py accepted DOCTOR_ATTENTION for the uncertain current finding and decided its current case by Call 1's overall status, so it did not pin currency."
+  },
+  {
+   "ids": [
+    "HX CB§12/14 (sparse complex)"
+   ],
+   "status": "OPEN-NEEDS-FIX — remaining step: a paid live run of complex cases (several conditions, multiple phases expected) in the four languages, measuring phases, exercises and reassessment items the author writes under the staging policy; the recorded root is the author's output, which only a live call shows.",
+   "root": "Not a server collapse (proven offline): a four-phase, twenty-exercise authored plan with three reassessment items is delivered whole through the real pipeline; wire caps (llm_functions plan_tool_schema) are phases <= 8, exercises <= 30 per phase.",
+   "fix_commit": "",
+   "test": "tests/unit/test_a_complex_authored_plan_is_delivered_whole.py",
+   "fail_before": "not reproducible offline: the defect is in live model output",
+   "pass_after": "HEAD: 1 passed",
+   "note": ""
+  },
+  {
+   "ids": [
+    "HX CS-10 (checkpoint_readonly_lease)"
+   ],
+   "status": "ELIMINATED",
+   "root": "tests/unit/test_checkpoint_readonly_lease.py:17-23 a 0.25 s outer wait_for around a lease boundary 0.01 s away raced the boundary under load (test-only defect, fixed in v2 f01a3e8: 10 s hang guard, 0.3 s stall parameter reproduces load).",
+   "fix_commit": "",
+   "test": "tests/unit/test_checkpoint_readonly_lease.py",
+   "fail_before": "mutation on 61c08ba: _HANG_GUARD_SECONDS 10.0 -> 0.25 (the old guard) -> test_readonly_retrieval_stops_before_watchdog_then_resumes_same_snapshot[0.3] FAILED (1 failed, 4 passed)",
+   "pass_after": "HEAD: 5 passed",
+   "note": "fix_commit empty on purpose: the parent's own file passes unloaded (measured 5b99320: 4 passed), so the flake cannot show there; the mutation under the reproduced load is the fail-before."
+  },
+  {
+   "ids": [
+    "SPEC-X9"
+   ],
+   "status": "ELIMINATED",
+   "root": "app/services/cached_evidence_store.py:407-471 bulk_ingest_common_conditions (30 hardcoded pairs) was restored by ce78ed5 as HOST-ONLY code (host admin_evidence_cache.py:69, background_scheduler.py:495 import it). It cannot reach a plan: no plan_generation module names it, and generation files every cache question under infrastructure/evidence_retriever.py:364-378 _source0_identity, whose intervention key always carries the parenthesised clause, the searched terms and the result count, so no generation key can equal a seeded key.",
+   "fix_commit": "",
+   "test": "tests/unit/test_evidence_cache_seeds_no_disease_list.py",
+   "fail_before": "mutation on 61c08ba: _source0_identity keyed by the bare (condition, intervention) -> test_a_generation_question_can_never_read_a_row_the_host_seeder_wrote FAILED (a question worded as a seeded pair reads the seeded row)",
+   "pass_after": "HEAD: 2 passed",
+   "note": "The list still exists in the assembled backend's host-only path (weekly pre-ingest writes rows nothing in generation reads); removing it is a host decision under the host import contract."
+  },
+  {
+   "ids": [
+    "NEVER-FAIL-d6"
+   ],
+   "status": "ELIMINATED",
+   "root": "pipeline/admission._quarantine_identifiers flagged a residual echo of a quarantined value and the run stopped (BLOCK) into an empty privacy draft; 3331dbd redacts every copy (partial_delivery.redact_values) and continues only when no copy remains.",
+   "fix_commit": "3331dbd",
+   "test": "tests/unit/test_identifier_subfields_are_quarantined_not_fatal.py; tests/unit/test_generate_broadly_warn_precisely.py; tests/unit/test_postremediation_reliability_findings.py; tests/unit/test_candidate_three_stage_pipeline.py",
+   "fail_before": "5cb5baa (parent of 3331dbd) with HEAD tests copied: 5 failed, 77 passed (3 identifier_subfields cases, 2 postremediation identifier-echo cases)",
+   "pass_after": "HEAD: all passed (see regression run)",
+   "note": "The ledger row showed 'pre-fix not measured for this row's fix': the earlier runs measured 3c0ed50 (b9d509f's parent), not 3331dbd's."
+  }
+ ]
+}

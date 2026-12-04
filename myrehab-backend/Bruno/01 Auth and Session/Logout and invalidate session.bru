@@ -1,0 +1,35 @@
+meta {
+  name: Logout and invalidate session
+  type: http
+  seq: 20
+}
+
+post {
+  url: {{baseUrl}}/api/auth/logout
+  body: none
+  auth: inherit
+}
+
+docs {
+  # Logout and invalidate session
+
+  `POST /api/auth/logout`
+
+  Invalidates all active sessions for the current user server-side and clears the HttpOnly access token cookie.
+
+  | | |
+  |---|---|
+  | App | `shared` |
+  | Role required | `authenticated` |
+  | Auth | Bearer `{{accessToken}}` - whichever role signed in last |
+  | Route group | `shared_auth` |
+  | Rollout | `shadow` - reviewed and mounted; the client may build against it. |
+
+  **Retry (server_idempotent).** Repeating the call produces the same end state, so a retry is safe -- but it is a WRITE, so retry with backoff, not in a tight loop.
+
+  ## Responses
+  - `200` Successful Response
+  - `401` Not authenticated
+  - `422` Validation Error
+
+}

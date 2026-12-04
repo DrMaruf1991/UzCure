@@ -1,0 +1,445 @@
+{
+  "note": "Field-disposition register for Patient 360 (mandate section 12). Every field the API can produce carries one of four dispositions: rendered, progressive, not_applicable, blocked. check-patient360-field-coverage.mjs fails the build when a contract field has no entry, when a rendered claim names a reader that occurs nowhere in the Patient 360 sources, or when a blocked field names no blocker.",
+  "fields": {
+    "PatientChart.active_medication_count": {
+      "disposition": "not_applicable",
+      "reason": "One source per fact (Patient 360 directive 2026-10-18 §3; Astra P360-04 counted it three times): the Medications tab lists every medication with its status; a separate count repeated the list."
+    },
+    "PatientChart.alert_count": {
+      "disposition": "not_applicable",
+      "reason": "One source per fact (Patient 360 directive 2026-10-18 §3; Astra P360-04 counted it three times): the attention bar counts and lists the alerts array itself."
+    },
+    "PatientChart.alerts[].body": {
+      "disposition": "rendered",
+      "reader": "alert.body"
+    },
+    "PatientChart.alerts[].created_at": {
+      "disposition": "rendered",
+      "reader": "alert.created_at"
+    },
+    "PatientChart.alerts[].id": {
+      "disposition": "rendered",
+      "reader": "alert.id"
+    },
+    "PatientChart.alerts[].priority": {
+      "disposition": "rendered",
+      "reader": "alert.priority"
+    },
+    "PatientChart.alerts[].title": {
+      "disposition": "rendered",
+      "reader": "alert.title"
+    },
+    "PatientChart.mdt_owner.name": {
+      "disposition": "not_applicable",
+      "reason": "Superseded by care_team, whose mdt_lead row is read from the same mdt_teams / users rows (patient_chart_service._build_care_team) and rendered on the Care team tab."
+    },
+    "PatientChart.mdt_owner.role": {
+      "disposition": "not_applicable",
+      "reason": "Superseded by care_team, whose mdt_lead row is read from the same mdt_teams / users rows (patient_chart_service._build_care_team) and rendered on the Care team tab."
+    },
+    "PatientChart.mdt_owner.team_name": {
+      "disposition": "not_applicable",
+      "reason": "Superseded by care_team, whose mdt_lead row is read from the same mdt_teams / users rows (patient_chart_service._build_care_team) and rendered on the Care team tab."
+    },
+    "PatientChart.medications[].dose": {
+      "disposition": "rendered",
+      "reader": "med.dose"
+    },
+    "PatientChart.medications[].drug_class": {
+      "disposition": "rendered",
+      "reader": "med.drug_class"
+    },
+    "PatientChart.medications[].drug_name": {
+      "disposition": "rendered",
+      "reader": "med.drug_name"
+    },
+    "PatientChart.medications[].drug_name_state": {
+      "disposition": "rendered",
+      "reader": "med.drug_name_state"
+    },
+    "PatientChart.medications[].frequency": {
+      "disposition": "rendered",
+      "reader": "med.frequency"
+    },
+    "PatientChart.medications[].indication": {
+      "disposition": "rendered",
+      "reader": "med.indication"
+    },
+    "PatientChart.medications[].is_active": {
+      "disposition": "rendered",
+      "reader": "med.is_active"
+    },
+    "PatientChart.patient_id": {
+      "disposition": "rendered",
+      "reader": "body.patient_id"
+    },
+    "PatientChart.recent_symptoms[].fatigue_level": {
+      "disposition": "rendered",
+      "reader": "entry.fatigue_level"
+    },
+    "PatientChart.recent_symptoms[].flare_type": {
+      "disposition": "rendered",
+      "reader": "entry.flare_type"
+    },
+    "PatientChart.recent_symptoms[].has_swelling": {
+      "disposition": "rendered",
+      "reader": "entry.has_swelling"
+    },
+    "PatientChart.recent_symptoms[].log_date": {
+      "disposition": "rendered",
+      "reader": "entry.log_date"
+    },
+    "PatientChart.recent_symptoms[].notes": {
+      "disposition": "rendered",
+      "reader": "entry.notes"
+    },
+    "PatientChart.recent_symptoms[].pain_location": {
+      "disposition": "rendered",
+      "reader": "entry.pain_location"
+    },
+    "PatientChart.recent_symptoms[].pain_score": {
+      "disposition": "rendered",
+      "reader": "entry.pain_score"
+    },
+    "PatientChart.recent_task_executions[].clinician_reviewed_at": {
+      "disposition": "rendered",
+      "reader": "task.clinician_reviewed_at"
+    },
+    "PatientChart.recent_task_executions[].completed_at": {
+      "disposition": "rendered",
+      "reader": "task.completed_at"
+    },
+    "PatientChart.recent_task_executions[].completed_duration_minutes": {
+      "disposition": "rendered",
+      "reader": "task.completed_duration_minutes"
+    },
+    "PatientChart.recent_task_executions[].completed_reps": {
+      "disposition": "rendered",
+      "reader": "task.completed_reps"
+    },
+    "PatientChart.recent_task_executions[].completed_sets": {
+      "disposition": "rendered",
+      "reader": "task.completed_sets"
+    },
+    "PatientChart.recent_task_executions[].difficulty_rating": {
+      "disposition": "rendered",
+      "reader": "task.difficulty_rating"
+    },
+    "PatientChart.recent_task_executions[].exercise_name": {
+      "disposition": "rendered",
+      "reader": "task.exercise_name"
+    },
+    "PatientChart.recent_task_executions[].pain_level_after": {
+      "disposition": "rendered",
+      "reader": "task.pain_level_after"
+    },
+    "PatientChart.recent_task_executions[].pain_level_before": {
+      "disposition": "rendered",
+      "reader": "task.pain_level_before"
+    },
+    "PatientChart.recent_task_executions[].prescribed_duration_minutes": {
+      "disposition": "rendered",
+      "reader": "task.prescribed_duration_minutes"
+    },
+    "PatientChart.recent_task_executions[].prescribed_reps": {
+      "disposition": "rendered",
+      "reader": "task.prescribed_reps"
+    },
+    "PatientChart.recent_task_executions[].prescribed_sets": {
+      "disposition": "rendered",
+      "reader": "task.prescribed_sets"
+    },
+    "PatientChart.recent_task_executions[].recording_source": {
+      "disposition": "rendered",
+      "reader": "task.recording_source"
+    },
+    "PatientChart.recent_task_executions[].red_flag_triggered": {
+      "disposition": "rendered",
+      "reader": "task.red_flag_triggered"
+    },
+    "PatientChart.recent_task_executions[].scheduled_date": {
+      "disposition": "rendered",
+      "reader": "task.scheduled_date"
+    },
+    "PatientChart.recent_task_executions[].task_id": {
+      "disposition": "rendered",
+      "reader": "task.task_id"
+    },
+    "PatientSummary[].assigned_at": {
+      "disposition": "not_applicable",
+      "reason": "One source per fact (Patient 360 directive 2026-10-18 §3; Astra P360-04 counted it three times): the chart's care_team carries this doctor's doctor_patient row with the same assigned_at, shown as 'since' on the Care team tab."
+    },
+    "PatientSummary[].assignment_role": {
+      "disposition": "rendered",
+      "reader": "selected.assignment_role"
+    },
+    "PatientSummary[].diagnosis": {
+      "disposition": "rendered",
+      "reader": "patient.diagnosis"
+    },
+    "PatientSummary[].name": {
+      "disposition": "rendered",
+      "reader": "patient.name"
+    },
+    "PatientSummary[].patient_id": {
+      "disposition": "rendered",
+      "reader": "patient.patient_id"
+    },
+    "PatientSummary[].phone": {
+      "disposition": "rendered",
+      "reader": "selected.phone"
+    },
+    "PatientChart.clinical_context[].field": {
+      "disposition": "rendered",
+      "reader": "readContextEntry"
+    },
+    "PatientChart.clinical_context[].value": {
+      "disposition": "rendered",
+      "reader": "readContextEntry"
+    },
+    "PatientChart.clinical_context[].field_state": {
+      "disposition": "rendered",
+      "reader": "readContextEntry"
+    },
+    "PatientChart.clinical_context[].source": {
+      "disposition": "rendered",
+      "reader": "readContextEntry"
+    },
+    "PatientChart.clinical_context[].observed_at": {
+      "disposition": "rendered",
+      "reader": "readContextEntry"
+    },
+    "PatientChart.rehabilitation_context[].field": {
+      "disposition": "rendered",
+      "reader": "readContextEntry"
+    },
+    "PatientChart.rehabilitation_context[].value": {
+      "disposition": "rendered",
+      "reader": "readContextEntry"
+    },
+    "PatientChart.rehabilitation_context[].field_state": {
+      "disposition": "rendered",
+      "reader": "readContextEntry"
+    },
+    "PatientChart.rehabilitation_context[].source": {
+      "disposition": "rendered",
+      "reader": "readContextEntry"
+    },
+    "PatientChart.rehabilitation_context[].observed_at": {
+      "disposition": "rendered",
+      "reader": "readContextEntry"
+    },
+    "PatientChart.context{absolute_contraindications}": {
+      "disposition": "rendered",
+      "reader": "RecordSection"
+    },
+    "PatientChart.context{allergy}": {
+      "disposition": "rendered",
+      "reader": "RecordSection"
+    },
+    "PatientChart.context{barthel_index}": {
+      "disposition": "rendered",
+      "reader": "RecordSection"
+    },
+    "PatientChart.context{baseline_function}": {
+      "disposition": "rendered",
+      "reader": "RecordSection"
+    },
+    "PatientChart.context{baseline_pain}": {
+      "disposition": "rendered",
+      "reader": "RecordSection"
+    },
+    "PatientChart.context{bladder_status}": {
+      "disposition": "rendered",
+      "reader": "RecordSection"
+    },
+    "PatientChart.context{borg_dyspnea_baseline}": {
+      "disposition": "rendered",
+      "reader": "RecordSection"
+    },
+    "PatientChart.context{cardiac_specific}": {
+      "disposition": "rendered",
+      "reader": "RecordSection"
+    },
+    "PatientChart.context{caregiver_support}": {
+      "disposition": "rendered",
+      "reader": "RecordSection"
+    },
+    "PatientChart.context{clinical_goals}": {
+      "disposition": "rendered",
+      "reader": "RecordSection"
+    },
+    "PatientChart.context{comorbidities_details}": {
+      "disposition": "rendered",
+      "reader": "RecordSection"
+    },
+    "PatientChart.context{comorbidities}": {
+      "disposition": "rendered",
+      "reader": "RecordSection"
+    },
+    "PatientChart.context{diagnosis_date}": {
+      "disposition": "rendered",
+      "reader": "RecordSection"
+    },
+    "PatientChart.context{diagnosis_details}": {
+      "disposition": "rendered",
+      "reader": "RecordSection"
+    },
+    "PatientChart.context{diagnosis_icd10}": {
+      "disposition": "rendered",
+      "reader": "RecordSection"
+    },
+    "PatientChart.context{diagnosis}": {
+      "disposition": "rendered",
+      "reader": "RecordSection"
+    },
+    "PatientChart.context{expected_duration_months}": {
+      "disposition": "rendered",
+      "reader": "RecordSection"
+    },
+    "PatientChart.context{expected_duration_weeks}": {
+      "disposition": "rendered",
+      "reader": "RecordSection"
+    },
+    "PatientChart.context{functional_level}": {
+      "disposition": "rendered",
+      "reader": "RecordSection"
+    },
+    "PatientChart.context{investigation}": {
+      "disposition": "rendered",
+      "reader": "RecordSection"
+    },
+    "PatientChart.context{medications}": {
+      "disposition": "rendered",
+      "reader": "RecordSection"
+    },
+    "PatientChart.context{mobility_status}": {
+      "disposition": "rendered",
+      "reader": "RecordSection"
+    },
+    "PatientChart.context{modified_ashworth_scale}": {
+      "disposition": "rendered",
+      "reader": "RecordSection"
+    },
+    "PatientChart.context{modified_rankin_scale}": {
+      "disposition": "rendered",
+      "reader": "RecordSection"
+    },
+    "PatientChart.context{patient_goals}": {
+      "disposition": "rendered",
+      "reader": "RecordSection"
+    },
+    "PatientChart.context{primary_diagnosis}": {
+      "disposition": "rendered",
+      "reader": "RecordSection"
+    },
+    "PatientChart.context{red_flags_notes}": {
+      "disposition": "rendered",
+      "reader": "RecordSection"
+    },
+    "PatientChart.context{red_flags}": {
+      "disposition": "rendered",
+      "reader": "RecordSection"
+    },
+    "PatientChart.context{relative_contraindications}": {
+      "disposition": "rendered",
+      "reader": "RecordSection"
+    },
+    "PatientChart.context{safety_thresholds}": {
+      "disposition": "rendered",
+      "reader": "RecordSection"
+    },
+    "PatientChart.context{secondary_diagnoses}": {
+      "disposition": "rendered",
+      "reader": "RecordSection"
+    },
+    "PatientChart.context{sitting_balance_seconds}": {
+      "disposition": "rendered",
+      "reader": "RecordSection"
+    },
+    "PatientChart.context{standing_balance_seconds}": {
+      "disposition": "rendered",
+      "reader": "RecordSection"
+    },
+    "PatientChart.context{stroke_specific}": {
+      "disposition": "rendered",
+      "reader": "RecordSection"
+    },
+    "PatientChart.context{transfer_level}": {
+      "disposition": "rendered",
+      "reader": "RecordSection"
+    },
+    "PatientChart.context{walking_aid}": {
+      "disposition": "rendered",
+      "reader": "RecordSection"
+    },
+    "PatientChart.context{vital_ranges}": {
+      "disposition": "rendered",
+      "reader": "NormalRanges"
+    },
+    "PatientChart.context{walking_distance_meters}": {
+      "disposition": "rendered",
+      "reader": "RecordSection"
+    },
+    "PatientChart.last_symptom.log_date": {
+      "disposition": "blocked",
+      "blocker": "Stage 3 longitudinal timeline. `last_symptom` duplicates recent_symptoms[0]; it belongs on the timeline band, which is not built. Rendering it twice in the symptoms table would double-count the newest entry."
+    },
+    "PatientChart.last_symptom.fatigue_level": {
+      "disposition": "blocked",
+      "blocker": "Stage 3 longitudinal timeline; see PatientChart.last_symptom.log_date."
+    },
+    "PatientChart.last_symptom.flare_type": {
+      "disposition": "blocked",
+      "blocker": "Stage 3 longitudinal timeline; see PatientChart.last_symptom.log_date."
+    },
+    "PatientChart.last_symptom.has_swelling": {
+      "disposition": "blocked",
+      "blocker": "Stage 3 longitudinal timeline; see PatientChart.last_symptom.log_date."
+    },
+    "PatientChart.last_symptom.notes": {
+      "disposition": "blocked",
+      "blocker": "Stage 3 longitudinal timeline; see PatientChart.last_symptom.log_date."
+    },
+    "PatientChart.last_symptom.pain_location": {
+      "disposition": "blocked",
+      "blocker": "Stage 3 longitudinal timeline; see PatientChart.last_symptom.log_date."
+    },
+    "PatientChart.last_symptom.pain_score": {
+      "disposition": "blocked",
+      "blocker": "Stage 3 longitudinal timeline; see PatientChart.last_symptom.log_date."
+    },
+    "PatientChart.alerts[].notification_type": {
+      "disposition": "blocked",
+      "blocker": "No localized corpus for the notification_type code space, which is open on the wire (plain string, not an enum). Rendering a raw code to a doctor is worse than omitting it; ask the backend for an enum, then render."
+    },
+    "PatientChart.recent_task_executions[].assistance_level": {
+      "disposition": "blocked",
+      "blocker": "Open string on the wire with no declared vocabulary, so no correct four-language label exists. Needs the same enum treatment ChartContextEntry.field received."
+    },
+    "PatientChart.recent_task_executions[].clinician_review_disposition": {
+      "disposition": "blocked",
+      "blocker": "Open string on the wire with no declared vocabulary; same as assistance_level."
+    },
+    "PatientChart.recent_task_executions[].status": {
+      "disposition": "blocked",
+      "blocker": "Stage 3. The execution table shows only completed and flagged rows, so status is constant across every rendered row and would read as decoration. It becomes meaningful when the table gains the scheduled and missed rows."
+    },
+    "PatientChart.recent_task_executions[].plan_id": {
+      "disposition": "not_applicable",
+      "reason": "An internal join key. The plan a session belongs to is reachable from the Plans section by version; repeating a bare integer in the execution row is identifier noise, not clinical information."
+    },
+    "PatientChart.recent_task_executions[].plan_exercise_id": {
+      "disposition": "not_applicable",
+      "reason": "Internal join key; the exercise is already identified by name in the same row."
+    },
+    "PatientSummary[].patient_user_id": {
+      "disposition": "not_applicable",
+      "reason": "The patient's login account id, an authentication identifier with no clinical meaning on a chart."
+    },
+    "PatientSummary[].primary_language": {
+      "disposition": "not_applicable",
+      "reason": "Drives message and plan delivery, not the doctor's chart. It belongs to the messaging surface, where it changes what the patient receives."
+    }
+  }
+}

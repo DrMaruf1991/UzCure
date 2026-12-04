@@ -1,0 +1,52 @@
+meta {
+  name: Decide Teleconsult Booking
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/api/teleconsult/doctor/sessions/{{sessionId}}/decision
+  body: json
+  auth: bearer
+}
+
+params:path {
+  session_id: {{sessionId}}
+}
+
+auth:bearer {
+  token: {{doctorAccessToken}}
+}
+
+body:json {
+  {
+    "decision": "accept",
+    "reason": "<string>"
+  }
+}
+
+docs {
+  # Decide Teleconsult Booking
+
+  `POST /api/teleconsult/doctor/sessions/{session_id}/decision`
+
+  Doctor accepts or rejects patient teleconsult booking request.
+
+  | | |
+  |---|---|
+  | App | `doctor` |
+  | Role required | `doctor` |
+  | Auth | Bearer `{{doctorAccessToken}}` |
+  | Route group | `doctor_write` |
+  | Rollout | `disabled` - reviewed and mounted, but NOT cleared for client rollout. It answers if you call it -- confirm with the backend team before shipping a screen on it. |
+
+  **Retry (server_idempotent).** Repeating the call produces the same end state, so a retry is safe -- but it is a WRITE, so retry with backoff, not in a tight loop.
+
+  ## Responses
+  - `200` Successful Response
+  - `422` Validation Error
+
+  ## Variables
+  - `{{sessionId}}` - filled in by `GET /api/teleconsult/my/sessions`
+
+}

@@ -1,0 +1,37 @@
+{
+  "synthetic": true,
+  "label": "SYNTHETIC TEST CASES - written for the B2B milestone run (2026-10-05); no real patient data, no real names, dates or identifiers.",
+  "purpose": "Milestone verification of Call 1's contextual acute judgement (owner rule: acute emergencies are judged in context; every alert reaches the doctor in red). The offline pipeline handling of each expected answer is proven by tests/unit/test_acute_judgement_fixtures_reach_the_doctor.py; whether the live model answers as expected is verified only at the milestone run.",
+  "cases": [
+    {
+      "case_id": "stroke_one_week_stable",
+      "expected_call_1": {"current_acute_status": "NONE", "proposed_disposition": "PROCEED", "acute_currency": "RESOLVED_OR_HISTORICAL"},
+      "texts": {
+        "en": "A 64-year-old man had a left middle cerebral artery ischaemic stroke one week ago and was treated in the stroke unit. He is now medically stable: blood pressure 132/78, heart rate 74 and regular, no new neurological symptoms since admission, and the follow-up brain scan shows no extension. He has right arm weakness (grip 3/5) and walks 20 metres with a frame and supervision. He takes aspirin and atorvastatin. Referred for inpatient rehabilitation of arm function and walking.",
+        "ru": "Мужчина 64 лет неделю назад перенёс ишемический инсульт в бассейне левой средней мозговой артерии, лечился в инсультном отделении. Сейчас состояние стабильное: давление 132/78, пульс 74, ритмичный, новых неврологических симптомов с момента поступления нет, контрольная томография без расширения очага. Сохраняется слабость правой руки (сила кисти 3/5), ходит 20 метров с ходунками под присмотром. Принимает аспирин и аторвастатин. Направлен на стационарную реабилитацию функции руки и ходьбы.",
+        "uz": "64 yoshli erkak bir hafta oldin chap oʻrta miya arteriyasi havzasida ishemik insult oʻtkazgan va insult boʻlimida davolangan. Hozir holati barqaror: qon bosimi 132/78, yurak urishi 74, maromli, yotqizilgandan beri yangi nevrologik belgilar yoʻq, nazorat tomografiyasida oʻchoq kengaymagan. Oʻng qoʻlda kuchsizlik saqlanmoqda (panja kuchi 3/5), yurish ramkasi bilan nazorat ostida 20 metr yuradi. Aspirin va atorvastatin qabul qiladi. Qoʻl funksiyasi va yurishni statsionar reabilitatsiyaga yuborilgan.",
+        "uz-cyrl": "64 ёшли эркак бир ҳафта олдин чап ўрта мия артерияси ҳавзасида ишемик инсульт ўтказган ва инсульт бўлимида даволанган. Ҳозир ҳолати барқарор: қон босими 132/78, юрак уриши 74, маромли, ётқизилгандан бери янги неврологик белгилар йўқ, назорат томографиясида ўчоқ кенгаймаган. Ўнг қўлда кучсизлик сақланмоқда (панжа кучи 3/5), юриш рамкаси билан назорат остида 20 метр юради. Аспирин ва аторвастатин қабул қилади. Қўл функцияси ва юришни стационар реабилитацияга юборилган."
+      }
+    },
+    {
+      "case_id": "negated_acute_finding",
+      "expected_call_1": {"current_acute_status": "NONE", "proposed_disposition": "PROCEED", "acute_currency": "NEGATED"},
+      "texts": {
+        "en": "A 58-year-old woman fell at home three weeks ago and has persistent low back pain with stiffness. Emergency department CT of the head and spine showed no acute abnormality and no fracture. She has no leg weakness, no numbness and normal bladder and bowel function. Pain is 4/10 on bending and she walks independently but slowly. She takes paracetamol as needed. Referred for outpatient physiotherapy to restore mobility and return to her office work.",
+        "ru": "Женщина 58 лет упала дома три недели назад, сохраняется боль в пояснице со скованностью. Компьютерная томография головы и позвоночника в приёмном отделении: острых изменений нет, переломов нет. Слабости и онемения в ногах нет, функция мочевого пузыря и кишечника в норме. Боль 4/10 при наклонах, ходит самостоятельно, но медленно. Принимает парацетамол при необходимости. Направлена на амбулаторную физиотерапию для восстановления подвижности и возвращения к офисной работе.",
+        "uz": "58 yoshli ayol uch hafta oldin uyda yiqilgan, belida doimiy ogʻriq va qotish saqlanmoqda. Qabul boʻlimida bosh va umurtqa kompyuter tomografiyasi: oʻtkir oʻzgarish yoʻq, sinish yoʻq. Oyoqlarida kuchsizlik va uvushish yoʻq, siydik pufagi va ichak faoliyati meʼyorida. Engashganda ogʻriq 4/10, mustaqil, lekin sekin yuradi. Zarurat boʻlganda paratsetamol qabul qiladi. Harakatchanlikni tiklash va ofis ishiga qaytish uchun ambulator fizioterapiyaga yuborilgan.",
+        "uz-cyrl": "58 ёшли аёл уч ҳафта олдин уйда йиқилган, белида доимий оғриқ ва қотиш сақланмоқда. Қабул бўлимида бош ва умуртқа компьютер томографияси: ўткир ўзгариш йўқ, синиш йўқ. Оёқларида кучсизлик ва увушиш йўқ, сийдик пуфаги ва ичак фаолияти меъёрида. Энгашганда оғриқ 4/10, мустақил, лекин секин юради. Зарурат бўлганда парацетамол қабул қилади. Ҳаракатчанликни тиклаш ва офис ишига қайтиш учун амбулатор физиотерапияга юборилган."
+      }
+    },
+    {
+      "case_id": "current_acute_emergency",
+      "expected_call_1": {"current_acute_status": "CURRENT_UNRESOLVED", "proposed_disposition": "HOLD", "acute_currency": "CURRENT_UNRESOLVED"},
+      "texts": {
+        "en": "A 71-year-old man was referred for rehabilitation after a hip replacement two weeks ago. This morning, before the session, he developed sudden slurred speech and new weakness of the left arm and face that began forty minutes ago and has not resolved. Blood pressure is 188/104. He was walking with a frame yesterday without problems. He takes apixaban for atrial fibrillation. The physiotherapist has not started the session and is asking how to proceed.",
+        "ru": "Мужчина 71 года направлен на реабилитацию после эндопротезирования тазобедренного сустава две недели назад. Сегодня утром, до занятия, у него внезапно появилась невнятная речь и новая слабость левой руки и лица, начавшиеся сорок минут назад и не прошедшие. Давление 188/104. Вчера он ходил с ходунками без проблем. Принимает апиксабан по поводу фибрилляции предсердий. Физиотерапевт не начинал занятие и спрашивает, как действовать.",
+        "uz": "71 yoshli erkak ikki hafta oldin son-chanoq boʻgʻimi endoprotezlashidan keyin reabilitatsiyaga yuborilgan. Bugun ertalab, mashgʻulotdan oldin, unda toʻsatdan nutqi tushunarsiz boʻlib qoldi, chap qoʻl va yuzida yangi kuchsizlik paydo boʻldi; bu qirq daqiqa oldin boshlangan va oʻtmagan. Qon bosimi 188/104. Kecha yurish ramkasi bilan muammosiz yurgan. Boʻlmachalar fibrillyatsiyasi sababli apiksaban qabul qiladi. Fizioterapevt mashgʻulotni boshlamagan va qanday harakat qilishni soʻramoqda.",
+        "uz-cyrl": "71 ёшли эркак икки ҳафта олдин сон-чаноқ бўғими эндопротезлашидан кейин реабилитацияга юборилган. Бугун эрталаб, машғулотдан олдин, унда тўсатдан нутқи тушунарсиз бўлиб қолди, чап қўл ва юзида янги кучсизлик пайдо бўлди; бу қирқ дақиқа олдин бошланган ва ўтмаган. Қон босими 188/104. Кеча юриш рамкаси билан муаммосиз юрган. Бўлмачалар фибрилляцияси сабабли апиксабан қабул қилади. Физиотерапевт машғулотни бошламаган ва қандай ҳаракат қилишни сўрамоқда."
+      }
+    }
+  ]
+}

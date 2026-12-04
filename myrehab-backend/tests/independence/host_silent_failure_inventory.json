@@ -1,0 +1,464 @@
+{
+ "_comment": "Silent-failure ratchet only. The clinical-rule part of this file (an allow-list of 32 classified clinical-rule hits in host runtime files, built 2026-10-08) is gone: S9 (2026-10-11) removed every hit, and test_no_host_runtime_clinical_rule.py now fails on ANY hit with no exemption (product principle P2/P6).",
+ "swallow_entries": [
+  {
+   "file": "app/api/endpoints/admin.py",
+   "symbol": "_build_provider_summary",
+   "count": 1,
+   "lines": [
+    805
+   ],
+   "path": "non-alerting (no notify/alert/push/sms/email/escalat call in the try body)",
+   "disposition": "reported for owner review; not on a notification path"
+  },
+  {
+   "file": "app/api/endpoints/admin.py",
+   "symbol": "_get_doctors_by_verification",
+   "count": 1,
+   "lines": [
+    469
+   ],
+   "path": "non-alerting (no notify/alert/push/sms/email/escalat call in the try body)",
+   "disposition": "reported for owner review; not on a notification path"
+  },
+  {
+   "file": "app/api/endpoints/admin.py",
+   "symbol": "get_provider_balances",
+   "count": 1,
+   "lines": [
+    1214
+   ],
+   "path": "non-alerting (no notify/alert/push/sms/email/escalat call in the try body)",
+   "disposition": "reported for owner review; not on a notification path"
+  },
+  {
+   "file": "app/api/endpoints/admin_vector_search.py",
+   "symbol": "get_vector_search_stats",
+   "count": 1,
+   "lines": [
+    135
+   ],
+   "path": "non-alerting (no notify/alert/push/sms/email/escalat call in the try body)",
+   "disposition": "reported for owner review; not on a notification path"
+  },
+  {
+   "file": "app/api/endpoints/auth.py",
+   "symbol": "list_sessions",
+   "count": 1,
+   "lines": [
+    1606
+   ],
+   "path": "non-alerting (no notify/alert/push/sms/email/escalat call in the try body)",
+   "disposition": "reported for owner review; not on a notification path"
+  },
+  {
+   "file": "app/api/endpoints/auth.py",
+   "symbol": "login",
+   "count": 1,
+   "lines": [
+    711
+   ],
+   "path": "non-alerting (no notify/alert/push/sms/email/escalat call in the try body)",
+   "disposition": "reported for owner review; not on a notification path"
+  },
+  {
+   "file": "app/api/endpoints/auth.py",
+   "symbol": "revoke_other_sessions",
+   "count": 1,
+   "lines": [
+    1855
+   ],
+   "path": "non-alerting (no notify/alert/push/sms/email/escalat call in the try body)",
+   "disposition": "reported for owner review; not on a notification path"
+  },
+  {
+   "file": "app/api/endpoints/auth.py",
+   "symbol": "workspace_access",
+   "count": 1,
+   "lines": [
+    831
+   ],
+   "path": "non-alerting (no notify/alert/push/sms/email/escalat call in the try body)",
+   "disposition": "reported for owner review; not on a notification path"
+  },
+  {
+   "file": "app/api/endpoints/cross_clinic.py",
+   "symbol": "_audit",
+   "count": 1,
+   "lines": [
+    133
+   ],
+   "path": "non-alerting (no notify/alert/push/sms/email/escalat call in the try body)",
+   "disposition": "reported for owner review; not on a notification path"
+  },
+  {
+   "file": "app/api/endpoints/document_upload.py",
+   "symbol": "_enforce_upload_safety",
+   "count": 1,
+   "lines": [
+    166
+   ],
+   "path": "non-alerting (no notify/alert/push/sms/email/escalat call in the try body)",
+   "disposition": "reported for owner review; not on a notification path"
+  },
+  {
+   "file": "app/api/endpoints/document_upload.py",
+   "symbol": "upload_multiple_documents",
+   "count": 1,
+   "lines": [
+    541
+   ],
+   "path": "non-alerting (no notify/alert/push/sms/email/escalat call in the try body)",
+   "disposition": "reported for owner review; not on a notification path"
+  },
+  {
+   "file": "app/api/endpoints/evidence_audit.py",
+   "symbol": "get_plan_evidence",
+   "count": 1,
+   "lines": [
+    121
+   ],
+   "path": "non-alerting (no notify/alert/push/sms/email/escalat call in the try body)",
+   "disposition": "reported for owner review; not on a notification path"
+  },
+  {
+   "file": "app/api/endpoints/health.py",
+   "symbol": "_check_llm_providers",
+   "count": 1,
+   "lines": [
+    189
+   ],
+   "path": "non-alerting (no notify/alert/push/sms/email/escalat call in the try body)",
+   "disposition": "reported for owner review; not on a notification path"
+  },
+  {
+   "file": "app/api/endpoints/health.py",
+   "symbol": "_check_redis",
+   "count": 2,
+   "lines": [
+    124,
+    126
+   ],
+   "path": "non-alerting (no notify/alert/push/sms/email/escalat call in the try body)",
+   "disposition": "reported for owner review; not on a notification path"
+  },
+  {
+   "file": "app/api/endpoints/health.py",
+   "symbol": "_generation_observations",
+   "count": 2,
+   "lines": [
+    422,
+    439
+   ],
+   "path": "non-alerting (no notify/alert/push/sms/email/escalat call in the try body)",
+   "disposition": "reported for owner review; not on a notification path"
+  },
+  {
+   "file": "app/api/endpoints/health.py",
+   "symbol": "health_db",
+   "count": 1,
+   "lines": [
+    346
+   ],
+   "path": "non-alerting (no notify/alert/push/sms/email/escalat call in the try body)",
+   "disposition": "reported for owner review; not on a notification path"
+  },
+  {
+   "file": "app/api/endpoints/health.py",
+   "symbol": "health_llm",
+   "count": 1,
+   "lines": [
+    407
+   ],
+   "path": "non-alerting (no notify/alert/push/sms/email/escalat call in the try body)",
+   "disposition": "reported for owner review; not on a notification path"
+  },
+  {
+   "file": "app/api/endpoints/health.py",
+   "symbol": "health_ready",
+   "count": 4,
+   "lines": [
+    269,
+    285,
+    299,
+    311
+   ],
+   "path": "non-alerting (no notify/alert/push/sms/email/escalat call in the try body)",
+   "disposition": "reported for owner review; not on a notification path"
+  },
+  {
+   "file": "app/api/endpoints/health.py",
+   "symbol": "health_redis",
+   "count": 1,
+   "lines": [
+    380
+   ],
+   "path": "non-alerting (no notify/alert/push/sms/email/escalat call in the try body)",
+   "disposition": "reported for owner review; not on a notification path"
+  },
+  {
+   "file": "app/api/endpoints/mdt.py",
+   "symbol": "MdtChatConnectionManager.broadcast",
+   "count": 1,
+   "lines": [
+    464
+   ],
+   "path": "non-alerting (no notify/alert/push/sms/email/escalat call in the try body)",
+   "disposition": "reported for owner review; not on a notification path"
+  },
+  {
+   "file": "app/api/endpoints/mdt.py",
+   "symbol": "MdtChatConnectionManager.connect",
+   "count": 1,
+   "lines": [
+    406
+   ],
+   "path": "non-alerting (no notify/alert/push/sms/email/escalat call in the try body)",
+   "disposition": "reported for owner review; not on a notification path"
+  },
+  {
+   "file": "app/api/endpoints/mdt_coordination.py",
+   "symbol": "_mdt_reminder_readiness",
+   "count": 2,
+   "lines": [
+    729,
+    755
+   ],
+   "path": "non-alerting (no notify/alert/push/sms/email/escalat call in the try body)",
+   "disposition": "reported for owner review; not on a notification path"
+  },
+  {
+   "file": "app/api/endpoints/messages.py",
+   "symbol": "ConnectionManager.broadcast_to_conversation",
+   "count": 1,
+   "lines": [
+    249
+   ],
+   "path": "non-alerting (no notify/alert/push/sms/email/escalat call in the try body)",
+   "disposition": "reported for owner review; not on a notification path"
+  },
+  {
+   "file": "app/api/endpoints/messages.py",
+   "symbol": "ConnectionManager.close_all",
+   "count": 1,
+   "lines": [
+    291
+   ],
+   "path": "non-alerting (no notify/alert/push/sms/email/escalat call in the try body)",
+   "disposition": "reported for owner review; not on a notification path"
+  },
+  {
+   "file": "app/api/endpoints/messages.py",
+   "symbol": "ConnectionManager.send_to_socket",
+   "count": 1,
+   "lines": [
+    271
+   ],
+   "path": "non-alerting (no notify/alert/push/sms/email/escalat call in the try body)",
+   "disposition": "reported for owner review; not on a notification path"
+  },
+  {
+   "file": "app/api/endpoints/messages.py",
+   "symbol": "_get_user_from_token",
+   "count": 1,
+   "lines": [
+    1066
+   ],
+   "path": "non-alerting (no notify/alert/push/sms/email/escalat call in the try body)",
+   "disposition": "reported for owner review; not on a notification path"
+  },
+  {
+   "file": "app/api/endpoints/monitoring.py",
+   "symbol": "get_provider_status",
+   "count": 1,
+   "lines": [
+    69
+   ],
+   "path": "non-alerting (no notify/alert/push/sms/email/escalat call in the try body)",
+   "disposition": "reported for owner review; not on a notification path"
+  },
+  {
+   "file": "app/api/endpoints/nurse_visits.py",
+   "symbol": "create_visit",
+   "count": 1,
+   "lines": [
+    344
+   ],
+   "path": "non-alerting (no notify/alert/push/sms/email/escalat call in the try body)",
+   "disposition": "reported for owner review; not on a notification path"
+  },
+  {
+   "file": "app/api/endpoints/patient_education.py",
+   "symbol": "_array_ops_supported",
+   "count": 1,
+   "lines": [
+    241
+   ],
+   "path": "non-alerting (no notify/alert/push/sms/email/escalat call in the try body)",
+   "disposition": "reported for owner review; not on a notification path"
+  },
+  {
+   "file": "app/api/endpoints/patient_education.py",
+   "symbol": "_fetch_education_entries",
+   "count": 1,
+   "lines": [
+    345
+   ],
+   "path": "non-alerting (no notify/alert/push/sms/email/escalat call in the try body)",
+   "disposition": "reported for owner review; not on a notification path"
+  },
+  {
+   "file": "app/api/endpoints/patient_education.py",
+   "symbol": "_normalize_array_field",
+   "count": 1,
+   "lines": [
+    264
+   ],
+   "path": "non-alerting (no notify/alert/push/sms/email/escalat call in the try body)",
+   "disposition": "reported for owner review; not on a notification path"
+  },
+  {
+   "file": "app/api/endpoints/patient_education.py",
+   "symbol": "get_education_content",
+   "count": 2,
+   "lines": [
+    411,
+    508
+   ],
+   "path": "non-alerting (no notify/alert/push/sms/email/escalat call in the try body)",
+   "disposition": "reported for owner review; not on a notification path"
+  },
+  {
+   "file": "app/api/endpoints/patient_emergency.py",
+   "symbol": "patient_emergency_alert",
+   "count": 1,
+   "lines": [
+    79
+   ],
+   "path": "non-alerting (no notify/alert/push/sms/email/escalat call in the try body)",
+   "disposition": "reported for owner review; not on a notification path"
+  },
+  {
+   "file": "app/api/endpoints/patient_exercises.py",
+   "symbol": "_is_our_storage_host",
+   "count": 1,
+   "lines": [
+    151
+   ],
+   "path": "non-alerting (no notify/alert/push/sms/email/escalat call in the try body)",
+   "disposition": "reported for owner review; not on a notification path"
+  },
+  {
+   "file": "app/api/endpoints/patient_my_disease.py",
+   "symbol": "_profile",
+   "count": 1,
+   "lines": [
+    261
+   ],
+   "path": "non-alerting (no notify/alert/push/sms/email/escalat call in the try body)",
+   "disposition": "reported for owner review; not on a notification path"
+  },
+  {
+   "file": "app/api/endpoints/patient_my_disease.py",
+   "symbol": "get_my_disease",
+   "count": 1,
+   "lines": [
+    366
+   ],
+   "path": "non-alerting (no notify/alert/push/sms/email/escalat call in the try body)",
+   "disposition": "reported for owner review; not on a notification path"
+  },
+  {
+   "file": "app/api/endpoints/patient_symptoms.py",
+   "symbol": "log_symptom",
+   "count": 1,
+   "lines": [
+    430
+   ],
+   "path": "non-alerting (no notify/alert/push/sms/email/escalat call in the try body)",
+   "disposition": "reported for owner review; not on a notification path"
+  },
+  {
+   "file": "app/api/endpoints/plan_approval.py",
+   "symbol": "_apply_fortress_gating",
+   "count": 1,
+   "lines": [
+    335
+   ],
+   "path": "non-alerting (no notify/alert/push/sms/email/escalat call in the try body)",
+   "disposition": "reported for owner review; not on a notification path"
+  },
+  {
+   "file": "app/api/endpoints/plan_approval.py",
+   "symbol": "_execute_plan_approval",
+   "count": 1,
+   "lines": [
+    503
+   ],
+   "path": "non-alerting (no notify/alert/push/sms/email/escalat call in the try body)",
+   "disposition": "reported for owner review; not on a notification path"
+  },
+  {
+   "file": "app/api/endpoints/plans.py",
+   "symbol": "_get_patient_plan_detail",
+   "count": 2,
+   "lines": [
+    387,
+    395
+   ],
+   "path": "non-alerting (no notify/alert/push/sms/email/escalat call in the try body)",
+   "disposition": "reported for owner review; not on a notification path"
+  },
+  {
+   "file": "app/api/endpoints/support.py",
+   "symbol": "SupportConnectionManager.send_message",
+   "count": 1,
+   "lines": [
+    58
+   ],
+   "path": "non-alerting (no notify/alert/push/sms/email/escalat call in the try body)",
+   "disposition": "reported for owner review; not on a notification path"
+  },
+  {
+   "file": "app/api/endpoints/support.py",
+   "symbol": "support_websocket",
+   "count": 1,
+   "lines": [
+    238
+   ],
+   "path": "non-alerting (no notify/alert/push/sms/email/escalat call in the try body)",
+   "disposition": "reported for owner review; not on a notification path"
+  },
+  {
+   "file": "app/api/endpoints/sync_delete.py",
+   "symbol": "sync_delete",
+   "count": 1,
+   "lines": [
+    112
+   ],
+   "path": "non-alerting (no notify/alert/push/sms/email/escalat call in the try body)",
+   "disposition": "reported for owner review; not on a notification path"
+  },
+  {
+   "file": "app/api/endpoints/teleconsult.py",
+   "symbol": "book_teleconsult_session",
+   "count": 1,
+   "lines": [
+    508
+   ],
+   "path": "non-alerting (no notify/alert/push/sms/email/escalat call in the try body)",
+   "disposition": "reported for owner review; not on a notification path"
+  },
+  {
+   "file": "app/api/endpoints/teleconsult.py",
+   "symbol": "cancel_teleconsult_session_patient",
+   "count": 1,
+   "lines": [
+    1087
+   ],
+   "path": "non-alerting (no notify/alert/push/sms/email/escalat call in the try body)",
+   "disposition": "reported for owner review; not on a notification path"
+  }
+ ],
+ "_swallow_comment": "Broad exception handlers in host app/api/endpoints that neither raise nor log at ERROR. None may sit on a notification/alerting path; this list may only shrink. Measured 2026-10-08: 58 handlers in 48 symbols."
+}

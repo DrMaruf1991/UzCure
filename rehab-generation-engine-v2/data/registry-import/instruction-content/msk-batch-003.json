@@ -1,0 +1,582 @@
+{
+  "schema_version": 1,
+  "source_file": "app/services/registries/msk_registry.py",
+  "records": [
+    {
+      "exercise_id": "SPINE_FLEXION_SEATED_001",
+      "canonical_name": "Seated Lumbar Flexion",
+      "source_file": "app/services/registries/msk_registry.py",
+      "source_line": 8447,
+      "clinical_representation": {
+        "source_precautions": [
+          "Good for stenosis (opens foramen)",
+          "Avoid if disc symptomatic"
+        ],
+        "source_contraindications": [
+          "acute_disc_herniation"
+        ],
+        "source_default_dosage": {
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": 10,
+          "frequency": "2x daily"
+        },
+        "canonical_instruction_en": "Sit on a stable chair with your feet apart and firmly on the floor. Slowly bend forward, sliding your hands down your shins toward your ankles, then return to sitting upright. Use only the comfortable range selected for you. Do not perform this exercise with an acute disc herniation or when bending aggravates disc-related symptoms."
+      },
+      "instructions": {
+        "en": "Sit on a stable chair with your feet apart and firmly on the floor. Slowly bend forward, sliding your hands down your shins toward your ankles, then return to sitting upright. Use only the comfortable range selected for you. Do not perform this exercise with an acute disc herniation or when bending aggravates disc-related symptoms.",
+        "ru": "Сядьте на устойчивый стул, расставив стопы и поставив их на пол. Медленно наклонитесь вперёд, скользя руками по голеням к лодыжкам, затем выпрямитесь. Двигайтесь только в подобранном для вас комфортном диапазоне. Не выполняйте упражнение при острой грыже диска или если наклон усиливает симптомы, связанные с диском.",
+        "uz-Latn": "Mustahkam stulga o'tiring, oyoq panjalarini bir-biridan ajratib polga qo'ying. Sekin oldinga egilib, qo'llarni boldir bo'ylab to'piqlar tomon sirg'antiring, so'ng tik o'tirish holatiga qayting. Faqat siz uchun tanlangan qulay harakat chegarasida bajaring. Disk churrasining o'tkir davrida yoki egilish disk bilan bog'liq alomatlarni kuchaytirsa, mashqni bajarmang.",
+        "uz-Cyrl": "Мустаҳкам стулга ўтиринг, оёқ панжаларини бир-биридан ажратиб полга қўйинг. Секин олдинга эгилиб, қўлларни болдир бўйлаб тўпиқлар томон сирғантиринг, сўнг тик ўтириш ҳолатига қайтинг. Фақат сиз учун танланган қулай ҳаракат чегарасида бажаринг. Диск чуррасининг ўткир даврида ёки эгилиш диск билан боғлиқ аломатларни кучайтирса, машқни бажарманг."
+      },
+      "evidence": [
+        {
+          "url": "https://elht.nhs.uk/download_file/view/17992/4546",
+          "supports": "Technique; original registry restrictions retained."
+        }
+      ]
+    },
+    {
+      "exercise_id": "SPINE_PRESS_UP_001",
+      "canonical_name": "Prone Press-Ups (McKenzie Extension)",
+      "source_file": "app/services/registries/msk_registry.py",
+      "source_line": 8425,
+      "clinical_representation": {
+        "source_precautions": [
+          "Directional preference exercise",
+          "Stop if peripheralizes pain"
+        ],
+        "source_contraindications": [
+          "spinal_stenosis",
+          "spondylolisthesis"
+        ],
+        "source_default_dosage": {
+          "sets": 1,
+          "reps": 10,
+          "hold_seconds": 5,
+          "frequency": "every 2 hours"
+        },
+        "canonical_instruction_en": "Use this exercise only when back extension has been selected for your symptoms. Lie on your stomach with your hands beneath your shoulders. Press through your hands to raise your chest and gently extend your back, keeping your pelvis down; then lower slowly. Do not force the movement. Stop if pain spreads farther down the leg. Do not perform with spinal stenosis or spondylolisthesis."
+      },
+      "instructions": {
+        "en": "Use this exercise only when back extension has been selected for your symptoms. Lie on your stomach with your hands beneath your shoulders. Press through your hands to raise your chest and gently extend your back, keeping your pelvis down; then lower slowly. Do not force the movement. Stop if pain spreads farther down the leg. Do not perform with spinal stenosis or spondylolisthesis.",
+        "ru": "Выполняйте упражнение только если разгибание спины подобрано с учётом ваших симптомов. Лягте на живот, положив ладони под плечами. Надавите ладонями на опору, поднимите грудь и мягко разогните спину, оставляя таз на опоре; затем медленно опуститесь. Не форсируйте движение. Остановитесь, если боль распространяется дальше вниз по ноге. Не выполняйте при стенозе позвоночного канала или спондилолистезе.",
+        "uz-Latn": "Mashqni faqat belni yozish sizning alomatlaringizga mos deb tanlanganda bajaring. Qorin bilan yoting, kaftlarni yelkalar ostiga qo'ying. Kaftlarga tayanib ko'krakni ko'taring va tosni tayanchdan uzmasdan belni ohista yozing; so'ng sekin pastga tushing. Harakatni zo'rlamang. Og'riq oyoq bo'ylab pastroqqa tarqalsa, to'xtang. Umurtqa kanali stenozi yoki spondilolistezda bajarmang.",
+        "uz-Cyrl": "Машқни фақат белни ёзиш сизнинг аломатларингизга мос деб танланганда бажаринг. Қорин билан ётинг, кафтларни елкалар остига қўйинг. Кафтларга таяниб кўкракни кўтаринг ва тосни таянчдан узмасдан белни оҳиста ёзинг; сўнг секин пастга тушинг. Ҳаракатни зўрламанг. Оғриқ оёқ бўйлаб пастроққа тарқалса, тўхтанг. Умуртқа канали стенози ёки спондилолистезда бажарманг."
+      },
+      "evidence": [
+        {
+          "url": "https://elht.nhs.uk/download_file/view/17992/4546",
+          "supports": "Technique; original registry restrictions retained."
+        },
+        {
+          "url": "https://www.carepointpractice.nhs.uk/wp-content/uploads/sites/1284/2023/10/Back-Low-Back-Pain.pdf",
+          "supports": "Keep hips and pelvis supported during prone press-up."
+        }
+      ]
+    },
+    {
+      "exercise_id": "ANKLE_ROM_DF_001",
+      "canonical_name": "Ankle Dorsiflexion ROM",
+      "source_file": "app/services/registries/msk_registry.py",
+      "source_line": 8215,
+      "clinical_representation": {
+        "source_precautions": [
+          "Achilles repair: avoid DF beyond neutral for 6-12 weeks"
+        ],
+        "source_contraindications": [
+          "achilles_repair_early"
+        ],
+        "source_default_dosage": {
+          "sets": 3,
+          "reps": 15,
+          "hold_seconds": 5,
+          "frequency": "3x daily"
+        },
+        "canonical_instruction_en": "Sit with your leg supported in front of you. Keeping the leg still, gently draw the foot and toes up toward your shin, then relax back. Stay within your permitted ankle range without forcing a stretch. Do not use this exercise in the early phase after Achilles tendon repair. After repair, do not bend the ankle beyond neutral during the restricted 6-12 weeks; follow your surgeon's exact limit and clearance rather than the calendar alone."
+      },
+      "instructions": {
+        "en": "Sit with your leg supported in front of you. Keeping the leg still, gently draw the foot and toes up toward your shin, then relax back. Stay within your permitted ankle range without forcing a stretch. Do not use this exercise in the early phase after Achilles tendon repair. After repair, do not bend the ankle beyond neutral during the restricted 6-12 weeks; follow your surgeon's exact limit and clearance rather than the calendar alone.",
+        "ru": "Сядьте, положив ногу на опору перед собой. Удерживая ногу неподвижно, мягко подтяните стопу и пальцы к голени, затем расслабьте. Соблюдайте разрешённый объём движений голеностопа, не растягивая через силу. Не выполняйте это упражнение в раннем периоде после восстановления ахиллова сухожилия. После операции не сгибайте стопу к себе дальше нейтрального положения в период ограничений 6-12 недель; ориентируйтесь на точные ограничения и разрешение хирурга, а не только на срок.",
+        "uz-Latn": "O'tirib, oyoqni oldingizdagi tayanchga qo'ying. Oyoqni qimirlatmasdan panja va barmoqlarni ohista boldir tomon torting, so'ng bo'shashtiring. To'piqni ruxsat etilgan harakat chegarasida harakatlantiring, kuch bilan cho'zmang. Axill payi tiklangandan keyingi erta davrda bu mashqni bajarmang. Operatsiyadan keyingi cheklovli 6-12 hafta davomida panjani neytral holatdan ortiq o'zingizga bukmang; faqat vaqtga emas, jarroh belgilagan aniq chegara va ruxsatga amal qiling.",
+        "uz-Cyrl": "Ўтириб, оёқни олдингиздаги таянчга қўйинг. Оёқни қимирлатмасдан панжа ва бармоқларни оҳиста болдир томон тортинг, сўнг бўшаштиринг. Тўпиқни рухсат этилган ҳаракат чегарасида ҳаракатлантиринг, куч билан чўзманг. Ахилл пайи тиклангандан кейинги эрта даврда бу машқни бажарманг. Операциядан кейинги чекловли 6-12 ҳафта давомида панжани нейтрал ҳолатдан ортиқ ўзингизга букманг; фақат вақтга эмас, жарроҳ белгилаган аниқ чегара ва рухсатга амал қилинг."
+      },
+      "evidence": [
+        {
+          "url": "https://leedscommunityhealthcare.nhs.uk/our-services-a-z/podiatry/foot-pain/",
+          "supports": "Technique; original registry restrictions retained."
+        }
+      ]
+    },
+    {
+      "exercise_id": "OA_TAI_CHI_001",
+      "canonical_name": "Tai Chi",
+      "source_file": "app/services/registries/msk_registry.py",
+      "source_line": 8081,
+      "clinical_representation": {
+        "source_precautions": [
+          "Conditionally recommended",
+          "Good for balance and pain"
+        ],
+        "source_contraindications": [],
+        "source_default_dosage": {
+          "sets": 1,
+          "reps": "60 minutes",
+          "hold_seconds": 0,
+          "frequency": "2-3x per week"
+        },
+        "canonical_instruction_en": "Practise the arthritis-adapted Tai Chi sequence taught by your instructor. Move slowly and smoothly between the demonstrated positions, transferring weight with control and breathing naturally. Keep movements within a comfortable range and use the seated or supported version if that has been selected for your balance. Learn each movement before linking the sequence; do not force painful joints into deeper positions."
+      },
+      "instructions": {
+        "en": "Practise the arthritis-adapted Tai Chi sequence taught by your instructor. Move slowly and smoothly between the demonstrated positions, transferring weight with control and breathing naturally. Keep movements within a comfortable range and use the seated or supported version if that has been selected for your balance. Learn each movement before linking the sequence; do not force painful joints into deeper positions.",
+        "ru": "Выполняйте адаптированную для артрита последовательность тай-чи, которой вас обучил инструктор. Медленно и плавно переходите между показанными положениями, контролируя перенос веса и дыша свободно. Соблюдайте комфортный объём движений; используйте вариант сидя или с опорой, если он подобран с учётом вашего равновесия. Освойте каждое движение перед объединением в последовательность; не углубляйте положения через боль в суставах.",
+        "uz-Latn": "Instruktor o'rgatgan, artritga moslashtirilgan tay-chi harakatlar ketma-ketligini bajaring. Ko'rsatilgan holatlar orasida sekin va ravon o'ting, vazn ko'chishini nazorat qiling va erkin nafas oling. Qulay harakat chegarasida qoling; muvozanatingizga moslab tanlangan bo'lsa, o'tirgan yoki tayanchli variantdan foydalaning. Harakatlarni birlashtirishdan oldin har birini o'rganing; bo'g'im og'rig'iga qaramay chuqurroq holatga o'tmang.",
+        "uz-Cyrl": "Инструктор ўргатган, артритга мослаштирилган тай-чи ҳаракатлар кетма-кетлигини бажаринг. Кўрсатилган ҳолатлар орасида секин ва равон ўтинг, вазн кўчишини назорат қилинг ва эркин нафас олинг. Қулай ҳаракат чегарасида қолинг; мувозанатингизга мослаб танланган бўлса, ўтирган ёки таянчли вариантдан фойдаланинг. Ҳаракатларни бирлаштиришдан олдин ҳар бирини ўрганинг; бўғим оғриғига қарамай чуқурроқ ҳолатга ўтманг."
+      },
+      "evidence": [
+        {
+          "url": "https://www.southwestyorkshire.nhs.uk/wp-content/uploads/2018/03/Tai-Chi-information-for-patients-leaflet-2013.pdf",
+          "supports": "Technique; original registry restrictions retained."
+        },
+        {
+          "url": "https://www.arthritis.org.au/arthritis/arthritis-insights/moving-for-healthy-joints/exercise-of-the-month-tai-chi/",
+          "supports": "Instructor-selected slow controlled movement and adaptation."
+        },
+        {
+          "url": "https://www.arthritis.org/health-wellness/healthy-living/physical-activity/other-activities/14-ways-to-work-out-with-arthritis",
+          "supports": "Seated Tai Chi adaptation for severe arthritis or balance problems."
+        }
+      ]
+    },
+    {
+      "exercise_id": "RA_LOW_IMPACT_AEROBIC_001",
+      "canonical_name": "Low-Impact Aerobic Exercise for RA",
+      "source_file": "app/services/registries/msk_registry.py",
+      "source_line": 8166,
+      "clinical_representation": {
+        "source_precautions": [
+          "Strongly recommended",
+          "Reduce intensity during flares"
+        ],
+        "source_contraindications": [
+          "active_flare"
+        ],
+        "source_default_dosage": {
+          "sets": 1,
+          "reps": "150 min per week moderate",
+          "hold_seconds": 0,
+          "frequency": "3-5x per week"
+        },
+        "canonical_instruction_en": "Use the low-impact activity selected for you, such as walking, stationary cycling or swimming. Begin gently, maintain a steady comfortable rhythm, and reduce effort before finishing. Follow your prescribed duration and intensity. Do not perform this programme during an active rheumatoid arthritis flare; ask your treating team to adjust the activity and intensity before resuming."
+      },
+      "instructions": {
+        "en": "Use the low-impact activity selected for you, such as walking, stationary cycling or swimming. Begin gently, maintain a steady comfortable rhythm, and reduce effort before finishing. Follow your prescribed duration and intensity. Do not perform this programme during an active rheumatoid arthritis flare; ask your treating team to adjust the activity and intensity before resuming.",
+        "ru": "Выберите назначенную вам активность с низкой ударной нагрузкой, например ходьбу, велотренажёр или плавание. Начните спокойно, поддерживайте ровный комфортный ритм и снизьте усилие перед завершением. Соблюдайте назначенные длительность и интенсивность. Не выполняйте эту программу во время активного обострения ревматоидного артрита; перед возобновлением согласуйте с лечащей командой изменение активности и интенсивности.",
+        "uz-Latn": "Siz uchun tanlangan kam zarbli faoliyatni, masalan, yurish, velotrenajyor yoki suzishni bajaring. Yengil boshlang, bir maromdagi qulay sur'atni saqlang va tugatishdan oldin yuklamani kamaytiring. Belgilangan davomiylik va jadallikka amal qiling. Revmatoid artrit faol zo'raygan davrda bu dasturni bajarmang; qayta boshlashdan oldin davolovchi mutaxassislar bilan faoliyat turi va jadalligini moslashtiring.",
+        "uz-Cyrl": "Сиз учун танланган кам зарбли фаолиятни, масалан, юриш, велотренажёр ёки сузишни бажаринг. Енгил бошланг, бир маромдаги қулай суръатни сақланг ва тугатишдан олдин юкламани камайтиринг. Белгиланган давомийлик ва жадалликка амал қилинг. Ревматоид артрит фаол зўрайган даврда бу дастурни бажарманг; қайта бошлашдан олдин даволовчи мутахассислар билан фаолият тури ва жадаллигини мослаштиринг."
+      },
+      "evidence": [
+        {
+          "url": "https://www.nhs.uk/conditions/arthritis/",
+          "supports": "Technique; original registry restrictions retained."
+        }
+      ],
+      "source_resolution": "Source active_flare contraindication governs: do not run this programme during active flare; clinician adjusts activity before resumption. No contradictory instruction to continue the same programme during flare."
+    },
+    {
+      "exercise_id": "SPINE_DEAD_BUG_001",
+      "canonical_name": "Dead Bug Exercise",
+      "source_file": "app/services/registries/msk_registry.py",
+      "source_line": 8389,
+      "clinical_representation": {
+        "source_precautions": [
+          "Keep spine neutral",
+          "Progress difficulty gradually"
+        ],
+        "source_contraindications": [
+          "lumbar_fusion_early"
+        ],
+        "source_default_dosage": {
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": 5,
+          "frequency": "1x daily"
+        },
+        "canonical_instruction_en": "Lie on your back with arms pointing upward and hips and knees bent, legs raised. Gently engage your abdominal muscles. Slowly lower one arm overhead and the opposite leg away from you, keeping your spine in its neutral position. Return and alternate sides. Shorten the movement if your back starts to arch; progress gradually. Do not perform in the early phase after lumbar fusion."
+      },
+      "instructions": {
+        "en": "Lie on your back with arms pointing upward and hips and knees bent, legs raised. Gently engage your abdominal muscles. Slowly lower one arm overhead and the opposite leg away from you, keeping your spine in its neutral position. Return and alternate sides. Shorten the movement if your back starts to arch; progress gradually. Do not perform in the early phase after lumbar fusion.",
+        "ru": "Лягте на спину, направьте руки вверх, поднимите ноги, согнув их в тазобедренных и коленных суставах. Мягко напрягите мышцы живота. Медленно опускайте одну руку за голову, а противоположную ногу отводите от себя, сохраняя нейтральное положение позвоночника. Вернитесь и смените сторону. Уменьшите амплитуду, если поясница начинает прогибаться; усложняйте постепенно. Не выполняйте в раннем периоде после поясничного спондилодеза.",
+        "uz-Latn": "Chalqancha yoting, qo'llarni yuqoriga yo'naltiring, son va tizzalarni bukib oyoqlarni ko'taring. Qorin mushaklarini yengil taranglashtiring. Bir qo'lni bosh ortiga va qarama-qarshi oyoqni o'zingizdan uzoqlashtirib sekin tushiring, umurtqani neytral holatda saqlang. Qayting va tomonlarni almashtiring. Bel kerila boshlasa, harakatni qisqartiring; murakkablikni asta oshiring. Bel umurtqalari biriktirilgan operatsiyadan keyingi erta davrda bajarmang.",
+        "uz-Cyrl": "Чалқанча ётинг, қўлларни юқорига йўналтиринг, сон ва тиззаларни букиб оёқларни кўтаринг. Қорин мушакларини енгил таранглаштиринг. Бир қўлни бош ортига ва қарама-қарши оёқни ўзингиздан узоқлаштириб секин туширинг, умуртқани нейтрал ҳолатда сақланг. Қайтинг ва томонларни алмаштиринг. Бел керила бошласа, ҳаракатни қисқартиринг; мураккабликни аста оширинг. Бел умуртқалари бириктирилган операциядан кейинги эрта даврда бажарманг."
+      },
+      "evidence": [
+        {
+          "url": "https://www.royalberkshire.nhs.uk/media/ljrncq23/strength-and-conditioning-exercise-class_jul25.pdf",
+          "supports": "Technique; original registry restrictions retained."
+        }
+      ]
+    },
+    {
+      "exercise_id": "SPINE_CAT_CAMEL_001",
+      "canonical_name": "Cat-Camel (Cat-Cow)",
+      "source_file": "app/services/registries/msk_registry.py",
+      "source_line": 8469,
+      "clinical_representation": {
+        "source_precautions": [
+          "Gentle mobility exercise",
+          "Pain-free motion only"
+        ],
+        "source_contraindications": [],
+        "source_default_dosage": {
+          "sets": 2,
+          "reps": 10,
+          "hold_seconds": 5,
+          "frequency": "2x daily"
+        },
+        "canonical_instruction_en": "Start on hands and knees. Gently round your back upward, allowing your head to lower. Then slowly reverse the curve, lowering your back and lifting your head slightly. Move smoothly between these positions only within a pain-free range; do not force either direction."
+      },
+      "instructions": {
+        "en": "Start on hands and knees. Gently round your back upward, allowing your head to lower. Then slowly reverse the curve, lowering your back and lifting your head slightly. Move smoothly between these positions only within a pain-free range; do not force either direction.",
+        "ru": "Встаньте на четвереньки. Мягко округлите спину вверх, позволяя голове опуститься. Затем медленно измените изгиб, опуская спину и слегка поднимая голову. Плавно переходите между положениями только в безболезненном диапазоне; не форсируйте движение ни в одну сторону.",
+        "uz-Latn": "Qo'l va tizzalarga tayaning. Boshni tushirib, orqani ohista yuqoriga yumaloqlang. So'ng orqani pastga tushirib va boshni biroz ko'tarib, egilishni sekin teskari yo'nalishga o'zgartiring. Holatlar orasida faqat og'riqsiz chegarada ravon harakatlaning; hech bir yo'nalishda zo'rlamang.",
+        "uz-Cyrl": "Қўл ва тиззаларга таянинг. Бошни тушириб, орқани оҳиста юқорига юмалоқланг. Сўнг орқани пастга тушириб ва бошни бироз кўтариб, эгилишни секин тескари йўналишга ўзгартиринг. Ҳолатлар орасида фақат оғриқсиз чегарада равон ҳаракатланинг; ҳеч бир йўналишда зўрламанг."
+      },
+      "evidence": [
+        {
+          "url": "https://msk-bexley.nhs.uk/conditions/back-pain/acute-low-back-pain",
+          "supports": "Technique; original registry restrictions retained."
+        }
+      ]
+    },
+    {
+      "exercise_id": "WRIST_ROM_001",
+      "canonical_name": "Wrist AROM - Flexion and Extension",
+      "source_file": "app/services/registries/msk_registry.py",
+      "source_line": 8539,
+      "clinical_representation": {
+        "source_precautions": [
+          "DRF: begin early mobilization when stable"
+        ],
+        "source_contraindications": [],
+        "source_default_dosage": {
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": 3,
+          "frequency": "3x daily"
+        },
+        "canonical_instruction_en": "Rest your forearm on a table or chair arm with your hand free over the edge. Actively bend the wrist down and then lift it back up, keeping the forearm supported. Move within the permitted comfortable range without pushing with the other hand. After a distal radius fracture, begin only when the fracture is stable and your treating team permits wrist movement."
+      },
+      "instructions": {
+        "en": "Rest your forearm on a table or chair arm with your hand free over the edge. Actively bend the wrist down and then lift it back up, keeping the forearm supported. Move within the permitted comfortable range without pushing with the other hand. After a distal radius fracture, begin only when the fracture is stable and your treating team permits wrist movement.",
+        "ru": "Положите предплечье на стол или подлокотник, оставив кисть свободно за краем. Самостоятельно согните кисть вниз, затем поднимите её вверх, не отрывая предплечье от опоры. Двигайтесь в разрешённом комфортном диапазоне, не надавливая другой рукой. После перелома дистального отдела лучевой кости начинайте только после стабилизации перелома и разрешения лечащей команды на движения запястья.",
+        "uz-Latn": "Bilakni stol yoki stulning tirsak tayanchiga qo'ying, kaft chetdan erkin osilib tursin. Bilakni tayanchdan uzmasdan panjani faol pastga buking, so'ng yuqoriga ko'taring. Ikkinchi qo'l bilan bosmasdan, ruxsat etilgan qulay chegarada harakatlaning. Bilak suyagining kaftga yaqin qismi singandan keyin faqat sinish barqarorlashib, davolovchi mutaxassislar bilak bo'g'imini harakatlantirishga ruxsat berganda boshlang.",
+        "uz-Cyrl": "Билакни стол ёки стулнинг тирсак таянчига қўйинг, кафт четдан эркин осилиб турсин. Билакни таянчдан узмасдан панжани фаол пастга букинг, сўнг юқорига кўтаринг. Иккинчи қўл билан босмасдан, рухсат этилган қулай чегарада ҳаракатланинг. Билак суягининг кафтга яқин қисми сингандан кейин фақат синиш барқарорлашиб, даволовчи мутахассислар билак бўғимини ҳаракатлантиришга рухсат берганда бошланг."
+      },
+      "evidence": [
+        {
+          "url": "https://www.royalberkshire.nhs.uk/media/jmmfvr5z/wrist-active-range-of-movement-exercises_jan24.pdf",
+          "supports": "Technique; original registry restrictions retained."
+        }
+      ]
+    },
+    {
+      "exercise_id": "GRIP_STRENGTHENING_001",
+      "canonical_name": "Grip Strengthening",
+      "source_file": "app/services/registries/msk_registry.py",
+      "source_line": 8609,
+      "clinical_representation": {
+        "source_precautions": [
+          "Start with soft ball",
+          "Progress resistance"
+        ],
+        "source_contraindications": [
+          "acute_tendon_repair"
+        ],
+        "source_default_dosage": {
+          "sets": 3,
+          "reps": 15,
+          "hold_seconds": 5,
+          "frequency": "2x daily"
+        },
+        "canonical_instruction_en": "Hold a soft ball or the prescribed therapy putty in your hand. Curl your fingers around it and squeeze without pain, then fully release the pressure. Begin with soft resistance and increase only as directed when comfortable. Do not perform after an acute tendon repair until the treating team clears gripping resistance."
+      },
+      "instructions": {
+        "en": "Hold a soft ball or the prescribed therapy putty in your hand. Curl your fingers around it and squeeze without pain, then fully release the pressure. Begin with soft resistance and increase only as directed when comfortable. Do not perform after an acute tendon repair until the treating team clears gripping resistance.",
+        "ru": "Возьмите в руку мягкий мяч или назначенный терапевтический пластилин. Обхватите его пальцами и сожмите без боли, затем полностью ослабьте давление. Начните с мягкого сопротивления и увеличивайте его только по указанию специалиста при хорошей переносимости. После недавнего восстановления сухожилия не выполняйте до разрешения лечащей команды на сжатие с сопротивлением.",
+        "uz-Latn": "Qo'lingizga yumshoq to'p yoki belgilangan davolovchi plastilinni oling. Barmoqlar bilan qamrab, og'riqsiz siqing, so'ng bosimni to'liq bo'shating. Yumshoq qarshilikdan boshlang va qulay bo'lganda faqat mutaxassis ko'rsatmasi bilan oshiring. Pay yaqinda tiklangan bo'lsa, davolovchi mutaxassislar qarshilik bilan siqishga ruxsat bermaguncha bajarmang.",
+        "uz-Cyrl": "Қўлингизга юмшоқ тўп ёки белгиланган даволовчи пластилинни олинг. Бармоқлар билан қамраб, оғриқсиз сиқинг, сўнг босимни тўлиқ бўшатинг. Юмшоқ қаршиликдан бошланг ва қулай бўлганда фақат мутахассис кўрсатмаси билан оширинг. Пай яқинда тикланган бўлса, даволовчи мутахассислар қаршилик билан сиқишга рухсат бермагунча бажарманг."
+      },
+      "evidence": [
+        {
+          "url": "https://www.uhsussex.nhs.uk/resources/elbow-and-wrist-exercises/",
+          "supports": "Technique; original registry restrictions retained."
+        }
+      ]
+    },
+    {
+      "exercise_id": "SPINE_BIRD_DOG_001",
+      "canonical_name": "Bird Dog (Quadruped)",
+      "source_file": "app/services/registries/msk_registry.py",
+      "source_line": 8407,
+      "clinical_representation": {
+        "source_precautions": [
+          "Keep spine neutral",
+          "Do not hyperextend"
+        ],
+        "source_contraindications": [],
+        "source_default_dosage": {
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": 5,
+          "frequency": "1x daily"
+        },
+        "canonical_instruction_en": "Start on hands and knees, hands below shoulders and knees below hips. Gently tighten your abdomen. Reach one arm forward and the opposite leg backward, lifting only as far as you can keep your back neutral and pelvis still. Return with control and change sides. Do not arch your lower back or lift the leg too high. After lumbar fusion, follow your surgical movement restrictions."
+      },
+      "instructions": {
+        "en": "Start on hands and knees, hands below shoulders and knees below hips. Gently tighten your abdomen. Reach one arm forward and the opposite leg backward, lifting only as far as you can keep your back neutral and pelvis still. Return with control and change sides. Do not arch your lower back or lift the leg too high. After lumbar fusion, follow your surgical movement restrictions.",
+        "ru": "Встаньте на четвереньки: ладони под плечами, колени под тазобедренными суставами. Мягко напрягите живот. Вытяните одну руку вперёд, а противоположную ногу назад, поднимая их лишь настолько, насколько можете сохранять нейтральное положение спины и неподвижный таз. Плавно вернитесь и смените сторону. Не прогибайте поясницу и не поднимайте ногу слишком высоко. После поясничного спондилодеза соблюдайте послеоперационные ограничения движений.",
+        "uz-Latn": "Qo'l va tizzalarga tayaning: kaftlar yelkalar, tizzalar son bo'g'imlari ostida bo'lsin. Qorinni yengil taranglashtiring. Bir qo'lni oldinga, qarama-qarshi oyoqni orqaga uzating; belni neytral, tosni qimirlamas holatda saqlay oladigan balandlikkacha ko'taring. Nazorat bilan qayting va tomonlarni almashtiring. Belni kerib yubormang yoki oyoqni juda baland ko'tarmang. Bel umurtqalari biriktirilgan operatsiyadan keyin jarrohlik harakat cheklovlariga amal qiling.",
+        "uz-Cyrl": "Қўл ва тиззаларга таянинг: кафтлар елкалар, тиззалар сон бўғимлари остида бўлсин. Қоринни енгил таранглаштиринг. Бир қўлни олдинга, қарама-қарши оёқни орқага узатинг; белни нейтрал, тосни қимирламас ҳолатда сақлай оладиган баландликкача кўтаринг. Назорат билан қайтинг ва томонларни алмаштиринг. Белни кериб юборманг ёки оёқни жуда баланд кўтарманг. Бел умуртқалари бириктирилган операциядан кейин жарроҳлик ҳаракат чекловларига амал қилинг."
+      },
+      "evidence": [
+        {
+          "url": "https://www.nasm.org/resource-center/exercise-library/bird-dog",
+          "supports": "Procedure mechanics; dose and clinical eligibility remain individual."
+        }
+      ]
+    },
+    {
+      "exercise_id": "OA_BALANCE_TRAINING_001",
+      "canonical_name": "Balance Training for OA",
+      "source_file": "app/services/registries/msk_registry.py",
+      "source_line": 8139,
+      "clinical_representation": {
+        "source_precautions": [
+          "Conditionally recommended by ACR/AF"
+        ],
+        "source_contraindications": [],
+        "source_default_dosage": {
+          "sets": 3,
+          "reps": "60 seconds",
+          "hold_seconds": 0,
+          "frequency": "3x per week"
+        },
+        "canonical_instruction_en": "Practise the balance tasks selected for you beside a wall or stable support. For a prescribed single-leg stand, touch the support, lift one foot while keeping your pelvis level and the supporting knee slightly bent, then lower the foot gently and change sides. Use the amount of hand support or assistance you need. Progress only when you can control the task without losing balance."
+      },
+      "instructions": {
+        "en": "Practise the balance tasks selected for you beside a wall or stable support. For a prescribed single-leg stand, touch the support, lift one foot while keeping your pelvis level and the supporting knee slightly bent, then lower the foot gently and change sides. Use the amount of hand support or assistance you need. Progress only when you can control the task without losing balance.",
+        "ru": "Выполняйте подобранные для вас задания на равновесие рядом со стеной или устойчивой опорой. Если назначена стойка на одной ноге, держитесь за опору, поднимите одну стопу, сохраняя таз ровным, а опорное колено слегка согнутым, затем мягко опустите стопу и смените сторону. Используйте необходимую опору руками или помощь. Усложняйте задание только когда контролируете его без потери равновесия.",
+        "uz-Latn": "Siz uchun tanlangan muvozanat mashqlarini devor yoki mustahkam tayanch yonida bajaring. Bir oyoqda turish belgilangan bo'lsa, tayanchdan ushlab bir panjani ko'taring, tosni tekis va tayanch tizzani biroz bukilgan holda saqlang, so'ng panjani ohista tushirib tomonlarni almashtiring. Kerakli darajada qo'l tayanchi yoki yordamdan foydalaning. Mashqni muvozanatni yo'qotmasdan nazorat qila olgandagina murakkablashtiring.",
+        "uz-Cyrl": "Сиз учун танланган мувозанат машқларини девор ёки мустаҳкам таянч ёнида бажаринг. Бир оёқда туриш белгиланган бўлса, таянчдан ушлаб бир панжани кўтаринг, тосни текис ва таянч тиззани бироз букилган ҳолда сақланг, сўнг панжани оҳиста тушириб томонларни алмаштиринг. Керакли даражада қўл таянчи ёки ёрдамдан фойдаланинг. Машқни мувозанатни йўқотмасдан назорат қила олгандагина мураккаблаштиринг."
+      },
+      "evidence": [
+        {
+          "url": "https://www.nhs.uk/live-well/exercise/balance-exercises/",
+          "supports": "Procedure mechanics; dose and clinical eligibility remain individual."
+        }
+      ]
+    },
+    {
+      "exercise_id": "ANKLE_TOE_CURLS_001",
+      "canonical_name": "Towel Toe Curls (Intrinsic Foot)",
+      "source_file": "app/services/registries/msk_registry.py",
+      "source_line": 8344,
+      "clinical_representation": {
+        "source_precautions": [
+          "Strengthen intrinsic foot muscles"
+        ],
+        "source_contraindications": [],
+        "source_default_dosage": {
+          "sets": 3,
+          "reps": 15,
+          "hold_seconds": 3,
+          "frequency": "1x daily"
+        },
+        "canonical_instruction_en": "Sit on a stable chair with a small towel beneath your bare foot. Use your toes to gather the towel toward you, then relax and release it. Keep the movement in your toes rather than dragging the whole leg. Work within a comfortable range; stop if it causes pain."
+      },
+      "instructions": {
+        "en": "Sit on a stable chair with a small towel beneath your bare foot. Use your toes to gather the towel toward you, then relax and release it. Keep the movement in your toes rather than dragging the whole leg. Work within a comfortable range; stop if it causes pain.",
+        "ru": "Сядьте на устойчивый стул и положите небольшое полотенце под босую стопу. Пальцами стопы соберите полотенце к себе, затем расслабьте пальцы и отпустите его. Двигайте пальцами, а не подтягивайте всю ногу. Работайте в комфортном диапазоне; при боли остановитесь.",
+        "uz-Latn": "Mustahkam stulga o'tirib, yalang oyoq panjasi ostiga kichik sochiq qo'ying. Oyoq barmoqlari bilan sochiqni o'zingiz tomon yig'ing, so'ng barmoqlarni bo'shashtirib qo'yib yuboring. Butun oyoqni tortmasdan, barmoqlarni harakatlantiring. Qulay chegarada bajaring; og'riq paydo bo'lsa, to'xtang.",
+        "uz-Cyrl": "Мустаҳкам стулга ўтириб, яланг оёқ панжаси остига кичик сочиқ қўйинг. Оёқ бармоқлари билан сочиқни ўзингиз томон йиғинг, сўнг бармоқларни бўшаштириб қўйиб юборинг. Бутун оёқни тортмасдан, бармоқларни ҳаракатлантиринг. Қулай чегарада бажаринг; оғриқ пайдо бўлса, тўхтанг."
+      },
+      "evidence": [
+        {
+          "url": "https://www.orthoinfo.org/recovery/foot-and-ankle-conditioning-program?webid=2FDEE455",
+          "supports": "Procedure mechanics; dose and clinical eligibility remain individual."
+        }
+      ]
+    },
+    {
+      "exercise_id": "ELBOW_PRONATION_SUPINATION_001",
+      "canonical_name": "Forearm Pronation and Supination",
+      "source_file": "app/services/registries/msk_registry.py",
+      "source_line": 8583,
+      "clinical_representation": {
+        "source_precautions": [
+          "Use hammer or dowel for leverage"
+        ],
+        "source_contraindications": [],
+        "source_default_dosage": {
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": 3,
+          "frequency": "2x daily"
+        },
+        "canonical_instruction_en": "Keep your elbow bent at a right angle and close to your side. Slowly rotate your forearm to turn your palm upward and then downward, keeping the wrist straight. Do not force into pain. A hammer or dowel may be used for leverage only at the load and range your therapist has cleared; do not add leverage to a healing fracture without clearance."
+      },
+      "instructions": {
+        "en": "Keep your elbow bent at a right angle and close to your side. Slowly rotate your forearm to turn your palm upward and then downward, keeping the wrist straight. Do not force into pain. A hammer or dowel may be used for leverage only at the load and range your therapist has cleared; do not add leverage to a healing fracture without clearance.",
+        "ru": "Согните локоть под прямым углом и держите его у туловища. Медленно поворачивайте предплечье ладонью вверх, затем вниз, сохраняя запястье прямым. Не двигайтесь через боль. Молоток или палочку можно использовать как рычаг только с нагрузкой и в диапазоне, разрешённых специалистом; не добавляйте рычаг при заживающем переломе без разрешения.",
+        "uz-Latn": "Tirsakni to'g'ri burchak ostida bukib, gavda yonida tuting. Bilak bo'g'imini to'g'ri saqlab, bilakni sekin aylantiring: kaft yuqoriga, so'ng pastga qarasin. Og'riq orqali harakatni zo'rlamang. Bolg'a yoki tayoqchadan richag sifatida faqat mutaxassis ruxsat bergan yuklama va harakat chegarasida foydalaning; bitayotgan sinishda ruxsatsiz richag qo'shmang.",
+        "uz-Cyrl": "Тирсакни тўғри бурчак остида букиб, гавда ёнида тутинг. Билак бўғимини тўғри сақлаб, билакни секин айлантиринг: кафт юқорига, сўнг пастга қарасин. Оғриқ орқали ҳаракатни зўрламанг. Болға ёки таёқчадан ричаг сифатида фақат мутахассис рухсат берган юклама ва ҳаракат чегарасида фойдаланинг; битаётган синишда рухсатсиз ричаг қўшманг."
+      },
+      "evidence": [
+        {
+          "url": "https://www.uhsussex.nhs.uk/resources/elbow-and-wrist-exercises/",
+          "supports": "Procedure mechanics; dose and clinical eligibility remain individual."
+        },
+        {
+          "url": "https://leedscommunityhealthcare.nhs.uk/our-services-a-z/musculoskeletal-msk/wrist-hand-problems/new-and-undiagnosed-wrist-and-hand-problems/",
+          "supports": "Optional hammer rotation mechanics."
+        }
+      ]
+    },
+    {
+      "exercise_id": "ANKLE_ALPHABET_001",
+      "canonical_name": "Ankle Alphabet",
+      "source_file": "app/services/registries/msk_registry.py",
+      "source_line": 8242,
+      "clinical_representation": {
+        "source_precautions": [
+          "NWB if fracture - can do in air"
+        ],
+        "source_contraindications": [],
+        "source_default_dosage": {
+          "sets": 1,
+          "reps": "A-Z",
+          "hold_seconds": 0,
+          "frequency": "3x daily"
+        },
+        "canonical_instruction_en": "Sit with your leg supported and your foot free to move in the air. Imagine your big toe is a pencil and trace letters by moving the ankle, keeping the knee and leg still. Keep the letters small enough to stay comfortable. After a fracture, do this without putting weight through the foot and only within the ankle movements your treating team permits."
+      },
+      "instructions": {
+        "en": "Sit with your leg supported and your foot free to move in the air. Imagine your big toe is a pencil and trace letters by moving the ankle, keeping the knee and leg still. Keep the letters small enough to stay comfortable. After a fracture, do this without putting weight through the foot and only within the ankle movements your treating team permits.",
+        "ru": "Сядьте, положив ногу на опору так, чтобы стопа могла свободно двигаться в воздухе. Представьте, что большой палец — карандаш, и выводите буквы движениями голеностопа, удерживая колено и ногу неподвижно. Размер букв должен оставаться комфортным. После перелома выполняйте без нагрузки весом на стопу и только в пределах движений голеностопа, разрешённых лечащей командой.",
+        "uz-Latn": "O'tirib, oyoqni tayanchga qo'ying, panja havoda erkin harakatlansin. Bosh barmoqni qalam deb tasavvur qilib, tizza va oyoqni qimirlatmasdan to'piq harakati bilan harflar chizing. Harflarni qulay bo'ladigan kichik hajmda chizing. Sinishdan keyin panjaga tana vaznini tushirmasdan va faqat davolovchi mutaxassislar ruxsat bergan to'piq harakatlari chegarasida bajaring.",
+        "uz-Cyrl": "Ўтириб, оёқни таянчга қўйинг, панжа ҳавода эркин ҳаракатлансин. Бош бармоқни қалам деб тасаввур қилиб, тизза ва оёқни қимирлатмасдан тўпиқ ҳаракати билан ҳарфлар чизинг. Ҳарфларни қулай бўладиган кичик ҳажмда чизинг. Синишдан кейин панжага тана вазнини туширмасдан ва фақат даволовчи мутахассислар рухсат берган тўпиқ ҳаракатлари чегарасида бажаринг."
+      },
+      "evidence": [
+        {
+          "url": "https://msk-bexley.nhs.uk/conditions/foot-and-ankle-pain/osteoarthritis-of-the-ankle",
+          "supports": "Procedure mechanics; dose and clinical eligibility remain individual."
+        }
+      ]
+    },
+    {
+      "exercise_id": "WRIST_EXT_STRETCH_001",
+      "canonical_name": "Wrist Extensor Stretch",
+      "source_file": "app/services/registries/msk_registry.py",
+      "source_line": 8513,
+      "clinical_representation": {
+        "source_precautions": [
+          "Elbow extended for full stretch"
+        ],
+        "source_contraindications": [],
+        "source_default_dosage": {
+          "sets": 3,
+          "reps": 1,
+          "hold_seconds": 30,
+          "frequency": "3x daily"
+        },
+        "canonical_instruction_en": "Extend your arm in front with your palm facing down and elbow straight without locking it. Bend the wrist so the fingers point down. With the other hand, gently draw the hand toward you until you feel a mild stretch along the back of the forearm, then release. Do not force the stretch; stop if numbness becomes uncomfortable or pain increases."
+      },
+      "instructions": {
+        "en": "Extend your arm in front with your palm facing down and elbow straight without locking it. Bend the wrist so the fingers point down. With the other hand, gently draw the hand toward you until you feel a mild stretch along the back of the forearm, then release. Do not force the stretch; stop if numbness becomes uncomfortable or pain increases.",
+        "ru": "Вытяните руку вперёд ладонью вниз, выпрямите локоть без переразгибания. Согните запястье, направив пальцы вниз. Другой рукой мягко потяните кисть к себе до лёгкого растяжения по задней поверхности предплечья, затем отпустите. Не растягивайте через силу; остановитесь, если онемение становится неприятным или боль усиливается.",
+        "uz-Latn": "Qo'lni kaft pastga qaragan holda oldinga uzating, tirsakni ortiqcha yozmasdan to'g'rilang. Bilak bo'g'imini bukib barmoqlarni pastga yo'naltiring. Ikkinchi qo'l bilan panjani o'zingiz tomon ohista tortib, bilakning orqa yuzasida yengil cho'zilishni his qiling, so'ng bo'shating. Kuch bilan cho'zmang; uvishish noqulay bo'lsa yoki og'riq kuchaysa, to'xtang.",
+        "uz-Cyrl": "Қўлни кафт пастга қараган ҳолда олдинга узатинг, тирсакни ортиқча ёзмасдан тўғриланг. Билак бўғимини букиб бармоқларни пастга йўналтиринг. Иккинчи қўл билан панжани ўзингиз томон оҳиста тортиб, билакнинг орқа юзасида енгил чўзилишни ҳис қилинг, сўнг бўшатинг. Куч билан чўзманг; увишиш ноқулай бўлса ёки оғриқ кучайса, тўхтанг."
+      },
+      "evidence": [
+        {
+          "url": "https://orthoinfo.aaos.org/globalassets/pdfs/2022-therapeutic-exercise-program-for-carpal-tunnel.pdf",
+          "supports": "Procedure mechanics; dose and clinical eligibility remain individual."
+        }
+      ],
+      "required_source_metadata_correction": {
+        "old": "alias Prayer position",
+        "replacement": "Remove incorrect prayer-position alias from wrist extensor stretch. Canonical extensor muscle stretch uses wrist flexion.",
+        "reason": "AAOS wrist-flexion stretch loads posterior forearm; prayer position extends wrist and stretches flexors."
+      }
+    },
+    {
+      "exercise_id": "WRIST_FLEX_STRETCH_001",
+      "canonical_name": "Wrist Flexor Stretch",
+      "source_file": "app/services/registries/msk_registry.py",
+      "source_line": 8487,
+      "clinical_representation": {
+        "source_precautions": [
+          "Elbow extended for full stretch"
+        ],
+        "source_contraindications": [],
+        "source_default_dosage": {
+          "sets": 3,
+          "reps": 1,
+          "hold_seconds": 30,
+          "frequency": "3x daily"
+        },
+        "canonical_instruction_en": "Extend your arm in front with the elbow straight but not locked. Bend the wrist back so the palm faces forward as if signalling stop. Use your other hand to gently draw the palm toward you until you feel a mild stretch along the inner forearm, then release. Do not force the stretch or continue if pain or troublesome numbness increases."
+      },
+      "instructions": {
+        "en": "Extend your arm in front with the elbow straight but not locked. Bend the wrist back so the palm faces forward as if signalling stop. Use your other hand to gently draw the palm toward you until you feel a mild stretch along the inner forearm, then release. Do not force the stretch or continue if pain or troublesome numbness increases.",
+        "ru": "Вытяните руку вперёд, выпрямив локоть без переразгибания. Разогните запястье так, чтобы ладонь смотрела вперёд, словно показываете «стоп». Другой рукой мягко потяните ладонь к себе до лёгкого растяжения по внутренней поверхности предплечья, затем отпустите. Не тяните через силу и не продолжайте, если усиливается боль или неприятное онемение.",
+        "uz-Latn": "Qo'lni oldinga uzating, tirsakni ortiqcha yozmasdan to'g'rilang. Bilak bo'g'imini orqaga yozib, to'xtash ishorasidek kaftni oldinga qarating. Ikkinchi qo'l bilan kaftni o'zingiz tomon ohista tortib, bilakning ichki yuzasida yengil cho'zilishni his qiling, so'ng bo'shating. Kuch bilan tortmang; og'riq yoki noqulay uvishish kuchaysa, davom etmang.",
+        "uz-Cyrl": "Қўлни олдинга узатинг, тирсакни ортиқча ёзмасдан тўғриланг. Билак бўғимини орқага ёзиб, тўхташ ишорасидек кафтни олдинга қаратинг. Иккинчи қўл билан кафтни ўзингиз томон оҳиста тортиб, билакнинг ички юзасида енгил чўзилишни ҳис қилинг, сўнг бўшатинг. Куч билан тортманг; оғриқ ёки ноқулай увишиш кучайса, давом этманг."
+      },
+      "evidence": [
+        {
+          "url": "https://orthoinfo.aaos.org/globalassets/pdfs/2022-therapeutic-exercise-program-for-carpal-tunnel.pdf",
+          "supports": "Procedure mechanics; dose and clinical eligibility remain individual."
+        }
+      ],
+      "required_source_metadata_correction": {
+        "old": "alias Prayer stretch reverse",
+        "replacement": "Remove reverse-prayer alias from wrist flexor stretch. Canonical flexor muscle stretch uses wrist extension.",
+        "reason": "AAOS wrist-extension stretch loads inner forearm."
+      }
+    },
+    {
+      "exercise_id": "ELBOW_FLEX_EXT_001",
+      "canonical_name": "Elbow Flexion and Extension ROM",
+      "source_file": "app/services/registries/msk_registry.py",
+      "source_line": 8565,
+      "clinical_representation": {
+        "source_precautions": [
+          "Protect healing structures"
+        ],
+        "source_contraindications": [],
+        "source_default_dosage": {
+          "sets": 3,
+          "reps": 10,
+          "hold_seconds": 5,
+          "frequency": "3x daily"
+        },
+        "canonical_instruction_en": "Keep your upper arm comfortably beside your body. Slowly bend your elbow to bring your hand toward your shoulder, then straighten it back within the movement range you have been allowed. Do not force either end of the movement. After fracture or surgery, follow the treating team's limits and brace instructions to protect the healing structures."
+      },
+      "instructions": {
+        "en": "Keep your upper arm comfortably beside your body. Slowly bend your elbow to bring your hand toward your shoulder, then straighten it back within the movement range you have been allowed. Do not force either end of the movement. After fracture or surgery, follow the treating team's limits and brace instructions to protect the healing structures.",
+        "ru": "Держите плечо удобно у туловища. Медленно согните локоть, приближая кисть к плечу, затем разогните его в разрешённом вам диапазоне. Не форсируйте крайние положения. После перелома или операции соблюдайте ограничения лечащей команды и правила использования ортеза, чтобы защитить заживающие ткани.",
+        "uz-Latn": "Yelka qismini gavda yonida qulay tuting. Tirsakni sekin bukib kaftni yelkaga yaqinlashtiring, so'ng ruxsat etilgan harakat chegarasida qayta yozing. Harakatning oxirgi nuqtalarini zo'rlamang. Sinish yoki operatsiyadan keyin bitayotgan to'qimalarni himoya qilish uchun davolovchi mutaxassislar cheklovlari va ortezdan foydalanish ko'rsatmalariga amal qiling.",
+        "uz-Cyrl": "Елка қисмини гавда ёнида қулай тутинг. Тирсакни секин букиб кафтни елкага яқинлаштиринг, сўнг рухсат этилган ҳаракат чегарасида қайта ёзинг. Ҳаракатнинг охирги нуқталарини зўрламанг. Синиш ёки операциядан кейин битаётган тўқималарни ҳимоя қилиш учун даволовчи мутахассислар чекловлари ва ортездан фойдаланиш кўрсатмаларига амал қилинг."
+      },
+      "evidence": [
+        {
+          "url": "https://www.uhsussex.nhs.uk/resources/elbow-and-wrist-exercises/",
+          "supports": "Procedure mechanics; dose and clinical eligibility remain individual."
+        }
+      ]
+    }
+  ],
+  "dose_policy": "Individual dose remains in the prescription; historical source defaults are provenance, not automatic clearance."
+}

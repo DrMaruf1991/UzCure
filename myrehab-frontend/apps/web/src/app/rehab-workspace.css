@@ -1,0 +1,215 @@
+/* Three-screen clinical workspace. The shell owns the viewport; each screen
+   declares its content scroller. No textarea measurement loop or guessed chrome. */
+.uz-app .rehab-workflow {
+  /* Own the containing block as well as overflow: visually hidden absolute
+     fieldset legends must scroll here, not extend the outer document. */
+  position: relative;
+  flex: 1 1 0; min-height: 0; min-width: 0;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  --rw-border: var(--rg-line);
+  --rw-radius: 10px;
+  --rw-body: 15px;
+  --rw-label: 13px;
+  font-size: var(--rw-body);
+}
+.uz-app .rehab-workflow .dashboard-state {
+  padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none;
+}
+.uz-app main.uz-fill:has(> .rehab-workflow) { padding-block: 12px; gap: 12px; }
+.uz-app main:has(> .rehab-workflow) > .uz-route-title-compact { margin: 0; flex: 0 0 auto; }
+.uz-app .rehab-workflow .rg-panel { border-radius: var(--rw-radius); box-shadow: none; }
+.uz-app .rehab-workflow .rg-label,
+.uz-app .rehab-workflow .rg-count { font-size: var(--rw-label); }
+.uz-app .rehab-workflow .rg-body-s { font-size: 14px; line-height: 1.5; }
+.uz-app .rehab-workflow .rg-page[data-screen="input"] {
+  height: 100%; min-height: 0; display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr) auto; gap: 12px;
+}
+.uz-app .rehab-workflow .rg-page[data-screen="input"] .rg-band {
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px;
+  min-height: 0; padding: 12px 16px; border-radius: var(--rw-radius);
+  border: 1px solid var(--rw-border); background: var(--rg-surface);
+}
+.uz-app .rehab-workflow .rg-page[data-screen="input"] .rg-band-fields {
+  order: 0; display: grid; grid-template-columns: minmax(220px, 1fr) 180px 190px;
+  gap: 12px; min-width: 0; width: 100%; max-width: none; align-self: start;
+}
+.uz-app .rehab-workflow .rg-page[data-screen="input"] .rg-band.is-unbound .rg-band-fields > .rg-field { grid-column: 1 / -1; }
+.uz-app .rehab-workflow .rg-page[data-screen="input"] .rg-band-id { order: 1; min-width: 0; gap: 0; align-items: center; }
+.uz-app .rehab-workflow .rg-page[data-screen="input"] .rg-band:not(.is-unbound) .rg-band-id { display: none; }
+.uz-app .rehab-workflow .rg-patient-label { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.uz-app .rehab-workflow .rg-patient-label a { color: var(--rg-brand); font-size: 13px; }
+.uz-app .rehab-workflow .rg-page[data-screen="input"] .rg-band .rg-avatar { display: none; }
+.uz-app .rehab-workflow .rg-page[data-screen="input"] .rg-band-text { min-width: 0; width: 100%; }
+.uz-app .rehab-workflow .rg-page[data-screen="input"] .rg-band-text > .rg-eyebrow { display: none; }
+.uz-app .rehab-workflow .rg-page[data-screen="input"] .rg-band-meta { gap: 12px; min-height: 26px; font-size: 13px; }
+.uz-app .rehab-workflow .rg-page[data-screen="input"] .rg-band-meta .rg-btn { min-height: 28px; padding-block: 0; }
+.uz-app .rehab-workflow .rg-field label { font-size: 13px; }
+.uz-app .rehab-workflow .rg-input,
+.uz-app .rehab-workflow .rg-select { min-height: 40px; font-size: 15px; border-radius: 6px; }
+.uz-app .rehab-workflow .rg-input-grid {
+  display: grid; grid-template-columns: minmax(0, 1fr) clamp(270px, 30%, 360px);
+  grid-template-rows: minmax(0, 1fr); min-height: 0; gap: 16px;
+}
+.uz-app .rehab-workflow .rg-editor {
+  /* Recovery and attachment disclosures are optional siblings. Do not assign
+     the flexible row by child position: it can become the recovery preview. */
+  display: flex; flex-direction: column;
+  gap: 12px; min-height: 0; padding: 16px; overflow-y: auto;
+}
+.uz-app .rehab-workflow .rg-editor > * { flex: 0 0 auto; min-width: 0; }
+.uz-app .rehab-workflow .rg-editor-head { align-items: baseline; }
+.uz-app .rehab-workflow .rg-editor-head .rg-title { font-size: 18px; line-height: 1.4; }
+.uz-app .rehab-workflow textarea.rg-textarea.rg-textarea {
+  flex: 1 0 192px;
+  width: 100%; height: auto; min-height: 192px; max-height: none;
+  resize: none; overflow-y: auto; overscroll-behavior: contain;
+  scrollbar-gutter: stable; padding: 14px 16px; border-radius: 6px;
+  font-size: 16px; line-height: 1.65; align-self: stretch;
+}
+.uz-app .rehab-workflow .rg-rail {
+  display: flex; flex-direction: column; gap: 16px; min-height: 0;
+  overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable;
+  background: var(--rg-surface); border: 1px solid var(--rw-border);
+  border-radius: var(--rw-radius); padding: 16px;
+}
+.uz-app .rehab-workflow .rg-rail > * { flex: 0 0 auto; min-height: 0; }
+.uz-app .rehab-workflow .rg-rail .rg-panel { padding: 0; border: 0; background: transparent; }
+.uz-app .rehab-workflow .rg-context-record { padding-bottom: 16px; border-bottom: 1px solid var(--rw-border); }
+.uz-app .rehab-workflow .rg-page[data-screen="input"] .rg-band-chips { min-height: 0; display: block; }
+.uz-app .rehab-workflow .rg-page[data-screen="input"] .rg-band-chips > div { gap: 8px; align-items: start; }
+.uz-app .rehab-workflow .rg-page[data-screen="input"] .rg-band-chips .status-pill { border-radius: 4px; white-space: normal; font-size: 13px; }
+.uz-app .rehab-workflow .rg-readiness { display: block; overflow: visible; }
+.uz-app .rehab-workflow .rg-readiness-body { overflow: visible; padding: 0; gap: 8px; }
+.uz-app .rehab-workflow .rg-stateline { min-height: 0; padding: 6px 12px; margin: 0 0 8px; border-radius: 6px; }
+.uz-app .rehab-workflow .rg-checklist { gap: 4px; }
+.uz-app .rehab-workflow .rg-checklist li > div { min-height: 0; }
+.uz-app .rehab-workflow .rg-checklist li { padding-block: 2px; font-size: 14px; }
+.uz-app .rehab-workflow .rg-checklist small { font-size: 13px; }
+.uz-app .rehab-workflow .rg-rail .rg-rail-more { contain: none; max-height: none; overflow: visible; padding-top: 16px; border-top: 1px solid var(--rw-border); }
+.uz-app .rehab-workflow .rg-history { max-height: none; overflow: visible; }
+.uz-app .rehab-workflow .rg-history li { padding-block: 10px; grid-template-columns: minmax(0, 1fr); }
+.uz-app .rehab-workflow .rg-history .rg-pill { justify-self: start; max-width: 100%; white-space: normal; }
+.uz-app .rehab-workflow .rg-history time { grid-column: 1; }
+.uz-app .rehab-workflow .rg-composer-action {
+  display: block; min-height: 0;
+  background: var(--rg-surface); border-top: 1px solid var(--rw-border);
+  padding: 12px 16px; border-radius: 0 0 var(--rw-radius) var(--rw-radius);
+}
+.uz-app .rehab-workflow .rg-composer-action .rg-readiness-act {
+  --rg-action-h: 44px;
+  position: relative;
+  width: 100%;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(250px, auto);
+  /* Row 1 is never shorter than Generate, so the button never needs row 2;
+     row 2 (the message line) is where the patient line is laid. */
+  grid-template-rows: minmax(var(--rg-action-h), auto) minmax(20px, auto);
+  gap: 4px 20px; padding: 0; border: 0; align-items: center;
+}
+.uz-app .rehab-workflow .rg-composer-action button[data-testid="composer-generate"] {
+  grid-column: 2; grid-row: 1; width: auto; min-width: 250px;
+  max-width: 440px; min-height: var(--rg-action-h); font-size: 15px; justify-self: end;
+}
+/* Absolutely positioned inside its grid area (row 2 under the button): it
+   takes no track space, so naming the patient cannot move the footer or the
+   editor above it, whatever the rest of the footer holds. */
+.uz-app .rehab-workflow .rg-composer-action .rg-generate-target {
+  position: absolute; grid-column: 2; grid-row: 2; inset: 0 0 auto 0;
+  display: flex; justify-content: flex-end; min-width: 0; margin: 0;
+  font-size: 13px; line-height: 18px; color: var(--rg-muted); white-space: nowrap;
+}
+.uz-app .rehab-workflow .rg-composer-action .rg-generate-target b { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-weight: 600; color: var(--rg-ink); }
+.uz-app .rehab-workflow .rg-composer-action .rg-generate-target span { flex: none; }
+.uz-app .rehab-workflow .rg-composer-action .rg-message { grid-column: 1; margin: 0; min-height: 0; font-size: 13px; }
+.uz-app .rehab-workflow .rg-composer-action .rg-message:empty { display: none; }
+.uz-app .rehab-workflow .rg-composer-action .rg-reserve { visibility: hidden; }
+/* Zoom/reflow is allowed to scroll; desktop fit never clips enlarged text. */
+@media (min-width: 1024px) and (min-height: 591px) and (max-height: 650px) {
+  .uz-app .rehab-workflow .rg-page[data-screen="input"] { gap: 6px; }
+  .uz-app .rehab-workflow .rg-page[data-screen="input"] .rg-band { padding-block: 8px; }
+  .uz-app .rehab-workflow .rg-editor { gap: 8px; padding-block: 12px; }
+  .uz-app .rehab-workflow .rg-composer-action { padding-block: 8px; }
+}
+.uz-app:has(.rehab-workflow) aside:has(> [data-shell-rail-footer]) > .min-h-0 { overflow-y: auto; overscroll-behavior: contain; }
+@media (max-width: 1023px), (max-height: 590px) {
+  .uz-app main.uz-fill:has(> .rehab-workflow) { display: block; }
+  .uz-app .rehab-workflow .rg-page[data-screen="input"] { height: auto; }
+  .uz-app .rehab-workflow .rg-input-grid { grid-template-columns: minmax(0,1fr); grid-template-rows: auto auto; }
+  .uz-app .rehab-workflow .rg-editor { min-height: 420px; }
+  .uz-app .rehab-workflow .rg-rail { overflow: visible; }
+  .uz-app .rehab-workflow .rg-page[data-screen="input"] .rg-band-fields { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+  .uz-app .rehab-workflow .rg-page[data-screen="input"] .rg-band-fields > .rg-field:first-child { grid-column: 1/-1; }
+}
+@media (forced-colors: active) {
+  .uz-app .rehab-workflow :is(.rg-band,.rg-panel,.rg-rail,.rg-composer-action) { border-color: CanvasText; }
+}
+@media (max-width: 767px) {
+  .uz-app .rehab-workflow .rg-composer-action .rg-readiness-act { grid-template-columns: minmax(0, 1fr); }
+  .uz-app .rehab-workflow .rg-composer-action button[data-testid="composer-generate"] {
+    grid-column: 1; grid-row: auto; min-width: 0; max-width: none; width: 100%; white-space: normal;
+  }
+  /* One column: the line follows the button in the flow. */
+  .uz-app .rehab-workflow .rg-composer-action .rg-generate-target { position: static; grid-column: 1; grid-row: auto; justify-content: flex-start; }
+}
+@media (max-width: 479px) {
+  .uz-app .rehab-workflow .rg-page[data-screen="input"] .rg-band-fields { grid-template-columns: minmax(0, 1fr); }
+}
+.uz-app .rehab-workflow .rg-composer-status { grid-column: 1; display: grid; gap: 4px; }
+.uz-app .rehab-workflow .rg-composer-status strong { font-size: 14px; }
+.uz-app .rehab-workflow .rg-composer-status span { color: var(--rg-muted); font-size: 13px; line-height: 1.4; }
+.uz-app .rehab-workflow .rg-context-record .status-pill { display: block; width: 100%; padding: 2px 0; background: transparent; border: 0; text-align: left; }
+.uz-app .rehab-workflow .rg-context-record .intake-context { width: 100%; }
+.uz-app .rehab-workflow .composer-document-status { display: inline-flex; flex-wrap: wrap; gap: 4px 12px; margin-inline-start: 16px; color: var(--rg-muted); font-size: 13px; }
+
+/* One orientation pattern connects input, generation and review. */
+.uz-app .rehab-workflow-steps { min-width: 0; }
+.uz-app .rehab-workflow-steps ol { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.uz-app .rehab-workflow-steps li { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 4px 0 8px; border-bottom: 2px solid var(--rg-line); color: var(--rg-muted); font-size: 14px; line-height: 1.4; }
+.uz-app .rehab-workflow-steps li[aria-current="step"] { color: var(--rg-brand); border-bottom-color: currentColor; font-weight: 650; }
+.uz-app .rehab-step-number { display: grid; place-items: center; flex: 0 0 24px; height: 24px; border: 1px solid currentColor; border-radius: 50%; font-size: 12px; font-variant-numeric: tabular-nums; }
+.uz-app .rg-plan-topline { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 16px; margin-bottom: 12px; }
+.uz-app .rehab-review-shell .review-decision-state { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 13px; line-height: 1.5; }
+@media (min-width: 1024px) {
+  .uz-app .rehab-review-shell .rg-decision-jump { grid-template-columns: minmax(0,1fr) minmax(120px,auto) auto; min-height: 64px; padding: 10px 16px; border-radius: 10px 10px 0 0; }
+  .uz-app .rehab-review-shell .review-decision-state { max-width: 260px; }
+}
+.uz-app main:has(.rehab-workflow) .uz-route-title-compact h1 { font-size: 18px; line-height: 1.4; }
+@media (max-width: 600px) {
+  .uz-app .rehab-workflow-steps ol { gap: 8px; }
+  .uz-app .rehab-workflow-steps li { flex-wrap: wrap; align-content: start; font-size: 13px; }
+  .uz-app .rg-plan-topline { grid-template-columns: minmax(0,1fr); gap: 8px; }
+  .uz-app .rg-plan-topline > a { justify-self: end; }
+}
+/* The composer's intake screen carries its own title and stepper at every
+   width, so the generic route head would say the page's name twice. */
+.uz-app main:has([data-screen="input"]) > .uz-route-head { display: none; }
+/* Below the desktop layout the window scrolls, not the workflow box; left as
+   a scroll container it would hold the composer's pinned action in place.
+   Only where the window CAN scroll: wherever rehab-generation.css's no-scroll
+   shell applies ((min-width:1024px), (min-width:768px) and (max-height:640px))
+   main clips its overflow, so the workflow box must stay the scroller or
+   everything under the fold is unreachable (measured 2026-09-28 at 1093x526
+   and 911x512: readiness and previous plans cut off, the wheel moved nothing). */
+@media (max-width: 767px), (max-width: 1023px) and (min-height: 641px) {
+  .uz-app .rehab-workflow:has(> [data-screen="input"]) { overflow: visible; }
+}
+.uz-app main:has([data-screen="progress"]) > .uz-route-head { display: none; }
+
+/* SCREEN 3, THE PLAN: ONE VERTICAL SCROLLER. The workflow pane above is the
+   scroller; the plan's frame (composer-shell.tsx `compact`) takes its natural
+   height inside it, the rail is sticky beside the panel, the identity strip is
+   sticky at the pane's top and the decision bar at its foot. Measured before
+   (2026-09-29, 20 captures): three nested scrollers, a plan body slot of
+   258-708px, sr-only legends escaping the inner scroller into 5.7k px of
+   blank scroll. One type scale with a 14px floor for the plan's own text:
+   the pane's 15px body/13px label injection (above) is for the case editor,
+   not for a document set in the workspace's paragraph-sm/label-sm roles. */
+.uz-app .rehab-workflow:has([data-screen="plan"]) {
+  --plan-strip-h: 3.5rem;
+  --rw-body: 0.875rem;
+  --rw-label: 0.875rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  scroll-padding-top: calc(var(--plan-strip-h) + 0.75rem);
+}

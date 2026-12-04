@@ -1,0 +1,155 @@
+{
+  "contract_version": "v10.2",
+  "owner": "neon-v1261-data",
+  "consumer_owner": "main (uzcure_v4/prescription_authority.py & dose.py)",
+  "note": "V10.2 adds exact PR86 CSV source-lineage reconciliation: (1) restores exact original CSV DosageRanges for all 1,473 rows in exercise_registry_clinical_metadata.csv (removing PR86 MODALITY_RULES widening of sets/reps/hold and preserving hold_seconds=0), and (2) withholds all unproven bulk-filled quantities (default_sets, default_reps, default_hold, default_frequency, dosage_ranges, fitt_vp.{frequency, time, dosage_descriptions}) across all 988 v5-only rows in exercise_registry_v5_2461.csv (which has zero quantitative dose columns, incl. LONGCOVI_001 and LYMP_001). All archived originals live EXCLUSIVELY in clinical_profile.remediation_audit (already excluded by prescribing_profile()); ZERO originals appear in withheld_numeric_authority markers. Unknown markers fail closed in prescription_hold(); Main must register all 7 V10 dimension-only domains below.",
+  "audit_only_path": "clinical_profile.remediation_audit",
+  "v10_dimension_markers": {
+    "context_profile_dosing": {
+      "allowed_statuses": [
+        "withheld_formula_origin_context_profiles"
+      ],
+      "scope": "dimension_only_context_profiles",
+      "exact_source_paths": [
+        "clinical_profile.fitt_vp.context_profiles"
+      ],
+      "whole_activity_hold": false,
+      "consumer_behavior": {
+        "prescribing_profile": "Exclude clinical_profile.fitt_vp.context_profiles. Preserve top-level supervision_level, instructions, safety, contraindications, precautions, stop_criteria, applicability, and dosage_ranges duration bounds.",
+        "prescribing_row": "Do not clear dosage_ranges.duration_min/duration_max or raw defaults."
+      }
+    },
+    "intensity_exertion": {
+      "allowed_statuses": [
+        "withheld_factory_intensity_targets",
+        "withheld_unverified_generated_numeric_rpe"
+      ],
+      "scope": "dimension_only_intensity_authority",
+      "exact_source_paths": [
+        "dosage_ranges.rpe_min",
+        "dosage_ranges.rpe_max",
+        "clinical_profile.fitt_vp.intensity.rpe_max",
+        "clinical_profile.fitt_vp.intensity.perceived_exertion",
+        "clinical_profile.fitt_vp.intensity.heart_rate_target",
+        "clinical_profile.fitt_vp.dosage_descriptions"
+      ],
+      "whole_activity_hold": false,
+      "consumer_behavior": {
+        "prescribing_row": "Filter dosage_ranges.rpe_min, rpe_max, and any unverified scale aliases (rpe_scale, intensity_scale, scale) before dose.py normalization.",
+        "prescribing_profile": "Omit clinical_profile.fitt_vp.intensity (rpe_max, perceived_exertion, heart_rate_target) and context_profiles[*].rpe_cap. Preserve raw instructions.en (including genuine source ceilings such as 80-90% peak work rate, Borg dyspnea 4-5/10, RPE 4-6/10, Borg CR10 <= 3-4/10, RPE 12-14/20) and independent cardiac/respiratory safety limits.",
+        "authored_dimension_violations": "Do not suppress raw instructions or whole-hold an activity solely for missing intensity authority."
+      }
+    },
+    "fitt_modality_template": {
+      "allowed_statuses": [
+        "withheld_factory_fitt_modality_attributes"
+      ],
+      "scope": "dimension_only_fitt_metadata",
+      "allowed_source_paths_subset": [
+        "clinical_profile.fitt_vp.type",
+        "clinical_profile.fitt_vp.tempo",
+        "clinical_profile.fitt_vp.volume",
+        "clinical_profile.fitt_vp.rest_between_reps_s",
+        "clinical_profile.fitt_vp.rest_between_sets_s",
+        "dosage_ranges.rest_seconds"
+      ],
+      "whole_activity_hold": false,
+      "consumer_behavior": {
+        "prescribing_row": "Filter dosage_ranges.rest_seconds when present in source_paths; preserve genuine duration_min/duration_max, sets, reps, hold_seconds.",
+        "prescribing_profile": "Omit clinical_profile.fitt_vp.{type, tempo, volume, rest_between_reps_s, rest_between_sets_s} when present in source_paths; never re-infer modality/tempo/rest from bulk templates."
+      }
+    },
+    "factory_quantity_lineage": {
+      "allowed_statuses": [
+        "withheld_unproven_v5_bulk_quantities"
+      ],
+      "scope": "dimension_only_dosage_quantities",
+      "exact_source_paths": [
+        "default_sets",
+        "default_reps",
+        "default_hold",
+        "default_frequency",
+        "dosage_ranges",
+        "clinical_profile.fitt_vp.frequency",
+        "clinical_profile.fitt_vp.time",
+        "clinical_profile.fitt_vp.dosage_descriptions"
+      ],
+      "whole_activity_hold": false,
+      "consumer_behavior": {
+        "prescribing_row": "Filter default_sets, default_reps, default_hold, default_frequency, and dosage_ranges (so dose.py normalizes quantities as unknown/None rather than bulk-filled sets/reps/hold); do NOT whole-hold the activity (e.g. LONGCOVI_001 symptom monitoring and LYMP_001 gentle breathing remain offerable under existing approval).",
+        "prescribing_profile": "Omit clinical_profile.fitt_vp.{frequency, time, dosage_descriptions}. Preserve raw instructions.en, safety, stop_criteria, contraindications, precautions, and supervision."
+      }
+    },
+    "factory_default_filler": {
+      "allowed_statuses": [
+        "withheld_factory_default_filler"
+      ],
+      "scope": "dimension_only_default_dosage",
+      "allowed_source_paths_subset": [
+        "default_frequency",
+        "dosage_ranges.frequency",
+        "clinical_profile.fitt_vp.frequency",
+        "default_hold",
+        "clinical_profile.fitt_vp.time"
+      ],
+      "whole_activity_hold": false,
+      "consumer_behavior": {
+        "prescribing_row": "Filter listed default_frequency, dosage_ranges.frequency, and default_hold paths; do not whole-hold the activity.",
+        "prescribing_profile": "Omit clinical_profile.fitt_vp.frequency and clinical_profile.fitt_vp.time when present in source_paths."
+      }
+    },
+    "progression_localization": {
+      "allowed_statuses": [
+        "withheld_generic_modality_progression_locale",
+        "withheld_modality_fallback_progression_locale"
+      ],
+      "scope": "dimension_only_display_localization",
+      "allowed_source_paths_subset": [
+        "clinical_profile.progression_regression.localized_progression.ru",
+        "clinical_profile.progression_regression.localized_progression.uz-Latn",
+        "clinical_profile.progression_regression.localized_progression.uz-Cyrl"
+      ],
+      "whole_activity_hold": false,
+      "consumer_behavior": {
+        "prescribing_profile": "Omit withheld non-EN progression locale keys (ru, uz-Latn, uz-Cyrl) from patient presentation; retain exercise-specific EN progression when progression_fallback is absent."
+      }
+    },
+    "progression_fallback": {
+      "allowed_statuses": [
+        "withheld_generated_en_modality_progression_fallback"
+      ],
+      "scope": "dimension_only_progression_authority",
+      "allowed_source_paths_subset": [
+        "progression_criteria",
+        "clinical_profile.fitt_vp.progression",
+        "clinical_profile.progression_regression.objective_progression_criteria",
+        "clinical_profile.progression_regression.localized_progression.en"
+      ],
+      "whole_activity_hold": false,
+      "consumer_behavior": {
+        "prescribing_row": "Filter top-level progression_criteria when present in source_paths; do not whole-hold.",
+        "prescribing_profile": "Filter fitt_vp.progression, objective_progression_criteria, and localized_progression.en when present in source_paths."
+      }
+    }
+  },
+  "preserved_v8_dimension_markers": {
+    "infant_rpe": {"allowed_statuses": ["withheld_inapplicable_infant_self_rating"], "whole_activity_hold": false},
+    "rpe_min": {"allowed_statuses": ["withheld_inverted_lower_bound"], "scope": "dimension_only_exertion_scale", "whole_activity_hold": false},
+    "rest": {"allowed_statuses": ["withheld_alias_conflict", "withheld_rest_authority_conflict"], "whole_activity_hold": false},
+    "fitt_time": {"allowed_statuses": ["withheld_ambiguous_bare_number"], "whole_activity_hold": false},
+    "behavioral_non_resistance_dose": {"allowed_statuses": ["withheld_inapplicable_resistance_template_on_behavioral_intervention"], "whole_activity_hold": false},
+    "reps_vs_duration_scope": {"allowed_statuses": ["withheld_unit_scope_mismatch_duration_not_reps"], "whole_activity_hold": false},
+    "frequency_localization": {"allowed_statuses": ["withheld_unparsed_complex_frequency_prose"], "scope": "dimension_only_display_localization", "whole_activity_hold": false},
+    "volume_localization": {
+      "allowed_statuses": ["withheld_unparsed_complex_volume_prose"],
+      "scope": "dimension_only_display_localization",
+      "exact_source_paths": ["default_sets", "default_reps", "default_hold", "clinical_profile.fitt_vp.dosage_descriptions"],
+      "whole_activity_hold": false
+    }
+  },
+  "preserved_whole_row_clinical_conflict_holds": {
+    "hold": {"status": "withheld_narrative_default_hold_conflict", "whole_activity_hold": true},
+    "neck_float_device_safety": {"status": "withheld_device_age_clinical_review_required", "whole_activity_hold": true},
+    "rpe": {"status": "withheld_narrative_borg_cap_conflict", "whole_activity_hold": true, "note": "0 rows in V10 (186 active + 3 inactive factory caps replaced by intensity_exertion); fires only on genuine independently trusted non-factory conflict."}
+  }
+}

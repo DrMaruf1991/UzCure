@@ -1,0 +1,678 @@
+{
+  "tool": "gitleaks 8.30.1",
+  "review_scope": "Exact reviewed lines: non-secret identifiers, hashes, synthetic fixture tokens, test-only keys and non-production fallback constants. No broad path exclusions. Re-review after any change.",
+  "findings": [
+    {
+      "file": "myrehab-backend/.env.example",
+      "line": 35,
+      "rule": "generic-api-key",
+      "line_sha256": "9bdd800bd102840b9992af7a152cf25d61fc9e228ac866daa11f2b297b1ec86f"
+    },
+    {
+      "file": "myrehab-backend/app/core/encryption.py",
+      "line": 257,
+      "rule": "generic-api-key",
+      "line_sha256": "9aa94e30ce3109fb9a96ac815513db91eabd9f9ebe8743a167aa0775c7e5d59d"
+    },
+    {
+      "file": "myrehab-backend/app/services/registry_index.py",
+      "line": 252,
+      "rule": "generic-api-key",
+      "line_sha256": "e9ac023a9356c02894228c04dedf5a6f863589a17d44437354f5b9d42c747bcd"
+    },
+    {
+      "file": "myrehab-backend/local.yml",
+      "line": 59,
+      "rule": "generic-api-key",
+      "line_sha256": "93f99fe858ef400c501b9b1a0efc494065df0b6807561e5eddff2dda9e2f245a"
+    },
+    {
+      "file": "myrehab-backend/deploy/hetzner/README.md",
+      "line": 116,
+      "rule": "generic-api-key",
+      "line_sha256": "27a2c46987ccc79589f3cc3d3818c58250741c93787becdc6b15db4044c081d2"
+    },
+    {
+      "file": "myrehab-backend/deploy/hetzner/README.md",
+      "line": 139,
+      "rule": "generic-api-key",
+      "line_sha256": "558e26c7e05e0d7ca4ce6332e3c06972b30546d8bd12e011d1a8db5556928447"
+    },
+    {
+      "file": "myrehab-backend/ops/releases/prod-release-template.json",
+      "line": 17,
+      "rule": "generic-api-key",
+      "line_sha256": "5edea065e0095da9fa9cb9bf88c05e291b9b9d42f67246dca6f6c1426d381299"
+    },
+    {
+      "file": "myrehab-backend/ops/pipeline/release-prod-orchestrate.sh",
+      "line": 76,
+      "rule": "generic-api-key",
+      "line_sha256": "7ba4e5c38e6e22bd93f7551db077841b9e49d48268593816a8ffaaff5b2c0395"
+    },
+    {
+      "file": "myrehab-backend/scripts/generate_bruno_collection.py",
+      "line": 59,
+      "rule": "generic-api-key",
+      "line_sha256": "20bbf4341eefec897d7a147ce42c85627cdc88721a0031ebdab43133d4e31299"
+    },
+    {
+      "file": "myrehab-backend/scripts/generate_bruno_collection.py",
+      "line": 60,
+      "rule": "generic-api-key",
+      "line_sha256": "0cbde60d4e16b6b4721698387a2abaa86e0046b97936d93c7d9441c284d54db9"
+    },
+    {
+      "file": "myrehab-backend/tests/api/test_clinic_admin_doctor_flow.py",
+      "line": 18,
+      "rule": "generic-api-key",
+      "line_sha256": "ad80850dc2da8e1b71eb16a81379864fb64d9bf8c827785d3ba5fe1de508ffbc"
+    },
+    {
+      "file": "myrehab-backend/tests/api/test_clinic_admin_delete.py",
+      "line": 23,
+      "rule": "generic-api-key",
+      "line_sha256": "ad80850dc2da8e1b71eb16a81379864fb64d9bf8c827785d3ba5fe1de508ffbc"
+    },
+    {
+      "file": "myrehab-backend/tests/api/test_patient_create_setup.py",
+      "line": 15,
+      "rule": "generic-api-key",
+      "line_sha256": "ad80850dc2da8e1b71eb16a81379864fb64d9bf8c827785d3ba5fe1de508ffbc"
+    },
+    {
+      "file": "myrehab-backend/tests/api/test_sms_async_admin.py",
+      "line": 8,
+      "rule": "generic-api-key",
+      "line_sha256": "ad80850dc2da8e1b71eb16a81379864fb64d9bf8c827785d3ba5fe1de508ffbc"
+    },
+    {
+      "file": "myrehab-backend/tests/api/test_password_setup_e2e.py",
+      "line": 21,
+      "rule": "generic-api-key",
+      "line_sha256": "ad80850dc2da8e1b71eb16a81379864fb64d9bf8c827785d3ba5fe1de508ffbc"
+    },
+    {
+      "file": "myrehab-backend/tests/bench/env.py",
+      "line": 24,
+      "rule": "generic-api-key",
+      "line_sha256": "ad80850dc2da8e1b71eb16a81379864fb64d9bf8c827785d3ba5fe1de508ffbc"
+    },
+    {
+      "file": "myrehab-backend/tests/bench/env.py",
+      "line": 25,
+      "rule": "generic-api-key",
+      "line_sha256": "a77d266fbb4c793f5e393dcc028d96711ec1eb68ba066503d103f825a188457b"
+    },
+    {
+      "file": "myrehab-backend/tests/fixtures/provider_observation_sdk_kwargs.json",
+      "line": 43,
+      "rule": "generic-api-key",
+      "line_sha256": "65e2ab14705eeac3a003f8cbdec8a0454bf94a1aa1c0f1414e45839ce2333b65"
+    },
+    {
+      "file": "myrehab-backend/tests/unit/test_authoritative_sources_survive_selective_assessment.py",
+      "line": 71,
+      "rule": "generic-api-key",
+      "line_sha256": "f92ee80844a144b358a3d876d747d8bebf2243ad971981a56da76124aacefe89"
+    },
+    {
+      "file": "myrehab-backend/tests/unit/test_cron_routes_honour_the_llm_gate.py",
+      "line": 25,
+      "rule": "generic-api-key",
+      "line_sha256": "038d9a77e813a3fa37cb2f82c012922792beb264508ffbbabb23b39a69922a30"
+    },
+    {
+      "file": "myrehab-backend/tests/unit/test_config_validators_loud.py",
+      "line": 17,
+      "rule": "generic-api-key",
+      "line_sha256": "20bbf4341eefec897d7a147ce42c85627cdc88721a0031ebdab43133d4e31299"
+    },
+    {
+      "file": "myrehab-backend/tests/unit/test_config_validators_loud.py",
+      "line": 18,
+      "rule": "generic-api-key",
+      "line_sha256": "0cbde60d4e16b6b4721698387a2abaa86e0046b97936d93c7d9441c284d54db9"
+    },
+    {
+      "file": "myrehab-backend/tests/unit/test_encrypted_string_binary_column.py",
+      "line": 34,
+      "rule": "generic-api-key",
+      "line_sha256": "172727300d88b565ec350c5b71bec471d7907c53cb36e0f7103b358740083a9d"
+    },
+    {
+      "file": "myrehab-backend/tests/unit/test_env_file_is_hermetic.py",
+      "line": 114,
+      "rule": "generic-api-key",
+      "line_sha256": "20bbf4341eefec897d7a147ce42c85627cdc88721a0031ebdab43133d4e31299"
+    },
+    {
+      "file": "myrehab-backend/tests/unit/test_env_file_is_hermetic.py",
+      "line": 115,
+      "rule": "generic-api-key",
+      "line_sha256": "0cbde60d4e16b6b4721698387a2abaa86e0046b97936d93c7d9441c284d54db9"
+    },
+    {
+      "file": "myrehab-backend/tests/unit/test_config_db_sslmode.py",
+      "line": 29,
+      "rule": "generic-api-key",
+      "line_sha256": "1e00419e148e048b0b4f974b673b917a218860085eeec5348a8cf10abc72f900"
+    },
+    {
+      "file": "myrehab-backend/tests/unit/test_config_db_sslmode.py",
+      "line": 30,
+      "rule": "generic-api-key",
+      "line_sha256": "0cbde60d4e16b6b4721698387a2abaa86e0046b97936d93c7d9441c284d54db9"
+    },
+    {
+      "file": "myrehab-backend/tests/unit/test_config_production_guard.py",
+      "line": 50,
+      "rule": "generic-api-key",
+      "line_sha256": "1e00419e148e048b0b4f974b673b917a218860085eeec5348a8cf10abc72f900"
+    },
+    {
+      "file": "myrehab-backend/tests/unit/test_config_production_guard.py",
+      "line": 51,
+      "rule": "generic-api-key",
+      "line_sha256": "0cbde60d4e16b6b4721698387a2abaa86e0046b97936d93c7d9441c284d54db9"
+    },
+    {
+      "file": "myrehab-backend/tests/fixtures/cyrillic_415_language_public.json",
+      "line": 862,
+      "rule": "generic-api-key",
+      "line_sha256": "23c69fc13eec7dcf25bbaccee0b5da369cb3a6a76482cffbe6a43ed761357d84"
+    },
+    {
+      "file": "myrehab-backend/tests/fixtures/cyrillic_415_language_public.json",
+      "line": 934,
+      "rule": "generic-api-key",
+      "line_sha256": "95b0f2fc373d00c4d2cc58f68d2f015a0fe28905dee4aae7753e1d25ff2114d0"
+    },
+    {
+      "file": "myrehab-backend/tests/fixtures/cyrillic_415_language_public.json",
+      "line": 1048,
+      "rule": "generic-api-key",
+      "line_sha256": "a8e18b2f9ee5b8b8c2f61495cc56f11e058b6be21ee521bab238fab6d98eb00e"
+    },
+    {
+      "file": "myrehab-backend/tests/fixtures/cyrillic_415_language_public.json",
+      "line": 1188,
+      "rule": "generic-api-key",
+      "line_sha256": "43db828f067fa6d9de0f8d68bb6c8e86a6ecc5ceae1fb687924d05979dcf0417"
+    },
+    {
+      "file": "myrehab-backend/tests/fixtures/cyrillic_415_language_public.json",
+      "line": 1308,
+      "rule": "generic-api-key",
+      "line_sha256": "8a1d9ce54f6a77b2f6bcc715436e5400894885010f3cd7abc69eface272d5c42"
+    },
+    {
+      "file": "myrehab-backend/tests/fixtures/cyrillic_415_language_public.json",
+      "line": 1456,
+      "rule": "generic-api-key",
+      "line_sha256": "dbc5eac30c0d0661abd33f0db2745b949865708dead7eabc70a3ce381a15eff2"
+    },
+    {
+      "file": "myrehab-backend/tests/fixtures/cyrillic_415_language_public.json",
+      "line": 1579,
+      "rule": "generic-api-key",
+      "line_sha256": "d46e234d3f6c8c751f1de1dbfab2ad923f078dd15cfa08cae3004c7661dc4935"
+    },
+    {
+      "file": "myrehab-backend/tests/fixtures/cyrillic_415_language_public.json",
+      "line": 1730,
+      "rule": "generic-api-key",
+      "line_sha256": "11883a09f46b0d400b51f7bbbe0fdfae9fbe676639b58e8b1a97dc08b16caf66"
+    },
+    {
+      "file": "myrehab-backend/tests/fixtures/cyrillic_415_language_public.json",
+      "line": 1853,
+      "rule": "generic-api-key",
+      "line_sha256": "a31a77a8e5bc40aa681faf29889adf88badab74cb094590529661fa0a44dcb3b"
+    },
+    {
+      "file": "myrehab-backend/tests/unit/test_redis_failsafe.py",
+      "line": 11,
+      "rule": "generic-api-key",
+      "line_sha256": "ad80850dc2da8e1b71eb16a81379864fb64d9bf8c827785d3ba5fe1de508ffbc"
+    },
+    {
+      "file": "myrehab-backend/tests/unit/test_redis_password.py",
+      "line": 25,
+      "rule": "generic-api-key",
+      "line_sha256": "f82df04888125e86cd2664a3984d10fd9f496f03d75a3ac157a55089963f8b6b"
+    },
+    {
+      "file": "myrehab-backend/tests/unit/test_redis_password.py",
+      "line": 26,
+      "rule": "generic-api-key",
+      "line_sha256": "0764b660c7557aba1fac81222ad2a91a2ee139e32da2acdff460bdb7626df052"
+    },
+    {
+      "file": "myrehab-backend/tests/unit/test_redis_password.py",
+      "line": 43,
+      "rule": "generic-api-key",
+      "line_sha256": "f82df04888125e86cd2664a3984d10fd9f496f03d75a3ac157a55089963f8b6b"
+    },
+    {
+      "file": "myrehab-backend/tests/unit/test_redis_password.py",
+      "line": 44,
+      "rule": "generic-api-key",
+      "line_sha256": "0764b660c7557aba1fac81222ad2a91a2ee139e32da2acdff460bdb7626df052"
+    },
+    {
+      "file": "myrehab-backend/tests/unit/test_redis_password.py",
+      "line": 61,
+      "rule": "generic-api-key",
+      "line_sha256": "f82df04888125e86cd2664a3984d10fd9f496f03d75a3ac157a55089963f8b6b"
+    },
+    {
+      "file": "myrehab-backend/tests/unit/test_redis_password.py",
+      "line": 62,
+      "rule": "generic-api-key",
+      "line_sha256": "0764b660c7557aba1fac81222ad2a91a2ee139e32da2acdff460bdb7626df052"
+    },
+    {
+      "file": "myrehab-backend/tests/unit/test_redis_password.py",
+      "line": 79,
+      "rule": "generic-api-key",
+      "line_sha256": "f82df04888125e86cd2664a3984d10fd9f496f03d75a3ac157a55089963f8b6b"
+    },
+    {
+      "file": "myrehab-backend/tests/unit/test_redis_password.py",
+      "line": 80,
+      "rule": "generic-api-key",
+      "line_sha256": "0764b660c7557aba1fac81222ad2a91a2ee139e32da2acdff460bdb7626df052"
+    },
+    {
+      "file": "myrehab-backend/tests/unit/test_gemini_key_alias.py",
+      "line": 24,
+      "rule": "generic-api-key",
+      "line_sha256": "24ad7f95bf9120e96cb18e73777e3a42e5b4f9daa2649318d69f45e654d20270"
+    },
+    {
+      "file": "myrehab-backend/tests/unit/test_secret_material_distinctness.py",
+      "line": 40,
+      "rule": "generic-api-key",
+      "line_sha256": "20bbf4341eefec897d7a147ce42c85627cdc88721a0031ebdab43133d4e31299"
+    },
+    {
+      "file": "myrehab-backend/tests/unit/test_secret_material_distinctness.py",
+      "line": 41,
+      "rule": "generic-api-key",
+      "line_sha256": "0cbde60d4e16b6b4721698387a2abaa86e0046b97936d93c7d9441c284d54db9"
+    },
+    {
+      "file": "myrehab-backend/tests/unit/test_secret_material_distinctness.py",
+      "line": 84,
+      "rule": "generic-api-key",
+      "line_sha256": "82def07dea2e7fc9e528cca0c8f89db2d8992131ed4de359e2551a05594982bb"
+    },
+    {
+      "file": "myrehab-backend/tests/unit/test_secret_material_distinctness.py",
+      "line": 86,
+      "rule": "generic-api-key",
+      "line_sha256": "26e1a893535452befb79104bed45ebe3e3f150a1be9b3bfb59110653a8287919"
+    },
+    {
+      "file": "myrehab-backend/tests/unit/test_secret_material_distinctness.py",
+      "line": 87,
+      "rule": "generic-api-key",
+      "line_sha256": "a235e607adb3e3df84e0d2cb7434ece859eb0d7608ce7b00a9fd8f61e774b974"
+    },
+    {
+      "file": "myrehab-backend/tests/unit/test_seed_password_from_env.py",
+      "line": 83,
+      "rule": "generic-api-key",
+      "line_sha256": "463bfb409c2088b5084cdcc3365c56d372e153d4f4ce09d7e5b6d1a041628b22"
+    },
+    {
+      "file": "myrehab-backend/tests/unit/test_the_scheduler_has_its_own_pool.py",
+      "line": 575,
+      "rule": "generic-api-key",
+      "line_sha256": "cc4bd3077f3b50a09ba5a625625d46f356add2529ed22dd9d07b0852d4d5ea8d"
+    },
+    {
+      "file": "myrehab-backend/tests/unit/test_startup_secret_guards.py",
+      "line": 18,
+      "rule": "generic-api-key",
+      "line_sha256": "20bbf4341eefec897d7a147ce42c85627cdc88721a0031ebdab43133d4e31299"
+    },
+    {
+      "file": "myrehab-backend/tests/unit/test_startup_secret_guards.py",
+      "line": 19,
+      "rule": "generic-api-key",
+      "line_sha256": "0cbde60d4e16b6b4721698387a2abaa86e0046b97936d93c7d9441c284d54db9"
+    },
+    {
+      "file": "myrehab-frontend/apps/web/e2e/generation-retry-release.spec.ts",
+      "line": 153,
+      "rule": "generic-api-key",
+      "line_sha256": "b13f357d7c049b96afa1dd7e74f84c18a3023fe9808384cea11c319c4413f2d3"
+    },
+    {
+      "file": "myrehab-frontend/apps/web/e2e/fixtures/workspace-variants/exchange.json",
+      "line": 3704,
+      "rule": "generic-api-key",
+      "line_sha256": "fa364c2781c48b4985b8493cec00812dadf1c06e6e1f8522b370e02da35888d4"
+    },
+    {
+      "file": "myrehab-frontend/apps/web/e2e/fixtures/workspace-variants/exchange.json",
+      "line": 3725,
+      "rule": "generic-api-key",
+      "line_sha256": "fb786159f50e030982425cf18a02bea11726cbb17d2f50d38fd090c9d3ee3544"
+    },
+    {
+      "file": "myrehab-frontend/apps/web/e2e/fixtures/workspace-variants/exchange.json",
+      "line": 3741,
+      "rule": "generic-api-key",
+      "line_sha256": "fb786159f50e030982425cf18a02bea11726cbb17d2f50d38fd090c9d3ee3544"
+    },
+    {
+      "file": "rehab-generation-engine-v2/alembic/frozen/encryption_20261005.py",
+      "line": 223,
+      "rule": "generic-api-key",
+      "line_sha256": "6ab1280854e8a6c8ab071cc4db2635a1eb1ea92df7d4772a2173b1b2b110a99b"
+    },
+    {
+      "file": "myrehab-frontend/apps/web/src/locales/en.json",
+      "line": 2797,
+      "rule": "generic-api-key",
+      "line_sha256": "4689e18d385af63635e1926ee40f0c2e341c4192f0ea6b5e723bcb69ce66666f"
+    },
+    {
+      "file": "rehab-generation-engine-v2/app/core/encryption.py",
+      "line": 245,
+      "rule": "generic-api-key",
+      "line_sha256": "9aa94e30ce3109fb9a96ac815513db91eabd9f9ebe8743a167aa0775c7e5d59d"
+    },
+    {
+      "file": "rehab-generation-engine-v2/host-integration/apt-packages.lock",
+      "line": 3,
+      "rule": "generic-api-key",
+      "line_sha256": "ba8e8944f17273d85b38f1a3ba1f98549cf58c7caba4a839061f60ca66e5978f"
+    },
+    {
+      "file": "rehab-generation-engine-v2/ledger/resolutions/silent-roots.json",
+      "line": 20,
+      "rule": "generic-api-key",
+      "line_sha256": "dd11c1b1e7bf936adc761038066874e286e54d834ea1eab9ca0022781dd5122f"
+    },
+    {
+      "file": "rehab-generation-engine-v2/preview/fixtures/ru.json",
+      "line": 1109,
+      "rule": "generic-api-key",
+      "line_sha256": "a8df565ce3fd7cd98b0823380e2deb28cd8d59c74688e8865928b5a687259ac7"
+    },
+    {
+      "file": "rehab-generation-engine-v2/preview/fixtures/ru.json",
+      "line": 1134,
+      "rule": "generic-api-key",
+      "line_sha256": "9b894a12866358f83a71192549f70ab73ba9a760755fbc03338f1243ecab6a4a"
+    },
+    {
+      "file": "rehab-generation-engine-v2/tests/bench/env.py",
+      "line": 24,
+      "rule": "generic-api-key",
+      "line_sha256": "ad80850dc2da8e1b71eb16a81379864fb64d9bf8c827785d3ba5fe1de508ffbc"
+    },
+    {
+      "file": "rehab-generation-engine-v2/tests/bench/env.py",
+      "line": 25,
+      "rule": "generic-api-key",
+      "line_sha256": "a77d266fbb4c793f5e393dcc028d96711ec1eb68ba066503d103f825a188457b"
+    },
+    {
+      "file": "rehab-generation-engine-v2/preview/fixtures/uz.json",
+      "line": 1107,
+      "rule": "generic-api-key",
+      "line_sha256": "dad074eaa128415ee729fc8fed4da42c1243b80c33b4ade94554742ee4bbd9be"
+    },
+    {
+      "file": "rehab-generation-engine-v2/preview/fixtures/uz.json",
+      "line": 1132,
+      "rule": "generic-api-key",
+      "line_sha256": "d47bd3095f820f2bf5b8ca77ffc2dab83ba608c765c14ecb688fa91d6c7c347f"
+    },
+    {
+      "file": "rehab-generation-engine-v2/preview/fixtures/uz-cyrl.json",
+      "line": 1202,
+      "rule": "generic-api-key",
+      "line_sha256": "5e4dbc81f54be8b36887e75f54c50aacefce07225031265405496ddbf5e782e9"
+    },
+    {
+      "file": "rehab-generation-engine-v2/preview/fixtures/uz-cyrl.json",
+      "line": 1227,
+      "rule": "generic-api-key",
+      "line_sha256": "573ea592ae5dbaf03d1ff885701e1c59d6b9e8d671dc4ae9ddc6c728ee508e44"
+    },
+    {
+      "file": "rehab-generation-engine-v2/preview/fixtures/en.json",
+      "line": 1203,
+      "rule": "generic-api-key",
+      "line_sha256": "52ac4776be623e9701025724598de974be1c512d4e75b3a33f3f0aec206dd256"
+    },
+    {
+      "file": "rehab-generation-engine-v2/tests/fixtures/provider_observation_sdk_kwargs.json",
+      "line": 43,
+      "rule": "generic-api-key",
+      "line_sha256": "65e2ab14705eeac3a003f8cbdec8a0454bf94a1aa1c0f1414e45839ce2333b65"
+    },
+    {
+      "file": "rehab-generation-engine-v2/tests/migrations/test_no_new_migration_imports_live_app_code.py",
+      "line": 31,
+      "rule": "generic-api-key",
+      "line_sha256": "7b8181ff8cdee48ed23219ef6788eb052e021bda61fabbea81bf5a10d5e59ac8"
+    },
+    {
+      "file": "rehab-generation-engine-v2/tests/fixtures/cyrillic_415_language_public.json",
+      "line": 862,
+      "rule": "generic-api-key",
+      "line_sha256": "23c69fc13eec7dcf25bbaccee0b5da369cb3a6a76482cffbe6a43ed761357d84"
+    },
+    {
+      "file": "rehab-generation-engine-v2/tests/fixtures/cyrillic_415_language_public.json",
+      "line": 934,
+      "rule": "generic-api-key",
+      "line_sha256": "95b0f2fc373d00c4d2cc58f68d2f015a0fe28905dee4aae7753e1d25ff2114d0"
+    },
+    {
+      "file": "rehab-generation-engine-v2/tests/fixtures/cyrillic_415_language_public.json",
+      "line": 1048,
+      "rule": "generic-api-key",
+      "line_sha256": "a8e18b2f9ee5b8b8c2f61495cc56f11e058b6be21ee521bab238fab6d98eb00e"
+    },
+    {
+      "file": "rehab-generation-engine-v2/tests/fixtures/cyrillic_415_language_public.json",
+      "line": 1188,
+      "rule": "generic-api-key",
+      "line_sha256": "43db828f067fa6d9de0f8d68bb6c8e86a6ecc5ceae1fb687924d05979dcf0417"
+    },
+    {
+      "file": "rehab-generation-engine-v2/tests/fixtures/cyrillic_415_language_public.json",
+      "line": 1308,
+      "rule": "generic-api-key",
+      "line_sha256": "8a1d9ce54f6a77b2f6bcc715436e5400894885010f3cd7abc69eface272d5c42"
+    },
+    {
+      "file": "rehab-generation-engine-v2/tests/fixtures/cyrillic_415_language_public.json",
+      "line": 1456,
+      "rule": "generic-api-key",
+      "line_sha256": "dbc5eac30c0d0661abd33f0db2745b949865708dead7eabc70a3ce381a15eff2"
+    },
+    {
+      "file": "rehab-generation-engine-v2/tests/fixtures/cyrillic_415_language_public.json",
+      "line": 1579,
+      "rule": "generic-api-key",
+      "line_sha256": "d46e234d3f6c8c751f1de1dbfab2ad923f078dd15cfa08cae3004c7661dc4935"
+    },
+    {
+      "file": "rehab-generation-engine-v2/tests/fixtures/cyrillic_415_language_public.json",
+      "line": 1730,
+      "rule": "generic-api-key",
+      "line_sha256": "11883a09f46b0d400b51f7bbbe0fdfae9fbe676639b58e8b1a97dc08b16caf66"
+    },
+    {
+      "file": "rehab-generation-engine-v2/tests/fixtures/cyrillic_415_language_public.json",
+      "line": 1853,
+      "rule": "generic-api-key",
+      "line_sha256": "a31a77a8e5bc40aa681faf29889adf88badab74cb094590529661fa0a44dcb3b"
+    },
+    {
+      "file": "rehab-generation-engine-v2/tests/unit/test_authoritative_sources_survive_selective_assessment.py",
+      "line": 71,
+      "rule": "generic-api-key",
+      "line_sha256": "f92ee80844a144b358a3d876d747d8bebf2243ad971981a56da76124aacefe89"
+    },
+    {
+      "file": "rehab-generation-engine-v2/tests/unit/test_config_db_sslmode.py",
+      "line": 31,
+      "rule": "generic-api-key",
+      "line_sha256": "1e00419e148e048b0b4f974b673b917a218860085eeec5348a8cf10abc72f900"
+    },
+    {
+      "file": "rehab-generation-engine-v2/tests/unit/test_config_db_sslmode.py",
+      "line": 32,
+      "rule": "generic-api-key",
+      "line_sha256": "0cbde60d4e16b6b4721698387a2abaa86e0046b97936d93c7d9441c284d54db9"
+    },
+    {
+      "file": "rehab-generation-engine-v2/tests/unit/test_config_production_guard.py",
+      "line": 61,
+      "rule": "generic-api-key",
+      "line_sha256": "1e00419e148e048b0b4f974b673b917a218860085eeec5348a8cf10abc72f900"
+    },
+    {
+      "file": "rehab-generation-engine-v2/tests/unit/test_config_production_guard.py",
+      "line": 62,
+      "rule": "generic-api-key",
+      "line_sha256": "0cbde60d4e16b6b4721698387a2abaa86e0046b97936d93c7d9441c284d54db9"
+    },
+    {
+      "file": "rehab-generation-engine-v2/tests/unit/test_config_validators_loud.py",
+      "line": 17,
+      "rule": "generic-api-key",
+      "line_sha256": "20bbf4341eefec897d7a147ce42c85627cdc88721a0031ebdab43133d4e31299"
+    },
+    {
+      "file": "rehab-generation-engine-v2/tests/unit/test_config_validators_loud.py",
+      "line": 18,
+      "rule": "generic-api-key",
+      "line_sha256": "0cbde60d4e16b6b4721698387a2abaa86e0046b97936d93c7d9441c284d54db9"
+    },
+    {
+      "file": "rehab-generation-engine-v2/tests/unit/test_encrypted_string_binary_column.py",
+      "line": 35,
+      "rule": "generic-api-key",
+      "line_sha256": "172727300d88b565ec350c5b71bec471d7907c53cb36e0f7103b358740083a9d"
+    },
+    {
+      "file": "rehab-generation-engine-v2/tests/unit/test_env_file_is_hermetic.py",
+      "line": 115,
+      "rule": "generic-api-key",
+      "line_sha256": "20bbf4341eefec897d7a147ce42c85627cdc88721a0031ebdab43133d4e31299"
+    },
+    {
+      "file": "rehab-generation-engine-v2/tests/unit/test_env_file_is_hermetic.py",
+      "line": 116,
+      "rule": "generic-api-key",
+      "line_sha256": "0cbde60d4e16b6b4721698387a2abaa86e0046b97936d93c7d9441c284d54db9"
+    },
+    {
+      "file": "rehab-generation-engine-v2/tests/unit/test_seed_password_from_env.py",
+      "line": 83,
+      "rule": "generic-api-key",
+      "line_sha256": "463bfb409c2088b5084cdcc3365c56d372e153d4f4ce09d7e5b6d1a041628b22"
+    },
+    {
+      "file": "rehab-generation-engine-v2/tests/unit/test_secret_material_distinctness.py",
+      "line": 40,
+      "rule": "generic-api-key",
+      "line_sha256": "20bbf4341eefec897d7a147ce42c85627cdc88721a0031ebdab43133d4e31299"
+    },
+    {
+      "file": "rehab-generation-engine-v2/tests/unit/test_secret_material_distinctness.py",
+      "line": 41,
+      "rule": "generic-api-key",
+      "line_sha256": "0cbde60d4e16b6b4721698387a2abaa86e0046b97936d93c7d9441c284d54db9"
+    },
+    {
+      "file": "rehab-generation-engine-v2/tests/unit/test_secret_material_distinctness.py",
+      "line": 84,
+      "rule": "generic-api-key",
+      "line_sha256": "82def07dea2e7fc9e528cca0c8f89db2d8992131ed4de359e2551a05594982bb"
+    },
+    {
+      "file": "rehab-generation-engine-v2/tests/unit/test_secret_material_distinctness.py",
+      "line": 86,
+      "rule": "generic-api-key",
+      "line_sha256": "26e1a893535452befb79104bed45ebe3e3f150a1be9b3bfb59110653a8287919"
+    },
+    {
+      "file": "rehab-generation-engine-v2/tests/unit/test_secret_material_distinctness.py",
+      "line": 87,
+      "rule": "generic-api-key",
+      "line_sha256": "a235e607adb3e3df84e0d2cb7434ece859eb0d7608ce7b00a9fd8f61e774b974"
+    },
+    {
+      "file": "rehab-generation-engine-v2/tests/unit/test_startup_secret_guards.py",
+      "line": 18,
+      "rule": "generic-api-key",
+      "line_sha256": "20bbf4341eefec897d7a147ce42c85627cdc88721a0031ebdab43133d4e31299"
+    },
+    {
+      "file": "rehab-generation-engine-v2/tests/unit/test_startup_secret_guards.py",
+      "line": 19,
+      "rule": "generic-api-key",
+      "line_sha256": "0cbde60d4e16b6b4721698387a2abaa86e0046b97936d93c7d9441c284d54db9"
+    },
+    {
+      "file": "rehab-generation-engine-v2/uzcure-v4-engine/tests/test_final_root_gates.py",
+      "line": 112,
+      "rule": "generic-api-key",
+      "line_sha256": "366645a338b9bc4f20e73469c4276cb4ae55fa059f15e1ee0c657f78e668e73b"
+    },
+    {
+      "file": "rehab-generation-engine-v2/uzcure-v4-engine/contract/example-result.json",
+      "line": 1187,
+      "rule": "generic-api-key",
+      "line_sha256": "891e7546d9c5562dec426f83ba38ded60214b400c83140c3c40bd92ee2fac474"
+    },
+    {
+      "file": "rehab-generation-engine-v2/uzcure-v4-engine/tools/registry_v1259_v1260/verify_v1259_live.py",
+      "line": 22,
+      "rule": "generic-api-key",
+      "line_sha256": "6287c449e14b4b05709dccedfc58b8129ff6a324c4ad5ce8bc97cbac3d79c21a"
+    },
+    {
+      "file": "rehab-generation-engine-v2/uzcure-v4-engine/tools/registry_v1259_v1260/verify_v1260_live.py",
+      "line": 21,
+      "rule": "generic-api-key",
+      "line_sha256": "6287c449e14b4b05709dccedfc58b8129ff6a324c4ad5ce8bc97cbac3d79c21a"
+    },
+    {
+      "file": "rehab-generation-engine-v2/uzcure-v4-engine/tools/registry_v1259_v1260/deploy_v1259_production.sh",
+      "line": 4,
+      "rule": "generic-api-key",
+      "line_sha256": "e6bc1909b937911825b84bdcf24c3ac68b19d027c0fad5ebb59fd6d58d6df45a"
+    },
+    {
+      "file": "rehab-generation-engine-v2/uzcure-v4-engine/tools/registry_v1259_v1260/deploy_v1259_production.sh",
+      "line": 22,
+      "rule": "generic-api-key",
+      "line_sha256": "f466429f77889178fa5f0c0e9ec02133f4fb9c24dd45e1b64f55d87e7bf8175c"
+    },
+    {
+      "file": "rehab-generation-engine-v2/uzcure-v4-engine/tools/registry_v1262/verify_v1262_live.py",
+      "line": 9,
+      "rule": "generic-api-key",
+      "line_sha256": "6287c449e14b4b05709dccedfc58b8129ff6a324c4ad5ce8bc97cbac3d79c21a"
+    },
+    {
+      "file": "rehab-generation-engine-v2/uzcure-v4-engine/tests/test_registry_sync.py",
+      "line": 35,
+      "rule": "generic-api-key",
+      "line_sha256": "5b397345a19d4b9d519afdb4ca9d55f544dbd51affd29a5a3375ceba3f4915f2"
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+meta {
+  name: Escalate Doctor Notification
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{baseUrl}}/api/doctor/notifications/{{notificationId}}/escalate
+  body: none
+  auth: bearer
+}
+
+params:query {
+  ~reason: <string>
+}
+
+params:path {
+  notification_id: {{notificationId}}
+}
+
+auth:bearer {
+  token: {{doctorAccessToken}}
+}
+
+docs {
+  # Escalate Doctor Notification
+
+  `POST /api/doctor/notifications/{notification_id}/escalate`
+
+  Hand a clinical alert to the next clinician on the ladder, by hand.
+
+  §18.9's escalation existed only as a TIMEOUT: `critical_escalation_sweeper_job`
+  re-routes an alert nobody acknowledged. A doctor who reads an alert, knows
+  immediately it is not theirs to action, and wants it in front of someone
+  else had to wait out a clock designed for the case where they never looked.
+
+  Deliberately the same three columns and the same recipient ladder as the
+  sweeper (`next_recipient` -> peer clinician, then clinic admin), so the two
+  paths cannot disagree about who is next or about what an escalated row
+  looks like. What differs is only the trigger and `escalated_by`.
+
+  404 rather than 403 for a row the caller does not hold, matching every
+  other handler in this module: the existence of another doctor's alert is
+  itself patient information.
+
+  | | |
+  |---|---|
+  | App | `doctor` |
+  | Role required | `doctor` |
+  | Auth | Bearer `{{doctorAccessToken}}` |
+  | Route group | `doctor_write` |
+  | Rollout | `disabled` - reviewed and mounted, but NOT cleared for client rollout. It answers if you call it -- confirm with the backend team before shipping a screen on it. |
+
+  **Retry (server_idempotent).** Repeating the call produces the same end state, so a retry is safe -- but it is a WRITE, so retry with backoff, not in a tight loop.
+
+  **Background work.** Depends on `notification_delivery`. A 2xx means the request was accepted, not that the push was delivered.
+
+  ## Responses
+  - `200` Successful Response
+  - `422` Validation Error
+
+  ## Variables
+  - `{{notificationId}}` - filled in by `GET /api/patient/notifications`
+
+}

@@ -1,0 +1,760 @@
+{
+ "description": "Registry retrieval judged set, 2026-10-05. 44 English need phrases, one per distinct activity in the 69 exercises of the 24 recorded staging plans (16 invented), written as Call 1 writes a need (activity + constraint), never a registry name. Relevance was judged blind (pool = top 10 of the vector arm, lexical arm and equal-weight RRF, sorted by id, method hidden) by an independent agent from registry names and English instructions; not clinician-reviewed. Rows outside the pool are unjudged and count as not relevant. Measurement data, not engine code.",
+ "judge": "independent agent, names+instructions only, not clinician-reviewed",
+ "pool_depth": 10,
+ "needs": [
+  {
+   "need": "walking over obstacles under supervision",
+   "from_plan_items": [
+    "job00 STROKE_OBSTACLE_GAIT_001"
+   ],
+   "relevant": [
+    "CR_BAL_STEP_OVER_001",
+    "GER_FALL_OBSTACLE_WALK_001",
+    "STROKE_OBSTACLE_GAIT_001",
+    "STROKE_OBSTACLE_WALK_001"
+   ],
+   "borderline": [
+    "GERV3_014",
+    "PEDV3_011"
+   ]
+  },
+  {
+   "need": "coordinating head movement with gaze to reduce dizziness",
+   "from_plan_items": [
+    "job00 NEURO_VIS_VEST_001"
+   ],
+   "relevant": [
+    "NEUV3_040",
+    "VESTV3_001",
+    "VESTV3_002",
+    "VESTV3_003",
+    "VESTV3_004",
+    "VESTV3_005",
+    "VEST_GAZE_WALKING_001",
+    "VEST_VOR_CANCEL_001",
+    "VEST_VOR_X1_001",
+    "VEST_VOR_X1_HOR_001",
+    "VEST_VOR_X1_VER_001"
+   ],
+   "borderline": []
+  },
+  {
+   "need": "building endurance by walking",
+   "from_plan_items": [
+    "job00 NEURO_AEROBIC_ENDURE_001",
+    "job07 NEURO_AEROBIC_ENDURE_001"
+   ],
+   "relevant": [
+    "CARDV3_002",
+    "CARDV3_005",
+    "CARDV3_025",
+    "CR_EXT_DAILY_WALK_001",
+    "GERV3_006",
+    "GER_OSTEO_WEIGHT_BEAR_001",
+    "NEURO_BRAIN_GAIT_ENDUR_001",
+    "OA_AEROBIC_WALKING_001",
+    "PREHV3_007",
+    "PULMV3_001",
+    "PULM_COPD_WALK_ENDURANCE_001"
+   ],
+   "borderline": [
+    "NEURO_BRAIN_GAIT_OVER_001"
+   ]
+  },
+  {
+   "need": "working memory practice after brain injury",
+   "from_plan_items": [
+    "job00 NEURO_WORKING_MEM_001"
+   ],
+   "relevant": [
+    "COGNREHA_010",
+    "NEURO_WORKING_MEM_001"
+   ],
+   "borderline": [
+    "NEURO_COG_REHAB_TBI_001"
+   ]
+  },
+  {
+   "need": "handwriting practice with the right hand",
+   "from_plan_items": [
+    "job00 OCC_HANDWRITING_011"
+   ],
+   "relevant": [
+    "OCC_HANDWRITING_011",
+    "OTV3_013",
+    "STROKE_WRITING_001"
+   ],
+   "borderline": [
+    "SPEELANG_010"
+   ]
+  },
+  {
+   "need": "planning daily tasks around cognitive fatigue",
+   "from_plan_items": [
+    "job00 COGNREHA_025"
+   ],
+   "relevant": [
+    "COGNREHA_025",
+    "LONGCOVI_014",
+    "STROKE_FATIGUE_001"
+   ],
+   "borderline": [
+    "OTV3_026",
+    "PAINV3_025"
+   ]
+  },
+  {
+   "need": "standing balance with feet apart",
+   "from_plan_items": [
+    "job01 CR_BAL_FEET_APART_001"
+   ],
+   "relevant": [
+    "CR_BAL_FEET_APART_001",
+    "NEURO_BRAIN_BAL_STAND_STATIC_001"
+   ],
+   "borderline": [
+    "VESTV3_006"
+   ]
+  },
+  {
+   "need": "strengthening the thigh muscles for knee osteoarthritis",
+   "from_plan_items": [
+    "job01 OA_KNEE_QUAD_STRENGTH_001"
+   ],
+   "relevant": [
+    "OA_KNEE_QUAD_STRENGTH_001",
+    "KNEE_OA_SEATED_KNEE_EXT_001",
+    "RHEUV3_005",
+    "ACL_QUAD_SET_001",
+    "CR_EXT_ISO_QUAD_001",
+    "KNEE_MCL_QUAD_SET_001",
+    "KNEE_PCL_QUAD_SET_001",
+    "KNEE_PFJ_VMO_ISOM_001",
+    "KNEE_BURS_QUAD_ISOM_001"
+   ],
+   "borderline": [
+    "RHEUV3_006"
+   ]
+  },
+  {
+   "need": "practising kitchen tasks safely",
+   "from_plan_items": [
+    "job01 OCC_KITCHEN_007"
+   ],
+   "relevant": [
+    "LOWVISI_017",
+    "NEURO_DOMESTIC_001",
+    "OCC_KITCHEN_007",
+    "OTV3_007",
+    "OTV3_008",
+    "STROKE_KITCHEN_001",
+    "STROKE_MEAL_PREP_001"
+   ],
+   "borderline": [
+    "NEURO_IADL_001"
+   ]
+  },
+  {
+   "need": "balance while moving and changing direction",
+   "from_plan_items": [
+    "job02 NEURO_DYN_BALANCE_001",
+    "job22 NEURO_DYN_BALANCE_001"
+   ],
+   "relevant": [
+    "STROKE_DIRECTION_CHANGE_001",
+    "VEST_BALANCE_DYNAMIC_001",
+    "NEURO_DYN_BALANCE_001"
+   ],
+   "borderline": [
+    "SPORTV3_005",
+    "SPT_ACL_AGILITY_001",
+    "ANKLE_REACT_STEP_001",
+    "CR_EXT_DYN_BAL_001"
+   ]
+  },
+  {
+   "need": "walking while doing a thinking task",
+   "from_plan_items": [
+    "job02 OCC_DUAL_TASK_010"
+   ],
+   "relevant": [
+    "COG_DUAL_WALK_FLUENCY_001",
+    "COG_DUAL_WALK_SERIAL_001",
+    "GER_FALL_DUAL_TASK_001",
+    "NEUV3_012",
+    "OCC_DUAL_TASK_010",
+    "PD_DUAL_TASK_001",
+    "SPINE_DUAL_TASK_GAIT_001",
+    "TBI_DUAL_TASK_WALK_001"
+   ],
+   "borderline": [
+    "COG_VR_DUAL_001"
+   ]
+  },
+  {
+   "need": "practical use of the affected hand in daily activities",
+   "from_plan_items": [
+    "job02 NEURO_FUNC_HAND_001",
+    "job04 NEURO_FUNC_HAND_001"
+   ],
+   "relevant": [
+    "NEURO_FUNC_HAND_001",
+    "STROKE_FORCED_USE_001",
+    "PED_CP_CIMT_001",
+    "NEURO_CIMT_CP_001"
+   ],
+   "borderline": [
+    "ICUPICS_019"
+   ]
+  },
+  {
+   "need": "cognitive rehabilitation after traumatic brain injury",
+   "from_plan_items": [
+    "job02 NEURO_COG_REHAB_TBI_001"
+   ],
+   "relevant": [
+    "NEURO_COG_REHAB_TBI_001",
+    "NEUV3_032",
+    "NEURO_WORKING_MEM_001"
+   ],
+   "borderline": [
+    "NEURO_PERCEPT_RETRAIN_001",
+    "SPORTV3_026"
+   ]
+  },
+  {
+   "need": "graded walking with a set distance or time",
+   "from_plan_items": [
+    "job02 INVENTED",
+    "job11 INVENTED",
+    "job17 SPINE_POSTFUS_WALK_001"
+   ],
+   "relevant": [
+    "CP_FMS_WALK_001",
+    "CR_EXT_VAR_PACE_001",
+    "CR_WALK_INTERVAL_001",
+    "CR_WALK_OVERGROUND_STEADY_001",
+    "META_013",
+    "SPINE_WALK_TOLERANCE_001"
+   ],
+   "borderline": [
+    "NEURO_BRAIN_GAIT_ENDUR_001",
+    "GERV3_006",
+    "GER_DEM_GUIDED_WALK_001"
+   ]
+  },
+  {
+   "need": "walking on level ground with a walking aid",
+   "from_plan_items": [
+    "job03 INVENTED",
+    "job04 INVENTED",
+    "job10 INVENTED"
+   ],
+   "relevant": [
+    "ASSIORTH_011",
+    "CR_EXT_ASSIST_WALK_001",
+    "NEURO_BRAIN_GAIT_OVER_001",
+    "NEURO_OVERGROUND_GAIT_001",
+    "OA_AEROBIC_WALKING_001",
+    "TKA_GAIT_TRAINING_001"
+   ],
+   "borderline": [
+    "CR_WALK_OVERGROUND_STEADY_001"
+   ]
+  },
+  {
+   "need": "safe turning while walking",
+   "from_plan_items": [
+    "job03 NEURO_DYN_BALANCE_001",
+    "job10 INVENTED",
+    "job22 NEURO_TURNING_001"
+   ],
+   "relevant": [
+    "CR_WALK_STOPS_TURNS_001",
+    "NEURO_TURNING_001",
+    "NEUV3_027"
+   ],
+   "borderline": []
+  },
+  {
+   "need": "grasping and handling household objects",
+   "from_plan_items": [
+    "job03 INVENTED",
+    "job10 INVENTED",
+    "job12 HAND_OBJ_MANIP_001"
+   ],
+   "relevant": [
+    "NEURO_BRAIN_UL_GRASP_SIT_001",
+    "NEURO_REACH_GRASP_001",
+    "STROKE_OBJ_LIFT_001",
+    "STROKE_HAND_DEXTERITY_001",
+    "HAND_OBJ_MANIP_001"
+   ],
+   "borderline": [
+    "NEURO_SCI_UL_TENODESIS_001",
+    "AMPUPROS_027"
+   ]
+  },
+  {
+   "need": "gentle stretching of the calf and inner thigh muscles",
+   "from_plan_items": [
+    "job03 INVENTED",
+    "job10 INVENTED"
+   ],
+   "relevant": [
+    "ANKLE_PF_CALF_STRETCH_001",
+    "ANKLE_TOWEL_STRETCH_001",
+    "CR_FLEX_CALF_WALL_001",
+    "TKA_CALF_STRETCH_001"
+   ],
+   "borderline": [
+    "CR_EXT_LL_STRETCH_001"
+   ]
+  },
+  {
+   "need": "shifting weight from one leg to the other while standing",
+   "from_plan_items": [
+    "job04 INVENTED"
+   ],
+   "relevant": [
+    "ATAXIA_WEIGHT_SHIFT_001",
+    "CR_BAL_WEIGHT_SHIFT_001",
+    "NEURO_BRAIN_BAL_STAND_DYNAMIC_001",
+    "PROPRIOCEPTION_WEIGHT_SHIFT_001"
+   ],
+   "borderline": [
+    "AMPUPROS_014"
+   ]
+  },
+  {
+   "need": "standing up from a chair using the armrests",
+   "from_plan_items": [
+    "job04 INVENTED",
+    "job01 CR_RESIST_SIT_STAND_001",
+    "job06 TKA_SIT_TO_STAND_001",
+    "job07 NEURO_BRAIN_LL_STS_001",
+    "job15 STROKE_STS_001",
+    "job16 KNEE_OA_SIT_TO_STAND_001",
+    "job19 NEUV3_015"
+   ],
+   "relevant": [
+    "CR_RESIST_SIT_STAND_001",
+    "CR_STERN_SIT_STAND_SAFE_001",
+    "GER_FALL_SIT_STAND_001",
+    "HIP_OA_SIT_STAND_001",
+    "ICUPICS_008",
+    "KNEE_OA_SIT_TO_STAND_001",
+    "LONGCOVI_011",
+    "NEURO_BRAIN_LL_STS_001",
+    "NEURO_BRAIN_TRANS_SIT_STAND_001",
+    "STROKE_STS_001",
+    "TKA_SIT_TO_STAND_001"
+   ],
+   "borderline": []
+  },
+  {
+   "need": "assisted shoulder movement after a shoulder fracture",
+   "from_plan_items": [
+    "job05 SHLD_PROX_HUM_AAROM_001"
+   ],
+   "relevant": [
+    "SHLD_PROX_HUM_AAROM_001",
+    "SHLD_AAROM_FLEX_001",
+    "SHLD_AC_PROM_FLEX_001"
+   ],
+   "borderline": [
+    "STROKE_AAROM_UL_001",
+    "SHLD_AC_TABLE_SLIDE_001"
+   ]
+  },
+  {
+   "need": "raising the arm to strengthen the shoulder",
+   "from_plan_items": [
+    "job05 SHLD_DELTOID_RAISE_001"
+   ],
+   "relevant": [
+    "SHLD_DELTOID_RAISE_001",
+    "NEURO_BRAIN_UL_SHLD_ABD_SIT_001",
+    "NEURO_BRAIN_UL_SHLD_FLEX_SIT_001",
+    "NEURO_SCI_UL_SHLD_FLEX_001"
+   ],
+   "borderline": [
+    "BURNV3_007",
+    "SHLD_IMP_PRONE_W_001"
+   ]
+  },
+  {
+   "need": "pulling the foot up while seated",
+   "from_plan_items": [
+    "job07 NEURO_BRAIN_LL_ANKLE_DF_SIT_001"
+   ],
+   "relevant": [
+    "ANKLE_ROM_DF_001",
+    "BURNV3_012",
+    "MSKV3_025",
+    "NEURO_BRAIN_LL_ANKLE_DF_SIT_001",
+    "STROKE_TOE_RAISE_001"
+   ],
+   "borderline": [
+    "HIP_THA_ANKLE_PUMP_001"
+   ]
+  },
+  {
+   "need": "preparing posture before reaching or stepping",
+   "from_plan_items": [
+    "job07 NEURO_APA_001"
+   ],
+   "relevant": [
+    "NEURO_APA_001",
+    "NEUV3_014"
+   ],
+   "borderline": []
+  },
+  {
+   "need": "reaching for objects with the weak arm",
+   "from_plan_items": [
+    "job07 NEUV3_001",
+    "job08 NEURO_BRAIN_UL_REACH_SIT_001",
+    "job15 NEUV3_001"
+   ],
+   "relevant": [
+    "NEURO_BRAIN_UL_REACH_SIT_001",
+    "NEURO_BRAIN_UL_REACH_SUP_001",
+    "NEURO_REACH_GRASP_001",
+    "NEUV3_001"
+   ],
+   "borderline": [
+    "STROKE_BILATERAL_REACH_001"
+   ]
+  },
+  {
+   "need": "getting dressed independently",
+   "from_plan_items": [
+    "job07 ADL_DRESSING_001",
+    "job08 ADL_DRESSING_001"
+   ],
+   "relevant": [
+    "ADL_DRESSING_001",
+    "NEURO_FUNC_ADL_DRESS_LL_001",
+    "NEURO_FUNC_ADL_DRESS_UL_001",
+    "OCC_DRESSING_008",
+    "OTV3_001",
+    "OTV3_002",
+    "OTV3_003"
+   ],
+   "borderline": [
+    "CR_EXT_SELF_CARE_001"
+   ]
+  },
+  {
+   "need": "therapy for difficulty expressing words after stroke",
+   "from_plan_items": [
+    "job07 INVENTED",
+    "job15 INVENTED"
+   ],
+   "relevant": [
+    "STROKE_APHASIA_001",
+    "SPEELANG_025",
+    "STROKE_CONVERSE_001"
+   ],
+   "borderline": [
+    "SPEELANG_011",
+    "STROKE_WRITING_REHAB_001"
+   ]
+  },
+  {
+   "need": "standing still without losing balance",
+   "from_plan_items": [
+    "job08 NEURO_BRAIN_BAL_STAND_STATIC_001"
+   ],
+   "relevant": [
+    "NEURO_BRAIN_BAL_STAND_STATIC_001",
+    "VESTV3_006",
+    "VESTV3_007",
+    "VEST_BALANCE_STATIC_001",
+    "VEST_ROMBERG_PROG_001",
+    "GER_FALL_TANDEM_STAND_001",
+    "ACL_BALANCE_SINGLE_001",
+    "CR_BAL_SINGLE_LEG_001",
+    "GER_FALL_SINGLE_LEG_001",
+    "HIP_FX_BALANCE_001",
+    "NEURO_BRAIN_BAL_SINGLE_LEG_001"
+   ],
+   "borderline": [
+    "CR_BAL_SIT_STAND_HOLD_001",
+    "COG_DUAL_BALANCE_001"
+   ]
+  },
+  {
+   "need": "practising walking during real tasks",
+   "from_plan_items": [
+    "job08 NEURO_BRAIN_GAIT_TASK_001"
+   ],
+   "relevant": [
+    "NEURO_BRAIN_GAIT_TASK_001",
+    "NEURO_TASK_WALK_001"
+   ],
+   "borderline": [
+    "STROKE_COMMUNITY_WALK_001",
+    "STROKE_REAL_WORLD_001",
+    "VOCACOMM_014"
+   ]
+  },
+  {
+   "need": "moving the arm through its range after stroke",
+   "from_plan_items": [
+    "job09 STROKE_AROM_UL_001"
+   ],
+   "relevant": [
+    "STROKE_AROM_UL_001",
+    "STROKE_AAROM_UL_001",
+    "STROKE_PROM_SHLD_001",
+    "BRACHIAL_AROM_001",
+    "BRACHIAL_PROM_001",
+    "NEURO_SCI_UL_SHLD_FLEX_001"
+   ],
+   "borderline": [
+    "NEURO_SCI_UL_SHLD_EXT_001",
+    "CR_FLEX_SHOULDER_FLEX_001",
+    "ELBOW_FLEX_EXT_001"
+   ]
+  },
+  {
+   "need": "doing up buttons and zips",
+   "from_plan_items": [
+    "job09 OCC_DRESSING_008"
+   ],
+   "relevant": [
+    "OCC_DRESSING_008",
+    "STROKE_BUTTON_SIM_001",
+    "STROKE_ZIPPER_001"
+   ],
+   "borderline": []
+  },
+  {
+   "need": "walking outdoors in the community",
+   "from_plan_items": [
+    "job09 STROKE_COMMUNITY_WALK_001"
+   ],
+   "relevant": [
+    "CR_WALK_OUTDOOR_001",
+    "GERV3_006",
+    "NEURO_BRAIN_GAIT_OUTDOOR_001",
+    "STROKE_COMMUNITY_WALK_001",
+    "VESTV3_022",
+    "NEUV3_033"
+   ],
+   "borderline": [
+    "VOCACOMM_016",
+    "CR_WALK_HILL_001"
+   ]
+  },
+  {
+   "need": "climbing stairs holding a handrail",
+   "from_plan_items": [
+    "job10 INVENTED",
+    "job17 GER_FALL_STAIR_TRAIN_001",
+    "job19 GER_FALL_STAIR_TRAIN_001"
+   ],
+   "relevant": [
+    "ASSIORTH_013",
+    "ASSIORTH_014",
+    "CR_AEROBIC_STAIRS_001",
+    "CR_EXT_STAIR_NEG_001",
+    "GERV3_012",
+    "GER_FALL_STAIR_TRAIN_001",
+    "HIP_THA_STAIR_TRAIN_001",
+    "KNEE_TKA_STAIR_TRAIN_001",
+    "NEURO_BRAIN_GAIT_STAIR_001",
+    "NEUV3_011",
+    "PULMV3_022"
+   ],
+   "borderline": [
+    "AMPUPROS_018"
+   ]
+  },
+  {
+   "need": "activating the deep abdominal muscles for low back pain",
+   "from_plan_items": [
+    "job11 SPINE_LBP_TA_DRAW_IN_001",
+    "job17 SPINE_LBP_TA_DRAW_IN_001"
+   ],
+   "relevant": [
+    "SPINE_LBP_TA_DRAW_IN_001",
+    "MSKV3_004"
+   ],
+   "borderline": [
+    "CR_RESIST_ABD_BRACE_001",
+    "CR_EXT_CORE_SEATED_001",
+    "PELFV3_014"
+   ]
+  },
+  {
+   "need": "lifting the toes and front of the foot",
+   "from_plan_items": [
+    "job11 ANKLE_TOE_RAISE_001",
+    "job17 ANKLE_TOE_RAISE_001"
+   ],
+   "relevant": [
+    "ANKLE_TOE_RAISE_001",
+    "ANKLE_ROM_DF_001",
+    "BURNV3_012",
+    "MSKV3_025",
+    "NEURO_BRAIN_LL_ANKLE_DF_SIT_001",
+    "STROKE_TOE_RAISE_001"
+   ],
+   "borderline": [
+    "CR_WARMUP_HEEL_TOE_ROCK_001",
+    "HIP_THA_ANKLE_PUMP_001"
+   ]
+  },
+  {
+   "need": "walking practice on flat ground after stroke",
+   "from_plan_items": [
+    "job13 NEURO_OVERGROUND_GAIT_001"
+   ],
+   "relevant": [
+    "NEURO_BRAIN_GAIT_OVER_001",
+    "STROKE_WALKER_001",
+    "CR_WALK_OVERGROUND_STEADY_001"
+   ],
+   "borderline": [
+    "HIP_THA_GAIT_TRAIN_001"
+   ]
+  },
+  {
+   "need": "reducing the risk of falls after stroke",
+   "from_plan_items": [
+    "job13 STROKE_FALL_PREV_001"
+   ],
+   "relevant": [
+    "STROKE_FALL_PREV_001"
+   ],
+   "borderline": [
+    "GER_FALL_TAI_CHI_001"
+   ]
+  },
+  {
+   "need": "moving between bed, chair and toilet",
+   "from_plan_items": [
+    "job14 ADL_TRANSFER_TRAINING_001"
+   ],
+   "relevant": [
+    "ARTHR_TRANSFER_001",
+    "CR_EXT_TRANSFER_001",
+    "ICUPICS_009",
+    "NEURO_BRAIN_TRANS_BED_CHAIR_001",
+    "NEURO_FUNC_ADL_TOILET_001",
+    "NEURO_SCI_TRANS_PIVOT_001",
+    "OTV3_005",
+    "SPINCORDINJU_006",
+    "WHEESEAT_010",
+    "WHEESEAT_011"
+   ],
+   "borderline": []
+  },
+  {
+   "need": "walking with a cane with a physiotherapist",
+   "from_plan_items": [
+    "job15 INVENTED"
+   ],
+   "relevant": [
+    "ASSIORTH_002",
+    "ASSIORTH_003",
+    "GERV3_017"
+   ],
+   "borderline": [
+    "ASSIORTH_013",
+    "HIP_THA_GAIT_TRAIN_001"
+   ]
+  },
+  {
+   "need": "communication practice for everyday conversation",
+   "from_plan_items": [
+    "job15 INVENTED"
+   ],
+   "relevant": [
+    "SPEELANG_007",
+    "SPEELANG_025",
+    "SPEELANG_026",
+    "STROKE_CONVERSE_001",
+    "MENTPSYC_008"
+   ],
+   "borderline": [
+    "SPEELANG_008",
+    "HEARAUDI_024",
+    "VOCACOMM_012"
+   ]
+  },
+  {
+   "need": "straightening the knee while seated",
+   "from_plan_items": [
+    "job16 KNEE_OA_SEATED_KNEE_EXT_001"
+   ],
+   "relevant": [
+    "CR_RESIST_KNEE_EXT_001",
+    "KNEE_OA_SEATED_KNEE_EXT_001",
+    "NEURO_BRAIN_LL_KNEE_EXT_SIT_001"
+   ],
+   "borderline": []
+  },
+  {
+   "need": "low-impact cycling on a stationary bike",
+   "from_plan_items": [
+    "job16 KNEE_OA_CYCLING_001"
+   ],
+   "relevant": [
+    "ACL_BIKE_001",
+    "CR_CHD_CYCLING_001",
+    "CR_CYCLE_LOW_RPM_001",
+    "CR_CYCLE_UPRIGHT_STEADY_001",
+    "CR_HCM_CYCLING_001",
+    "CR_PACER_SEATED_CYCLE_001",
+    "CR_PAD_CYCLE_001",
+    "HIP_FAI_BIKE_001",
+    "HIP_OA_CYCLING_001",
+    "KNEE_OA_CYCLING_001",
+    "MS_AEROBIC_CYCLING_001",
+    "OA_CYCLING_001",
+    "RHEUM_CYCLING_011",
+    "SPINE_STEN_CYCLING_001",
+    "STROKE_CYCLING_001"
+   ],
+   "borderline": [
+    "CR_EXT_HOME_CYCLE_001"
+   ]
+  },
+  {
+   "need": "walking in short intervals paced by symptoms",
+   "from_plan_items": [
+    "job19 SPINE_WALK_TOLERANCE_001"
+   ],
+   "relevant": [
+    "CARDV3_015",
+    "CARDV3_016",
+    "CR_STERN_WALK_SHORT_001",
+    "CR_WALK_INTERVAL_001",
+    "LONGCOVI_023",
+    "ONCO_INTERVAL_WALK_009",
+    "PALLV3_005",
+    "SPINE_WALK_TOLERANCE_001"
+   ],
+   "borderline": [
+    "CARDV3_002",
+    "CR_EXT_VAR_PACE_001",
+    "PULM_6MWT_TRAIN_001"
+   ]
+  },
+  {
+   "need": "slow flowing movement practice to prevent falls",
+   "from_plan_items": [
+    "job22 GER_FALL_TAI_CHI_001"
+   ],
+   "relevant": [
+    "GER_FALL_TAI_CHI_001"
+   ],
+   "borderline": []
+  }
+ ]
+}

@@ -1,0 +1,4803 @@
+{
+ "created": "2026-11-17 01:26",
+ "model": "gpt-6-sol/medium",
+ "provenance": "ai_proposed",
+ "raw_labels": 683,
+ "mapped": 683,
+ "missing": [],
+ "codes": 439,
+ "groups": 68,
+ "usage": {
+  "model": "gpt-6-sol",
+  "effort": "medium",
+  "seconds": 138.1,
+  "input_tokens": 24563,
+  "cached_tokens": 0,
+  "output_tokens": 26179,
+  "reasoning_tokens": 98,
+  "cost_usd": 0.31092
+ },
+ "map": {
+  "ANCA_vasculitis": {
+   "raw": "ANCA_vasculitis",
+   "code": "anca_associated_vasculitis",
+   "group": "systemic_autoimmune",
+   "label_en": "ANCA-associated vasculitis",
+   "phase_hint": null
+  },
+  "ARDS": {
+   "raw": "ARDS",
+   "code": "acute_respiratory_distress_syndrome",
+   "group": "pulmonary_acute",
+   "label_en": "Acute respiratory distress syndrome",
+   "phase_hint": null
+  },
+  "CMC_arthritis": {
+   "raw": "CMC_arthritis",
+   "code": "thumb_cmc_osteoarthritis",
+   "group": "osteoarthritis",
+   "label_en": "Thumb CMC arthritis",
+   "phase_hint": null
+  },
+  "COPD": {
+   "raw": "COPD",
+   "code": "copd",
+   "group": "pulmonary_chronic",
+   "label_en": "COPD",
+   "phase_hint": null
+  },
+  "COPD_exacerbation": {
+   "raw": "COPD_exacerbation",
+   "code": "copd",
+   "group": "pulmonary_chronic",
+   "label_en": "COPD",
+   "phase_hint": "exacerbation"
+  },
+  "CREST": {
+   "raw": "CREST",
+   "code": "systemic_sclerosis",
+   "group": "systemic_autoimmune",
+   "label_en": "Systemic sclerosis",
+   "phase_hint": "limited_cutaneous"
+  },
+  "CRPS": {
+   "raw": "CRPS",
+   "code": "complex_regional_pain_syndrome",
+   "group": "chronic_pain",
+   "label_en": "Complex regional pain syndrome",
+   "phase_hint": null
+  },
+  "GPA": {
+   "raw": "GPA",
+   "code": "granulomatosis_with_polyangiitis",
+   "group": "systemic_autoimmune",
+   "label_en": "Granulomatosis with polyangiitis",
+   "phase_hint": null
+  },
+  "ICU_acquired_weakness": {
+   "raw": "ICU_acquired_weakness",
+   "code": "icu_acquired_weakness",
+   "group": "critical_illness",
+   "label_en": "ICU-acquired weakness",
+   "phase_hint": null
+  },
+  "ILD": {
+   "raw": "ILD",
+   "code": "interstitial_lung_disease",
+   "group": "pulmonary_interstitial",
+   "label_en": "Interstitial lung disease",
+   "phase_hint": null
+  },
+  "ITB_syndrome": {
+   "raw": "ITB_syndrome",
+   "code": "iliotibial_band_syndrome",
+   "group": "lower_limb_soft_tissue",
+   "label_en": "Iliotibial band syndrome",
+   "phase_hint": null
+  },
+  "JIA": {
+   "raw": "JIA",
+   "code": "juvenile_idiopathic_arthritis",
+   "group": "inflammatory_arthritis",
+   "label_en": "Juvenile idiopathic arthritis",
+   "phase_hint": null
+  },
+  "PTTD": {
+   "raw": "PTTD",
+   "code": "posterior_tibial_tendon_dysfunction",
+   "group": "lower_limb_tendinopathy",
+   "label_en": "Posterior tibial tendon dysfunction",
+   "phase_hint": null
+  },
+  "SIJ_dysfunction": {
+   "raw": "SIJ_dysfunction",
+   "code": "sacroiliac_joint_pain",
+   "group": "spine_pain",
+   "label_en": "Sacroiliac joint pain",
+   "phase_hint": null
+  },
+  "SLE": {
+   "raw": "SLE",
+   "code": "systemic_lupus_erythematosus",
+   "group": "systemic_autoimmune",
+   "label_en": "Systemic lupus erythematosus",
+   "phase_hint": null
+  },
+  "TMJ_dysfunction": {
+   "raw": "TMJ_dysfunction",
+   "code": "temporomandibular_disorder",
+   "group": "orofacial_disorder",
+   "label_en": "Temporomandibular disorder",
+   "phase_hint": null
+  },
+  "ac_joint_separation_grade1_2": {
+   "raw": "ac_joint_separation_grade1_2",
+   "code": "acromioclavicular_joint_sprain",
+   "group": "shoulder_soft_tissue",
+   "label_en": "AC joint sprain",
+   "phase_hint": "grade1_2"
+  },
+  "ac_joint_sprain": {
+   "raw": "ac_joint_sprain",
+   "code": "acromioclavicular_joint_sprain",
+   "group": "shoulder_soft_tissue",
+   "label_en": "AC joint sprain",
+   "phase_hint": null
+  },
+  "achilles_repair": {
+   "raw": "achilles_repair",
+   "code": "achilles_tendon_rupture_repair",
+   "group": "lower_limb_tendon_repair",
+   "label_en": "Achilles tendon repair",
+   "phase_hint": "postop"
+  },
+  "achilles_tendinopathy": {
+   "raw": "achilles_tendinopathy",
+   "code": "achilles_tendinopathy",
+   "group": "lower_limb_tendinopathy",
+   "label_en": "Achilles tendinopathy",
+   "phase_hint": null
+  },
+  "achilles_tendinopathy_midportion": {
+   "raw": "achilles_tendinopathy_midportion",
+   "code": "midportion_achilles_tendinopathy",
+   "group": "lower_limb_tendinopathy",
+   "label_en": "Midportion Achilles tendinopathy",
+   "phase_hint": null
+  },
+  "achilles_tendinopathy_reactive": {
+   "raw": "achilles_tendinopathy_reactive",
+   "code": "achilles_tendinopathy",
+   "group": "lower_limb_tendinopathy",
+   "label_en": "Achilles tendinopathy",
+   "phase_hint": "reactive"
+  },
+  "acl_deficiency": {
+   "raw": "acl_deficiency",
+   "code": "acl_injury",
+   "group": "knee_ligament_injury",
+   "label_en": "ACL deficiency",
+   "phase_hint": null
+  },
+  "acl_prevention": {
+   "raw": "acl_prevention",
+   "code": "acl_injury_prevention",
+   "group": "non_diagnostic",
+   "label_en": "ACL injury prevention",
+   "phase_hint": null
+  },
+  "acl_prevention_youth": {
+   "raw": "acl_prevention_youth",
+   "code": "acl_injury_prevention",
+   "group": "non_diagnostic",
+   "label_en": "Youth ACL injury prevention",
+   "phase_hint": "youth"
+  },
+  "acl_reconstruction": {
+   "raw": "acl_reconstruction",
+   "code": "acl_reconstruction",
+   "group": "knee_ligament_injury",
+   "label_en": "ACL reconstruction",
+   "phase_hint": null
+  },
+  "acl_reconstruction_rts": {
+   "raw": "acl_reconstruction_rts",
+   "code": "acl_reconstruction",
+   "group": "knee_ligament_injury",
+   "label_en": "ACL reconstruction",
+   "phase_hint": "return_to_sport"
+  },
+  "acl_rehab_advanced": {
+   "raw": "acl_rehab_advanced",
+   "code": "acl_injury",
+   "group": "knee_ligament_injury",
+   "label_en": "ACL injury rehabilitation",
+   "phase_hint": "advanced"
+  },
+  "acl_rehab_late": {
+   "raw": "acl_rehab_late",
+   "code": "acl_injury",
+   "group": "knee_ligament_injury",
+   "label_en": "ACL injury rehabilitation",
+   "phase_hint": "late"
+  },
+  "acute_lbp": {
+   "raw": "acute_lbp",
+   "code": "low_back_pain",
+   "group": "spine_pain",
+   "label_en": "Low back pain",
+   "phase_hint": "acute"
+  },
+  "acute_spinal_fracture": {
+   "raw": "acute_spinal_fracture",
+   "code": "vertebral_fracture",
+   "group": "spine_fracture",
+   "label_en": "Vertebral fracture",
+   "phase_hint": "acute"
+  },
+  "adductor_strain": {
+   "raw": "adductor_strain",
+   "code": "adductor_strain",
+   "group": "lower_limb_soft_tissue",
+   "label_en": "Adductor strain",
+   "phase_hint": null
+  },
+  "adductor_strain_rehab": {
+   "raw": "adductor_strain_rehab",
+   "code": "adductor_strain",
+   "group": "lower_limb_soft_tissue",
+   "label_en": "Adductor strain",
+   "phase_hint": "rehab"
+  },
+  "adhesive_capsulitis": {
+   "raw": "adhesive_capsulitis",
+   "code": "adhesive_capsulitis",
+   "group": "shoulder_soft_tissue",
+   "label_en": "Adhesive capsulitis",
+   "phase_hint": null
+  },
+  "adhesive_capsulitis_freezing": {
+   "raw": "adhesive_capsulitis_freezing",
+   "code": "adhesive_capsulitis",
+   "group": "shoulder_soft_tissue",
+   "label_en": "Adhesive capsulitis",
+   "phase_hint": "freezing"
+  },
+  "adhesive_capsulitis_frozen": {
+   "raw": "adhesive_capsulitis_frozen",
+   "code": "adhesive_capsulitis",
+   "group": "shoulder_soft_tissue",
+   "label_en": "Adhesive capsulitis",
+   "phase_hint": "frozen"
+  },
+  "adhesive_capsulitis_thawing": {
+   "raw": "adhesive_capsulitis_thawing",
+   "code": "adhesive_capsulitis",
+   "group": "shoulder_soft_tissue",
+   "label_en": "Adhesive capsulitis",
+   "phase_hint": "thawing"
+  },
+  "adl_deficit": {
+   "raw": "adl_deficit",
+   "code": "adl_deficit",
+   "group": "functional_impairment",
+   "label_en": "ADL limitation",
+   "phase_hint": null
+  },
+  "adolescent_idiopathic_scoliosis": {
+   "raw": "adolescent_idiopathic_scoliosis",
+   "code": "adolescent_idiopathic_scoliosis",
+   "group": "spine_deformity",
+   "label_en": "Adolescent idiopathic scoliosis",
+   "phase_hint": null
+  },
+  "allodynia": {
+   "raw": "allodynia",
+   "code": "allodynia",
+   "group": "chronic_pain",
+   "label_en": "Allodynia",
+   "phase_hint": null
+  },
+  "als": {
+   "raw": "als",
+   "code": "amyotrophic_lateral_sclerosis",
+   "group": "neuro_progressive",
+   "label_en": "Amyotrophic lateral sclerosis",
+   "phase_hint": null
+  },
+  "alzheimer": {
+   "raw": "alzheimer",
+   "code": "alzheimers_disease",
+   "group": "dementia",
+   "label_en": "Alzheimer disease",
+   "phase_hint": null
+  },
+  "alzheimers_mobility": {
+   "raw": "alzheimers_mobility",
+   "code": "alzheimers_disease",
+   "group": "dementia",
+   "label_en": "Alzheimer disease",
+   "phase_hint": null
+  },
+  "alzheimers_moderate_severe": {
+   "raw": "alzheimers_moderate_severe",
+   "code": "alzheimers_disease",
+   "group": "dementia",
+   "label_en": "Alzheimer disease",
+   "phase_hint": "moderate_severe"
+  },
+  "ankle_fracture": {
+   "raw": "ankle_fracture",
+   "code": "ankle_fracture",
+   "group": "lower_limb_fracture",
+   "label_en": "Ankle fracture",
+   "phase_hint": null
+  },
+  "ankle_fracture_postop": {
+   "raw": "ankle_fracture_postop",
+   "code": "ankle_fracture",
+   "group": "lower_limb_fracture",
+   "label_en": "Ankle fracture",
+   "phase_hint": "postop"
+  },
+  "ankle_orif": {
+   "raw": "ankle_orif",
+   "code": "ankle_fracture",
+   "group": "lower_limb_fracture",
+   "label_en": "Ankle fracture",
+   "phase_hint": "post_orif"
+  },
+  "ankle_osteoarthritis": {
+   "raw": "ankle_osteoarthritis",
+   "code": "ankle_osteoarthritis",
+   "group": "osteoarthritis",
+   "label_en": "Ankle osteoarthritis",
+   "phase_hint": null
+  },
+  "ankle_prevention": {
+   "raw": "ankle_prevention",
+   "code": "ankle_injury_prevention",
+   "group": "non_diagnostic",
+   "label_en": "Ankle injury prevention",
+   "phase_hint": null
+  },
+  "ankle_sprain": {
+   "raw": "ankle_sprain",
+   "code": "ankle_sprain",
+   "group": "ankle_ligament_injury",
+   "label_en": "Ankle sprain",
+   "phase_hint": null
+  },
+  "ankle_sprain_chronic": {
+   "raw": "ankle_sprain_chronic",
+   "code": "chronic_ankle_instability",
+   "group": "ankle_ligament_injury",
+   "label_en": "Chronic ankle instability",
+   "phase_hint": "chronic"
+  },
+  "ankle_sprain_grade1": {
+   "raw": "ankle_sprain_grade1",
+   "code": "ankle_sprain",
+   "group": "ankle_ligament_injury",
+   "label_en": "Ankle sprain",
+   "phase_hint": "grade1"
+  },
+  "ankle_sprain_grade2": {
+   "raw": "ankle_sprain_grade2",
+   "code": "ankle_sprain",
+   "group": "ankle_ligament_injury",
+   "label_en": "Ankle sprain",
+   "phase_hint": "grade2"
+  },
+  "ankle_sprain_grade3": {
+   "raw": "ankle_sprain_grade3",
+   "code": "ankle_sprain",
+   "group": "ankle_ligament_injury",
+   "label_en": "Ankle sprain",
+   "phase_hint": "grade3"
+  },
+  "ankle_sprain_rts": {
+   "raw": "ankle_sprain_rts",
+   "code": "ankle_sprain",
+   "group": "ankle_ligament_injury",
+   "label_en": "Ankle sprain",
+   "phase_hint": "return_to_sport"
+  },
+  "ankle_stiffness": {
+   "raw": "ankle_stiffness",
+   "code": "ankle_stiffness",
+   "group": "musculoskeletal_impairment",
+   "label_en": "Ankle stiffness",
+   "phase_hint": null
+  },
+  "ankle_weakness": {
+   "raw": "ankle_weakness",
+   "code": "ankle_weakness",
+   "group": "musculoskeletal_impairment",
+   "label_en": "Ankle weakness",
+   "phase_hint": null
+  },
+  "ankylosing_spondylitis": {
+   "raw": "ankylosing_spondylitis",
+   "code": "axial_spondyloarthritis",
+   "group": "inflammatory_spine",
+   "label_en": "Axial spondyloarthritis",
+   "phase_hint": null
+  },
+  "anterior_knee_pain": {
+   "raw": "anterior_knee_pain",
+   "code": "patellofemoral_pain",
+   "group": "knee_pain",
+   "label_en": "Patellofemoral pain",
+   "phase_hint": null
+  },
+  "anterior_pelvic_tilt": {
+   "raw": "anterior_pelvic_tilt",
+   "code": "anterior_pelvic_tilt",
+   "group": "musculoskeletal_impairment",
+   "label_en": "Anterior pelvic tilt",
+   "phase_hint": null
+  },
+  "anxiety_breathing_pattern": {
+   "raw": "anxiety_breathing_pattern",
+   "code": "dysfunctional_breathing",
+   "group": "breathing_disorder",
+   "label_en": "Dysfunctional breathing",
+   "phase_hint": null
+  },
+  "ards_recovery": {
+   "raw": "ards_recovery",
+   "code": "acute_respiratory_distress_syndrome",
+   "group": "pulmonary_acute",
+   "label_en": "Acute respiratory distress syndrome",
+   "phase_hint": "recovery"
+  },
+  "arrhythmia": {
+   "raw": "arrhythmia",
+   "code": "cardiac_arrhythmia",
+   "group": "cardiac_arrhythmia",
+   "label_en": "Cardiac arrhythmia",
+   "phase_hint": null
+  },
+  "asthma": {
+   "raw": "asthma",
+   "code": "asthma",
+   "group": "pulmonary_chronic",
+   "label_en": "Asthma",
+   "phase_hint": null
+  },
+  "asthma_deconditioning": {
+   "raw": "asthma_deconditioning",
+   "code": "asthma",
+   "group": "pulmonary_chronic",
+   "label_en": "Asthma",
+   "phase_hint": null
+  },
+  "asthma_exercise_intolerance": {
+   "raw": "asthma_exercise_intolerance",
+   "code": "asthma",
+   "group": "pulmonary_chronic",
+   "label_en": "Asthma",
+   "phase_hint": null
+  },
+  "asthma_severe": {
+   "raw": "asthma_severe",
+   "code": "asthma",
+   "group": "pulmonary_chronic",
+   "label_en": "Asthma",
+   "phase_hint": "severe"
+  },
+  "athletic_pubalgia": {
+   "raw": "athletic_pubalgia",
+   "code": "athletic_pubalgia",
+   "group": "lower_limb_soft_tissue",
+   "label_en": "Athletic pubalgia",
+   "phase_hint": null
+  },
+  "atrial_fibrillation": {
+   "raw": "atrial_fibrillation",
+   "code": "atrial_fibrillation",
+   "group": "cardiac_arrhythmia",
+   "label_en": "Atrial fibrillation",
+   "phase_hint": null
+  },
+  "axial_spondyloarthritis": {
+   "raw": "axial_spondyloarthritis",
+   "code": "axial_spondyloarthritis",
+   "group": "inflammatory_spine",
+   "label_en": "Axial spondyloarthritis",
+   "phase_hint": null
+  },
+  "balance_impairment": {
+   "raw": "balance_impairment",
+   "code": "balance_impairment",
+   "group": "functional_impairment",
+   "label_en": "Balance impairment",
+   "phase_hint": null
+  },
+  "bankart_repair_phase1": {
+   "raw": "bankart_repair_phase1",
+   "code": "bankart_repair",
+   "group": "shoulder_instability",
+   "label_en": "Bankart repair",
+   "phase_hint": "phase1"
+  },
+  "bankart_repair_phase2": {
+   "raw": "bankart_repair_phase2",
+   "code": "bankart_repair",
+   "group": "shoulder_instability",
+   "label_en": "Bankart repair",
+   "phase_hint": "phase2"
+  },
+  "bankart_repair_phase3": {
+   "raw": "bankart_repair_phase3",
+   "code": "bankart_repair",
+   "group": "shoulder_instability",
+   "label_en": "Bankart repair",
+   "phase_hint": "phase3"
+  },
+  "baseball_shoulder": {
+   "raw": "baseball_shoulder",
+   "code": "throwing_shoulder_pain",
+   "group": "shoulder_soft_tissue",
+   "label_en": "Throwing-related shoulder dysfunction",
+   "phase_hint": null
+  },
+  "bedbound": {
+   "raw": "bedbound",
+   "code": "bedbound",
+   "group": "non_diagnostic",
+   "label_en": "Bedbound status",
+   "phase_hint": null
+  },
+  "bilateral_vestibular_hypofunction": {
+   "raw": "bilateral_vestibular_hypofunction",
+   "code": "bilateral_vestibulopathy",
+   "group": "vestibular_disorder",
+   "label_en": "Bilateral vestibulopathy",
+   "phase_hint": null
+  },
+  "bilateral_vestibulopathy": {
+   "raw": "bilateral_vestibulopathy",
+   "code": "bilateral_vestibulopathy",
+   "group": "vestibular_disorder",
+   "label_en": "Bilateral vestibulopathy",
+   "phase_hint": null
+  },
+  "bone_health": {
+   "raw": "bone_health",
+   "code": "bone_health",
+   "group": "non_diagnostic",
+   "label_en": "Bone health",
+   "phase_hint": null
+  },
+  "bone_metastases": {
+   "raw": "bone_metastases",
+   "code": "bone_metastases",
+   "group": "oncology",
+   "label_en": "Bone metastases",
+   "phase_hint": null
+  },
+  "bppv": {
+   "raw": "bppv",
+   "code": "benign_paroxysmal_positional_vertigo",
+   "group": "vestibular_disorder",
+   "label_en": "Benign paroxysmal positional vertigo",
+   "phase_hint": null
+  },
+  "bppv_horizontal_canal": {
+   "raw": "bppv_horizontal_canal",
+   "code": "horizontal_canal_bppv",
+   "group": "vestibular_disorder",
+   "label_en": "Horizontal-canal BPPV",
+   "phase_hint": null
+  },
+  "bppv_posterior_canal": {
+   "raw": "bppv_posterior_canal",
+   "code": "posterior_canal_bppv",
+   "group": "vestibular_disorder",
+   "label_en": "Posterior-canal BPPV",
+   "phase_hint": null
+  },
+  "bppv_recurrent": {
+   "raw": "bppv_recurrent",
+   "code": "benign_paroxysmal_positional_vertigo",
+   "group": "vestibular_disorder",
+   "label_en": "Benign paroxysmal positional vertigo",
+   "phase_hint": "recurrent"
+  },
+  "bppv_residual_dizziness": {
+   "raw": "bppv_residual_dizziness",
+   "code": "benign_paroxysmal_positional_vertigo",
+   "group": "vestibular_disorder",
+   "label_en": "Benign paroxysmal positional vertigo",
+   "phase_hint": "residual_dizziness"
+  },
+  "brachial_plexus_injury": {
+   "raw": "brachial_plexus_injury",
+   "code": "brachial_plexus_injury",
+   "group": "peripheral_nerve",
+   "label_en": "Brachial plexus injury",
+   "phase_hint": null
+  },
+  "breast_cancer_post_op": {
+   "raw": "breast_cancer_post_op",
+   "code": "breast_cancer",
+   "group": "oncology",
+   "label_en": "Breast cancer",
+   "phase_hint": "postop"
+  },
+  "breast_cancer_post_radiation": {
+   "raw": "breast_cancer_post_radiation",
+   "code": "breast_cancer",
+   "group": "oncology",
+   "label_en": "Breast cancer",
+   "phase_hint": "post_radiation"
+  },
+  "breast_cancer_related_lymphedema": {
+   "raw": "breast_cancer_related_lymphedema",
+   "code": "breast_cancer_related_lymphedema",
+   "group": "lymphedema",
+   "label_en": "Breast cancer-related lymphedema",
+   "phase_hint": null
+  },
+  "breast_cancer_survivorship": {
+   "raw": "breast_cancer_survivorship",
+   "code": "breast_cancer",
+   "group": "oncology",
+   "label_en": "Breast cancer",
+   "phase_hint": "survivorship"
+  },
+  "bronchiectasis": {
+   "raw": "bronchiectasis",
+   "code": "bronchiectasis",
+   "group": "pulmonary_chronic",
+   "label_en": "Bronchiectasis",
+   "phase_hint": null
+  },
+  "bruxism": {
+   "raw": "bruxism",
+   "code": "bruxism",
+   "group": "orofacial_disorder",
+   "label_en": "Bruxism",
+   "phase_hint": null
+  },
+  "burn_acute": {
+   "raw": "burn_acute",
+   "code": "burn_injury",
+   "group": "burn_injury",
+   "label_en": "Burn injury",
+   "phase_hint": "acute"
+  },
+  "burn_chest": {
+   "raw": "burn_chest",
+   "code": "chest_burn",
+   "group": "burn_injury",
+   "label_en": "Chest burn",
+   "phase_hint": null
+  },
+  "burn_chronic": {
+   "raw": "burn_chronic",
+   "code": "burn_injury",
+   "group": "burn_injury",
+   "label_en": "Burn injury",
+   "phase_hint": "chronic"
+  },
+  "burn_contracture_risk": {
+   "raw": "burn_contracture_risk",
+   "code": "burn_injury",
+   "group": "burn_injury",
+   "label_en": "Burn injury",
+   "phase_hint": "contracture_risk"
+  },
+  "burn_deconditioning": {
+   "raw": "burn_deconditioning",
+   "code": "burn_injury",
+   "group": "burn_injury",
+   "label_en": "Burn injury",
+   "phase_hint": null
+  },
+  "burn_graft": {
+   "raw": "burn_graft",
+   "code": "burn_injury",
+   "group": "burn_injury",
+   "label_en": "Burn injury",
+   "phase_hint": "post_graft"
+  },
+  "burn_hand": {
+   "raw": "burn_hand",
+   "code": "hand_burn",
+   "group": "burn_injury",
+   "label_en": "Hand burn",
+   "phase_hint": null
+  },
+  "burn_hypermetabolic": {
+   "raw": "burn_hypermetabolic",
+   "code": "burn_injury",
+   "group": "burn_injury",
+   "label_en": "Burn injury",
+   "phase_hint": "hypermetabolic"
+  },
+  "burn_muscle_wasting": {
+   "raw": "burn_muscle_wasting",
+   "code": "burn_injury",
+   "group": "burn_injury",
+   "label_en": "Burn injury",
+   "phase_hint": null
+  },
+  "burn_post_graft_le": {
+   "raw": "burn_post_graft_le",
+   "code": "lower_limb_burn",
+   "group": "burn_injury",
+   "label_en": "Lower-limb burn",
+   "phase_hint": "post_graft"
+  },
+  "burn_scar_hypertrophic": {
+   "raw": "burn_scar_hypertrophic",
+   "code": "hypertrophic_burn_scar",
+   "group": "burn_injury",
+   "label_en": "Hypertrophic burn scar",
+   "phase_hint": null
+  },
+  "burn_scar_management": {
+   "raw": "burn_scar_management",
+   "code": "burn_scar",
+   "group": "burn_injury",
+   "label_en": "Burn scar",
+   "phase_hint": null
+  },
+  "burn_subacute": {
+   "raw": "burn_subacute",
+   "code": "burn_injury",
+   "group": "burn_injury",
+   "label_en": "Burn injury",
+   "phase_hint": "subacute"
+  },
+  "burns_hand": {
+   "raw": "burns_hand",
+   "code": "hand_burn",
+   "group": "burn_injury",
+   "label_en": "Hand burn",
+   "phase_hint": null
+  },
+  "c_section_postop": {
+   "raw": "c_section_postop",
+   "code": "cesarean_delivery",
+   "group": "postpartum_condition",
+   "label_en": "Cesarean delivery",
+   "phase_hint": "postop"
+  },
+  "c_section_scar_adhesion": {
+   "raw": "c_section_scar_adhesion",
+   "code": "cesarean_scar_adhesion",
+   "group": "postpartum_condition",
+   "label_en": "Cesarean scar adhesion",
+   "phase_hint": null
+  },
+  "calcific_tendinitis": {
+   "raw": "calcific_tendinitis",
+   "code": "calcific_shoulder_tendinopathy",
+   "group": "shoulder_soft_tissue",
+   "label_en": "Calcific shoulder tendinopathy",
+   "phase_hint": null
+  },
+  "calcific_tendinitis_chronic": {
+   "raw": "calcific_tendinitis_chronic",
+   "code": "calcific_shoulder_tendinopathy",
+   "group": "shoulder_soft_tissue",
+   "label_en": "Calcific shoulder tendinopathy",
+   "phase_hint": "chronic"
+  },
+  "calf_tightness": {
+   "raw": "calf_tightness",
+   "code": "calf_tightness",
+   "group": "musculoskeletal_impairment",
+   "label_en": "Calf tightness",
+   "phase_hint": null
+  },
+  "calf_weakness": {
+   "raw": "calf_weakness",
+   "code": "calf_weakness",
+   "group": "musculoskeletal_impairment",
+   "label_en": "Calf weakness",
+   "phase_hint": null
+  },
+  "cancer_bone_involvement": {
+   "raw": "cancer_bone_involvement",
+   "code": "bone_metastases",
+   "group": "oncology",
+   "label_en": "Bone metastases",
+   "phase_hint": null
+  },
+  "cancer_cachexia": {
+   "raw": "cancer_cachexia",
+   "code": "cancer_cachexia",
+   "group": "oncology",
+   "label_en": "Cancer cachexia",
+   "phase_hint": null
+  },
+  "cancer_deconditioning": {
+   "raw": "cancer_deconditioning",
+   "code": "cancer",
+   "group": "oncology",
+   "label_en": "Cancer",
+   "phase_hint": null
+  },
+  "cancer_during_treatment": {
+   "raw": "cancer_during_treatment",
+   "code": "cancer",
+   "group": "oncology",
+   "label_en": "Cancer",
+   "phase_hint": "during_treatment"
+  },
+  "cancer_fall_risk": {
+   "raw": "cancer_fall_risk",
+   "code": "cancer",
+   "group": "oncology",
+   "label_en": "Cancer",
+   "phase_hint": null
+  },
+  "cancer_fatigue": {
+   "raw": "cancer_fatigue",
+   "code": "cancer_related_fatigue",
+   "group": "oncology",
+   "label_en": "Cancer-related fatigue",
+   "phase_hint": null
+  },
+  "cancer_general": {
+   "raw": "cancer_general",
+   "code": "cancer",
+   "group": "oncology",
+   "label_en": "Cancer",
+   "phase_hint": null
+  },
+  "cancer_pre_treatment": {
+   "raw": "cancer_pre_treatment",
+   "code": "cancer",
+   "group": "oncology",
+   "label_en": "Cancer",
+   "phase_hint": "pre_treatment"
+  },
+  "cancer_presurgical": {
+   "raw": "cancer_presurgical",
+   "code": "cancer",
+   "group": "oncology",
+   "label_en": "Cancer",
+   "phase_hint": "presurgical"
+  },
+  "cancer_rehab": {
+   "raw": "cancer_rehab",
+   "code": "cancer",
+   "group": "oncology",
+   "label_en": "Cancer",
+   "phase_hint": "rehab"
+  },
+  "cancer_related_fatigue": {
+   "raw": "cancer_related_fatigue",
+   "code": "cancer_related_fatigue",
+   "group": "oncology",
+   "label_en": "Cancer-related fatigue",
+   "phase_hint": null
+  },
+  "cancer_survivorship": {
+   "raw": "cancer_survivorship",
+   "code": "cancer",
+   "group": "oncology",
+   "label_en": "Cancer",
+   "phase_hint": "survivorship"
+  },
+  "cardiac_transplant": {
+   "raw": "cardiac_transplant",
+   "code": "heart_transplant",
+   "group": "cardiac_post_event",
+   "label_en": "Heart transplant",
+   "phase_hint": null
+  },
+  "carpal_tunnel": {
+   "raw": "carpal_tunnel",
+   "code": "carpal_tunnel_syndrome",
+   "group": "peripheral_nerve",
+   "label_en": "Carpal tunnel syndrome",
+   "phase_hint": null
+  },
+  "carpal_tunnel_syndrome": {
+   "raw": "carpal_tunnel_syndrome",
+   "code": "carpal_tunnel_syndrome",
+   "group": "peripheral_nerve",
+   "label_en": "Carpal tunnel syndrome",
+   "phase_hint": null
+  },
+  "central_sensitization": {
+   "raw": "central_sensitization",
+   "code": "central_sensitization",
+   "group": "chronic_pain",
+   "label_en": "Central sensitization",
+   "phase_hint": null
+  },
+  "cerebellar_ataxia": {
+   "raw": "cerebellar_ataxia",
+   "code": "cerebellar_ataxia",
+   "group": "neurological_disorder",
+   "label_en": "Cerebellar ataxia",
+   "phase_hint": null
+  },
+  "cerebral_palsy": {
+   "raw": "cerebral_palsy",
+   "code": "cerebral_palsy",
+   "group": "neurodevelopmental",
+   "label_en": "Cerebral palsy",
+   "phase_hint": null
+  },
+  "cerebral_palsy_gmfcs_1": {
+   "raw": "cerebral_palsy_gmfcs_1",
+   "code": "cerebral_palsy",
+   "group": "neurodevelopmental",
+   "label_en": "Cerebral palsy",
+   "phase_hint": "gmfcs_1"
+  },
+  "cerebral_palsy_gmfcs_2": {
+   "raw": "cerebral_palsy_gmfcs_2",
+   "code": "cerebral_palsy",
+   "group": "neurodevelopmental",
+   "label_en": "Cerebral palsy",
+   "phase_hint": "gmfcs_2"
+  },
+  "cerebral_palsy_gmfcs_3": {
+   "raw": "cerebral_palsy_gmfcs_3",
+   "code": "cerebral_palsy",
+   "group": "neurodevelopmental",
+   "label_en": "Cerebral palsy",
+   "phase_hint": "gmfcs_3"
+  },
+  "cerebral_palsy_gmfcs_4": {
+   "raw": "cerebral_palsy_gmfcs_4",
+   "code": "cerebral_palsy",
+   "group": "neurodevelopmental",
+   "label_en": "Cerebral palsy",
+   "phase_hint": "gmfcs_4"
+  },
+  "cerebral_palsy_hemiplegic": {
+   "raw": "cerebral_palsy_hemiplegic",
+   "code": "hemiplegic_cerebral_palsy",
+   "group": "neurodevelopmental",
+   "label_en": "Hemiplegic cerebral palsy",
+   "phase_hint": null
+  },
+  "cerebral_palsy_spastic": {
+   "raw": "cerebral_palsy_spastic",
+   "code": "spastic_cerebral_palsy",
+   "group": "neurodevelopmental",
+   "label_en": "Spastic cerebral palsy",
+   "phase_hint": null
+  },
+  "cervical_myelopathy": {
+   "raw": "cervical_myelopathy",
+   "code": "cervical_myelopathy",
+   "group": "spinal_neurological",
+   "label_en": "Cervical myelopathy",
+   "phase_hint": null
+  },
+  "cervical_pain": {
+   "raw": "cervical_pain",
+   "code": "neck_pain",
+   "group": "spine_pain",
+   "label_en": "Neck pain",
+   "phase_hint": null
+  },
+  "cervical_radiculopathy": {
+   "raw": "cervical_radiculopathy",
+   "code": "cervical_radiculopathy",
+   "group": "spinal_neurological",
+   "label_en": "Cervical radiculopathy",
+   "phase_hint": null
+  },
+  "cervical_spondylosis": {
+   "raw": "cervical_spondylosis",
+   "code": "cervical_spondylosis",
+   "group": "spine_degenerative",
+   "label_en": "Cervical spondylosis",
+   "phase_hint": null
+  },
+  "cervical_stiffness": {
+   "raw": "cervical_stiffness",
+   "code": "neck_stiffness",
+   "group": "musculoskeletal_impairment",
+   "label_en": "Neck stiffness",
+   "phase_hint": null
+  },
+  "cervicogenic_headache": {
+   "raw": "cervicogenic_headache",
+   "code": "cervicogenic_headache",
+   "group": "headache",
+   "label_en": "Cervicogenic headache",
+   "phase_hint": null
+  },
+  "charcot_marie_tooth": {
+   "raw": "charcot_marie_tooth",
+   "code": "charcot_marie_tooth_disease",
+   "group": "peripheral_nerve",
+   "label_en": "Charcot–Marie–Tooth disease",
+   "phase_hint": null
+  },
+  "chemo_neuropathy": {
+   "raw": "chemo_neuropathy",
+   "code": "chemotherapy_induced_peripheral_neuropathy",
+   "group": "peripheral_nerve",
+   "label_en": "Chemotherapy-induced peripheral neuropathy",
+   "phase_hint": null
+  },
+  "chemotherapy_active": {
+   "raw": "chemotherapy_active",
+   "code": "cancer",
+   "group": "oncology",
+   "label_en": "Cancer during chemotherapy",
+   "phase_hint": "active_chemotherapy"
+  },
+  "chemotherapy_neuropathy": {
+   "raw": "chemotherapy_neuropathy",
+   "code": "chemotherapy_induced_peripheral_neuropathy",
+   "group": "peripheral_nerve",
+   "label_en": "Chemotherapy-induced peripheral neuropathy",
+   "phase_hint": null
+  },
+  "chest_wall_stiffness": {
+   "raw": "chest_wall_stiffness",
+   "code": "chest_wall_stiffness",
+   "group": "musculoskeletal_impairment",
+   "label_en": "Chest wall stiffness",
+   "phase_hint": null
+  },
+  "chronic_ankle_instability": {
+   "raw": "chronic_ankle_instability",
+   "code": "chronic_ankle_instability",
+   "group": "ankle_ligament_injury",
+   "label_en": "Chronic ankle instability",
+   "phase_hint": null
+  },
+  "chronic_fatigue": {
+   "raw": "chronic_fatigue",
+   "code": "chronic_fatigue",
+   "group": "fatigue_syndrome",
+   "label_en": "Chronic fatigue",
+   "phase_hint": null
+  },
+  "chronic_lbp": {
+   "raw": "chronic_lbp",
+   "code": "low_back_pain",
+   "group": "spine_pain",
+   "label_en": "Low back pain",
+   "phase_hint": "chronic"
+  },
+  "chronic_lbp_mechanical": {
+   "raw": "chronic_lbp_mechanical",
+   "code": "mechanical_low_back_pain",
+   "group": "spine_pain",
+   "label_en": "Mechanical low back pain",
+   "phase_hint": "chronic"
+  },
+  "chronic_low_back_pain": {
+   "raw": "chronic_low_back_pain",
+   "code": "low_back_pain",
+   "group": "spine_pain",
+   "label_en": "Low back pain",
+   "phase_hint": "chronic"
+  },
+  "chronic_muscle_pain": {
+   "raw": "chronic_muscle_pain",
+   "code": "myofascial_pain",
+   "group": "chronic_pain",
+   "label_en": "Myofascial pain",
+   "phase_hint": "chronic"
+  },
+  "chronic_neck_pain": {
+   "raw": "chronic_neck_pain",
+   "code": "neck_pain",
+   "group": "spine_pain",
+   "label_en": "Neck pain",
+   "phase_hint": "chronic"
+  },
+  "chronic_pain": {
+   "raw": "chronic_pain",
+   "code": "chronic_pain",
+   "group": "chronic_pain",
+   "label_en": "Chronic pain",
+   "phase_hint": "chronic"
+  },
+  "chronic_pain_insomnia": {
+   "raw": "chronic_pain_insomnia",
+   "code": "chronic_pain",
+   "group": "chronic_pain",
+   "label_en": "Chronic pain",
+   "phase_hint": "chronic"
+  },
+  "chronic_pain_rtw": {
+   "raw": "chronic_pain_rtw",
+   "code": "chronic_pain",
+   "group": "chronic_pain",
+   "label_en": "Chronic pain",
+   "phase_hint": "return_to_work"
+  },
+  "chronic_widespread_pain": {
+   "raw": "chronic_widespread_pain",
+   "code": "chronic_widespread_pain",
+   "group": "chronic_pain",
+   "label_en": "Chronic widespread pain",
+   "phase_hint": "chronic"
+  },
+  "cidp": {
+   "raw": "cidp",
+   "code": "chronic_inflammatory_demyelinating_polyneuropathy",
+   "group": "peripheral_nerve",
+   "label_en": "Chronic inflammatory demyelinating polyneuropathy",
+   "phase_hint": null
+  },
+  "cipn": {
+   "raw": "cipn",
+   "code": "chemotherapy_induced_peripheral_neuropathy",
+   "group": "peripheral_nerve",
+   "label_en": "Chemotherapy-induced peripheral neuropathy",
+   "phase_hint": null
+  },
+  "cognitive_deficit": {
+   "raw": "cognitive_deficit",
+   "code": "cognitive_impairment",
+   "group": "functional_impairment",
+   "label_en": "Cognitive impairment",
+   "phase_hint": null
+  },
+  "cognitive_impairment": {
+   "raw": "cognitive_impairment",
+   "code": "cognitive_impairment",
+   "group": "functional_impairment",
+   "label_en": "Cognitive impairment",
+   "phase_hint": null
+  },
+  "colles_fracture": {
+   "raw": "colles_fracture",
+   "code": "distal_radius_fracture",
+   "group": "upper_limb_fracture",
+   "label_en": "Distal radius fracture",
+   "phase_hint": null
+  },
+  "computer_wrist_pain": {
+   "raw": "computer_wrist_pain",
+   "code": "wrist_pain",
+   "group": "upper_limb_soft_tissue",
+   "label_en": "Wrist pain",
+   "phase_hint": null
+  },
+  "concussion": {
+   "raw": "concussion",
+   "code": "concussion",
+   "group": "brain_injury",
+   "label_en": "Concussion",
+   "phase_hint": null
+  },
+  "concussion_sport": {
+   "raw": "concussion_sport",
+   "code": "concussion",
+   "group": "brain_injury",
+   "label_en": "Concussion",
+   "phase_hint": "return_to_sport"
+  },
+  "congenital_heart_disease": {
+   "raw": "congenital_heart_disease",
+   "code": "congenital_heart_disease",
+   "group": "structural_heart_disease",
+   "label_en": "Congenital heart disease",
+   "phase_hint": null
+  },
+  "congenital_muscular_torticollis": {
+   "raw": "congenital_muscular_torticollis",
+   "code": "congenital_muscular_torticollis",
+   "group": "neurodevelopmental",
+   "label_en": "Congenital muscular torticollis",
+   "phase_hint": null
+  },
+  "copd_adl_limitation": {
+   "raw": "copd_adl_limitation",
+   "code": "copd",
+   "group": "pulmonary_chronic",
+   "label_en": "COPD",
+   "phase_hint": null
+  },
+  "copd_cough_weakness": {
+   "raw": "copd_cough_weakness",
+   "code": "copd",
+   "group": "pulmonary_chronic",
+   "label_en": "COPD",
+   "phase_hint": null
+  },
+  "copd_deconditioning": {
+   "raw": "copd_deconditioning",
+   "code": "copd",
+   "group": "pulmonary_chronic",
+   "label_en": "COPD",
+   "phase_hint": null
+  },
+  "copd_fall_risk": {
+   "raw": "copd_fall_risk",
+   "code": "copd",
+   "group": "pulmonary_chronic",
+   "label_en": "COPD",
+   "phase_hint": null
+  },
+  "copd_gold_b": {
+   "raw": "copd_gold_b",
+   "code": "copd",
+   "group": "pulmonary_chronic",
+   "label_en": "COPD",
+   "phase_hint": "gold_b"
+  },
+  "copd_gold_c": {
+   "raw": "copd_gold_c",
+   "code": "copd",
+   "group": "pulmonary_chronic",
+   "label_en": "COPD",
+   "phase_hint": "gold_c"
+  },
+  "copd_gold_d": {
+   "raw": "copd_gold_d",
+   "code": "copd",
+   "group": "pulmonary_chronic",
+   "label_en": "COPD",
+   "phase_hint": "gold_d"
+  },
+  "copd_hyperinflation": {
+   "raw": "copd_hyperinflation",
+   "code": "copd",
+   "group": "pulmonary_chronic",
+   "label_en": "COPD",
+   "phase_hint": null
+  },
+  "copd_inspiratory_weakness": {
+   "raw": "copd_inspiratory_weakness",
+   "code": "copd",
+   "group": "pulmonary_chronic",
+   "label_en": "COPD",
+   "phase_hint": null
+  },
+  "copd_mucus": {
+   "raw": "copd_mucus",
+   "code": "copd",
+   "group": "pulmonary_chronic",
+   "label_en": "COPD",
+   "phase_hint": null
+  },
+  "copd_mucus_hypersecretion": {
+   "raw": "copd_mucus_hypersecretion",
+   "code": "copd",
+   "group": "pulmonary_chronic",
+   "label_en": "COPD",
+   "phase_hint": null
+  },
+  "copd_muscle_wasting": {
+   "raw": "copd_muscle_wasting",
+   "code": "copd",
+   "group": "pulmonary_chronic",
+   "label_en": "COPD",
+   "phase_hint": null
+  },
+  "copd_quadriceps_weakness": {
+   "raw": "copd_quadriceps_weakness",
+   "code": "copd",
+   "group": "pulmonary_chronic",
+   "label_en": "COPD",
+   "phase_hint": null
+  },
+  "copd_severe": {
+   "raw": "copd_severe",
+   "code": "copd",
+   "group": "pulmonary_chronic",
+   "label_en": "COPD",
+   "phase_hint": "severe"
+  },
+  "copd_stable": {
+   "raw": "copd_stable",
+   "code": "copd",
+   "group": "pulmonary_chronic",
+   "label_en": "COPD",
+   "phase_hint": "stable"
+  },
+  "copd_ue_dysfunction": {
+   "raw": "copd_ue_dysfunction",
+   "code": "copd",
+   "group": "pulmonary_chronic",
+   "label_en": "COPD",
+   "phase_hint": null
+  },
+  "core_weakness": {
+   "raw": "core_weakness",
+   "code": "core_weakness",
+   "group": "musculoskeletal_impairment",
+   "label_en": "Core weakness",
+   "phase_hint": null
+  },
+  "covid_acute_recovery": {
+   "raw": "covid_acute_recovery",
+   "code": "covid_19",
+   "group": "pulmonary_acute",
+   "label_en": "COVID-19",
+   "phase_hint": "acute_recovery"
+  },
+  "cp_crouch_gait": {
+   "raw": "cp_crouch_gait",
+   "code": "cerebral_palsy",
+   "group": "neurodevelopmental",
+   "label_en": "Cerebral palsy",
+   "phase_hint": null
+  },
+  "cp_unilateral": {
+   "raw": "cp_unilateral",
+   "code": "hemiplegic_cerebral_palsy",
+   "group": "neurodevelopmental",
+   "label_en": "Hemiplegic cerebral palsy",
+   "phase_hint": null
+  },
+  "critical_illness_myopathy": {
+   "raw": "critical_illness_myopathy",
+   "code": "critical_illness_myopathy",
+   "group": "critical_illness",
+   "label_en": "Critical illness myopathy",
+   "phase_hint": null
+  },
+  "crps_type1": {
+   "raw": "crps_type1",
+   "code": "crps_type_1",
+   "group": "chronic_pain",
+   "label_en": "CRPS type I",
+   "phase_hint": null
+  },
+  "crps_type1_hand": {
+   "raw": "crps_type1_hand",
+   "code": "crps_type_1",
+   "group": "chronic_pain",
+   "label_en": "CRPS type I",
+   "phase_hint": null
+  },
+  "crps_type1_ue": {
+   "raw": "crps_type1_ue",
+   "code": "crps_type_1",
+   "group": "chronic_pain",
+   "label_en": "CRPS type I",
+   "phase_hint": null
+  },
+  "crps_type2": {
+   "raw": "crps_type2",
+   "code": "crps_type_2",
+   "group": "chronic_pain",
+   "label_en": "CRPS type II",
+   "phase_hint": null
+  },
+  "cubital_tunnel": {
+   "raw": "cubital_tunnel",
+   "code": "cubital_tunnel_syndrome",
+   "group": "peripheral_nerve",
+   "label_en": "Cubital tunnel syndrome",
+   "phase_hint": null
+  },
+  "cystic_fibrosis": {
+   "raw": "cystic_fibrosis",
+   "code": "cystic_fibrosis",
+   "group": "pulmonary_chronic",
+   "label_en": "Cystic fibrosis",
+   "phase_hint": null
+  },
+  "ddd": {
+   "raw": "ddd",
+   "code": "degenerative_disc_disease",
+   "group": "spine_degenerative",
+   "label_en": "Degenerative disc disease",
+   "phase_hint": null
+  },
+  "de_quervain": {
+   "raw": "de_quervain",
+   "code": "de_quervain_tenosynovitis",
+   "group": "upper_limb_soft_tissue",
+   "label_en": "De Quervain tenosynovitis",
+   "phase_hint": null
+  },
+  "de_quervain_tenosynovitis": {
+   "raw": "de_quervain_tenosynovitis",
+   "code": "de_quervain_tenosynovitis",
+   "group": "upper_limb_soft_tissue",
+   "label_en": "De Quervain tenosynovitis",
+   "phase_hint": null
+  },
+  "de_quervain_work": {
+   "raw": "de_quervain_work",
+   "code": "de_quervain_tenosynovitis",
+   "group": "upper_limb_soft_tissue",
+   "label_en": "De Quervain tenosynovitis",
+   "phase_hint": null
+  },
+  "deconditioning": {
+   "raw": "deconditioning",
+   "code": "deconditioning",
+   "group": "functional_impairment",
+   "label_en": "Deconditioning",
+   "phase_hint": null
+  },
+  "deconditioning_severe": {
+   "raw": "deconditioning_severe",
+   "code": "deconditioning",
+   "group": "functional_impairment",
+   "label_en": "Deconditioning",
+   "phase_hint": "severe"
+  },
+  "deep_gluteal_syndrome": {
+   "raw": "deep_gluteal_syndrome",
+   "code": "deep_gluteal_syndrome",
+   "group": "lower_limb_soft_tissue",
+   "label_en": "Deep gluteal syndrome",
+   "phase_hint": null
+  },
+  "degenerative_disc_disease": {
+   "raw": "degenerative_disc_disease",
+   "code": "degenerative_disc_disease",
+   "group": "spine_degenerative",
+   "label_en": "Degenerative disc disease",
+   "phase_hint": null
+  },
+  "dementia": {
+   "raw": "dementia",
+   "code": "dementia",
+   "group": "dementia",
+   "label_en": "Dementia",
+   "phase_hint": null
+  },
+  "dementia_mobility": {
+   "raw": "dementia_mobility",
+   "code": "dementia",
+   "group": "dementia",
+   "label_en": "Dementia",
+   "phase_hint": null
+  },
+  "derangement_syndrome": {
+   "raw": "derangement_syndrome",
+   "code": "lumbar_derangement_syndrome",
+   "group": "spine_pain",
+   "label_en": "Lumbar derangement syndrome",
+   "phase_hint": null
+  },
+  "desk_worker_syndrome": {
+   "raw": "desk_worker_syndrome",
+   "code": "desk_related_postural_dysfunction",
+   "group": "non_diagnostic",
+   "label_en": "Desk-related postural dysfunction",
+   "phase_hint": null
+  },
+  "developmental_delay": {
+   "raw": "developmental_delay",
+   "code": "developmental_delay",
+   "group": "neurodevelopmental",
+   "label_en": "Developmental delay",
+   "phase_hint": null
+  },
+  "diabetic_neuropathy": {
+   "raw": "diabetic_neuropathy",
+   "code": "diabetic_peripheral_neuropathy",
+   "group": "peripheral_nerve",
+   "label_en": "Diabetic peripheral neuropathy",
+   "phase_hint": null
+  },
+  "diastasis_recti": {
+   "raw": "diastasis_recti",
+   "code": "diastasis_recti",
+   "group": "postpartum_condition",
+   "label_en": "Diastasis recti",
+   "phase_hint": null
+  },
+  "diastasis_recti_suspected": {
+   "raw": "diastasis_recti_suspected",
+   "code": "diastasis_recti",
+   "group": "postpartum_condition",
+   "label_en": "Diastasis recti",
+   "phase_hint": "suspected"
+  },
+  "disc_bulge": {
+   "raw": "disc_bulge",
+   "code": "lumbar_disc_herniation",
+   "group": "spine_degenerative",
+   "label_en": "Lumbar disc herniation",
+   "phase_hint": null
+  },
+  "disc_herniation": {
+   "raw": "disc_herniation",
+   "code": "lumbar_disc_herniation",
+   "group": "spine_degenerative",
+   "label_en": "Lumbar disc herniation",
+   "phase_hint": null
+  },
+  "disc_protrusion": {
+   "raw": "disc_protrusion",
+   "code": "lumbar_disc_herniation",
+   "group": "spine_degenerative",
+   "label_en": "Lumbar disc herniation",
+   "phase_hint": null
+  },
+  "discogenic_pain": {
+   "raw": "discogenic_pain",
+   "code": "discogenic_low_back_pain",
+   "group": "spine_pain",
+   "label_en": "Discogenic low back pain",
+   "phase_hint": null
+  },
+  "distal_radius_fracture": {
+   "raw": "distal_radius_fracture",
+   "code": "distal_radius_fracture",
+   "group": "upper_limb_fracture",
+   "label_en": "Distal radius fracture",
+   "phase_hint": null
+  },
+  "dizziness": {
+   "raw": "dizziness",
+   "code": "dizziness",
+   "group": "vestibular_disorder",
+   "label_en": "Dizziness",
+   "phase_hint": null
+  },
+  "down_syndrome": {
+   "raw": "down_syndrome",
+   "code": "down_syndrome",
+   "group": "neurodevelopmental",
+   "label_en": "Down syndrome",
+   "phase_hint": null
+  },
+  "duchenne_muscular_dystrophy": {
+   "raw": "duchenne_muscular_dystrophy",
+   "code": "duchenne_muscular_dystrophy",
+   "group": "neuromuscular_disorder",
+   "label_en": "Duchenne muscular dystrophy",
+   "phase_hint": null
+  },
+  "dupuytren": {
+   "raw": "dupuytren",
+   "code": "dupuytren_contracture",
+   "group": "hand_disorder",
+   "label_en": "Dupuytren contracture",
+   "phase_hint": null
+  },
+  "dupuytren_post_release": {
+   "raw": "dupuytren_post_release",
+   "code": "dupuytren_contracture",
+   "group": "hand_disorder",
+   "label_en": "Dupuytren contracture",
+   "phase_hint": "post_release"
+  },
+  "dvt_prevention": {
+   "raw": "dvt_prevention",
+   "code": "dvt_prevention",
+   "group": "non_diagnostic",
+   "label_en": "DVT prevention",
+   "phase_hint": null
+  },
+  "dyspareunia": {
+   "raw": "dyspareunia",
+   "code": "dyspareunia",
+   "group": "pelvic_floor_disorder",
+   "label_en": "Dyspareunia",
+   "phase_hint": null
+  },
+  "dyspnea": {
+   "raw": "dyspnea",
+   "code": "dyspnea",
+   "group": "breathing_disorder",
+   "label_en": "Dyspnea",
+   "phase_hint": null
+  },
+  "elbow_arthritis": {
+   "raw": "elbow_arthritis",
+   "code": "elbow_arthritis",
+   "group": "osteoarthritis",
+   "label_en": "Elbow arthritis",
+   "phase_hint": null
+  },
+  "elbow_fracture": {
+   "raw": "elbow_fracture",
+   "code": "elbow_fracture",
+   "group": "upper_limb_fracture",
+   "label_en": "Elbow fracture",
+   "phase_hint": null
+  },
+  "elbow_instability": {
+   "raw": "elbow_instability",
+   "code": "elbow_instability",
+   "group": "upper_limb_soft_tissue",
+   "label_en": "Elbow instability",
+   "phase_hint": null
+  },
+  "elbow_stiffness": {
+   "raw": "elbow_stiffness",
+   "code": "elbow_stiffness",
+   "group": "musculoskeletal_impairment",
+   "label_en": "Elbow stiffness",
+   "phase_hint": null
+  },
+  "enthesopathy": {
+   "raw": "enthesopathy",
+   "code": "enthesitis",
+   "group": "inflammatory_arthritis",
+   "label_en": "Enthesitis",
+   "phase_hint": null
+  },
+  "er_deficit": {
+   "raw": "er_deficit",
+   "code": "shoulder_external_rotation_deficit",
+   "group": "musculoskeletal_impairment",
+   "label_en": "Shoulder external rotation deficit",
+   "phase_hint": null
+  },
+  "erector_spinae_weakness": {
+   "raw": "erector_spinae_weakness",
+   "code": "spinal_extensor_weakness",
+   "group": "musculoskeletal_impairment",
+   "label_en": "Spinal extensor weakness",
+   "phase_hint": null
+  },
+  "exercise_induced_bronchoconstriction": {
+   "raw": "exercise_induced_bronchoconstriction",
+   "code": "exercise_induced_bronchoconstriction",
+   "group": "pulmonary_chronic",
+   "label_en": "Exercise-induced bronchoconstriction",
+   "phase_hint": null
+  },
+  "extensor_weakness": {
+   "raw": "extensor_weakness",
+   "code": "finger_extensor_weakness",
+   "group": "musculoskeletal_impairment",
+   "label_en": "Finger extensor weakness",
+   "phase_hint": null
+  },
+  "facet_arthrosis": {
+   "raw": "facet_arthrosis",
+   "code": "facet_joint_osteoarthritis",
+   "group": "spine_degenerative",
+   "label_en": "Facet joint osteoarthritis",
+   "phase_hint": null
+  },
+  "facial_palsy": {
+   "raw": "facial_palsy",
+   "code": "facial_nerve_palsy",
+   "group": "peripheral_nerve",
+   "label_en": "Facial nerve palsy",
+   "phase_hint": null
+  },
+  "fai_conservative": {
+   "raw": "fai_conservative",
+   "code": "femoroacetabular_impingement",
+   "group": "hip_joint_disorder",
+   "label_en": "Femoroacetabular impingement",
+   "phase_hint": "conservative"
+  },
+  "fai_postop": {
+   "raw": "fai_postop",
+   "code": "femoroacetabular_impingement",
+   "group": "hip_joint_disorder",
+   "label_en": "Femoroacetabular impingement",
+   "phase_hint": "postop"
+  },
+  "fai_postop_advanced": {
+   "raw": "fai_postop_advanced",
+   "code": "femoroacetabular_impingement",
+   "group": "hip_joint_disorder",
+   "label_en": "Femoroacetabular impingement",
+   "phase_hint": "postop_advanced"
+  },
+  "fall_history": {
+   "raw": "fall_history",
+   "code": "history_of_falls",
+   "group": "falls_frailty",
+   "label_en": "History of falls",
+   "phase_hint": null
+  },
+  "fall_prevention": {
+   "raw": "fall_prevention",
+   "code": "fall_prevention",
+   "group": "non_diagnostic",
+   "label_en": "Fall prevention",
+   "phase_hint": null
+  },
+  "fall_risk": {
+   "raw": "fall_risk",
+   "code": "fall_risk",
+   "group": "falls_frailty",
+   "label_en": "Fall risk",
+   "phase_hint": null
+  },
+  "fear_avoidance": {
+   "raw": "fear_avoidance",
+   "code": "fear_avoidance",
+   "group": "chronic_pain",
+   "label_en": "Fear-avoidance behaviour",
+   "phase_hint": null
+  },
+  "fibromyalgia": {
+   "raw": "fibromyalgia",
+   "code": "fibromyalgia",
+   "group": "chronic_pain",
+   "label_en": "Fibromyalgia",
+   "phase_hint": null
+  },
+  "fine_motor_deficit": {
+   "raw": "fine_motor_deficit",
+   "code": "fine_motor_impairment",
+   "group": "functional_impairment",
+   "label_en": "Fine motor impairment",
+   "phase_hint": null
+  },
+  "flat_foot": {
+   "raw": "flat_foot",
+   "code": "pes_planus",
+   "group": "foot_disorder",
+   "label_en": "Flat foot",
+   "phase_hint": null
+  },
+  "flexor_tendon_adhesions": {
+   "raw": "flexor_tendon_adhesions",
+   "code": "hand_flexor_tendon_adhesions",
+   "group": "hand_disorder",
+   "label_en": "Hand flexor tendon adhesions",
+   "phase_hint": null
+  },
+  "foot_drop_prevention": {
+   "raw": "foot_drop_prevention",
+   "code": "foot_drop_prevention",
+   "group": "non_diagnostic",
+   "label_en": "Foot drop prevention",
+   "phase_hint": null
+  },
+  "foot_ra": {
+   "raw": "foot_ra",
+   "code": "rheumatoid_arthritis",
+   "group": "inflammatory_arthritis",
+   "label_en": "Rheumatoid arthritis",
+   "phase_hint": null
+  },
+  "forearm_stiffness": {
+   "raw": "forearm_stiffness",
+   "code": "forearm_stiffness",
+   "group": "musculoskeletal_impairment",
+   "label_en": "Forearm stiffness",
+   "phase_hint": null
+  },
+  "forward_head_posture": {
+   "raw": "forward_head_posture",
+   "code": "forward_head_posture",
+   "group": "musculoskeletal_impairment",
+   "label_en": "Forward head posture",
+   "phase_hint": null
+  },
+  "frailty": {
+   "raw": "frailty",
+   "code": "frailty",
+   "group": "falls_frailty",
+   "label_en": "Frailty",
+   "phase_hint": null
+  },
+  "frailty_prefrail": {
+   "raw": "frailty_prefrail",
+   "code": "frailty",
+   "group": "falls_frailty",
+   "label_en": "Frailty",
+   "phase_hint": "prefrail"
+  },
+  "frailty_severe": {
+   "raw": "frailty_severe",
+   "code": "frailty",
+   "group": "falls_frailty",
+   "label_en": "Frailty",
+   "phase_hint": "severe"
+  },
+  "frailty_with_dementia": {
+   "raw": "frailty_with_dementia",
+   "code": "frailty",
+   "group": "falls_frailty",
+   "label_en": "Frailty with dementia",
+   "phase_hint": null
+  },
+  "friedreich_ataxia": {
+   "raw": "friedreich_ataxia",
+   "code": "friedreich_ataxia",
+   "group": "neuro_progressive",
+   "label_en": "Friedreich ataxia",
+   "phase_hint": null
+  },
+  "frozen_shoulder": {
+   "raw": "frozen_shoulder",
+   "code": "adhesive_capsulitis",
+   "group": "shoulder_soft_tissue",
+   "label_en": "Adhesive capsulitis",
+   "phase_hint": null
+  },
+  "functional_rehab": {
+   "raw": "functional_rehab",
+   "code": "functional_rehabilitation",
+   "group": "non_diagnostic",
+   "label_en": "Functional rehabilitation",
+   "phase_hint": null
+  },
+  "gait_instability": {
+   "raw": "gait_instability",
+   "code": "gait_instability",
+   "group": "functional_impairment",
+   "label_en": "Gait instability",
+   "phase_hint": null
+  },
+  "gbs": {
+   "raw": "gbs",
+   "code": "guillain_barre_syndrome",
+   "group": "peripheral_nerve",
+   "label_en": "Guillain–Barré syndrome",
+   "phase_hint": null
+  },
+  "general_sports_prevention": {
+   "raw": "general_sports_prevention",
+   "code": "sports_injury_prevention",
+   "group": "non_diagnostic",
+   "label_en": "Sports injury prevention",
+   "phase_hint": null
+  },
+  "giant_cell_arteritis": {
+   "raw": "giant_cell_arteritis",
+   "code": "giant_cell_arteritis",
+   "group": "systemic_autoimmune",
+   "label_en": "Giant cell arteritis",
+   "phase_hint": null
+  },
+  "glenohumeral_ir_deficit": {
+   "raw": "glenohumeral_ir_deficit",
+   "code": "glenohumeral_internal_rotation_deficit",
+   "group": "musculoskeletal_impairment",
+   "label_en": "Shoulder internal rotation deficit",
+   "phase_hint": null
+  },
+  "glenohumeral_oa": {
+   "raw": "glenohumeral_oa",
+   "code": "shoulder_osteoarthritis",
+   "group": "osteoarthritis",
+   "label_en": "Shoulder osteoarthritis",
+   "phase_hint": null
+  },
+  "glut_tendinopathy": {
+   "raw": "glut_tendinopathy",
+   "code": "gluteal_tendinopathy",
+   "group": "lower_limb_tendinopathy",
+   "label_en": "Gluteal tendinopathy",
+   "phase_hint": null
+  },
+  "glute_weakness": {
+   "raw": "glute_weakness",
+   "code": "gluteal_weakness",
+   "group": "musculoskeletal_impairment",
+   "label_en": "Gluteal weakness",
+   "phase_hint": null
+  },
+  "gluteus_medius_weakness": {
+   "raw": "gluteus_medius_weakness",
+   "code": "hip_abductor_weakness",
+   "group": "musculoskeletal_impairment",
+   "label_en": "Hip abductor weakness",
+   "phase_hint": null
+  },
+  "golfers_elbow": {
+   "raw": "golfers_elbow",
+   "code": "medial_epicondylalgia",
+   "group": "upper_limb_soft_tissue",
+   "label_en": "Medial epicondylalgia",
+   "phase_hint": null
+  },
+  "gout_intercritical": {
+   "raw": "gout_intercritical",
+   "code": "gout",
+   "group": "inflammatory_arthritis",
+   "label_en": "Gout",
+   "phase_hint": "intercritical"
+  },
+  "gout_tophi": {
+   "raw": "gout_tophi",
+   "code": "tophaceous_gout",
+   "group": "inflammatory_arthritis",
+   "label_en": "Tophaceous gout",
+   "phase_hint": null
+  },
+  "grip_weakness": {
+   "raw": "grip_weakness",
+   "code": "grip_weakness",
+   "group": "musculoskeletal_impairment",
+   "label_en": "Grip weakness",
+   "phase_hint": null
+  },
+  "grip_weakness_post_fracture": {
+   "raw": "grip_weakness_post_fracture",
+   "code": "grip_weakness",
+   "group": "musculoskeletal_impairment",
+   "label_en": "Grip weakness",
+   "phase_hint": "post_fracture"
+  },
+  "groin_pain": {
+   "raw": "groin_pain",
+   "code": "groin_pain",
+   "group": "lower_limb_soft_tissue",
+   "label_en": "Groin pain",
+   "phase_hint": null
+  },
+  "groin_prevention": {
+   "raw": "groin_prevention",
+   "code": "groin_injury_prevention",
+   "group": "non_diagnostic",
+   "label_en": "Groin injury prevention",
+   "phase_hint": null
+  },
+  "groin_strain_prevention": {
+   "raw": "groin_strain_prevention",
+   "code": "groin_injury_prevention",
+   "group": "non_diagnostic",
+   "label_en": "Groin injury prevention",
+   "phase_hint": null
+  },
+  "gross_motor_delay": {
+   "raw": "gross_motor_delay",
+   "code": "gross_motor_delay",
+   "group": "neurodevelopmental",
+   "label_en": "Gross motor delay",
+   "phase_hint": null
+  },
+  "gtps": {
+   "raw": "gtps",
+   "code": "greater_trochanteric_pain_syndrome",
+   "group": "lower_limb_soft_tissue",
+   "label_en": "Greater trochanteric pain syndrome",
+   "phase_hint": null
+  },
+  "hamstring_contracture": {
+   "raw": "hamstring_contracture",
+   "code": "hamstring_contracture",
+   "group": "musculoskeletal_impairment",
+   "label_en": "Hamstring contracture",
+   "phase_hint": null
+  },
+  "hamstring_injury": {
+   "raw": "hamstring_injury",
+   "code": "hamstring_strain",
+   "group": "lower_limb_soft_tissue",
+   "label_en": "Hamstring injury",
+   "phase_hint": null
+  },
+  "hamstring_injury_prevention": {
+   "raw": "hamstring_injury_prevention",
+   "code": "hamstring_injury_prevention",
+   "group": "non_diagnostic",
+   "label_en": "Hamstring injury prevention",
+   "phase_hint": null
+  },
+  "hamstring_prevention": {
+   "raw": "hamstring_prevention",
+   "code": "hamstring_injury_prevention",
+   "group": "non_diagnostic",
+   "label_en": "Hamstring injury prevention",
+   "phase_hint": null
+  },
+  "hamstring_strain_acute": {
+   "raw": "hamstring_strain_acute",
+   "code": "hamstring_strain",
+   "group": "lower_limb_soft_tissue",
+   "label_en": "Hamstring strain",
+   "phase_hint": "acute"
+  },
+  "hamstring_strain_prevention": {
+   "raw": "hamstring_strain_prevention",
+   "code": "hamstring_injury_prevention",
+   "group": "non_diagnostic",
+   "label_en": "Hamstring injury prevention",
+   "phase_hint": null
+  },
+  "hamstring_strain_rehab": {
+   "raw": "hamstring_strain_rehab",
+   "code": "hamstring_strain",
+   "group": "lower_limb_soft_tissue",
+   "label_en": "Hamstring strain",
+   "phase_hint": "rehab"
+  },
+  "hamstring_tightness": {
+   "raw": "hamstring_tightness",
+   "code": "hamstring_tightness",
+   "group": "musculoskeletal_impairment",
+   "label_en": "Hamstring tightness",
+   "phase_hint": null
+  },
+  "hand_arthritis": {
+   "raw": "hand_arthritis",
+   "code": "hand_arthritis",
+   "group": "osteoarthritis",
+   "label_en": "Hand arthritis",
+   "phase_hint": null
+  },
+  "hand_osteoarthritis": {
+   "raw": "hand_osteoarthritis",
+   "code": "hand_osteoarthritis",
+   "group": "osteoarthritis",
+   "label_en": "Hand osteoarthritis",
+   "phase_hint": null
+  },
+  "hand_ra": {
+   "raw": "hand_ra",
+   "code": "rheumatoid_arthritis",
+   "group": "inflammatory_arthritis",
+   "label_en": "Rheumatoid arthritis",
+   "phase_hint": null
+  },
+  "hand_weakness": {
+   "raw": "hand_weakness",
+   "code": "hand_weakness",
+   "group": "musculoskeletal_impairment",
+   "label_en": "Hand weakness",
+   "phase_hint": null
+  },
+  "head_neck_cancer": {
+   "raw": "head_neck_cancer",
+   "code": "head_and_neck_cancer",
+   "group": "oncology",
+   "label_en": "Head and neck cancer",
+   "phase_hint": null
+  },
+  "head_neck_cancer_post_radiation": {
+   "raw": "head_neck_cancer_post_radiation",
+   "code": "head_and_neck_cancer",
+   "group": "oncology",
+   "label_en": "Head and neck cancer",
+   "phase_hint": "post_radiation"
+  },
+  "heart_failure": {
+   "raw": "heart_failure",
+   "code": "heart_failure",
+   "group": "heart_failure",
+   "label_en": "Heart failure",
+   "phase_hint": null
+  },
+  "heart_failure_hfpef": {
+   "raw": "heart_failure_hfpef",
+   "code": "heart_failure_preserved_ef",
+   "group": "heart_failure",
+   "label_en": "Heart failure with preserved EF",
+   "phase_hint": null
+  },
+  "heart_failure_hfref": {
+   "raw": "heart_failure_hfref",
+   "code": "heart_failure_reduced_ef",
+   "group": "heart_failure",
+   "label_en": "Heart failure with reduced EF",
+   "phase_hint": null
+  },
+  "heel_pain": {
+   "raw": "heel_pain",
+   "code": "heel_pain",
+   "group": "foot_disorder",
+   "label_en": "Heel pain",
+   "phase_hint": null
+  },
+  "hemispatial_neglect": {
+   "raw": "hemispatial_neglect",
+   "code": "hemispatial_neglect",
+   "group": "neurological_disorder",
+   "label_en": "Hemispatial neglect",
+   "phase_hint": null
+  },
+  "heterotopic_ossification": {
+   "raw": "heterotopic_ossification",
+   "code": "heterotopic_ossification",
+   "group": "musculoskeletal_impairment",
+   "label_en": "Heterotopic ossification",
+   "phase_hint": null
+  },
+  "hip_abductor_weakness": {
+   "raw": "hip_abductor_weakness",
+   "code": "hip_abductor_weakness",
+   "group": "musculoskeletal_impairment",
+   "label_en": "Hip abductor weakness",
+   "phase_hint": null
+  },
+  "hip_er_weakness": {
+   "raw": "hip_er_weakness",
+   "code": "hip_external_rotator_weakness",
+   "group": "musculoskeletal_impairment",
+   "label_en": "Hip external rotator weakness",
+   "phase_hint": null
+  },
+  "hip_flexor_tightness": {
+   "raw": "hip_flexor_tightness",
+   "code": "hip_flexor_tightness",
+   "group": "musculoskeletal_impairment",
+   "label_en": "Hip flexor tightness",
+   "phase_hint": null
+  },
+  "hip_fracture": {
+   "raw": "hip_fracture",
+   "code": "hip_fracture",
+   "group": "lower_limb_fracture",
+   "label_en": "Hip fracture",
+   "phase_hint": null
+  },
+  "hip_fracture_orif": {
+   "raw": "hip_fracture_orif",
+   "code": "hip_fracture",
+   "group": "lower_limb_fracture",
+   "label_en": "Hip fracture",
+   "phase_hint": "post_orif"
+  },
+  "hip_fracture_postop": {
+   "raw": "hip_fracture_postop",
+   "code": "hip_fracture",
+   "group": "lower_limb_fracture",
+   "label_en": "Hip fracture",
+   "phase_hint": "postop"
+  },
+  "hip_fracture_prevention": {
+   "raw": "hip_fracture_prevention",
+   "code": "hip_fracture_prevention",
+   "group": "non_diagnostic",
+   "label_en": "Hip fracture prevention",
+   "phase_hint": null
+  },
+  "hip_hemiarthroplasty": {
+   "raw": "hip_hemiarthroplasty",
+   "code": "hip_hemiarthroplasty",
+   "group": "joint_arthroplasty",
+   "label_en": "Hip hemiarthroplasty",
+   "phase_hint": null
+  },
+  "hip_impingement": {
+   "raw": "hip_impingement",
+   "code": "femoroacetabular_impingement",
+   "group": "hip_joint_disorder",
+   "label_en": "Femoroacetabular impingement",
+   "phase_hint": null
+  },
+  "hip_instability": {
+   "raw": "hip_instability",
+   "code": "hip_instability",
+   "group": "hip_joint_disorder",
+   "label_en": "Hip instability",
+   "phase_hint": null
+  },
+  "hip_oa": {
+   "raw": "hip_oa",
+   "code": "hip_osteoarthritis",
+   "group": "osteoarthritis",
+   "label_en": "Hip osteoarthritis",
+   "phase_hint": null
+  },
+  "hip_oa_mild": {
+   "raw": "hip_oa_mild",
+   "code": "hip_osteoarthritis",
+   "group": "osteoarthritis",
+   "label_en": "Hip osteoarthritis",
+   "phase_hint": "mild"
+  },
+  "hip_oa_moderate": {
+   "raw": "hip_oa_moderate",
+   "code": "hip_osteoarthritis",
+   "group": "osteoarthritis",
+   "label_en": "Hip osteoarthritis",
+   "phase_hint": "moderate"
+  },
+  "hip_oa_severe": {
+   "raw": "hip_oa_severe",
+   "code": "hip_osteoarthritis",
+   "group": "osteoarthritis",
+   "label_en": "Hip osteoarthritis",
+   "phase_hint": "severe"
+  },
+  "hip_osteoarthritis": {
+   "raw": "hip_osteoarthritis",
+   "code": "hip_osteoarthritis",
+   "group": "osteoarthritis",
+   "label_en": "Hip osteoarthritis",
+   "phase_hint": null
+  },
+  "hip_stiffness": {
+   "raw": "hip_stiffness",
+   "code": "hip_stiffness",
+   "group": "musculoskeletal_impairment",
+   "label_en": "Hip stiffness",
+   "phase_hint": null
+  },
+  "hip_strength_rehab": {
+   "raw": "hip_strength_rehab",
+   "code": "hip_strength_rehabilitation",
+   "group": "non_diagnostic",
+   "label_en": "Hip strengthening rehabilitation",
+   "phase_hint": null
+  },
+  "hospital_associated_disability": {
+   "raw": "hospital_associated_disability",
+   "code": "hospital_associated_disability",
+   "group": "functional_impairment",
+   "label_en": "Hospital-associated disability",
+   "phase_hint": null
+  },
+  "hospital_deconditioning": {
+   "raw": "hospital_deconditioning",
+   "code": "hospital_deconditioning",
+   "group": "functional_impairment",
+   "label_en": "Hospital deconditioning",
+   "phase_hint": null
+  },
+  "huntington": {
+   "raw": "huntington",
+   "code": "huntington_disease",
+   "group": "neuro_progressive",
+   "label_en": "Huntington disease",
+   "phase_hint": null
+  },
+  "hyperalgesia": {
+   "raw": "hyperalgesia",
+   "code": "hyperalgesia",
+   "group": "chronic_pain",
+   "label_en": "Hyperalgesia",
+   "phase_hint": null
+  },
+  "hypertonic_pelvic_floor": {
+   "raw": "hypertonic_pelvic_floor",
+   "code": "hypertonic_pelvic_floor",
+   "group": "pelvic_floor_disorder",
+   "label_en": "Hypertonic pelvic floor",
+   "phase_hint": null
+  },
+  "hypertrophic_cardiomyopathy": {
+   "raw": "hypertrophic_cardiomyopathy",
+   "code": "hypertrophic_cardiomyopathy",
+   "group": "structural_heart_disease",
+   "label_en": "Hypertrophic cardiomyopathy",
+   "phase_hint": null
+  },
+  "hyperventilation": {
+   "raw": "hyperventilation",
+   "code": "dysfunctional_breathing",
+   "group": "breathing_disorder",
+   "label_en": "Dysfunctional breathing",
+   "phase_hint": null
+  },
+  "ild": {
+   "raw": "ild",
+   "code": "interstitial_lung_disease",
+   "group": "pulmonary_interstitial",
+   "label_en": "Interstitial lung disease",
+   "phase_hint": null
+  },
+  "ild_severe": {
+   "raw": "ild_severe",
+   "code": "interstitial_lung_disease",
+   "group": "pulmonary_interstitial",
+   "label_en": "Interstitial lung disease",
+   "phase_hint": "severe"
+  },
+  "inflammatory_arthritis": {
+   "raw": "inflammatory_arthritis",
+   "code": "inflammatory_arthritis",
+   "group": "inflammatory_arthritis",
+   "label_en": "Inflammatory arthritis",
+   "phase_hint": null
+  },
+  "inhalation_injury_resolved": {
+   "raw": "inhalation_injury_resolved",
+   "code": "inhalation_injury",
+   "group": "pulmonary_acute",
+   "label_en": "Inhalation injury",
+   "phase_hint": "resolved"
+  },
+  "intrinsic_foot_weakness": {
+   "raw": "intrinsic_foot_weakness",
+   "code": "intrinsic_foot_weakness",
+   "group": "musculoskeletal_impairment",
+   "label_en": "Intrinsic foot weakness",
+   "phase_hint": null
+  },
+  "intrinsic_tightness": {
+   "raw": "intrinsic_tightness",
+   "code": "hand_intrinsic_tightness",
+   "group": "musculoskeletal_impairment",
+   "label_en": "Hand intrinsic tightness",
+   "phase_hint": null
+  },
+  "ipf": {
+   "raw": "ipf",
+   "code": "idiopathic_pulmonary_fibrosis",
+   "group": "pulmonary_interstitial",
+   "label_en": "Idiopathic pulmonary fibrosis",
+   "phase_hint": null
+  },
+  "ischial_tuberosity_pain": {
+   "raw": "ischial_tuberosity_pain",
+   "code": "proximal_hamstring_tendinopathy",
+   "group": "lower_limb_tendinopathy",
+   "label_en": "Proximal hamstring tendinopathy",
+   "phase_hint": null
+  },
+  "it_band_syndrome": {
+   "raw": "it_band_syndrome",
+   "code": "iliotibial_band_syndrome",
+   "group": "lower_limb_soft_tissue",
+   "label_en": "Iliotibial band syndrome",
+   "phase_hint": null
+  },
+  "itb_syndrome": {
+   "raw": "itb_syndrome",
+   "code": "iliotibial_band_syndrome",
+   "group": "lower_limb_soft_tissue",
+   "label_en": "Iliotibial band syndrome",
+   "phase_hint": null
+  },
+  "itb_tightness": {
+   "raw": "itb_tightness",
+   "code": "iliotibial_band_tightness",
+   "group": "musculoskeletal_impairment",
+   "label_en": "Iliotibial band tightness",
+   "phase_hint": null
+  },
+  "jaw_clenching": {
+   "raw": "jaw_clenching",
+   "code": "bruxism",
+   "group": "orofacial_disorder",
+   "label_en": "Bruxism",
+   "phase_hint": null
+  },
+  "jaw_fracture": {
+   "raw": "jaw_fracture",
+   "code": "mandibular_fracture",
+   "group": "upper_limb_fracture",
+   "label_en": "Jaw fracture",
+   "phase_hint": null
+  },
+  "jaw_pain": {
+   "raw": "jaw_pain",
+   "code": "jaw_pain",
+   "group": "orofacial_disorder",
+   "label_en": "Jaw pain",
+   "phase_hint": null
+  },
+  "jaw_stiffness": {
+   "raw": "jaw_stiffness",
+   "code": "jaw_stiffness",
+   "group": "orofacial_disorder",
+   "label_en": "Jaw stiffness",
+   "phase_hint": null
+  },
+  "jaw_tension": {
+   "raw": "jaw_tension",
+   "code": "jaw_muscle_tension",
+   "group": "orofacial_disorder",
+   "label_en": "Jaw muscle tension",
+   "phase_hint": null
+  },
+  "jia_polyarticular": {
+   "raw": "jia_polyarticular",
+   "code": "polyarticular_juvenile_idiopathic_arthritis",
+   "group": "inflammatory_arthritis",
+   "label_en": "Polyarticular juvenile idiopathic arthritis",
+   "phase_hint": null
+  },
+  "joint_instability": {
+   "raw": "joint_instability",
+   "code": "joint_instability",
+   "group": "musculoskeletal_impairment",
+   "label_en": "Joint instability",
+   "phase_hint": null
+  },
+  "joint_replacement": {
+   "raw": "joint_replacement",
+   "code": "joint_arthroplasty_unspecified",
+   "group": "joint_arthroplasty",
+   "label_en": "Joint replacement",
+   "phase_hint": null
+  },
+  "jumpers_knee": {
+   "raw": "jumpers_knee",
+   "code": "patellar_tendinopathy",
+   "group": "lower_limb_tendinopathy",
+   "label_en": "Patellar tendinopathy",
+   "phase_hint": null
+  },
+  "juvenile_idiopathic_arthritis": {
+   "raw": "juvenile_idiopathic_arthritis",
+   "code": "juvenile_idiopathic_arthritis",
+   "group": "inflammatory_arthritis",
+   "label_en": "Juvenile idiopathic arthritis",
+   "phase_hint": null
+  },
+  "kinesiophobia": {
+   "raw": "kinesiophobia",
+   "code": "kinesiophobia",
+   "group": "chronic_pain",
+   "label_en": "Fear of movement",
+   "phase_hint": null
+  },
+  "knee_bursitis": {
+   "raw": "knee_bursitis",
+   "code": "knee_bursitis",
+   "group": "knee_pain",
+   "label_en": "Knee bursitis",
+   "phase_hint": null
+  },
+  "knee_effusion": {
+   "raw": "knee_effusion",
+   "code": "knee_effusion",
+   "group": "knee_pain",
+   "label_en": "Knee effusion",
+   "phase_hint": null
+  },
+  "knee_oa": {
+   "raw": "knee_oa",
+   "code": "knee_osteoarthritis",
+   "group": "osteoarthritis",
+   "label_en": "Knee osteoarthritis",
+   "phase_hint": null
+  },
+  "knee_oa_mild": {
+   "raw": "knee_oa_mild",
+   "code": "knee_osteoarthritis",
+   "group": "osteoarthritis",
+   "label_en": "Knee osteoarthritis",
+   "phase_hint": "mild"
+  },
+  "knee_oa_moderate": {
+   "raw": "knee_oa_moderate",
+   "code": "knee_osteoarthritis",
+   "group": "osteoarthritis",
+   "label_en": "Knee osteoarthritis",
+   "phase_hint": "moderate"
+  },
+  "knee_oa_severe": {
+   "raw": "knee_oa_severe",
+   "code": "knee_osteoarthritis",
+   "group": "osteoarthritis",
+   "label_en": "Knee osteoarthritis",
+   "phase_hint": "severe"
+  },
+  "knee_osteoarthritis": {
+   "raw": "knee_osteoarthritis",
+   "code": "knee_osteoarthritis",
+   "group": "osteoarthritis",
+   "label_en": "Knee osteoarthritis",
+   "phase_hint": null
+  },
+  "knee_proprioception_deficit": {
+   "raw": "knee_proprioception_deficit",
+   "code": "knee_proprioceptive_impairment",
+   "group": "musculoskeletal_impairment",
+   "label_en": "Knee proprioceptive impairment",
+   "phase_hint": null
+  },
+  "knee_stiffness": {
+   "raw": "knee_stiffness",
+   "code": "knee_stiffness",
+   "group": "musculoskeletal_impairment",
+   "label_en": "Knee stiffness",
+   "phase_hint": null
+  },
+  "kyphoscoliosis": {
+   "raw": "kyphoscoliosis",
+   "code": "kyphoscoliosis",
+   "group": "spine_deformity",
+   "label_en": "Kyphoscoliosis",
+   "phase_hint": null
+  },
+  "kyphosis": {
+   "raw": "kyphosis",
+   "code": "thoracic_kyphosis",
+   "group": "spine_deformity",
+   "label_en": "Thoracic kyphosis",
+   "phase_hint": null
+  },
+  "labral_repair": {
+   "raw": "labral_repair",
+   "code": "shoulder_labral_repair",
+   "group": "shoulder_instability",
+   "label_en": "Shoulder labral repair",
+   "phase_hint": null
+  },
+  "labral_repair_postop": {
+   "raw": "labral_repair_postop",
+   "code": "hip_labral_repair",
+   "group": "hip_joint_disorder",
+   "label_en": "Hip labral repair",
+   "phase_hint": "postop"
+  },
+  "labral_tear": {
+   "raw": "labral_tear",
+   "code": "hip_labral_tear",
+   "group": "hip_joint_disorder",
+   "label_en": "Hip labral tear",
+   "phase_hint": null
+  },
+  "labyrinthitis": {
+   "raw": "labyrinthitis",
+   "code": "labyrinthitis",
+   "group": "vestibular_disorder",
+   "label_en": "Labyrinthitis",
+   "phase_hint": null
+  },
+  "lateral_epicondylitis": {
+   "raw": "lateral_epicondylitis",
+   "code": "lateral_epicondylalgia",
+   "group": "upper_limb_soft_tissue",
+   "label_en": "Lateral epicondylalgia",
+   "phase_hint": null
+  },
+  "lateral_instability": {
+   "raw": "lateral_instability",
+   "code": "lateral_balance_instability",
+   "group": "functional_impairment",
+   "label_en": "Lateral balance instability",
+   "phase_hint": null
+  },
+  "lateral_knee_pain": {
+   "raw": "lateral_knee_pain",
+   "code": "lateral_knee_pain",
+   "group": "knee_pain",
+   "label_en": "Lateral knee pain",
+   "phase_hint": null
+  },
+  "lateral_shift": {
+   "raw": "lateral_shift",
+   "code": "lumbar_lateral_shift",
+   "group": "spine_pain",
+   "label_en": "Lumbar lateral shift",
+   "phase_hint": null
+  },
+  "lewy_body_dementia": {
+   "raw": "lewy_body_dementia",
+   "code": "lewy_body_dementia",
+   "group": "dementia",
+   "label_en": "Lewy body dementia",
+   "phase_hint": null
+  },
+  "lifting_dysfunction": {
+   "raw": "lifting_dysfunction",
+   "code": "lifting_dysfunction",
+   "group": "functional_impairment",
+   "label_en": "Lifting difficulty",
+   "phase_hint": null
+  },
+  "ligament_injury": {
+   "raw": "ligament_injury",
+   "code": "ligament_injury_unspecified",
+   "group": "ligament_injury",
+   "label_en": "Ligament injury",
+   "phase_hint": null
+  },
+  "lisfranc_injury": {
+   "raw": "lisfranc_injury",
+   "code": "lisfranc_injury",
+   "group": "foot_disorder",
+   "label_en": "Lisfranc injury",
+   "phase_hint": null
+  },
+  "long_covid": {
+   "raw": "long_covid",
+   "code": "post_covid_condition",
+   "group": "post_viral",
+   "label_en": "Post-COVID condition",
+   "phase_hint": null
+  },
+  "long_lie_risk": {
+   "raw": "long_lie_risk",
+   "code": "long_lie_risk",
+   "group": "falls_frailty",
+   "label_en": "Risk of prolonged time on floor",
+   "phase_hint": null
+  },
+  "low_back_pain": {
+   "raw": "low_back_pain",
+   "code": "low_back_pain",
+   "group": "spine_pain",
+   "label_en": "Low back pain",
+   "phase_hint": null
+  },
+  "lumbar_disc_herniation": {
+   "raw": "lumbar_disc_herniation",
+   "code": "lumbar_disc_herniation",
+   "group": "spine_degenerative",
+   "label_en": "Lumbar disc herniation",
+   "phase_hint": null
+  },
+  "lumbar_fusion": {
+   "raw": "lumbar_fusion",
+   "code": "lumbar_spinal_fusion",
+   "group": "spine_surgery",
+   "label_en": "Lumbar spinal fusion",
+   "phase_hint": null
+  },
+  "lumbar_hypomobility": {
+   "raw": "lumbar_hypomobility",
+   "code": "lumbar_hypomobility",
+   "group": "musculoskeletal_impairment",
+   "label_en": "Lumbar hypomobility",
+   "phase_hint": null
+  },
+  "lumbar_radiculopathy": {
+   "raw": "lumbar_radiculopathy",
+   "code": "lumbar_radiculopathy",
+   "group": "spinal_neurological",
+   "label_en": "Lumbar radiculopathy",
+   "phase_hint": null
+  },
+  "lumbar_stenosis": {
+   "raw": "lumbar_stenosis",
+   "code": "lumbar_spinal_stenosis",
+   "group": "spine_degenerative",
+   "label_en": "Lumbar spinal stenosis",
+   "phase_hint": null
+  },
+  "lung_cancer_presurgical": {
+   "raw": "lung_cancer_presurgical",
+   "code": "lung_cancer",
+   "group": "oncology",
+   "label_en": "Lung cancer",
+   "phase_hint": "presurgical"
+  },
+  "lung_resection_planned": {
+   "raw": "lung_resection_planned",
+   "code": "lung_resection",
+   "group": "thoracic_surgery",
+   "label_en": "Lung resection",
+   "phase_hint": "planned"
+  },
+  "lung_resection_postop": {
+   "raw": "lung_resection_postop",
+   "code": "lung_resection",
+   "group": "thoracic_surgery",
+   "label_en": "Lung resection",
+   "phase_hint": "postop"
+  },
+  "lupus": {
+   "raw": "lupus",
+   "code": "systemic_lupus_erythematosus",
+   "group": "systemic_autoimmune",
+   "label_en": "Systemic lupus erythematosus",
+   "phase_hint": null
+  },
+  "lymphedema": {
+   "raw": "lymphedema",
+   "code": "lymphedema",
+   "group": "lymphedema",
+   "label_en": "Lymphedema",
+   "phase_hint": null
+  },
+  "lymphedema_risk": {
+   "raw": "lymphedema_risk",
+   "code": "lymphedema_risk",
+   "group": "non_diagnostic",
+   "label_en": "Lymphedema risk",
+   "phase_hint": null
+  },
+  "lymphedema_ue": {
+   "raw": "lymphedema_ue",
+   "code": "upper_limb_lymphedema",
+   "group": "lymphedema",
+   "label_en": "Upper-limb lymphedema",
+   "phase_hint": null
+  },
+  "manual_handling_injury": {
+   "raw": "manual_handling_injury",
+   "code": "manual_handling_injury",
+   "group": "musculoskeletal_impairment",
+   "label_en": "Manual handling injury",
+   "phase_hint": null
+  },
+  "mcl_sprain_grade1": {
+   "raw": "mcl_sprain_grade1",
+   "code": "mcl_sprain",
+   "group": "knee_ligament_injury",
+   "label_en": "MCL sprain",
+   "phase_hint": "grade1"
+  },
+  "mcl_sprain_grade2": {
+   "raw": "mcl_sprain_grade2",
+   "code": "mcl_sprain",
+   "group": "knee_ligament_injury",
+   "label_en": "MCL sprain",
+   "phase_hint": "grade2"
+  },
+  "mcl_sprain_grade3": {
+   "raw": "mcl_sprain_grade3",
+   "code": "mcl_sprain",
+   "group": "knee_ligament_injury",
+   "label_en": "MCL sprain",
+   "phase_hint": "grade3"
+  },
+  "mdi": {
+   "raw": "mdi",
+   "code": "multidirectional_shoulder_instability",
+   "group": "shoulder_instability",
+   "label_en": "Multidirectional shoulder instability",
+   "phase_hint": null
+  },
+  "medial_epicondylitis": {
+   "raw": "medial_epicondylitis",
+   "code": "medial_epicondylalgia",
+   "group": "upper_limb_soft_tissue",
+   "label_en": "Medial epicondylalgia",
+   "phase_hint": null
+  },
+  "median_nerve_entrapment": {
+   "raw": "median_nerve_entrapment",
+   "code": "median_nerve_entrapment",
+   "group": "peripheral_nerve",
+   "label_en": "Median nerve entrapment",
+   "phase_hint": null
+  },
+  "meniere": {
+   "raw": "meniere",
+   "code": "menieres_disease",
+   "group": "vestibular_disorder",
+   "label_en": "Ménière disease",
+   "phase_hint": null
+  },
+  "meniscal_injury": {
+   "raw": "meniscal_injury",
+   "code": "meniscal_tear",
+   "group": "knee_meniscus",
+   "label_en": "Meniscal injury",
+   "phase_hint": null
+  },
+  "meniscectomy": {
+   "raw": "meniscectomy",
+   "code": "meniscectomy",
+   "group": "knee_meniscus",
+   "label_en": "Meniscectomy",
+   "phase_hint": "postop"
+  },
+  "meniscus_repair": {
+   "raw": "meniscus_repair",
+   "code": "meniscus_repair",
+   "group": "knee_meniscus",
+   "label_en": "Meniscus repair",
+   "phase_hint": "postop"
+  },
+  "menopause": {
+   "raw": "menopause",
+   "code": "menopause",
+   "group": "non_diagnostic",
+   "label_en": "Menopause",
+   "phase_hint": null
+  },
+  "meralgia_paresthetica": {
+   "raw": "meralgia_paresthetica",
+   "code": "meralgia_paresthetica",
+   "group": "peripheral_nerve",
+   "label_en": "Meralgia paresthetica",
+   "phase_hint": null
+  },
+  "microstomia": {
+   "raw": "microstomia",
+   "code": "microstomia",
+   "group": "orofacial_disorder",
+   "label_en": "Microstomia",
+   "phase_hint": null
+  },
+  "midfoot_sprain": {
+   "raw": "midfoot_sprain",
+   "code": "midfoot_sprain",
+   "group": "foot_disorder",
+   "label_en": "Midfoot sprain",
+   "phase_hint": null
+  },
+  "mixed_incontinence": {
+   "raw": "mixed_incontinence",
+   "code": "mixed_urinary_incontinence",
+   "group": "pelvic_floor_disorder",
+   "label_en": "Mixed urinary incontinence",
+   "phase_hint": null
+  },
+  "morton_neuroma": {
+   "raw": "morton_neuroma",
+   "code": "mortons_neuroma",
+   "group": "foot_disorder",
+   "label_en": "Morton neuroma",
+   "phase_hint": null
+  },
+  "motion_sensitivity": {
+   "raw": "motion_sensitivity",
+   "code": "motion_sensitivity",
+   "group": "vestibular_disorder",
+   "label_en": "Motion sensitivity",
+   "phase_hint": null
+  },
+  "motor_neuron_disease": {
+   "raw": "motor_neuron_disease",
+   "code": "amyotrophic_lateral_sclerosis",
+   "group": "neuro_progressive",
+   "label_en": "Amyotrophic lateral sclerosis",
+   "phase_hint": null
+  },
+  "ms_progressive": {
+   "raw": "ms_progressive",
+   "code": "multiple_sclerosis",
+   "group": "neuro_progressive",
+   "label_en": "Multiple sclerosis",
+   "phase_hint": "progressive"
+  },
+  "ms_relapsing": {
+   "raw": "ms_relapsing",
+   "code": "multiple_sclerosis",
+   "group": "neuro_progressive",
+   "label_en": "Multiple sclerosis",
+   "phase_hint": "relapsing"
+  },
+  "ms_spinal": {
+   "raw": "ms_spinal",
+   "code": "multiple_sclerosis",
+   "group": "neuro_progressive",
+   "label_en": "Multiple sclerosis",
+   "phase_hint": "spinal_involvement"
+  },
+  "multiple_sclerosis": {
+   "raw": "multiple_sclerosis",
+   "code": "multiple_sclerosis",
+   "group": "neuro_progressive",
+   "label_en": "Multiple sclerosis",
+   "phase_hint": null
+  },
+  "muscle_spasm": {
+   "raw": "muscle_spasm",
+   "code": "muscle_spasm",
+   "group": "musculoskeletal_impairment",
+   "label_en": "Muscle spasm",
+   "phase_hint": null
+  },
+  "muscle_tightness": {
+   "raw": "muscle_tightness",
+   "code": "muscle_tightness",
+   "group": "musculoskeletal_impairment",
+   "label_en": "Muscle tightness",
+   "phase_hint": null
+  },
+  "muscle_wasting": {
+   "raw": "muscle_wasting",
+   "code": "muscle_atrophy",
+   "group": "musculoskeletal_impairment",
+   "label_en": "Muscle atrophy",
+   "phase_hint": null
+  },
+  "muscular_dystrophy": {
+   "raw": "muscular_dystrophy",
+   "code": "muscular_dystrophy",
+   "group": "neuromuscular_disorder",
+   "label_en": "Muscular dystrophy",
+   "phase_hint": null
+  },
+  "myofascial_pain": {
+   "raw": "myofascial_pain",
+   "code": "myofascial_pain",
+   "group": "chronic_pain",
+   "label_en": "Myofascial pain",
+   "phase_hint": null
+  },
+  "neck_pain": {
+   "raw": "neck_pain",
+   "code": "neck_pain",
+   "group": "spine_pain",
+   "label_en": "Neck pain",
+   "phase_hint": null
+  },
+  "neck_stiffness": {
+   "raw": "neck_stiffness",
+   "code": "neck_stiffness",
+   "group": "musculoskeletal_impairment",
+   "label_en": "Neck stiffness",
+   "phase_hint": null
+  },
+  "nerve_repair": {
+   "raw": "nerve_repair",
+   "code": "peripheral_nerve_repair",
+   "group": "peripheral_nerve",
+   "label_en": "Peripheral nerve repair",
+   "phase_hint": "postop"
+  },
+  "neurogenic_claudication": {
+   "raw": "neurogenic_claudication",
+   "code": "lumbar_spinal_stenosis",
+   "group": "spine_degenerative",
+   "label_en": "Lumbar spinal stenosis",
+   "phase_hint": null
+  },
+  "neuromuscular_disease": {
+   "raw": "neuromuscular_disease",
+   "code": "neuromuscular_disease",
+   "group": "neuromuscular_disorder",
+   "label_en": "Neuromuscular disease",
+   "phase_hint": null
+  },
+  "nmosd_spinal": {
+   "raw": "nmosd_spinal",
+   "code": "neuromyelitis_optica_spectrum_disorder",
+   "group": "spinal_neurological",
+   "label_en": "Neuromyelitis optica spectrum disorder",
+   "phase_hint": "spinal_involvement"
+  },
+  "normal_pressure_hydrocephalus": {
+   "raw": "normal_pressure_hydrocephalus",
+   "code": "normal_pressure_hydrocephalus",
+   "group": "neurological_disorder",
+   "label_en": "Normal-pressure hydrocephalus",
+   "phase_hint": null
+  },
+  "nsip": {
+   "raw": "nsip",
+   "code": "nonspecific_interstitial_pneumonia",
+   "group": "pulmonary_interstitial",
+   "label_en": "Nonspecific interstitial pneumonia",
+   "phase_hint": null
+  },
+  "obesity_hypoventilation": {
+   "raw": "obesity_hypoventilation",
+   "code": "obesity_hypoventilation_syndrome",
+   "group": "breathing_disorder",
+   "label_en": "Obesity hypoventilation syndrome",
+   "phase_hint": null
+  },
+  "office_back_pain": {
+   "raw": "office_back_pain",
+   "code": "low_back_pain",
+   "group": "spine_pain",
+   "label_en": "Low back pain",
+   "phase_hint": null
+  },
+  "office_neck_pain": {
+   "raw": "office_neck_pain",
+   "code": "neck_pain",
+   "group": "spine_pain",
+   "label_en": "Neck pain",
+   "phase_hint": null
+  },
+  "office_sedentary": {
+   "raw": "office_sedentary",
+   "code": "sedentary_office_work",
+   "group": "non_diagnostic",
+   "label_en": "Sedentary office work",
+   "phase_hint": null
+  },
+  "orofacial_pain": {
+   "raw": "orofacial_pain",
+   "code": "orofacial_pain",
+   "group": "orofacial_disorder",
+   "label_en": "Orofacial pain",
+   "phase_hint": null
+  },
+  "oscillopsia": {
+   "raw": "oscillopsia",
+   "code": "oscillopsia",
+   "group": "vestibular_disorder",
+   "label_en": "Oscillopsia",
+   "phase_hint": null
+  },
+  "osgood_schlatter": {
+   "raw": "osgood_schlatter",
+   "code": "osgood_schlatter_disease",
+   "group": "knee_pain",
+   "label_en": "Osgood–Schlatter disease",
+   "phase_hint": null
+  },
+  "osteoarthritis": {
+   "raw": "osteoarthritis",
+   "code": "osteoarthritis_unspecified",
+   "group": "osteoarthritis",
+   "label_en": "Osteoarthritis",
+   "phase_hint": null
+  },
+  "osteopenia": {
+   "raw": "osteopenia",
+   "code": "osteopenia",
+   "group": "bone_health_disorder",
+   "label_en": "Osteopenia",
+   "phase_hint": null
+  },
+  "osteoporosis": {
+   "raw": "osteoporosis",
+   "code": "osteoporosis",
+   "group": "bone_health_disorder",
+   "label_en": "Osteoporosis",
+   "phase_hint": null
+  },
+  "overactive_bladder": {
+   "raw": "overactive_bladder",
+   "code": "overactive_bladder",
+   "group": "pelvic_floor_disorder",
+   "label_en": "Overactive bladder",
+   "phase_hint": null
+  },
+  "overhead_athlete": {
+   "raw": "overhead_athlete",
+   "code": "overhead_athlete",
+   "group": "non_diagnostic",
+   "label_en": "Overhead athlete",
+   "phase_hint": null
+  },
+  "panic_disorder": {
+   "raw": "panic_disorder",
+   "code": "panic_disorder",
+   "group": "mental_health",
+   "label_en": "Panic disorder",
+   "phase_hint": null
+  },
+  "paraplegia": {
+   "raw": "paraplegia",
+   "code": "paraplegia",
+   "group": "spinal_neurological",
+   "label_en": "Paraplegia",
+   "phase_hint": null
+  },
+  "parkinson": {
+   "raw": "parkinson",
+   "code": "parkinsons_disease",
+   "group": "neuro_progressive",
+   "label_en": "Parkinson disease",
+   "phase_hint": null
+  },
+  "parkinson_plus": {
+   "raw": "parkinson_plus",
+   "code": "atypical_parkinsonism",
+   "group": "neuro_progressive",
+   "label_en": "Atypical parkinsonism",
+   "phase_hint": null
+  },
+  "parkinsons": {
+   "raw": "parkinsons",
+   "code": "parkinsons_disease",
+   "group": "neuro_progressive",
+   "label_en": "Parkinson disease",
+   "phase_hint": null
+  },
+  "parkinsons_gait": {
+   "raw": "parkinsons_gait",
+   "code": "parkinsons_disease",
+   "group": "neuro_progressive",
+   "label_en": "Parkinson disease",
+   "phase_hint": null
+  },
+  "pars_defect": {
+   "raw": "pars_defect",
+   "code": "spondylolysis",
+   "group": "spine_degenerative",
+   "label_en": "Spondylolysis",
+   "phase_hint": null
+  },
+  "patellar_maltracking": {
+   "raw": "patellar_maltracking",
+   "code": "patellar_maltracking",
+   "group": "knee_pain",
+   "label_en": "Patellar maltracking",
+   "phase_hint": null
+  },
+  "patellar_tendinopathy": {
+   "raw": "patellar_tendinopathy",
+   "code": "patellar_tendinopathy",
+   "group": "lower_limb_tendinopathy",
+   "label_en": "Patellar tendinopathy",
+   "phase_hint": null
+  },
+  "patellofemoral": {
+   "raw": "patellofemoral",
+   "code": "patellofemoral_pain",
+   "group": "knee_pain",
+   "label_en": "Patellofemoral pain",
+   "phase_hint": null
+  },
+  "patellofemoral_pain": {
+   "raw": "patellofemoral_pain",
+   "code": "patellofemoral_pain",
+   "group": "knee_pain",
+   "label_en": "Patellofemoral pain",
+   "phase_hint": null
+  },
+  "patellofemoral_pain_adolescent": {
+   "raw": "patellofemoral_pain_adolescent",
+   "code": "patellofemoral_pain",
+   "group": "knee_pain",
+   "label_en": "Patellofemoral pain",
+   "phase_hint": "adolescent"
+  },
+  "patellofemoral_syndrome": {
+   "raw": "patellofemoral_syndrome",
+   "code": "patellofemoral_pain",
+   "group": "knee_pain",
+   "label_en": "Patellofemoral pain",
+   "phase_hint": null
+  },
+  "pcl_reconstruction": {
+   "raw": "pcl_reconstruction",
+   "code": "pcl_reconstruction",
+   "group": "knee_ligament_injury",
+   "label_en": "PCL reconstruction",
+   "phase_hint": null
+  },
+  "pcl_sprain": {
+   "raw": "pcl_sprain",
+   "code": "pcl_sprain",
+   "group": "knee_ligament_injury",
+   "label_en": "PCL sprain",
+   "phase_hint": null
+  },
+  "pectoral_tightness": {
+   "raw": "pectoral_tightness",
+   "code": "pectoral_tightness",
+   "group": "musculoskeletal_impairment",
+   "label_en": "Pectoral tightness",
+   "phase_hint": null
+  },
+  "pelvic_girdle_pain": {
+   "raw": "pelvic_girdle_pain",
+   "code": "pelvic_girdle_pain",
+   "group": "spine_pain",
+   "label_en": "Pelvic girdle pain",
+   "phase_hint": null
+  },
+  "pelvic_organ_prolapse": {
+   "raw": "pelvic_organ_prolapse",
+   "code": "pelvic_organ_prolapse",
+   "group": "pelvic_floor_disorder",
+   "label_en": "Pelvic organ prolapse",
+   "phase_hint": null
+  },
+  "pelvic_organ_prolapse_mild": {
+   "raw": "pelvic_organ_prolapse_mild",
+   "code": "pelvic_organ_prolapse",
+   "group": "pelvic_floor_disorder",
+   "label_en": "Pelvic organ prolapse",
+   "phase_hint": "mild"
+  },
+  "pelvic_pain": {
+   "raw": "pelvic_pain",
+   "code": "pelvic_pain",
+   "group": "pelvic_floor_disorder",
+   "label_en": "Pelvic pain",
+   "phase_hint": null
+  },
+  "peripheral_artery_disease": {
+   "raw": "peripheral_artery_disease",
+   "code": "peripheral_artery_disease",
+   "group": "vascular_disease",
+   "label_en": "Peripheral artery disease",
+   "phase_hint": null
+  },
+  "peripheral_neuropathy": {
+   "raw": "peripheral_neuropathy",
+   "code": "peripheral_neuropathy",
+   "group": "peripheral_nerve",
+   "label_en": "Peripheral neuropathy",
+   "phase_hint": null
+  },
+  "peroneal_tendinopathy": {
+   "raw": "peroneal_tendinopathy",
+   "code": "peroneal_tendinopathy",
+   "group": "lower_limb_tendinopathy",
+   "label_en": "Peroneal tendinopathy",
+   "phase_hint": null
+  },
+  "pes_anserine_bursitis": {
+   "raw": "pes_anserine_bursitis",
+   "code": "pes_anserine_bursitis",
+   "group": "knee_pain",
+   "label_en": "Pes anserine bursitis",
+   "phase_hint": null
+  },
+  "phantom_limb_pain": {
+   "raw": "phantom_limb_pain",
+   "code": "phantom_limb_pain",
+   "group": "chronic_pain",
+   "label_en": "Phantom limb pain",
+   "phase_hint": null
+  },
+  "phantom_pain": {
+   "raw": "phantom_pain",
+   "code": "phantom_limb_pain",
+   "group": "chronic_pain",
+   "label_en": "Phantom limb pain",
+   "phase_hint": null
+  },
+  "piriformis_syndrome": {
+   "raw": "piriformis_syndrome",
+   "code": "deep_gluteal_syndrome",
+   "group": "lower_limb_soft_tissue",
+   "label_en": "Deep gluteal syndrome",
+   "phase_hint": null
+  },
+  "plagiocephaly": {
+   "raw": "plagiocephaly",
+   "code": "positional_plagiocephaly",
+   "group": "neurodevelopmental",
+   "label_en": "Positional plagiocephaly",
+   "phase_hint": null
+  },
+  "plantar_fasciitis": {
+   "raw": "plantar_fasciitis",
+   "code": "plantar_fasciopathy",
+   "group": "foot_disorder",
+   "label_en": "Plantar fasciopathy",
+   "phase_hint": null
+  },
+  "pneumonia": {
+   "raw": "pneumonia",
+   "code": "pneumonia",
+   "group": "pulmonary_acute",
+   "label_en": "Pneumonia",
+   "phase_hint": null
+  },
+  "pneumonia_recovery": {
+   "raw": "pneumonia_recovery",
+   "code": "pneumonia",
+   "group": "pulmonary_acute",
+   "label_en": "Pneumonia",
+   "phase_hint": "recovery"
+  },
+  "polyarteritis_nodosa": {
+   "raw": "polyarteritis_nodosa",
+   "code": "polyarteritis_nodosa",
+   "group": "systemic_autoimmune",
+   "label_en": "Polyarteritis nodosa",
+   "phase_hint": null
+  },
+  "polymyalgia_rheumatica": {
+   "raw": "polymyalgia_rheumatica",
+   "code": "polymyalgia_rheumatica",
+   "group": "systemic_autoimmune",
+   "label_en": "Polymyalgia rheumatica",
+   "phase_hint": null
+  },
+  "post_CABG": {
+   "raw": "post_CABG",
+   "code": "coronary_artery_bypass_grafting",
+   "group": "cardiac_post_event",
+   "label_en": "Coronary bypass surgery",
+   "phase_hint": "postop"
+  },
+  "post_COVID": {
+   "raw": "post_COVID",
+   "code": "post_covid_condition",
+   "group": "post_viral",
+   "label_en": "Post-COVID condition",
+   "phase_hint": null
+  },
+  "post_PCI": {
+   "raw": "post_PCI",
+   "code": "percutaneous_coronary_intervention",
+   "group": "cardiac_post_event",
+   "label_en": "Percutaneous coronary intervention",
+   "phase_hint": "post_procedure"
+  },
+  "post_any_surgery": {
+   "raw": "post_any_surgery",
+   "code": "postoperative_status",
+   "group": "non_diagnostic",
+   "label_en": "Postoperative status, unspecified",
+   "phase_hint": "postop"
+  },
+  "post_axillary_dissection": {
+   "raw": "post_axillary_dissection",
+   "code": "axillary_lymph_node_dissection",
+   "group": "oncology",
+   "label_en": "Axillary lymph node dissection",
+   "phase_hint": "postop"
+  },
+  "post_breast_cancer": {
+   "raw": "post_breast_cancer",
+   "code": "breast_cancer",
+   "group": "oncology",
+   "label_en": "Breast cancer",
+   "phase_hint": "post_treatment"
+  },
+  "post_cabg": {
+   "raw": "post_cabg",
+   "code": "coronary_artery_bypass_grafting",
+   "group": "cardiac_post_event",
+   "label_en": "Coronary bypass surgery",
+   "phase_hint": "postop"
+  },
+  "post_chemotherapy": {
+   "raw": "post_chemotherapy",
+   "code": "cancer",
+   "group": "oncology",
+   "label_en": "Cancer",
+   "phase_hint": "post_chemotherapy"
+  },
+  "post_concussion": {
+   "raw": "post_concussion",
+   "code": "concussion",
+   "group": "brain_injury",
+   "label_en": "Concussion",
+   "phase_hint": "recovery"
+  },
+  "post_concussion_prolonged": {
+   "raw": "post_concussion_prolonged",
+   "code": "concussion",
+   "group": "brain_injury",
+   "label_en": "Concussion",
+   "phase_hint": "prolonged_symptoms"
+  },
+  "post_concussion_vestibular": {
+   "raw": "post_concussion_vestibular",
+   "code": "concussion",
+   "group": "brain_injury",
+   "label_en": "Concussion",
+   "phase_hint": "vestibular_symptoms"
+  },
+  "post_covid": {
+   "raw": "post_covid",
+   "code": "post_covid_condition",
+   "group": "post_viral",
+   "label_en": "Post-COVID condition",
+   "phase_hint": null
+  },
+  "post_covid_anosmia": {
+   "raw": "post_covid_anosmia",
+   "code": "post_covid_olfactory_dysfunction",
+   "group": "post_viral",
+   "label_en": "Post-COVID olfactory dysfunction",
+   "phase_hint": "anosmia"
+  },
+  "post_covid_deconditioning": {
+   "raw": "post_covid_deconditioning",
+   "code": "post_covid_condition",
+   "group": "post_viral",
+   "label_en": "Post-COVID condition",
+   "phase_hint": null
+  },
+  "post_covid_fatigue": {
+   "raw": "post_covid_fatigue",
+   "code": "post_covid_condition",
+   "group": "post_viral",
+   "label_en": "Post-COVID condition",
+   "phase_hint": null
+  },
+  "post_covid_hypoxia": {
+   "raw": "post_covid_hypoxia",
+   "code": "covid_19",
+   "group": "pulmonary_acute",
+   "label_en": "COVID-19",
+   "phase_hint": "recovery"
+  },
+  "post_covid_mucus": {
+   "raw": "post_covid_mucus",
+   "code": "post_covid_condition",
+   "group": "post_viral",
+   "label_en": "Post-COVID condition",
+   "phase_hint": null
+  },
+  "post_covid_myopathy": {
+   "raw": "post_covid_myopathy",
+   "code": "post_covid_myopathy",
+   "group": "post_viral",
+   "label_en": "Post-COVID myopathy",
+   "phase_hint": null
+  },
+  "post_covid_parosmia": {
+   "raw": "post_covid_parosmia",
+   "code": "post_covid_olfactory_dysfunction",
+   "group": "post_viral",
+   "label_en": "Post-COVID olfactory dysfunction",
+   "phase_hint": "parosmia"
+  },
+  "post_covid_weakness": {
+   "raw": "post_covid_weakness",
+   "code": "post_covid_condition",
+   "group": "post_viral",
+   "label_en": "Post-COVID condition",
+   "phase_hint": null
+  },
+  "post_elbow_surgery": {
+   "raw": "post_elbow_surgery",
+   "code": "elbow_surgery_unspecified",
+   "group": "upper_limb_soft_tissue",
+   "label_en": "Elbow surgery",
+   "phase_hint": "postop"
+  },
+  "post_exertional_breathlessness": {
+   "raw": "post_exertional_breathlessness",
+   "code": "exertional_dyspnea",
+   "group": "breathing_disorder",
+   "label_en": "Exertional breathlessness",
+   "phase_hint": null
+  },
+  "post_fracture": {
+   "raw": "post_fracture",
+   "code": "fracture_unspecified",
+   "group": "fracture_unspecified",
+   "label_en": "Fracture, site unspecified",
+   "phase_hint": "post_fracture"
+  },
+  "post_fusion": {
+   "raw": "post_fusion",
+   "code": "spinal_fusion",
+   "group": "spine_surgery",
+   "label_en": "Spinal fusion",
+   "phase_hint": "postop"
+  },
+  "post_fusion_late": {
+   "raw": "post_fusion_late",
+   "code": "spinal_fusion",
+   "group": "spine_surgery",
+   "label_en": "Spinal fusion",
+   "phase_hint": "late_postop"
+  },
+  "post_icd": {
+   "raw": "post_icd",
+   "code": "implantable_cardioverter_defibrillator",
+   "group": "cardiac_post_event",
+   "label_en": "Implantable cardioverter-defibrillator",
+   "phase_hint": "post_implant"
+  },
+  "post_icu": {
+   "raw": "post_icu",
+   "code": "post_intensive_care_syndrome",
+   "group": "critical_illness",
+   "label_en": "Post-intensive care syndrome",
+   "phase_hint": "post_icu"
+  },
+  "post_laminectomy": {
+   "raw": "post_laminectomy",
+   "code": "spinal_laminectomy",
+   "group": "spine_surgery",
+   "label_en": "Spinal laminectomy",
+   "phase_hint": "postop"
+  },
+  "post_lumpectomy": {
+   "raw": "post_lumpectomy",
+   "code": "breast_lumpectomy",
+   "group": "oncology",
+   "label_en": "Breast lumpectomy",
+   "phase_hint": "postop"
+  },
+  "post_mastectomy": {
+   "raw": "post_mastectomy",
+   "code": "mastectomy",
+   "group": "oncology",
+   "label_en": "Mastectomy",
+   "phase_hint": "postop"
+  },
+  "post_mechanical_ventilation": {
+   "raw": "post_mechanical_ventilation",
+   "code": "post_intensive_care_syndrome",
+   "group": "critical_illness",
+   "label_en": "Post-intensive care syndrome",
+   "phase_hint": "post_ventilation"
+  },
+  "post_mi_nstemi": {
+   "raw": "post_mi_nstemi",
+   "code": "myocardial_infarction",
+   "group": "cardiac_post_event",
+   "label_en": "Myocardial infarction",
+   "phase_hint": "post_nstemi"
+  },
+  "post_mi_stemi": {
+   "raw": "post_mi_stemi",
+   "code": "myocardial_infarction",
+   "group": "cardiac_post_event",
+   "label_en": "Myocardial infarction",
+   "phase_hint": "post_stemi"
+  },
+  "post_pacemaker": {
+   "raw": "post_pacemaker",
+   "code": "cardiac_pacemaker",
+   "group": "cardiac_post_event",
+   "label_en": "Cardiac pacemaker",
+   "phase_hint": "post_implant"
+  },
+  "post_pci": {
+   "raw": "post_pci",
+   "code": "percutaneous_coronary_intervention",
+   "group": "cardiac_post_event",
+   "label_en": "Percutaneous coronary intervention",
+   "phase_hint": "post_procedure"
+  },
+  "post_prostatectomy": {
+   "raw": "post_prostatectomy",
+   "code": "prostatectomy",
+   "group": "pelvic_floor_disorder",
+   "label_en": "Prostatectomy",
+   "phase_hint": "postop"
+  },
+  "post_radiation_stenosis": {
+   "raw": "post_radiation_stenosis",
+   "code": "radiation_induced_vaginal_stenosis",
+   "group": "pelvic_floor_disorder",
+   "label_en": "Radiation-induced vaginal stenosis",
+   "phase_hint": "post_radiation"
+  },
+  "post_surgical": {
+   "raw": "post_surgical",
+   "code": "postoperative_status",
+   "group": "non_diagnostic",
+   "label_en": "Postoperative status, unspecified",
+   "phase_hint": "postop"
+  },
+  "post_surgical_thoracic": {
+   "raw": "post_surgical_thoracic",
+   "code": "thoracic_surgery_unspecified",
+   "group": "thoracic_surgery",
+   "label_en": "Thoracic surgery",
+   "phase_hint": "postop"
+  },
+  "post_thoracotomy": {
+   "raw": "post_thoracotomy",
+   "code": "thoracotomy",
+   "group": "thoracic_surgery",
+   "label_en": "Thoracotomy",
+   "phase_hint": "postop"
+  },
+  "post_valve_surgery": {
+   "raw": "post_valve_surgery",
+   "code": "heart_valve_surgery",
+   "group": "cardiac_post_event",
+   "label_en": "Heart valve surgery",
+   "phase_hint": "postop"
+  },
+  "post_vats": {
+   "raw": "post_vats",
+   "code": "video_assisted_thoracic_surgery",
+   "group": "thoracic_surgery",
+   "label_en": "Video-assisted thoracic surgery",
+   "phase_hint": "postop"
+  },
+  "posterior_capsule_tightness": {
+   "raw": "posterior_capsule_tightness",
+   "code": "shoulder_posterior_capsule_tightness",
+   "group": "musculoskeletal_impairment",
+   "label_en": "Shoulder posterior capsule tightness",
+   "phase_hint": null
+  },
+  "posterior_chain_weakness": {
+   "raw": "posterior_chain_weakness",
+   "code": "posterior_chain_weakness",
+   "group": "musculoskeletal_impairment",
+   "label_en": "Posterior chain weakness",
+   "phase_hint": null
+  },
+  "postmenopausal_cardiovascular_risk": {
+   "raw": "postmenopausal_cardiovascular_risk",
+   "code": "cardiovascular_risk",
+   "group": "non_diagnostic",
+   "label_en": "Postmenopausal cardiovascular risk",
+   "phase_hint": "postmenopausal"
+  },
+  "postmenopausal_osteopenia": {
+   "raw": "postmenopausal_osteopenia",
+   "code": "osteopenia",
+   "group": "bone_health_disorder",
+   "label_en": "Osteopenia",
+   "phase_hint": "postmenopausal"
+  },
+  "postmenopausal_sarcopenia": {
+   "raw": "postmenopausal_sarcopenia",
+   "code": "sarcopenia",
+   "group": "falls_frailty",
+   "label_en": "Sarcopenia",
+   "phase_hint": "postmenopausal"
+  },
+  "postpartum": {
+   "raw": "postpartum",
+   "code": "postpartum_status",
+   "group": "non_diagnostic",
+   "label_en": "Postpartum population",
+   "phase_hint": "postpartum"
+  },
+  "postpartum_core_weakness": {
+   "raw": "postpartum_core_weakness",
+   "code": "core_weakness",
+   "group": "musculoskeletal_impairment",
+   "label_en": "Core weakness",
+   "phase_hint": "postpartum"
+  },
+  "postural_dysfunction": {
+   "raw": "postural_dysfunction",
+   "code": "postural_dysfunction",
+   "group": "musculoskeletal_impairment",
+   "label_en": "Postural dysfunction",
+   "phase_hint": null
+  },
+  "postural_instability": {
+   "raw": "postural_instability",
+   "code": "postural_instability",
+   "group": "functional_impairment",
+   "label_en": "Postural instability",
+   "phase_hint": null
+  },
+  "postural_kyphosis": {
+   "raw": "postural_kyphosis",
+   "code": "postural_kyphosis",
+   "group": "spine_deformity",
+   "label_en": "Postural kyphosis",
+   "phase_hint": null
+  },
+  "pppd": {
+   "raw": "pppd",
+   "code": "persistent_postural_perceptual_dizziness",
+   "group": "vestibular_disorder",
+   "label_en": "Persistent postural-perceptual dizziness",
+   "phase_hint": null
+  },
+  "pregnancy_back_pain": {
+   "raw": "pregnancy_back_pain",
+   "code": "pregnancy_related_low_back_pain",
+   "group": "pregnancy_condition",
+   "label_en": "Pregnancy-related back pain",
+   "phase_hint": null
+  },
+  "pregnancy_edema": {
+   "raw": "pregnancy_edema",
+   "code": "pregnancy_related_edema",
+   "group": "pregnancy_condition",
+   "label_en": "Pregnancy-related edema",
+   "phase_hint": null
+  },
+  "pregnancy_gestational_diabetes": {
+   "raw": "pregnancy_gestational_diabetes",
+   "code": "gestational_diabetes",
+   "group": "pregnancy_condition",
+   "label_en": "Gestational diabetes",
+   "phase_hint": null
+  },
+  "pregnancy_healthy": {
+   "raw": "pregnancy_healthy",
+   "code": "healthy_pregnancy",
+   "group": "non_diagnostic",
+   "label_en": "Healthy pregnancy",
+   "phase_hint": null
+  },
+  "pregnancy_incontinence": {
+   "raw": "pregnancy_incontinence",
+   "code": "pregnancy_related_urinary_incontinence",
+   "group": "pelvic_floor_disorder",
+   "label_en": "Pregnancy-related urinary incontinence",
+   "phase_hint": null
+  },
+  "pregnancy_preparation_labor": {
+   "raw": "pregnancy_preparation_labor",
+   "code": "labor_preparation",
+   "group": "non_diagnostic",
+   "label_en": "Preparation for labour",
+   "phase_hint": null
+  },
+  "pregnancy_third_trimester": {
+   "raw": "pregnancy_third_trimester",
+   "code": "pregnancy",
+   "group": "non_diagnostic",
+   "label_en": "Pregnancy",
+   "phase_hint": "third_trimester"
+  },
+  "prepatellar_bursitis": {
+   "raw": "prepatellar_bursitis",
+   "code": "prepatellar_bursitis",
+   "group": "knee_pain",
+   "label_en": "Prepatellar bursitis",
+   "phase_hint": null
+  },
+  "prolonged_sick_leave": {
+   "raw": "prolonged_sick_leave",
+   "code": "prolonged_sick_leave",
+   "group": "non_diagnostic",
+   "label_en": "Prolonged sick leave",
+   "phase_hint": null
+  },
+  "prolonged_sitting": {
+   "raw": "prolonged_sitting",
+   "code": "prolonged_sitting",
+   "group": "non_diagnostic",
+   "label_en": "Prolonged sitting",
+   "phase_hint": null
+  },
+  "prolonged_ventilation": {
+   "raw": "prolonged_ventilation",
+   "code": "prolonged_mechanical_ventilation",
+   "group": "critical_illness",
+   "label_en": "Prolonged mechanical ventilation",
+   "phase_hint": null
+  },
+  "prostate_post_op": {
+   "raw": "prostate_post_op",
+   "code": "prostatectomy",
+   "group": "pelvic_floor_disorder",
+   "label_en": "Prostate surgery",
+   "phase_hint": "postop"
+  },
+  "proximal_hamstring_tendinopathy": {
+   "raw": "proximal_hamstring_tendinopathy",
+   "code": "proximal_hamstring_tendinopathy",
+   "group": "lower_limb_tendinopathy",
+   "label_en": "Proximal hamstring tendinopathy",
+   "phase_hint": null
+  },
+  "proximal_humerus_fracture": {
+   "raw": "proximal_humerus_fracture",
+   "code": "proximal_humerus_fracture",
+   "group": "upper_limb_fracture",
+   "label_en": "Proximal humerus fracture",
+   "phase_hint": null
+  },
+  "psoas_tightness": {
+   "raw": "psoas_tightness",
+   "code": "hip_flexor_tightness",
+   "group": "musculoskeletal_impairment",
+   "label_en": "Hip flexor tightness",
+   "phase_hint": null
+  },
+  "psoriatic_arthritis": {
+   "raw": "psoriatic_arthritis",
+   "code": "psoriatic_arthritis",
+   "group": "inflammatory_arthritis",
+   "label_en": "Psoriatic arthritis",
+   "phase_hint": null
+  },
+  "pulmonary_fibrosis": {
+   "raw": "pulmonary_fibrosis",
+   "code": "pulmonary_fibrosis",
+   "group": "pulmonary_interstitial",
+   "label_en": "Pulmonary fibrosis",
+   "phase_hint": null
+  },
+  "pulmonary_hypertension": {
+   "raw": "pulmonary_hypertension",
+   "code": "pulmonary_hypertension",
+   "group": "pulmonary_vascular",
+   "label_en": "Pulmonary hypertension",
+   "phase_hint": null
+  },
+  "quad_weakness": {
+   "raw": "quad_weakness",
+   "code": "quadriceps_weakness",
+   "group": "musculoskeletal_impairment",
+   "label_en": "Quadriceps weakness",
+   "phase_hint": null
+  },
+  "quadriceps_atrophy": {
+   "raw": "quadriceps_atrophy",
+   "code": "quadriceps_atrophy",
+   "group": "musculoskeletal_impairment",
+   "label_en": "Quadriceps atrophy",
+   "phase_hint": null
+  },
+  "ra_active": {
+   "raw": "ra_active",
+   "code": "rheumatoid_arthritis",
+   "group": "inflammatory_arthritis",
+   "label_en": "Rheumatoid arthritis",
+   "phase_hint": "active"
+  },
+  "ra_hand": {
+   "raw": "ra_hand",
+   "code": "rheumatoid_arthritis",
+   "group": "inflammatory_arthritis",
+   "label_en": "Rheumatoid arthritis",
+   "phase_hint": null
+  },
+  "ra_hand_deformity_prevention": {
+   "raw": "ra_hand_deformity_prevention",
+   "code": "rheumatoid_arthritis",
+   "group": "inflammatory_arthritis",
+   "label_en": "Rheumatoid arthritis",
+   "phase_hint": null
+  },
+  "ra_sarcopenia": {
+   "raw": "ra_sarcopenia",
+   "code": "rheumatoid_arthritis",
+   "group": "inflammatory_arthritis",
+   "label_en": "Rheumatoid arthritis",
+   "phase_hint": null
+  },
+  "radial_tunnel": {
+   "raw": "radial_tunnel",
+   "code": "radial_tunnel_syndrome",
+   "group": "peripheral_nerve",
+   "label_en": "Radial tunnel syndrome",
+   "phase_hint": null
+  },
+  "radiation_fibrosis": {
+   "raw": "radiation_fibrosis",
+   "code": "radiation_fibrosis",
+   "group": "oncology",
+   "label_en": "Radiation fibrosis",
+   "phase_hint": null
+  },
+  "radiculopathy_lumbar": {
+   "raw": "radiculopathy_lumbar",
+   "code": "lumbar_radiculopathy",
+   "group": "spinal_neurological",
+   "label_en": "Lumbar radiculopathy",
+   "phase_hint": null
+  },
+  "rc_repair_phase1": {
+   "raw": "rc_repair_phase1",
+   "code": "rotator_cuff_repair",
+   "group": "shoulder_soft_tissue",
+   "label_en": "Rotator cuff repair",
+   "phase_hint": "phase1"
+  },
+  "rc_repair_phase2": {
+   "raw": "rc_repair_phase2",
+   "code": "rotator_cuff_repair",
+   "group": "shoulder_soft_tissue",
+   "label_en": "Rotator cuff repair",
+   "phase_hint": "phase2"
+  },
+  "rc_repair_phase3": {
+   "raw": "rc_repair_phase3",
+   "code": "rotator_cuff_repair",
+   "group": "shoulder_soft_tissue",
+   "label_en": "Rotator cuff repair",
+   "phase_hint": "phase3"
+  },
+  "rc_repair_postop": {
+   "raw": "rc_repair_postop",
+   "code": "rotator_cuff_repair",
+   "group": "shoulder_soft_tissue",
+   "label_en": "Rotator cuff repair",
+   "phase_hint": "postop"
+  },
+  "rc_tendinopathy": {
+   "raw": "rc_tendinopathy",
+   "code": "rotator_cuff_tendinopathy",
+   "group": "shoulder_soft_tissue",
+   "label_en": "Rotator cuff tendinopathy",
+   "phase_hint": null
+  },
+  "rc_weakness": {
+   "raw": "rc_weakness",
+   "code": "rotator_cuff_weakness",
+   "group": "musculoskeletal_impairment",
+   "label_en": "Rotator cuff weakness",
+   "phase_hint": null
+  },
+  "reactive_arthritis": {
+   "raw": "reactive_arthritis",
+   "code": "reactive_arthritis",
+   "group": "inflammatory_arthritis",
+   "label_en": "Reactive arthritis",
+   "phase_hint": null
+  },
+  "repetitive_strain": {
+   "raw": "repetitive_strain",
+   "code": "repetitive_strain_injury",
+   "group": "upper_limb_soft_tissue",
+   "label_en": "Repetitive strain injury",
+   "phase_hint": null
+  },
+  "repetitive_strain_injury": {
+   "raw": "repetitive_strain_injury",
+   "code": "repetitive_strain_injury",
+   "group": "upper_limb_soft_tissue",
+   "label_en": "Repetitive strain injury",
+   "phase_hint": null
+  },
+  "repetitive_strain_prevention": {
+   "raw": "repetitive_strain_prevention",
+   "code": "repetitive_strain_prevention",
+   "group": "non_diagnostic",
+   "label_en": "Repetitive strain prevention",
+   "phase_hint": null
+  },
+  "rheumatoid_arthritis": {
+   "raw": "rheumatoid_arthritis",
+   "code": "rheumatoid_arthritis",
+   "group": "inflammatory_arthritis",
+   "label_en": "Rheumatoid arthritis",
+   "phase_hint": null
+  },
+  "rheumatoid_arthritis_hand": {
+   "raw": "rheumatoid_arthritis_hand",
+   "code": "rheumatoid_arthritis",
+   "group": "inflammatory_arthritis",
+   "label_en": "Rheumatoid arthritis",
+   "phase_hint": null
+  },
+  "rotational_instability": {
+   "raw": "rotational_instability",
+   "code": "trunk_rotational_instability",
+   "group": "musculoskeletal_impairment",
+   "label_en": "Trunk rotational instability",
+   "phase_hint": null
+  },
+  "rotational_limitation": {
+   "raw": "rotational_limitation",
+   "code": "spinal_rotation_limitation",
+   "group": "musculoskeletal_impairment",
+   "label_en": "Spinal rotation limitation",
+   "phase_hint": null
+  },
+  "rotator_cuff": {
+   "raw": "rotator_cuff",
+   "code": "rotator_cuff_disorder",
+   "group": "shoulder_soft_tissue",
+   "label_en": "Rotator cuff disorder",
+   "phase_hint": null
+  },
+  "rotator_cuff_rehab_rts": {
+   "raw": "rotator_cuff_rehab_rts",
+   "code": "rotator_cuff_disorder",
+   "group": "shoulder_soft_tissue",
+   "label_en": "Rotator cuff disorder",
+   "phase_hint": "return_to_sport"
+  },
+  "rotator_cuff_repair": {
+   "raw": "rotator_cuff_repair",
+   "code": "rotator_cuff_repair",
+   "group": "shoulder_soft_tissue",
+   "label_en": "Rotator cuff repair",
+   "phase_hint": null
+  },
+  "rotator_cuff_tendinopathy": {
+   "raw": "rotator_cuff_tendinopathy",
+   "code": "rotator_cuff_tendinopathy",
+   "group": "shoulder_soft_tissue",
+   "label_en": "Rotator cuff tendinopathy",
+   "phase_hint": null
+  },
+  "runners_knee": {
+   "raw": "runners_knee",
+   "code": "iliotibial_band_syndrome",
+   "group": "lower_limb_soft_tissue",
+   "label_en": "Iliotibial band syndrome",
+   "phase_hint": null
+  },
+  "sarcoidosis_pulmonary": {
+   "raw": "sarcoidosis_pulmonary",
+   "code": "pulmonary_sarcoidosis",
+   "group": "pulmonary_interstitial",
+   "label_en": "Pulmonary sarcoidosis",
+   "phase_hint": null
+  },
+  "sarcopenia": {
+   "raw": "sarcopenia",
+   "code": "sarcopenia",
+   "group": "falls_frailty",
+   "label_en": "Sarcopenia",
+   "phase_hint": null
+  },
+  "sarcopenia_copd": {
+   "raw": "sarcopenia_copd",
+   "code": "sarcopenia",
+   "group": "falls_frailty",
+   "label_en": "Sarcopenia",
+   "phase_hint": null
+  },
+  "sarcopenia_probable": {
+   "raw": "sarcopenia_probable",
+   "code": "sarcopenia",
+   "group": "falls_frailty",
+   "label_en": "Sarcopenia",
+   "phase_hint": "probable"
+  },
+  "scapular_dyskinesis": {
+   "raw": "scapular_dyskinesis",
+   "code": "scapular_dyskinesis",
+   "group": "shoulder_soft_tissue",
+   "label_en": "Scapular dyskinesis",
+   "phase_hint": null
+  },
+  "scapular_pain": {
+   "raw": "scapular_pain",
+   "code": "scapular_pain",
+   "group": "shoulder_soft_tissue",
+   "label_en": "Scapular pain",
+   "phase_hint": null
+  },
+  "scar_hypertrophic": {
+   "raw": "scar_hypertrophic",
+   "code": "hypertrophic_scar",
+   "group": "burn_injury",
+   "label_en": "Hypertrophic scar",
+   "phase_hint": null
+  },
+  "scheuermann_disease": {
+   "raw": "scheuermann_disease",
+   "code": "scheuermann_kyphosis",
+   "group": "spine_deformity",
+   "label_en": "Scheuermann kyphosis",
+   "phase_hint": null
+  },
+  "sci_complete": {
+   "raw": "sci_complete",
+   "code": "spinal_cord_injury",
+   "group": "spinal_neurological",
+   "label_en": "Spinal cord injury",
+   "phase_hint": "complete"
+  },
+  "sci_incomplete": {
+   "raw": "sci_incomplete",
+   "code": "spinal_cord_injury",
+   "group": "spinal_neurological",
+   "label_en": "Spinal cord injury",
+   "phase_hint": "incomplete"
+  },
+  "sciatica": {
+   "raw": "sciatica",
+   "code": "sciatica",
+   "group": "spinal_neurological",
+   "label_en": "Sciatica",
+   "phase_hint": null
+  },
+  "scleroderma": {
+   "raw": "scleroderma",
+   "code": "systemic_sclerosis",
+   "group": "systemic_autoimmune",
+   "label_en": "Systemic sclerosis",
+   "phase_hint": null
+  },
+  "scoliosis": {
+   "raw": "scoliosis",
+   "code": "scoliosis",
+   "group": "spine_deformity",
+   "label_en": "Scoliosis",
+   "phase_hint": null
+  },
+  "scoliosis_10_40_degrees": {
+   "raw": "scoliosis_10_40_degrees",
+   "code": "scoliosis",
+   "group": "spine_deformity",
+   "label_en": "Scoliosis",
+   "phase_hint": "cobb_10_40_degrees"
+  },
+  "scoliosis_adolescent": {
+   "raw": "scoliosis_adolescent",
+   "code": "adolescent_idiopathic_scoliosis",
+   "group": "spine_deformity",
+   "label_en": "Adolescent idiopathic scoliosis",
+   "phase_hint": null
+  },
+  "scoliosis_adult": {
+   "raw": "scoliosis_adult",
+   "code": "adult_scoliosis",
+   "group": "spine_deformity",
+   "label_en": "Adult scoliosis",
+   "phase_hint": null
+  },
+  "segmental_instability": {
+   "raw": "segmental_instability",
+   "code": "lumbar_segmental_instability",
+   "group": "spine_pain",
+   "label_en": "Lumbar segmental instability",
+   "phase_hint": null
+  },
+  "sepsis_recovery": {
+   "raw": "sepsis_recovery",
+   "code": "sepsis",
+   "group": "critical_illness",
+   "label_en": "Sepsis",
+   "phase_hint": "recovery"
+  },
+  "serratus_anterior_weakness": {
+   "raw": "serratus_anterior_weakness",
+   "code": "serratus_anterior_weakness",
+   "group": "musculoskeletal_impairment",
+   "label_en": "Serratus anterior weakness",
+   "phase_hint": null
+  },
+  "severe_dyspnea_limiting_continuous": {
+   "raw": "severe_dyspnea_limiting_continuous",
+   "code": "dyspnea",
+   "group": "breathing_disorder",
+   "label_en": "Dyspnea",
+   "phase_hint": "severe"
+  },
+  "shoulder_arthroplasty": {
+   "raw": "shoulder_arthroplasty",
+   "code": "shoulder_arthroplasty",
+   "group": "joint_arthroplasty",
+   "label_en": "Shoulder arthroplasty",
+   "phase_hint": null
+  },
+  "shoulder_dysfunction": {
+   "raw": "shoulder_dysfunction",
+   "code": "shoulder_dysfunction",
+   "group": "shoulder_soft_tissue",
+   "label_en": "Shoulder dysfunction",
+   "phase_hint": null
+  },
+  "shoulder_fracture": {
+   "raw": "shoulder_fracture",
+   "code": "proximal_humerus_fracture",
+   "group": "upper_limb_fracture",
+   "label_en": "Proximal humerus fracture",
+   "phase_hint": null
+  },
+  "shoulder_impingement": {
+   "raw": "shoulder_impingement",
+   "code": "subacromial_pain_syndrome",
+   "group": "shoulder_soft_tissue",
+   "label_en": "Subacromial pain syndrome",
+   "phase_hint": null
+  },
+  "shoulder_instability": {
+   "raw": "shoulder_instability",
+   "code": "shoulder_instability",
+   "group": "shoulder_instability",
+   "label_en": "Shoulder instability",
+   "phase_hint": null
+  },
+  "shoulder_instability_postop": {
+   "raw": "shoulder_instability_postop",
+   "code": "shoulder_instability",
+   "group": "shoulder_instability",
+   "label_en": "Shoulder instability",
+   "phase_hint": "postop"
+  },
+  "shoulder_oa": {
+   "raw": "shoulder_oa",
+   "code": "shoulder_osteoarthritis",
+   "group": "osteoarthritis",
+   "label_en": "Shoulder osteoarthritis",
+   "phase_hint": null
+  },
+  "shoulder_stiffness": {
+   "raw": "shoulder_stiffness",
+   "code": "shoulder_stiffness",
+   "group": "musculoskeletal_impairment",
+   "label_en": "Shoulder stiffness",
+   "phase_hint": null
+  },
+  "sij_dysfunction": {
+   "raw": "sij_dysfunction",
+   "code": "sacroiliac_joint_pain",
+   "group": "spine_pain",
+   "label_en": "Sacroiliac joint pain",
+   "phase_hint": null
+  },
+  "sjogren_syndrome": {
+   "raw": "sjogren_syndrome",
+   "code": "sjogren_syndrome",
+   "group": "systemic_autoimmune",
+   "label_en": "Sjögren syndrome",
+   "phase_hint": null
+  },
+  "skin_graft_postop": {
+   "raw": "skin_graft_postop",
+   "code": "skin_graft",
+   "group": "burn_injury",
+   "label_en": "Skin graft",
+   "phase_hint": "postop"
+  },
+  "slow_gait_speed": {
+   "raw": "slow_gait_speed",
+   "code": "slow_gait_speed",
+   "group": "functional_impairment",
+   "label_en": "Slow gait speed",
+   "phase_hint": null
+  },
+  "smiths_fracture": {
+   "raw": "smiths_fracture",
+   "code": "distal_radius_fracture",
+   "group": "upper_limb_fracture",
+   "label_en": "Distal radius fracture",
+   "phase_hint": null
+  },
+  "snapping_hip_external": {
+   "raw": "snapping_hip_external",
+   "code": "external_snapping_hip",
+   "group": "hip_joint_disorder",
+   "label_en": "External snapping hip",
+   "phase_hint": null
+  },
+  "snapping_hip_internal": {
+   "raw": "snapping_hip_internal",
+   "code": "internal_snapping_hip",
+   "group": "hip_joint_disorder",
+   "label_en": "Internal snapping hip",
+   "phase_hint": null
+  },
+  "spinal_cord_injury": {
+   "raw": "spinal_cord_injury",
+   "code": "spinal_cord_injury",
+   "group": "spinal_neurological",
+   "label_en": "Spinal cord injury",
+   "phase_hint": null
+  },
+  "spinal_fusion": {
+   "raw": "spinal_fusion",
+   "code": "spinal_fusion",
+   "group": "spine_surgery",
+   "label_en": "Spinal fusion",
+   "phase_hint": null
+  },
+  "spinal_muscular_atrophy": {
+   "raw": "spinal_muscular_atrophy",
+   "code": "spinal_muscular_atrophy",
+   "group": "neuromuscular_disorder",
+   "label_en": "Spinal muscular atrophy",
+   "phase_hint": null
+  },
+  "spinal_stenosis": {
+   "raw": "spinal_stenosis",
+   "code": "spinal_stenosis",
+   "group": "spine_degenerative",
+   "label_en": "Spinal stenosis",
+   "phase_hint": null
+  },
+  "spondylolisthesis": {
+   "raw": "spondylolisthesis",
+   "code": "spondylolisthesis",
+   "group": "spine_degenerative",
+   "label_en": "Spondylolisthesis",
+   "phase_hint": null
+  },
+  "spondylolysis": {
+   "raw": "spondylolysis",
+   "code": "spondylolysis",
+   "group": "spine_degenerative",
+   "label_en": "Spondylolysis",
+   "phase_hint": null
+  },
+  "sports_injury_prevention": {
+   "raw": "sports_injury_prevention",
+   "code": "sports_injury_prevention",
+   "group": "non_diagnostic",
+   "label_en": "Sports injury prevention",
+   "phase_hint": null
+  },
+  "stable_angina": {
+   "raw": "stable_angina",
+   "code": "stable_angina",
+   "group": "ischemic_heart_disease",
+   "label_en": "Stable angina",
+   "phase_hint": null
+  },
+  "stair_difficulty": {
+   "raw": "stair_difficulty",
+   "code": "stair_negotiation_difficulty",
+   "group": "functional_impairment",
+   "label_en": "Difficulty negotiating stairs",
+   "phase_hint": null
+  },
+  "stenosing_tenosynovitis": {
+   "raw": "stenosing_tenosynovitis",
+   "code": "trigger_finger",
+   "group": "hand_disorder",
+   "label_en": "Trigger finger",
+   "phase_hint": null
+  },
+  "steroid_myopathy": {
+   "raw": "steroid_myopathy",
+   "code": "steroid_induced_myopathy",
+   "group": "neuromuscular_disorder",
+   "label_en": "Steroid-induced myopathy",
+   "phase_hint": null
+  },
+  "stress_fracture": {
+   "raw": "stress_fracture",
+   "code": "stress_fracture",
+   "group": "lower_limb_fracture",
+   "label_en": "Stress fracture",
+   "phase_hint": null
+  },
+  "stress_urinary_incontinence": {
+   "raw": "stress_urinary_incontinence",
+   "code": "stress_urinary_incontinence",
+   "group": "pelvic_floor_disorder",
+   "label_en": "Stress urinary incontinence",
+   "phase_hint": null
+  },
+  "stroke_dysphagia_risk": {
+   "raw": "stroke_dysphagia_risk",
+   "code": "stroke",
+   "group": "stroke",
+   "label_en": "Stroke",
+   "phase_hint": null
+  },
+  "stroke_hand": {
+   "raw": "stroke_hand",
+   "code": "stroke",
+   "group": "stroke",
+   "label_en": "Stroke",
+   "phase_hint": null
+  },
+  "stroke_hemorrhagic": {
+   "raw": "stroke_hemorrhagic",
+   "code": "stroke",
+   "group": "stroke",
+   "label_en": "Stroke",
+   "phase_hint": null
+  },
+  "stroke_ischemic": {
+   "raw": "stroke_ischemic",
+   "code": "stroke",
+   "group": "stroke",
+   "label_en": "Stroke",
+   "phase_hint": null
+  },
+  "stroke_recovery": {
+   "raw": "stroke_recovery",
+   "code": "stroke",
+   "group": "stroke",
+   "label_en": "Stroke",
+   "phase_hint": "recovery"
+  },
+  "subacromial_pain": {
+   "raw": "subacromial_pain",
+   "code": "subacromial_pain_syndrome",
+   "group": "shoulder_soft_tissue",
+   "label_en": "Subacromial pain syndrome",
+   "phase_hint": null
+  },
+  "subscapularis_repair_late": {
+   "raw": "subscapularis_repair_late",
+   "code": "subscapularis_repair",
+   "group": "shoulder_soft_tissue",
+   "label_en": "Subscapularis repair",
+   "phase_hint": "late"
+  },
+  "supraspinatus_weakness": {
+   "raw": "supraspinatus_weakness",
+   "code": "supraspinatus_weakness",
+   "group": "musculoskeletal_impairment",
+   "label_en": "Supraspinatus weakness",
+   "phase_hint": null
+  },
+  "surgical_neck_fracture_shoulder": {
+   "raw": "surgical_neck_fracture_shoulder",
+   "code": "proximal_humerus_fracture",
+   "group": "upper_limb_fracture",
+   "label_en": "Proximal humerus fracture",
+   "phase_hint": null
+  },
+  "syringomyelia": {
+   "raw": "syringomyelia",
+   "code": "syringomyelia",
+   "group": "spinal_neurological",
+   "label_en": "Syringomyelia",
+   "phase_hint": null
+  },
+  "systemic_sclerosis": {
+   "raw": "systemic_sclerosis",
+   "code": "systemic_sclerosis",
+   "group": "systemic_autoimmune",
+   "label_en": "Systemic sclerosis",
+   "phase_hint": null
+  },
+  "tarsal_tunnel": {
+   "raw": "tarsal_tunnel",
+   "code": "tarsal_tunnel_syndrome",
+   "group": "peripheral_nerve",
+   "label_en": "Tarsal tunnel syndrome",
+   "phase_hint": null
+  },
+  "tbi": {
+   "raw": "tbi",
+   "code": "traumatic_brain_injury",
+   "group": "brain_injury",
+   "label_en": "Traumatic brain injury",
+   "phase_hint": null
+  },
+  "tbi_recovery": {
+   "raw": "tbi_recovery",
+   "code": "traumatic_brain_injury",
+   "group": "brain_injury",
+   "label_en": "Traumatic brain injury",
+   "phase_hint": "recovery"
+  },
+  "tendinopathy": {
+   "raw": "tendinopathy",
+   "code": "tendinopathy_unspecified",
+   "group": "tendinopathy_unspecified",
+   "label_en": "Tendinopathy",
+   "phase_hint": null
+  },
+  "tendon_repair": {
+   "raw": "tendon_repair",
+   "code": "hand_tendon_repair",
+   "group": "hand_disorder",
+   "label_en": "Hand tendon repair",
+   "phase_hint": "postop"
+  },
+  "tennis_elbow": {
+   "raw": "tennis_elbow",
+   "code": "lateral_epicondylalgia",
+   "group": "upper_limb_soft_tissue",
+   "label_en": "Lateral epicondylalgia",
+   "phase_hint": null
+  },
+  "tension_headache": {
+   "raw": "tension_headache",
+   "code": "tension_type_headache",
+   "group": "headache",
+   "label_en": "Tension-type headache",
+   "phase_hint": null
+  },
+  "tha_phase1": {
+   "raw": "tha_phase1",
+   "code": "total_hip_arthroplasty",
+   "group": "joint_arthroplasty",
+   "label_en": "Total hip arthroplasty",
+   "phase_hint": "phase1"
+  },
+  "tha_phase2": {
+   "raw": "tha_phase2",
+   "code": "total_hip_arthroplasty",
+   "group": "joint_arthroplasty",
+   "label_en": "Total hip arthroplasty",
+   "phase_hint": "phase2"
+  },
+  "tha_phase3": {
+   "raw": "tha_phase3",
+   "code": "total_hip_arthroplasty",
+   "group": "joint_arthroplasty",
+   "label_en": "Total hip arthroplasty",
+   "phase_hint": "phase3"
+  },
+  "tha_postop": {
+   "raw": "tha_postop",
+   "code": "total_hip_arthroplasty",
+   "group": "joint_arthroplasty",
+   "label_en": "Total hip arthroplasty",
+   "phase_hint": "postop"
+  },
+  "thoracic_kyphosis": {
+   "raw": "thoracic_kyphosis",
+   "code": "thoracic_kyphosis",
+   "group": "spine_deformity",
+   "label_en": "Thoracic kyphosis",
+   "phase_hint": null
+  },
+  "thoracic_kyphosis_as": {
+   "raw": "thoracic_kyphosis_as",
+   "code": "thoracic_kyphosis",
+   "group": "spine_deformity",
+   "label_en": "Thoracic kyphosis",
+   "phase_hint": null
+  },
+  "thoracic_outlet": {
+   "raw": "thoracic_outlet",
+   "code": "thoracic_outlet_syndrome",
+   "group": "peripheral_nerve",
+   "label_en": "Thoracic outlet syndrome",
+   "phase_hint": null
+  },
+  "thoracic_outlet_syndrome": {
+   "raw": "thoracic_outlet_syndrome",
+   "code": "thoracic_outlet_syndrome",
+   "group": "peripheral_nerve",
+   "label_en": "Thoracic outlet syndrome",
+   "phase_hint": null
+  },
+  "thoracic_pain": {
+   "raw": "thoracic_pain",
+   "code": "thoracic_back_pain",
+   "group": "spine_pain",
+   "label_en": "Thoracic back pain",
+   "phase_hint": null
+  },
+  "thoracic_stiffness": {
+   "raw": "thoracic_stiffness",
+   "code": "thoracic_spine_stiffness",
+   "group": "musculoskeletal_impairment",
+   "label_en": "Thoracic spine stiffness",
+   "phase_hint": null
+  },
+  "thoracic_surgery_planned": {
+   "raw": "thoracic_surgery_planned",
+   "code": "thoracic_surgery_unspecified",
+   "group": "thoracic_surgery",
+   "label_en": "Thoracic surgery",
+   "phase_hint": "planned"
+  },
+  "throwing_shoulder": {
+   "raw": "throwing_shoulder",
+   "code": "throwing_shoulder_pain",
+   "group": "shoulder_soft_tissue",
+   "label_en": "Throwing-related shoulder dysfunction",
+   "phase_hint": null
+  },
+  "throwing_shoulder_rts": {
+   "raw": "throwing_shoulder_rts",
+   "code": "throwing_shoulder_pain",
+   "group": "shoulder_soft_tissue",
+   "label_en": "Throwing-related shoulder dysfunction",
+   "phase_hint": "return_to_sport"
+  },
+  "tibial_tuberosity_apophysitis": {
+   "raw": "tibial_tuberosity_apophysitis",
+   "code": "osgood_schlatter_disease",
+   "group": "knee_pain",
+   "label_en": "Osgood–Schlatter disease",
+   "phase_hint": null
+  },
+  "tka_rehab": {
+   "raw": "tka_rehab",
+   "code": "total_knee_arthroplasty",
+   "group": "joint_arthroplasty",
+   "label_en": "Total knee arthroplasty",
+   "phase_hint": "rehab"
+  },
+  "tmd": {
+   "raw": "tmd",
+   "code": "temporomandibular_disorder",
+   "group": "orofacial_disorder",
+   "label_en": "Temporomandibular disorder",
+   "phase_hint": null
+  },
+  "tmj_dysfunction": {
+   "raw": "tmj_dysfunction",
+   "code": "temporomandibular_disorder",
+   "group": "orofacial_disorder",
+   "label_en": "Temporomandibular disorder",
+   "phase_hint": null
+  },
+  "torticollis": {
+   "raw": "torticollis",
+   "code": "torticollis",
+   "group": "musculoskeletal_impairment",
+   "label_en": "Torticollis",
+   "phase_hint": null
+  },
+  "total_hip_arthroplasty": {
+   "raw": "total_hip_arthroplasty",
+   "code": "total_hip_arthroplasty",
+   "group": "joint_arthroplasty",
+   "label_en": "Total hip arthroplasty",
+   "phase_hint": null
+  },
+  "total_knee_arthroplasty": {
+   "raw": "total_knee_arthroplasty",
+   "code": "total_knee_arthroplasty",
+   "group": "joint_arthroplasty",
+   "label_en": "Total knee arthroplasty",
+   "phase_hint": null
+  },
+  "total_knee_replacement": {
+   "raw": "total_knee_replacement",
+   "code": "total_knee_arthroplasty",
+   "group": "joint_arthroplasty",
+   "label_en": "Total knee arthroplasty",
+   "phase_hint": null
+  },
+  "transverse_myelitis": {
+   "raw": "transverse_myelitis",
+   "code": "transverse_myelitis",
+   "group": "spinal_neurological",
+   "label_en": "Transverse myelitis",
+   "phase_hint": null
+  },
+  "trigger_finger": {
+   "raw": "trigger_finger",
+   "code": "trigger_finger",
+   "group": "hand_disorder",
+   "label_en": "Trigger finger",
+   "phase_hint": null
+  },
+  "trigger_points": {
+   "raw": "trigger_points",
+   "code": "myofascial_trigger_points",
+   "group": "chronic_pain",
+   "label_en": "Myofascial trigger points",
+   "phase_hint": null
+  },
+  "tripping_risk": {
+   "raw": "tripping_risk",
+   "code": "tripping_risk",
+   "group": "falls_frailty",
+   "label_en": "Tripping risk",
+   "phase_hint": null
+  },
+  "trismus": {
+   "raw": "trismus",
+   "code": "trismus",
+   "group": "orofacial_disorder",
+   "label_en": "Trismus",
+   "phase_hint": null
+  },
+  "trochanteric_bursitis": {
+   "raw": "trochanteric_bursitis",
+   "code": "greater_trochanteric_pain_syndrome",
+   "group": "lower_limb_soft_tissue",
+   "label_en": "Greater trochanteric pain syndrome",
+   "phase_hint": null
+  },
+  "trunk_weakness": {
+   "raw": "trunk_weakness",
+   "code": "trunk_weakness",
+   "group": "musculoskeletal_impairment",
+   "label_en": "Trunk weakness",
+   "phase_hint": null
+  },
+  "ucl_rehab": {
+   "raw": "ucl_rehab",
+   "code": "ulnar_collateral_ligament_injury",
+   "group": "upper_limb_soft_tissue",
+   "label_en": "Elbow ulnar collateral ligament injury",
+   "phase_hint": "rehab"
+  },
+  "unilateral_vestibular_hypofunction": {
+   "raw": "unilateral_vestibular_hypofunction",
+   "code": "unilateral_vestibular_hypofunction",
+   "group": "vestibular_disorder",
+   "label_en": "Unilateral vestibular hypofunction",
+   "phase_hint": null
+  },
+  "upper_body_weakness": {
+   "raw": "upper_body_weakness",
+   "code": "upper_body_weakness",
+   "group": "musculoskeletal_impairment",
+   "label_en": "Upper-body weakness",
+   "phase_hint": null
+  },
+  "upper_crossed_syndrome": {
+   "raw": "upper_crossed_syndrome",
+   "code": "upper_crossed_syndrome",
+   "group": "musculoskeletal_impairment",
+   "label_en": "Upper crossed syndrome",
+   "phase_hint": null
+  },
+  "upper_limb_neural_tension": {
+   "raw": "upper_limb_neural_tension",
+   "code": "upper_limb_neural_mechanosensitivity",
+   "group": "peripheral_nerve",
+   "label_en": "Upper-limb neural mechanosensitivity",
+   "phase_hint": null
+  },
+  "upper_trap_weakness": {
+   "raw": "upper_trap_weakness",
+   "code": "upper_trapezius_weakness",
+   "group": "musculoskeletal_impairment",
+   "label_en": "Upper trapezius weakness",
+   "phase_hint": null
+  },
+  "urge_incontinence": {
+   "raw": "urge_incontinence",
+   "code": "urge_urinary_incontinence",
+   "group": "pelvic_floor_disorder",
+   "label_en": "Urge urinary incontinence",
+   "phase_hint": null
+  },
+  "urge_urinary_incontinence": {
+   "raw": "urge_urinary_incontinence",
+   "code": "urge_urinary_incontinence",
+   "group": "pelvic_floor_disorder",
+   "label_en": "Urge urinary incontinence",
+   "phase_hint": null
+  },
+  "urgency_frequency": {
+   "raw": "urgency_frequency",
+   "code": "overactive_bladder",
+   "group": "pelvic_floor_disorder",
+   "label_en": "Overactive bladder",
+   "phase_hint": null
+  },
+  "urinary_incontinence": {
+   "raw": "urinary_incontinence",
+   "code": "urinary_incontinence_unspecified",
+   "group": "pelvic_floor_disorder",
+   "label_en": "Urinary incontinence",
+   "phase_hint": null
+  },
+  "vaginismus": {
+   "raw": "vaginismus",
+   "code": "vaginismus",
+   "group": "pelvic_floor_disorder",
+   "label_en": "Vaginismus",
+   "phase_hint": null
+  },
+  "valvular_heart_disease": {
+   "raw": "valvular_heart_disease",
+   "code": "valvular_heart_disease",
+   "group": "structural_heart_disease",
+   "label_en": "Valvular heart disease",
+   "phase_hint": null
+  },
+  "vasculitis": {
+   "raw": "vasculitis",
+   "code": "vasculitis_unspecified",
+   "group": "systemic_autoimmune",
+   "label_en": "Vasculitis",
+   "phase_hint": null
+  },
+  "vertebral_fracture": {
+   "raw": "vertebral_fracture",
+   "code": "vertebral_fracture",
+   "group": "spine_fracture",
+   "label_en": "Vertebral fracture",
+   "phase_hint": null
+  },
+  "vertebral_fracture_healed": {
+   "raw": "vertebral_fracture_healed",
+   "code": "vertebral_fracture",
+   "group": "spine_fracture",
+   "label_en": "Vertebral fracture",
+   "phase_hint": "healed"
+  },
+  "vertebral_fracture_risk": {
+   "raw": "vertebral_fracture_risk",
+   "code": "vertebral_fracture_risk",
+   "group": "non_diagnostic",
+   "label_en": "Vertebral fracture risk",
+   "phase_hint": null
+  },
+  "vestibular": {
+   "raw": "vestibular",
+   "code": "vestibular_disorder_unspecified",
+   "group": "vestibular_disorder",
+   "label_en": "Vestibular disorder",
+   "phase_hint": null
+  },
+  "vestibular_hypofunction": {
+   "raw": "vestibular_hypofunction",
+   "code": "vestibular_hypofunction",
+   "group": "vestibular_disorder",
+   "label_en": "Vestibular hypofunction",
+   "phase_hint": null
+  },
+  "vestibular_neuritis": {
+   "raw": "vestibular_neuritis",
+   "code": "vestibular_neuritis",
+   "group": "vestibular_disorder",
+   "label_en": "Vestibular neuritis",
+   "phase_hint": null
+  },
+  "visual_dependence": {
+   "raw": "visual_dependence",
+   "code": "visual_dependence",
+   "group": "vestibular_disorder",
+   "label_en": "Visual dependence",
+   "phase_hint": null
+  },
+  "visual_vertigo": {
+   "raw": "visual_vertigo",
+   "code": "visually_induced_dizziness",
+   "group": "vestibular_disorder",
+   "label_en": "Visually induced dizziness",
+   "phase_hint": null
+  },
+  "vulvodynia": {
+   "raw": "vulvodynia",
+   "code": "vulvodynia",
+   "group": "pelvic_floor_disorder",
+   "label_en": "Vulvodynia",
+   "phase_hint": null
+  },
+  "whiplash": {
+   "raw": "whiplash",
+   "code": "whiplash_associated_disorder",
+   "group": "spine_pain",
+   "label_en": "Whiplash-associated disorder",
+   "phase_hint": null
+  },
+  "whiplash_subacute": {
+   "raw": "whiplash_subacute",
+   "code": "whiplash_associated_disorder",
+   "group": "spine_pain",
+   "label_en": "Whiplash-associated disorder",
+   "phase_hint": "subacute"
+  },
+  "work_related_injury": {
+   "raw": "work_related_injury",
+   "code": "work_related_injury",
+   "group": "musculoskeletal_impairment",
+   "label_en": "Work-related injury",
+   "phase_hint": null
+  },
+  "work_related_lbp": {
+   "raw": "work_related_lbp",
+   "code": "low_back_pain",
+   "group": "spine_pain",
+   "label_en": "Low back pain",
+   "phase_hint": null
+  },
+  "wrist_arthritis": {
+   "raw": "wrist_arthritis",
+   "code": "wrist_arthritis",
+   "group": "osteoarthritis",
+   "label_en": "Wrist arthritis",
+   "phase_hint": null
+  },
+  "wrist_injury": {
+   "raw": "wrist_injury",
+   "code": "wrist_injury_unspecified",
+   "group": "upper_limb_soft_tissue",
+   "label_en": "Wrist injury",
+   "phase_hint": null
+  },
+  "wrist_tendinopathy": {
+   "raw": "wrist_tendinopathy",
+   "code": "wrist_tendinopathy",
+   "group": "upper_limb_soft_tissue",
+   "label_en": "Wrist tendinopathy",
+   "phase_hint": null
+  }
+ }
+}

@@ -1,0 +1,40 @@
+meta {
+  name: Switch Active Clinic
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/api/doctors/me/clinics/{clinic_id}/switch
+  body: none
+  auth: bearer
+}
+
+params:path {
+  clinic_id: {{clinic_id}}
+}
+
+auth:bearer {
+  token: {{doctorAccessToken}}
+}
+
+docs {
+  # Switch Active Clinic
+
+  `POST /api/doctors/me/clinics/{clinic_id}/switch`
+
+  | | |
+  |---|---|
+  | App | `doctor` |
+  | Role required | `doctor` |
+  | Auth | Bearer `{{doctorAccessToken}}` |
+  | Route group | `doctor_write` |
+  | Rollout | `disabled` - reviewed and mounted, but NOT cleared for client rollout. It answers if you call it -- confirm with the backend team before shipping a screen on it. |
+
+  **Retry (server_idempotent).** Repeating the call produces the same end state, so a retry is safe -- but it is a WRITE, so retry with backoff, not in a tight loop.
+
+  ## Responses
+  - `200` Successful Response
+  - `422` Validation Error
+
+}

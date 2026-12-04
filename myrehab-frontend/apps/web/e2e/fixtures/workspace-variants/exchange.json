@@ -1,0 +1,4731 @@
+{
+  "schema": "uzcure-workspace-browser-exchanges/1",
+  "synthetic": true,
+  "variants": {
+    "workspace": {
+      "job": {
+        "generation_completion": {
+          "contract_version": "generation-completion/1.0.0",
+          "state": "complete",
+          "draft_available": true,
+          "plan_available": true,
+          "master_revision": "54cf03f570abb764995b7f2c0f75f1ea0d4cbd5493eae024deb0a9b165e5f17b",
+          "required_languages": [
+            "en",
+            "ru",
+            "uz",
+            "uz-cyrl"
+          ],
+          "ready_languages": [
+            "en",
+            "ru",
+            "uz",
+            "uz-cyrl"
+          ],
+          "locale_states": {
+            "en": "READY",
+            "ru": "READY",
+            "uz": "READY",
+            "uz-cyrl": "READY"
+          },
+          "reasons": [],
+          "initial_generation_complete": true
+        },
+        "timing": {
+          "machine_generation_complete": true,
+          "four_language_completion_seconds": null,
+          "four_language_slo_met": null,
+          "contract_version": "generation-timing/1.0.0",
+          "clock_origin": "durable_server_admission",
+          "observed_at": "2026-10-14T13:13:51.408007+00:00",
+          "admitted_at": "2026-10-14T13:13:51.615159+00:00",
+          "first_dispatch_at": null,
+          "current_attempt_started_at": null,
+          "current_attempt_run_seconds": null,
+          "current_attempt_elapsed_seconds": null,
+          "queue_seconds": null,
+          "wait_seconds": null,
+          "generation_seconds": null,
+          "run_seconds": null,
+          "end_to_end_seconds": null,
+          "episode_started_at": null,
+          "episode_first_dispatch_at": null,
+          "episode_queue_seconds": null,
+          "episode_wait_seconds": null,
+          "episode_run_seconds": null,
+          "episode_elapsed_seconds": null,
+          "slo_objective_seconds": 240.0,
+          "slo_exceeded": null,
+          "episode_slo_exceeded": null,
+          "objective_met": null,
+          "outcome": "draft_incomplete",
+          "intervals_known": false,
+          "timing_issues": [
+            "missing_dispatch_transition",
+            "missing_event_history",
+            "observation_precedes_admission"
+          ]
+        },
+        "review": {
+          "contract_version": "plan-review/1.2.0",
+          "revision": 0,
+          "readiness": {
+            "approvable": false,
+            "ready_for_decision": false,
+            "revision": 0,
+            "blockers": [
+              {
+                "reason": "REQUIRED_SECTION_BLANK",
+                "details": {
+                  "paths": [
+                    "safety_alerts"
+                  ]
+                },
+                "resolution": "edit"
+              }
+            ]
+          },
+          "decision_queue": [
+            {
+              "id": "required_content:REQUIRED_SECTION_BLANK",
+              "kind": "required_content",
+              "gate": "editable_field",
+              "code": "REQUIRED_SECTION_BLANK",
+              "severity": "none",
+              "outcome": null,
+              "blocks_approval": true,
+              "blocking_reason": "REQUIRED_SECTION_BLANK",
+              "targets": [
+                "safety_alerts"
+              ],
+              "finding_ids": [],
+              "allowed_actions": [
+                "edit"
+              ],
+              "current_decision": null,
+              "revision": 0,
+              "details": {
+                "paths": [
+                  "safety_alerts"
+                ]
+              }
+            }
+          ],
+          "notes": [
+            {
+              "id": "finding_group:UNDISCLOSED_EMPTY_SECTIONS",
+              "kind": "finding_group",
+              "gate": "editable_field",
+              "code": "UNDISCLOSED_EMPTY_SECTIONS",
+              "severity": "attention",
+              "outcome": null,
+              "blocks_approval": false,
+              "blocking_reason": null,
+              "targets": [
+                "medication_schedule"
+              ],
+              "finding_ids": [
+                "4617e3da3259"
+              ],
+              "allowed_actions": [
+                "edit"
+              ],
+              "current_decision": null,
+              "revision": 0,
+              "details": {
+                "concern": "code:UNDISCLOSED_EMPTY_SECTIONS",
+                "codes": [
+                  "UNDISCLOSED_EMPTY_SECTIONS"
+                ],
+                "finding_paths": [
+                  "findings.0"
+                ],
+                "invalidated": [],
+                "related_items": []
+              }
+            }
+          ],
+          "counts": {
+            "total": 1,
+            "blocking": 1,
+            "decided": 0,
+            "by_severity": {
+              "critical": 0,
+              "attention": 0,
+              "none": 1
+            },
+            "by_kind": {
+              "acute_review": 0,
+              "critical_interaction": 0,
+              "safety_alert": 0,
+              "required_content": 1,
+              "finding_group": 0,
+              "timeline": 0,
+              "exercise_draft": 0,
+              "disclosure": 0,
+              "source_preparation": 0,
+              "start_date": 0
+            },
+            "by_gate": {
+              "safety_decision": 0,
+              "editable_field": 1,
+              "record": 0
+            },
+            "notes": 1,
+            "notes_by_gate": {
+              "editable_field": 1,
+              "record": 0
+            }
+          },
+          "exercises": [
+            {
+              "path": "phases.0.exercises.0",
+              "registry_id": null,
+              "media": {
+                "status": "none",
+                "quarantine_reason": null,
+                "state": "unavailable",
+                "delivery_reason": null,
+                "label": "unavailable",
+                "candidate_url": null,
+                "accepted_without_video": false
+              },
+              "dose": {
+                "sets": {
+                  "value": 3,
+                  "state": "stated",
+                  "unit": "count",
+                  "reason": null
+                },
+                "reps": {
+                  "value": 8,
+                  "state": "stated",
+                  "unit": "count",
+                  "reason": null
+                },
+                "hold_seconds": {
+                  "value": null,
+                  "state": "not_applicable",
+                  "unit": "second",
+                  "reason": "repetition_based"
+                },
+                "duration_minutes": {
+                  "value": null,
+                  "state": "not_applicable",
+                  "unit": "minute",
+                  "reason": "repetition_based"
+                },
+                "rest_seconds": {
+                  "value": null,
+                  "state": "not_stated_ok",
+                  "unit": "second",
+                  "reason": "schema_optional"
+                },
+                "days_per_week": {
+                  "value": 6,
+                  "state": "stated",
+                  "unit": "days_per_week",
+                  "reason": null
+                },
+                "intensity": {
+                  "value": null,
+                  "state": "not_stated_ok",
+                  "unit": "text",
+                  "reason": "schema_optional"
+                },
+                "progression": {
+                  "value": null,
+                  "state": "not_stated_ok",
+                  "unit": "text",
+                  "reason": "schema_optional"
+                },
+                "regression": {
+                  "value": null,
+                  "state": "not_stated_ok",
+                  "unit": "text",
+                  "reason": "schema_optional"
+                }
+              }
+            },
+            {
+              "path": "phases.0.exercises.1",
+              "registry_id": null,
+              "media": {
+                "status": "none",
+                "quarantine_reason": null,
+                "state": "unavailable",
+                "delivery_reason": null,
+                "label": "unavailable",
+                "candidate_url": null,
+                "accepted_without_video": false
+              },
+              "dose": {
+                "sets": {
+                  "value": 2,
+                  "state": "stated",
+                  "unit": "count",
+                  "reason": null
+                },
+                "reps": {
+                  "value": 5,
+                  "state": "stated",
+                  "unit": "count",
+                  "reason": null
+                },
+                "hold_seconds": {
+                  "value": null,
+                  "state": "not_applicable",
+                  "unit": "second",
+                  "reason": "repetition_based"
+                },
+                "duration_minutes": {
+                  "value": null,
+                  "state": "not_applicable",
+                  "unit": "minute",
+                  "reason": "repetition_based"
+                },
+                "rest_seconds": {
+                  "value": null,
+                  "state": "not_stated_ok",
+                  "unit": "second",
+                  "reason": "schema_optional"
+                },
+                "days_per_week": {
+                  "value": 7,
+                  "state": "stated",
+                  "unit": "days_per_week",
+                  "reason": null
+                },
+                "intensity": {
+                  "value": null,
+                  "state": "not_stated_ok",
+                  "unit": "text",
+                  "reason": "schema_optional"
+                },
+                "progression": {
+                  "value": null,
+                  "state": "not_stated_ok",
+                  "unit": "text",
+                  "reason": "schema_optional"
+                },
+                "regression": {
+                  "value": null,
+                  "state": "not_stated_ok",
+                  "unit": "text",
+                  "reason": "schema_optional"
+                }
+              }
+            },
+            {
+              "path": "phases.0.exercises.2",
+              "registry_id": null,
+              "media": {
+                "status": "none",
+                "quarantine_reason": null,
+                "state": "unavailable",
+                "delivery_reason": null,
+                "label": "unavailable",
+                "candidate_url": null,
+                "accepted_without_video": false
+              },
+              "dose": {
+                "sets": {
+                  "value": 3,
+                  "state": "stated",
+                  "unit": "count",
+                  "reason": null
+                },
+                "reps": {
+                  "value": 12,
+                  "state": "stated",
+                  "unit": "count",
+                  "reason": null
+                },
+                "hold_seconds": {
+                  "value": null,
+                  "state": "not_applicable",
+                  "unit": "second",
+                  "reason": "repetition_based"
+                },
+                "duration_minutes": {
+                  "value": null,
+                  "state": "not_applicable",
+                  "unit": "minute",
+                  "reason": "repetition_based"
+                },
+                "rest_seconds": {
+                  "value": null,
+                  "state": "not_stated_ok",
+                  "unit": "second",
+                  "reason": "schema_optional"
+                },
+                "days_per_week": {
+                  "value": 7,
+                  "state": "stated",
+                  "unit": "days_per_week",
+                  "reason": null
+                },
+                "intensity": {
+                  "value": null,
+                  "state": "not_stated_ok",
+                  "unit": "text",
+                  "reason": "schema_optional"
+                },
+                "progression": {
+                  "value": null,
+                  "state": "not_stated_ok",
+                  "unit": "text",
+                  "reason": "schema_optional"
+                },
+                "regression": {
+                  "value": null,
+                  "state": "not_stated_ok",
+                  "unit": "text",
+                  "reason": "schema_optional"
+                }
+              }
+            }
+          ],
+          "plan_fields": [
+            {
+              "path": "plan_metadata.start_date",
+              "unit": "iso_date",
+              "state": "stated"
+            },
+            {
+              "path": "plan_metadata.post_discharge_cap_weeks",
+              "unit": "week",
+              "state": "not_applicable"
+            },
+            {
+              "path": "plan_metadata.reward_day",
+              "unit": "weekday",
+              "state": "not_applicable"
+            }
+          ]
+        },
+        "job_id": "38d3764e4bbe46bb80951fe2cacc3a41",
+        "status": "succeeded",
+        "progress_step": "done",
+        "episode_status": null,
+        "condition": {
+          "version": 1,
+          "scope": "retained_call_ledger",
+          "history_coverage": "retained_only",
+          "observed_at": "2026-10-14T13:13:52.149860+00:00",
+          "snapshot_state": "observed",
+          "reserved_calls": 0,
+          "physical_call_limit": 3,
+          "remaining_calls": 3,
+          "physical_budget": "within",
+          "stage_ownership": "recognized",
+          "logical_stage_count": 0,
+          "recorded_pending_calls": 0,
+          "dispatch_recovery": {
+            "scope": "retained_checkpoint_and_call_ledger",
+            "checkpoint_state": "not_recorded",
+            "checkpoint_pending_calls": null,
+            "state": "none_observed",
+            "owner_action": "none",
+            "in_flight_until": null,
+            "replay_authorized": false
+          },
+          "reasons": []
+        },
+        "escalation_level": null,
+        "escalation_reasons": [],
+        "verdict": "proceed",
+        "is_actionable": true,
+        "liveness": "terminal",
+        "worker_id": null,
+        "heartbeat_age_seconds": null,
+        "attempt_count": 1,
+        "stage_usage": null,
+        "stage_timeline": [],
+        "clinical_stages": [],
+        "cost_is_partial": null,
+        "unknown_usage_calls": null,
+        "phases": [
+          {
+            "id": "understanding",
+            "state": "done",
+            "started_at": null,
+            "completed_at": null
+          },
+          {
+            "id": "constructing",
+            "state": "done",
+            "started_at": null,
+            "completed_at": null
+          },
+          {
+            "id": "verifying",
+            "state": "done",
+            "started_at": null,
+            "completed_at": null
+          }
+        ],
+        "patient_id": 42,
+        "plan_id": null,
+        "output_language": "en",
+        "edit_count": 0,
+        "has_original_result": false,
+        "result": {
+          "plan_metadata": {
+            "start_date": "2026-09-08",
+            "patient_name": "Dilshod Karimov",
+            "patient_id": "42",
+            "diagnosis_short": "Post-stroke left hemiparesis, subacute phase",
+            "total_duration_weeks": 6,
+            "post_discharge_note": "",
+            "post_discharge_cap_weeks": 0
+          },
+          "verdict": "proceed",
+          "is_actionable": true,
+          "abstention_reason": "",
+          "phases": [
+            {
+              "phase_number": 1,
+              "phase_name": "Standing balance and safe transfers",
+              "duration": "Weeks 1-3",
+              "goal": "Stand two minutes unsupported",
+              "exercises": [
+                {
+                  "name": "Sit-to-stand from a raised chair",
+                  "sets": 3,
+                  "reps": 8,
+                  "frequency": "Twice daily",
+                  "days_per_week": 6,
+                  "origin": "registry",
+                  "evidence_source": "AHA/ASA stroke rehabilitation guideline 2016",
+                  "evidence_level": "A",
+                  "has_video": false,
+                  "video_url": "",
+                  "media_state": "unavailable",
+                  "dose_applicability": {
+                    "sets": {
+                      "state": "stated"
+                    },
+                    "reps": {
+                      "state": "stated"
+                    },
+                    "hold_seconds": {
+                      "state": "not_applicable",
+                      "reason": "repetition_based"
+                    },
+                    "duration_minutes": {
+                      "state": "not_applicable",
+                      "reason": "repetition_based"
+                    },
+                    "rest_seconds": {
+                      "state": "not_stated_ok",
+                      "reason": "schema_optional"
+                    },
+                    "days_per_week": {
+                      "state": "stated"
+                    },
+                    "intensity": {
+                      "state": "not_stated_ok",
+                      "reason": "schema_optional"
+                    },
+                    "progression": {
+                      "state": "not_stated_ok",
+                      "reason": "schema_optional"
+                    },
+                    "regression": {
+                      "state": "not_stated_ok",
+                      "reason": "schema_optional"
+                    }
+                  }
+                },
+                {
+                  "name": "Sit-to-stand from a raised chair",
+                  "sets": 2,
+                  "reps": 5,
+                  "frequency": "Evening",
+                  "days_per_week": 7,
+                  "origin": "registry",
+                  "has_video": false,
+                  "video_url": "",
+                  "media_state": "unavailable",
+                  "dose_applicability": {
+                    "sets": {
+                      "state": "stated"
+                    },
+                    "reps": {
+                      "state": "stated"
+                    },
+                    "hold_seconds": {
+                      "state": "not_applicable",
+                      "reason": "repetition_based"
+                    },
+                    "duration_minutes": {
+                      "state": "not_applicable",
+                      "reason": "repetition_based"
+                    },
+                    "rest_seconds": {
+                      "state": "not_stated_ok",
+                      "reason": "schema_optional"
+                    },
+                    "days_per_week": {
+                      "state": "stated"
+                    },
+                    "intensity": {
+                      "state": "not_stated_ok",
+                      "reason": "schema_optional"
+                    },
+                    "progression": {
+                      "state": "not_stated_ok",
+                      "reason": "schema_optional"
+                    },
+                    "regression": {
+                      "state": "not_stated_ok",
+                      "reason": "schema_optional"
+                    }
+                  }
+                },
+                {
+                  "name": "Seated ankle dorsiflexion with a resistance band",
+                  "sets": 3,
+                  "reps": 12,
+                  "frequency": "Daily",
+                  "days_per_week": 7,
+                  "origin": "ai_suggested",
+                  "has_video": false,
+                  "video_url": "",
+                  "media_state": "unavailable",
+                  "dose_applicability": {
+                    "sets": {
+                      "state": "stated"
+                    },
+                    "reps": {
+                      "state": "stated"
+                    },
+                    "hold_seconds": {
+                      "state": "not_applicable",
+                      "reason": "repetition_based"
+                    },
+                    "duration_minutes": {
+                      "state": "not_applicable",
+                      "reason": "repetition_based"
+                    },
+                    "rest_seconds": {
+                      "state": "not_stated_ok",
+                      "reason": "schema_optional"
+                    },
+                    "days_per_week": {
+                      "state": "stated"
+                    },
+                    "intensity": {
+                      "state": "not_stated_ok",
+                      "reason": "schema_optional"
+                    },
+                    "progression": {
+                      "state": "not_stated_ok",
+                      "reason": "schema_optional"
+                    },
+                    "regression": {
+                      "state": "not_stated_ok",
+                      "reason": "schema_optional"
+                    }
+                  }
+                }
+              ]
+            }
+          ],
+          "medication_schedule": [],
+          "drug_interactions": [],
+          "safety_alerts": [],
+          "claim_provenance": [
+            {
+              "claim_path": "phases.0.goal",
+              "claim_text": "Stand two minutes unsupported",
+              "grounding_source": "patient_context_and_evidence",
+              "evidence_pmids": [
+                "26884604"
+              ],
+              "applicability": "applicable",
+              "conflict_status": "clear",
+              "freshness_status": "current"
+            },
+            {
+              "claim_path": "phases.0.duration",
+              "claim_text": "Weeks 1-3",
+              "grounding_source": "external_evidence",
+              "evidence_pmids": [
+                "31227432"
+              ],
+              "applicability": "uncertain",
+              "conflict_status": "unchecked",
+              "freshness_status": "unknown"
+            }
+          ],
+          "findings": [
+            {
+              "finding_id": "4617e3da3259",
+              "code": "UNDISCLOSED_EMPTY_SECTIONS",
+              "claim_path": "medication_schedule",
+              "message_key": "finding.UNDISCLOSED_EMPTY_SECTIONS",
+              "detail": "This section is empty and no reason for its omission was recorded. Review whether it needs to be completed before approval.",
+              "detail_language": "en",
+              "alert_severity": "attention"
+            }
+          ],
+          "__meta": {
+            "exercise_provenance": [
+              {
+                "phase_number": 1,
+                "index": 0,
+                "name": "Sit-to-stand from a raised chair",
+                "exercise_id": "STS-001"
+              },
+              {
+                "phase_number": 1,
+                "index": 1,
+                "name": "Sit-to-stand from a raised chair",
+                "exercise_id": "STS-001"
+              },
+              {
+                "phase_number": 1,
+                "index": 2,
+                "name": "Seated ankle dorsiflexion with a resistance band",
+                "exercise_id": null
+              }
+            ],
+            "exercise_provenance_binding": "authoritative_positions_v1",
+            "safety": {
+              "pipeline": "three-layer",
+              "media_bindings": [
+                {
+                  "claim_path": "phases.0.exercises.1",
+                  "media_state": "DOCTOR_MAY_ADD",
+                  "reason": "a demonstration would help and the catalog has none"
+                },
+                {
+                  "claim_path": "phases.0.exercises.2",
+                  "media_state": "DOCTOR_MAY_ADD",
+                  "reason": "a demonstration would help and the catalog has none"
+                },
+                {
+                  "claim_path": "phases.0.exercises.0",
+                  "media_state": "DOCTOR_MAY_ADD",
+                  "reason_code": "REGISTRY_MEDIA_CONTENT_REVIEW_REQUIRED",
+                  "reason": "Preview and confirm this demonstration for the exercise, or accept without a video."
+                }
+              ]
+            },
+            "presentation": {
+              "contract_version": "clinical_master/1",
+              "scope": "plan_body",
+              "master_revision": "54cf03f570abb764995b7f2c0f75f1ea0d4cbd5493eae024deb0a9b165e5f17b",
+              "requested_language": "en",
+              "displayed_language": "en",
+              "requested_view_language": "en",
+              "view_state": "READY",
+              "requested_state": "READY",
+              "authority": "generated",
+              "available_languages": [
+                "en",
+                "ru",
+                "uz",
+                "uz-cyrl"
+              ],
+              "fallback": null,
+              "not_ready": null,
+              "locale_states": {
+                "en": "READY",
+                "ru": "READY",
+                "uz": "READY",
+                "uz-cyrl": "READY"
+              },
+              "plan_available": true,
+              "presentation_revision": "dba7f6d4abceb26959346a5dd483789e547f72e8f2691dde7c11450625567a6f",
+              "editable": true,
+              "refresh": {
+                "eligible": false,
+                "reason": "PRESENTATIONS_CURRENT"
+              }
+            }
+          },
+          "actions": {
+            "approve_button": "Approve",
+            "edit_button": "Edit",
+            "reject_button": "Reject"
+          },
+          "diet_plan": {
+            "tailored_for": [],
+            "recommended_foods": [],
+            "foods_to_avoid": [],
+            "supplements": [],
+            "additional_recommendations": []
+          },
+          "output_language": "en"
+        },
+        "error_code": null,
+        "failure_class": null,
+        "outcome_kind": null,
+        "retryable": null,
+        "server_time": "2026-10-14T13:13:52.149876+00:00",
+        "error_detail": null,
+        "error_message": null,
+        "self_report": null,
+        "self_check": {
+          "contract_version": "job-self-check/2",
+          "consistent": true,
+          "violations": []
+        },
+        "created_at": "2026-10-14T13:13:51.615159+00:00",
+        "configuration_hold": null,
+        "wait": null,
+        "outcome": "draft_incomplete",
+        "generation_deadline_at": "2026-10-14T13:19:51.615159+00:00",
+        "started_at": null,
+        "completed_at": "2026-10-14T13:13:51.408007+00:00"
+      },
+      "edit_request": {
+        "edited_result": {
+          "plan_metadata": {
+            "start_date": "2026-09-08",
+            "patient_name": "Dilshod Karimov",
+            "patient_id": "42",
+            "diagnosis_short": "Post-stroke left hemiparesis, subacute phase",
+            "total_duration_weeks": 6,
+            "post_discharge_note": "",
+            "post_discharge_cap_weeks": 0
+          },
+          "verdict": "proceed",
+          "is_actionable": true,
+          "abstention_reason": "",
+          "phases": [
+            {
+              "phase_number": 1,
+              "phase_name": "Standing balance and safe transfers",
+              "duration": "Weeks 1-3",
+              "goal": "Stand two minutes unsupported",
+              "exercises": [
+                {
+                  "name": "Sit-to-stand from a raised chair",
+                  "sets": 3,
+                  "reps": 8,
+                  "frequency": "Twice daily",
+                  "days_per_week": 6,
+                  "origin": "registry",
+                  "evidence_source": "AHA/ASA stroke rehabilitation guideline 2016",
+                  "evidence_level": "A",
+                  "has_video": false,
+                  "video_url": "",
+                  "media_state": "unavailable"
+                },
+                {
+                  "name": "Sit-to-stand from a raised chair",
+                  "sets": 4,
+                  "reps": 5,
+                  "frequency": "Evening",
+                  "days_per_week": 7,
+                  "origin": "registry",
+                  "has_video": false,
+                  "video_url": "",
+                  "media_state": "unavailable",
+                  "duration_minutes": null,
+                  "hold_seconds": null,
+                  "rest_seconds": null,
+                  "stop_if_pain_exceeds": null,
+                  "notes": "",
+                  "intensity": "",
+                  "progression": "",
+                  "regression": "",
+                  "laterality": "",
+                  "assistance_level": "",
+                  "weight_bearing": "",
+                  "instructions": "",
+                  "monitoring": "",
+                  "contraindications": "",
+                  "precautions": ""
+                },
+                {
+                  "name": "Seated ankle dorsiflexion with a resistance band",
+                  "sets": 3,
+                  "reps": 12,
+                  "frequency": "Daily",
+                  "days_per_week": 7,
+                  "origin": "ai_suggested",
+                  "has_video": false,
+                  "video_url": "",
+                  "media_state": "unavailable"
+                }
+              ]
+            }
+          ],
+          "medication_schedule": [],
+          "drug_interactions": [],
+          "safety_alerts": [],
+          "claim_provenance": [
+            {
+              "claim_path": "phases.0.goal",
+              "claim_text": "Stand two minutes unsupported",
+              "grounding_source": "patient_context_and_evidence",
+              "evidence_pmids": [
+                "26884604"
+              ],
+              "applicability": "applicable",
+              "conflict_status": "clear",
+              "freshness_status": "current"
+            },
+            {
+              "claim_path": "phases.0.duration",
+              "claim_text": "Weeks 1-3",
+              "grounding_source": "external_evidence",
+              "evidence_pmids": [
+                "31227432"
+              ],
+              "applicability": "uncertain",
+              "conflict_status": "unchecked",
+              "freshness_status": "unknown"
+            }
+          ],
+          "findings": [
+            {
+              "finding_id": "4617e3da3259",
+              "code": "UNDISCLOSED_EMPTY_SECTIONS",
+              "claim_path": "medication_schedule",
+              "message_key": "finding.UNDISCLOSED_EMPTY_SECTIONS",
+              "detail": "This section is empty and no reason for its omission was recorded. Review whether it needs to be completed before approval.",
+              "detail_language": "en",
+              "alert_severity": "attention"
+            }
+          ],
+          "__meta": {
+            "exercise_provenance": [
+              {
+                "phase_number": 1,
+                "index": 0,
+                "name": "Sit-to-stand from a raised chair",
+                "exercise_id": "STS-001"
+              },
+              {
+                "phase_number": 1,
+                "index": 1,
+                "name": "Sit-to-stand from a raised chair",
+                "exercise_id": "STS-001"
+              },
+              {
+                "phase_number": 1,
+                "index": 2,
+                "name": "Seated ankle dorsiflexion with a resistance band",
+                "exercise_id": null
+              }
+            ],
+            "exercise_provenance_binding": "authoritative_positions_v1",
+            "safety": {
+              "pipeline": "three-layer",
+              "media_bindings": [
+                {
+                  "claim_path": "phases.0.exercises.1",
+                  "media_state": "DOCTOR_MAY_ADD",
+                  "reason": "a demonstration would help and the catalog has none"
+                },
+                {
+                  "claim_path": "phases.0.exercises.2",
+                  "media_state": "DOCTOR_MAY_ADD",
+                  "reason": "a demonstration would help and the catalog has none"
+                },
+                {
+                  "claim_path": "phases.0.exercises.0",
+                  "media_state": "DOCTOR_MAY_ADD",
+                  "reason_code": "REGISTRY_MEDIA_CONTENT_REVIEW_REQUIRED",
+                  "reason": "Preview and confirm this demonstration for the exercise, or accept without a video."
+                }
+              ]
+            },
+            "presentation": {
+              "contract_version": "clinical_master/1",
+              "scope": "plan_body",
+              "master_revision": "54cf03f570abb764995b7f2c0f75f1ea0d4cbd5493eae024deb0a9b165e5f17b",
+              "requested_language": "en",
+              "displayed_language": "en",
+              "requested_view_language": "en",
+              "view_state": "READY",
+              "requested_state": "READY",
+              "authority": "generated",
+              "available_languages": [
+                "en",
+                "ru",
+                "uz",
+                "uz-cyrl"
+              ],
+              "fallback": null,
+              "not_ready": null,
+              "locale_states": {
+                "en": "READY",
+                "ru": "READY",
+                "uz": "READY",
+                "uz-cyrl": "READY"
+              },
+              "plan_available": true,
+              "presentation_revision": "dba7f6d4abceb26959346a5dd483789e547f72e8f2691dde7c11450625567a6f",
+              "editable": true,
+              "refresh": {
+                "eligible": false,
+                "reason": "PRESENTATIONS_CURRENT"
+              }
+            }
+          },
+          "actions": {
+            "approve_button": "Approve",
+            "edit_button": "Edit",
+            "reject_button": "Reject"
+          },
+          "diet_plan": {
+            "tailored_for": [],
+            "recommended_foods": [],
+            "foods_to_avoid": [],
+            "supplements": [],
+            "additional_recommendations": []
+          },
+          "output_language": "en"
+        },
+        "edited_language": "en",
+        "expected_edit_count": 0,
+        "expected_master_revision": "54cf03f570abb764995b7f2c0f75f1ea0d4cbd5493eae024deb0a9b165e5f17b"
+      },
+      "edit_response": {
+        "status": 200,
+        "body": {
+          "job_id": "38d3764e4bbe46bb80951fe2cacc3a41",
+          "edit_count": 1,
+          "status": "succeeded"
+        }
+      },
+      "edited_job": {
+        "generation_completion": {
+          "contract_version": "generation-completion/1.0.0",
+          "state": "complete",
+          "draft_available": true,
+          "plan_available": true,
+          "master_revision": "fe94e359e58e9599b3d72bb15076d60d211bb71eb8b148a4f33b98568c28dbb0",
+          "required_languages": [
+            "en",
+            "ru",
+            "uz",
+            "uz-cyrl"
+          ],
+          "ready_languages": [
+            "en",
+            "ru",
+            "uz",
+            "uz-cyrl"
+          ],
+          "locale_states": {
+            "en": "READY",
+            "ru": "READY",
+            "uz": "READY",
+            "uz-cyrl": "READY"
+          },
+          "reasons": [],
+          "initial_generation_complete": true
+        },
+        "timing": {
+          "machine_generation_complete": true,
+          "four_language_completion_seconds": null,
+          "four_language_slo_met": null,
+          "contract_version": "generation-timing/1.0.0",
+          "clock_origin": "durable_server_admission",
+          "observed_at": "2026-10-14T13:13:51.408007+00:00",
+          "admitted_at": "2026-10-14T13:13:51.615159+00:00",
+          "first_dispatch_at": null,
+          "current_attempt_started_at": null,
+          "current_attempt_run_seconds": null,
+          "current_attempt_elapsed_seconds": null,
+          "queue_seconds": null,
+          "wait_seconds": null,
+          "generation_seconds": null,
+          "run_seconds": null,
+          "end_to_end_seconds": null,
+          "episode_started_at": null,
+          "episode_first_dispatch_at": null,
+          "episode_queue_seconds": null,
+          "episode_wait_seconds": null,
+          "episode_run_seconds": null,
+          "episode_elapsed_seconds": null,
+          "slo_objective_seconds": 240.0,
+          "slo_exceeded": null,
+          "episode_slo_exceeded": null,
+          "objective_met": null,
+          "outcome": "draft_incomplete",
+          "intervals_known": false,
+          "timing_issues": [
+            "missing_dispatch_transition",
+            "missing_event_history",
+            "observation_precedes_admission"
+          ]
+        },
+        "review": {
+          "contract_version": "plan-review/1.2.0",
+          "revision": 1,
+          "readiness": {
+            "approvable": false,
+            "ready_for_decision": false,
+            "revision": 1,
+            "blockers": [
+              {
+                "reason": "REQUIRED_SECTION_BLANK",
+                "details": {
+                  "paths": [
+                    "safety_alerts"
+                  ]
+                },
+                "resolution": "edit"
+              }
+            ]
+          },
+          "decision_queue": [
+            {
+              "id": "required_content:REQUIRED_SECTION_BLANK",
+              "kind": "required_content",
+              "gate": "editable_field",
+              "code": "REQUIRED_SECTION_BLANK",
+              "severity": "none",
+              "outcome": null,
+              "blocks_approval": true,
+              "blocking_reason": "REQUIRED_SECTION_BLANK",
+              "targets": [
+                "safety_alerts"
+              ],
+              "finding_ids": [],
+              "allowed_actions": [
+                "edit"
+              ],
+              "current_decision": null,
+              "revision": 1,
+              "details": {
+                "paths": [
+                  "safety_alerts"
+                ]
+              }
+            }
+          ],
+          "notes": [
+            {
+              "id": "finding_group:UNDISCLOSED_EMPTY_SECTIONS",
+              "kind": "finding_group",
+              "gate": "editable_field",
+              "code": "UNDISCLOSED_EMPTY_SECTIONS",
+              "severity": "attention",
+              "outcome": null,
+              "blocks_approval": false,
+              "blocking_reason": null,
+              "targets": [
+                "medication_schedule"
+              ],
+              "finding_ids": [
+                "4617e3da3259"
+              ],
+              "allowed_actions": [
+                "edit"
+              ],
+              "current_decision": null,
+              "revision": 1,
+              "details": {
+                "concern": "code:UNDISCLOSED_EMPTY_SECTIONS",
+                "codes": [
+                  "UNDISCLOSED_EMPTY_SECTIONS"
+                ],
+                "finding_paths": [
+                  "findings.0"
+                ],
+                "invalidated": [],
+                "related_items": []
+              }
+            }
+          ],
+          "counts": {
+            "total": 1,
+            "blocking": 1,
+            "decided": 0,
+            "by_severity": {
+              "critical": 0,
+              "attention": 0,
+              "none": 1
+            },
+            "by_kind": {
+              "acute_review": 0,
+              "critical_interaction": 0,
+              "safety_alert": 0,
+              "required_content": 1,
+              "finding_group": 0,
+              "timeline": 0,
+              "exercise_draft": 0,
+              "disclosure": 0,
+              "source_preparation": 0,
+              "start_date": 0
+            },
+            "by_gate": {
+              "safety_decision": 0,
+              "editable_field": 1,
+              "record": 0
+            },
+            "notes": 1,
+            "notes_by_gate": {
+              "editable_field": 1,
+              "record": 0
+            }
+          },
+          "exercises": [
+            {
+              "path": "phases.0.exercises.0",
+              "registry_id": null,
+              "media": {
+                "status": "none",
+                "quarantine_reason": null,
+                "state": "unavailable",
+                "delivery_reason": null,
+                "label": "unavailable",
+                "candidate_url": null,
+                "accepted_without_video": false
+              },
+              "dose": {
+                "sets": {
+                  "value": 3,
+                  "state": "stated",
+                  "unit": "count",
+                  "reason": null
+                },
+                "reps": {
+                  "value": 8,
+                  "state": "stated",
+                  "unit": "count",
+                  "reason": null
+                },
+                "hold_seconds": {
+                  "value": null,
+                  "state": "not_applicable",
+                  "unit": "second",
+                  "reason": "repetition_based"
+                },
+                "duration_minutes": {
+                  "value": null,
+                  "state": "not_applicable",
+                  "unit": "minute",
+                  "reason": "repetition_based"
+                },
+                "rest_seconds": {
+                  "value": null,
+                  "state": "not_stated_ok",
+                  "unit": "second",
+                  "reason": "schema_optional"
+                },
+                "days_per_week": {
+                  "value": 6,
+                  "state": "stated",
+                  "unit": "days_per_week",
+                  "reason": null
+                },
+                "intensity": {
+                  "value": null,
+                  "state": "not_stated_ok",
+                  "unit": "text",
+                  "reason": "schema_optional"
+                },
+                "progression": {
+                  "value": null,
+                  "state": "not_stated_ok",
+                  "unit": "text",
+                  "reason": "schema_optional"
+                },
+                "regression": {
+                  "value": null,
+                  "state": "not_stated_ok",
+                  "unit": "text",
+                  "reason": "schema_optional"
+                }
+              }
+            },
+            {
+              "path": "phases.0.exercises.1",
+              "registry_id": null,
+              "media": {
+                "status": "none",
+                "quarantine_reason": null,
+                "state": "unavailable",
+                "delivery_reason": null,
+                "label": "unavailable",
+                "candidate_url": null,
+                "accepted_without_video": false
+              },
+              "dose": {
+                "sets": {
+                  "value": 4,
+                  "state": "stated",
+                  "unit": "count",
+                  "reason": null
+                },
+                "reps": {
+                  "value": 5,
+                  "state": "stated",
+                  "unit": "count",
+                  "reason": null
+                },
+                "hold_seconds": {
+                  "value": null,
+                  "state": "not_applicable",
+                  "unit": "second",
+                  "reason": "repetition_based"
+                },
+                "duration_minutes": {
+                  "value": null,
+                  "state": "not_applicable",
+                  "unit": "minute",
+                  "reason": "repetition_based"
+                },
+                "rest_seconds": {
+                  "value": null,
+                  "state": "not_stated_ok",
+                  "unit": "second",
+                  "reason": "schema_optional"
+                },
+                "days_per_week": {
+                  "value": 7,
+                  "state": "stated",
+                  "unit": "days_per_week",
+                  "reason": null
+                },
+                "intensity": {
+                  "value": null,
+                  "state": "not_stated_ok",
+                  "unit": "text",
+                  "reason": "schema_optional"
+                },
+                "progression": {
+                  "value": null,
+                  "state": "not_stated_ok",
+                  "unit": "text",
+                  "reason": "schema_optional"
+                },
+                "regression": {
+                  "value": null,
+                  "state": "not_stated_ok",
+                  "unit": "text",
+                  "reason": "schema_optional"
+                }
+              }
+            },
+            {
+              "path": "phases.0.exercises.2",
+              "registry_id": null,
+              "media": {
+                "status": "none",
+                "quarantine_reason": null,
+                "state": "unavailable",
+                "delivery_reason": null,
+                "label": "unavailable",
+                "candidate_url": null,
+                "accepted_without_video": false
+              },
+              "dose": {
+                "sets": {
+                  "value": 3,
+                  "state": "stated",
+                  "unit": "count",
+                  "reason": null
+                },
+                "reps": {
+                  "value": 12,
+                  "state": "stated",
+                  "unit": "count",
+                  "reason": null
+                },
+                "hold_seconds": {
+                  "value": null,
+                  "state": "not_applicable",
+                  "unit": "second",
+                  "reason": "repetition_based"
+                },
+                "duration_minutes": {
+                  "value": null,
+                  "state": "not_applicable",
+                  "unit": "minute",
+                  "reason": "repetition_based"
+                },
+                "rest_seconds": {
+                  "value": null,
+                  "state": "not_stated_ok",
+                  "unit": "second",
+                  "reason": "schema_optional"
+                },
+                "days_per_week": {
+                  "value": 7,
+                  "state": "stated",
+                  "unit": "days_per_week",
+                  "reason": null
+                },
+                "intensity": {
+                  "value": null,
+                  "state": "not_stated_ok",
+                  "unit": "text",
+                  "reason": "schema_optional"
+                },
+                "progression": {
+                  "value": null,
+                  "state": "not_stated_ok",
+                  "unit": "text",
+                  "reason": "schema_optional"
+                },
+                "regression": {
+                  "value": null,
+                  "state": "not_stated_ok",
+                  "unit": "text",
+                  "reason": "schema_optional"
+                }
+              }
+            }
+          ],
+          "plan_fields": [
+            {
+              "path": "plan_metadata.start_date",
+              "unit": "iso_date",
+              "state": "stated"
+            },
+            {
+              "path": "plan_metadata.post_discharge_cap_weeks",
+              "unit": "week",
+              "state": "not_applicable"
+            },
+            {
+              "path": "plan_metadata.reward_day",
+              "unit": "weekday",
+              "state": "not_applicable"
+            }
+          ]
+        },
+        "job_id": "38d3764e4bbe46bb80951fe2cacc3a41",
+        "status": "succeeded",
+        "progress_step": "done",
+        "episode_status": null,
+        "condition": {
+          "version": 1,
+          "scope": "retained_call_ledger",
+          "history_coverage": "retained_only",
+          "observed_at": "2026-10-14T13:13:52.590128+00:00",
+          "snapshot_state": "observed",
+          "reserved_calls": 0,
+          "physical_call_limit": 3,
+          "remaining_calls": 3,
+          "physical_budget": "within",
+          "stage_ownership": "recognized",
+          "logical_stage_count": 0,
+          "recorded_pending_calls": 0,
+          "dispatch_recovery": {
+            "scope": "retained_checkpoint_and_call_ledger",
+            "checkpoint_state": "not_recorded",
+            "checkpoint_pending_calls": null,
+            "state": "none_observed",
+            "owner_action": "none",
+            "in_flight_until": null,
+            "replay_authorized": false
+          },
+          "reasons": []
+        },
+        "escalation_level": null,
+        "escalation_reasons": [],
+        "verdict": "proceed",
+        "is_actionable": true,
+        "liveness": "terminal",
+        "worker_id": null,
+        "heartbeat_age_seconds": null,
+        "attempt_count": 1,
+        "stage_usage": null,
+        "stage_timeline": [],
+        "clinical_stages": [],
+        "cost_is_partial": null,
+        "unknown_usage_calls": null,
+        "phases": [
+          {
+            "id": "understanding",
+            "state": "done",
+            "started_at": null,
+            "completed_at": null
+          },
+          {
+            "id": "constructing",
+            "state": "done",
+            "started_at": null,
+            "completed_at": null
+          },
+          {
+            "id": "verifying",
+            "state": "done",
+            "started_at": null,
+            "completed_at": null
+          }
+        ],
+        "patient_id": 42,
+        "plan_id": null,
+        "output_language": "en",
+        "edit_count": 1,
+        "has_original_result": true,
+        "result": {
+          "plan_metadata": {
+            "start_date": "2026-09-08",
+            "patient_name": "Dilshod Karimov",
+            "patient_id": "42",
+            "diagnosis_short": "Post-stroke left hemiparesis, subacute phase",
+            "total_duration_weeks": 6,
+            "post_discharge_note": "",
+            "post_discharge_cap_weeks": 0
+          },
+          "verdict": "proceed",
+          "is_actionable": true,
+          "abstention_reason": "",
+          "phases": [
+            {
+              "phase_number": 1,
+              "phase_name": "Standing balance and safe transfers",
+              "duration": "Weeks 1-3",
+              "goal": "Stand two minutes unsupported",
+              "exercises": [
+                {
+                  "name": "Sit-to-stand from a raised chair",
+                  "sets": 3,
+                  "reps": 8,
+                  "frequency": "Twice daily",
+                  "days_per_week": 6,
+                  "origin": "registry",
+                  "evidence_source": "AHA/ASA stroke rehabilitation guideline 2016",
+                  "evidence_level": "A",
+                  "has_video": false,
+                  "video_url": "",
+                  "media_state": "unavailable",
+                  "dose_applicability": {
+                    "sets": {
+                      "state": "stated"
+                    },
+                    "reps": {
+                      "state": "stated"
+                    },
+                    "hold_seconds": {
+                      "state": "not_applicable",
+                      "reason": "repetition_based"
+                    },
+                    "duration_minutes": {
+                      "state": "not_applicable",
+                      "reason": "repetition_based"
+                    },
+                    "rest_seconds": {
+                      "state": "not_stated_ok",
+                      "reason": "schema_optional"
+                    },
+                    "days_per_week": {
+                      "state": "stated"
+                    },
+                    "intensity": {
+                      "state": "not_stated_ok",
+                      "reason": "schema_optional"
+                    },
+                    "progression": {
+                      "state": "not_stated_ok",
+                      "reason": "schema_optional"
+                    },
+                    "regression": {
+                      "state": "not_stated_ok",
+                      "reason": "schema_optional"
+                    }
+                  }
+                },
+                {
+                  "name": "Sit-to-stand from a raised chair",
+                  "sets": 4,
+                  "reps": 5,
+                  "frequency": "Evening",
+                  "days_per_week": 7,
+                  "origin": "registry",
+                  "has_video": false,
+                  "video_url": "",
+                  "media_state": "unavailable",
+                  "duration_minutes": null,
+                  "hold_seconds": null,
+                  "rest_seconds": null,
+                  "stop_if_pain_exceeds": null,
+                  "notes": "",
+                  "intensity": "",
+                  "progression": "",
+                  "regression": "",
+                  "laterality": "",
+                  "assistance_level": "",
+                  "weight_bearing": "",
+                  "instructions": "",
+                  "monitoring": "",
+                  "contraindications": "",
+                  "precautions": "",
+                  "dose_applicability": {
+                    "sets": {
+                      "state": "stated"
+                    },
+                    "reps": {
+                      "state": "stated"
+                    },
+                    "hold_seconds": {
+                      "state": "not_applicable",
+                      "reason": "repetition_based"
+                    },
+                    "duration_minutes": {
+                      "state": "not_applicable",
+                      "reason": "repetition_based"
+                    },
+                    "rest_seconds": {
+                      "state": "not_stated_ok",
+                      "reason": "schema_optional"
+                    },
+                    "days_per_week": {
+                      "state": "stated"
+                    },
+                    "intensity": {
+                      "state": "not_stated_ok",
+                      "reason": "schema_optional"
+                    },
+                    "progression": {
+                      "state": "not_stated_ok",
+                      "reason": "schema_optional"
+                    },
+                    "regression": {
+                      "state": "not_stated_ok",
+                      "reason": "schema_optional"
+                    }
+                  }
+                },
+                {
+                  "name": "Seated ankle dorsiflexion with a resistance band",
+                  "sets": 3,
+                  "reps": 12,
+                  "frequency": "Daily",
+                  "days_per_week": 7,
+                  "origin": "ai_suggested",
+                  "has_video": false,
+                  "video_url": "",
+                  "media_state": "unavailable",
+                  "dose_applicability": {
+                    "sets": {
+                      "state": "stated"
+                    },
+                    "reps": {
+                      "state": "stated"
+                    },
+                    "hold_seconds": {
+                      "state": "not_applicable",
+                      "reason": "repetition_based"
+                    },
+                    "duration_minutes": {
+                      "state": "not_applicable",
+                      "reason": "repetition_based"
+                    },
+                    "rest_seconds": {
+                      "state": "not_stated_ok",
+                      "reason": "schema_optional"
+                    },
+                    "days_per_week": {
+                      "state": "stated"
+                    },
+                    "intensity": {
+                      "state": "not_stated_ok",
+                      "reason": "schema_optional"
+                    },
+                    "progression": {
+                      "state": "not_stated_ok",
+                      "reason": "schema_optional"
+                    },
+                    "regression": {
+                      "state": "not_stated_ok",
+                      "reason": "schema_optional"
+                    }
+                  }
+                }
+              ]
+            }
+          ],
+          "medication_schedule": [],
+          "drug_interactions": [],
+          "safety_alerts": [],
+          "claim_provenance": [],
+          "findings": [
+            {
+              "finding_id": "4617e3da3259",
+              "code": "UNDISCLOSED_EMPTY_SECTIONS",
+              "claim_path": "medication_schedule",
+              "message_key": "finding.UNDISCLOSED_EMPTY_SECTIONS",
+              "detail": "This section is empty and no reason for its omission was recorded. Review whether it needs to be completed before approval.",
+              "detail_language": "en",
+              "alert_severity": "attention"
+            }
+          ],
+          "__meta": {
+            "exercise_provenance": [
+              {
+                "phase_number": 1,
+                "index": 0,
+                "name": "Sit-to-stand from a raised chair",
+                "exercise_id": "STS-001"
+              },
+              {
+                "phase_number": 1,
+                "index": 2,
+                "name": "Seated ankle dorsiflexion with a resistance band",
+                "exercise_id": null
+              }
+            ],
+            "exercise_provenance_binding": "authoritative_positions_v1",
+            "safety": {
+              "pipeline": "three-layer",
+              "media_bindings": [
+                {
+                  "claim_path": "phases.0.exercises.1",
+                  "media_state": "DOCTOR_MAY_ADD",
+                  "reason": "a demonstration would help and the catalog has none"
+                },
+                {
+                  "claim_path": "phases.0.exercises.2",
+                  "media_state": "DOCTOR_MAY_ADD",
+                  "reason": "a demonstration would help and the catalog has none"
+                },
+                {
+                  "claim_path": "phases.0.exercises.0",
+                  "media_state": "DOCTOR_MAY_ADD",
+                  "reason_code": "REGISTRY_MEDIA_CONTENT_REVIEW_REQUIRED",
+                  "reason": "Preview and confirm this demonstration for the exercise, or accept without a video."
+                }
+              ]
+            },
+            "master_authority": "doctor_edit",
+            "edit_history": [
+              {
+                "revision": 1,
+                "doctor_id": 7,
+                "doctor_name": "",
+                "at": "2026-10-14T13:13:52.352395+00:00",
+                "changes": [
+                  {
+                    "op": "change",
+                    "path": "phases.0.exercises.0.has_video",
+                    "before": true,
+                    "after": false
+                  },
+                  {
+                    "op": "change",
+                    "path": "phases.0.exercises.0.video_url",
+                    "before": "https://myrehabvideos.blob.core.windows.net/demo/sit-to-stand.mp4",
+                    "after": ""
+                  },
+                  {
+                    "op": "change",
+                    "path": "phases.0.exercises.0.media_state",
+                    "before": "available",
+                    "after": "unavailable"
+                  },
+                  {
+                    "op": "change",
+                    "path": "phases.0.exercises.1.sets",
+                    "before": 2,
+                    "after": 4
+                  },
+                  {
+                    "op": "add",
+                    "path": "phases.0.exercises.1.duration_minutes",
+                    "after": null
+                  },
+                  {
+                    "op": "add",
+                    "path": "phases.0.exercises.1.hold_seconds",
+                    "after": null
+                  },
+                  {
+                    "op": "add",
+                    "path": "phases.0.exercises.1.rest_seconds",
+                    "after": null
+                  },
+                  {
+                    "op": "add",
+                    "path": "phases.0.exercises.1.stop_if_pain_exceeds",
+                    "after": null
+                  },
+                  {
+                    "op": "add",
+                    "path": "phases.0.exercises.1.notes",
+                    "after": ""
+                  },
+                  {
+                    "op": "add",
+                    "path": "phases.0.exercises.1.intensity",
+                    "after": ""
+                  },
+                  {
+                    "op": "add",
+                    "path": "phases.0.exercises.1.progression",
+                    "after": ""
+                  },
+                  {
+                    "op": "add",
+                    "path": "phases.0.exercises.1.regression",
+                    "after": ""
+                  },
+                  {
+                    "op": "add",
+                    "path": "phases.0.exercises.1.laterality",
+                    "after": ""
+                  },
+                  {
+                    "op": "add",
+                    "path": "phases.0.exercises.1.assistance_level",
+                    "after": ""
+                  },
+                  {
+                    "op": "add",
+                    "path": "phases.0.exercises.1.weight_bearing",
+                    "after": ""
+                  },
+                  {
+                    "op": "add",
+                    "path": "phases.0.exercises.1.instructions",
+                    "after": ""
+                  },
+                  {
+                    "op": "add",
+                    "path": "phases.0.exercises.1.monitoring",
+                    "after": ""
+                  },
+                  {
+                    "op": "add",
+                    "path": "phases.0.exercises.1.contraindications",
+                    "after": ""
+                  },
+                  {
+                    "op": "add",
+                    "path": "phases.0.exercises.1.precautions",
+                    "after": ""
+                  }
+                ]
+              }
+            ],
+            "generation_completion": {
+              "contract_version": "generation-completion/1.0.0",
+              "draft_available": true,
+              "plan_available": true,
+              "required_languages": [
+                "en",
+                "ru",
+                "uz",
+                "uz-cyrl"
+              ],
+              "state": "complete",
+              "master_revision": "fe94e359e58e9599b3d72bb15076d60d211bb71eb8b148a4f33b98568c28dbb0",
+              "ready_languages": [
+                "en",
+                "ru",
+                "uz",
+                "uz-cyrl"
+              ],
+              "locale_states": {
+                "en": "READY",
+                "ru": "READY",
+                "uz": "READY",
+                "uz-cyrl": "READY"
+              },
+              "reasons": [],
+              "initial_generation_complete": true
+            },
+            "presentation": {
+              "contract_version": "clinical_master/1",
+              "scope": "plan_body",
+              "master_revision": "fe94e359e58e9599b3d72bb15076d60d211bb71eb8b148a4f33b98568c28dbb0",
+              "requested_language": "en",
+              "displayed_language": "en",
+              "requested_view_language": "en",
+              "view_state": "READY",
+              "requested_state": "READY",
+              "authority": "doctor_edit",
+              "available_languages": [
+                "en",
+                "ru",
+                "uz",
+                "uz-cyrl"
+              ],
+              "fallback": null,
+              "not_ready": null,
+              "locale_states": {
+                "en": "READY",
+                "ru": "READY",
+                "uz": "READY",
+                "uz-cyrl": "READY"
+              },
+              "plan_available": true,
+              "presentation_revision": "494d9ed4d960fdaa2dc584ee645434da806d3d01fef329e0181712908ae59777",
+              "editable": true,
+              "refresh": {
+                "eligible": false,
+                "reason": "PRESENTATIONS_CURRENT"
+              }
+            }
+          },
+          "actions": {
+            "approve_button": "Approve",
+            "edit_button": "Edit",
+            "reject_button": "Reject"
+          },
+          "diet_plan": {
+            "tailored_for": [],
+            "recommended_foods": [],
+            "foods_to_avoid": [],
+            "supplements": [],
+            "additional_recommendations": []
+          },
+          "output_language": "en"
+        },
+        "error_code": null,
+        "failure_class": null,
+        "outcome_kind": null,
+        "retryable": null,
+        "server_time": "2026-10-14T13:13:52.590144+00:00",
+        "error_detail": null,
+        "error_message": null,
+        "self_report": null,
+        "self_check": {
+          "contract_version": "job-self-check/2",
+          "consistent": true,
+          "violations": []
+        },
+        "created_at": "2026-10-14T13:13:51.615159+00:00",
+        "configuration_hold": null,
+        "wait": null,
+        "outcome": "draft_incomplete",
+        "generation_deadline_at": "2026-10-14T13:19:51.615159+00:00",
+        "started_at": null,
+        "completed_at": "2026-10-14T13:13:51.408007+00:00"
+      }
+    },
+    "locations": {
+      "job": {
+        "generation_completion": {
+          "contract_version": "generation-completion/1.0.0",
+          "state": "complete",
+          "draft_available": true,
+          "plan_available": true,
+          "master_revision": "54cf03f570abb764995b7f2c0f75f1ea0d4cbd5493eae024deb0a9b165e5f17b",
+          "required_languages": [
+            "en",
+            "ru",
+            "uz",
+            "uz-cyrl"
+          ],
+          "ready_languages": [
+            "en",
+            "ru",
+            "uz",
+            "uz-cyrl"
+          ],
+          "locale_states": {
+            "en": "READY",
+            "ru": "READY",
+            "uz": "READY",
+            "uz-cyrl": "READY"
+          },
+          "reasons": [],
+          "initial_generation_complete": true
+        },
+        "timing": {
+          "machine_generation_complete": true,
+          "four_language_completion_seconds": null,
+          "four_language_slo_met": null,
+          "contract_version": "generation-timing/1.0.0",
+          "clock_origin": "durable_server_admission",
+          "observed_at": "2026-10-14T13:13:52.644795+00:00",
+          "admitted_at": "2026-10-14T13:13:52.644979+00:00",
+          "first_dispatch_at": null,
+          "current_attempt_started_at": null,
+          "current_attempt_run_seconds": null,
+          "current_attempt_elapsed_seconds": null,
+          "queue_seconds": null,
+          "wait_seconds": null,
+          "generation_seconds": null,
+          "run_seconds": null,
+          "end_to_end_seconds": null,
+          "episode_started_at": null,
+          "episode_first_dispatch_at": null,
+          "episode_queue_seconds": null,
+          "episode_wait_seconds": null,
+          "episode_run_seconds": null,
+          "episode_elapsed_seconds": null,
+          "slo_objective_seconds": 240.0,
+          "slo_exceeded": null,
+          "episode_slo_exceeded": null,
+          "objective_met": null,
+          "outcome": "draft_incomplete",
+          "intervals_known": false,
+          "timing_issues": [
+            "missing_dispatch_transition",
+            "missing_event_history",
+            "observation_precedes_admission"
+          ]
+        },
+        "review": {
+          "contract_version": "plan-review/1.2.0",
+          "revision": 0,
+          "readiness": {
+            "approvable": false,
+            "ready_for_decision": false,
+            "revision": 0,
+            "blockers": [
+              {
+                "reason": "REQUIRED_SECTION_BLANK",
+                "details": {
+                  "paths": [
+                    "safety_alerts"
+                  ]
+                },
+                "resolution": "edit"
+              }
+            ]
+          },
+          "decision_queue": [
+            {
+              "id": "required_content:REQUIRED_SECTION_BLANK",
+              "kind": "required_content",
+              "gate": "editable_field",
+              "code": "REQUIRED_SECTION_BLANK",
+              "severity": "none",
+              "outcome": null,
+              "blocks_approval": true,
+              "blocking_reason": "REQUIRED_SECTION_BLANK",
+              "targets": [
+                "safety_alerts"
+              ],
+              "finding_ids": [],
+              "allowed_actions": [
+                "edit"
+              ],
+              "current_decision": null,
+              "revision": 0,
+              "details": {
+                "paths": [
+                  "safety_alerts"
+                ]
+              }
+            }
+          ],
+          "notes": [
+            {
+              "id": "finding_group:VERIFIER_OMITTED_CLAIM",
+              "kind": "finding_group",
+              "gate": "editable_field",
+              "code": "VERIFIER_OMITTED_CLAIM",
+              "severity": "attention",
+              "outcome": null,
+              "blocks_approval": false,
+              "blocking_reason": null,
+              "targets": [],
+              "finding_ids": [
+                "f1"
+              ],
+              "allowed_actions": [
+                "edit"
+              ],
+              "current_decision": null,
+              "revision": 0,
+              "details": {
+                "concern": "code:VERIFIER_OMITTED_CLAIM",
+                "codes": [
+                  "VERIFIER_OMITTED_CLAIM"
+                ],
+                "finding_paths": [
+                  "findings.0"
+                ],
+                "invalidated": [],
+                "related_items": []
+              }
+            },
+            {
+              "id": "finding_group:UNVERIFIED_CLAIMS_WITHHELD",
+              "kind": "finding_group",
+              "gate": "editable_field",
+              "code": "UNVERIFIED_CLAIMS_WITHHELD",
+              "severity": "attention",
+              "outcome": null,
+              "blocks_approval": false,
+              "blocking_reason": null,
+              "targets": [
+                "statements.4"
+              ],
+              "finding_ids": [
+                "f2",
+                "f8"
+              ],
+              "allowed_actions": [
+                "edit"
+              ],
+              "current_decision": null,
+              "revision": 0,
+              "details": {
+                "concern": "code:UNVERIFIED_CLAIMS_WITHHELD",
+                "codes": [
+                  "UNVERIFIED_CLAIMS_WITHHELD"
+                ],
+                "finding_paths": [
+                  "findings.1",
+                  "findings.6"
+                ],
+                "invalidated": [],
+                "related_items": []
+              }
+            },
+            {
+              "id": "finding_group:SAFETY_SECTION_AWAITING_DOCTOR",
+              "kind": "finding_group",
+              "gate": "editable_field",
+              "code": "SAFETY_SECTION_AWAITING_DOCTOR",
+              "severity": "attention",
+              "outcome": null,
+              "blocks_approval": false,
+              "blocking_reason": null,
+              "targets": [],
+              "finding_ids": [
+                "f3"
+              ],
+              "allowed_actions": [
+                "edit"
+              ],
+              "current_decision": null,
+              "revision": 0,
+              "details": {
+                "concern": "code:SAFETY_SECTION_AWAITING_DOCTOR",
+                "codes": [
+                  "SAFETY_SECTION_AWAITING_DOCTOR"
+                ],
+                "finding_paths": [
+                  "findings.2"
+                ],
+                "invalidated": [],
+                "related_items": []
+              }
+            },
+            {
+              "id": "finding_group:FACT_SOURCE_QUOTE_INVALID",
+              "kind": "finding_group",
+              "gate": "record",
+              "code": "FACT_SOURCE_QUOTE_INVALID",
+              "severity": "attention",
+              "outcome": null,
+              "blocks_approval": false,
+              "blocking_reason": null,
+              "targets": [
+                "facts[2].source_quote"
+              ],
+              "finding_ids": [
+                "f5"
+              ],
+              "allowed_actions": [],
+              "current_decision": null,
+              "revision": 0,
+              "details": {
+                "concern": "code:FACT_SOURCE_QUOTE_INVALID",
+                "codes": [
+                  "FACT_SOURCE_QUOTE_INVALID"
+                ],
+                "finding_paths": [
+                  "findings.3"
+                ],
+                "invalidated": [],
+                "related_items": []
+              }
+            },
+            {
+              "id": "finding_group:EVIDENCE_QUERIES_CAPPED",
+              "kind": "finding_group",
+              "gate": "record",
+              "code": "EVIDENCE_QUERIES_CAPPED",
+              "severity": "attention",
+              "outcome": null,
+              "blocks_approval": false,
+              "blocking_reason": null,
+              "targets": [
+                "fixture-exercise"
+              ],
+              "finding_ids": [
+                "f6"
+              ],
+              "allowed_actions": [],
+              "current_decision": null,
+              "revision": 0,
+              "details": {
+                "concern": "code:EVIDENCE_QUERIES_CAPPED",
+                "codes": [
+                  "EVIDENCE_QUERIES_CAPPED"
+                ],
+                "finding_paths": [
+                  "findings.4"
+                ],
+                "invalidated": [],
+                "related_items": []
+              }
+            },
+            {
+              "id": "finding_group:DECLARED_LANGUAGE_MISMATCH",
+              "kind": "finding_group",
+              "gate": "record",
+              "code": "DECLARED_LANGUAGE_MISMATCH",
+              "severity": "attention",
+              "outcome": null,
+              "blocks_approval": false,
+              "blocking_reason": null,
+              "targets": [
+                "findings.5"
+              ],
+              "finding_ids": [
+                "f7"
+              ],
+              "allowed_actions": [],
+              "current_decision": null,
+              "revision": 0,
+              "details": {
+                "concern": "code:DECLARED_LANGUAGE_MISMATCH",
+                "codes": [
+                  "DECLARED_LANGUAGE_MISMATCH"
+                ],
+                "finding_paths": [
+                  "findings.5"
+                ],
+                "invalidated": [],
+                "related_items": []
+              }
+            }
+          ],
+          "counts": {
+            "total": 1,
+            "blocking": 1,
+            "decided": 0,
+            "by_severity": {
+              "critical": 0,
+              "attention": 0,
+              "none": 1
+            },
+            "by_kind": {
+              "acute_review": 0,
+              "critical_interaction": 0,
+              "safety_alert": 0,
+              "required_content": 1,
+              "finding_group": 0,
+              "timeline": 0,
+              "exercise_draft": 0,
+              "disclosure": 0,
+              "source_preparation": 0,
+              "start_date": 0
+            },
+            "by_gate": {
+              "safety_decision": 0,
+              "editable_field": 1,
+              "record": 0
+            },
+            "notes": 6,
+            "notes_by_gate": {
+              "editable_field": 3,
+              "record": 3
+            }
+          },
+          "exercises": [
+            {
+              "path": "phases.0.exercises.0",
+              "registry_id": null,
+              "media": {
+                "status": "none",
+                "quarantine_reason": null,
+                "state": "unavailable",
+                "delivery_reason": null,
+                "label": "unavailable",
+                "candidate_url": null,
+                "accepted_without_video": false
+              },
+              "dose": {
+                "sets": {
+                  "value": 3,
+                  "state": "stated",
+                  "unit": "count",
+                  "reason": null
+                },
+                "reps": {
+                  "value": 8,
+                  "state": "stated",
+                  "unit": "count",
+                  "reason": null
+                },
+                "hold_seconds": {
+                  "value": null,
+                  "state": "not_applicable",
+                  "unit": "second",
+                  "reason": "repetition_based"
+                },
+                "duration_minutes": {
+                  "value": null,
+                  "state": "not_applicable",
+                  "unit": "minute",
+                  "reason": "repetition_based"
+                },
+                "rest_seconds": {
+                  "value": null,
+                  "state": "not_stated_ok",
+                  "unit": "second",
+                  "reason": "schema_optional"
+                },
+                "days_per_week": {
+                  "value": 6,
+                  "state": "stated",
+                  "unit": "days_per_week",
+                  "reason": null
+                },
+                "intensity": {
+                  "value": null,
+                  "state": "not_stated_ok",
+                  "unit": "text",
+                  "reason": "schema_optional"
+                },
+                "progression": {
+                  "value": null,
+                  "state": "not_stated_ok",
+                  "unit": "text",
+                  "reason": "schema_optional"
+                },
+                "regression": {
+                  "value": null,
+                  "state": "not_stated_ok",
+                  "unit": "text",
+                  "reason": "schema_optional"
+                }
+              }
+            },
+            {
+              "path": "phases.0.exercises.1",
+              "registry_id": null,
+              "media": {
+                "status": "none",
+                "quarantine_reason": null,
+                "state": "unavailable",
+                "delivery_reason": null,
+                "label": "unavailable",
+                "candidate_url": null,
+                "accepted_without_video": false
+              },
+              "dose": {
+                "sets": {
+                  "value": 2,
+                  "state": "stated",
+                  "unit": "count",
+                  "reason": null
+                },
+                "reps": {
+                  "value": 5,
+                  "state": "stated",
+                  "unit": "count",
+                  "reason": null
+                },
+                "hold_seconds": {
+                  "value": null,
+                  "state": "not_applicable",
+                  "unit": "second",
+                  "reason": "repetition_based"
+                },
+                "duration_minutes": {
+                  "value": null,
+                  "state": "not_applicable",
+                  "unit": "minute",
+                  "reason": "repetition_based"
+                },
+                "rest_seconds": {
+                  "value": null,
+                  "state": "not_stated_ok",
+                  "unit": "second",
+                  "reason": "schema_optional"
+                },
+                "days_per_week": {
+                  "value": 7,
+                  "state": "stated",
+                  "unit": "days_per_week",
+                  "reason": null
+                },
+                "intensity": {
+                  "value": null,
+                  "state": "not_stated_ok",
+                  "unit": "text",
+                  "reason": "schema_optional"
+                },
+                "progression": {
+                  "value": null,
+                  "state": "not_stated_ok",
+                  "unit": "text",
+                  "reason": "schema_optional"
+                },
+                "regression": {
+                  "value": null,
+                  "state": "not_stated_ok",
+                  "unit": "text",
+                  "reason": "schema_optional"
+                }
+              }
+            },
+            {
+              "path": "phases.0.exercises.2",
+              "registry_id": null,
+              "media": {
+                "status": "none",
+                "quarantine_reason": null,
+                "state": "unavailable",
+                "delivery_reason": null,
+                "label": "unavailable",
+                "candidate_url": null,
+                "accepted_without_video": false
+              },
+              "dose": {
+                "sets": {
+                  "value": 3,
+                  "state": "stated",
+                  "unit": "count",
+                  "reason": null
+                },
+                "reps": {
+                  "value": 12,
+                  "state": "stated",
+                  "unit": "count",
+                  "reason": null
+                },
+                "hold_seconds": {
+                  "value": null,
+                  "state": "not_applicable",
+                  "unit": "second",
+                  "reason": "repetition_based"
+                },
+                "duration_minutes": {
+                  "value": null,
+                  "state": "not_applicable",
+                  "unit": "minute",
+                  "reason": "repetition_based"
+                },
+                "rest_seconds": {
+                  "value": null,
+                  "state": "not_stated_ok",
+                  "unit": "second",
+                  "reason": "schema_optional"
+                },
+                "days_per_week": {
+                  "value": 7,
+                  "state": "stated",
+                  "unit": "days_per_week",
+                  "reason": null
+                },
+                "intensity": {
+                  "value": null,
+                  "state": "not_stated_ok",
+                  "unit": "text",
+                  "reason": "schema_optional"
+                },
+                "progression": {
+                  "value": null,
+                  "state": "not_stated_ok",
+                  "unit": "text",
+                  "reason": "schema_optional"
+                },
+                "regression": {
+                  "value": null,
+                  "state": "not_stated_ok",
+                  "unit": "text",
+                  "reason": "schema_optional"
+                }
+              }
+            }
+          ],
+          "plan_fields": [
+            {
+              "path": "plan_metadata.start_date",
+              "unit": "iso_date",
+              "state": "stated"
+            },
+            {
+              "path": "plan_metadata.post_discharge_cap_weeks",
+              "unit": "week",
+              "state": "not_applicable"
+            },
+            {
+              "path": "plan_metadata.reward_day",
+              "unit": "weekday",
+              "state": "not_applicable"
+            }
+          ]
+        },
+        "job_id": "96ce8010dac4456d836a0332f03efae4",
+        "status": "succeeded",
+        "progress_step": "done",
+        "episode_status": null,
+        "condition": {
+          "version": 1,
+          "scope": "retained_call_ledger",
+          "history_coverage": "retained_only",
+          "observed_at": "2026-10-14T13:13:52.833425+00:00",
+          "snapshot_state": "observed",
+          "reserved_calls": 0,
+          "physical_call_limit": 3,
+          "remaining_calls": 3,
+          "physical_budget": "within",
+          "stage_ownership": "recognized",
+          "logical_stage_count": 0,
+          "recorded_pending_calls": 0,
+          "dispatch_recovery": {
+            "scope": "retained_checkpoint_and_call_ledger",
+            "checkpoint_state": "not_recorded",
+            "checkpoint_pending_calls": null,
+            "state": "none_observed",
+            "owner_action": "none",
+            "in_flight_until": null,
+            "replay_authorized": false
+          },
+          "reasons": []
+        },
+        "escalation_level": null,
+        "escalation_reasons": [],
+        "verdict": "proceed",
+        "is_actionable": true,
+        "liveness": "terminal",
+        "worker_id": null,
+        "heartbeat_age_seconds": null,
+        "attempt_count": 1,
+        "stage_usage": null,
+        "stage_timeline": [],
+        "clinical_stages": [],
+        "cost_is_partial": null,
+        "unknown_usage_calls": null,
+        "phases": [
+          {
+            "id": "understanding",
+            "state": "done",
+            "started_at": null,
+            "completed_at": null
+          },
+          {
+            "id": "constructing",
+            "state": "done",
+            "started_at": null,
+            "completed_at": null
+          },
+          {
+            "id": "verifying",
+            "state": "done",
+            "started_at": null,
+            "completed_at": null
+          }
+        ],
+        "patient_id": 42,
+        "plan_id": null,
+        "output_language": "en",
+        "edit_count": 0,
+        "has_original_result": false,
+        "result": {
+          "plan_metadata": {
+            "start_date": "2026-09-08",
+            "patient_name": "Dilshod Karimov",
+            "patient_id": "42",
+            "diagnosis_short": "Post-stroke left hemiparesis, subacute phase",
+            "total_duration_weeks": 6,
+            "post_discharge_note": "",
+            "post_discharge_cap_weeks": 0
+          },
+          "verdict": "proceed",
+          "is_actionable": true,
+          "abstention_reason": "",
+          "phases": [
+            {
+              "phase_number": 1,
+              "phase_name": "Standing balance and safe transfers",
+              "duration": "Weeks 1-3",
+              "goal": "Stand two minutes unsupported",
+              "exercises": [
+                {
+                  "name": "Sit-to-stand from a raised chair",
+                  "sets": 3,
+                  "reps": 8,
+                  "frequency": "Twice daily",
+                  "days_per_week": 6,
+                  "origin": "registry",
+                  "evidence_source": "AHA/ASA stroke rehabilitation guideline 2016",
+                  "evidence_level": "A",
+                  "has_video": false,
+                  "video_url": "",
+                  "media_state": "unavailable",
+                  "dose_applicability": {
+                    "sets": {
+                      "state": "stated"
+                    },
+                    "reps": {
+                      "state": "stated"
+                    },
+                    "hold_seconds": {
+                      "state": "not_applicable",
+                      "reason": "repetition_based"
+                    },
+                    "duration_minutes": {
+                      "state": "not_applicable",
+                      "reason": "repetition_based"
+                    },
+                    "rest_seconds": {
+                      "state": "not_stated_ok",
+                      "reason": "schema_optional"
+                    },
+                    "days_per_week": {
+                      "state": "stated"
+                    },
+                    "intensity": {
+                      "state": "not_stated_ok",
+                      "reason": "schema_optional"
+                    },
+                    "progression": {
+                      "state": "not_stated_ok",
+                      "reason": "schema_optional"
+                    },
+                    "regression": {
+                      "state": "not_stated_ok",
+                      "reason": "schema_optional"
+                    }
+                  }
+                },
+                {
+                  "name": "Sit-to-stand from a raised chair",
+                  "sets": 2,
+                  "reps": 5,
+                  "frequency": "Evening",
+                  "days_per_week": 7,
+                  "origin": "registry",
+                  "has_video": false,
+                  "video_url": "",
+                  "media_state": "unavailable",
+                  "dose_applicability": {
+                    "sets": {
+                      "state": "stated"
+                    },
+                    "reps": {
+                      "state": "stated"
+                    },
+                    "hold_seconds": {
+                      "state": "not_applicable",
+                      "reason": "repetition_based"
+                    },
+                    "duration_minutes": {
+                      "state": "not_applicable",
+                      "reason": "repetition_based"
+                    },
+                    "rest_seconds": {
+                      "state": "not_stated_ok",
+                      "reason": "schema_optional"
+                    },
+                    "days_per_week": {
+                      "state": "stated"
+                    },
+                    "intensity": {
+                      "state": "not_stated_ok",
+                      "reason": "schema_optional"
+                    },
+                    "progression": {
+                      "state": "not_stated_ok",
+                      "reason": "schema_optional"
+                    },
+                    "regression": {
+                      "state": "not_stated_ok",
+                      "reason": "schema_optional"
+                    }
+                  }
+                },
+                {
+                  "name": "Seated ankle dorsiflexion with a resistance band",
+                  "sets": 3,
+                  "reps": 12,
+                  "frequency": "Daily",
+                  "days_per_week": 7,
+                  "origin": "ai_suggested",
+                  "has_video": false,
+                  "video_url": "",
+                  "media_state": "unavailable",
+                  "dose_applicability": {
+                    "sets": {
+                      "state": "stated"
+                    },
+                    "reps": {
+                      "state": "stated"
+                    },
+                    "hold_seconds": {
+                      "state": "not_applicable",
+                      "reason": "repetition_based"
+                    },
+                    "duration_minutes": {
+                      "state": "not_applicable",
+                      "reason": "repetition_based"
+                    },
+                    "rest_seconds": {
+                      "state": "not_stated_ok",
+                      "reason": "schema_optional"
+                    },
+                    "days_per_week": {
+                      "state": "stated"
+                    },
+                    "intensity": {
+                      "state": "not_stated_ok",
+                      "reason": "schema_optional"
+                    },
+                    "progression": {
+                      "state": "not_stated_ok",
+                      "reason": "schema_optional"
+                    },
+                    "regression": {
+                      "state": "not_stated_ok",
+                      "reason": "schema_optional"
+                    }
+                  }
+                }
+              ]
+            }
+          ],
+          "medication_schedule": [],
+          "drug_interactions": [],
+          "safety_alerts": [],
+          "claim_provenance": [
+            {
+              "claim_path": "phases.0.goal",
+              "claim_text": "Stand two minutes unsupported",
+              "grounding_source": "patient_context_and_evidence",
+              "evidence_pmids": [
+                "26884604"
+              ],
+              "applicability": "applicable",
+              "conflict_status": "clear",
+              "freshness_status": "current"
+            },
+            {
+              "claim_path": "phases.0.duration",
+              "claim_text": "Weeks 1-3",
+              "grounding_source": "external_evidence",
+              "evidence_pmids": [
+                "31227432"
+              ],
+              "applicability": "uncertain",
+              "conflict_status": "unchecked",
+              "freshness_status": "unknown"
+            }
+          ],
+          "findings": [
+            {
+              "finding_id": "f1",
+              "code": "VERIFIER_OMITTED_CLAIM",
+              "claim_path": "phases.0.goal",
+              "message_key": "finding.VERIFIER_OMITTED_CLAIM",
+              "detail": "Verification returned no verdict for these items, so they were withheld from the plan. Review them before approval.",
+              "row": {
+                "occurrence_id": null,
+                "path": null,
+                "delivered": null
+              },
+              "detail_language": "en",
+              "alert_severity": "attention"
+            },
+            {
+              "finding_id": "f2",
+              "code": "UNVERIFIED_CLAIMS_WITHHELD",
+              "claim_path": "phases.0.exercises.2",
+              "message_key": "finding.UNVERIFIED_CLAIMS_WITHHELD",
+              "detail": "These items were not supported by verification and were withheld from the plan. Review them before approval.",
+              "row": {
+                "occurrence_id": null,
+                "path": null,
+                "delivered": null
+              },
+              "exercise": {
+                "occurrence_id": null,
+                "path": null,
+                "delivered": null
+              },
+              "detail_language": "en",
+              "alert_severity": "attention"
+            },
+            {
+              "finding_id": "f3",
+              "code": "SAFETY_SECTION_AWAITING_DOCTOR",
+              "claim_path": "safety_alerts.1",
+              "message_key": "finding.SAFETY_SECTION_AWAITING_DOCTOR",
+              "detail": "Required safety content needs Doctor review. Complete or confirm the named section before approval.",
+              "row": {
+                "occurrence_id": null,
+                "path": null,
+                "delivered": null
+              },
+              "detail_language": "en",
+              "alert_severity": "attention"
+            },
+            {
+              "finding_id": "f5",
+              "code": "FACT_SOURCE_QUOTE_INVALID",
+              "claim_path": "facts[2].source_quote",
+              "message_key": "finding.FACT_SOURCE_QUOTE_INVALID",
+              "detail": "A quotation did not match the case text, so the fact it supported was not used. Check the original case text.",
+              "detail_language": "en",
+              "alert_severity": "attention"
+            },
+            {
+              "finding_id": "f6",
+              "code": "EVIDENCE_QUERIES_CAPPED",
+              "claim_path": "fixture-exercise",
+              "message_key": "finding.EVIDENCE_QUERIES_CAPPED",
+              "detail": "Explicit synthetic diagnostic detail.",
+              "alert_severity": "attention"
+            },
+            {
+              "finding_id": "f7",
+              "code": "DECLARED_LANGUAGE_MISMATCH",
+              "claim_path": null,
+              "message_key": "finding.DECLARED_LANGUAGE_MISMATCH",
+              "detail": "The plan was authored with a language label different from the one requested; its content is shown as written. Check the plan's language.",
+              "detail_language": "en",
+              "alert_severity": "attention"
+            },
+            {
+              "finding_id": "f8",
+              "code": "UNVERIFIED_CLAIMS_WITHHELD",
+              "claim_path": "statements.4",
+              "message_key": "finding.UNVERIFIED_CLAIMS_WITHHELD",
+              "detail": "These items were not supported by verification and were withheld from the plan. Review them before approval.",
+              "detail_language": "en",
+              "alert_severity": "attention"
+            }
+          ],
+          "__meta": {
+            "exercise_provenance": [
+              {
+                "phase_number": 1,
+                "index": 0,
+                "name": "Sit-to-stand from a raised chair",
+                "exercise_id": "STS-001"
+              },
+              {
+                "phase_number": 1,
+                "index": 1,
+                "name": "Sit-to-stand from a raised chair",
+                "exercise_id": "STS-001"
+              },
+              {
+                "phase_number": 1,
+                "index": 2,
+                "name": "Seated ankle dorsiflexion with a resistance band",
+                "exercise_id": null
+              }
+            ],
+            "exercise_provenance_binding": "authoritative_positions_v1",
+            "safety": {
+              "pipeline": "three-layer",
+              "media_bindings": [
+                {
+                  "claim_path": "phases.0.exercises.1",
+                  "media_state": "DOCTOR_MAY_ADD",
+                  "reason": "a demonstration would help and the catalog has none"
+                },
+                {
+                  "claim_path": "phases.0.exercises.2",
+                  "media_state": "DOCTOR_MAY_ADD",
+                  "reason": "a demonstration would help and the catalog has none"
+                },
+                {
+                  "claim_path": "phases.0.exercises.0",
+                  "media_state": "DOCTOR_MAY_ADD",
+                  "reason_code": "REGISTRY_MEDIA_CONTENT_REVIEW_REQUIRED",
+                  "reason": "Preview and confirm this demonstration for the exercise, or accept without a video."
+                }
+              ]
+            },
+            "presentation": {
+              "contract_version": "clinical_master/1",
+              "scope": "plan_body",
+              "master_revision": "54cf03f570abb764995b7f2c0f75f1ea0d4cbd5493eae024deb0a9b165e5f17b",
+              "requested_language": "en",
+              "displayed_language": "en",
+              "requested_view_language": "en",
+              "view_state": "READY",
+              "requested_state": "READY",
+              "authority": "generated",
+              "available_languages": [
+                "en",
+                "ru",
+                "uz",
+                "uz-cyrl"
+              ],
+              "fallback": null,
+              "not_ready": null,
+              "locale_states": {
+                "en": "READY",
+                "ru": "READY",
+                "uz": "READY",
+                "uz-cyrl": "READY"
+              },
+              "plan_available": true,
+              "presentation_revision": "dba7f6d4abceb26959346a5dd483789e547f72e8f2691dde7c11450625567a6f",
+              "editable": true,
+              "refresh": {
+                "eligible": false,
+                "reason": "PRESENTATIONS_CURRENT"
+              }
+            }
+          },
+          "actions": {
+            "approve_button": "Approve",
+            "edit_button": "Edit",
+            "reject_button": "Reject"
+          },
+          "diet_plan": {
+            "tailored_for": [],
+            "recommended_foods": [],
+            "foods_to_avoid": [],
+            "supplements": [],
+            "additional_recommendations": []
+          },
+          "output_language": "en"
+        },
+        "error_code": null,
+        "failure_class": null,
+        "outcome_kind": null,
+        "retryable": null,
+        "server_time": "2026-10-14T13:13:52.833439+00:00",
+        "error_detail": null,
+        "error_message": null,
+        "self_report": null,
+        "self_check": {
+          "contract_version": "job-self-check/2",
+          "consistent": true,
+          "violations": []
+        },
+        "created_at": "2026-10-14T13:13:52.644979+00:00",
+        "configuration_hold": null,
+        "wait": null,
+        "outcome": "draft_incomplete",
+        "generation_deadline_at": "2026-10-14T13:19:52.644979+00:00",
+        "started_at": null,
+        "completed_at": "2026-10-14T13:13:52.644795+00:00"
+      }
+    },
+    "media": {
+      "job": {
+        "generation_completion": {
+          "contract_version": "generation-completion/1.0.0",
+          "state": "complete",
+          "draft_available": true,
+          "plan_available": true,
+          "master_revision": "54cf03f570abb764995b7f2c0f75f1ea0d4cbd5493eae024deb0a9b165e5f17b",
+          "required_languages": [
+            "en",
+            "ru",
+            "uz",
+            "uz-cyrl"
+          ],
+          "ready_languages": [
+            "en",
+            "ru",
+            "uz",
+            "uz-cyrl"
+          ],
+          "locale_states": {
+            "en": "READY",
+            "ru": "READY",
+            "uz": "READY",
+            "uz-cyrl": "READY"
+          },
+          "reasons": [],
+          "initial_generation_complete": true
+        },
+        "timing": {
+          "machine_generation_complete": true,
+          "four_language_completion_seconds": null,
+          "four_language_slo_met": null,
+          "contract_version": "generation-timing/1.0.0",
+          "clock_origin": "durable_server_admission",
+          "observed_at": "2026-10-14T13:13:52.888060+00:00",
+          "admitted_at": "2026-10-14T13:13:52.888362+00:00",
+          "first_dispatch_at": null,
+          "current_attempt_started_at": null,
+          "current_attempt_run_seconds": null,
+          "current_attempt_elapsed_seconds": null,
+          "queue_seconds": null,
+          "wait_seconds": null,
+          "generation_seconds": null,
+          "run_seconds": null,
+          "end_to_end_seconds": null,
+          "episode_started_at": null,
+          "episode_first_dispatch_at": null,
+          "episode_queue_seconds": null,
+          "episode_wait_seconds": null,
+          "episode_run_seconds": null,
+          "episode_elapsed_seconds": null,
+          "slo_objective_seconds": 240.0,
+          "slo_exceeded": null,
+          "episode_slo_exceeded": null,
+          "objective_met": null,
+          "outcome": "draft_incomplete",
+          "intervals_known": false,
+          "timing_issues": [
+            "missing_dispatch_transition",
+            "missing_event_history",
+            "observation_precedes_admission"
+          ]
+        },
+        "review": {
+          "contract_version": "plan-review/1.2.0",
+          "revision": 0,
+          "readiness": {
+            "approvable": false,
+            "ready_for_decision": false,
+            "revision": 0,
+            "blockers": [
+              {
+                "reason": "REQUIRED_SECTION_BLANK",
+                "details": {
+                  "paths": [
+                    "safety_alerts"
+                  ]
+                },
+                "resolution": "edit"
+              }
+            ]
+          },
+          "decision_queue": [
+            {
+              "id": "required_content:REQUIRED_SECTION_BLANK",
+              "kind": "required_content",
+              "gate": "editable_field",
+              "code": "REQUIRED_SECTION_BLANK",
+              "severity": "none",
+              "outcome": null,
+              "blocks_approval": true,
+              "blocking_reason": "REQUIRED_SECTION_BLANK",
+              "targets": [
+                "safety_alerts"
+              ],
+              "finding_ids": [],
+              "allowed_actions": [
+                "edit"
+              ],
+              "current_decision": null,
+              "revision": 0,
+              "details": {
+                "paths": [
+                  "safety_alerts"
+                ]
+              }
+            }
+          ],
+          "notes": [
+            {
+              "id": "finding_group:UNDISCLOSED_EMPTY_SECTIONS",
+              "kind": "finding_group",
+              "gate": "editable_field",
+              "code": "UNDISCLOSED_EMPTY_SECTIONS",
+              "severity": "attention",
+              "outcome": null,
+              "blocks_approval": false,
+              "blocking_reason": null,
+              "targets": [
+                "medication_schedule"
+              ],
+              "finding_ids": [
+                "4617e3da3259"
+              ],
+              "allowed_actions": [
+                "edit"
+              ],
+              "current_decision": null,
+              "revision": 0,
+              "details": {
+                "concern": "code:UNDISCLOSED_EMPTY_SECTIONS",
+                "codes": [
+                  "UNDISCLOSED_EMPTY_SECTIONS"
+                ],
+                "finding_paths": [
+                  "findings.0"
+                ],
+                "invalidated": [],
+                "related_items": []
+              }
+            }
+          ],
+          "counts": {
+            "total": 1,
+            "blocking": 1,
+            "decided": 0,
+            "by_severity": {
+              "critical": 0,
+              "attention": 0,
+              "none": 1
+            },
+            "by_kind": {
+              "acute_review": 0,
+              "critical_interaction": 0,
+              "safety_alert": 0,
+              "required_content": 1,
+              "finding_group": 0,
+              "timeline": 0,
+              "exercise_draft": 0,
+              "disclosure": 0,
+              "source_preparation": 0,
+              "start_date": 0
+            },
+            "by_gate": {
+              "safety_decision": 0,
+              "editable_field": 1,
+              "record": 0
+            },
+            "notes": 1,
+            "notes_by_gate": {
+              "editable_field": 1,
+              "record": 0
+            }
+          },
+          "exercises": [
+            {
+              "path": "phases.0.exercises.0",
+              "registry_id": null,
+              "media": {
+                "status": "none",
+                "quarantine_reason": null,
+                "state": "unavailable",
+                "delivery_reason": null,
+                "label": "unavailable",
+                "candidate_url": null,
+                "accepted_without_video": false
+              },
+              "dose": {
+                "sets": {
+                  "value": 3,
+                  "state": "stated",
+                  "unit": "count",
+                  "reason": null
+                },
+                "reps": {
+                  "value": 8,
+                  "state": "stated",
+                  "unit": "count",
+                  "reason": null
+                },
+                "hold_seconds": {
+                  "value": null,
+                  "state": "not_applicable",
+                  "unit": "second",
+                  "reason": "repetition_based"
+                },
+                "duration_minutes": {
+                  "value": null,
+                  "state": "not_applicable",
+                  "unit": "minute",
+                  "reason": "repetition_based"
+                },
+                "rest_seconds": {
+                  "value": null,
+                  "state": "not_stated_ok",
+                  "unit": "second",
+                  "reason": "schema_optional"
+                },
+                "days_per_week": {
+                  "value": 6,
+                  "state": "stated",
+                  "unit": "days_per_week",
+                  "reason": null
+                },
+                "intensity": {
+                  "value": null,
+                  "state": "not_stated_ok",
+                  "unit": "text",
+                  "reason": "schema_optional"
+                },
+                "progression": {
+                  "value": null,
+                  "state": "not_stated_ok",
+                  "unit": "text",
+                  "reason": "schema_optional"
+                },
+                "regression": {
+                  "value": null,
+                  "state": "not_stated_ok",
+                  "unit": "text",
+                  "reason": "schema_optional"
+                }
+              }
+            },
+            {
+              "path": "phases.0.exercises.1",
+              "registry_id": null,
+              "media": {
+                "status": "none",
+                "quarantine_reason": null,
+                "state": "unavailable",
+                "delivery_reason": null,
+                "label": "unavailable",
+                "candidate_url": null,
+                "accepted_without_video": false
+              },
+              "dose": {
+                "sets": {
+                  "value": 2,
+                  "state": "stated",
+                  "unit": "count",
+                  "reason": null
+                },
+                "reps": {
+                  "value": 5,
+                  "state": "stated",
+                  "unit": "count",
+                  "reason": null
+                },
+                "hold_seconds": {
+                  "value": null,
+                  "state": "not_applicable",
+                  "unit": "second",
+                  "reason": "repetition_based"
+                },
+                "duration_minutes": {
+                  "value": null,
+                  "state": "not_applicable",
+                  "unit": "minute",
+                  "reason": "repetition_based"
+                },
+                "rest_seconds": {
+                  "value": null,
+                  "state": "not_stated_ok",
+                  "unit": "second",
+                  "reason": "schema_optional"
+                },
+                "days_per_week": {
+                  "value": 7,
+                  "state": "stated",
+                  "unit": "days_per_week",
+                  "reason": null
+                },
+                "intensity": {
+                  "value": null,
+                  "state": "not_stated_ok",
+                  "unit": "text",
+                  "reason": "schema_optional"
+                },
+                "progression": {
+                  "value": null,
+                  "state": "not_stated_ok",
+                  "unit": "text",
+                  "reason": "schema_optional"
+                },
+                "regression": {
+                  "value": null,
+                  "state": "not_stated_ok",
+                  "unit": "text",
+                  "reason": "schema_optional"
+                }
+              }
+            },
+            {
+              "path": "phases.0.exercises.2",
+              "registry_id": null,
+              "media": {
+                "status": "none",
+                "quarantine_reason": null,
+                "state": "unavailable",
+                "delivery_reason": null,
+                "label": "unavailable",
+                "candidate_url": null,
+                "accepted_without_video": false
+              },
+              "dose": {
+                "sets": {
+                  "value": 3,
+                  "state": "stated",
+                  "unit": "count",
+                  "reason": null
+                },
+                "reps": {
+                  "value": 12,
+                  "state": "stated",
+                  "unit": "count",
+                  "reason": null
+                },
+                "hold_seconds": {
+                  "value": null,
+                  "state": "not_applicable",
+                  "unit": "second",
+                  "reason": "repetition_based"
+                },
+                "duration_minutes": {
+                  "value": null,
+                  "state": "not_applicable",
+                  "unit": "minute",
+                  "reason": "repetition_based"
+                },
+                "rest_seconds": {
+                  "value": null,
+                  "state": "not_stated_ok",
+                  "unit": "second",
+                  "reason": "schema_optional"
+                },
+                "days_per_week": {
+                  "value": 7,
+                  "state": "stated",
+                  "unit": "days_per_week",
+                  "reason": null
+                },
+                "intensity": {
+                  "value": null,
+                  "state": "not_stated_ok",
+                  "unit": "text",
+                  "reason": "schema_optional"
+                },
+                "progression": {
+                  "value": null,
+                  "state": "not_stated_ok",
+                  "unit": "text",
+                  "reason": "schema_optional"
+                },
+                "regression": {
+                  "value": null,
+                  "state": "not_stated_ok",
+                  "unit": "text",
+                  "reason": "schema_optional"
+                }
+              }
+            }
+          ],
+          "plan_fields": [
+            {
+              "path": "plan_metadata.start_date",
+              "unit": "iso_date",
+              "state": "stated"
+            },
+            {
+              "path": "plan_metadata.post_discharge_cap_weeks",
+              "unit": "week",
+              "state": "not_applicable"
+            },
+            {
+              "path": "plan_metadata.reward_day",
+              "unit": "weekday",
+              "state": "not_applicable"
+            }
+          ]
+        },
+        "job_id": "f7bbef71e97d498d93542ae42e9de2e4",
+        "status": "succeeded",
+        "progress_step": "done",
+        "episode_status": null,
+        "condition": {
+          "version": 1,
+          "scope": "retained_call_ledger",
+          "history_coverage": "retained_only",
+          "observed_at": "2026-10-14T13:13:53.085015+00:00",
+          "snapshot_state": "observed",
+          "reserved_calls": 0,
+          "physical_call_limit": 3,
+          "remaining_calls": 3,
+          "physical_budget": "within",
+          "stage_ownership": "recognized",
+          "logical_stage_count": 0,
+          "recorded_pending_calls": 0,
+          "dispatch_recovery": {
+            "scope": "retained_checkpoint_and_call_ledger",
+            "checkpoint_state": "not_recorded",
+            "checkpoint_pending_calls": null,
+            "state": "none_observed",
+            "owner_action": "none",
+            "in_flight_until": null,
+            "replay_authorized": false
+          },
+          "reasons": []
+        },
+        "escalation_level": null,
+        "escalation_reasons": [],
+        "verdict": "proceed",
+        "is_actionable": true,
+        "liveness": "terminal",
+        "worker_id": null,
+        "heartbeat_age_seconds": null,
+        "attempt_count": 1,
+        "stage_usage": null,
+        "stage_timeline": [],
+        "clinical_stages": [],
+        "cost_is_partial": null,
+        "unknown_usage_calls": null,
+        "phases": [
+          {
+            "id": "understanding",
+            "state": "done",
+            "started_at": null,
+            "completed_at": null
+          },
+          {
+            "id": "constructing",
+            "state": "done",
+            "started_at": null,
+            "completed_at": null
+          },
+          {
+            "id": "verifying",
+            "state": "done",
+            "started_at": null,
+            "completed_at": null
+          }
+        ],
+        "patient_id": 42,
+        "plan_id": null,
+        "output_language": "en",
+        "edit_count": 0,
+        "has_original_result": false,
+        "result": {
+          "plan_metadata": {
+            "start_date": "2026-09-08",
+            "patient_name": "Dilshod Karimov",
+            "patient_id": "42",
+            "diagnosis_short": "Post-stroke left hemiparesis, subacute phase",
+            "total_duration_weeks": 6,
+            "post_discharge_note": "",
+            "post_discharge_cap_weeks": 0
+          },
+          "verdict": "proceed",
+          "is_actionable": true,
+          "abstention_reason": "",
+          "phases": [
+            {
+              "phase_number": 1,
+              "phase_name": "Standing balance and safe transfers",
+              "duration": "Weeks 1-3",
+              "goal": "Stand two minutes unsupported",
+              "exercises": [
+                {
+                  "name": "Sit-to-stand from a raised chair",
+                  "sets": 3,
+                  "reps": 8,
+                  "frequency": "Twice daily",
+                  "days_per_week": 6,
+                  "origin": "registry",
+                  "evidence_source": "AHA/ASA stroke rehabilitation guideline 2016",
+                  "evidence_level": "A",
+                  "has_video": false,
+                  "video_url": "",
+                  "media_state": "unavailable",
+                  "dose_applicability": {
+                    "sets": {
+                      "state": "stated"
+                    },
+                    "reps": {
+                      "state": "stated"
+                    },
+                    "hold_seconds": {
+                      "state": "not_applicable",
+                      "reason": "repetition_based"
+                    },
+                    "duration_minutes": {
+                      "state": "not_applicable",
+                      "reason": "repetition_based"
+                    },
+                    "rest_seconds": {
+                      "state": "not_stated_ok",
+                      "reason": "schema_optional"
+                    },
+                    "days_per_week": {
+                      "state": "stated"
+                    },
+                    "intensity": {
+                      "state": "not_stated_ok",
+                      "reason": "schema_optional"
+                    },
+                    "progression": {
+                      "state": "not_stated_ok",
+                      "reason": "schema_optional"
+                    },
+                    "regression": {
+                      "state": "not_stated_ok",
+                      "reason": "schema_optional"
+                    }
+                  }
+                },
+                {
+                  "name": "Sit-to-stand from a raised chair",
+                  "sets": 2,
+                  "reps": 5,
+                  "frequency": "Evening",
+                  "days_per_week": 7,
+                  "origin": "registry",
+                  "has_video": false,
+                  "video_url": "",
+                  "media_state": "unavailable",
+                  "dose_applicability": {
+                    "sets": {
+                      "state": "stated"
+                    },
+                    "reps": {
+                      "state": "stated"
+                    },
+                    "hold_seconds": {
+                      "state": "not_applicable",
+                      "reason": "repetition_based"
+                    },
+                    "duration_minutes": {
+                      "state": "not_applicable",
+                      "reason": "repetition_based"
+                    },
+                    "rest_seconds": {
+                      "state": "not_stated_ok",
+                      "reason": "schema_optional"
+                    },
+                    "days_per_week": {
+                      "state": "stated"
+                    },
+                    "intensity": {
+                      "state": "not_stated_ok",
+                      "reason": "schema_optional"
+                    },
+                    "progression": {
+                      "state": "not_stated_ok",
+                      "reason": "schema_optional"
+                    },
+                    "regression": {
+                      "state": "not_stated_ok",
+                      "reason": "schema_optional"
+                    }
+                  }
+                },
+                {
+                  "name": "Seated ankle dorsiflexion with a resistance band",
+                  "sets": 3,
+                  "reps": 12,
+                  "frequency": "Daily",
+                  "days_per_week": 7,
+                  "origin": "ai_suggested",
+                  "has_video": false,
+                  "video_url": "",
+                  "media_state": "unavailable",
+                  "dose_applicability": {
+                    "sets": {
+                      "state": "stated"
+                    },
+                    "reps": {
+                      "state": "stated"
+                    },
+                    "hold_seconds": {
+                      "state": "not_applicable",
+                      "reason": "repetition_based"
+                    },
+                    "duration_minutes": {
+                      "state": "not_applicable",
+                      "reason": "repetition_based"
+                    },
+                    "rest_seconds": {
+                      "state": "not_stated_ok",
+                      "reason": "schema_optional"
+                    },
+                    "days_per_week": {
+                      "state": "stated"
+                    },
+                    "intensity": {
+                      "state": "not_stated_ok",
+                      "reason": "schema_optional"
+                    },
+                    "progression": {
+                      "state": "not_stated_ok",
+                      "reason": "schema_optional"
+                    },
+                    "regression": {
+                      "state": "not_stated_ok",
+                      "reason": "schema_optional"
+                    }
+                  }
+                }
+              ]
+            }
+          ],
+          "medication_schedule": [],
+          "drug_interactions": [],
+          "safety_alerts": [],
+          "claim_provenance": [
+            {
+              "claim_path": "phases.0.goal",
+              "claim_text": "Stand two minutes unsupported",
+              "grounding_source": "patient_context_and_evidence",
+              "evidence_pmids": [
+                "26884604"
+              ],
+              "applicability": "applicable",
+              "conflict_status": "clear",
+              "freshness_status": "current"
+            },
+            {
+              "claim_path": "phases.0.duration",
+              "claim_text": "Weeks 1-3",
+              "grounding_source": "external_evidence",
+              "evidence_pmids": [
+                "31227432"
+              ],
+              "applicability": "uncertain",
+              "conflict_status": "unchecked",
+              "freshness_status": "unknown"
+            }
+          ],
+          "findings": [
+            {
+              "finding_id": "4617e3da3259",
+              "code": "UNDISCLOSED_EMPTY_SECTIONS",
+              "claim_path": "medication_schedule",
+              "message_key": "finding.UNDISCLOSED_EMPTY_SECTIONS",
+              "detail": "This section is empty and no reason for its omission was recorded. Review whether it needs to be completed before approval.",
+              "detail_language": "en",
+              "alert_severity": "attention"
+            }
+          ],
+          "__meta": {
+            "exercise_provenance": [
+              {
+                "phase_number": 1,
+                "index": 0,
+                "name": "Sit-to-stand from a raised chair",
+                "exercise_id": "STS-001"
+              },
+              {
+                "phase_number": 1,
+                "index": 1,
+                "name": "Sit-to-stand from a raised chair",
+                "exercise_id": "STS-001"
+              },
+              {
+                "phase_number": 1,
+                "index": 2,
+                "name": "Seated ankle dorsiflexion with a resistance band",
+                "exercise_id": null
+              }
+            ],
+            "exercise_provenance_binding": "authoritative_positions_v1",
+            "safety": {
+              "pipeline": "three-layer",
+              "media_bindings": [
+                {
+                  "claim_path": "phases.0.exercises.1",
+                  "media_state": "DOCTOR_MAY_ADD",
+                  "reason": "a demonstration would help and the catalog has none"
+                },
+                {
+                  "claim_path": "phases.0.exercises.2",
+                  "media_state": "DOCTOR_MAY_ADD",
+                  "reason": "a demonstration would help and the catalog has none"
+                },
+                {
+                  "claim_path": "phases.0.exercises.0",
+                  "media_state": "DOCTOR_MAY_ADD",
+                  "reason_code": "REGISTRY_MEDIA_CONTENT_REVIEW_REQUIRED",
+                  "reason": "Preview and confirm this demonstration for the exercise, or accept without a video."
+                }
+              ]
+            },
+            "presentation": {
+              "contract_version": "clinical_master/1",
+              "scope": "plan_body",
+              "master_revision": "54cf03f570abb764995b7f2c0f75f1ea0d4cbd5493eae024deb0a9b165e5f17b",
+              "requested_language": "en",
+              "displayed_language": "en",
+              "requested_view_language": "en",
+              "view_state": "READY",
+              "requested_state": "READY",
+              "authority": "generated",
+              "available_languages": [
+                "en",
+                "ru",
+                "uz",
+                "uz-cyrl"
+              ],
+              "fallback": null,
+              "not_ready": null,
+              "locale_states": {
+                "en": "READY",
+                "ru": "READY",
+                "uz": "READY",
+                "uz-cyrl": "READY"
+              },
+              "plan_available": true,
+              "presentation_revision": "dba7f6d4abceb26959346a5dd483789e547f72e8f2691dde7c11450625567a6f",
+              "editable": true,
+              "refresh": {
+                "eligible": false,
+                "reason": "PRESENTATIONS_CURRENT"
+              }
+            }
+          },
+          "actions": {
+            "approve_button": "Approve",
+            "edit_button": "Edit",
+            "reject_button": "Reject"
+          },
+          "diet_plan": {
+            "tailored_for": [],
+            "recommended_foods": [],
+            "foods_to_avoid": [],
+            "supplements": [],
+            "additional_recommendations": []
+          },
+          "output_language": "en"
+        },
+        "error_code": null,
+        "failure_class": null,
+        "outcome_kind": null,
+        "retryable": null,
+        "server_time": "2026-10-14T13:13:53.085028+00:00",
+        "error_detail": null,
+        "error_message": null,
+        "self_report": null,
+        "self_check": {
+          "contract_version": "job-self-check/2",
+          "consistent": true,
+          "violations": []
+        },
+        "created_at": "2026-10-14T13:13:52.888362+00:00",
+        "configuration_hold": null,
+        "wait": null,
+        "outcome": "draft_incomplete",
+        "generation_deadline_at": "2026-10-14T13:19:52.888362+00:00",
+        "started_at": null,
+        "completed_at": "2026-10-14T13:13:52.888060+00:00"
+      },
+      "preview_request": {
+        "source_url": "https://videos.example.org/synthetic-demonstration.webm",
+        "exercise_path": "phases.0.exercises.1",
+        "expected_patient_id": 42,
+        "expected_edit_count": 0
+      },
+      "preview": {
+        "status": 201,
+        "body": {
+          "media_status": "doctor_url_previewable",
+          "submission_id": "f5549507-b8f0-45b5-a5ee-1a22ce794480",
+          "authority": "recorded_source_permission",
+          "source_host": "videos.example.org",
+          "licence_basis": null,
+          "attribution": null,
+          "asset_id": "38ffbdb9-74a2-42c3-8f61-77831350d0c0",
+          "preview_token": "qZ5cypTR2n_AIYz_ZrsqNTk3_0W-DdgLqc7fXsOlq1A",
+          "preview_path": "/plans/jobs/f7bbef71e97d498d93542ae42e9de2e4/media/38ffbdb9-74a2-42c3-8f61-77831350d0c0/content",
+          "exercise_path": "phases.0.exercises.1",
+          "patient_id": 42,
+          "edit_count": 0,
+          "content_type": "video/webm",
+          "content_size": 1626,
+          "expires_at": "2026-10-14T14:13:53.360476+00:00",
+          "segment": null,
+          "registry_candidate": null
+        }
+      },
+      "playback": {
+        "status": 200,
+        "body": {
+          "playback_path": "/plans/media/playback/gAAAAABqz4AR29JFYD7G7sN45ebGP6JBNH_CVOHhlF8ia8DpCupWzU6MnZvn4mx6jNJQQazDL-iWjKI-ebAIPnAYmZwsEzjXgZ60JPSExBPo0rNiKiSd_aVEj6gMRm8hjzyiZ1Xu2yvB3ihooz1GCRwtbzDj7pSU2XnPeqqcwIKdAdVQlElzyk51qR_kMEQEY3mP3dIUN3N2KaTMy7vITL4DEsEja2byS9k2cbVYdEKryQlkvx6pPR90BUypsG4a4C3pB6uTabiIBbS4fqaNZon3z7eYGUdvTkeJYFCXubj6bSMIvj4prwilRuuZ8puS8MqH8X6XCy3avonM4PQttJvf4JvEhTqUxZufCDS-1KJxCZdHu7VfJT29EcCTEROTO3CgodXvkf4NLNGmagK7P2fnSXIs4_oQxA==",
+          "expires_at": "2026-10-14T13:23:53.443359+00:00",
+          "segment": null
+        }
+      },
+      "inspect_request": {
+        "preview_token": "qZ5cypTR2n_AIYz_ZrsqNTk3_0W-DdgLqc7fXsOlq1A",
+        "exercise_path": "phases.0.exercises.1",
+        "expected_patient_id": 42,
+        "expected_edit_count": 0
+      },
+      "inspect": {
+        "status": 200,
+        "body": {
+          "job_id": "f7bbef71e97d498d93542ae42e9de2e4",
+          "asset_id": "38ffbdb9-74a2-42c3-8f61-77831350d0c0",
+          "exercise_path": "phases.0.exercises.1",
+          "edit_count": 0,
+          "previewed_at": "2026-10-14T13:13:53.497947+00:00"
+        }
+      },
+      "confirm_request": {
+        "preview_token": "qZ5cypTR2n_AIYz_ZrsqNTk3_0W-DdgLqc7fXsOlq1A",
+        "exercise_path": "phases.0.exercises.1",
+        "expected_patient_id": 42,
+        "expected_edit_count": 0
+      },
+      "confirm": {
+        "status": 200,
+        "body": {
+          "job_id": "f7bbef71e97d498d93542ae42e9de2e4",
+          "patient_id": 42,
+          "edit_count": 1,
+          "asset_id": "38ffbdb9-74a2-42c3-8f61-77831350d0c0",
+          "exercise_path": "phases.0.exercises.1",
+          "video_url": "https://uzcure.com/api/plans/jobs/f7bbef71e97d498d93542ae42e9de2e4/media/38ffbdb9-74a2-42c3-8f61-77831350d0c0/content",
+          "status": "confirmed",
+          "media_status": "doctor_url_confirmed_awaiting_approval",
+          "media_approval_required": false,
+          "replayed": false
+        }
+      },
+      "confirmed_job": {
+        "generation_completion": {
+          "contract_version": "generation-completion/1.0.0",
+          "state": "complete",
+          "draft_available": true,
+          "plan_available": true,
+          "master_revision": "b3508fc29e415145faeeeec82378639ba4c8ba26da7b5c5b7f3fc3bcc0cb280f",
+          "required_languages": [
+            "en",
+            "ru",
+            "uz",
+            "uz-cyrl"
+          ],
+          "ready_languages": [
+            "en",
+            "ru",
+            "uz",
+            "uz-cyrl"
+          ],
+          "locale_states": {
+            "en": "READY",
+            "ru": "READY",
+            "uz": "READY",
+            "uz-cyrl": "READY"
+          },
+          "reasons": [],
+          "initial_generation_complete": true
+        },
+        "timing": {
+          "machine_generation_complete": true,
+          "four_language_completion_seconds": null,
+          "four_language_slo_met": null,
+          "contract_version": "generation-timing/1.0.0",
+          "clock_origin": "durable_server_admission",
+          "observed_at": "2026-10-14T13:13:52.888060+00:00",
+          "admitted_at": "2026-10-14T13:13:52.888362+00:00",
+          "first_dispatch_at": null,
+          "current_attempt_started_at": null,
+          "current_attempt_run_seconds": null,
+          "current_attempt_elapsed_seconds": null,
+          "queue_seconds": null,
+          "wait_seconds": null,
+          "generation_seconds": null,
+          "run_seconds": null,
+          "end_to_end_seconds": null,
+          "episode_started_at": null,
+          "episode_first_dispatch_at": null,
+          "episode_queue_seconds": null,
+          "episode_wait_seconds": null,
+          "episode_run_seconds": null,
+          "episode_elapsed_seconds": null,
+          "slo_objective_seconds": 240.0,
+          "slo_exceeded": null,
+          "episode_slo_exceeded": null,
+          "objective_met": null,
+          "outcome": "draft_incomplete",
+          "intervals_known": false,
+          "timing_issues": [
+            "missing_dispatch_transition",
+            "missing_event_history",
+            "observation_precedes_admission"
+          ]
+        },
+        "review": {
+          "contract_version": "plan-review/1.2.0",
+          "revision": 1,
+          "readiness": {
+            "approvable": false,
+            "ready_for_decision": false,
+            "revision": 1,
+            "blockers": [
+              {
+                "reason": "REQUIRED_SECTION_BLANK",
+                "details": {
+                  "paths": [
+                    "safety_alerts"
+                  ]
+                },
+                "resolution": "edit"
+              }
+            ]
+          },
+          "decision_queue": [
+            {
+              "id": "required_content:REQUIRED_SECTION_BLANK",
+              "kind": "required_content",
+              "gate": "editable_field",
+              "code": "REQUIRED_SECTION_BLANK",
+              "severity": "none",
+              "outcome": null,
+              "blocks_approval": true,
+              "blocking_reason": "REQUIRED_SECTION_BLANK",
+              "targets": [
+                "safety_alerts"
+              ],
+              "finding_ids": [],
+              "allowed_actions": [
+                "edit"
+              ],
+              "current_decision": null,
+              "revision": 1,
+              "details": {
+                "paths": [
+                  "safety_alerts"
+                ]
+              }
+            }
+          ],
+          "notes": [
+            {
+              "id": "finding_group:UNDISCLOSED_EMPTY_SECTIONS",
+              "kind": "finding_group",
+              "gate": "editable_field",
+              "code": "UNDISCLOSED_EMPTY_SECTIONS",
+              "severity": "attention",
+              "outcome": null,
+              "blocks_approval": false,
+              "blocking_reason": null,
+              "targets": [
+                "medication_schedule"
+              ],
+              "finding_ids": [
+                "4617e3da3259"
+              ],
+              "allowed_actions": [
+                "edit"
+              ],
+              "current_decision": null,
+              "revision": 1,
+              "details": {
+                "concern": "code:UNDISCLOSED_EMPTY_SECTIONS",
+                "codes": [
+                  "UNDISCLOSED_EMPTY_SECTIONS"
+                ],
+                "finding_paths": [
+                  "findings.0"
+                ],
+                "invalidated": [],
+                "related_items": []
+              }
+            }
+          ],
+          "counts": {
+            "total": 1,
+            "blocking": 1,
+            "decided": 0,
+            "by_severity": {
+              "critical": 0,
+              "attention": 0,
+              "none": 1
+            },
+            "by_kind": {
+              "acute_review": 0,
+              "critical_interaction": 0,
+              "safety_alert": 0,
+              "required_content": 1,
+              "finding_group": 0,
+              "timeline": 0,
+              "exercise_draft": 0,
+              "disclosure": 0,
+              "source_preparation": 0,
+              "start_date": 0
+            },
+            "by_gate": {
+              "safety_decision": 0,
+              "editable_field": 1,
+              "record": 0
+            },
+            "notes": 1,
+            "notes_by_gate": {
+              "editable_field": 1,
+              "record": 0
+            }
+          },
+          "exercises": [
+            {
+              "path": "phases.0.exercises.0",
+              "registry_id": null,
+              "media": {
+                "status": "none",
+                "quarantine_reason": null,
+                "state": "unavailable",
+                "delivery_reason": null,
+                "label": "unavailable",
+                "candidate_url": null,
+                "accepted_without_video": false
+              },
+              "dose": {
+                "sets": {
+                  "value": 3,
+                  "state": "stated",
+                  "unit": "count",
+                  "reason": null
+                },
+                "reps": {
+                  "value": 8,
+                  "state": "stated",
+                  "unit": "count",
+                  "reason": null
+                },
+                "hold_seconds": {
+                  "value": null,
+                  "state": "not_applicable",
+                  "unit": "second",
+                  "reason": "repetition_based"
+                },
+                "duration_minutes": {
+                  "value": null,
+                  "state": "not_applicable",
+                  "unit": "minute",
+                  "reason": "repetition_based"
+                },
+                "rest_seconds": {
+                  "value": null,
+                  "state": "not_stated_ok",
+                  "unit": "second",
+                  "reason": "schema_optional"
+                },
+                "days_per_week": {
+                  "value": 6,
+                  "state": "stated",
+                  "unit": "days_per_week",
+                  "reason": null
+                },
+                "intensity": {
+                  "value": null,
+                  "state": "not_stated_ok",
+                  "unit": "text",
+                  "reason": "schema_optional"
+                },
+                "progression": {
+                  "value": null,
+                  "state": "not_stated_ok",
+                  "unit": "text",
+                  "reason": "schema_optional"
+                },
+                "regression": {
+                  "value": null,
+                  "state": "not_stated_ok",
+                  "unit": "text",
+                  "reason": "schema_optional"
+                }
+              }
+            },
+            {
+              "path": "phases.0.exercises.1",
+              "registry_id": null,
+              "media": {
+                "status": "doctor_url_confirmed_awaiting_approval",
+                "quarantine_reason": null,
+                "state": "bound",
+                "delivery_reason": null,
+                "label": "available",
+                "candidate_url": null,
+                "accepted_without_video": false
+              },
+              "dose": {
+                "sets": {
+                  "value": 2,
+                  "state": "stated",
+                  "unit": "count",
+                  "reason": null
+                },
+                "reps": {
+                  "value": 5,
+                  "state": "stated",
+                  "unit": "count",
+                  "reason": null
+                },
+                "hold_seconds": {
+                  "value": null,
+                  "state": "not_applicable",
+                  "unit": "second",
+                  "reason": "repetition_based"
+                },
+                "duration_minutes": {
+                  "value": null,
+                  "state": "not_applicable",
+                  "unit": "minute",
+                  "reason": "repetition_based"
+                },
+                "rest_seconds": {
+                  "value": null,
+                  "state": "not_stated_ok",
+                  "unit": "second",
+                  "reason": "schema_optional"
+                },
+                "days_per_week": {
+                  "value": 7,
+                  "state": "stated",
+                  "unit": "days_per_week",
+                  "reason": null
+                },
+                "intensity": {
+                  "value": null,
+                  "state": "not_stated_ok",
+                  "unit": "text",
+                  "reason": "schema_optional"
+                },
+                "progression": {
+                  "value": null,
+                  "state": "not_stated_ok",
+                  "unit": "text",
+                  "reason": "schema_optional"
+                },
+                "regression": {
+                  "value": null,
+                  "state": "not_stated_ok",
+                  "unit": "text",
+                  "reason": "schema_optional"
+                }
+              }
+            },
+            {
+              "path": "phases.0.exercises.2",
+              "registry_id": null,
+              "media": {
+                "status": "none",
+                "quarantine_reason": null,
+                "state": "unavailable",
+                "delivery_reason": null,
+                "label": "unavailable",
+                "candidate_url": null,
+                "accepted_without_video": false
+              },
+              "dose": {
+                "sets": {
+                  "value": 3,
+                  "state": "stated",
+                  "unit": "count",
+                  "reason": null
+                },
+                "reps": {
+                  "value": 12,
+                  "state": "stated",
+                  "unit": "count",
+                  "reason": null
+                },
+                "hold_seconds": {
+                  "value": null,
+                  "state": "not_applicable",
+                  "unit": "second",
+                  "reason": "repetition_based"
+                },
+                "duration_minutes": {
+                  "value": null,
+                  "state": "not_applicable",
+                  "unit": "minute",
+                  "reason": "repetition_based"
+                },
+                "rest_seconds": {
+                  "value": null,
+                  "state": "not_stated_ok",
+                  "unit": "second",
+                  "reason": "schema_optional"
+                },
+                "days_per_week": {
+                  "value": 7,
+                  "state": "stated",
+                  "unit": "days_per_week",
+                  "reason": null
+                },
+                "intensity": {
+                  "value": null,
+                  "state": "not_stated_ok",
+                  "unit": "text",
+                  "reason": "schema_optional"
+                },
+                "progression": {
+                  "value": null,
+                  "state": "not_stated_ok",
+                  "unit": "text",
+                  "reason": "schema_optional"
+                },
+                "regression": {
+                  "value": null,
+                  "state": "not_stated_ok",
+                  "unit": "text",
+                  "reason": "schema_optional"
+                }
+              }
+            }
+          ],
+          "plan_fields": [
+            {
+              "path": "plan_metadata.start_date",
+              "unit": "iso_date",
+              "state": "stated"
+            },
+            {
+              "path": "plan_metadata.post_discharge_cap_weeks",
+              "unit": "week",
+              "state": "not_applicable"
+            },
+            {
+              "path": "plan_metadata.reward_day",
+              "unit": "weekday",
+              "state": "not_applicable"
+            }
+          ]
+        },
+        "job_id": "f7bbef71e97d498d93542ae42e9de2e4",
+        "status": "succeeded",
+        "progress_step": "done",
+        "episode_status": null,
+        "condition": {
+          "version": 1,
+          "scope": "retained_call_ledger",
+          "history_coverage": "retained_only",
+          "observed_at": "2026-10-14T13:13:53.953214+00:00",
+          "snapshot_state": "observed",
+          "reserved_calls": 0,
+          "physical_call_limit": 3,
+          "remaining_calls": 3,
+          "physical_budget": "within",
+          "stage_ownership": "recognized",
+          "logical_stage_count": 0,
+          "recorded_pending_calls": 0,
+          "dispatch_recovery": {
+            "scope": "retained_checkpoint_and_call_ledger",
+            "checkpoint_state": "not_recorded",
+            "checkpoint_pending_calls": null,
+            "state": "none_observed",
+            "owner_action": "none",
+            "in_flight_until": null,
+            "replay_authorized": false
+          },
+          "reasons": []
+        },
+        "escalation_level": null,
+        "escalation_reasons": [],
+        "verdict": "proceed",
+        "is_actionable": true,
+        "liveness": "terminal",
+        "worker_id": null,
+        "heartbeat_age_seconds": null,
+        "attempt_count": 1,
+        "stage_usage": null,
+        "stage_timeline": [],
+        "clinical_stages": [],
+        "cost_is_partial": null,
+        "unknown_usage_calls": null,
+        "phases": [
+          {
+            "id": "understanding",
+            "state": "done",
+            "started_at": null,
+            "completed_at": null
+          },
+          {
+            "id": "constructing",
+            "state": "done",
+            "started_at": null,
+            "completed_at": null
+          },
+          {
+            "id": "verifying",
+            "state": "done",
+            "started_at": null,
+            "completed_at": null
+          }
+        ],
+        "patient_id": 42,
+        "plan_id": null,
+        "output_language": "en",
+        "edit_count": 1,
+        "has_original_result": true,
+        "result": {
+          "plan_metadata": {
+            "start_date": "2026-09-08",
+            "patient_name": "Dilshod Karimov",
+            "patient_id": "42",
+            "diagnosis_short": "Post-stroke left hemiparesis, subacute phase",
+            "total_duration_weeks": 6,
+            "post_discharge_note": "",
+            "post_discharge_cap_weeks": 0
+          },
+          "verdict": "proceed",
+          "is_actionable": true,
+          "abstention_reason": "",
+          "phases": [
+            {
+              "phase_number": 1,
+              "phase_name": "Standing balance and safe transfers",
+              "duration": "Weeks 1-3",
+              "goal": "Stand two minutes unsupported",
+              "exercises": [
+                {
+                  "name": "Sit-to-stand from a raised chair",
+                  "sets": 3,
+                  "reps": 8,
+                  "frequency": "Twice daily",
+                  "days_per_week": 6,
+                  "origin": "registry",
+                  "evidence_source": "AHA/ASA stroke rehabilitation guideline 2016",
+                  "evidence_level": "A",
+                  "has_video": false,
+                  "video_url": "",
+                  "media_state": "unavailable",
+                  "dose_applicability": {
+                    "sets": {
+                      "state": "stated"
+                    },
+                    "reps": {
+                      "state": "stated"
+                    },
+                    "hold_seconds": {
+                      "state": "not_applicable",
+                      "reason": "repetition_based"
+                    },
+                    "duration_minutes": {
+                      "state": "not_applicable",
+                      "reason": "repetition_based"
+                    },
+                    "rest_seconds": {
+                      "state": "not_stated_ok",
+                      "reason": "schema_optional"
+                    },
+                    "days_per_week": {
+                      "state": "stated"
+                    },
+                    "intensity": {
+                      "state": "not_stated_ok",
+                      "reason": "schema_optional"
+                    },
+                    "progression": {
+                      "state": "not_stated_ok",
+                      "reason": "schema_optional"
+                    },
+                    "regression": {
+                      "state": "not_stated_ok",
+                      "reason": "schema_optional"
+                    }
+                  }
+                },
+                {
+                  "name": "Sit-to-stand from a raised chair",
+                  "sets": 2,
+                  "reps": 5,
+                  "frequency": "Evening",
+                  "days_per_week": 7,
+                  "origin": "registry",
+                  "has_video": true,
+                  "video_url": "https://uzcure.com/api/plans/jobs/f7bbef71e97d498d93542ae42e9de2e4/media/38ffbdb9-74a2-42c3-8f61-77831350d0c0/content",
+                  "media_state": "available",
+                  "video_source": "doctor_confirmed",
+                  "media_asset_id": "38ffbdb9-74a2-42c3-8f61-77831350d0c0",
+                  "dose_applicability": {
+                    "sets": {
+                      "state": "stated"
+                    },
+                    "reps": {
+                      "state": "stated"
+                    },
+                    "hold_seconds": {
+                      "state": "not_applicable",
+                      "reason": "repetition_based"
+                    },
+                    "duration_minutes": {
+                      "state": "not_applicable",
+                      "reason": "repetition_based"
+                    },
+                    "rest_seconds": {
+                      "state": "not_stated_ok",
+                      "reason": "schema_optional"
+                    },
+                    "days_per_week": {
+                      "state": "stated"
+                    },
+                    "intensity": {
+                      "state": "not_stated_ok",
+                      "reason": "schema_optional"
+                    },
+                    "progression": {
+                      "state": "not_stated_ok",
+                      "reason": "schema_optional"
+                    },
+                    "regression": {
+                      "state": "not_stated_ok",
+                      "reason": "schema_optional"
+                    }
+                  }
+                },
+                {
+                  "name": "Seated ankle dorsiflexion with a resistance band",
+                  "sets": 3,
+                  "reps": 12,
+                  "frequency": "Daily",
+                  "days_per_week": 7,
+                  "origin": "ai_suggested",
+                  "has_video": false,
+                  "video_url": "",
+                  "media_state": "unavailable",
+                  "dose_applicability": {
+                    "sets": {
+                      "state": "stated"
+                    },
+                    "reps": {
+                      "state": "stated"
+                    },
+                    "hold_seconds": {
+                      "state": "not_applicable",
+                      "reason": "repetition_based"
+                    },
+                    "duration_minutes": {
+                      "state": "not_applicable",
+                      "reason": "repetition_based"
+                    },
+                    "rest_seconds": {
+                      "state": "not_stated_ok",
+                      "reason": "schema_optional"
+                    },
+                    "days_per_week": {
+                      "state": "stated"
+                    },
+                    "intensity": {
+                      "state": "not_stated_ok",
+                      "reason": "schema_optional"
+                    },
+                    "progression": {
+                      "state": "not_stated_ok",
+                      "reason": "schema_optional"
+                    },
+                    "regression": {
+                      "state": "not_stated_ok",
+                      "reason": "schema_optional"
+                    }
+                  }
+                }
+              ]
+            }
+          ],
+          "medication_schedule": [],
+          "drug_interactions": [],
+          "safety_alerts": [],
+          "claim_provenance": [
+            {
+              "claim_path": "phases.0.goal",
+              "claim_text": "Stand two minutes unsupported",
+              "grounding_source": "patient_context_and_evidence",
+              "evidence_pmids": [
+                "26884604"
+              ],
+              "applicability": "applicable",
+              "conflict_status": "clear",
+              "freshness_status": "current"
+            },
+            {
+              "claim_path": "phases.0.duration",
+              "claim_text": "Weeks 1-3",
+              "grounding_source": "external_evidence",
+              "evidence_pmids": [
+                "31227432"
+              ],
+              "applicability": "uncertain",
+              "conflict_status": "unchecked",
+              "freshness_status": "unknown"
+            }
+          ],
+          "findings": [
+            {
+              "finding_id": "4617e3da3259",
+              "code": "UNDISCLOSED_EMPTY_SECTIONS",
+              "claim_path": "medication_schedule",
+              "message_key": "finding.UNDISCLOSED_EMPTY_SECTIONS",
+              "detail": "This section is empty and no reason for its omission was recorded. Review whether it needs to be completed before approval.",
+              "detail_language": "en",
+              "alert_severity": "attention"
+            }
+          ],
+          "__meta": {
+            "exercise_provenance": [
+              {
+                "phase_number": 1,
+                "index": 0,
+                "name": "Sit-to-stand from a raised chair",
+                "exercise_id": "STS-001"
+              },
+              {
+                "phase_number": 1,
+                "index": 1,
+                "name": "Sit-to-stand from a raised chair",
+                "exercise_id": "STS-001"
+              },
+              {
+                "phase_number": 1,
+                "index": 2,
+                "name": "Seated ankle dorsiflexion with a resistance band",
+                "exercise_id": null
+              }
+            ],
+            "exercise_provenance_binding": "authoritative_positions_v1",
+            "safety": {
+              "pipeline": "three-layer",
+              "media_bindings": [
+                {
+                  "claim_path": "phases.0.exercises.1",
+                  "media_state": "DOCTOR_MAY_ADD",
+                  "reason": "a demonstration would help and the catalog has none"
+                },
+                {
+                  "claim_path": "phases.0.exercises.2",
+                  "media_state": "DOCTOR_MAY_ADD",
+                  "reason": "a demonstration would help and the catalog has none"
+                },
+                {
+                  "claim_path": "phases.0.exercises.0",
+                  "media_state": "DOCTOR_MAY_ADD",
+                  "reason_code": "REGISTRY_MEDIA_CONTENT_REVIEW_REQUIRED",
+                  "reason": "Preview and confirm this demonstration for the exercise, or accept without a video."
+                }
+              ]
+            },
+            "confirmed_media": {
+              "phases.0.exercises.1": {
+                "asset_id": "38ffbdb9-74a2-42c3-8f61-77831350d0c0",
+                "url": "https://uzcure.com/api/plans/jobs/f7bbef71e97d498d93542ae42e9de2e4/media/38ffbdb9-74a2-42c3-8f61-77831350d0c0/content",
+                "exercise_id": "STS-001",
+                "exercise_fingerprint": "1d4c05a78a42d5642b16902a28b13d97e5f8bef5cffb71cc9de076c5a6f9946c",
+                "content_sha256": "9e3bd7d445be5335047a604be030f03d4f8b0b7422a798d370190747ffcab726",
+                "content_type": "video/webm",
+                "source_url_sha": "2390aa3ecd588011f70dc8642cbb64a54ed21f770637ac47ac13723f8ae08fec",
+                "doctor_id": 7,
+                "previewed_at": "2026-10-14T13:13:53.497947+00:00",
+                "confirmed_revision": 1,
+                "confirmed_at": "2026-10-14T13:13:53.537654+00:00",
+                "association": "doctor_confirmed_preview",
+                "exercise_identity_contract": "canonical_media_occurrence/1"
+              }
+            },
+            "master_authority": "doctor_edit",
+            "edit_history": [
+              {
+                "revision": 1,
+                "doctor_id": 7,
+                "doctor_name": "",
+                "at": "2026-10-14T13:13:53.698601+00:00",
+                "changes": [
+                  {
+                    "op": "change",
+                    "path": "phases.0.exercises.1.has_video",
+                    "before": false,
+                    "after": true
+                  },
+                  {
+                    "op": "change",
+                    "path": "phases.0.exercises.1.video_url",
+                    "before": "",
+                    "after": "https://uzcure.com/api/plans/jobs/f7bbef71e97d498d93542ae42e9de2e4/media/38ffbdb9-74a2-42c3-8f61-77831350d0c0/content"
+                  },
+                  {
+                    "op": "change",
+                    "path": "phases.0.exercises.1.media_state",
+                    "before": "unavailable",
+                    "after": "available"
+                  },
+                  {
+                    "op": "add",
+                    "path": "phases.0.exercises.1.duration_minutes",
+                    "after": null
+                  },
+                  {
+                    "op": "add",
+                    "path": "phases.0.exercises.1.notes",
+                    "after": ""
+                  },
+                  {
+                    "op": "add",
+                    "path": "phases.0.exercises.1.instructions",
+                    "after": ""
+                  },
+                  {
+                    "op": "add",
+                    "path": "phases.0.exercises.1.instructions_basis",
+                    "after": null
+                  },
+                  {
+                    "op": "add",
+                    "path": "phases.0.exercises.1.intensity",
+                    "after": ""
+                  },
+                  {
+                    "op": "add",
+                    "path": "phases.0.exercises.1.laterality",
+                    "after": ""
+                  },
+                  {
+                    "op": "add",
+                    "path": "phases.0.exercises.1.assistance_level",
+                    "after": ""
+                  },
+                  {
+                    "op": "add",
+                    "path": "phases.0.exercises.1.weight_bearing",
+                    "after": ""
+                  },
+                  {
+                    "op": "add",
+                    "path": "phases.0.exercises.1.hold_seconds",
+                    "after": null
+                  },
+                  {
+                    "op": "add",
+                    "path": "phases.0.exercises.1.stop_if_pain_exceeds",
+                    "after": null
+                  },
+                  {
+                    "op": "add",
+                    "path": "phases.0.exercises.1.rest_seconds",
+                    "after": null
+                  },
+                  {
+                    "op": "add",
+                    "path": "phases.0.exercises.1.monitoring",
+                    "after": ""
+                  },
+                  {
+                    "op": "add",
+                    "path": "phases.0.exercises.1.progression",
+                    "after": ""
+                  },
+                  {
+                    "op": "add",
+                    "path": "phases.0.exercises.1.change_from_previous_phase",
+                    "after": ""
+                  },
+                  {
+                    "op": "add",
+                    "path": "phases.0.exercises.1.regression",
+                    "after": ""
+                  },
+                  {
+                    "op": "add",
+                    "path": "phases.0.exercises.1.contraindications",
+                    "after": ""
+                  },
+                  {
+                    "op": "add",
+                    "path": "phases.0.exercises.1.precautions",
+                    "after": ""
+                  },
+                  {
+                    "op": "add",
+                    "path": "phases.0.exercises.1.evidence_source",
+                    "after": ""
+                  },
+                  {
+                    "op": "add",
+                    "path": "phases.0.exercises.1.evidence_level",
+                    "after": ""
+                  },
+                  {
+                    "op": "add",
+                    "path": "phases.0.exercises.1.registry_provenance",
+                    "after": null
+                  },
+                  {
+                    "op": "add",
+                    "path": "phases.0.exercises.1.evidence_pmids",
+                    "after": []
+                  }
+                ]
+              }
+            ],
+            "generation_completion": {
+              "contract_version": "generation-completion/1.0.0",
+              "draft_available": true,
+              "plan_available": true,
+              "required_languages": [
+                "en",
+                "ru",
+                "uz",
+                "uz-cyrl"
+              ],
+              "state": "complete",
+              "master_revision": "b3508fc29e415145faeeeec82378639ba4c8ba26da7b5c5b7f3fc3bcc0cb280f",
+              "ready_languages": [
+                "en",
+                "ru",
+                "uz",
+                "uz-cyrl"
+              ],
+              "locale_states": {
+                "en": "READY",
+                "ru": "READY",
+                "uz": "READY",
+                "uz-cyrl": "READY"
+              },
+              "reasons": [],
+              "initial_generation_complete": true
+            },
+            "presentation": {
+              "contract_version": "clinical_master/1",
+              "scope": "plan_body",
+              "master_revision": "b3508fc29e415145faeeeec82378639ba4c8ba26da7b5c5b7f3fc3bcc0cb280f",
+              "requested_language": "en",
+              "displayed_language": "en",
+              "requested_view_language": "en",
+              "view_state": "READY",
+              "requested_state": "READY",
+              "authority": "doctor_edit",
+              "available_languages": [
+                "en",
+                "ru",
+                "uz",
+                "uz-cyrl"
+              ],
+              "fallback": null,
+              "not_ready": null,
+              "locale_states": {
+                "en": "READY",
+                "ru": "READY",
+                "uz": "READY",
+                "uz-cyrl": "READY"
+              },
+              "plan_available": true,
+              "presentation_revision": "9f2fbd4b565dac9b1c2a3aabbafd388b5853869960b837e8063fe4e5df8a6240",
+              "editable": true,
+              "refresh": {
+                "eligible": false,
+                "reason": "PRESENTATIONS_CURRENT"
+              }
+            }
+          },
+          "actions": {
+            "approve_button": "Approve",
+            "edit_button": "Edit",
+            "reject_button": "Reject"
+          },
+          "diet_plan": {
+            "tailored_for": [],
+            "recommended_foods": [],
+            "foods_to_avoid": [],
+            "supplements": [],
+            "additional_recommendations": []
+          },
+          "output_language": "en"
+        },
+        "error_code": null,
+        "failure_class": null,
+        "outcome_kind": null,
+        "retryable": null,
+        "server_time": "2026-10-14T13:13:53.953228+00:00",
+        "error_detail": null,
+        "error_message": null,
+        "self_report": null,
+        "self_check": {
+          "contract_version": "job-self-check/2",
+          "consistent": true,
+          "violations": []
+        },
+        "created_at": "2026-10-14T13:13:52.888362+00:00",
+        "configuration_hold": null,
+        "wait": null,
+        "outcome": "draft_incomplete",
+        "generation_deadline_at": "2026-10-14T13:19:52.888362+00:00",
+        "started_at": null,
+        "completed_at": "2026-10-14T13:13:52.888060+00:00"
+      },
+      "confirm_before_inspect_status": 409
+    }
+  },
+  "provenance": {
+    "backend_commit": "acf7f21982674812a8dd8a60ccf6678ddb635915",
+    "provider_calls": 0,
+    "input_sha256": "eb002c073370aa7e1cd6801d2b50651c047263d443fb2d9238b6a457284f9521",
+    "video_sha256": "9e3bd7d445be5335047a604be030f03d4f8b0b7422a798d370190747ffcab726",
+    "producer_sha256": "e4a036dfca735a6c96af84a0894520fb3fd66fd20083bc48b8c3e1c7e944e9d5",
+    "captured_at": "2026-10-14T13:13:53.956527+00:00"
+  }
+}

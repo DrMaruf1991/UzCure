@@ -1,0 +1,2949 @@
+{
+ "seeds": [
+  "app/features/plan_generation/__init__.py",
+  "app/features/plan_generation/api/__init__.py",
+  "app/features/plan_generation/api/exception_handlers.py",
+  "app/features/plan_generation/api/media_routes.py",
+  "app/features/plan_generation/api/routes.py",
+  "app/features/plan_generation/api/schemas.py",
+  "app/features/plan_generation/application/__init__.py",
+  "app/features/plan_generation/application/activate_use_case.py",
+  "app/features/plan_generation/application/approval_use_case.py",
+  "app/features/plan_generation/application/assessment_source_contract.py",
+  "app/features/plan_generation/application/call_ledger.py",
+  "app/features/plan_generation/application/candidate_budget.py",
+  "app/features/plan_generation/application/candidate_delivery.py",
+  "app/features/plan_generation/application/candidate_pipeline.py",
+  "app/features/plan_generation/application/candidate_recovery.py",
+  "app/features/plan_generation/application/candidate_runner.py",
+  "app/features/plan_generation/application/canonical_plan_edit.py",
+  "app/features/plan_generation/application/claim_provenance_projection.py",
+  "app/features/plan_generation/application/clinical_hold.py",
+  "app/features/plan_generation/application/clinical_hold_presentation.py",
+  "app/features/plan_generation/application/context_estimator.py",
+  "app/features/plan_generation/application/disclosure_localization.py",
+  "app/features/plan_generation/application/dispatch_budget.py",
+  "app/features/plan_generation/application/dispatch_recovery_condition.py",
+  "app/features/plan_generation/application/durable_usage.py",
+  "app/features/plan_generation/application/evidence_need_routing.py",
+  "app/features/plan_generation/application/fact_authority.py",
+  "app/features/plan_generation/application/function_router.py",
+  "app/features/plan_generation/application/generation_condition.py",
+  "app/features/plan_generation/application/generation_timing.py",
+  "app/features/plan_generation/application/llm_functions.py",
+  "app/features/plan_generation/application/media_binding.py",
+  "app/features/plan_generation/application/patient_projection.py",
+  "app/features/plan_generation/application/phase_namespace.py",
+  "app/features/plan_generation/application/plan_edit_history.py",
+  "app/features/plan_generation/application/plan_value_contract.py",
+  "app/features/plan_generation/application/poll_condition.py",
+  "app/features/plan_generation/application/ports.py",
+  "app/features/plan_generation/application/recommendation_coverage.py",
+  "app/features/plan_generation/application/registry_naming.py",
+  "app/features/plan_generation/application/registry_targeting.py",
+  "app/features/plan_generation/application/review_localization.py",
+  "app/features/plan_generation/application/safety_review.py",
+  "app/features/plan_generation/application/safety_review_localization.py",
+  "app/features/plan_generation/application/service_tier_policy.py",
+  "app/features/plan_generation/application/service_tiers.py",
+  "app/features/plan_generation/application/spend_ledger.py",
+  "app/features/plan_generation/application/technical_failure.py",
+  "app/features/plan_generation/application/usage_completeness.py",
+  "app/features/plan_generation/application/verifier_source_contract.py",
+  "app/features/plan_generation/domain/__init__.py",
+  "app/features/plan_generation/domain/approval.py",
+  "app/features/plan_generation/domain/case_history_limits.py",
+  "app/features/plan_generation/domain/dose_applicability.py",
+  "app/features/plan_generation/domain/entities.py",
+  "app/features/plan_generation/domain/errors.py",
+  "app/features/plan_generation/domain/fact_categories.py",
+  "app/features/plan_generation/domain/finding_subjects.py",
+  "app/features/plan_generation/domain/findings.py",
+  "app/features/plan_generation/domain/language_detect.py",
+  "app/features/plan_generation/domain/patient_label_ambiguity.py",
+  "app/features/plan_generation/domain/plan_goals.py",
+  "app/features/plan_generation/domain/progress_steps.py",
+  "app/features/plan_generation/domain/retired_plan_fields.py",
+  "app/features/plan_generation/domain/source_documents.py",
+  "app/features/plan_generation/infrastructure/__init__.py",
+  "app/features/plan_generation/infrastructure/activation_transaction.py",
+  "app/features/plan_generation/infrastructure/admission.py",
+  "app/features/plan_generation/infrastructure/anthropic_provider.py",
+  "app/features/plan_generation/infrastructure/call_recorder.py",
+  "app/features/plan_generation/infrastructure/candidate_checkpoint.py",
+  "app/features/plan_generation/infrastructure/clinical_reason_recovery.py",
+  "app/features/plan_generation/infrastructure/clinical_stages.py",
+  "app/features/plan_generation/infrastructure/configured_policy.py",
+  "app/features/plan_generation/infrastructure/evidence_retriever.py",
+  "app/features/plan_generation/infrastructure/exercise_repo.py",
+  "app/features/plan_generation/infrastructure/fallback_provider.py",
+  "app/features/plan_generation/infrastructure/fixture_provider.py",
+  "app/features/plan_generation/infrastructure/gemini_provider.py",
+  "app/features/plan_generation/infrastructure/historical_settlement.py",
+  "app/features/plan_generation/infrastructure/job_repo.py",
+  "app/features/plan_generation/infrastructure/language_check.py",
+  "app/features/plan_generation/infrastructure/ledger_writer.py",
+  "app/features/plan_generation/infrastructure/llm_factory.py",
+  "app/features/plan_generation/infrastructure/llm_pricing.py",
+  "app/features/plan_generation/infrastructure/media_capacity.py",
+  "app/features/plan_generation/infrastructure/media_ingestion.py",
+  "app/features/plan_generation/infrastructure/media_service.py",
+  "app/features/plan_generation/infrastructure/openai_provider.py",
+  "app/features/plan_generation/infrastructure/patient_context_snapshot.py",
+  "app/features/plan_generation/infrastructure/patient_identity.py",
+  "app/features/plan_generation/infrastructure/patient_repo.py",
+  "app/features/plan_generation/infrastructure/plan_writer.py",
+  "app/features/plan_generation/infrastructure/provider_observation.py",
+  "app/features/plan_generation/infrastructure/rate_limit_retry_provider.py",
+  "app/features/plan_generation/infrastructure/registry_media_projection.py",
+  "app/features/plan_generation/infrastructure/replay_provider.py",
+  "app/features/plan_generation/infrastructure/request_receipts.py",
+  "app/features/plan_generation/infrastructure/schema_synthesis.py",
+  "app/features/plan_generation/infrastructure/stage_timeline.py",
+  "app/features/plan_generation/infrastructure/unresolved_dispatch.py",
+  "app/features/plan_generation/infrastructure/usage_reconciliation.py",
+  "app/features/plan_generation/infrastructure/wire_spend_budget.py",
+  "app/features/plan_generation/jobs/__init__.py",
+  "app/features/plan_generation/jobs/failure_audit.py",
+  "app/features/plan_generation/jobs/identity.py",
+  "app/features/plan_generation/jobs/recovery.py",
+  "app/features/plan_generation/jobs/recovery_budget.py",
+  "app/features/plan_generation/jobs/worker.py",
+  "app/features/plan_generation/policy/__init__.py",
+  "app/features/plan_generation/policy/bundle.py",
+  "app/features/plan_generation/policy/engine.py",
+  "app/features/plan_generation/policy/execution_contract.py",
+  "app/features/plan_generation/policy/failure_policy.py",
+  "app/features/plan_generation/settings.py"
+ ],
+ "edges": {
+  "app/features/plan_generation/settings.py": [
+   "app/__init__.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py"
+  ],
+  "app/features/__init__.py": [
+   "app/__init__.py",
+   "app/features/__init__.py"
+  ],
+  "app/__init__.py": [
+   "app/__init__.py"
+  ],
+  "app/features/plan_generation/__init__.py": [
+   "app/__init__.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py"
+  ],
+  "app/features/plan_generation/policy/failure_policy.py": [
+   "app/__init__.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/policy/__init__.py"
+  ],
+  "app/features/plan_generation/policy/__init__.py": [
+   "app/__init__.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/policy/__init__.py"
+  ],
+  "app/features/plan_generation/policy/execution_contract.py": [
+   "app/__init__.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/policy/__init__.py",
+   "app/features/plan_generation/policy/bundle.py"
+  ],
+  "app/features/plan_generation/policy/bundle.py": [
+   "app/__init__.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/domain/fact_categories.py",
+   "app/features/plan_generation/policy/__init__.py",
+   "app/features/plan_generation/policy/execution_contract.py"
+  ],
+  "app/features/plan_generation/domain/fact_categories.py": [
+   "app/__init__.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/domain/__init__.py"
+  ],
+  "app/features/plan_generation/domain/__init__.py": [
+   "app/__init__.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/domain/__init__.py",
+   "app/features/plan_generation/domain/approval.py",
+   "app/features/plan_generation/domain/entities.py",
+   "app/features/plan_generation/domain/errors.py"
+  ],
+  "app/features/plan_generation/domain/approval.py": [
+   "app/__init__.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/domain/__init__.py"
+  ],
+  "app/features/plan_generation/domain/errors.py": [
+   "app/__init__.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/domain/__init__.py"
+  ],
+  "app/features/plan_generation/domain/entities.py": [
+   "app/__init__.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/domain/__init__.py",
+   "app/features/plan_generation/domain/dose_applicability.py",
+   "app/features/plan_generation/domain/source_documents.py"
+  ],
+  "app/features/plan_generation/domain/dose_applicability.py": [
+   "app/__init__.py",
+   "app/domain/exercise_frequency.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/domain/__init__.py"
+  ],
+  "app/domain/exercise_frequency.py": [
+   "app/__init__.py",
+   "app/domain/__init__.py"
+  ],
+  "app/domain/__init__.py": [
+   "app/__init__.py",
+   "app/domain/__init__.py"
+  ],
+  "app/features/plan_generation/domain/source_documents.py": [
+   "app/__init__.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/domain/__init__.py"
+  ],
+  "app/features/plan_generation/policy/engine.py": [
+   "app/__init__.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/policy/__init__.py",
+   "app/features/plan_generation/policy/bundle.py"
+  ],
+  "app/features/plan_generation/jobs/worker.py": [
+   "app/__init__.py",
+   "app/core/config.py",
+   "app/core/db_retry.py",
+   "app/core/db_thread.py",
+   "app/core/telemetry.py",
+   "app/core/uzbek_orthography.py",
+   "app/db/database.py",
+   "app/db/rls_session.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/application/__init__.py",
+   "app/features/plan_generation/application/call_ledger.py",
+   "app/features/plan_generation/application/candidate_budget.py",
+   "app/features/plan_generation/application/candidate_runner.py",
+   "app/features/plan_generation/application/dispatch_budget.py",
+   "app/features/plan_generation/application/generation_condition.py",
+   "app/features/plan_generation/application/ports.py",
+   "app/features/plan_generation/application/spend_ledger.py",
+   "app/features/plan_generation/application/technical_failure.py",
+   "app/features/plan_generation/domain/__init__.py",
+   "app/features/plan_generation/domain/errors.py",
+   "app/features/plan_generation/domain/source_documents.py",
+   "app/features/plan_generation/infrastructure/call_recorder.py",
+   "app/features/plan_generation/infrastructure/candidate_checkpoint.py",
+   "app/features/plan_generation/infrastructure/configured_policy.py",
+   "app/features/plan_generation/infrastructure/evidence_retriever.py",
+   "app/features/plan_generation/infrastructure/exercise_repo.py",
+   "app/features/plan_generation/infrastructure/job_repo.py",
+   "app/features/plan_generation/infrastructure/language_check.py",
+   "app/features/plan_generation/infrastructure/ledger_writer.py",
+   "app/features/plan_generation/infrastructure/llm_factory.py",
+   "app/features/plan_generation/infrastructure/patient_context_snapshot.py",
+   "app/features/plan_generation/infrastructure/patient_identity.py",
+   "app/features/plan_generation/infrastructure/usage_reconciliation.py",
+   "app/features/plan_generation/jobs/__init__.py",
+   "app/features/plan_generation/jobs/failure_audit.py",
+   "app/features/plan_generation/jobs/identity.py",
+   "app/features/plan_generation/jobs/recovery.py",
+   "app/features/plan_generation/jobs/recovery_budget.py",
+   "app/features/plan_generation/settings.py",
+   "app/models/plan_generation_call.py",
+   "app/models/plan_generation_job.py",
+   "app/services/generation_notifications.py",
+   "app/services/llm_error_classifier.py",
+   "app/services/monitoring.py"
+  ],
+  "app/features/plan_generation/infrastructure/patient_context_snapshot.py": [
+   "app/__init__.py",
+   "app/core/db_thread.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/domain/errors.py",
+   "app/features/plan_generation/domain/source_documents.py",
+   "app/features/plan_generation/infrastructure/__init__.py",
+   "app/features/plan_generation/infrastructure/patient_repo.py",
+   "app/models/baseline_assessment.py",
+   "app/models/clinical_document.py",
+   "app/models/patient.py",
+   "app/models/patient_allergy.py",
+   "app/models/patient_lab_result.py",
+   "app/models/patient_medication.py"
+  ],
+  "app/models/patient_medication.py": [
+   "app/__init__.py",
+   "app/core/encryption.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/db/database.py": [
+   "app/__init__.py",
+   "app/core/assignment_guard.py",
+   "app/core/config.py",
+   "app/core/db_thread.py",
+   "app/db/__init__.py",
+   "app/db/rls_session.py"
+  ],
+  "app/core/config.py": [
+   "app/__init__.py",
+   "app/core/__init__.py",
+   "app/core/config_contract.py"
+  ],
+  "app/core/__init__.py": [
+   "app/__init__.py",
+   "app/core/__init__.py"
+  ],
+  "app/core/config_contract.py": [
+   "app/__init__.py",
+   "app/core/__init__.py",
+   "app/features/plan_generation/infrastructure/llm_factory.py",
+   "app/features/plan_generation/infrastructure/openai_provider.py",
+   "app/features/plan_generation/settings.py"
+  ],
+  "app/features/plan_generation/infrastructure/llm_factory.py": [
+   "app/__init__.py",
+   "app/core/config.py",
+   "app/db/database.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/application/ports.py",
+   "app/features/plan_generation/application/spend_ledger.py",
+   "app/features/plan_generation/domain/errors.py",
+   "app/features/plan_generation/infrastructure/__init__.py",
+   "app/features/plan_generation/infrastructure/anthropic_provider.py",
+   "app/features/plan_generation/infrastructure/call_recorder.py",
+   "app/features/plan_generation/infrastructure/fallback_provider.py",
+   "app/features/plan_generation/infrastructure/fixture_provider.py",
+   "app/features/plan_generation/infrastructure/gemini_provider.py",
+   "app/features/plan_generation/infrastructure/openai_provider.py",
+   "app/features/plan_generation/infrastructure/rate_limit_retry_provider.py",
+   "app/features/plan_generation/settings.py",
+   "app/models/llm_provider_config.py",
+   "app/services/circuit_breaker.py"
+  ],
+  "app/features/plan_generation/infrastructure/gemini_provider.py": [
+   "app/__init__.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/application/ports.py",
+   "app/features/plan_generation/infrastructure/__init__.py",
+   "app/features/plan_generation/infrastructure/llm_pricing.py",
+   "app/features/plan_generation/infrastructure/openai_provider.py",
+   "app/features/plan_generation/settings.py"
+  ],
+  "app/features/plan_generation/infrastructure/__init__.py": [
+   "app/__init__.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/infrastructure/__init__.py"
+  ],
+  "app/features/plan_generation/infrastructure/openai_provider.py": [
+   "app/__init__.py",
+   "app/core/config.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/application/candidate_recovery.py",
+   "app/features/plan_generation/application/context_estimator.py",
+   "app/features/plan_generation/application/dispatch_budget.py",
+   "app/features/plan_generation/application/ports.py",
+   "app/features/plan_generation/application/service_tier_policy.py",
+   "app/features/plan_generation/application/service_tiers.py",
+   "app/features/plan_generation/domain/errors.py",
+   "app/features/plan_generation/infrastructure/__init__.py",
+   "app/features/plan_generation/infrastructure/llm_pricing.py",
+   "app/features/plan_generation/infrastructure/provider_observation.py",
+   "app/features/plan_generation/infrastructure/wire_spend_budget.py",
+   "app/features/plan_generation/settings.py",
+   "app/services/llm_error_classifier.py"
+  ],
+  "app/features/plan_generation/application/service_tier_policy.py": [
+   "app/__init__.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/application/__init__.py"
+  ],
+  "app/features/plan_generation/application/__init__.py": [
+   "app/__init__.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/application/__init__.py"
+  ],
+  "app/features/plan_generation/infrastructure/provider_observation.py": [
+   "app/__init__.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/infrastructure/__init__.py"
+  ],
+  "app/services/llm_error_classifier.py": [
+   "app/__init__.py",
+   "app/services/__init__.py"
+  ],
+  "app/services/__init__.py": [
+   "app/__init__.py",
+   "app/services/__init__.py",
+   "app/services/ai_exercise_constraint.py",
+   "app/services/exercise_linker.py",
+   "app/services/medication_constraints.py",
+   "app/services/registries/cardiac_video_registry.py",
+   "app/services/registries/msk_video_registry.py",
+   "app/services/registries/neuro_video_registry.py",
+   "app/services/registry_compat.py",
+   "app/services/rehab/types.py",
+   "app/services/video_registry.py"
+  ],
+  "app/services/registry_compat.py": [
+   "app/__init__.py",
+   "app/services/__init__.py",
+   "app/services/db_exercise_registry.py",
+   "app/services/registry_index.py",
+   "app/services/video_registry.py"
+  ],
+  "app/services/registry_index.py": [
+   "app/__init__.py",
+   "app/services/__init__.py",
+   "app/services/registries/burns_registry.py",
+   "app/services/registries/cardiac_registry.py",
+   "app/services/registries/chronic_pain_registry.py",
+   "app/services/registries/geriatric_registry.py",
+   "app/services/registries/msk_registry.py",
+   "app/services/registries/neuro_registry.py",
+   "app/services/registries/occupational_registry.py",
+   "app/services/registries/oncology_registry.py",
+   "app/services/registries/pediatric_registry.py",
+   "app/services/registries/pulmonary_registry.py",
+   "app/services/registries/rheumatology_registry.py",
+   "app/services/registries/sports_registry.py",
+   "app/services/registries/vestibular_registry.py",
+   "app/services/registries/womens_health_registry.py"
+  ],
+  "app/services/registries/occupational_registry.py": [
+   "app/__init__.py",
+   "app/services/__init__.py",
+   "app/services/registries/__init__.py"
+  ],
+  "app/services/registries/__init__.py": [
+   "app/__init__.py",
+   "app/services/__init__.py",
+   "app/services/registries/__init__.py",
+   "app/services/registries/burns_registry.py",
+   "app/services/registries/cardiac_registry.py",
+   "app/services/registries/chronic_pain_registry.py",
+   "app/services/registries/extended_specialty_registry.py",
+   "app/services/registries/geriatric_registry.py",
+   "app/services/registries/msk_registry.py",
+   "app/services/registries/neuro_registry.py",
+   "app/services/registries/occupational_registry.py",
+   "app/services/registries/oncology_registry.py",
+   "app/services/registries/pediatric_registry.py",
+   "app/services/registries/pulmonary_registry.py",
+   "app/services/registries/rheumatology_registry.py",
+   "app/services/registries/sports_registry.py",
+   "app/services/registries/vestibular_registry.py",
+   "app/services/registries/womens_health_registry.py"
+  ],
+  "app/services/registries/pediatric_registry.py": [
+   "app/__init__.py",
+   "app/services/__init__.py",
+   "app/services/registries/__init__.py"
+  ],
+  "app/services/registries/womens_health_registry.py": [
+   "app/__init__.py",
+   "app/services/__init__.py",
+   "app/services/registries/__init__.py"
+  ],
+  "app/services/registries/cardiac_registry.py": [
+   "app/__init__.py",
+   "app/services/__init__.py",
+   "app/services/registries/__init__.py"
+  ],
+  "app/services/registries/msk_registry.py": [
+   "app/__init__.py",
+   "app/services/__init__.py",
+   "app/services/registries/__init__.py"
+  ],
+  "app/services/registries/vestibular_registry.py": [
+   "app/__init__.py",
+   "app/services/__init__.py",
+   "app/services/registries/__init__.py"
+  ],
+  "app/services/registries/rheumatology_registry.py": [
+   "app/__init__.py",
+   "app/services/__init__.py",
+   "app/services/registries/__init__.py"
+  ],
+  "app/services/registries/extended_specialty_registry.py": [
+   "app/__init__.py",
+   "app/services/__init__.py",
+   "app/services/registries/__init__.py"
+  ],
+  "app/services/registries/chronic_pain_registry.py": [
+   "app/__init__.py",
+   "app/services/__init__.py",
+   "app/services/registries/__init__.py"
+  ],
+  "app/services/registries/oncology_registry.py": [
+   "app/__init__.py",
+   "app/services/__init__.py",
+   "app/services/registries/__init__.py"
+  ],
+  "app/services/registries/burns_registry.py": [
+   "app/__init__.py",
+   "app/services/__init__.py",
+   "app/services/registries/__init__.py"
+  ],
+  "app/services/registries/neuro_registry.py": [
+   "app/__init__.py",
+   "app/services/__init__.py",
+   "app/services/registries/__init__.py"
+  ],
+  "app/services/registries/pulmonary_registry.py": [
+   "app/__init__.py",
+   "app/services/__init__.py",
+   "app/services/registries/__init__.py"
+  ],
+  "app/services/registries/geriatric_registry.py": [
+   "app/__init__.py",
+   "app/services/__init__.py",
+   "app/services/registries/__init__.py"
+  ],
+  "app/services/registries/sports_registry.py": [
+   "app/__init__.py",
+   "app/services/__init__.py",
+   "app/services/registries/__init__.py"
+  ],
+  "app/services/video_registry.py": [
+   "app/__init__.py",
+   "app/core/config.py",
+   "app/services/__init__.py",
+   "app/services/registries/burns_video_registry.py",
+   "app/services/registries/cardiac_video_registry.py",
+   "app/services/registries/chronic_pain_video_registry.py",
+   "app/services/registries/geriatric_video_registry.py",
+   "app/services/registries/msk_video_registry.py",
+   "app/services/registries/neuro_video_registry.py",
+   "app/services/registries/occupational_video_registry.py",
+   "app/services/registries/oncology_video_registry.py",
+   "app/services/registries/pediatric_video_registry.py",
+   "app/services/registries/pulmonary_video_registry.py",
+   "app/services/registries/rheumatology_video_registry.py",
+   "app/services/registries/sports_video_registry.py",
+   "app/services/registries/vestibular_video_registry.py",
+   "app/services/registries/womens_health_video_registry.py",
+   "app/services/registry_compat.py"
+  ],
+  "app/services/registries/pediatric_video_registry.py": [
+   "app/__init__.py",
+   "app/core/config.py",
+   "app/services/__init__.py",
+   "app/services/registries/__init__.py"
+  ],
+  "app/services/registries/geriatric_video_registry.py": [
+   "app/__init__.py",
+   "app/core/config.py",
+   "app/services/__init__.py",
+   "app/services/registries/__init__.py"
+  ],
+  "app/services/registries/oncology_video_registry.py": [
+   "app/__init__.py",
+   "app/core/config.py",
+   "app/services/__init__.py",
+   "app/services/registries/__init__.py"
+  ],
+  "app/services/registries/burns_video_registry.py": [
+   "app/__init__.py",
+   "app/core/config.py",
+   "app/services/__init__.py",
+   "app/services/registries/__init__.py"
+  ],
+  "app/services/registries/womens_health_video_registry.py": [
+   "app/__init__.py",
+   "app/core/config.py",
+   "app/services/__init__.py",
+   "app/services/registries/__init__.py"
+  ],
+  "app/services/registries/pulmonary_video_registry.py": [
+   "app/__init__.py",
+   "app/core/config.py",
+   "app/services/__init__.py",
+   "app/services/registries/__init__.py"
+  ],
+  "app/services/registries/cardiac_video_registry.py": [
+   "app/__init__.py",
+   "app/core/config.py",
+   "app/services/__init__.py",
+   "app/services/registries/__init__.py"
+  ],
+  "app/services/registries/occupational_video_registry.py": [
+   "app/__init__.py",
+   "app/core/config.py",
+   "app/services/__init__.py",
+   "app/services/registries/__init__.py"
+  ],
+  "app/services/registries/chronic_pain_video_registry.py": [
+   "app/__init__.py",
+   "app/core/config.py",
+   "app/services/__init__.py",
+   "app/services/registries/__init__.py"
+  ],
+  "app/services/registries/sports_video_registry.py": [
+   "app/__init__.py",
+   "app/core/config.py",
+   "app/services/__init__.py",
+   "app/services/registries/__init__.py"
+  ],
+  "app/services/registries/vestibular_video_registry.py": [
+   "app/__init__.py",
+   "app/core/config.py",
+   "app/services/__init__.py",
+   "app/services/registries/__init__.py"
+  ],
+  "app/services/registries/rheumatology_video_registry.py": [
+   "app/__init__.py",
+   "app/core/config.py",
+   "app/services/__init__.py",
+   "app/services/registries/__init__.py"
+  ],
+  "app/services/registries/msk_video_registry.py": [
+   "app/__init__.py",
+   "app/core/config.py",
+   "app/services/__init__.py",
+   "app/services/registries/__init__.py"
+  ],
+  "app/services/registries/neuro_video_registry.py": [
+   "app/__init__.py",
+   "app/core/config.py",
+   "app/services/__init__.py",
+   "app/services/registries/__init__.py"
+  ],
+  "app/services/db_exercise_registry.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/exercise_library.py",
+   "app/services/__init__.py",
+   "app/services/registry_index.py"
+  ],
+  "app/models/exercise_library.py": [
+   "app/__init__.py",
+   "app/core/config.py",
+   "app/core/registry_media_authority.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/core/registry_media_authority.py": [
+   "app/__init__.py",
+   "app/core/__init__.py"
+  ],
+  "app/models/__init__.py": [
+   "app/__init__.py",
+   "app/models/__init__.py",
+   "app/models/active_plan_mutex.py",
+   "app/models/adverse_event.py",
+   "app/models/adverse_event_feedback.py",
+   "app/models/advisory_template.py",
+   "app/models/ai_audit_log.py",
+   "app/models/assignment_guard_stat.py",
+   "app/models/audit_log.py",
+   "app/models/baseline_assessment.py",
+   "app/models/billing_rule.py",
+   "app/models/care_transition.py",
+   "app/models/caregiver.py",
+   "app/models/caregiver_observation.py",
+   "app/models/certification.py",
+   "app/models/clinic.py",
+   "app/models/clinic_domain.py",
+   "app/models/clinical_document.py",
+   "app/models/cme_event.py",
+   "app/models/comorbidity_priority.py",
+   "app/models/comorbidity_synergy_rule.py",
+   "app/models/condition_data_rule.py",
+   "app/models/condition_society_map.py",
+   "app/models/condition_system_map.py",
+   "app/models/contradiction_rule.py",
+   "app/models/country_formulary.py",
+   "app/models/cross_clinic_access.py",
+   "app/models/daily_log.py",
+   "app/models/daily_task.py",
+   "app/models/diagnosis_local_alias.py",
+   "app/models/doctor.py",
+   "app/models/doctor_action.py",
+   "app/models/doctor_board_question.py",
+   "app/models/doctor_clinic_membership.py",
+   "app/models/doctor_clinical_case.py",
+   "app/models/doctor_journal_feed.py",
+   "app/models/doctor_patient.py",
+   "app/models/doctor_patient_assignment_event.py",
+   "app/models/doctor_review.py",
+   "app/models/doctor_reward_ledger.py",
+   "app/models/doctor_signoff.py",
+   "app/models/doctor_study_stat.py",
+   "app/models/dpi_assessment.py",
+   "app/models/eb_notification.py",
+   "app/models/education_entry.py",
+   "app/models/evidence_cache.py",
+   "app/models/evidence_ledger.py",
+   "app/models/evidence_retraction_log.py",
+   "app/models/evidence_society.py",
+   "app/models/exchange_governance.py",
+   "app/models/exercise_cache.py",
+   "app/models/exercise_condition.py",
+   "app/models/exercise_form_rule.py",
+   "app/models/exercise_library.py",
+   "app/models/exercise_session_result.py",
+   "app/models/exercise_video.py",
+   "app/models/feature_flag.py",
+   "app/models/gamification.py",
+   "app/models/generation_config.py",
+   "app/models/guideline_chunk.py",
+   "app/models/guideline_pack.py",
+   "app/models/guideline_version.py",
+   "app/models/icd10_keyword_map.py",
+   "app/models/invite_token.py",
+   "app/models/llm_provider_config.py",
+   "app/models/llm_usage_log.py",
+   "app/models/mdt.py",
+   "app/models/mdt_coordination.py",
+   "app/models/medication_intake_log.py",
+   "app/models/mesh_mapping_cache.py",
+   "app/models/message.py",
+   "app/models/non_rehab_icd_pattern.py",
+   "app/models/notification.py",
+   "app/models/nurse_visit.py",
+   "app/models/otp_code.py",
+   "app/models/outcome_tracking.py",
+   "app/models/password_reset_token.py",
+   "app/models/password_setup_token.py",
+   "app/models/patient.py",
+   "app/models/patient_allergy.py",
+   "app/models/patient_analytics.py",
+   "app/models/patient_consent_record.py",
+   "app/models/patient_device.py",
+   "app/models/patient_education_card.py",
+   "app/models/patient_education_progress.py",
+   "app/models/patient_enrollment_event.py",
+   "app/models/patient_goal.py",
+   "app/models/patient_identity.py",
+   "app/models/patient_lab_result.py",
+   "app/models/patient_learning_stat.py",
+   "app/models/patient_medication.py",
+   "app/models/patient_referral.py",
+   "app/models/patient_teach_back.py",
+   "app/models/patient_vital_sign.py",
+   "app/models/pending_registration.py",
+   "app/models/pharmacogenomic_rule.py",
+   "app/models/pilot_study.py",
+   "app/models/pilot_study_participant.py",
+   "app/models/plan_activation_receipt.py",
+   "app/models/plan_delivery_confirmation.py",
+   "app/models/plan_exercise.py",
+   "app/models/plan_expiration.py",
+   "app/models/plan_generation_cache.py",
+   "app/models/plan_generation_call.py",
+   "app/models/plan_generation_episode.py",
+   "app/models/plan_generation_event.py",
+   "app/models/plan_generation_job.py",
+   "app/models/plan_generation_media.py",
+   "app/models/plan_generation_request_receipt.py",
+   "app/models/plan_item_evidence.py",
+   "app/models/plan_lineage.py",
+   "app/models/plan_media_import.py",
+   "app/models/plan_monitoring_rule.py",
+   "app/models/plan_visibility.py",
+   "app/models/provider_credit_topup.py",
+   "app/models/quarantined_upload.py",
+   "app/models/rate_limit_counter.py",
+   "app/models/rehab_phase.py",
+   "app/models/rehab_plan.py",
+   "app/models/rehab_progress.py",
+   "app/models/rehab_session.py",
+   "app/models/retraction_watch.py",
+   "app/models/routing_trigger_rule.py",
+   "app/models/safe_fallback_used_log.py",
+   "app/models/safety_rule.py",
+   "app/models/scheduler_job_run.py",
+   "app/models/session_template.py",
+   "app/models/sms_job.py",
+   "app/models/specialty_evidence_source.py",
+   "app/models/stop_rule.py",
+   "app/models/support.py",
+   "app/models/sync_version.py",
+   "app/models/system_health_log.py",
+   "app/models/task_schedule.py",
+   "app/models/teleconsultation.py",
+   "app/models/terminology.py",
+   "app/models/territory.py",
+   "app/models/universal_scales.py",
+   "app/models/user.py",
+   "app/models/user_session.py",
+   "app/models/valid_indication.py"
+  ],
+  "app/models/doctor.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/exchange_governance.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/doctor_signoff.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/plan_exercise.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/patient_education_card.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/notification.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py",
+   "app/services/notification_surfaces.py"
+  ],
+  "app/services/notification_surfaces.py": [
+   "app/__init__.py",
+   "app/services/__init__.py"
+  ],
+  "app/models/plan_monitoring_rule.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/llm_provider_config.py": [
+   "app/__init__.py",
+   "app/core/encryption.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/core/encryption.py": [
+   "app/__init__.py",
+   "app/core/__init__.py",
+   "app/core/config.py"
+  ],
+  "app/models/patient_goal.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/plan_delivery_confirmation.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/outcome_tracking.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/doctor_reward_ledger.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/support.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py",
+   "app/models/user.py"
+  ],
+  "app/models/user.py": [
+   "app/__init__.py",
+   "app/core/encryption.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/plan_generation_episode.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/plan_generation_request_receipt.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/plan_activation_receipt.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/daily_log.py": [
+   "app/__init__.py",
+   "app/core/clinic_time.py",
+   "app/core/encryption.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/core/clinic_time.py": [
+   "app/__init__.py",
+   "app/core/__init__.py"
+  ],
+  "app/models/task_schedule.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/guideline_chunk.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/plan_media_import.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/exercise_condition.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/otp_code.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/doctor_patient_assignment_event.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/doctor_study_stat.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/icd10_keyword_map.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/comorbidity_synergy_rule.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/non_rehab_icd_pattern.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/plan_generation_call.py": [
+   "app/__init__.py",
+   "app/core/encryption.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/sms_job.py": [
+   "app/__init__.py",
+   "app/core/encryption.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/patient_enrollment_event.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/patient.py": [
+   "app/__init__.py",
+   "app/core/encryption.py",
+   "app/db/database.py",
+   "app/models/__init__.py",
+   "app/models/user.py"
+  ],
+  "app/models/nurse_visit.py": [
+   "app/__init__.py",
+   "app/core/encryption.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/condition_society_map.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/clinic.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/evidence_ledger.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/routing_trigger_rule.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/rehab_progress.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/invite_token.py": [
+   "app/__init__.py",
+   "app/core/encryption.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/exercise_session_result.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/patient_analytics.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/cross_clinic_access.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/patient_teach_back.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/billing_rule.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/rehab_session.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/plan_lineage.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/guideline_pack.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/assignment_guard_stat.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/plan_generation_media.py": [
+   "app/__init__.py",
+   "app/core/encryption.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/patient_device.py": [
+   "app/__init__.py",
+   "app/core/encryption.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/pending_registration.py": [
+   "app/__init__.py",
+   "app/core/encryption.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/patient_consent_record.py": [
+   "app/__init__.py",
+   "app/core/encryption.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/stop_rule.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/audit_log.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/doctor_clinical_case.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/patient_learning_stat.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/patient_lab_result.py": [
+   "app/__init__.py",
+   "app/core/encryption.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/llm_usage_log.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/mdt_coordination.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/plan_generation_job.py": [
+   "app/__init__.py",
+   "app/core/encryption.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/rehab_plan.py": [
+   "app/__init__.py",
+   "app/core/encryption.py",
+   "app/db/database.py",
+   "app/domain/plan/lifecycle.py",
+   "app/models/__init__.py"
+  ],
+  "app/domain/plan/lifecycle.py": [
+   "app/__init__.py",
+   "app/domain/__init__.py",
+   "app/domain/plan/__init__.py"
+  ],
+  "app/domain/plan/__init__.py": [
+   "app/__init__.py",
+   "app/domain/__init__.py",
+   "app/domain/plan/__init__.py"
+  ],
+  "app/models/doctor_patient.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/diagnosis_local_alias.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/doctor_board_question.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/exercise_cache.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/contradiction_rule.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/medication_intake_log.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/feature_flag.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/doctor_clinic_membership.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/baseline_assessment.py": [
+   "app/__init__.py",
+   "app/core/encryption.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/mesh_mapping_cache.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/country_formulary.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/clinic_domain.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/exercise_form_rule.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/patient_vital_sign.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/sync_version.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/certification.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/mdt.py": [
+   "app/__init__.py",
+   "app/core/encryption.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/message.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/pilot_study_participant.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/cme_event.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/plan_generation_event.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/password_setup_token.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/caregiver.py": [
+   "app/__init__.py",
+   "app/core/encryption.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/generation_config.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/exercise_video.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/doctor_journal_feed.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/care_transition.py": [
+   "app/__init__.py",
+   "app/core/encryption.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/gamification.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/clinical_document.py": [
+   "app/__init__.py",
+   "app/core/encryption.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/caregiver_observation.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/valid_indication.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/comorbidity_priority.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/adverse_event.py": [
+   "app/__init__.py",
+   "app/core/encryption.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/user_session.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/doctor_action.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/patient_referral.py": [
+   "app/__init__.py",
+   "app/core/encryption.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/scheduler_job_run.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/patient_education_progress.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/doctor_review.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/guideline_version.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/evidence_society.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/evidence_retraction_log.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/plan_expiration.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/dpi_assessment.py": [
+   "app/__init__.py",
+   "app/core/encryption.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/provider_credit_topup.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/pharmacogenomic_rule.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/session_template.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/patient_identity.py": [
+   "app/__init__.py",
+   "app/core/encryption.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/plan_item_evidence.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/pilot_study.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/patient_allergy.py": [
+   "app/__init__.py",
+   "app/core/encryption.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/daily_task.py": [
+   "app/__init__.py",
+   "app/core/encryption.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/safe_fallback_used_log.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/specialty_evidence_source.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/active_plan_mutex.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/safety_rule.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/terminology.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/territory.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/teleconsultation.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/ai_audit_log.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/plan_visibility.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/universal_scales.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/password_reset_token.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/education_entry.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/advisory_template.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/plan_generation_cache.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/condition_data_rule.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/quarantined_upload.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/adverse_event_feedback.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/condition_system_map.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/eb_notification.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/retraction_watch.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/system_health_log.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/evidence_cache.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/rate_limit_counter.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/models/rehab_phase.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/__init__.py"
+  ],
+  "app/services/rehab/types.py": [
+   "app/__init__.py",
+   "app/services/__init__.py",
+   "app/services/rehab/__init__.py"
+  ],
+  "app/services/rehab/__init__.py": [
+   "app/__init__.py",
+   "app/services/__init__.py",
+   "app/services/rehab/__init__.py",
+   "app/services/rehab/safety_verdicts.py",
+   "app/services/rehab/types.py"
+  ],
+  "app/services/rehab/safety_verdicts.py": [
+   "app/__init__.py",
+   "app/services/__init__.py",
+   "app/services/rehab/__init__.py"
+  ],
+  "app/services/medication_constraints.py": [
+   "app/__init__.py",
+   "app/services/__init__.py"
+  ],
+  "app/services/exercise_linker.py": [
+   "app/__init__.py",
+   "app/core/language_utils.py",
+   "app/services/__init__.py",
+   "app/services/ai_exercise_constraint.py",
+   "app/services/registry_compat.py",
+   "app/services/video_registry.py"
+  ],
+  "app/core/language_utils.py": [
+   "app/__init__.py",
+   "app/core/__init__.py"
+  ],
+  "app/services/ai_exercise_constraint.py": [
+   "app/__init__.py",
+   "app/services/__init__.py",
+   "app/services/registry_compat.py",
+   "app/services/video_registry.py"
+  ],
+  "app/features/plan_generation/application/service_tiers.py": [
+   "app/__init__.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/application/__init__.py"
+  ],
+  "app/features/plan_generation/application/candidate_recovery.py": [
+   "app/__init__.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/application/__init__.py",
+   "app/features/plan_generation/application/call_ledger.py",
+   "app/features/plan_generation/application/candidate_budget.py",
+   "app/features/plan_generation/application/dispatch_budget.py",
+   "app/features/plan_generation/application/ports.py",
+   "app/features/plan_generation/application/spend_ledger.py",
+   "app/features/plan_generation/domain/errors.py",
+   "app/features/plan_generation/infrastructure/rate_limit_retry_provider.py",
+   "app/features/plan_generation/policy/failure_policy.py",
+   "app/services/llm_error_classifier.py"
+  ],
+  "app/features/plan_generation/application/spend_ledger.py": [
+   "app/__init__.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/application/__init__.py"
+  ],
+  "app/features/plan_generation/application/candidate_budget.py": [
+   "app/__init__.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/application/__init__.py"
+  ],
+  "app/features/plan_generation/application/ports.py": [
+   "app/__init__.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/application/__init__.py",
+   "app/features/plan_generation/domain/__init__.py"
+  ],
+  "app/features/plan_generation/application/call_ledger.py": [
+   "app/__init__.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/application/__init__.py",
+   "app/features/plan_generation/application/dispatch_budget.py",
+   "app/features/plan_generation/application/spend_ledger.py",
+   "app/features/plan_generation/domain/errors.py"
+  ],
+  "app/features/plan_generation/application/dispatch_budget.py": [
+   "app/__init__.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/application/__init__.py",
+   "app/features/plan_generation/application/call_ledger.py",
+   "app/features/plan_generation/domain/errors.py"
+  ],
+  "app/features/plan_generation/infrastructure/rate_limit_retry_provider.py": [
+   "app/__init__.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/application/dispatch_budget.py",
+   "app/features/plan_generation/infrastructure/__init__.py",
+   "app/services/llm_error_classifier.py"
+  ],
+  "app/features/plan_generation/infrastructure/llm_pricing.py": [
+   "app/__init__.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/infrastructure/__init__.py"
+  ],
+  "app/features/plan_generation/infrastructure/wire_spend_budget.py": [
+   "app/__init__.py",
+   "app/core/db_thread.py",
+   "app/db/database.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/application/__init__.py",
+   "app/features/plan_generation/application/call_ledger.py",
+   "app/features/plan_generation/application/spend_ledger.py",
+   "app/features/plan_generation/domain/errors.py",
+   "app/features/plan_generation/infrastructure/__init__.py",
+   "app/features/plan_generation/infrastructure/call_recorder.py",
+   "app/features/plan_generation/infrastructure/job_repo.py",
+   "app/models/plan_generation_call.py"
+  ],
+  "app/features/plan_generation/infrastructure/call_recorder.py": [
+   "app/__init__.py",
+   "app/core/db_retry.py",
+   "app/core/db_thread.py",
+   "app/db/database.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/application/__init__.py",
+   "app/features/plan_generation/application/call_ledger.py",
+   "app/features/plan_generation/application/dispatch_budget.py",
+   "app/features/plan_generation/application/ports.py",
+   "app/features/plan_generation/application/spend_ledger.py",
+   "app/features/plan_generation/domain/errors.py",
+   "app/features/plan_generation/infrastructure/__init__.py",
+   "app/features/plan_generation/infrastructure/fixture_provider.py",
+   "app/features/plan_generation/infrastructure/job_repo.py",
+   "app/features/plan_generation/infrastructure/provider_observation.py",
+   "app/features/plan_generation/infrastructure/usage_reconciliation.py",
+   "app/models/plan_generation_call.py"
+  ],
+  "app/features/plan_generation/infrastructure/usage_reconciliation.py": [
+   "app/__init__.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/application/call_ledger.py",
+   "app/features/plan_generation/infrastructure/__init__.py",
+   "app/models/llm_usage_log.py",
+   "app/models/plan_generation_call.py",
+   "app/models/plan_generation_job.py",
+   "app/services/monitoring.py"
+  ],
+  "app/services/monitoring.py": [
+   "app/__init__.py",
+   "app/models/llm_usage_log.py",
+   "app/services/__init__.py"
+  ],
+  "app/core/db_thread.py": [
+   "app/__init__.py",
+   "app/core/__init__.py"
+  ],
+  "app/features/plan_generation/infrastructure/fixture_provider.py": [
+   "app/__init__.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/application/llm_functions.py",
+   "app/features/plan_generation/application/ports.py",
+   "app/features/plan_generation/infrastructure/__init__.py",
+   "app/features/plan_generation/infrastructure/evidence_retriever.py",
+   "app/features/plan_generation/infrastructure/replay_provider.py",
+   "app/features/plan_generation/infrastructure/schema_synthesis.py"
+  ],
+  "app/features/plan_generation/infrastructure/schema_synthesis.py": [
+   "app/__init__.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/infrastructure/__init__.py"
+  ],
+  "app/features/plan_generation/infrastructure/evidence_retriever.py": [
+   "app/__init__.py",
+   "app/core/config.py",
+   "app/core/db_thread.py",
+   "app/db/database.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/application/ports.py",
+   "app/features/plan_generation/domain/errors.py",
+   "app/features/plan_generation/infrastructure/__init__.py",
+   "app/features/plan_generation/infrastructure/fixture_provider.py",
+   "app/models/evidence_retraction_log.py",
+   "app/services/cached_evidence_store.py",
+   "app/services/exact_pubmed_cache.py",
+   "app/services/rehab/pubmed_service.py",
+   "app/services/rehab/retraction_metadata.py"
+  ],
+  "app/services/rehab/retraction_metadata.py": [
+   "app/__init__.py",
+   "app/services/__init__.py",
+   "app/services/rehab/__init__.py"
+  ],
+  "app/services/cached_evidence_store.py": [
+   "app/__init__.py",
+   "app/core/config.py",
+   "app/core/db_thread.py",
+   "app/models/evidence_cache.py",
+   "app/services/__init__.py",
+   "app/services/rehab/pubmed_service.py"
+  ],
+  "app/services/rehab/pubmed_service.py": [
+   "app/__init__.py",
+   "app/core/config.py",
+   "app/core/db_thread.py",
+   "app/models/evidence_retraction_log.py",
+   "app/services/__init__.py",
+   "app/services/rehab/__init__.py",
+   "app/services/rehab/mesh_ontology_mapper.py",
+   "app/services/rehab/ncbi_rate_limiter.py",
+   "app/services/rehab/retraction_metadata.py"
+  ],
+  "app/services/rehab/mesh_ontology_mapper.py": [
+   "app/__init__.py",
+   "app/models/mesh_mapping_cache.py",
+   "app/services/__init__.py",
+   "app/services/rehab/__init__.py"
+  ],
+  "app/services/rehab/ncbi_rate_limiter.py": [
+   "app/__init__.py",
+   "app/core/config.py",
+   "app/services/__init__.py",
+   "app/services/rehab/__init__.py"
+  ],
+  "app/services/exact_pubmed_cache.py": [
+   "app/__init__.py",
+   "app/core/config.py",
+   "app/models/evidence_cache.py",
+   "app/services/__init__.py",
+   "app/services/cached_evidence_store.py",
+   "app/services/rehab/pubmed_service.py"
+  ],
+  "app/features/plan_generation/application/llm_functions.py": [
+   "app/__init__.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/application/__init__.py",
+   "app/features/plan_generation/domain/entities.py",
+   "app/features/plan_generation/domain/fact_categories.py"
+  ],
+  "app/features/plan_generation/infrastructure/replay_provider.py": [
+   "app/__init__.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/application/call_ledger.py",
+   "app/features/plan_generation/application/ports.py",
+   "app/features/plan_generation/domain/errors.py",
+   "app/features/plan_generation/infrastructure/__init__.py"
+  ],
+  "app/core/db_retry.py": [
+   "app/__init__.py",
+   "app/core/__init__.py"
+  ],
+  "app/features/plan_generation/infrastructure/job_repo.py": [
+   "app/__init__.py",
+   "app/core/db_retry.py",
+   "app/core/db_thread.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/application/__init__.py",
+   "app/features/plan_generation/application/call_ledger.py",
+   "app/features/plan_generation/application/dispatch_recovery_condition.py",
+   "app/features/plan_generation/application/durable_usage.py",
+   "app/features/plan_generation/application/generation_condition.py",
+   "app/features/plan_generation/application/ports.py",
+   "app/features/plan_generation/domain/__init__.py",
+   "app/features/plan_generation/infrastructure/__init__.py",
+   "app/features/plan_generation/infrastructure/admission.py",
+   "app/features/plan_generation/infrastructure/candidate_checkpoint.py",
+   "app/features/plan_generation/infrastructure/clinical_stages.py",
+   "app/features/plan_generation/infrastructure/historical_settlement.py",
+   "app/features/plan_generation/infrastructure/media_service.py",
+   "app/features/plan_generation/infrastructure/stage_timeline.py",
+   "app/features/plan_generation/infrastructure/unresolved_dispatch.py",
+   "app/features/plan_generation/jobs/identity.py",
+   "app/features/plan_generation/jobs/recovery_budget.py",
+   "app/models/doctor_patient.py",
+   "app/models/llm_usage_log.py",
+   "app/models/plan_generation_call.py",
+   "app/models/plan_generation_episode.py",
+   "app/models/plan_generation_event.py",
+   "app/models/plan_generation_job.py",
+   "app/services/__init__.py",
+   "app/services/generation_episode.py",
+   "app/services/generation_notifications.py"
+  ],
+  "app/features/plan_generation/jobs/recovery_budget.py": [
+   "app/__init__.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/application/generation_condition.py",
+   "app/features/plan_generation/jobs/__init__.py",
+   "app/models/plan_generation_event.py",
+   "app/models/plan_generation_job.py"
+  ],
+  "app/features/plan_generation/jobs/__init__.py": [
+   "app/__init__.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/jobs/__init__.py"
+  ],
+  "app/features/plan_generation/application/generation_condition.py": [
+   "app/__init__.py",
+   "app/core/encryption.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/application/__init__.py",
+   "app/features/plan_generation/application/dispatch_budget.py",
+   "app/features/plan_generation/application/dispatch_recovery_condition.py",
+   "app/features/plan_generation/application/generation_timing.py",
+   "app/features/plan_generation/infrastructure/candidate_checkpoint.py",
+   "app/features/plan_generation/infrastructure/historical_settlement.py",
+   "app/features/plan_generation/infrastructure/unresolved_dispatch.py"
+  ],
+  "app/features/plan_generation/infrastructure/candidate_checkpoint.py": [
+   "app/__init__.py",
+   "app/core/db_retry.py",
+   "app/core/db_thread.py",
+   "app/db/database.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/application/__init__.py",
+   "app/features/plan_generation/application/candidate_pipeline.py",
+   "app/features/plan_generation/application/candidate_recovery.py",
+   "app/features/plan_generation/application/dispatch_budget.py",
+   "app/features/plan_generation/application/generation_condition.py",
+   "app/features/plan_generation/application/llm_functions.py",
+   "app/features/plan_generation/application/ports.py",
+   "app/features/plan_generation/infrastructure/__init__.py",
+   "app/features/plan_generation/infrastructure/call_recorder.py",
+   "app/features/plan_generation/infrastructure/configured_policy.py",
+   "app/features/plan_generation/infrastructure/evidence_retriever.py",
+   "app/features/plan_generation/infrastructure/job_repo.py",
+   "app/features/plan_generation/infrastructure/unresolved_dispatch.py",
+   "app/features/plan_generation/policy/execution_contract.py",
+   "app/features/plan_generation/policy/failure_policy.py",
+   "app/models/plan_generation_call.py",
+   "app/models/plan_generation_job.py"
+  ],
+  "app/features/plan_generation/infrastructure/configured_policy.py": [
+   "app/__init__.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/infrastructure/__init__.py",
+   "app/features/plan_generation/policy/bundle.py",
+   "app/features/plan_generation/settings.py"
+  ],
+  "app/features/plan_generation/infrastructure/unresolved_dispatch.py": [
+   "app/__init__.py",
+   "app/core/config.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/application/candidate_budget.py",
+   "app/features/plan_generation/application/context_estimator.py",
+   "app/features/plan_generation/application/generation_condition.py",
+   "app/features/plan_generation/infrastructure/__init__.py",
+   "app/features/plan_generation/infrastructure/anthropic_provider.py",
+   "app/features/plan_generation/infrastructure/candidate_checkpoint.py",
+   "app/features/plan_generation/infrastructure/gemini_provider.py",
+   "app/features/plan_generation/infrastructure/historical_settlement.py",
+   "app/features/plan_generation/infrastructure/openai_provider.py",
+   "app/features/plan_generation/settings.py",
+   "app/models/plan_generation_call.py",
+   "app/models/plan_generation_event.py",
+   "app/models/plan_generation_job.py"
+  ],
+  "app/features/plan_generation/infrastructure/anthropic_provider.py": [
+   "app/__init__.py",
+   "app/core/config.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/application/ports.py",
+   "app/features/plan_generation/domain/errors.py",
+   "app/features/plan_generation/infrastructure/__init__.py",
+   "app/features/plan_generation/infrastructure/llm_pricing.py",
+   "app/features/plan_generation/settings.py"
+  ],
+  "app/features/plan_generation/infrastructure/historical_settlement.py": [
+   "app/__init__.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/application/generation_condition.py",
+   "app/features/plan_generation/infrastructure/__init__.py",
+   "app/features/plan_generation/infrastructure/unresolved_dispatch.py",
+   "app/features/plan_generation/policy/failure_policy.py",
+   "app/models/plan_generation_call.py",
+   "app/models/plan_generation_event.py",
+   "app/models/plan_generation_job.py",
+   "app/services/generation_episode.py"
+  ],
+  "app/services/generation_episode.py": [
+   "app/__init__.py",
+   "app/models/plan_generation_episode.py",
+   "app/models/plan_generation_job.py",
+   "app/services/__init__.py"
+  ],
+  "app/features/plan_generation/application/context_estimator.py": [
+   "app/__init__.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/application/__init__.py"
+  ],
+  "app/features/plan_generation/application/candidate_pipeline.py": [
+   "app/__init__.py",
+   "app/core/exercise_locale.py",
+   "app/core/phi_deid.py",
+   "app/core/registry_media_authority.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/application/__init__.py",
+   "app/features/plan_generation/application/assessment_source_contract.py",
+   "app/features/plan_generation/application/candidate_budget.py",
+   "app/features/plan_generation/application/claim_provenance_projection.py",
+   "app/features/plan_generation/application/clinical_hold.py",
+   "app/features/plan_generation/application/context_estimator.py",
+   "app/features/plan_generation/application/disclosure_localization.py",
+   "app/features/plan_generation/application/dispatch_budget.py",
+   "app/features/plan_generation/application/evidence_need_routing.py",
+   "app/features/plan_generation/application/fact_authority.py",
+   "app/features/plan_generation/application/function_router.py",
+   "app/features/plan_generation/application/generation_condition.py",
+   "app/features/plan_generation/application/llm_functions.py",
+   "app/features/plan_generation/application/media_binding.py",
+   "app/features/plan_generation/application/phase_namespace.py",
+   "app/features/plan_generation/application/plan_value_contract.py",
+   "app/features/plan_generation/application/ports.py",
+   "app/features/plan_generation/application/recommendation_coverage.py",
+   "app/features/plan_generation/application/registry_naming.py",
+   "app/features/plan_generation/application/safety_review.py",
+   "app/features/plan_generation/application/safety_review_localization.py",
+   "app/features/plan_generation/application/service_tiers.py",
+   "app/features/plan_generation/application/spend_ledger.py",
+   "app/features/plan_generation/application/technical_failure.py",
+   "app/features/plan_generation/application/verifier_source_contract.py",
+   "app/features/plan_generation/domain/entities.py",
+   "app/features/plan_generation/domain/errors.py",
+   "app/features/plan_generation/domain/fact_categories.py",
+   "app/features/plan_generation/domain/finding_subjects.py",
+   "app/features/plan_generation/domain/patient_label_ambiguity.py",
+   "app/features/plan_generation/infrastructure/evidence_retriever.py",
+   "app/features/plan_generation/infrastructure/language_check.py",
+   "app/features/plan_generation/policy/__init__.py",
+   "app/features/plan_generation/policy/bundle.py",
+   "app/features/plan_generation/policy/engine.py",
+   "app/features/plan_generation/policy/execution_contract.py",
+   "app/features/plan_generation/policy/failure_policy.py",
+   "app/features/plan_generation/settings.py",
+   "app/services/prescription_time.py"
+  ],
+  "app/features/plan_generation/application/media_binding.py": [
+   "app/__init__.py",
+   "app/core/registry_media_authority.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/application/__init__.py",
+   "app/features/plan_generation/domain/__init__.py"
+  ],
+  "app/features/plan_generation/application/recommendation_coverage.py": [
+   "app/__init__.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/application/__init__.py",
+   "app/features/plan_generation/application/evidence_need_routing.py"
+  ],
+  "app/features/plan_generation/application/evidence_need_routing.py": [
+   "app/__init__.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/application/__init__.py"
+  ],
+  "app/features/plan_generation/application/phase_namespace.py": [
+   "app/__init__.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/application/__init__.py"
+  ],
+  "app/core/exercise_locale.py": [
+   "app/__init__.py",
+   "app/core/__init__.py",
+   "app/core/uzbek_orthography.py",
+   "app/core/uzbek_translit.py"
+  ],
+  "app/core/uzbek_translit.py": [
+   "app/__init__.py",
+   "app/core/__init__.py"
+  ],
+  "app/core/uzbek_orthography.py": [
+   "app/__init__.py",
+   "app/core/__init__.py"
+  ],
+  "app/features/plan_generation/domain/finding_subjects.py": [
+   "app/__init__.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/domain/__init__.py"
+  ],
+  "app/features/plan_generation/application/assessment_source_contract.py": [
+   "app/__init__.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/application/__init__.py",
+   "app/features/plan_generation/application/evidence_need_routing.py",
+   "app/features/plan_generation/application/llm_functions.py"
+  ],
+  "app/features/plan_generation/domain/patient_label_ambiguity.py": [
+   "app/__init__.py",
+   "app/core/config.py",
+   "app/core/phi_deid.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/domain/__init__.py"
+  ],
+  "app/core/phi_deid.py": [
+   "app/__init__.py",
+   "app/core/__init__.py"
+  ],
+  "app/features/plan_generation/application/verifier_source_contract.py": [
+   "app/__init__.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/application/__init__.py",
+   "app/features/plan_generation/application/llm_functions.py",
+   "app/features/plan_generation/application/recommendation_coverage.py"
+  ],
+  "app/features/plan_generation/application/clinical_hold.py": [
+   "app/__init__.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/application/__init__.py",
+   "app/features/plan_generation/application/llm_functions.py"
+  ],
+  "app/features/plan_generation/infrastructure/language_check.py": [
+   "app/__init__.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/domain/__init__.py",
+   "app/features/plan_generation/domain/entities.py",
+   "app/features/plan_generation/domain/language_detect.py",
+   "app/features/plan_generation/infrastructure/__init__.py"
+  ],
+  "app/features/plan_generation/domain/language_detect.py": [
+   "app/__init__.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/domain/__init__.py"
+  ],
+  "app/features/plan_generation/application/plan_value_contract.py": [
+   "app/__init__.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/application/__init__.py",
+   "app/features/plan_generation/policy/failure_policy.py"
+  ],
+  "app/features/plan_generation/application/safety_review_localization.py": [
+   "app/__init__.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/application/__init__.py"
+  ],
+  "app/features/plan_generation/application/disclosure_localization.py": [
+   "app/__init__.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/application/__init__.py",
+   "app/features/plan_generation/application/candidate_budget.py"
+  ],
+  "app/features/plan_generation/application/fact_authority.py": [
+   "app/__init__.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/application/__init__.py"
+  ],
+  "app/services/prescription_time.py": [
+   "app/__init__.py",
+   "app/services/__init__.py"
+  ],
+  "app/features/plan_generation/application/function_router.py": [
+   "app/__init__.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/application/__init__.py",
+   "app/features/plan_generation/application/llm_functions.py"
+  ],
+  "app/features/plan_generation/application/safety_review.py": [
+   "app/__init__.py",
+   "app/core/uzbek_translit.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/application/__init__.py"
+  ],
+  "app/features/plan_generation/application/technical_failure.py": [
+   "app/__init__.py",
+   "app/core/db_retry.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/application/__init__.py",
+   "app/features/plan_generation/domain/errors.py",
+   "app/services/llm_error_classifier.py"
+  ],
+  "app/features/plan_generation/application/claim_provenance_projection.py": [
+   "app/__init__.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/application/__init__.py",
+   "app/features/plan_generation/domain/entities.py",
+   "app/features/plan_generation/domain/findings.py"
+  ],
+  "app/features/plan_generation/domain/findings.py": [
+   "app/__init__.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/domain/__init__.py"
+  ],
+  "app/features/plan_generation/application/registry_naming.py": [
+   "app/__init__.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/application/__init__.py",
+   "app/features/plan_generation/domain/entities.py",
+   "app/features/plan_generation/infrastructure/language_check.py"
+  ],
+  "app/features/plan_generation/application/generation_timing.py": [
+   "app/__init__.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/application/__init__.py",
+   "app/features/plan_generation/application/dispatch_budget.py"
+  ],
+  "app/features/plan_generation/application/dispatch_recovery_condition.py": [
+   "app/__init__.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/application/__init__.py"
+  ],
+  "app/features/plan_generation/infrastructure/clinical_stages.py": [
+   "app/__init__.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/infrastructure/__init__.py",
+   "app/models/plan_generation_event.py"
+  ],
+  "app/features/plan_generation/application/durable_usage.py": [
+   "app/__init__.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/application/__init__.py",
+   "app/features/plan_generation/application/spend_ledger.py"
+  ],
+  "app/services/generation_notifications.py": [
+   "app/__init__.py",
+   "app/db/rls_session.py",
+   "app/models/notification.py",
+   "app/models/plan_generation_event.py",
+   "app/models/plan_generation_job.py",
+   "app/services/__init__.py",
+   "app/services/notification_delivery_scope.py",
+   "app/services/notification_router.py"
+  ],
+  "app/services/notification_router.py": [
+   "app/__init__.py",
+   "app/core/db_thread.py",
+   "app/models/caregiver.py",
+   "app/models/doctor_patient.py",
+   "app/models/message.py",
+   "app/models/notification.py",
+   "app/models/patient.py",
+   "app/services/__init__.py",
+   "app/services/escalation_policy.py",
+   "app/services/notification_dedup.py",
+   "app/services/notification_delivery_scope.py",
+   "app/services/notification_push_delivery.py",
+   "app/services/notification_service.py",
+   "app/services/notification_surfaces.py",
+   "app/services/notification_templates.py",
+   "app/services/time_policy.py"
+  ],
+  "app/services/notification_templates.py": [
+   "app/__init__.py",
+   "app/core/uzbek_translit.py",
+   "app/models/user.py",
+   "app/services/__init__.py"
+  ],
+  "app/services/notification_push_delivery.py": [
+   "app/__init__.py",
+   "app/core/db_thread.py",
+   "app/db/rls_session.py",
+   "app/models/notification.py",
+   "app/services/__init__.py",
+   "app/services/notification_delivery_scope.py",
+   "app/services/notification_router.py",
+   "app/services/notification_service.py"
+  ],
+  "app/services/notification_service.py": [
+   "app/__init__.py",
+   "app/core/config.py",
+   "app/core/db_thread.py",
+   "app/models/notification.py",
+   "app/models/patient.py",
+   "app/services/__init__.py",
+   "app/services/notification_dedup.py",
+   "app/services/notification_delivery_scope.py",
+   "app/services/notification_surfaces.py",
+   "app/services/notification_templates.py",
+   "app/services/time_policy.py"
+  ],
+  "app/services/time_policy.py": [
+   "app/__init__.py",
+   "app/models/user.py",
+   "app/services/__init__.py"
+  ],
+  "app/services/notification_dedup.py": [
+   "app/__init__.py",
+   "app/models/notification.py",
+   "app/services/__init__.py"
+  ],
+  "app/services/notification_delivery_scope.py": [
+   "app/__init__.py",
+   "app/db/rls_session.py",
+   "app/services/__init__.py"
+  ],
+  "app/db/rls_session.py": [
+   "app/__init__.py",
+   "app/db/__init__.py",
+   "app/db/rls.py",
+   "app/db/rls_context_guard.py"
+  ],
+  "app/db/rls_context_guard.py": [
+   "app/__init__.py",
+   "app/db/__init__.py"
+  ],
+  "app/db/__init__.py": [
+   "app/__init__.py",
+   "app/db/__init__.py"
+  ],
+  "app/db/rls.py": [
+   "app/__init__.py",
+   "app/db/__init__.py",
+   "app/models/caregiver.py",
+   "app/services/feature_flags.py"
+  ],
+  "app/services/feature_flags.py": [
+   "app/__init__.py",
+   "app/models/feature_flag.py",
+   "app/services/__init__.py"
+  ],
+  "app/services/escalation_policy.py": [
+   "app/__init__.py",
+   "app/models/doctor_clinic_membership.py",
+   "app/models/doctor_patient.py",
+   "app/models/patient.py",
+   "app/models/user.py",
+   "app/services/__init__.py"
+  ],
+  "app/features/plan_generation/jobs/identity.py": [
+   "app/__init__.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/jobs/__init__.py"
+  ],
+  "app/features/plan_generation/infrastructure/media_service.py": [
+   "app/__init__.py",
+   "app/core/config.py",
+   "app/core/db_thread.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/application/media_binding.py",
+   "app/features/plan_generation/application/plan_edit_history.py",
+   "app/features/plan_generation/domain/__init__.py",
+   "app/features/plan_generation/infrastructure/__init__.py",
+   "app/features/plan_generation/infrastructure/job_repo.py",
+   "app/features/plan_generation/infrastructure/media_ingestion.py",
+   "app/models/plan_exercise.py",
+   "app/models/plan_generation_job.py",
+   "app/models/plan_generation_media.py",
+   "app/models/plan_media_import.py",
+   "app/models/rehab_plan.py"
+  ],
+  "app/features/plan_generation/application/plan_edit_history.py": [
+   "app/__init__.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/application/__init__.py",
+   "app/features/plan_generation/application/claim_provenance_projection.py"
+  ],
+  "app/features/plan_generation/infrastructure/media_ingestion.py": [
+   "app/__init__.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/infrastructure/__init__.py"
+  ],
+  "app/features/plan_generation/infrastructure/stage_timeline.py": [
+   "app/__init__.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/infrastructure/__init__.py",
+   "app/models/plan_generation_call.py"
+  ],
+  "app/features/plan_generation/infrastructure/admission.py": [
+   "app/__init__.py",
+   "app/core/config.py",
+   "app/db/generation_admission.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/infrastructure/__init__.py",
+   "app/models/plan_generation_job.py"
+  ],
+  "app/db/generation_admission.py": [
+   "app/__init__.py",
+   "app/db/__init__.py"
+  ],
+  "app/services/circuit_breaker.py": [
+   "app/__init__.py",
+   "app/core/config.py",
+   "app/services/__init__.py"
+  ],
+  "app/features/plan_generation/infrastructure/fallback_provider.py": [
+   "app/__init__.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/application/candidate_recovery.py",
+   "app/features/plan_generation/application/ports.py",
+   "app/features/plan_generation/domain/errors.py",
+   "app/features/plan_generation/infrastructure/__init__.py",
+   "app/features/plan_generation/infrastructure/rate_limit_retry_provider.py",
+   "app/services/circuit_breaker.py",
+   "app/services/llm_error_classifier.py"
+  ],
+  "app/core/assignment_guard.py": [
+   "app/__init__.py",
+   "app/core/__init__.py"
+  ],
+  "app/features/plan_generation/infrastructure/patient_repo.py": [
+   "app/__init__.py",
+   "app/core/db_thread.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/application/ports.py",
+   "app/features/plan_generation/domain/__init__.py",
+   "app/features/plan_generation/infrastructure/__init__.py",
+   "app/models/baseline_assessment.py",
+   "app/models/caregiver.py",
+   "app/models/caregiver_observation.py",
+   "app/models/daily_log.py",
+   "app/models/doctor_patient.py",
+   "app/models/nurse_visit.py",
+   "app/models/outcome_tracking.py",
+   "app/models/patient.py",
+   "app/models/patient_allergy.py",
+   "app/models/patient_lab_result.py",
+   "app/models/patient_medication.py",
+   "app/models/patient_vital_sign.py",
+   "app/models/rehab_plan.py",
+   "app/services/plan_limit_service.py"
+  ],
+  "app/api/deps/__init__.py": [
+   "app/__init__.py",
+   "app/api/__init__.py",
+   "app/api/deps/__init__.py",
+   "app/api/deps/patient_access.py",
+   "app/api/deps/tenant.py",
+   "app/core/config.py",
+   "app/core/exception_handler.py",
+   "app/core/messages.py",
+   "app/core/security.py",
+   "app/db/database.py",
+   "app/db/rls_session.py",
+   "app/models/caregiver.py",
+   "app/models/clinic.py",
+   "app/models/doctor.py",
+   "app/models/user.py",
+   "app/models/user_session.py",
+   "app/services/doctor_specialty.py"
+  ],
+  "app/api/deps/patient_access.py": [
+   "app/__init__.py",
+   "app/api/__init__.py",
+   "app/api/deps/__init__.py",
+   "app/api/deps/territorial_access.py",
+   "app/models/caregiver.py",
+   "app/models/doctor_patient.py",
+   "app/models/nurse_visit.py",
+   "app/models/patient.py",
+   "app/models/user.py"
+  ],
+  "app/api/deps/territorial_access.py": [
+   "app/__init__.py",
+   "app/api/__init__.py",
+   "app/api/deps/__init__.py",
+   "app/models/territory.py"
+  ],
+  "app/api/__init__.py": [
+   "app/__init__.py",
+   "app/api/__init__.py"
+  ],
+  "app/core/exception_handler.py": [
+   "app/__init__.py",
+   "app/core/__init__.py",
+   "app/core/config.py",
+   "app/core/messages.py"
+  ],
+  "app/core/messages.py": [
+   "app/__init__.py",
+   "app/core/__init__.py",
+   "app/core/request_context.py",
+   "app/core/uzbek_translit.py"
+  ],
+  "app/core/request_context.py": [
+   "app/__init__.py",
+   "app/core/__init__.py"
+  ],
+  "app/core/security.py": [
+   "app/__init__.py",
+   "app/core/__init__.py",
+   "app/core/config.py"
+  ],
+  "app/api/deps/tenant.py": [
+   "app/__init__.py",
+   "app/api/__init__.py",
+   "app/api/deps/__init__.py",
+   "app/core/config.py",
+   "app/core/security.py",
+   "app/core/session_guard.py",
+   "app/db/database.py",
+   "app/db/rls_session.py",
+   "app/models/caregiver.py",
+   "app/models/clinic.py",
+   "app/models/clinic_domain.py",
+   "app/models/doctor_clinic_membership.py",
+   "app/models/nurse_visit.py",
+   "app/models/patient.py",
+   "app/models/user.py",
+   "app/services/feature_flags.py"
+  ],
+  "app/core/session_guard.py": [
+   "app/__init__.py",
+   "app/core/__init__.py",
+   "app/models/user_session.py"
+  ],
+  "app/services/doctor_specialty.py": [
+   "app/__init__.py",
+   "app/db/database.py",
+   "app/models/clinic.py",
+   "app/models/doctor.py",
+   "app/models/doctor_clinic_membership.py",
+   "app/models/eb_notification.py",
+   "app/services/__init__.py",
+   "app/services/specialty_domains.py"
+  ],
+  "app/services/specialty_domains.py": [
+   "app/__init__.py",
+   "app/services/__init__.py",
+   "app/services/eb_ingestion_service.py"
+  ],
+  "app/services/eb_ingestion_service.py": [
+   "app/__init__.py",
+   "app/core/db_thread.py",
+   "app/models/eb_notification.py",
+   "app/services/__init__.py",
+   "app/services/rehab/pubmed_service.py"
+  ],
+  "app/services/plan_limit_service.py": [
+   "app/__init__.py",
+   "app/core/config.py",
+   "app/models/rehab_plan.py",
+   "app/services/__init__.py"
+  ],
+  "app/features/plan_generation/infrastructure/patient_identity.py": [
+   "app/__init__.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/domain/errors.py",
+   "app/features/plan_generation/infrastructure/__init__.py",
+   "app/models/patient.py",
+   "app/models/user.py"
+  ],
+  "app/features/plan_generation/application/candidate_runner.py": [
+   "app/__init__.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/application/__init__.py",
+   "app/features/plan_generation/application/candidate_pipeline.py",
+   "app/features/plan_generation/application/candidate_recovery.py",
+   "app/features/plan_generation/application/clinical_hold_presentation.py",
+   "app/features/plan_generation/application/ports.py",
+   "app/features/plan_generation/application/review_localization.py",
+   "app/features/plan_generation/application/safety_review.py",
+   "app/features/plan_generation/domain/entities.py",
+   "app/features/plan_generation/domain/errors.py",
+   "app/features/plan_generation/domain/finding_subjects.py",
+   "app/features/plan_generation/domain/findings.py",
+   "app/features/plan_generation/policy/failure_policy.py"
+  ],
+  "app/features/plan_generation/application/clinical_hold_presentation.py": [
+   "app/__init__.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/application/__init__.py"
+  ],
+  "app/features/plan_generation/application/review_localization.py": [
+   "app/__init__.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/application/__init__.py"
+  ],
+  "app/core/telemetry.py": [
+   "app/__init__.py",
+   "app/core/__init__.py",
+   "app/core/config_contract.py",
+   "app/core/request_context.py"
+  ],
+  "app/features/plan_generation/jobs/failure_audit.py": [
+   "app/__init__.py",
+   "app/core/db_thread.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/jobs/__init__.py",
+   "app/services/audit_service.py"
+  ],
+  "app/services/audit_service.py": [
+   "app/__init__.py",
+   "app/core/manifest.py",
+   "app/db/database.py",
+   "app/models/ai_audit_log.py",
+   "app/services/__init__.py"
+  ],
+  "app/core/manifest.py": [
+   "app/__init__.py",
+   "app/core/__init__.py"
+  ],
+  "app/features/plan_generation/jobs/recovery.py": [
+   "app/__init__.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/infrastructure/job_repo.py",
+   "app/features/plan_generation/infrastructure/plan_writer.py",
+   "app/features/plan_generation/jobs/__init__.py",
+   "app/features/plan_generation/jobs/identity.py",
+   "app/features/plan_generation/jobs/recovery_budget.py",
+   "app/models/plan_generation_event.py",
+   "app/models/plan_generation_job.py",
+   "app/models/rehab_plan.py"
+  ],
+  "app/features/plan_generation/infrastructure/plan_writer.py": [
+   "app/__init__.py",
+   "app/core/db_retry.py",
+   "app/core/db_thread.py",
+   "app/core/encryption.py",
+   "app/core/registry_media_authority.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/application/candidate_delivery.py",
+   "app/features/plan_generation/application/candidate_pipeline.py",
+   "app/features/plan_generation/application/media_binding.py",
+   "app/features/plan_generation/application/patient_projection.py",
+   "app/features/plan_generation/application/ports.py",
+   "app/features/plan_generation/domain/__init__.py",
+   "app/features/plan_generation/domain/errors.py",
+   "app/features/plan_generation/domain/findings.py",
+   "app/features/plan_generation/infrastructure/__init__.py",
+   "app/features/plan_generation/infrastructure/registry_media_projection.py",
+   "app/models/exercise_library.py",
+   "app/models/patient_medication.py",
+   "app/models/plan_generation_job.py",
+   "app/models/rehab_plan.py",
+   "app/services/exercise_schedule.py",
+   "app/services/medication_schedule.py",
+   "app/services/prescription_time.py",
+   "app/services/rehab/doctor_signoff_service.py",
+   "app/services/territorial_assignment.py"
+  ],
+  "app/features/plan_generation/application/patient_projection.py": [
+   "app/__init__.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/application/__init__.py",
+   "app/features/plan_generation/domain/plan_goals.py",
+   "app/features/plan_generation/infrastructure/plan_writer.py",
+   "app/services/exercise_schedule.py"
+  ],
+  "app/features/plan_generation/domain/plan_goals.py": [
+   "app/__init__.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/domain/__init__.py"
+  ],
+  "app/services/exercise_schedule.py": [
+   "app/__init__.py",
+   "app/domain/exercise_frequency.py",
+   "app/services/__init__.py"
+  ],
+  "app/features/plan_generation/application/candidate_delivery.py": [
+   "app/__init__.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/application/__init__.py",
+   "app/features/plan_generation/application/candidate_pipeline.py"
+  ],
+  "app/features/plan_generation/infrastructure/registry_media_projection.py": [
+   "app/__init__.py",
+   "app/core/registry_media_authority.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/infrastructure/__init__.py",
+   "app/models/exercise_library.py"
+  ],
+  "app/services/medication_schedule.py": [
+   "app/__init__.py",
+   "app/core/config.py",
+   "app/services/__init__.py",
+   "app/services/prescription_time.py"
+  ],
+  "app/services/rehab/doctor_signoff_service.py": [
+   "app/__init__.py",
+   "app/models/doctor_signoff.py",
+   "app/models/evidence_ledger.py",
+   "app/services/__init__.py",
+   "app/services/rehab/__init__.py",
+   "app/services/rehab/evidence_ledger_service.py"
+  ],
+  "app/services/rehab/evidence_ledger_service.py": [
+   "app/__init__.py",
+   "app/core/config.py",
+   "app/models/evidence_ledger.py",
+   "app/models/plan_expiration.py",
+   "app/models/plan_item_evidence.py",
+   "app/models/plan_lineage.py",
+   "app/services/__init__.py",
+   "app/services/rehab/__init__.py"
+  ],
+  "app/services/territorial_assignment.py": [
+   "app/__init__.py",
+   "app/models/audit_log.py",
+   "app/models/patient.py",
+   "app/models/territory.py",
+   "app/services/__init__.py"
+  ],
+  "app/features/plan_generation/infrastructure/ledger_writer.py": [
+   "app/__init__.py",
+   "app/core/config.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/application/ports.py",
+   "app/features/plan_generation/domain/__init__.py",
+   "app/features/plan_generation/infrastructure/__init__.py",
+   "app/features/plan_generation/settings.py",
+   "app/models/evidence_ledger.py"
+  ],
+  "app/features/plan_generation/infrastructure/exercise_repo.py": [
+   "app/__init__.py",
+   "app/core/db_thread.py",
+   "app/core/registry_media_authority.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/application/ports.py",
+   "app/features/plan_generation/application/registry_targeting.py",
+   "app/features/plan_generation/domain/dose_applicability.py",
+   "app/features/plan_generation/infrastructure/__init__.py",
+   "app/models/exercise_library.py",
+   "app/models/plan_generation_job.py"
+  ],
+  "app/features/plan_generation/application/registry_targeting.py": [
+   "app/__init__.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/application/__init__.py"
+  ],
+  "app/features/plan_generation/infrastructure/request_receipts.py": [
+   "app/__init__.py",
+   "app/core/db_thread.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/infrastructure/__init__.py",
+   "app/features/plan_generation/infrastructure/job_repo.py",
+   "app/features/plan_generation/infrastructure/unresolved_dispatch.py",
+   "app/models/plan_generation_job.py",
+   "app/models/plan_generation_request_receipt.py",
+   "app/services/generation_episode.py"
+  ],
+  "app/features/plan_generation/infrastructure/media_capacity.py": [
+   "app/__init__.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/infrastructure/__init__.py",
+   "app/features/plan_generation/infrastructure/media_ingestion.py",
+   "app/features/plan_generation/infrastructure/media_service.py",
+   "app/models/plan_generation_media.py",
+   "app/models/plan_media_import.py",
+   "app/models/user.py"
+  ],
+  "app/features/plan_generation/infrastructure/clinical_reason_recovery.py": [
+   "app/__init__.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/infrastructure/__init__.py",
+   "app/models/plan_generation_call.py",
+   "app/models/plan_generation_job.py"
+  ],
+  "app/features/plan_generation/infrastructure/activation_transaction.py": [
+   "app/__init__.py",
+   "app/core/db_thread.py",
+   "app/domain/plan/lifecycle.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/application/activate_use_case.py",
+   "app/features/plan_generation/domain/__init__.py",
+   "app/features/plan_generation/infrastructure/__init__.py",
+   "app/models/plan_activation_receipt.py",
+   "app/models/plan_generation_job.py",
+   "app/models/rehab_plan.py"
+  ],
+  "app/features/plan_generation/application/activate_use_case.py": [
+   "app/__init__.py",
+   "app/core/db_retry.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/application/__init__.py",
+   "app/features/plan_generation/application/approval_use_case.py",
+   "app/features/plan_generation/application/ports.py",
+   "app/features/plan_generation/domain/__init__.py"
+  ],
+  "app/features/plan_generation/application/approval_use_case.py": [
+   "app/__init__.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/application/__init__.py",
+   "app/features/plan_generation/application/candidate_delivery.py",
+   "app/features/plan_generation/application/candidate_pipeline.py",
+   "app/features/plan_generation/application/canonical_plan_edit.py",
+   "app/features/plan_generation/application/claim_provenance_projection.py",
+   "app/features/plan_generation/application/media_binding.py",
+   "app/features/plan_generation/application/plan_edit_history.py",
+   "app/features/plan_generation/application/ports.py",
+   "app/features/plan_generation/application/safety_review.py",
+   "app/features/plan_generation/domain/__init__.py",
+   "app/features/plan_generation/domain/findings.py",
+   "app/features/plan_generation/domain/retired_plan_fields.py",
+   "app/features/plan_generation/infrastructure/plan_writer.py"
+  ],
+  "app/features/plan_generation/domain/retired_plan_fields.py": [
+   "app/__init__.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/domain/__init__.py"
+  ],
+  "app/features/plan_generation/application/canonical_plan_edit.py": [
+   "app/__init__.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/application/__init__.py",
+   "app/features/plan_generation/application/candidate_pipeline.py",
+   "app/features/plan_generation/domain/__init__.py"
+  ],
+  "app/features/plan_generation/domain/progress_steps.py": [
+   "app/__init__.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/domain/__init__.py"
+  ],
+  "app/features/plan_generation/domain/case_history_limits.py": [
+   "app/__init__.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/domain/__init__.py"
+  ],
+  "app/features/plan_generation/application/usage_completeness.py": [
+   "app/__init__.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/application/__init__.py"
+  ],
+  "app/features/plan_generation/application/poll_condition.py": [
+   "app/__init__.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/application/__init__.py",
+   "app/features/plan_generation/application/dispatch_budget.py",
+   "app/features/plan_generation/application/dispatch_recovery_condition.py",
+   "app/features/plan_generation/application/generation_condition.py"
+  ],
+  "app/features/plan_generation/api/schemas.py": [
+   "app/__init__.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/api/__init__.py",
+   "app/features/plan_generation/domain/case_history_limits.py",
+   "app/features/plan_generation/domain/entities.py"
+  ],
+  "app/features/plan_generation/api/__init__.py": [
+   "app/__init__.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/api/__init__.py"
+  ],
+  "app/features/plan_generation/api/routes.py": [
+   "app/__init__.py",
+   "app/api/deps/__init__.py",
+   "app/api/deps/patient_access.py",
+   "app/core/config.py",
+   "app/core/db_thread.py",
+   "app/core/exception_handler.py",
+   "app/core/messages.py",
+   "app/core/telemetry.py",
+   "app/db/database.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/api/__init__.py",
+   "app/features/plan_generation/api/media_routes.py",
+   "app/features/plan_generation/api/schemas.py",
+   "app/features/plan_generation/application/activate_use_case.py",
+   "app/features/plan_generation/application/approval_use_case.py",
+   "app/features/plan_generation/application/candidate_runner.py",
+   "app/features/plan_generation/application/clinical_hold_presentation.py",
+   "app/features/plan_generation/application/durable_usage.py",
+   "app/features/plan_generation/application/generation_condition.py",
+   "app/features/plan_generation/application/generation_timing.py",
+   "app/features/plan_generation/application/media_binding.py",
+   "app/features/plan_generation/application/patient_projection.py",
+   "app/features/plan_generation/application/poll_condition.py",
+   "app/features/plan_generation/application/review_localization.py",
+   "app/features/plan_generation/application/usage_completeness.py",
+   "app/features/plan_generation/domain/__init__.py",
+   "app/features/plan_generation/domain/dose_applicability.py",
+   "app/features/plan_generation/domain/errors.py",
+   "app/features/plan_generation/domain/findings.py",
+   "app/features/plan_generation/domain/patient_label_ambiguity.py",
+   "app/features/plan_generation/domain/progress_steps.py",
+   "app/features/plan_generation/domain/retired_plan_fields.py",
+   "app/features/plan_generation/domain/source_documents.py",
+   "app/features/plan_generation/infrastructure/activation_transaction.py",
+   "app/features/plan_generation/infrastructure/admission.py",
+   "app/features/plan_generation/infrastructure/candidate_checkpoint.py",
+   "app/features/plan_generation/infrastructure/clinical_reason_recovery.py",
+   "app/features/plan_generation/infrastructure/clinical_stages.py",
+   "app/features/plan_generation/infrastructure/configured_policy.py",
+   "app/features/plan_generation/infrastructure/exercise_repo.py",
+   "app/features/plan_generation/infrastructure/job_repo.py",
+   "app/features/plan_generation/infrastructure/patient_context_snapshot.py",
+   "app/features/plan_generation/infrastructure/plan_writer.py",
+   "app/features/plan_generation/infrastructure/registry_media_projection.py",
+   "app/features/plan_generation/infrastructure/request_receipts.py",
+   "app/features/plan_generation/infrastructure/stage_timeline.py",
+   "app/features/plan_generation/jobs/worker.py",
+   "app/features/plan_generation/settings.py",
+   "app/models/clinical_document.py",
+   "app/models/exercise_library.py",
+   "app/models/patient.py",
+   "app/models/patient_medication.py",
+   "app/models/plan_generation_job.py",
+   "app/models/rehab_plan.py",
+   "app/schemas/common.py",
+   "app/services/__init__.py",
+   "app/services/generation_episode.py",
+   "app/services/notification_router.py",
+   "app/services/plan_limit_service.py",
+   "app/services/teach_back_catalogue.py"
+  ],
+  "app/services/teach_back_catalogue.py": [
+   "app/__init__.py",
+   "app/models/patient_medication.py",
+   "app/models/rehab_plan.py",
+   "app/services/__init__.py",
+   "app/services/teach_back.py"
+  ],
+  "app/services/teach_back.py": [
+   "app/__init__.py",
+   "app/models/patient_teach_back.py",
+   "app/services/__init__.py",
+   "app/services/notification_router.py"
+  ],
+  "app/schemas/common.py": [
+   "app/__init__.py",
+   "app/schemas/__init__.py"
+  ],
+  "app/schemas/__init__.py": [
+   "app/__init__.py",
+   "app/schemas/__init__.py"
+  ],
+  "app/features/plan_generation/api/media_routes.py": [
+   "app/__init__.py",
+   "app/api/deps/__init__.py",
+   "app/api/deps/patient_access.py",
+   "app/core/config.py",
+   "app/core/db_thread.py",
+   "app/db/database.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/api/__init__.py",
+   "app/features/plan_generation/infrastructure/media_capacity.py",
+   "app/features/plan_generation/infrastructure/media_ingestion.py",
+   "app/features/plan_generation/infrastructure/media_service.py",
+   "app/models/plan_exercise.py",
+   "app/models/plan_generation_job.py",
+   "app/models/plan_generation_media.py",
+   "app/models/rehab_plan.py"
+  ],
+  "app/features/plan_generation/api/exception_handlers.py": [
+   "app/__init__.py",
+   "app/features/__init__.py",
+   "app/features/plan_generation/__init__.py",
+   "app/features/plan_generation/api/__init__.py",
+   "app/features/plan_generation/domain/errors.py"
+  ]
+ }
+}

@@ -1,0 +1,60 @@
+auth {
+  mode: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+headers {
+  Accept: application/json
+  X-Clinic-Slug: {{clinicSlug}}
+}
+
+script:post-response {
+  // One place to explain the two failures that cost a mobile developer an
+  // afternoon, instead of 146 copies of the same comment.
+  if (res.getStatus() === 401) {
+    console.log("401 - run '01 Auth and Session > Login' first, or the 30-minute access token expired.");
+  }
+  if (res.getStatus() === 404 && String(req.getUrl()).includes("api.uzcure.com")) {
+    console.log("404 on api.uzcure.com is expected: patient-screen endpoints are mounted ONLY on the mobile service. Switch the environment.");
+  }
+}
+
+tests {
+  test("the service answered without a server error", function () {
+    expect(res.getStatus()).to.be.below(500);
+  });
+
+  test("a JSON body parsed", function () {
+    if (res.getStatus() === 204 || !res.getBody()) return;
+    expect(res.getBody()).to.not.equal(null);
+  });
+}
+
+docs {
+  # UzCure Mobile API
+
+  Every request the patient, doctor and caregiver apps are allowed to call --
+  generated from `app/bootstrap/mobile_routes.py`, the same manifest the deployed
+  service mounts.
+
+  ## Start here
+  1. Pick an environment (top right). `Local` needs the API running on port 8000.
+  2. Copy `.env.example` to `.env` and fill in the phone numbers and passwords.
+  3. Run `01 Auth and Session > Login`. It stores the token every other request uses.
+  4. Run the relevant list/create request to capture a record ID before sending a dependent request.
+
+  Fresh collections scaffold only Local. Add a separately verified isolated staging
+  environment yourself; inherited environment files are never overwritten.
+
+  ## Two things that surprise everyone
+  - **These endpoints are mobile-only.** `api.uzcure.com` returns 404 for
+    `/api/patient/*`. The mobile service is a separate deployment of the same image
+    with a smaller route table.
+  - **The access token lasts 30 minutes.** When requests start returning 401, send
+    Login again (or `Refresh access token`).
+
+  Current guide: `Bruno/README.md`. Older mobile guides are historical context.
+}

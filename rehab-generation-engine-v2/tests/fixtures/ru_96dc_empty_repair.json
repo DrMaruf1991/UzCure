@@ -1,0 +1,58 @@
+{
+  "job_id": "96dcf6d366ca4318a2b79d8b5114beef",
+  "authored_drug_interactions": [
+    {
+      "title": "Rivaroxaban и риск травматического кровотечения",
+      "description": "На фоне нарушения равновесия, менее устойчивых поворотов и страха падения приём Rivaroxaban требует усиленной профилактики падений и оценки после любого падения, особенно при ударе головой.",
+      "severity": "Caution"
+    }
+  ],
+  "repair_patch": {
+    "claim_path": "drug_interactions",
+    "action": "REPLACE",
+    "plan_value_json": "[]",
+    "provenance": {
+      "channel": "DERIVED_STRUCTURE",
+      "derivation_rule_id": "server:plan-leaf"
+    },
+    "preserved_reason_codes": [
+      "EVIDENCE_NOT_ENTAILING",
+      "UNSUPPORTED_FALL_HEAD_INJURY_MANAGEMENT"
+    ]
+  },
+  "recheck_plan": {
+    "drug_interactions": [],
+    "reassessment": [
+      "Повторно измерить сгибание и дефицит разгибания правого колена через 4 недели.",
+      "Оценить Timed Up and Go и Berg Balance Scale.",
+      "Сведения о состоянии раны, одышке, ортостатических симптомах и падениях не представлены.",
+      "Проверить способность безопасно выполнять перемещения в кровати, туалетные перемещения, купание, одевание нижней части тела и обувание.",
+      "Представленные исследования не устанавливают индивидуальные критерии добавления тренировки ходьбы, баланса стоя, велотренажёра или упражнений с сопротивлением."
+    ]
+  },
+  "recheck_refusals": [
+    {
+      "claim_path": "drug_interactions",
+      "verdict": "NOT_APPLICABLE",
+      "reason_codes": [
+        "NO_CONSEQUENTIAL_CLAIM",
+        "EMPTY_STRUCTURE"
+      ],
+      "source_ids": [],
+      "repairable": false
+    },
+    {
+      "claim_path": "reassessment.2",
+      "verdict": "INSUFFICIENT_INFORMATION",
+      "reason_codes": [
+        "MISSING_FACT_UNVERIFIED"
+      ],
+      "source_ids": [
+        "absence_4b11e0f8e70ba1435f839d6107f30414_1",
+        "absence_4b11e0f8e70ba1435f839d6107f30414_4"
+      ],
+      "repairable": true,
+      "repair_instruction": "Удалить слова «и падениях»: отсутствие сведений о падениях отдельно не задокументировано."
+    }
+  ]
+}

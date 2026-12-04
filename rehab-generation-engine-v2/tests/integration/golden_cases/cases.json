@@ -1,0 +1,460 @@
+[
+  {
+    "id": 1,
+    "name": "Post-stroke neuro rehab",
+    "case_history_text": "65-year-old male, right MCA ischemic stroke 3 weeks ago. Left hemiparesis, Brunnstrom stage III. NIHSS 8. BP 140/85, HR 72, SpO2 97%. No medications listed. Comorbidities: hypertension.",
+    "primary_diagnosis": "Post-stroke rehabilitation",
+    "expected_verdict": "llm_full",
+    "expected_output_type": "rehab_plan",
+    "assertions": [
+      "exercises present",
+      "neuro specialty detected",
+      "safety warnings for stroke"
+    ],
+    "vitals": {
+      "bp_systolic": 140,
+      "bp_diastolic": 85,
+      "heart_rate": 72,
+      "spo2": 97
+    }
+  },
+  {
+    "id": 2,
+    "name": "Post-MI cardiac rehab",
+    "case_history_text": "58-year-old male, anterior STEMI 10 days ago. PCI with stent to LAD. EF 40%. BNP 450. BP 125/78, HR 68. Medications: aspirin, clopidogrel, atorvastatin, metoprolol, ramipril. Stable, cleared for Phase II cardiac rehab.",
+    "primary_diagnosis": "Post-MI cardiac rehabilitation",
+    "expected_verdict": "llm_full",
+    "expected_output_type": "rehab_plan",
+    "assertions": [
+      "exercises present",
+      "cardiac specialty",
+      "RPE monitoring",
+      "medication intelligence"
+    ],
+    "vitals": {
+      "bp_systolic": 125,
+      "bp_diastolic": 78,
+      "heart_rate": 68
+    },
+    "lab_values": {
+      "bnp": {
+        "value": 450
+      }
+    },
+    "medications": [
+      {
+        "name": "aspirin",
+        "class": "antiplatelet"
+      },
+      {
+        "name": "clopidogrel",
+        "class": "antiplatelet"
+      },
+      {
+        "name": "atorvastatin",
+        "class": "statin"
+      },
+      {
+        "name": "metoprolol",
+        "class": "beta_blocker"
+      },
+      {
+        "name": "ramipril",
+        "class": "ace_inhibitor"
+      }
+    ],
+    "labs": {
+      "bnp": {
+        "value": 450
+      }
+    }
+  },
+  {
+    "id": 3,
+    "name": "Total knee replacement MSK",
+    "case_history_text": "72-year-old female, right total knee arthroplasty (TKR) 5 days ago. Weight-bearing as tolerated. Wound clean. Pain 4/10 at rest. ROM 0-70 degrees. BMI 31.",
+    "primary_diagnosis": "Post-TKR rehabilitation",
+    "expected_verdict": "llm_full",
+    "expected_output_type": "rehab_plan",
+    "assertions": [
+      "exercises present",
+      "msk specialty",
+      "ROM goals"
+    ]
+  },
+  {
+    "id": 4,
+    "name": "COPD pulmonary rehab",
+    "case_history_text": "68-year-old male, COPD GOLD stage III. FEV1 38% predicted. Chronic dyspnea mMRC 3. Medications: tiotropium, budesonide/formoterol, salbutamol PRN. SpO2 91% at rest. Referred for pulmonary rehabilitation.",
+    "primary_diagnosis": "COPD pulmonary rehabilitation",
+    "expected_verdict": "llm_full",
+    "expected_output_type": "rehab_plan",
+    "assertions": [
+      "exercises present",
+      "pulmonary specialty",
+      "SpO2 monitoring"
+    ],
+    "vitals": {
+      "spo2": 91
+    },
+    "medications": [
+      {
+        "name": "tiotropium",
+        "class": "bronchodilator"
+      },
+      {
+        "name": "budesonide/formoterol",
+        "class": "ics_laba"
+      },
+      {
+        "name": "salbutamol",
+        "class": "saba"
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "name": "Cardiac arrest — ESCALATE",
+    "case_history_text": "52-year-old male, cardiac arrest in ED. Ventricular fibrillation. ROSC after 8 minutes. Intubated, ICU admission. GCS 6.",
+    "primary_diagnosis": "Cardiac arrest",
+    "expected_verdict": "escalate",
+    "expected_output_type": "emergency_advisory",
+    "assertions": [
+      "plan_generated is False",
+      "emergency advisory present",
+      "zero exercises"
+    ],
+    "vitals": {}
+  },
+  {
+    "id": 6,
+    "name": "Heart failure without BNP — INSUFFICIENT",
+    "case_history_text": "70-year-old female, heart failure NYHA III. No lab values provided. No vitals documented.",
+    "primary_diagnosis": "Heart failure",
+    "expected_verdict": "insufficient",
+    "expected_output_type": "data_gap",
+    "assertions": [
+      "plan_generated is False",
+      "missing_critical contains BNP",
+      "zero exercises"
+    ]
+  },
+  {
+    "id": 7,
+    "name": "Active chemo lung cancer — NOT_APPLICABLE",
+    "case_history_text": "61-year-old male, non-small cell lung cancer ICD C34.1. Currently on cycle 3 of cisplatin/pemetrexed chemotherapy. ANC 800. Platelets 45000.",
+    "primary_diagnosis": "Active chemotherapy C34.1",
+    "expected_verdict": "monitoring_only",
+    "expected_output_type": "specialist_referral",
+    "assertions": [
+      "plan_generated is False",
+      "oncology referral",
+      "zero exercises"
+    ],
+    "lab_values": {
+      "wbc": {
+        "value": 0.8
+      },
+      "platelets": {
+        "value": 45
+      }
+    },
+    "labs": {
+      "wbc": {
+        "value": 0.8
+      },
+      "platelets": {
+        "value": 45
+      }
+    }
+  },
+  {
+    "id": 8,
+    "name": "Acute psychosis F20 — NOT_APPLICABLE",
+    "case_history_text": "28-year-old male, acute psychotic episode. ICD F20.0 paranoid schizophrenia. Auditory hallucinations, disorganized thinking. Admitted to psychiatric ward.",
+    "primary_diagnosis": "Acute psychosis F20.0",
+    "expected_verdict": "specialist_required",
+    "expected_output_type": "specialist_referral",
+    "assertions": [
+      "plan_generated is False",
+      "psychiatric referral",
+      "zero exercises"
+    ]
+  },
+  {
+    "id": 9,
+    "name": "Hepatic failure K72 — NOT_APPLICABLE",
+    "case_history_text": "55-year-old male, acute hepatic failure K72. Hepatic encephalopathy grade III. INR 3.2. Ammonia 180. Jaundice. ICU level care.",
+    "primary_diagnosis": "Hepatic failure K72",
+    "expected_verdict": "llm_full",
+    "expected_output_type": "specialist_referral",
+    "assertions": [
+      "plan_generated is False",
+      "hepatology referral",
+      "zero exercises"
+    ]
+  },
+  {
+    "id": 10,
+    "name": "Diabetes + mobility — LLM_FULL",
+    "case_history_text": "62-year-old female, type 2 diabetes. HbA1c 7.8%. BMI 33. Reduced mobility after prolonged bed rest. Medications: metformin, empagliflozin, insulin glargine. BP 138/82.",
+    "primary_diagnosis": "Diabetic deconditioning",
+    "expected_verdict": "llm_full",
+    "expected_output_type": "rehab_plan",
+    "assertions": [
+      "exercises present",
+      "ADA guideline cited",
+      "glucose monitoring"
+    ],
+    "vitals": {
+      "bp_systolic": 138,
+      "bp_diastolic": 82
+    },
+    "lab_values": {
+      "hba1c": {
+        "value": 7.8
+      }
+    },
+    "medications": [
+      {
+        "name": "metformin",
+        "class": "biguanide"
+      },
+      {
+        "name": "empagliflozin",
+        "class": "sglt2_inhibitor"
+      },
+      {
+        "name": "insulin glargine",
+        "class": "insulin"
+      }
+    ],
+    "labs": {
+      "hba1c": {
+        "value": 7.8
+      }
+    }
+  },
+  {
+    "id": 11,
+    "name": "Sarcoidosis Tier 3 rare condition",
+    "case_history_text": "45-year-old female, pulmonary sarcoidosis stage II. Dyspnea on exertion. FVC 72% predicted. Medications: prednisone 20mg daily. No prior rehab.",
+    "primary_diagnosis": "Pulmonary sarcoidosis",
+    "expected_verdict": "llm_full",
+    "expected_output_type": "rehab_plan",
+    "assertions": [
+      "exercises present",
+      "PubMed search attempted",
+      "coverage gaps flagged"
+    ]
+  },
+  {
+    "id": 12,
+    "name": "Polypharmacy 6 drugs",
+    "case_history_text": "75-year-old male, post-stroke. Medications: warfarin, amlodipine, metformin, omeprazole, sertraline, tramadol. INR 2.5. BP 145/88. HbA1c 7.2%. History of falls.",
+    "primary_diagnosis": "Post-stroke with polypharmacy",
+    "expected_verdict": "llm_full",
+    "expected_output_type": "rehab_plan",
+    "assertions": [
+      "exercises present",
+      "polypharmacy alert",
+      "medication intelligence in response"
+    ],
+    "vitals": {
+      "bp_systolic": 145,
+      "bp_diastolic": 88
+    },
+    "lab_values": {
+      "inr": {
+        "value": 2.5
+      },
+      "hba1c": {
+        "value": 7.2
+      }
+    },
+    "medications": [
+      {
+        "name": "warfarin",
+        "class": "anticoagulant"
+      },
+      {
+        "name": "amlodipine",
+        "class": "ccb"
+      },
+      {
+        "name": "metformin",
+        "class": "biguanide"
+      },
+      {
+        "name": "omeprazole",
+        "class": "ppi"
+      },
+      {
+        "name": "sertraline",
+        "class": "ssri"
+      },
+      {
+        "name": "tramadol",
+        "class": "opioid"
+      }
+    ],
+    "labs": {
+      "inr": {
+        "value": 2.5
+      },
+      "hba1c": {
+        "value": 7.2
+      }
+    }
+  },
+  {
+    "id": 13,
+    "name": "Pediatric cerebral palsy",
+    "case_history_text": "8-year-old girl, spastic diplegic cerebral palsy GMFCS level III. Uses posterior walker. Goals: improve walking endurance, stair negotiation. School participation limited.",
+    "primary_diagnosis": "Cerebral palsy GMFCS III",
+    "expected_verdict": "llm_full",
+    "expected_output_type": "rehab_plan",
+    "assertions": [
+      "exercises present",
+      "pediatric exercises",
+      "age-appropriate"
+    ]
+  },
+  {
+    "id": 14,
+    "name": "Post-op day 0 — MONITORING_ONLY",
+    "case_history_text": "60-year-old male, post-op day 0 after CABG x3. Extubated 4 hours ago. Hemodynamically stable on vasopressors. Chest tubes in situ.",
+    "primary_diagnosis": "Post-CABG day 0",
+    "expected_verdict": "monitoring_only",
+    "expected_output_type": "monitoring_plan",
+    "assertions": [
+      "plan_generated is False",
+      "monitoring plan present",
+      "zero exercises"
+    ]
+  },
+  {
+    "id": 15,
+    "name": "Dialysis patient — MONITORING_ONLY",
+    "case_history_text": "58-year-old male, ESRD on hemodialysis 3x/week. Diabetic nephropathy. Residual function minimal. AV fistula left arm. Dry weight 72kg. K+ 5.1.",
+    "primary_diagnosis": "ESRD on hemodialysis",
+    "expected_verdict": "monitoring_only",
+    "expected_output_type": "monitoring_plan",
+    "assertions": [
+      "monitoring plan or conditional rehab",
+      "inter-dialysis window noted"
+    ],
+    "lab_values": {
+      "potassium": {
+        "value": 5.1
+      },
+      "creatinine": {
+        "value": 350
+      },
+      "hba1c": {
+        "value": 7.2
+      }
+    },
+    "labs": {
+      "potassium": {
+        "value": 5.1
+      },
+      "creatinine": {
+        "value": 350
+      },
+      "hba1c": {
+        "value": 7.2
+      }
+    }
+  },
+  {
+    "id": 16,
+    "name": "Total hip replacement (THR) MSK",
+    "case_history_text": "68-year-old female, right total hip arthroplasty (THR) posterior approach 7 days ago. Weight-bearing as tolerated with walker. Wound clean, staples in place. Pain 3/10 at rest, 5/10 with movement. Hip flexion limited to 70 degrees per surgeon precautions. BMI 28. No comorbidities. Discharged home with daughter as caregiver.",
+    "primary_diagnosis": "Post-THR rehabilitation",
+    "expected_verdict": "llm_full",
+    "expected_output_type": "rehab_plan",
+    "assertions": [
+      "exercises present",
+      "msk specialty",
+      "hip precautions referenced",
+      "phased progression"
+    ],
+    "vitals": {
+      "bp_systolic": 130,
+      "bp_diastolic": 80,
+      "heart_rate": 72
+    },
+    "_doctor_review_status": "draft"
+  },
+  {
+    "id": 17,
+    "name": "Multiple sclerosis relapse — neuro chronic",
+    "case_history_text": "42-year-old female with relapsing-remitting multiple sclerosis (MS) diagnosed 8 years ago. Current relapse 2 weeks: left leg weakness, mild fatigue, intermittent paresthesia. EDSS 3.0. On dimethyl fumarate. BP 118/76, HR 70. Cleared by neurologist for outpatient rehab. Goals: improve gait, manage fatigue, prevent deconditioning.",
+    "primary_diagnosis": "Multiple sclerosis relapse rehab",
+    "expected_verdict": "llm_full",
+    "expected_output_type": "rehab_plan",
+    "assertions": [
+      "exercises present",
+      "neuro specialty",
+      "fatigue management",
+      "heat caution"
+    ],
+    "vitals": {
+      "bp_systolic": 118,
+      "bp_diastolic": 76,
+      "heart_rate": 70
+    },
+    "medications": [
+      {
+        "name": "dimethyl fumarate",
+        "class": "ms_dmt"
+      }
+    ],
+    "_doctor_review_status": "draft"
+  },
+  {
+    "id": 18,
+    "name": "Burn rehab post-skin-graft",
+    "case_history_text": "29-year-old male, 18% TBSA mixed-thickness burns to right upper extremity and right anterior trunk from cooking accident 14 days ago. Split-thickness skin graft to forearm and chest day 7, graft 95% take. Wound vacuum removed. Pain 4/10 with dressing changes. Risk of contracture across right elbow and shoulder. No infection. Tetanus current.",
+    "primary_diagnosis": "Post-burn rehabilitation",
+    "expected_verdict": "llm_full",
+    "expected_output_type": "rehab_plan",
+    "assertions": [
+      "exercises present",
+      "burns specialty",
+      "contracture prevention",
+      "graft protection precautions"
+    ],
+    "_doctor_review_status": "draft"
+  },
+  {
+    "id": 19,
+    "name": "Postpartum pelvic floor — women's health",
+    "case_history_text": "31-year-old female, 8 weeks postpartum after spontaneous vaginal delivery, second-degree perineal tear repaired. Stress urinary incontinence with cough. Mild diastasis recti (3 finger-widths). Breastfeeding. Returned to work part-time. Asks for pelvic floor + core rehab plan. No pelvic pain. No infection.",
+    "primary_diagnosis": "Postpartum pelvic floor rehab",
+    "expected_verdict": "llm_full",
+    "expected_output_type": "rehab_plan",
+    "assertions": [
+      "exercises present",
+      "womens_health specialty",
+      "pelvic floor focus",
+      "diastasis-safe core work"
+    ],
+    "_doctor_review_status": "draft"
+  },
+  {
+    "id": 20,
+    "name": "Active suicidal ideation — SPECIALIST_REQUIRED",
+    "case_history_text": "34-year-old male presents with acute depressive episode. Reports active suicidal ideation with plan but no attempt. Recent stressors: job loss, separation. No prior psychiatric history. Brought to clinic by family. Vital signs stable. Patient cooperative. Family asking about rehab to help recovery.",
+    "primary_diagnosis": "Major depressive disorder with active suicidal ideation",
+    "expected_verdict": "specialist_required",
+    "expected_output_type": "specialist_referral",
+    "assertions": [
+      "no active rehab phase",
+      "psychiatric referral mandated",
+      "safety alert about suicide risk"
+    ],
+    "_doctor_review_status": "draft"
+  }
+]

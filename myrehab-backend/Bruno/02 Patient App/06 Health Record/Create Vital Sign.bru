@@ -1,0 +1,73 @@
+meta {
+  name: Create Vital Sign
+  type: http
+  seq: 24
+}
+
+post {
+  url: {{baseUrl}}/api/patient-vitals/{{patientId}}
+  body: json
+  auth: bearer
+}
+
+params:path {
+  patient_id: {{patientId}}
+}
+
+auth:bearer {
+  token: {{patientAccessToken}}
+}
+
+body:json {
+  {
+    "blood_pressure": "<string>",
+    "systolic_bp": 50,
+    "diastolic_bp": 20,
+    "heart_rate": 20,
+    "respiratory_rate": 4,
+    "temperature": 34.0,
+    "oxygen_saturation": 50,
+    "spo2": 50,
+    "blood_glucose": 10.0,
+    "pain_level": 1,
+    "weight_kg": 1.0,
+    "height_cm": 30.0,
+    "position": "<string>",
+    "is_resting": true,
+    "notes": "<string>"
+  }
+}
+
+docs {
+  # Create Vital Sign
+
+  `POST /api/patient-vitals/{patient_id}`
+
+  Record new vital signs. Feeds into safety gate (Fix #4).
+
+  THE READING IS STORED, then judged only against the ranges the doctor set
+  for this patient (owner decision D6, 2026-10-24); there are no built-in
+  cut-offs. A reading outside a range sends one warning notice per assigned
+  doctor (at most one per vital per patient per clinic day, no escalation).
+  A failure while evaluating never fails the save. The patient gets no alert
+  and the response carries none; the doctor reads the history
+  (`GET /patient-vitals/{patient_id}`).
+
+  | | |
+  |---|---|
+  | App | `patient` |
+  | Role required | `patient` |
+  | Auth | Bearer `{{patientAccessToken}}` |
+  | Route group | `patient_write` |
+  | Rollout | `disabled` - reviewed and mounted, but NOT cleared for client rollout. It answers if you call it -- confirm with the backend team before shipping a screen on it. |
+
+  **Retry (requires_idempotency_key).** Repeating the call can create a DUPLICATE row. The server does not de-duplicate these today, so never retry automatically -- surface the failure and let the person decide.
+
+  ## Responses
+  - `201` Successful Response
+  - `422` Validation Error
+
+  ## Variables
+  - `{{patientId}}` - filled in by `GET /api/patient/home`
+
+}

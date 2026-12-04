@@ -1,0 +1,49 @@
+meta {
+  name: Get Patient Vitals
+  type: http
+  seq: 23
+}
+
+get {
+  url: {{baseUrl}}/api/patient-vitals/{{patientId}}
+  body: none
+  auth: bearer
+}
+
+params:query {
+  ~limit: 20
+}
+
+params:path {
+  patient_id: {{patientId}}
+}
+
+auth:bearer {
+  token: {{patientAccessToken}}
+}
+
+docs {
+  # Get Patient Vitals
+
+  `GET /api/patient-vitals/{patient_id}`
+
+  Get vital sign history (newest first).
+
+  | | |
+  |---|---|
+  | App | `patient` |
+  | Role required | `patient` |
+  | Auth | Bearer `{{patientAccessToken}}` |
+  | Route group | `patient_read` |
+  | Rollout | `shadow` - reviewed and mounted; the client may build against it. |
+
+  **Retry (safe_client_retry).** Safe to retry on timeout or 5xx with exponential backoff. Nothing changes server-side.
+
+  ## Responses
+  - `200` Successful Response
+  - `422` Validation Error
+
+  ## Variables
+  - `{{patientId}}` - filled in by `GET /api/patient/home`
+
+}

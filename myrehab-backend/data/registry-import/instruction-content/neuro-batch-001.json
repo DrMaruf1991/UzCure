@@ -1,0 +1,1783 @@
+{
+  "schema_version": 1,
+  "records": [
+    {
+      "exercise_id": "NEURO_BRUNNSTROM_001",
+      "canonical_name": "Brunnstrom Movement Therapy",
+      "source": {
+        "path": "app/services/registries/neuro_registry.py",
+        "line": 13722,
+        "fields": [
+          "precautions",
+          "contraindications",
+          "canonical_name"
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "With your therapist, practise the movement pattern selected for your current stage of recovery. Start with the linked movements you can produce, then practise separating the movement of individual joints as your control improves. Use only the assistance and range demonstrated; do not force the affected arm or leg.",
+        "patient_specific_dose": "Use the individual prescription; registry example repetition targets are not universal doses.",
+        "source_precautions": [
+          "7 stages: flaccidity to normal movement",
+          "Utilizes synergy patterns initially rather than inhibiting",
+          "Associated reactions and reflexes as building blocks",
+          "Progress: synergy -> synergy modification -> isolated movement"
+        ],
+        "source_contraindications": [
+          "None"
+        ],
+        "supervision": "Follow supervision stated in the instruction; practitioner-led techniques are not independent self-treatment.",
+        "dose_policy": "No universal high repetition, resistance percentage, or session-duration prescription is inferred from registry examples. Existing numeric contraindication windows are retained explicitly as this internal protocol restriction."
+      },
+      "instructions": {
+        "en": "With your therapist, practise the movement pattern selected for your current stage of recovery. Start with the linked movements you can produce, then practise separating the movement of individual joints as your control improves. Use only the assistance and range demonstrated; do not force the affected arm or leg.",
+        "ru": "С терапевтом отрабатывайте двигательный рисунок, выбранный для вашей текущей стадии восстановления. Начните с доступных сочетанных движений, затем по мере улучшения контроля учитесь двигать отдельными суставами независимо. Используйте только показанную помощь и амплитуду; не двигайте поражённой рукой или ногой через силу.",
+        "uz-Latn": "Terapevt bilan hozirgi tiklanish bosqichingiz uchun tanlangan harakat shaklini mashq qiling. Avval bajara oladigan birgalikdagi harakatlardan boshlang, so‘ng nazorat yaxshilanganda bo‘g‘imlarni alohida harakatlantirishni mashq qiling. Faqat ko‘rsatilgan yordam va harakat oralig‘idan foydalaning; zararlangan qo‘l yoki oyoqni kuch bilan harakatlantirmang.",
+        "uz-Cyrl": "Терапевт билан ҳозирги тикланиш босқичингиз учун танланган ҳаракат шаклини машқ қилинг. Аввал бажара оладиган биргаликдаги ҳаракатлардан бошланг, сўнг назорат яхшиланганда бўғимларни алоҳида ҳаракатлантиришни машқ қилинг. Фақат кўрсатилган ёрдам ва ҳаракат оралиғидан фойдаланинг; зарарланган қўл ёки оёқни куч билан ҳаракатлантирманг."
+      }
+    },
+    {
+      "exercise_id": "NEURO_PNF_AGON_REV_001",
+      "canonical_name": "Agonistic Reversals (PNF)",
+      "source": {
+        "path": "app/services/registries/neuro_registry.py",
+        "line": 11547,
+        "fields": [
+          "precautions",
+          "contraindications",
+          "canonical_name"
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Follow your therapist's resistance as you move in the selected direction, then keep the same muscles working while you slowly control the return. For example, push up and then lower under control as demonstrated. Keep the transition smooth and use the prescribed resistance. Do not perform this with severe pain.",
+        "patient_specific_dose": "Use the individual prescription; registry example repetition targets are not universal doses.",
+        "source_precautions": [
+          "Same muscle group: concentric -> eccentric against resistance",
+          "Builds eccentric control (critical for functional movement)",
+          "E.g., push up then control lowering down",
+          "Develops reversal control needed for ADLs"
+        ],
+        "source_contraindications": [
+          "Severe pain"
+        ],
+        "supervision": "Follow supervision stated in the instruction; practitioner-led techniques are not independent self-treatment.",
+        "dose_policy": "No universal high repetition, resistance percentage, or session-duration prescription is inferred from registry examples. Existing numeric contraindication windows are retained explicitly as this internal protocol restriction."
+      },
+      "instructions": {
+        "en": "Follow your therapist's resistance as you move in the selected direction, then keep the same muscles working while you slowly control the return. For example, push up and then lower under control as demonstrated. Keep the transition smooth and use the prescribed resistance. Do not perform this with severe pain.",
+        "ru": "Двигайтесь в выбранном направлении против сопротивления терапевта, затем продолжайте работать теми же мышцами, медленно контролируя обратное движение. Например, поднимитесь с усилием и затем плавно опуститесь, как показано. Переход должен быть плавным; используйте назначенное сопротивление. Не выполняйте при сильной боли.",
+        "uz-Latn": "Terapevt qarshiligiga qarshi tanlangan yo‘nalishda harakatlaning, keyin o‘sha mushaklarni ishlatishda davom etib, qaytish harakatini sekin nazorat qiling. Masalan, ko‘rsatilganidek yuqoriga itarilib, so‘ng nazorat bilan pastga tushing. O‘tishni ravon bajaring va belgilangan qarshilikdan foydalaning. Kuchli og‘riqda bajarmang.",
+        "uz-Cyrl": "Терапевт қаршилигига қарши танланган йўналишда ҳаракатланинг, кейин ўша мушакларни ишлатишда давом этиб, қайтиш ҳаракатини секин назорат қилинг. Масалан, кўрсатилганидек юқорига итарилиб, сўнг назорат билан пастга тушинг. Ўтишни равон бажаринг ва белгиланган қаршиликдан фойдаланинг. Кучли оғриқда бажарманг."
+      }
+    },
+    {
+      "exercise_id": "NEURO_VIBRATION_SENS_001",
+      "canonical_name": "Vibration Sensory Training",
+      "source": {
+        "path": "app/services/registries/neuro_registry.py",
+        "line": 11974,
+        "fields": [
+          "precautions",
+          "contraindications",
+          "canonical_name"
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "During therapist-guided sensory practice, report when you feel the vibrating tuning fork start and stop at the selected bony point. Compare the sensation on the affected and unaffected sides. As directed, identify the location or compare how long the vibration is felt. A whole-body vibration platform is a separate progression that requires assessment and supervision.",
+        "patient_specific_dose": "Use the individual prescription; registry example repetition targets are not universal doses.",
+        "source_precautions": [
+          "128 Hz tuning fork on bony prominences",
+          "Graded: detect on/off -> duration matching -> location identification",
+          "Compare affected vs unaffected side",
+          "Whole-body vibration platform for advanced training"
+        ],
+        "source_contraindications": [
+          "None"
+        ],
+        "supervision": "Follow supervision stated in the instruction; practitioner-led techniques are not independent self-treatment.",
+        "dose_policy": "No universal high repetition, resistance percentage, or session-duration prescription is inferred from registry examples. Existing numeric contraindication windows are retained explicitly as this internal protocol restriction."
+      },
+      "instructions": {
+        "en": "During therapist-guided sensory practice, report when you feel the vibrating tuning fork start and stop at the selected bony point. Compare the sensation on the affected and unaffected sides. As directed, identify the location or compare how long the vibration is felt. A whole-body vibration platform is a separate progression that requires assessment and supervision.",
+        "ru": "Во время сенсорной тренировки с терапевтом сообщайте, когда ощущаете начало и конец вибрации камертона на выбранном костном выступе. Сравнивайте ощущения на поражённой и непоражённой сторонах. По указанию определяйте место воздействия или сравнивайте длительность ощущения вибрации. Виброплатформа для всего тела — отдельное усложнение, требующее оценки и наблюдения специалиста.",
+        "uz-Latn": "Terapevt boshchiligidagi sezgi mashqida tanlangan suyak bo‘rtig‘iga qo‘yilgan kamerton tebranishini qachon seza boshlaganingizni va qachon sezmay qolganingizni ayting. Zararlangan va sog‘lom tomonlardagi sezgini taqqoslang. Ko‘rsatmaga ko‘ra ta’sir joyini aniqlang yoki tebranishni qancha vaqt sezganingizni taqqoslang. Butun tanani tebratuvchi platforma alohida murakkablashtirish bosqichi bo‘lib, baholash va mutaxassis nazoratini talab qiladi.",
+        "uz-Cyrl": "Терапевт бошчилигидаги сезги машқида танланган суяк бўртиғига қўйилган камертон тебранишини қачон сеза бошлаганингизни ва қачон сезмай қолганингизни айтинг. Зарарланган ва соғлом томонлардаги сезгини таққосланг. Кўрсатмага кўра таъсир жойини аниқланг ёки тебранишни қанча вақт сезганингизни таққосланг. Бутун танани тебратувчи платформа алоҳида мураккаблаштириш босқичи бўлиб, баҳолаш ва мутахассис назоратини талаб қилади."
+      }
+    },
+    {
+      "exercise_id": "NEURO_ARM_ABILITY_001",
+      "canonical_name": "Arm Ability Training",
+      "source": {
+        "path": "app/services/registries/neuro_registry.py",
+        "line": 11819,
+        "fields": [
+          "precautions",
+          "contraindications",
+          "canonical_name"
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Complete the therapist-selected arm tasks for aiming, steadiness, speed and hand dexterity. Repeat each task using the demonstrated movement and use the timing or performance feedback to improve accuracy before increasing difficulty. Follow your prescribed practice volume rather than pursuing a fixed repetition target. This active programme is not suitable when the arm is completely paralysed.",
+        "patient_specific_dose": "Use the individual prescription; registry example repetition targets are not universal doses.",
+        "source_precautions": [
+          "8 standardized tasks targeting different sensorimotor abilities",
+          "Aiming, speed, steadiness, dexterity, strength, flexibility",
+          "Timed with performance feedback",
+          "High intensity 200+ reps per session"
+        ],
+        "source_contraindications": [
+          "Complete UL plegia"
+        ],
+        "supervision": "Follow supervision stated in the instruction; practitioner-led techniques are not independent self-treatment.",
+        "dose_policy": "No universal high repetition, resistance percentage, or session-duration prescription is inferred from registry examples. Existing numeric contraindication windows are retained explicitly as this internal protocol restriction."
+      },
+      "instructions": {
+        "en": "Complete the therapist-selected arm tasks for aiming, steadiness, speed and hand dexterity. Repeat each task using the demonstrated movement and use the timing or performance feedback to improve accuracy before increasing difficulty. Follow your prescribed practice volume rather than pursuing a fixed repetition target. This active programme is not suitable when the arm is completely paralysed.",
+        "ru": "Выполняйте выбранные терапевтом задания для руки на точность наведения, устойчивость, скорость и ловкость кисти. Повторяйте каждое задание показанным способом и используйте обратную связь о времени или результате, чтобы улучшить точность перед усложнением. Соблюдайте назначенный объём практики, а не фиксированную цель по повторениям. Эта активная программа не подходит при полном параличе руки.",
+        "uz-Latn": "Terapevt tanlagan qo‘l mashqlarini nishonga yo‘naltirish, barqarorlik, tezlik va panja chaqqonligi uchun bajaring. Har bir topshiriqni ko‘rsatilgan harakat bilan takrorlang; qiyinlashtirishdan oldin aniqlikni yaxshilash uchun vaqt yoki natija haqidagi fikr-mulohazadan foydalaning. Belgilangan mashq hajmiga amal qiling, qat’iy takrorlar soniga intilmang. Qo‘l to‘liq falaj bo‘lsa, bu faol dastur mos kelmaydi.",
+        "uz-Cyrl": "Терапевт танлаган қўл машқларини нишонга йўналтириш, барқарорлик, тезлик ва панжа чаққонлиги учун бажаринг. Ҳар бир топшириқни кўрсатилган ҳаракат билан такрорланг; қийинлаштиришдан олдин аниқликни яхшилаш учун вақт ёки натижа ҳақидаги фикр-мулоҳазадан фойдаланинг. Белгиланган машқ ҳажмига амал қилинг, қатъий такрорлар сонига интилманг. Қўл тўлиқ фалаж бўлса, бу фаол дастур мос келмайди."
+      }
+    },
+    {
+      "exercise_id": "NEURO_MOTOR_RELEARN_001",
+      "canonical_name": "Motor Relearning Programme (Carr & Shepherd)",
+      "source": {
+        "path": "app/services/registries/neuro_registry.py",
+        "line": 10101,
+        "fields": [
+          "precautions",
+          "contraindications",
+          "canonical_name"
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Choose an everyday task with your therapist. Practise the missing movement component they identify, then put that component back into the whole task. Use their feedback to reduce compensatory movements and practise the same skill in its everyday setting. Assistance and difficulty should match your current ability.",
+        "patient_specific_dose": "Use the individual prescription; registry example repetition targets are not universal doses.",
+        "source_precautions": [
+          "4-step process: analysis, practice of missing component, practice of whole task, transfer",
+          "Functional context essential",
+          "Eliminate compensatory strategies",
+          "Therapist identifies kinematic deficits"
+        ],
+        "source_contraindications": [
+          "None (adapt to ability)"
+        ],
+        "supervision": "Follow supervision stated in the instruction; practitioner-led techniques are not independent self-treatment.",
+        "dose_policy": "No universal high repetition, resistance percentage, or session-duration prescription is inferred from registry examples. Existing numeric contraindication windows are retained explicitly as this internal protocol restriction."
+      },
+      "instructions": {
+        "en": "Choose an everyday task with your therapist. Practise the missing movement component they identify, then put that component back into the whole task. Use their feedback to reduce compensatory movements and practise the same skill in its everyday setting. Assistance and difficulty should match your current ability.",
+        "ru": "Выберите с терапевтом повседневное действие. Отрабатывайте недостающий компонент движения, который он выявит, затем включите его в выполнение действия целиком. По обратной связи уменьшайте компенсаторные движения и практикуйте навык в повседневной обстановке. Помощь и сложность должны соответствовать вашим текущим возможностям.",
+        "uz-Latn": "Terapevt bilan kundalik faoliyatni tanlang. U aniqlagan yetishmayotgan harakat qismini mashq qiling, so‘ng bu qismni butun faoliyatga qo‘shing. Kompensatsion harakatlarni kamaytirish uchun uning fikr-mulohazasidan foydalaning va shu ko‘nikmani kundalik sharoitda mashq qiling. Yordam va qiyinlik hozirgi imkoniyatingizga mos bo‘lsin.",
+        "uz-Cyrl": "Терапевт билан кундалик фаолиятни танланг. У аниқлаган етишмаётган ҳаракат қисмини машқ қилинг, сўнг бу қисмни бутун фаолиятга қўшинг. Компенсацион ҳаракатларни камайтириш учун унинг фикр-мулоҳазасидан фойдаланинг ва шу кўникмани кундалик шароитда машқ қилинг. Ёрдам ва қийинлик ҳозирги имкониятингизга мос бўлсин."
+      }
+    },
+    {
+      "exercise_id": "NEURO_PNF_D1D2_001",
+      "canonical_name": "PNF Diagonal Patterns (D1/D2)",
+      "source": {
+        "path": "app/services/registries/neuro_registry.py",
+        "line": 11331,
+        "fields": [
+          "precautions",
+          "contraindications",
+          "canonical_name"
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Follow the diagonal and rotational arm or leg pattern demonstrated by your therapist. Let the therapist guide the limb initially, then contribute actively and add resistance only when directed. Stay within the prescribed range and do not substitute a different diagonal. Do not use a pattern that crosses an unstable fracture.",
+        "patient_specific_dose": "Use the individual prescription; registry example repetition targets are not universal doses.",
+        "source_precautions": [
+          "D1 flexion/extension and D2 flexion/extension for UL and LL",
+          "Spiral-diagonal mass movement patterns",
+          "Therapist provides manual contacts",
+          "Progress: passive to active-assisted to resisted"
+        ],
+        "source_contraindications": [
+          "Unstable fracture in movement path"
+        ],
+        "supervision": "Follow supervision stated in the instruction; practitioner-led techniques are not independent self-treatment.",
+        "dose_policy": "No universal high repetition, resistance percentage, or session-duration prescription is inferred from registry examples. Existing numeric contraindication windows are retained explicitly as this internal protocol restriction."
+      },
+      "instructions": {
+        "en": "Follow the diagonal and rotational arm or leg pattern demonstrated by your therapist. Let the therapist guide the limb initially, then contribute actively and add resistance only when directed. Stay within the prescribed range and do not substitute a different diagonal. Do not use a pattern that crosses an unstable fracture.",
+        "ru": "Следуйте диагональному движению с поворотом руки или ноги, которое показал терапевт. Сначала позвольте специалисту направлять конечность, затем подключайте активное усилие и добавляйте сопротивление только по указанию. Соблюдайте назначенную амплитуду и не заменяйте движение другой диагональю. Не выполняйте рисунок движения через область нестабильного перелома.",
+        "uz-Latn": "Terapevt ko‘rsatgan qo‘l yoki oyoqning diagonal va burilish harakatiga amal qiling. Avval terapevt a’zoni yo‘naltirsin, keyin faol ishtirok eting va faqat ko‘rsatma bilan qarshilik qo‘shing. Belgilangan harakat oralig‘ida qoling va boshqa diagonal bilan almashtirmang. Beqaror sinish sohasi orqali o‘tadigan harakatni bajarmang.",
+        "uz-Cyrl": "Терапевт кўрсатган қўл ёки оёқнинг диагонал ва бурилиш ҳаракатига амал қилинг. Аввал терапевт аъзони йўналтирсин, кейин фаол иштирок этинг ва фақат кўрсатма билан қаршилик қўшинг. Белгиланган ҳаракат оралиғида қолинг ва бошқа диагонал билан алмаштирманг. Беқарор синиш соҳаси орқали ўтадиган ҳаракатни бажарманг."
+      }
+    },
+    {
+      "exercise_id": "NEURO_BAD_RAGAZ_001",
+      "canonical_name": "Bad Ragaz Ring Method",
+      "source": {
+        "path": "app/services/registries/neuro_registry.py",
+        "line": 13684,
+        "fields": [
+          "precautions",
+          "contraindications",
+          "canonical_name"
+        ],
+        "external_support": [
+          {
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6385153/",
+            "supports": "Primary trial: one-to-one trained physiotherapist, supine flotation supports and therapist-led patterns.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Perform this only one-to-one with an aquatic therapist. Lie on your back in the water with the flotation supports fitted by the therapist, who keeps you supported while guiding the prescribed trunk or limb patterns against resistance. Do not attempt it alone. Do not enter this exercise with open wounds, severe cardiac compromise or fear of water that prevents safe participation.",
+        "patient_specific_dose": "Use the individual prescription; registry example repetition targets are not universal doses.",
+        "source_precautions": [
+          "Flotation rings support patient supine in water",
+          "Therapist provides resistance through PNF patterns",
+          "Isokinetic resistance via water drag",
+          "Excellent for weak muscles (buoyancy assists)"
+        ],
+        "source_contraindications": [
+          "Open wounds",
+          "Severe cardiac compromise",
+          "Water phobia"
+        ],
+        "supervision": "Follow supervision stated in the instruction; practitioner-led techniques are not independent self-treatment.",
+        "dose_policy": "No universal high repetition, resistance percentage, or session-duration prescription is inferred from registry examples. Existing numeric contraindication windows are retained explicitly as this internal protocol restriction."
+      },
+      "instructions": {
+        "en": "Perform this only one-to-one with an aquatic therapist. Lie on your back in the water with the flotation supports fitted by the therapist, who keeps you supported while guiding the prescribed trunk or limb patterns against resistance. Do not attempt it alone. Do not enter this exercise with open wounds, severe cardiac compromise or fear of water that prevents safe participation.",
+        "ru": "Выполняйте только индивидуально со специалистом по водной терапии. Лягте на спину в воде с плавучими опорами, установленными специалистом; он поддерживает вас и направляет назначенные движения туловища или конечностей против сопротивления. Не пытайтесь выполнять самостоятельно. Не приступайте при открытых ранах, тяжёлом нарушении работы сердца или страхе воды, мешающем безопасному участию.",
+        "uz-Latn": "Buni faqat suv terapiyasi mutaxassisi bilan yakkama-yakka bajaring. Mutaxassis joylashtirgan suzuvchi tayanchlar bilan suvda chalqancha yoting; u sizni ushlab turib, gavda yoki a’zolarning belgilangan harakatlarini qarshilikka qarshi yo‘naltiradi. Yolg‘iz urinmang. Ochiq yaralar, yurak faoliyatining og‘ir buzilishi yoki xavfsiz ishtirokka to‘sqinlik qiladigan suvdan qo‘rqish bo‘lsa, boshlamang.",
+        "uz-Cyrl": "Буни фақат сув терапияси мутахассиси билан яккама-якка бажаринг. Мутахассис жойлаштирган сузувчи таянчлар билан сувда чалқанча ётинг; у сизни ушлаб туриб, гавда ёки аъзоларнинг белгиланган ҳаракатларини қаршиликка қарши йўналтиради. Ёлғиз уринманг. Очиқ яралар, юрак фаолиятининг оғир бузилиши ёки хавфсиз иштирокка тўсқинлик қиладиган сувдан қўрқиш бўлса, бошламанг."
+      }
+    },
+    {
+      "exercise_id": "NEURO_FUNC_CARDIO_001",
+      "canonical_name": "Functional Cardiovascular Training (Neuro)",
+      "source": {
+        "path": "app/services/registries/neuro_registry.py",
+        "line": 12484,
+        "fields": [
+          "precautions",
+          "contraindications",
+          "canonical_name"
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Use the walking, repeated chair rises or stair tasks selected for you to build a continuous functional activity circuit. Keep the pace within your prescribed heart-rate or perceived-exertion limits and take the planned rests. Use the prescribed walking aid or supervision. Do not train with an unstable heart condition; stop for chest pain, faintness or unusual breathlessness.",
+        "patient_specific_dose": "Use the individual prescription; registry example repetition targets are not universal doses.",
+        "source_precautions": [
+          "Real-world activity based: repeated sit-stand, stair climbing, walking circuits",
+          "Achieves aerobic zone through functional tasks",
+          "RPE or HR monitoring",
+          "Combines mobility + fitness goals"
+        ],
+        "source_contraindications": [
+          "Unstable cardiac condition"
+        ],
+        "supervision": "Follow supervision stated in the instruction; practitioner-led techniques are not independent self-treatment.",
+        "dose_policy": "No universal high repetition, resistance percentage, or session-duration prescription is inferred from registry examples. Existing numeric contraindication windows are retained explicitly as this internal protocol restriction."
+      },
+      "instructions": {
+        "en": "Use the walking, repeated chair rises or stair tasks selected for you to build a continuous functional activity circuit. Keep the pace within your prescribed heart-rate or perceived-exertion limits and take the planned rests. Use the prescribed walking aid or supervision. Do not train with an unstable heart condition; stop for chest pain, faintness or unusual breathlessness.",
+        "ru": "Составьте непрерывный комплекс функциональной активности из назначенных ходьбы, повторных вставаний со стула или лестничных заданий. Сохраняйте темп в назначенных пределах пульса или субъективной нагрузки и делайте запланированные перерывы. Используйте назначенное средство для ходьбы или помощь. Не тренируйтесь при нестабильном состоянии сердца; остановитесь при боли в груди, предобморочном состоянии или необычной одышке.",
+        "uz-Latn": "Sizga tanlangan yurish, stuldan takror turish yoki zinapoya topshiriqlaridan uzluksiz funksional faoliyat majmuasini tuzing. Sur’atni belgilangan yurak urishi yoki seziladigan zo‘riqish chegaralarida saqlang va rejalangan damlarni oling. Belgilangan yurish vositasi yoki nazoratdan foydalaning. Yurak holati beqaror bo‘lsa mashq qilmang; ko‘krak og‘rig‘i, hushdan ketgudek holat yoki odatdagidan boshqacha nafas qisishida to‘xtang.",
+        "uz-Cyrl": "Сизга танланган юриш, стулдан такрор туриш ёки зинапоя топшириқларидан узлуксиз функционал фаолият мажмуасини тузинг. Суръатни белгиланган юрак уриши ёки сезиладиган зўриқиш чегараларида сақланг ва режаланган дамларни олинг. Белгиланган юриш воситаси ёки назоратдан фойдаланинг. Юрак ҳолати беқарор бўлса машқ қилманг; кўкрак оғриғи, ҳушдан кетгудек ҳолат ёки одатдагидан бошқача нафас қисишида тўхтанг."
+      }
+    },
+    {
+      "exercise_id": "NEURO_PNF_STAB_REV_001",
+      "canonical_name": "Stabilizing Reversals (PNF)",
+      "source": {
+        "path": "app/services/registries/neuro_registry.py",
+        "line": 11581,
+        "fields": [
+          "precautions",
+          "contraindications",
+          "canonical_name"
+        ],
+        "external_support": [
+          {
+            "url": "https://instituteofphysicalart.com/wp-content/uploads/2020/05/PNF-for-Lumbar-Spine-Instabilities-Gregory-Johnson-and-Vicky-Johnson.pdf",
+            "supports": "Author-hosted clinical technique chapter describes alternating isometric contractions under the stabilizing reversals/rhythmic stabilization terminology, matching the exact internal variant.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "With your therapist, maintain the selected posture without moving while responding to resistance that alternates between opposing directions. Keep your trunk and joints controlled as the therapist changes hand contact and resistance. Use only the effort demonstrated and continue breathing. Do not practise this resisted stability exercise on an unstable joint.",
+        "patient_specific_dose": "Use the individual prescription; registry example repetition targets are not universal doses.",
+        "source_precautions": [
+          "Alternating isometric contractions opposing directions",
+          "No movement allowed — pure stability",
+          "Resistance alternates: anterior/posterior/lateral",
+          "Builds trunk and postural stability"
+        ],
+        "source_contraindications": [
+          "Unstable joint"
+        ],
+        "supervision": "Follow supervision stated in the instruction; practitioner-led techniques are not independent self-treatment.",
+        "dose_policy": "No universal high repetition, resistance percentage, or session-duration prescription is inferred from registry examples. Existing numeric contraindication windows are retained explicitly as this internal protocol restriction.",
+        "source_resolution_status": "resolved_to_exact_internal_isometric_variant",
+        "source_resolution_note": "Terminology differs between PNF teaching sources. The exact internal record explicitly selects an isometric no-movement variant, also described as stabilizing reversals/rhythmic stabilization by Gregory and Vicky Johnson. Instructions retain that exact variant without claiming every use of the label means the same technique."
+      },
+      "instructions": {
+        "en": "With your therapist, maintain the selected posture without moving while responding to resistance that alternates between opposing directions. Keep your trunk and joints controlled as the therapist changes hand contact and resistance. Use only the effort demonstrated and continue breathing. Do not practise this resisted stability exercise on an unstable joint.",
+        "ru": "С терапевтом сохраняйте выбранную позу без движения, отвечая на сопротивление, которое чередуется в противоположных направлениях. Контролируйте туловище и суставы, пока специалист меняет положение рук и сопротивление. Используйте только показанное усилие и продолжайте дышать. Не выполняйте это упражнение на устойчивость с сопротивлением при нестабильном суставе.",
+        "uz-Latn": "Terapevt bilan tanlangan holatni qimirlamay saqlab, qarama-qarshi yo‘nalishlarda almashadigan qarshilikka javob bering. Mutaxassis qo‘l joylashuvi va qarshilikni o‘zgartirganda gavda va bo‘g‘imlarni nazorat qiling. Faqat ko‘rsatilgan kuchdan foydalaning va nafas olishda davom eting. Beqaror bo‘g‘imda qarshilik bilan bu barqarorlik mashqini bajarmang.",
+        "uz-Cyrl": "Терапевт билан танланган ҳолатни қимирламай сақлаб, қарама-қарши йўналишларда алмашадиган қаршиликка жавоб беринг. Мутахассис қўл жойлашуви ва қаршиликни ўзгартирганда гавда ва бўғимларни назорат қилинг. Фақат кўрсатилган кучдан фойдаланинг ва нафас олишда давом этинг. Беқарор бўғимда қаршилик билан бу барқарорлик машқини бажарманг."
+      }
+    },
+    {
+      "exercise_id": "NEURO_FATIGUE_MS_001",
+      "canonical_name": "Fatigue-Specific Training (Multiple Sclerosis)",
+      "source": {
+        "path": "app/services/registries/neuro_registry.py",
+        "line": 13400,
+        "fields": [
+          "precautions",
+          "contraindications",
+          "canonical_name"
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Exercise in a cool environment at the moderate effort prescribed for you. Alternate activity with planned rests before fatigue builds up; if afternoons are more tiring, use the agreed morning schedule. Reduce or stop the session if heat or fatigue worsens your symptoms. Do not use this programme during an acute multiple-sclerosis relapse.",
+        "patient_specific_dose": "Use the individual prescription; registry example repetition targets are not universal doses.",
+        "source_precautions": [
+          "Cool environment (Uhthoff prevention)",
+          "Moderate intensity not exceeding fatigue threshold",
+          "Activity pacing: rest-activity balance",
+          "Morning exercise if afternoon fatigue pattern"
+        ],
+        "source_contraindications": [
+          "Acute relapse"
+        ],
+        "supervision": "Follow supervision stated in the instruction; practitioner-led techniques are not independent self-treatment.",
+        "dose_policy": "No universal high repetition, resistance percentage, or session-duration prescription is inferred from registry examples. Existing numeric contraindication windows are retained explicitly as this internal protocol restriction."
+      },
+      "instructions": {
+        "en": "Exercise in a cool environment at the moderate effort prescribed for you. Alternate activity with planned rests before fatigue builds up; if afternoons are more tiring, use the agreed morning schedule. Reduce or stop the session if heat or fatigue worsens your symptoms. Do not use this programme during an acute multiple-sclerosis relapse.",
+        "ru": "Занимайтесь в прохладной обстановке с назначенной умеренной нагрузкой. Чередуйте активность с запланированным отдыхом до нарастания утомления; если днём усталость сильнее, используйте согласованное утреннее расписание. Уменьшите нагрузку или прекратите занятие, если жара или усталость усиливают симптомы. Не используйте эту программу при остром обострении рассеянного склероза.",
+        "uz-Latn": "Salqin sharoitda sizga belgilangan o‘rtacha zo‘riqish bilan mashq qiling. Charchoq kuchayishidan oldin faoliyatni rejalangan dam bilan almashtiring; tushdan keyin ko‘proq charchasangiz, kelishilgan ertalabki jadvaldan foydalaning. Issiqlik yoki charchoq alomatlarni kuchaytirsa, mashqni kamaytiring yoki to‘xtating. Tarqoq sklerozning o‘tkir zo‘rayishida bu dasturdan foydalanmang.",
+        "uz-Cyrl": "Салқин шароитда сизга белгиланган ўртача зўриқиш билан машқ қилинг. Чарчоқ кучайишидан олдин фаолиятни режаланган дам билан алмаштиринг; тушдан кейин кўпроқ чарчасангиз, келишилган эрталабки жадвалдан фойдаланинг. Иссиқлик ёки чарчоқ аломатларни кучайтирса, машқни камайтиринг ёки тўхтатинг. Тарқоқ склерознинг ўткир зўрайишида бу дастурдан фойдаланманг."
+      }
+    },
+    {
+      "exercise_id": "NEURO_KINESTHETIC_001",
+      "canonical_name": "Kinesthetic Training (Neuro)",
+      "source": {
+        "path": "app/services/registries/neuro_registry.py",
+        "line": 11896,
+        "fields": [
+          "precautions",
+          "contraindications",
+          "canonical_name"
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "With your eyes closed and your limbs supported, let your therapist place the affected limb in a position. Try to reproduce that position with the unaffected limb, then compare with the therapist's feedback. Begin with larger, clearly distinguishable position changes and progress to smaller changes as directed. Do not force a joint into position.",
+        "patient_specific_dose": "Individual prescription",
+        "source_precautions": [
+          "Limb position matching eyes closed",
+          "Therapist moves affected limb, patient replicates with unaffected",
+          "Progress: large to small joint angles",
+          "Active movement detection training"
+        ],
+        "source_contraindications": [
+          "None"
+        ],
+        "supervision": "Follow supervision stated in the instruction; practitioner-led techniques are not independent self-treatment.",
+        "dose_policy": "No universal high repetition, resistance percentage, or session-duration prescription is inferred from registry examples. Existing numeric contraindication windows are retained explicitly as this internal protocol restriction."
+      },
+      "instructions": {
+        "en": "With your eyes closed and your limbs supported, let your therapist place the affected limb in a position. Try to reproduce that position with the unaffected limb, then compare with the therapist's feedback. Begin with larger, clearly distinguishable position changes and progress to smaller changes as directed. Do not force a joint into position.",
+        "ru": "Закройте глаза, обеспечив опору конечностям, и позвольте терапевту придать поражённой конечности определённое положение. Попробуйте воспроизвести его непоражённой конечностью, затем сравните результат с обратной связью специалиста. Начните с крупных, хорошо различимых изменений положения и по указанию переходите к меньшим. Не устанавливайте сустав в положение через силу.",
+        "uz-Latn": "Ko‘zlaringizni yuming, a’zolaringizni tayanchga qo‘ying va terapevt zararlangan a’zoni bir holatga joylashtirsin. Sog‘lom a’zo bilan shu holatni takrorlashga harakat qiling, keyin terapevt fikri bilan taqqoslang. Avval katta, aniq farqlanadigan holat o‘zgarishlaridan boshlang, so‘ng ko‘rsatmaga ko‘ra kichikroq o‘zgarishlarga o‘ting. Bo‘g‘imni kuch bilan joylashtirmang.",
+        "uz-Cyrl": "Кўзларингизни юминг, аъзоларингизни таянчга қўйинг ва терапевт зарарланган аъзони бир ҳолатга жойлаштирсин. Соғлом аъзо билан шу ҳолатни такрорлашга ҳаракат қилинг, кейин терапевт фикри билан таққосланг. Аввал катта, аниқ фарқланадиган ҳолат ўзгаришларидан бошланг, сўнг кўрсатмага кўра кичикроқ ўзгаришларга ўтинг. Бўғимни куч билан жойлаштирманг."
+      }
+    },
+    {
+      "exercise_id": "NEURO_APA_001",
+      "canonical_name": "Anticipatory Postural Adjustment Training",
+      "source": {
+        "path": "app/services/registries/neuro_registry.py",
+        "line": 10552,
+        "fields": [
+          "precautions",
+          "contraindications",
+          "canonical_name"
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "With the prescribed support and a therapist guarding you, prepare your posture before you initiate a reach or step. Practise the small preparatory weight shift demonstrated, then perform the movement and regain a stable position. Start with predictable tasks; unexpected loads are a supervised progression only. Do not perform this when severe trunk instability requires full support.",
+        "patient_specific_dose": "Individual prescription",
+        "source_precautions": [
+          "Practice pre-movement postural shifts before reaching/stepping",
+          "Self-initiated movements",
+          "Progress: predictable to unpredictable loads",
+          "Key for Parkinson's freezing prevention"
+        ],
+        "source_contraindications": [
+          "Severe trunk instability requiring full support"
+        ],
+        "supervision": "Follow supervision stated in the instruction; practitioner-led techniques are not independent self-treatment.",
+        "dose_policy": "No universal high repetition, resistance percentage, or session-duration prescription is inferred from registry examples. Existing numeric contraindication windows are retained explicitly as this internal protocol restriction."
+      },
+      "instructions": {
+        "en": "With the prescribed support and a therapist guarding you, prepare your posture before you initiate a reach or step. Practise the small preparatory weight shift demonstrated, then perform the movement and regain a stable position. Start with predictable tasks; unexpected loads are a supervised progression only. Do not perform this when severe trunk instability requires full support.",
+        "ru": "С назначенной опорой и страховкой терапевта подготовьте позу перед тем, как потянуться или сделать шаг. Отработайте показанный небольшой предварительный перенос веса, затем выполните движение и восстановите устойчивое положение. Начните с предсказуемых заданий; неожиданные нагрузки допускаются как усложнение только под наблюдением. Не выполняйте при тяжёлой нестабильности туловища, требующей полной поддержки.",
+        "uz-Latn": "Belgilangan tayanch va terapevtning yiqilishdan himoyasi bilan qo‘l uzatish yoki qadam tashlashdan oldin gavda holatini tayyorlang. Ko‘rsatilgan kichik tayyorlovchi vazn ko‘chishini mashq qiling, so‘ng harakatni bajaring va barqaror holatga qayting. Oldindan ma’lum topshiriqlardan boshlang; kutilmagan yuklar faqat nazorat ostidagi murakkablashtirishdir. Gavdaning og‘ir beqarorligi to‘liq tayanch talab qilsa, bajarmang.",
+        "uz-Cyrl": "Белгиланган таянч ва терапевтнинг йиқилишдан ҳимояси билан қўл узатиш ёки қадам ташлашдан олдин гавда ҳолатини тайёрланг. Кўрсатилган кичик тайёрловчи вазн кўчишини машқ қилинг, сўнг ҳаракатни бажаринг ва барқарор ҳолатга қайтинг. Олдиндан маълум топшириқлардан бошланг; кутилмаган юклар фақат назорат остидаги мураккаблаштиришдир. Гавданинг оғир беқарорлиги тўлиқ таянч талаб қилса, бажарманг."
+      }
+    },
+    {
+      "exercise_id": "NEURO_PNF_SLOW_REV_HOLD_001",
+      "canonical_name": "Slow Reversal Hold Technique (PNF)",
+      "source": {
+        "path": "app/services/registries/neuro_registry.py",
+        "line": 11513,
+        "fields": [
+          "precautions",
+          "contraindications",
+          "canonical_name"
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Move slowly against the therapist's resistance through the prescribed range. At the chosen endpoint, hold the position without moving for the prescribed time, then reverse direction against resistance. Keep the transitions controlled and do not force the range limit. Do not perform this if resistance produces severe pain.",
+        "patient_specific_dose": "Individual prescription",
+        "source_precautions": [
+          "Isotonic contraction -> isometric hold at end range -> reverse direction",
+          "Develops stability at range limits",
+          "Especially useful for trunk control",
+          "5 sec hold between reversals"
+        ],
+        "source_contraindications": [
+          "Severe pain with resistance"
+        ],
+        "supervision": "Follow supervision stated in the instruction; practitioner-led techniques are not independent self-treatment.",
+        "dose_policy": "No universal high repetition, resistance percentage, or session-duration prescription is inferred from registry examples. Existing numeric contraindication windows are retained explicitly as this internal protocol restriction."
+      },
+      "instructions": {
+        "en": "Move slowly against the therapist's resistance through the prescribed range. At the chosen endpoint, hold the position without moving for the prescribed time, then reverse direction against resistance. Keep the transitions controlled and do not force the range limit. Do not perform this if resistance produces severe pain.",
+        "ru": "Медленно двигайтесь против сопротивления терапевта в назначенной амплитуде. В выбранной конечной точке удерживайте положение без движения назначенное время, затем смените направление, преодолевая сопротивление. Контролируйте переходы и не преодолевайте предел амплитуды через силу. Не выполняйте, если сопротивление вызывает сильную боль.",
+        "uz-Latn": "Terapevt qarshiligiga qarshi belgilangan oraliqda sekin harakatlaning. Tanlangan oxirgi nuqtada belgilangan vaqt davomida qimirlamay turing, keyin qarshilikka qarshi teskari yo‘nalishga o‘ting. O‘tishlarni nazorat qiling va harakat chegarasini kuch bilan oshirmang. Qarshilik kuchli og‘riq keltirsa, bajarmang.",
+        "uz-Cyrl": "Терапевт қаршилигига қарши белгиланган оралиқда секин ҳаракатланинг. Танланган охирги нуқтада белгиланган вақт давомида қимирламай туринг, кейин қаршиликка қарши тескари йўналишга ўтинг. Ўтишларни назорат қилинг ва ҳаракат чегарасини куч билан оширманг. Қаршилик кучли оғриқ келтирса, бажарманг."
+      }
+    },
+    {
+      "exercise_id": "NEURO_TURNING_001",
+      "canonical_name": "Turning Training (Neuro)",
+      "source": {
+        "path": "app/services/registries/neuro_registry.py",
+        "line": 11011,
+        "fields": [
+          "precautions",
+          "contraindications",
+          "canonical_name"
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Turn toward the floor or clock targets selected by your therapist using deliberate steps around the turn. With Parkinson's disease, use the demonstrated large-step cue rather than pivoting on a planted foot. Practise the assigned turn angle at a controlled speed with the prescribed aid or guarding. Do not practise while you have severe blood-pressure drops on standing.",
+        "patient_specific_dose": "Individual prescription",
+        "source_precautions": [
+          "Clock turns: 90, 180, 360 degrees",
+          "Step-through turns (not pivot for Parkinson's)",
+          "Cues: 'big steps around' for PD freezing",
+          "Progress: slow to fast, predictable to reactive"
+        ],
+        "source_contraindications": [
+          "Severe orthostatic hypotension"
+        ],
+        "supervision": "Follow supervision stated in the instruction; practitioner-led techniques are not independent self-treatment.",
+        "dose_policy": "No universal high repetition, resistance percentage, or session-duration prescription is inferred from registry examples. Existing numeric contraindication windows are retained explicitly as this internal protocol restriction."
+      },
+      "instructions": {
+        "en": "Turn toward the floor or clock targets selected by your therapist using deliberate steps around the turn. With Parkinson's disease, use the demonstrated large-step cue rather than pivoting on a planted foot. Practise the assigned turn angle at a controlled speed with the prescribed aid or guarding. Do not practise while you have severe blood-pressure drops on standing.",
+        "ru": "Поворачивайтесь к выбранным терапевтом меткам на полу или направлениям циферблата, осознанно переставляя ноги по дуге. При болезни Паркинсона используйте показанную подсказку делать крупные шаги, а не разворачиваться на неподвижной стопе. Отрабатывайте назначенный угол поворота с контролируемой скоростью, используя назначенную опору или страховку. Не занимайтесь при выраженном падении давления при вставании.",
+        "uz-Latn": "Terapevt tanlagan pol belgisi yoki soat yo‘nalishiga oyoqlarni ongli ravishda yoy bo‘ylab bosib buriling. Parkinson kasalligida joyida turgan oyoqda aylanmang, ko‘rsatilgan katta qadam ishorasidan foydalaning. Belgilangan burilish burchagini nazoratli tezlikda, buyurilgan yordamchi vosita yoki himoya bilan mashq qiling. Turganda qon bosimi keskin pasayayotgan paytda mashq qilmang.",
+        "uz-Cyrl": "Терапевт танлаган пол белгиси ёки соат йўналишига оёқларни онгли равишда ёй бўйлаб босиб бурилинг. Паркинсон касаллигида жойида турган оёқда айланманг, кўрсатилган катта қадам ишорасидан фойдаланинг. Белгиланган бурилиш бурчагини назоратли тезликда, буюрилган ёрдамчи восита ёки ҳимоя билан машқ қилинг. Турганда қон босими кескин пасаяётган пайтда машқ қилманг."
+      }
+    },
+    {
+      "exercise_id": "NEURO_DIVIDED_ATT_001",
+      "canonical_name": "Divided Attention Training",
+      "source": {
+        "path": "app/services/registries/neuro_registry.py",
+        "line": 12096,
+        "fields": [
+          "precautions",
+          "contraindications",
+          "canonical_name"
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Practise responding to two simple sources of information at the same time, as selected by your therapist. Begin in a safe seated setting, check your accuracy, and increase complexity only when both tasks remain manageable. Add a real-world combined task only as directed; walking while talking requires safe mobility first. Do not practise during severe agitation.",
+        "patient_specific_dose": "Individual prescription",
+        "source_precautions": [
+          "Simultaneous monitoring of 2+ stimuli",
+          "Start with 2 simple tasks, increase complexity",
+          "Computer-based + real-world practice",
+          "Functional context: conversation while walking"
+        ],
+        "source_contraindications": [
+          "Severe agitation"
+        ],
+        "supervision": "Follow supervision stated in the instruction; practitioner-led techniques are not independent self-treatment.",
+        "dose_policy": "No universal high repetition, resistance percentage, or session-duration prescription is inferred from registry examples. Existing numeric contraindication windows are retained explicitly as this internal protocol restriction."
+      },
+      "instructions": {
+        "en": "Practise responding to two simple sources of information at the same time, as selected by your therapist. Begin in a safe seated setting, check your accuracy, and increase complexity only when both tasks remain manageable. Add a real-world combined task only as directed; walking while talking requires safe mobility first. Do not practise during severe agitation.",
+        "ru": "Отрабатывайте одновременную реакцию на два простых источника информации, выбранных терапевтом. Начните в безопасном положении сидя, проверяйте точность и повышайте сложность, только когда справляетесь с обоими заданиями. Добавляйте сочетанное повседневное действие только по указанию; для разговора во время ходьбы сначала нужна безопасная ходьба. Не занимайтесь при выраженном возбуждении.",
+        "uz-Latn": "Terapevt tanlagan ikkita sodda axborot manbasiga bir vaqtda javob berishni mashq qiling. Xavfsiz o‘tirgan holatda boshlang, aniqlikni tekshiring va ikkala topshiriq ham uddalangandagina murakkablikni oshiring. Kundalik birlashtirilgan topshiriqni faqat ko‘rsatma bilan qo‘shing; gaplashib yurish uchun avval xavfsiz yurish qobiliyati kerak. Kuchli qo‘zg‘alish paytida mashq qilmang.",
+        "uz-Cyrl": "Терапевт танлаган иккита содда ахборот манбасига бир вақтда жавоб беришни машқ қилинг. Хавфсиз ўтирган ҳолатда бошланг, аниқликни текширинг ва иккала топшириқ ҳам уддалангандагина мураккабликни оширинг. Кундалик бирлаштирилган топшириқни фақат кўрсатма билан қўшинг; гаплашиб юриш учун аввал хавфсиз юриш қобилияти керак. Кучли қўзғалиш пайтида машқ қилманг."
+      }
+    },
+    {
+      "exercise_id": "NEURO_VEST_BAL_INT_001",
+      "canonical_name": "Balance-Vestibular Integration Training",
+      "source": {
+        "path": "app/services/registries/neuro_registry.py",
+        "line": 10723,
+        "fields": [
+          "precautions",
+          "contraindications",
+          "canonical_name"
+        ],
+        "external_support": [
+          {
+            "url": "https://www.neuropt.org/docs/default-source/vsig-physician-fact-sheets/clinical-practice-guideline-vestibular-rehabilitation-for-peripheral-vestibular-hypofunction.pdf?sfvrsn=8ab65343_0",
+            "supports": "Professional guidance for supervised individualized vestibular rehabilitation and prolonged symptom worsening.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "With the prescribed support and guarding, practise the selected balance task while slowly moving your head toward the demonstrated gaze targets. Start on a firm surface with your eyes open. Foam surfaces, closing your eyes or adding walking are therapist-directed progressions, not starting positions. Do not practise during severe acute vertigo; stop for loss of balance or prolonged worsening of symptoms.",
+        "patient_specific_dose": "Individual prescription",
+        "source_precautions": [
+          "Head movements during balance tasks",
+          "Progress: firm to foam, eyes open to closed",
+          "Add gaze targets during standing/walking",
+          "Functional context: reaching while turning head"
+        ],
+        "source_contraindications": [
+          "Severe acute vertigo"
+        ],
+        "supervision": "Follow supervision stated in the instruction; practitioner-led techniques are not independent self-treatment.",
+        "dose_policy": "No universal high repetition, resistance percentage, or session-duration prescription is inferred from registry examples. Existing numeric contraindication windows are retained explicitly as this internal protocol restriction."
+      },
+      "instructions": {
+        "en": "With the prescribed support and guarding, practise the selected balance task while slowly moving your head toward the demonstrated gaze targets. Start on a firm surface with your eyes open. Foam surfaces, closing your eyes or adding walking are therapist-directed progressions, not starting positions. Do not practise during severe acute vertigo; stop for loss of balance or prolonged worsening of symptoms.",
+        "ru": "С назначенной опорой и страховкой выполняйте выбранное задание на равновесие, медленно поворачивая голову к показанным зрительным целям. Начните на твёрдой поверхности с открытыми глазами. Поролоновая поверхность, закрывание глаз или добавление ходьбы — усложнения по указанию терапевта, а не исходные условия. Не занимайтесь при сильном остром головокружении; остановитесь при потере равновесия или длительном усилении симптомов.",
+        "uz-Latn": "Belgilangan tayanch va himoya bilan tanlangan muvozanat topshirig‘ini bajaring, boshni ko‘rsatilgan ko‘rish nishonlari tomon sekin harakatlantiring. Ko‘zlar ochiq holda qattiq yuzada boshlang. Yumshoq ko‘pikli yuza, ko‘zni yumish yoki yurishni qo‘shish boshlang‘ich holatlar emas, terapevt belgilaydigan murakkablashtirishlardir. Kuchli o‘tkir bosh aylanishida mashq qilmang; muvozanat yo‘qolsa yoki alomatlar uzoq kuchaysa, to‘xtang.",
+        "uz-Cyrl": "Белгиланган таянч ва ҳимоя билан танланган мувозанат топшириғини бажаринг, бошни кўрсатилган кўриш нишонлари томон секин ҳаракатлантиринг. Кўзлар очиқ ҳолда қаттиқ юзада бошланг. Юмшоқ кўпикли юза, кўзни юмиш ёки юришни қўшиш бошланғич ҳолатлар эмас, терапевт белгилайдиган мураккаблаштиришлардир. Кучли ўткир бош айланишида машқ қилманг; мувозанат йўқолса ёки аломатлар узоқ кучайса, тўхтанг."
+      }
+    },
+    {
+      "exercise_id": "NEURO_PNF_RHYTHM_INIT_001",
+      "canonical_name": "Rhythmic Initiation (PNF)",
+      "source": {
+        "path": "app/services/registries/neuro_registry.py",
+        "line": 11371,
+        "fields": [
+          "precautions",
+          "contraindications",
+          "canonical_name"
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Let your therapist move the limb through the selected pattern at a steady rhythm while you relax. Follow the same rhythm and verbal cues as you begin to assist, then perform the movement actively. Add resistance only when the therapist directs it. Keep the movement smooth within the demonstrated range rather than forcing through stiffness.",
+        "patient_specific_dose": "Individual prescription",
+        "source_precautions": [
+          "Passive -> active-assisted -> active -> resisted",
+          "Rhythmic verbal commands",
+          "Ideal for hypertonia and rigidity",
+          "Especially effective for Parkinson's initiation difficulty"
+        ],
+        "source_contraindications": [
+          "None"
+        ],
+        "supervision": "Follow supervision stated in the instruction; practitioner-led techniques are not independent self-treatment.",
+        "dose_policy": "No universal high repetition, resistance percentage, or session-duration prescription is inferred from registry examples. Existing numeric contraindication windows are retained explicitly as this internal protocol restriction."
+      },
+      "instructions": {
+        "en": "Let your therapist move the limb through the selected pattern at a steady rhythm while you relax. Follow the same rhythm and verbal cues as you begin to assist, then perform the movement actively. Add resistance only when the therapist directs it. Keep the movement smooth within the demonstrated range rather than forcing through stiffness.",
+        "ru": "Расслабьтесь и позвольте терапевту двигать конечностью по выбранному рисунку в ровном ритме. Следуйте этому ритму и словесным подсказкам, постепенно подключая помощь, а затем выполняя движение активно. Добавляйте сопротивление только по указанию специалиста. Двигайтесь плавно в показанной амплитуде, не преодолевая скованность силой.",
+        "uz-Latn": "Bo‘shashing va terapevt a’zoni tanlangan harakat shakli bo‘ylab bir maromda harakatlantirsin. Shu ritm va og‘zaki ko‘rsatmalarga amal qilib, avval yordam bera boshlang, keyin harakatni faol bajaring. Qarshilikni faqat terapevt ko‘rsatmasi bilan qo‘shing. Qotib qolishni kuch bilan yengmang, ko‘rsatilgan oraliqda ravon harakatlaning.",
+        "uz-Cyrl": "Бўшашинг ва терапевт аъзони танланган ҳаракат шакли бўйлаб бир маромда ҳаракатлантирсин. Шу ритм ва оғзаки кўрсатмаларга амал қилиб, аввал ёрдам бера бошланг, кейин ҳаракатни фаол бажаринг. Қаршиликни фақат терапевт кўрсатмаси билан қўшинг. Қотиб қолишни куч билан енгманг, кўрсатилган оралиқда равон ҳаракатланинг."
+      }
+    },
+    {
+      "exercise_id": "NEURO_CADENCE_001",
+      "canonical_name": "Cadence Training (Neuro)",
+      "source": {
+        "path": "app/services/registries/neuro_registry.py",
+        "line": 10967,
+        "fields": [
+          "precautions",
+          "contraindications",
+          "canonical_name"
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Walk to the beat of the metronome or music set to your assessed stepping rate. Match each step to the cue while maintaining safe step quality and using your prescribed walking aid. Increase the beat only by the amount set by your therapist. If hearing impairment prevents you following the beat, use the prescribed visual cue instead.",
+        "patient_specific_dose": "Individual prescription",
+        "source_precautions": [
+          "Metronome or rhythmic music at target cadence",
+          "Start at current cadence, progress +5-10%",
+          "RAS especially effective in Parkinson's",
+          "Normalize step frequency before speed"
+        ],
+        "source_contraindications": [
+          "Severe hearing impairment (use visual cues instead)"
+        ],
+        "supervision": "Follow supervision stated in the instruction; practitioner-led techniques are not independent self-treatment.",
+        "dose_policy": "No universal high repetition, resistance percentage, or session-duration prescription is inferred from registry examples. Existing numeric contraindication windows are retained explicitly as this internal protocol restriction."
+      },
+      "instructions": {
+        "en": "Walk to the beat of the metronome or music set to your assessed stepping rate. Match each step to the cue while maintaining safe step quality and using your prescribed walking aid. Increase the beat only by the amount set by your therapist. If hearing impairment prevents you following the beat, use the prescribed visual cue instead.",
+        "ru": "Идите в такт метроному или музыке, настроенным на вашу оценённую частоту шагов. Соотносите каждый шаг с сигналом, сохраняя безопасное качество ходьбы и используя назначенное средство опоры. Ускоряйте ритм только на величину, заданную терапевтом. Если нарушение слуха не позволяет следовать ритму, используйте назначенный зрительный сигнал.",
+        "uz-Latn": "Baholangan qadam tezligingizga sozlangan metronom yoki musiqa ritmida yuring. Xavfsiz qadam sifatini saqlab va belgilangan yurish vositasidan foydalanib, har bir qadamni ishoraga moslang. Ritmni faqat terapevt belgilagan miqdorda tezlashtiring. Eshitish buzilishi ritmga amal qilishga to‘sqinlik qilsa, o‘rniga belgilangan ko‘rish ishorasidan foydalaning.",
+        "uz-Cyrl": "Баҳоланган қадам тезлигингизга созланган метроном ёки мусиқа ритмида юринг. Хавфсиз қадам сифатини сақлаб ва белгиланган юриш воситасидан фойдаланиб, ҳар бир қадамни ишорага мосланг. Ритмни фақат терапевт белгилаган миқдорда тезлаштиринг. Эшитиш бузилиши ритмга амал қилишга тўсқинлик қилса, ўрнига белгиланган кўриш ишорасидан фойдаланинг."
+      }
+    },
+    {
+      "exercise_id": "NEURO_COG_REHAB_TBI_001",
+      "canonical_name": "Cognitive Rehabilitation Therapy (TBI)",
+      "source": {
+        "path": "app/services/registries/neuro_registry.py",
+        "line": 13364,
+        "fields": [
+          "precautions",
+          "contraindications",
+          "canonical_name"
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Work through the attention, memory or planning task selected by your neuropsychology and rehabilitation team. Practise the targeted skill and the compensatory strategy they teach, then apply it to an agreed everyday goal. Use the prescribed prompts and rest periods. This programme is not intended to be started during ongoing post-traumatic amnesia.",
+        "patient_specific_dose": "Individual prescription",
+        "source_precautions": [
+          "Restorative + compensatory approaches combined",
+          "Attention -> memory -> executive function hierarchy",
+          "Functional goal integration",
+          "Neuropsychology-led with therapy team"
+        ],
+        "source_contraindications": [
+          "Post-traumatic amnesia ongoing"
+        ],
+        "supervision": "Follow supervision stated in the instruction; practitioner-led techniques are not independent self-treatment.",
+        "dose_policy": "No universal high repetition, resistance percentage, or session-duration prescription is inferred from registry examples. Existing numeric contraindication windows are retained explicitly as this internal protocol restriction."
+      },
+      "instructions": {
+        "en": "Work through the attention, memory or planning task selected by your neuropsychology and rehabilitation team. Practise the targeted skill and the compensatory strategy they teach, then apply it to an agreed everyday goal. Use the prescribed prompts and rest periods. This programme is not intended to be started during ongoing post-traumatic amnesia.",
+        "ru": "Выполняйте задание на внимание, память или планирование, выбранное нейропсихологом и реабилитационной командой. Отрабатывайте целевой навык и обученную компенсаторную стратегию, затем применяйте их к согласованной повседневной цели. Используйте назначенные подсказки и перерывы. Эту программу не следует начинать при продолжающейся посттравматической амнезии.",
+        "uz-Latn": "Neyropsixolog va reabilitatsiya jamoasi tanlagan diqqat, xotira yoki rejalash topshirig‘ini bajaring. Maqsadli ko‘nikma va ular o‘rgatgan kompensatsion usulni mashq qiling, so‘ng kelishilgan kundalik maqsadga qo‘llang. Belgilangan eslatmalar va dam vaqtlaridan foydalaning. Jarohatdan keyingi amneziya davom etayotgan paytda bu dastur boshlanmaydi.",
+        "uz-Cyrl": "Нейропсихолог ва реабилитация жамоаси танлаган диққат, хотира ёки режалаш топшириғини бажаринг. Мақсадли кўникма ва улар ўргатган компенсацион усулни машқ қилинг, сўнг келишилган кундалик мақсадга қўлланг. Белгиланган эслатмалар ва дам вақтларидан фойдаланинг. Жароҳатдан кейинги амнезия давом этаётган пайтда бу дастур бошланмайди."
+      }
+    },
+    {
+      "exercise_id": "NEURO_CKC_001",
+      "canonical_name": "Closed Kinetic Chain Training (Neuro)",
+      "source": {
+        "path": "app/services/registries/neuro_registry.py",
+        "line": 10299,
+        "fields": [
+          "precautions",
+          "contraindications",
+          "canonical_name"
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Keep the working foot on the ground or the hand on the wall as demonstrated, and perform the prescribed squat, step or wall-push movement. Control joint alignment and use a mirror if directed to check symmetry. Use only the allowed weight bearing and range. Do not perform this with a non-weight-bearing restriction or an unstable fracture.",
+        "patient_specific_dose": "Individual prescription",
+        "source_precautions": [
+          "Distal segment fixed (foot on ground/hand on wall)",
+          "Squats, lunges, wall push-ups, step-ups",
+          "Promotes joint stability and co-contraction",
+          "Mirror for symmetry feedback"
+        ],
+        "source_contraindications": [
+          "Non-weight-bearing status",
+          "Unstable fracture"
+        ],
+        "supervision": "Follow supervision stated in the instruction; practitioner-led techniques are not independent self-treatment.",
+        "dose_policy": "No universal high repetition, resistance percentage, or session-duration prescription is inferred from registry examples. Existing numeric contraindication windows are retained explicitly as this internal protocol restriction."
+      },
+      "instructions": {
+        "en": "Keep the working foot on the ground or the hand on the wall as demonstrated, and perform the prescribed squat, step or wall-push movement. Control joint alignment and use a mirror if directed to check symmetry. Use only the allowed weight bearing and range. Do not perform this with a non-weight-bearing restriction or an unstable fracture.",
+        "ru": "Сохраняйте рабочую стопу на полу или кисть на стене, как показано, и выполняйте назначенное приседание, шаг или отжимание от стены. Контролируйте положение суставов и по указанию проверяйте симметрию в зеркале. Соблюдайте разрешённую опорную нагрузку и амплитуду. Не выполняйте при запрете опоры на конечность или нестабильном переломе.",
+        "uz-Latn": "Ko‘rsatilganidek ishlayotgan oyoqni yerda yoki panjani devorda saqlab, belgilangan cho‘nqayish, qadam yoki devordan itarilish harakatini bajaring. Bo‘g‘imlar holatini nazorat qiling va ko‘rsatma bo‘lsa, simmetriyani oynada tekshiring. Faqat ruxsat etilgan tayanch yuklamasi va harakat oralig‘idan foydalaning. A’zoga tayanish taqiqlangan bo‘lsa yoki beqaror sinishda bajarmang.",
+        "uz-Cyrl": "Кўрсатилганидек ишлаётган оёқни ерда ёки панжани деворда сақлаб, белгиланган чўнқайиш, қадам ёки девордан итарилиш ҳаракатини бажаринг. Бўғимлар ҳолатини назорат қилинг ва кўрсатма бўлса, симметрияни ойнада текширинг. Фақат рухсат этилган таянч юкламаси ва ҳаракат оралиғидан фойдаланинг. Аъзога таяниш тақиқланган бўлса ёки беқарор синишда бажарманг."
+      }
+    },
+    {
+      "exercise_id": "NEURO_SELECT_ATT_001",
+      "canonical_name": "Selective Attention Training",
+      "source": {
+        "path": "app/services/registries/neuro_registry.py",
+        "line": 12134,
+        "fields": [
+          "precautions",
+          "contraindications",
+          "canonical_name"
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Focus on the target information in the task selected by your therapist and respond only to that target. Practise ignoring the agreed visual or sound distractions while checking your accuracy. Add more distracting conditions gradually, then apply the strategy to an everyday activity such as reading in a busier setting.",
+        "patient_specific_dose": "Individual prescription",
+        "source_precautions": [
+          "Focus on target while ignoring distractors",
+          "Graded distractor complexity: visual, auditory, environmental",
+          "Stroop-type tasks",
+          "Real-world: reading in noisy environment"
+        ],
+        "source_contraindications": [
+          "None"
+        ],
+        "supervision": "Follow supervision stated in the instruction; practitioner-led techniques are not independent self-treatment.",
+        "dose_policy": "No universal high repetition, resistance percentage, or session-duration prescription is inferred from registry examples. Existing numeric contraindication windows are retained explicitly as this internal protocol restriction."
+      },
+      "instructions": {
+        "en": "Focus on the target information in the task selected by your therapist and respond only to that target. Practise ignoring the agreed visual or sound distractions while checking your accuracy. Add more distracting conditions gradually, then apply the strategy to an everyday activity such as reading in a busier setting.",
+        "ru": "Сосредоточьтесь на целевой информации в задании терапевта и отвечайте только на неё. Учитесь игнорировать согласованные зрительные или звуковые помехи, проверяя точность. Постепенно добавляйте отвлекающие условия, затем применяйте стратегию к повседневному действию, например чтению в более оживлённой обстановке.",
+        "uz-Latn": "Terapevt tanlagan topshiriqdagi maqsadli axborotga e’tibor qarating va faqat unga javob bering. Aniqlikni tekshirib, kelishilgan ko‘rish yoki tovush chalg‘ituvchilarini e’tiborsiz qoldirishni mashq qiling. Chalg‘ituvchi sharoitlarni asta qo‘shing, so‘ng usulni, masalan, gavjumroq joyda o‘qish kabi kundalik faoliyatga qo‘llang.",
+        "uz-Cyrl": "Терапевт танлаган топшириқдаги мақсадли ахборотга эътибор қаратинг ва фақат унга жавоб беринг. Аниқликни текшириб, келишилган кўриш ёки товуш чалғитувчиларини эътиборсиз қолдиришни машқ қилинг. Чалғитувчи шароитларни аста қўшинг, сўнг усулни, масалан, гавжумроқ жойда ўқиш каби кундалик фаолиятга қўлланг."
+      }
+    },
+    {
+      "exercise_id": "NEURO_VIS_BIOFEED_001",
+      "canonical_name": "Visual Biofeedback Training (Neuro)",
+      "source": {
+        "path": "app/services/registries/neuro_registry.py",
+        "line": 12525,
+        "fields": [
+          "precautions",
+          "contraindications",
+          "canonical_name"
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Watch the screen feedback for the joint angle or weight-pressure position while performing the movement demonstrated by your therapist. Adjust your movement toward the displayed target without losing safe posture. Practise some repetitions without the screen when directed so the skill transfers beyond the device. This visual method is not suitable if severe visual impairment prevents you seeing the feedback.",
+        "patient_specific_dose": "Individual prescription",
+        "source_precautions": [
+          "Real-time COP or joint angle display on screen",
+          "Progress: with feedback to without",
+          "Force plate or motion sensor based",
+          "Promotes motor learning via augmented feedback"
+        ],
+        "source_contraindications": [
+          "Severe visual impairment"
+        ],
+        "supervision": "Follow supervision stated in the instruction; practitioner-led techniques are not independent self-treatment.",
+        "dose_policy": "No universal high repetition, resistance percentage, or session-duration prescription is inferred from registry examples. Existing numeric contraindication windows are retained explicitly as this internal protocol restriction."
+      },
+      "instructions": {
+        "en": "Watch the screen feedback for the joint angle or weight-pressure position while performing the movement demonstrated by your therapist. Adjust your movement toward the displayed target without losing safe posture. Practise some repetitions without the screen when directed so the skill transfers beyond the device. This visual method is not suitable if severe visual impairment prevents you seeing the feedback.",
+        "ru": "Следите на экране за обратной связью об угле сустава или положении центра давления, выполняя показанное терапевтом движение. Корректируйте движение к отображаемой цели, сохраняя безопасную позу. По указанию выполняйте часть повторений без экрана, чтобы переносить навык за пределы устройства. Этот зрительный метод не подходит, если тяжёлое нарушение зрения мешает видеть обратную связь.",
+        "uz-Latn": "Terapevt ko‘rsatgan harakatni bajarayotganda ekrandagi bo‘g‘im burchagi yoki bosim markazi holati haqidagi ma’lumotni kuzating. Xavfsiz gavda holatini saqlab, harakatni ekrandagi nishonga moslang. Ko‘nikma qurilmadan tashqarida ham ishlashi uchun ko‘rsatmaga ko‘ra ayrim takrorlarni ekransiz bajaring. Og‘ir ko‘rish buzilishi ma’lumotni ko‘rishga to‘sqinlik qilsa, bu ko‘rishga asoslangan usul mos kelmaydi.",
+        "uz-Cyrl": "Терапевт кўрсатган ҳаракатни бажараётганда экрандаги бўғим бурчаги ёки босим маркази ҳолати ҳақидаги маълумотни кузатинг. Хавфсиз гавда ҳолатини сақлаб, ҳаракатни экрандаги нишонга мосланг. Кўникма қурилмадан ташқарида ҳам ишлаши учун кўрсатмага кўра айрим такрорларни экрансиз бажаринг. Оғир кўриш бузилиши маълумотни кўришга тўсқинлик қилса, бу кўришга асосланган усул мос келмайди."
+      }
+    },
+    {
+      "exercise_id": "NEURO_USE_DEPENDENT_001",
+      "canonical_name": "Use-Dependent Training",
+      "source": {
+        "path": "app/services/registries/neuro_registry.py",
+        "line": 10138,
+        "fields": [
+          "precautions",
+          "contraindications",
+          "canonical_name"
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Repeat the single movement pattern chosen by your therapist with a consistent direction and range. Concentrate on the demonstrated movement quality and stop to reset if an unwanted compensatory pattern appears. Use the prescribed practice volume and rests rather than forcing a fixed large number of repetitions. This active exercise requires some voluntary movement and is not suitable with complete paralysis and no trace movement.",
+        "patient_specific_dose": "Individual prescription",
+        "source_precautions": [
+          "High repetition single movement pattern",
+          "Consistent direction and amplitude",
+          "300-400 reps per session for cortical map expansion",
+          "Avoid reinforcing abnormal patterns"
+        ],
+        "source_contraindications": [
+          "Complete plegia without trace movement"
+        ],
+        "supervision": "Follow supervision stated in the instruction; practitioner-led techniques are not independent self-treatment.",
+        "dose_policy": "No universal high repetition, resistance percentage, or session-duration prescription is inferred from registry examples. Existing numeric contraindication windows are retained explicitly as this internal protocol restriction."
+      },
+      "instructions": {
+        "en": "Repeat the single movement pattern chosen by your therapist with a consistent direction and range. Concentrate on the demonstrated movement quality and stop to reset if an unwanted compensatory pattern appears. Use the prescribed practice volume and rests rather than forcing a fixed large number of repetitions. This active exercise requires some voluntary movement and is not suitable with complete paralysis and no trace movement.",
+        "ru": "Повторяйте выбранный терапевтом отдельный рисунок движения, сохраняя одинаковые направление и амплитуду. Следите за показанным качеством; при появлении нежелательной компенсации остановитесь и восстановите исходное положение. Соблюдайте назначенный объём и отдых, а не добивайтесь большого фиксированного числа повторений через силу. Для этого активного упражнения необходимо произвольное движение; оно не подходит при полном параличе без малейшего движения.",
+        "uz-Latn": "Terapevt tanlagan bitta harakat shaklini bir xil yo‘nalish va oraliqda takrorlang. Ko‘rsatilgan harakat sifatiga e’tibor bering; keraksiz kompensatsion harakat paydo bo‘lsa, to‘xtab, boshlang‘ich holatni tiklang. Ko‘p takrorni majburan bajarish o‘rniga belgilangan mashq hajmi va damga amal qiling. Bu faol mashq uchun ixtiyoriy harakat kerak; hech qanday harakat bo‘lmagan to‘liq falajda mos kelmaydi.",
+        "uz-Cyrl": "Терапевт танлаган битта ҳаракат шаклини бир хил йўналиш ва оралиқда такрорланг. Кўрсатилган ҳаракат сифатига эътибор беринг; кераксиз компенсацион ҳаракат пайдо бўлса, тўхтаб, бошланғич ҳолатни тикланг. Кўп такрорни мажбуран бажариш ўрнига белгиланган машқ ҳажми ва дамга амал қилинг. Бу фаол машқ учун ихтиёрий ҳаракат керак; ҳеч қандай ҳаракат бўлмаган тўлиқ фалажда мос келмайди."
+      }
+    },
+    {
+      "exercise_id": "NEURO_OUTCOME_GUIDED_001",
+      "canonical_name": "Outcome-Guided Training (Neuro)",
+      "source": {
+        "path": "app/services/registries/neuro_registry.py",
+        "line": 13512,
+        "fields": [
+          "precautions",
+          "contraindications",
+          "canonical_name"
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Complete the movement or everyday-function assessment selected by your rehabilitation team using the same instructions and aids each time. Discuss the measured change and the activities that remain difficult. Follow the updated practice programme agreed from those results; do not change exercise intensity solely because one test score changes.",
+        "patient_specific_dose": "Individual prescription",
+        "source_precautions": [
+          "Regular standardized outcome measures (FIM, ARAT, 10MWT, BBS)",
+          "Adjust program based on measured progress",
+          "MCID thresholds guide decisions",
+          "Team-based outcome review"
+        ],
+        "source_contraindications": [
+          "None"
+        ],
+        "supervision": "Follow supervision stated in the instruction; practitioner-led techniques are not independent self-treatment.",
+        "dose_policy": "No universal high repetition, resistance percentage, or session-duration prescription is inferred from registry examples. Existing numeric contraindication windows are retained explicitly as this internal protocol restriction."
+      },
+      "instructions": {
+        "en": "Complete the movement or everyday-function assessment selected by your rehabilitation team using the same instructions and aids each time. Discuss the measured change and the activities that remain difficult. Follow the updated practice programme agreed from those results; do not change exercise intensity solely because one test score changes.",
+        "ru": "Выполняйте выбранную реабилитационной командой оценку движений или повседневных функций, каждый раз используя одинаковые инструкции и средства помощи. Обсудите измеренное изменение и действия, которые всё ещё трудны. Следуйте обновлённой программе, согласованной по этим результатам; не меняйте интенсивность упражнений только из-за изменения одного тестового балла.",
+        "uz-Latn": "Reabilitatsiya jamoasi tanlagan harakat yoki kundalik faoliyat baholashini har safar bir xil ko‘rsatmalar va yordamchi vositalar bilan bajaring. O‘lchangan o‘zgarish va hali qiyin bo‘lgan faoliyatlarni muhokama qiling. Shu natijalarga ko‘ra kelishilgan yangilangan dasturga amal qiling; faqat bitta test bali o‘zgargani uchun mashq shiddatini o‘zgartirmang.",
+        "uz-Cyrl": "Реабилитация жамоаси танлаган ҳаракат ёки кундалик фаолият баҳолашини ҳар сафар бир хил кўрсатмалар ва ёрдамчи воситалар билан бажаринг. Ўлчанган ўзгариш ва ҳали қийин бўлган фаолиятларни муҳокама қилинг. Шу натижаларга кўра келишилган янгиланган дастурга амал қилинг; фақат битта тест бали ўзгаргани учун машқ шиддатини ўзгартирманг."
+      }
+    },
+    {
+      "exercise_id": "NEURO_PNF_CONTRACT_RELAX_001",
+      "canonical_name": "Contract-Relax Technique (PNF)",
+      "source": {
+        "path": "app/services/registries/neuro_registry.py",
+        "line": 11443,
+        "fields": [
+          "precautions",
+          "contraindications",
+          "canonical_name"
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "With your therapist controlling the limb, contract the selected tight muscle through the allowed movement against resistance. Relax fully when asked, then let the therapist guide a gentle stretch into the newly available range. Do not force the stretch or add resistance yourself. Do not perform this during acute joint inflammation.",
+        "patient_specific_dose": "Individual prescription",
+        "source_precautions": [
+          "Isotonic contraction through range against resistance",
+          "Relax then passive stretch into new range",
+          "Rotation component enhances effect",
+          "Progress resistance gradually"
+        ],
+        "source_contraindications": [
+          "Acute joint inflammation"
+        ],
+        "supervision": "Follow supervision stated in the instruction; practitioner-led techniques are not independent self-treatment.",
+        "dose_policy": "No universal high repetition, resistance percentage, or session-duration prescription is inferred from registry examples. Existing numeric contraindication windows are retained explicitly as this internal protocol restriction."
+      },
+      "instructions": {
+        "en": "With your therapist controlling the limb, contract the selected tight muscle through the allowed movement against resistance. Relax fully when asked, then let the therapist guide a gentle stretch into the newly available range. Do not force the stretch or add resistance yourself. Do not perform this during acute joint inflammation.",
+        "ru": "Пока терапевт контролирует конечность, сокращайте выбранную напряжённую мышцу, выполняя разрешённое движение против сопротивления. По команде полностью расслабьтесь, затем позвольте специалисту мягко растянуть мышцу в новом доступном диапазоне. Не форсируйте растяжение и не добавляйте сопротивление самостоятельно. Не выполняйте при остром воспалении сустава.",
+        "uz-Latn": "Terapevt a’zoni nazorat qilayotganda tanlangan tarang mushakni qisqartirib, qarshilikka qarshi ruxsat etilgan harakatni bajaring. So‘ralganda to‘liq bo‘shashing, keyin terapevt yangi ochilgan oraliqqa yengil cho‘zishni yo‘naltirsin. Cho‘zishni zo‘rlamang va o‘zingiz qarshilik qo‘shmang. Bo‘g‘imning o‘tkir yallig‘lanishida bajarmang.",
+        "uz-Cyrl": "Терапевт аъзони назорат қилаётганда танланган таранг мушакни қисқартириб, қаршиликка қарши рухсат этилган ҳаракатни бажаринг. Сўралганда тўлиқ бўшашинг, кейин терапевт янги очилган оралиққа енгил чўзишни йўналтирсин. Чўзишни зўрламанг ва ўзингиз қаршилик қўшманг. Бўғимнинг ўткир яллиғланишида бажарманг."
+      }
+    },
+    {
+      "exercise_id": "NEURO_RECIP_INHIB_001",
+      "canonical_name": "Reciprocal Inhibition Training",
+      "source": {
+        "path": "app/services/registries/neuro_registry.py",
+        "line": 11257,
+        "fields": [
+          "precautions",
+          "contraindications",
+          "canonical_name"
+        ],
+        "external_support": [
+          {
+            "url": "https://www.jstage.jst.go.jp/article/jjrm1964/37/7/37_7_453/_article",
+            "supports": "Primary stroke physiology study names the actively contracting tibialis anterior as agonist and spastic soleus as antagonist. Supports identifying muscles by role rather than ambiguous antagonist label; electrical stimulation parameters from the study are not imported into this voluntary exercise.",
+            "accessed": "2026-09-27"
+          },
+          {
+            "url": "https://pubmed.ncbi.nlm.nih.gov/8673957/",
+            "supports": "Primary hemiplegia study documents direction-specific reciprocal inhibition between tibialis anterior and soleus. Does not establish a blanket paralysis contraindication or guarantee treatment response.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Activate the muscle your therapist selects opposite the tight muscle, using the demonstrated controlled movement. For example, lift the forefoot toward the shin when this has been selected to work against calf overactivity. Then practise the linked functional movement as directed. Do not use this protocol when the muscle required to produce the movement is completely paralysed; the therapist must check the opposing muscle pair first.",
+        "patient_specific_dose": "Individual prescription",
+        "source_precautions": [
+          "Contract agonist to inhibit spastic antagonist",
+          "E.g., activate dorsiflexors to reduce plantarflexor tone",
+          "Combine with functional movement",
+          "EMG biofeedback helpful"
+        ],
+        "source_contraindications": [
+          "Complete antagonist paralysis"
+        ],
+        "supervision": "Follow supervision stated in the instruction; practitioner-led techniques are not independent self-treatment.",
+        "dose_policy": "No universal high repetition, resistance percentage, or session-duration prescription is inferred from registry examples. Existing numeric contraindication windows are retained explicitly as this internal protocol restriction.",
+        "source_resolution_status": "resolved_role_label_with_explicit_metadata_correction",
+        "source_resolution_note": "The exact internal procedure activates dorsiflexors to address plantarflexor overactivity. In that procedure the required voluntary muscle is the dorsiflexor; primary physiology names it agonist during contraction. Replace ambiguous antagonist-paralysis label with absence of voluntary contraction in the required active muscle, an applicability criterion rather than a proven general medical contraindication. Instruction already explicitly names required active muscle and makes no guarantee of tone reduction."
+      },
+      "instructions": {
+        "en": "Activate the muscle your therapist selects opposite the tight muscle, using the demonstrated controlled movement. For example, lift the forefoot toward the shin when this has been selected to work against calf overactivity. Then practise the linked functional movement as directed. Do not use this protocol when the muscle required to produce the movement is completely paralysed; the therapist must check the opposing muscle pair first.",
+        "ru": "Активируйте выбранную терапевтом мышцу, противоположную напряжённой, выполняя показанное контролируемое движение. Например, поднимайте переднюю часть стопы к голени, если это выбрано для работы против избыточной активности икроножных мышц. Затем по указанию отрабатывайте связанное функциональное движение. Не используйте этот протокол, если мышца, необходимая для движения, полностью парализована; терапевт должен сначала проверить пару противоположно действующих мышц.",
+        "uz-Latn": "Terapevt tanlagan, tarang mushakka qarama-qarshi ishlaydigan mushakni ko‘rsatilgan nazoratli harakat bilan faollashtiring. Masalan, boldir mushaklarining ortiqcha faolligiga qarshi ishlash uchun tanlangan bo‘lsa, oyoq panjasining old qismini boldir tomon ko‘taring. Keyin ko‘rsatmaga ko‘ra bog‘liq funksional harakatni mashq qiling. Harakatni hosil qilishi kerak bo‘lgan mushak to‘liq falaj bo‘lsa, bu usuldan foydalanmang; terapevt avval qarama-qarshi ishlaydigan mushaklar juftini tekshirishi kerak.",
+        "uz-Cyrl": "Терапевт танлаган, таранг мушакка қарама-қарши ишлайдиган мушакни кўрсатилган назоратли ҳаракат билан фаоллаштиринг. Масалан, болдир мушакларининг ортиқча фаоллигига қарши ишлаш учун танланган бўлса, оёқ панжасининг олд қисмини болдир томон кўтаринг. Кейин кўрсатмага кўра боғлиқ функционал ҳаракатни машқ қилинг. Ҳаракатни ҳосил қилиши керак бўлган мушак тўлиқ фалаж бўлса, бу усулдан фойдаланманг; терапевт аввал қарама-қарши ишлайдиган мушаклар жуфтини текшириши керак."
+      },
+      "metadata_corrections": {
+        "contraindications": {
+          "remove": [
+            "Complete antagonist paralysis"
+          ],
+          "replace_with": [
+            "No voluntary contraction in the muscle required for this active reciprocal-inhibition exercise"
+          ],
+          "reason": "The original antagonist label has no reference muscle and can invert the active/passive roles. Exact registry example and primary physiology identify the required contracting muscle; new wording is an active-task eligibility criterion, not a claim that all antagonist paralysis is medically contraindicated."
+        }
+      }
+    },
+    {
+      "exercise_id": "NEURO_PRECISION_GRIP_001",
+      "canonical_name": "Precision Grip Training (Neuro)",
+      "source": {
+        "path": "app/services/registries/neuro_registry.py",
+        "line": 11744,
+        "fields": [
+          "precautions",
+          "contraindications",
+          "canonical_name"
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Pick up the therapist-selected small object using the demonstrated fingertip pinch, side pinch or thumb-and-two-finger grip. Use only enough pressure to hold the object, then place it down with control. Progress object size, weight or putty resistance only as prescribed. Do not use this active programme with complete paralysis of the thumb-base muscles.",
+        "patient_specific_dose": "Individual prescription",
+        "source_precautions": [
+          "Tip pinch, lateral pinch, 3-jaw chuck",
+          "Grade force: pick up tissue paper to heavy coins",
+          "Theraputty graded resistance",
+          "Functional context: picking up pills, keys"
+        ],
+        "source_contraindications": [
+          "Complete thenar paralysis"
+        ],
+        "supervision": "Follow supervision stated in the instruction; practitioner-led techniques are not independent self-treatment.",
+        "dose_policy": "No universal high repetition, resistance percentage, or session-duration prescription is inferred from registry examples. Existing numeric contraindication windows are retained explicitly as this internal protocol restriction."
+      },
+      "instructions": {
+        "en": "Pick up the therapist-selected small object using the demonstrated fingertip pinch, side pinch or thumb-and-two-finger grip. Use only enough pressure to hold the object, then place it down with control. Progress object size, weight or putty resistance only as prescribed. Do not use this active programme with complete paralysis of the thumb-base muscles.",
+        "ru": "Поднимайте выбранный терапевтом небольшой предмет показанным щипковым захватом кончиками пальцев, боковым захватом или большим и двумя пальцами. Сжимайте лишь настолько, чтобы удержать предмет, затем контролируемо положите его. Изменяйте размер, вес предмета или сопротивление пластичной массы только по назначению. Не используйте эту активную программу при полном параличе мышц основания большого пальца.",
+        "uz-Latn": "Terapevt tanlagan kichik buyumni ko‘rsatilgan barmoq uchlari, yon tomon yoki bosh barmoq va ikki barmoq bilan qisib ushlash usulida ko‘taring. Buyumni ushlab turishga yetarli bosimgina bering, keyin nazorat bilan qo‘ying. Buyum o‘lchami, vazni yoki mashq massasining qarshiligini faqat belgilangan tartibda o‘zgartiring. Bosh barmoq asosidagi mushaklar to‘liq falaj bo‘lsa, bu faol dasturdan foydalanmang.",
+        "uz-Cyrl": "Терапевт танлаган кичик буюмни кўрсатилган бармоқ учлари, ён томон ёки бош бармоқ ва икки бармоқ билан қисиб ушлаш усулида кўтаринг. Буюмни ушлаб туришга етарли босимгина беринг, кейин назорат билан қўйинг. Буюм ўлчами, вазни ёки машқ массасининг қаршилигини фақат белгиланган тартибда ўзгартиринг. Бош бармоқ асосидаги мушаклар тўлиқ фалаж бўлса, бу фаол дастурдан фойдаланманг."
+      }
+    },
+    {
+      "exercise_id": "NEURO_PNF_HOLD_RELAX_001",
+      "canonical_name": "Hold-Relax Technique (PNF)",
+      "source": {
+        "path": "app/services/registries/neuro_registry.py",
+        "line": 11404,
+        "fields": [
+          "precautions",
+          "contraindications",
+          "canonical_name"
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Let your therapist position the tight muscle at the agreed comfortable limit. Push gently against their resistance without moving the joint for the prescribed hold, then relax fully. Allow the therapist to guide the next comfortable range without forcing it. Do not perform this during acute joint inflammation.",
+        "patient_specific_dose": "Individual prescription",
+        "source_precautions": [
+          "Isometric contraction of tight muscle 6-10 sec at end range",
+          "Relax then move into new range",
+          "Uses autogenic inhibition",
+          "Effective for spasticity and contracture"
+        ],
+        "source_contraindications": [
+          "Acute joint inflammation"
+        ],
+        "supervision": "Follow supervision stated in the instruction; practitioner-led techniques are not independent self-treatment.",
+        "dose_policy": "No universal high repetition, resistance percentage, or session-duration prescription is inferred from registry examples. Existing numeric contraindication windows are retained explicitly as this internal protocol restriction."
+      },
+      "instructions": {
+        "en": "Let your therapist position the tight muscle at the agreed comfortable limit. Push gently against their resistance without moving the joint for the prescribed hold, then relax fully. Allow the therapist to guide the next comfortable range without forcing it. Do not perform this during acute joint inflammation.",
+        "ru": "Позвольте терапевту расположить напряжённую мышцу у согласованного комфортного предела. Мягко давите против сопротивления специалиста, не двигая суставом, в течение назначенного удержания, затем полностью расслабьтесь. Позвольте терапевту перейти к следующей комфортной амплитуде без усилия через боль. Не выполняйте при остром воспалении сустава.",
+        "uz-Latn": "Terapevt tarang mushakni kelishilgan qulay chegaraga joylashtirsin. Belgilangan ushlab turish davomida bo‘g‘imni qimirlatmay, uning qarshiligiga yengil bosim bering, so‘ng to‘liq bo‘shashing. Terapevt keyingi qulay oraliqqa zo‘rlamasdan yo‘naltirsin. Bo‘g‘imning o‘tkir yallig‘lanishida bajarmang.",
+        "uz-Cyrl": "Терапевт таранг мушакни келишилган қулай чегарага жойлаштирсин. Белгиланган ушлаб туриш давомида бўғимни қимирлатмай, унинг қаршилигига енгил босим беринг, сўнг тўлиқ бўшашинг. Терапевт кейинги қулай оралиққа зўрламасдан йўналтирсин. Бўғимнинг ўткир яллиғланишида бажарманг."
+      }
+    },
+    {
+      "exercise_id": "NEURO_POWER_TRAIN_001",
+      "canonical_name": "Power-Oriented Resistance Training (Neuro)",
+      "source": {
+        "path": "app/services/registries/neuro_registry.py",
+        "line": 10379,
+        "fields": [
+          "precautions",
+          "contraindications",
+          "canonical_name"
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "After your therapist has selected a safe load and movement, perform the rising or pushing phase briskly and control the return slowly. Practise the assigned functional task, such as a chair rise or step, with the prescribed support. Do not increase load to achieve speed. Do not perform this with severe spasticity, osteoporosis with fracture risk or uncontrolled high blood pressure.",
+        "patient_specific_dose": "Individual prescription",
+        "source_precautions": [
+          "Fast concentric / slow eccentric",
+          "30-50% 1RM for speed emphasis",
+          "Focus on functional movements: sit-stand, stepping",
+          "Critical for fall prevention in Parkinson's"
+        ],
+        "source_contraindications": [
+          "Severe spasticity MAS 3-4",
+          "Osteoporosis with fracture risk",
+          "Uncontrolled hypertension"
+        ],
+        "supervision": "Follow supervision stated in the instruction; practitioner-led techniques are not independent self-treatment.",
+        "dose_policy": "No universal high repetition, resistance percentage, or session-duration prescription is inferred from registry examples. Existing numeric contraindication windows are retained explicitly as this internal protocol restriction."
+      },
+      "instructions": {
+        "en": "After your therapist has selected a safe load and movement, perform the rising or pushing phase briskly and control the return slowly. Practise the assigned functional task, such as a chair rise or step, with the prescribed support. Do not increase load to achieve speed. Do not perform this with severe spasticity, osteoporosis with fracture risk or uncontrolled high blood pressure.",
+        "ru": "После того как терапевт выбрал безопасные нагрузку и движение, выполняйте подъём или толчок быстро, а обратную фазу — медленно и контролируемо. Отрабатывайте назначенное функциональное действие, например вставание со стула или шаг, с предписанной опорой. Не увеличивайте нагрузку ради скорости. Не выполняйте при тяжёлой спастичности, остеопорозе с риском перелома или неконтролируемом высоком давлении.",
+        "uz-Latn": "Terapevt xavfsiz yuk va harakatni tanlagach, ko‘tarilish yoki itarilish bosqichini tezroq, qaytishni esa sekin nazorat bilan bajaring. Stuldan turish yoki qadam kabi belgilangan funksional topshiriqni buyurilgan tayanch bilan mashq qiling. Tezlikka erishish uchun yukni oshirmang. Og‘ir spastiklik, sinish xavfi bo‘lgan osteoporoz yoki nazoratsiz yuqori qon bosimida bajarmang.",
+        "uz-Cyrl": "Терапевт хавфсиз юк ва ҳаракатни танлагач, кўтарилиш ёки итарилиш босқичини тезроқ, қайтишни эса секин назорат билан бажаринг. Стулдан туриш ёки қадам каби белгиланган функционал топшириқни буюрилган таянч билан машқ қилинг. Тезликка эришиш учун юкни оширманг. Оғир спастиклик, синиш хавфи бўлган остеопороз ёки назоратсиз юқори қон босимида бажарманг."
+      }
+    },
+    {
+      "exercise_id": "NEURO_VEST_ADAPT_001",
+      "canonical_name": "Vestibular Adaptation Training",
+      "source": {
+        "path": "app/services/registries/neuro_registry.py",
+        "line": 10680,
+        "fields": [
+          "precautions",
+          "contraindications",
+          "canonical_name"
+        ],
+        "external_support": [
+          {
+            "url": "https://neuropt.org/docs/default-source/cpgs/vestibular-uvh-cpg-summary-for-pt.pdf?sfvrsn=5c525643_2",
+            "supports": "Professional clinical guidance: impairment-specific vestibular rehabilitation; prolonged symptom increase is a stopping reason. The 48-hour exclusion is retained from the exact internal protocol, not asserted as a universal guideline.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Perform only the gaze and head-movement task selected after a vestibular assessment. Begin at the prescribed slow head speed while keeping the target clear, using a safe supported position. Progress speed or balance demands only as directed; a mild brief symptom increase may occur, but stop and contact your therapist for prolonged worsening. Active positional vertigo needs its specific treatment first; do not use this protocol during the first 48 hours of acute labyrinthitis.",
+        "patient_specific_dose": "Individual prescription",
+        "source_precautions": [
+          "Promotes central compensation for peripheral loss",
+          "Provokes mild dizziness by design",
+          "Progress: slow to fast head movements",
+          "Combine VOR + balance + habituation"
+        ],
+        "source_contraindications": [
+          "Active BPPV (treat first)",
+          "Acute labyrinthitis first 48h"
+        ],
+        "supervision": "Follow supervision stated in the instruction; practitioner-led techniques are not independent self-treatment.",
+        "dose_policy": "No universal high repetition, resistance percentage, or session-duration prescription is inferred from registry examples. Existing numeric contraindication windows are retained explicitly as this internal protocol restriction."
+      },
+      "instructions": {
+        "en": "Perform only the gaze and head-movement task selected after a vestibular assessment. Begin at the prescribed slow head speed while keeping the target clear, using a safe supported position. Progress speed or balance demands only as directed; a mild brief symptom increase may occur, but stop and contact your therapist for prolonged worsening. Active positional vertigo needs its specific treatment first; do not use this protocol during the first 48 hours of acute labyrinthitis.",
+        "ru": "Выполняйте только задание для взгляда и движений головы, выбранное после вестибулярной оценки. Начните с назначенной медленной скорости головы, сохраняя чёткость цели и безопасное положение с опорой. Ускоряйтесь или усложняйте равновесие только по указанию; возможно лёгкое краткое усиление симптомов, но при длительном ухудшении остановитесь и свяжитесь с терапевтом. Активное позиционное головокружение сначала требует специального лечения; не используйте этот протокол в первые 48 часов острого лабиринтита.",
+        "uz-Latn": "Vestibulyar baholashdan keyin tanlangan nigoh va bosh harakati topshirig‘inigina bajaring. Xavfsiz tayanchli holatda nishonni aniq ko‘rib turib, belgilangan sekin bosh tezligidan boshlang. Tezlik yoki muvozanat talablarini faqat ko‘rsatma bilan oshiring; alomatlar yengil va qisqa kuchayishi mumkin, ammo uzoq yomonlashsa, to‘xtab terapevtga murojaat qiling. Faol pozitsion bosh aylanishi avval o‘ziga xos davolashni talab qiladi; o‘tkir labirintitning dastlabki 48 soatida bu usuldan foydalanmang.",
+        "uz-Cyrl": "Вестибуляр баҳолашдан кейин танланган нигоҳ ва бош ҳаракати топшириғинигина бажаринг. Хавфсиз таянчли ҳолатда нишонни аниқ кўриб туриб, белгиланган секин бош тезлигидан бошланг. Тезлик ёки мувозанат талабларини фақат кўрсатма билан оширинг; аломатлар енгил ва қисқа кучайиши мумкин, аммо узоқ ёмонлашса, тўхтаб терапевтга мурожаат қилинг. Фаол позицион бош айланиши аввал ўзига хос даволашни талаб қилади; ўткир лабиринтитнинг дастлабки 48 соатида бу усулдан фойдаланманг."
+      }
+    },
+    {
+      "exercise_id": "NEURO_GRADED_TASK_001",
+      "canonical_name": "Graded Task Progression (Neuro)",
+      "source": {
+        "path": "app/services/registries/neuro_registry.py",
+        "line": 13467,
+        "fields": [
+          "precautions",
+          "contraindications",
+          "canonical_name"
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Practise the functional task at the level chosen by your therapist. When you meet the agreed accuracy and safety target, change only the assigned feature, such as distance, speed, load or mental demand. Record whether you can maintain the movement quality. Return to the previous level if the new demand prevents safe, controlled performance.",
+        "patient_specific_dose": "Individual prescription",
+        "source_precautions": [
+          "Systematic increase in task complexity",
+          "Manipulate: speed, accuracy, distance, load, cognitive demand",
+          "Challenge point framework",
+          "Document progression criteria"
+        ],
+        "source_contraindications": [
+          "None"
+        ],
+        "supervision": "Follow supervision stated in the instruction; practitioner-led techniques are not independent self-treatment.",
+        "dose_policy": "No universal high repetition, resistance percentage, or session-duration prescription is inferred from registry examples. Existing numeric contraindication windows are retained explicitly as this internal protocol restriction."
+      },
+      "instructions": {
+        "en": "Practise the functional task at the level chosen by your therapist. When you meet the agreed accuracy and safety target, change only the assigned feature, such as distance, speed, load or mental demand. Record whether you can maintain the movement quality. Return to the previous level if the new demand prevents safe, controlled performance.",
+        "ru": "Отрабатывайте функциональное действие на уровне, выбранном терапевтом. Достигнув согласованной точности и безопасности, изменяйте только назначенный параметр, например расстояние, скорость, нагрузку или умственную сложность. Отмечайте, сохраняется ли качество движения. Вернитесь к предыдущему уровню, если новое требование мешает безопасному контролируемому выполнению.",
+        "uz-Latn": "Funksional topshiriqni terapevt tanlagan darajada mashq qiling. Kelishilgan aniqlik va xavfsizlikka erishgach, faqat belgilangan jihatni, masalan masofa, tezlik, yuk yoki aqliy talabni o‘zgartiring. Harakat sifati saqlanishini qayd eting. Yangi talab xavfsiz, nazoratli bajarishga to‘sqinlik qilsa, oldingi darajaga qayting.",
+        "uz-Cyrl": "Функционал топшириқни терапевт танлаган даражада машқ қилинг. Келишилган аниқлик ва хавфсизликка эришгач, фақат белгиланган жиҳатни, масалан масофа, тезлик, юк ёки ақлий талабни ўзгартиринг. Ҳаракат сифати сақланишини қайд этинг. Янги талаб хавфсиз, назоратли бажаришга тўсқинлик қилса, олдинги даражага қайтинг."
+      }
+    },
+    {
+      "exercise_id": "NEURO_SUSTAIN_ATT_001",
+      "canonical_name": "Sustained Attention Training",
+      "source": {
+        "path": "app/services/registries/neuro_registry.py",
+        "line": 12176,
+        "fields": [
+          "precautions",
+          "contraindications",
+          "canonical_name"
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Work on the selected attention task for your prescribed short interval, giving the agreed response when the target appears. Notice when your attention wanders and use the taught cue to return to the task. Take the planned breaks and increase the working interval only as directed, while maintaining response accuracy.",
+        "patient_specific_dose": "Individual prescription",
+        "source_precautions": [
+          "Maintain focus over increasing duration",
+          "Start 5 min, progress to 30+ min",
+          "Periodic response tasks to monitor engagement",
+          "Self-monitoring strategies for lapses"
+        ],
+        "source_contraindications": [
+          "None"
+        ],
+        "supervision": "Follow supervision stated in the instruction; practitioner-led techniques are not independent self-treatment.",
+        "dose_policy": "No universal high repetition, resistance percentage, or session-duration prescription is inferred from registry examples. Existing numeric contraindication windows are retained explicitly as this internal protocol restriction."
+      },
+      "instructions": {
+        "en": "Work on the selected attention task for your prescribed short interval, giving the agreed response when the target appears. Notice when your attention wanders and use the taught cue to return to the task. Take the planned breaks and increase the working interval only as directed, while maintaining response accuracy.",
+        "ru": "Выполняйте выбранное задание на внимание в течение назначенного короткого интервала, давая согласованный ответ при появлении цели. Замечайте отвлечение внимания и используйте изученную подсказку для возвращения к заданию. Делайте запланированные перерывы и увеличивайте рабочий интервал только по указанию, сохраняя точность ответов.",
+        "uz-Latn": "Tanlangan diqqat topshirig‘ini belgilangan qisqa vaqt davomida bajaring, nishon paydo bo‘lganda kelishilgan javobni bering. Diqqat chalg‘iganini payqab, topshiriqqa qaytish uchun o‘rgatilgan eslatmadan foydalaning. Rejalangan tanaffuslarni oling va javob aniqligini saqlab, ish vaqtini faqat ko‘rsatmaga ko‘ra uzaytiring.",
+        "uz-Cyrl": "Танланган диққат топшириғини белгиланган қисқа вақт давомида бажаринг, нишон пайдо бўлганда келишилган жавобни беринг. Диққат чалғиганини пайқаб, топшириққа қайтиш учун ўргатилган эслатмадан фойдаланинг. Режаланган танаффусларни олинг ва жавоб аниқлигини сақлаб, иш вақтини фақат кўрсатмага кўра узайтиринг."
+      }
+    },
+    {
+      "exercise_id": "NEURO_DYN_BALANCE_001",
+      "canonical_name": "Dynamic Balance Training (Neuro)",
+      "source": {
+        "path": "app/services/registries/neuro_registry.py",
+        "line": 10506,
+        "fields": [
+          "precautions",
+          "contraindications",
+          "canonical_name"
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "With a therapist or trained helper guarding you and using the prescribed gait belt or support, practise the selected walking, turning or obstacle task. Begin on a stable surface at a controlled speed and with the assigned foot spacing. Narrower steps, faster movement, unstable surfaces and a second task are supervised progressions. Do not perform this with a non-weight-bearing restriction or severe blood-pressure drops on standing.",
+        "patient_specific_dose": "Individual prescription",
+        "source_precautions": [
+          "Gait belt or spotter",
+          "Progress: wide base to narrow, slow to fast, stable to unstable surface",
+          "Tandem walk, turns, obstacle negotiation",
+          "Dual-task progression"
+        ],
+        "source_contraindications": [
+          "Non-weight-bearing status",
+          "Severe orthostatic hypotension"
+        ],
+        "supervision": "Follow supervision stated in the instruction; practitioner-led techniques are not independent self-treatment.",
+        "dose_policy": "No universal high repetition, resistance percentage, or session-duration prescription is inferred from registry examples. Existing numeric contraindication windows are retained explicitly as this internal protocol restriction."
+      },
+      "instructions": {
+        "en": "With a therapist or trained helper guarding you and using the prescribed gait belt or support, practise the selected walking, turning or obstacle task. Begin on a stable surface at a controlled speed and with the assigned foot spacing. Narrower steps, faster movement, unstable surfaces and a second task are supervised progressions. Do not perform this with a non-weight-bearing restriction or severe blood-pressure drops on standing.",
+        "ru": "Со страховкой терапевта или обученного помощника и назначенным страховочным поясом либо опорой отрабатывайте выбранную ходьбу, повороты или преодоление препятствий. Начните на устойчивой поверхности с контролируемой скоростью и назначенным расстоянием между стопами. Сужение шага, ускорение, нестабильная поверхность и второе задание — усложнения под наблюдением. Не выполняйте при запрете опоры или выраженном падении давления при вставании.",
+        "uz-Latn": "Terapevt yoki o‘rgatilgan yordamchi himoyasi va belgilangan yurish kamari yoki tayanch bilan tanlangan yurish, burilish yoki to‘siq topshirig‘ini mashq qiling. Barqaror yuzada nazoratli tezlik va belgilangan oyoq oralig‘i bilan boshlang. Torroq qadam, tezroq harakat, beqaror yuza va ikkinchi topshiriq nazorat ostida murakkablashtirishdir. Tayanish taqiqlangan bo‘lsa yoki turganda qon bosimi keskin pasaysa, bajarmang.",
+        "uz-Cyrl": "Терапевт ёки ўргатилган ёрдамчи ҳимояси ва белгиланган юриш камари ёки таянч билан танланган юриш, бурилиш ёки тўсиқ топшириғини машқ қилинг. Барқарор юзада назоратли тезлик ва белгиланган оёқ оралиғи билан бошланг. Торроқ қадам, тезроқ ҳаракат, беқарор юза ва иккинчи топшириқ назорат остида мураккаблаштиришдир. Таяниш тақиқланган бўлса ёки турганда қон босими кескин пасайса, бажарманг."
+      }
+    },
+    {
+      "exercise_id": "NEURO_FUNC_HAND_001",
+      "canonical_name": "Functional Hand Training (Neuro)",
+      "source": {
+        "path": "app/services/registries/neuro_registry.py",
+        "line": 11663,
+        "fields": [
+          "precautions",
+          "contraindications",
+          "canonical_name"
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Practise the everyday hand task selected for you, such as fastening a button, using a utensil or writing. Include the affected hand in the task and use both hands when directed. Begin with larger objects and move to smaller ones as control improves, following the prescribed repetitions. This active programme is not suitable with complete hand paralysis.",
+        "patient_specific_dose": "Individual prescription",
+        "source_precautions": [
+          "ADL-based: buttons, zippers, utensils, writing",
+          "Progress: large to small objects",
+          "Involve affected hand in bilateral tasks",
+          "Repetition with real-world objects"
+        ],
+        "source_contraindications": [
+          "Complete hand plegia"
+        ],
+        "supervision": "Follow supervision stated in the instruction; practitioner-led techniques are not independent self-treatment.",
+        "dose_policy": "No universal high repetition, resistance percentage, or session-duration prescription is inferred from registry examples. Existing numeric contraindication windows are retained explicitly as this internal protocol restriction."
+      },
+      "instructions": {
+        "en": "Practise the everyday hand task selected for you, such as fastening a button, using a utensil or writing. Include the affected hand in the task and use both hands when directed. Begin with larger objects and move to smaller ones as control improves, following the prescribed repetitions. This active programme is not suitable with complete hand paralysis.",
+        "ru": "Отрабатывайте выбранное для вас повседневное действие кистью, например застёгивание пуговицы, использование столового прибора или письмо. Включайте поражённую кисть и по указанию используйте обе руки. Начните с крупных предметов и переходите к меньшим по мере улучшения контроля, соблюдая назначенные повторения. Эта активная программа не подходит при полном параличе кисти.",
+        "uz-Latn": "Sizga tanlangan kundalik panja faoliyatini, masalan tugma qadash, ovqatlanish anjomidan foydalanish yoki yozishni mashq qiling. Zararlangan panjani topshiriqqa qo‘shing va ko‘rsatmaga ko‘ra ikkala qo‘lni ishlating. Kattaroq buyumlardan boshlang, nazorat yaxshilanganda kichikroqlariga o‘ting va belgilangan takrorlarga amal qiling. Panja to‘liq falaj bo‘lsa, bu faol dastur mos kelmaydi.",
+        "uz-Cyrl": "Сизга танланган кундалик панжа фаолиятини, масалан тугма қадаш, овқатланиш анжомидан фойдаланиш ёки ёзишни машқ қилинг. Зарарланган панжани топшириққа қўшинг ва кўрсатмага кўра иккала қўлни ишлатинг. Каттароқ буюмлардан бошланг, назорат яхшиланганда кичикроқларига ўтинг ва белгиланган такрорларга амал қилинг. Панжа тўлиқ фалаж бўлса, бу фаол дастур мос келмайди."
+      }
+    },
+    {
+      "exercise_id": "NEURO_LOS_001",
+      "canonical_name": "Limits of Stability Training (Neuro)",
+      "source": {
+        "path": "app/services/registries/neuro_registry.py",
+        "line": 10591,
+        "fields": [
+          "precautions",
+          "contraindications",
+          "canonical_name"
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "With the prescribed guarding, stand in the demonstrated position and shift your body toward each assigned direction without moving your feet. Approach only the controlled limit set by your therapist, then return to the centre. Use the feedback target if provided; eyes-closed or foam practice is a supervised progression. Do not perform this with severe blood-pressure drops on standing or a non-weight-bearing restriction.",
+        "patient_specific_dose": "Individual prescription",
+        "source_precautions": [
+          "Lean to max distance without stepping in 8 directions",
+          "Force plate biofeedback ideal",
+          "Progress: eyes open to closed, firm to foam",
+          "Target games for motivation"
+        ],
+        "source_contraindications": [
+          "Severe orthostatic hypotension",
+          "Non-weight-bearing"
+        ],
+        "supervision": "Follow supervision stated in the instruction; practitioner-led techniques are not independent self-treatment.",
+        "dose_policy": "No universal high repetition, resistance percentage, or session-duration prescription is inferred from registry examples. Existing numeric contraindication windows are retained explicitly as this internal protocol restriction."
+      },
+      "instructions": {
+        "en": "With the prescribed guarding, stand in the demonstrated position and shift your body toward each assigned direction without moving your feet. Approach only the controlled limit set by your therapist, then return to the centre. Use the feedback target if provided; eyes-closed or foam practice is a supervised progression. Do not perform this with severe blood-pressure drops on standing or a non-weight-bearing restriction.",
+        "ru": "Со страховкой встаньте в показанное положение и смещайте тело в каждую назначенную сторону, не переставляя стопы. Приближайтесь только к контролируемому пределу, установленному терапевтом, затем возвращайтесь в центр. Используйте цель обратной связи, если она предусмотрена; закрытые глаза или поролон — усложнение под наблюдением. Не выполняйте при выраженном падении давления при вставании или запрете опоры на конечность.",
+        "uz-Latn": "Belgilangan himoya bilan ko‘rsatilgan holatda turing va oyoqlarni joyidan siljitmasdan gavdani har bir belgilangan yo‘nalishga ko‘chiring. Faqat terapevt belgilagan nazoratli chegaragacha boring, so‘ng markazga qayting. Berilgan bo‘lsa, qayta aloqa nishonidan foydalaning; ko‘zni yumish yoki yumshoq ko‘pikda mashq qilish nazoratli murakkablashtirishdir. Turganda qon bosimi keskin pasaysa yoki tayanish taqiqlangan bo‘lsa, bajarmang.",
+        "uz-Cyrl": "Белгиланган ҳимоя билан кўрсатилган ҳолатда туринг ва оёқларни жойидан силжитмасдан гавдани ҳар бир белгиланган йўналишга кўчиринг. Фақат терапевт белгилаган назоратли чегарагача боринг, сўнг марказга қайтинг. Берилган бўлса, қайта алоқа нишонидан фойдаланинг; кўзни юмиш ёки юмшоқ кўпикда машқ қилиш назоратли мураккаблаштиришдир. Турганда қон босими кескин пасайса ёки таяниш тақиқланган бўлса, бажарманг."
+      }
+    },
+    {
+      "exercise_id": "NEURO_PNF_SLOW_REV_001",
+      "canonical_name": "Slow Reversal Technique (PNF)",
+      "source": {
+        "path": "app/services/registries/neuro_registry.py",
+        "line": 11478,
+        "fields": [
+          "precautions",
+          "contraindications",
+          "canonical_name"
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Move slowly against the therapist's resistance in one direction, then smoothly reverse against resistance without a rest between directions. Follow the demonstrated pattern and range as the opposing muscles take turns working. Keep the transition controlled rather than jerking. Do not perform this if resistance causes severe pain.",
+        "patient_specific_dose": "Individual prescription",
+        "source_precautions": [
+          "Alternating concentric contractions of agonist and antagonist",
+          "No pause between reversals",
+          "Improves coordination and reciprocal activation",
+          "Smooth transitions"
+        ],
+        "source_contraindications": [
+          "Severe pain with resistance"
+        ],
+        "supervision": "Follow supervision stated in the instruction; practitioner-led techniques are not independent self-treatment.",
+        "dose_policy": "No universal high repetition, resistance percentage, or session-duration prescription is inferred from registry examples. Existing numeric contraindication windows are retained explicitly as this internal protocol restriction."
+      },
+      "instructions": {
+        "en": "Move slowly against the therapist's resistance in one direction, then smoothly reverse against resistance without a rest between directions. Follow the demonstrated pattern and range as the opposing muscles take turns working. Keep the transition controlled rather than jerking. Do not perform this if resistance causes severe pain.",
+        "ru": "Медленно двигайтесь против сопротивления терапевта в одном направлении, затем плавно смените направление против сопротивления без отдыха между ними. Следуйте показанному рисунку и амплитуде, пока противоположные мышцы работают поочерёдно. Переход должен быть контролируемым, без рывка. Не выполняйте, если сопротивление вызывает сильную боль.",
+        "uz-Latn": "Terapevt qarshiligiga qarshi bir yo‘nalishda sekin harakatlaning, so‘ng yo‘nalishlar orasida dam olmay, qarshilikka qarshi ravon teskari harakat qiling. Qarama-qarshi mushaklar navbat bilan ishlaganda ko‘rsatilgan shakl va oraliqqa amal qiling. O‘tishni siltanmasdan nazorat qiling. Qarshilik kuchli og‘riq keltirsa, bajarmang.",
+        "uz-Cyrl": "Терапевт қаршилигига қарши бир йўналишда секин ҳаракатланинг, сўнг йўналишлар орасида дам олмай, қаршиликка қарши равон тескари ҳаракат қилинг. Қарама-қарши мушаклар навбат билан ишлаганда кўрсатилган шакл ва оралиққа амал қилинг. Ўтишни силтанмасдан назорат қилинг. Қаршилик кучли оғриқ келтирса, бажарманг."
+      }
+    },
+    {
+      "exercise_id": "NEURO_ROBOT_UL_001",
+      "canonical_name": "Robotic Upper Limb Therapy",
+      "source": {
+        "path": "app/services/registries/neuro_registry.py",
+        "line": 12565,
+        "fields": [
+          "precautions",
+          "contraindications",
+          "canonical_name"
+        ],
+        "external_support": [
+          {
+            "url": "https://www.strokebestpractices.ca/recommendations/stroke-rehabilitation-delivery/1-initial-stroke-rehabilitation-screening-and-assessment",
+            "supports": "Professional guidance supports robotic interfaces as adjuncts to task-oriented therapy. The 2-week botulinum restriction is internal registry policy, not independently established by this source.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "After the therapist fits and adjusts the device, actively attempt the assigned arm movement while the robot provides only the assistance selected for you. Repeat within the prescribed range and stop for pain or device discomfort. Follow the session with the agreed everyday task practice. Do not use this protocol with a fixed contracture at the treated joint or within 2 weeks of botulinum-toxin treatment.",
+        "patient_specific_dose": "Individual prescription",
+        "source_precautions": [
+          "Assist-as-needed mode preferred",
+          "High repetition 500-1000 movements/session",
+          "Supplement with functional training",
+          "Not a replacement for task-specific practice"
+        ],
+        "source_contraindications": [
+          "Fixed contracture at treated joint",
+          "Botox <2 weeks"
+        ],
+        "supervision": "Follow supervision stated in the instruction; practitioner-led techniques are not independent self-treatment.",
+        "dose_policy": "No universal high repetition, resistance percentage, or session-duration prescription is inferred from registry examples. Existing numeric contraindication windows are retained explicitly as this internal protocol restriction."
+      },
+      "instructions": {
+        "en": "After the therapist fits and adjusts the device, actively attempt the assigned arm movement while the robot provides only the assistance selected for you. Repeat within the prescribed range and stop for pain or device discomfort. Follow the session with the agreed everyday task practice. Do not use this protocol with a fixed contracture at the treated joint or within 2 weeks of botulinum-toxin treatment.",
+        "ru": "После установки и настройки устройства терапевтом активно пытайтесь выполнить назначенное движение рукой, пока робот оказывает только выбранную для вас помощь. Повторяйте в назначенной амплитуде и остановитесь при боли или дискомфорте от устройства. После занятия выполняйте согласованную практику повседневных действий. Не используйте этот протокол при фиксированной контрактуре обрабатываемого сустава или в течение 2 недель после ботулинотерапии.",
+        "uz-Latn": "Terapevt qurilmani o‘rnatib sozlagach, robot faqat sizga tanlangan yordamni berayotganda belgilangan qo‘l harakatini faol bajarishga harakat qiling. Belgilangan oraliqda takrorlang, og‘riq yoki qurilma noqulayligida to‘xtang. Mashg‘ulotdan keyin kelishilgan kundalik faoliyatni mashq qiling. Ishlanayotgan bo‘g‘imning qotib qolgan kontrakturasida yoki botulin toksini muolajasidan keyingi 2 hafta ichida bu usuldan foydalanmang.",
+        "uz-Cyrl": "Терапевт қурилмани ўрнатиб созлагач, робот фақат сизга танланган ёрдамни бераётганда белгиланган қўл ҳаракатини фаол бажаришга ҳаракат қилинг. Белгиланган оралиқда такрорланг, оғриқ ёки қурилма ноқулайлигида тўхтанг. Машғулотдан кейин келишилган кундалик фаолиятни машқ қилинг. Ишланаётган бўғимнинг қотиб қолган контрактурасида ёки ботулин токсини муолажасидан кейинги 2 ҳафта ичида бу усулдан фойдаланманг."
+      }
+    },
+    {
+      "exercise_id": "NEURO_POSTURAL_SET_001",
+      "canonical_name": "Postural Set Training",
+      "source": {
+        "path": "app/services/registries/neuro_registry.py",
+        "line": 10637,
+        "fields": [
+          "precautions",
+          "contraindications",
+          "canonical_name"
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Use the mirror or visual reference chosen by your therapist to find an upright body position. Compare what feels upright with the visual and touch cues they provide, and practise holding the corrected position. Begin with the prescribed sitting support; reduce support or move to standing only when the therapist directs and guards you.",
+        "patient_specific_dose": "Individual prescription",
+        "source_precautions": [
+          "Retrains body vertical perception (pusher syndrome)",
+          "Visual + somatosensory cues",
+          "Mirror/video feedback",
+          "Progress: supported to unsupported sitting/standing"
+        ],
+        "source_contraindications": [
+          "None (adapt to ability)"
+        ],
+        "supervision": "Follow supervision stated in the instruction; practitioner-led techniques are not independent self-treatment.",
+        "dose_policy": "No universal high repetition, resistance percentage, or session-duration prescription is inferred from registry examples. Existing numeric contraindication windows are retained explicitly as this internal protocol restriction."
+      },
+      "instructions": {
+        "en": "Use the mirror or visual reference chosen by your therapist to find an upright body position. Compare what feels upright with the visual and touch cues they provide, and practise holding the corrected position. Begin with the prescribed sitting support; reduce support or move to standing only when the therapist directs and guards you.",
+        "ru": "Используйте зеркало или зрительный ориентир, выбранный терапевтом, чтобы найти вертикальное положение тела. Сравнивайте ощущение вертикали со зрительными и тактильными подсказками специалиста и тренируйте удержание исправленной позы. Начните с назначенной опоры сидя; уменьшайте поддержку или переходите к стоянию только по указанию и со страховкой терапевта.",
+        "uz-Latn": "Gavdaning tik holatini topish uchun terapevt tanlagan oyna yoki ko‘rish mo‘ljalidan foydalaning. Tik deb sezayotgan holatingizni uning ko‘rish va teginish ishoralari bilan taqqoslang va tuzatilgan holatni saqlashni mashq qiling. Belgilangan o‘tirish tayanchidan boshlang; tayanchni kamaytirish yoki tik turishga o‘tishni faqat terapevt ko‘rsatmasi va himoyasi bilan bajaring.",
+        "uz-Cyrl": "Гавданинг тик ҳолатини топиш учун терапевт танлаган ойна ёки кўриш мўлжалидан фойдаланинг. Тик деб сезаётган ҳолатингизни унинг кўриш ва тегиниш ишоралари билан таққосланг ва тузатилган ҳолатни сақлашни машқ қилинг. Белгиланган ўтириш таянчидан бошланг; таянчни камайтириш ёки тик туришга ўтишни фақат терапевт кўрсатмаси ва ҳимояси билан бажаринг."
+      }
+    },
+    {
+      "exercise_id": "NEURO_COG_MOTOR_INT_001",
+      "canonical_name": "Cognitive-Motor Integration Training",
+      "source": {
+        "path": "app/services/registries/neuro_registry.py",
+        "line": 12252,
+        "fields": [
+          "precautions",
+          "contraindications",
+          "canonical_name"
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Combine the prescribed physical task with the selected thinking task, such as cycling while naming words or supervised walking while subtracting. First confirm you can safely perform each task alone. Keep the physical movement controlled and reduce the thinking demand if safety or movement quality deteriorates. Do not use this when cognitive impairment prevents understanding the task.",
+        "patient_specific_dose": "Individual prescription",
+        "source_precautions": [
+          "Simultaneous physical exercise + cognitive tasks",
+          "Walking + serial subtraction",
+          "Cycling + word fluency",
+          "Progress cognitive and motor demands independently"
+        ],
+        "source_contraindications": [
+          "Severe cognitive impairment preventing task comprehension"
+        ],
+        "supervision": "Follow supervision stated in the instruction; practitioner-led techniques are not independent self-treatment.",
+        "dose_policy": "No universal high repetition, resistance percentage, or session-duration prescription is inferred from registry examples. Existing numeric contraindication windows are retained explicitly as this internal protocol restriction."
+      },
+      "instructions": {
+        "en": "Combine the prescribed physical task with the selected thinking task, such as cycling while naming words or supervised walking while subtracting. First confirm you can safely perform each task alone. Keep the physical movement controlled and reduce the thinking demand if safety or movement quality deteriorates. Do not use this when cognitive impairment prevents understanding the task.",
+        "ru": "Сочетайте назначенное физическое действие с выбранным умственным заданием, например велотренажёр с называнием слов или ходьбу под наблюдением с вычитанием. Сначала убедитесь, что безопасно выполняете каждое задание отдельно. Контролируйте движение и снижайте умственную нагрузку, если ухудшаются безопасность или качество движения. Не используйте при когнитивном нарушении, мешающем понять задание.",
+        "uz-Latn": "Belgilangan jismoniy topshiriqni tanlangan fikrlash topshirig‘i bilan birlashtiring, masalan velotrenajyorda so‘z aytish yoki nazoratli yurishda ayirish. Avval har bir topshiriqni alohida xavfsiz bajara olishingizni tekshiring. Jismoniy harakatni nazorat qiling; xavfsizlik yoki harakat sifati yomonlashsa, fikrlash talabini kamaytiring. Kognitiv buzilish topshiriqni tushunishga to‘sqinlik qilsa, foydalanmang.",
+        "uz-Cyrl": "Белгиланган жисмоний топшириқни танланган фикрлаш топшириғи билан бирлаштиринг, масалан велотренажёрда сўз айтиш ёки назоратли юришда айириш. Аввал ҳар бир топшириқни алоҳида хавфсиз бажара олишингизни текширинг. Жисмоний ҳаракатни назорат қилинг; хавфсизлик ёки ҳаракат сифати ёмонлашса, фикрлаш талабини камайтиринг. Когнитив бузилиш топшириқни тушунишга тўсқинлик қилса, фойдаланманг."
+      }
+    },
+    {
+      "exercise_id": "NEURO_CONDUCT_ED_001",
+      "canonical_name": "Conductive Education (Peto Method)",
+      "source": {
+        "path": "app/services/registries/neuro_registry.py",
+        "line": 13326,
+        "fields": [
+          "precautions",
+          "contraindications",
+          "canonical_name"
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "In the conductor-led session, follow the agreed series of everyday movement tasks. Say the planned movement intention aloud in rhythm, then perform the matching action with the assistance taught. Practise the sequence with the group at your own assigned level and carry the agreed skill into daily activities.",
+        "patient_specific_dose": "Individual prescription",
+        "source_precautions": [
+          "Group setting with conductor",
+          "Rhythmic intention: verbal self-instruction during movement",
+          "Task series for ADL goals",
+          "Holistic: motor + cognitive + social"
+        ],
+        "source_contraindications": [
+          "None"
+        ],
+        "supervision": "Follow supervision stated in the instruction; practitioner-led techniques are not independent self-treatment.",
+        "dose_policy": "No universal high repetition, resistance percentage, or session-duration prescription is inferred from registry examples. Existing numeric contraindication windows are retained explicitly as this internal protocol restriction."
+      },
+      "instructions": {
+        "en": "In the conductor-led session, follow the agreed series of everyday movement tasks. Say the planned movement intention aloud in rhythm, then perform the matching action with the assistance taught. Practise the sequence with the group at your own assigned level and carry the agreed skill into daily activities.",
+        "ru": "На занятии под руководством кондуктора выполняйте согласованную последовательность повседневных двигательных задач. Ритмично произносите вслух намерение выполнить движение, затем выполняйте соответствующее действие с показанной помощью. Отрабатывайте последовательность с группой на назначенном вам уровне и переносите согласованный навык в повседневные дела.",
+        "uz-Latn": "Konduktor boshchiligidagi mashg‘ulotda kelishilgan kundalik harakat topshiriqlari ketma-ketligiga amal qiling. Rejalangan harakat niyatini ritm bilan ovoz chiqarib ayting, so‘ng mos harakatni o‘rgatilgan yordam bilan bajaring. Ketma-ketlikni guruh bilan o‘zingizga belgilangan darajada mashq qiling va kelishilgan ko‘nikmani kundalik faoliyatga olib o‘ting.",
+        "uz-Cyrl": "Кондуктор бошчилигидаги машғулотда келишилган кундалик ҳаракат топшириқлари кетма-кетлигига амал қилинг. Режаланган ҳаракат ниятини ритм билан овоз чиқариб айтинг, сўнг мос ҳаракатни ўргатилган ёрдам билан бажаринг. Кетма-кетликни гуруҳ билан ўзингизга белгиланган даражада машқ қилинг ва келишилган кўникмани кундалик фаолиятга олиб ўтинг."
+      }
+    },
+    {
+      "exercise_id": "NEURO_SELF_EFFICACY_001",
+      "canonical_name": "Self-Efficacy Training (Neuro)",
+      "source": {
+        "path": "app/services/registries/neuro_registry.py",
+        "line": 13202,
+        "fields": [
+          "precautions",
+          "contraindications",
+          "canonical_name"
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Choose a small, achievable rehabilitation goal with your therapist and practise the step that is within your current ability. Record what you completed successfully and what helped. Use the therapist's feedback or a peer demonstration to plan the next achievable step, without comparing your recovery speed with someone else's.",
+        "patient_specific_dose": "Individual prescription",
+        "source_precautions": [
+          "Graded mastery experiences",
+          "Achievable goals with success reinforcement",
+          "Peer modeling (group rehab)",
+          "Verbal persuasion and physiological reinterpretation"
+        ],
+        "source_contraindications": [
+          "None"
+        ],
+        "supervision": "Follow supervision stated in the instruction; practitioner-led techniques are not independent self-treatment.",
+        "dose_policy": "No universal high repetition, resistance percentage, or session-duration prescription is inferred from registry examples. Existing numeric contraindication windows are retained explicitly as this internal protocol restriction."
+      },
+      "instructions": {
+        "en": "Choose a small, achievable rehabilitation goal with your therapist and practise the step that is within your current ability. Record what you completed successfully and what helped. Use the therapist's feedback or a peer demonstration to plan the next achievable step, without comparing your recovery speed with someone else's.",
+        "ru": "Выберите с терапевтом небольшую достижимую реабилитационную цель и отрабатывайте шаг, соответствующий вашим текущим возможностям. Запишите, что удалось выполнить и что помогло. Используйте обратную связь специалиста или пример другого участника для планирования следующего достижимого шага, не сравнивая скорость своего восстановления с чужой.",
+        "uz-Latn": "Terapevt bilan kichik, erishish mumkin bo‘lgan reabilitatsiya maqsadini tanlang va hozirgi imkoniyatingizga mos bosqichni mashq qiling. Nimani muvaffaqiyatli bajarganingiz va nima yordam berganini yozing. Keyingi erishiladigan bosqichni rejalash uchun terapevt fikri yoki boshqa ishtirokchi namunasidan foydalaning; tiklanish tezligingizni boshqaniki bilan taqqoslamang.",
+        "uz-Cyrl": "Терапевт билан кичик, эришиш мумкин бўлган реабилитация мақсадини танланг ва ҳозирги имкониятингизга мос босқични машқ қилинг. Нимани муваффақиятли бажарганингиз ва нима ёрдам берганини ёзинг. Кейинги эришиладиган босқични режалаш учун терапевт фикри ёки бошқа иштирокчи намунасидан фойдаланинг; тикланиш тезлигингизни бошқаники билан таққосламанг."
+      }
+    },
+    {
+      "exercise_id": "NEURO_SUPER_SUPRAGLOT_001",
+      "canonical_name": "Super-Supraglottic Swallow",
+      "source": {
+        "path": "app/services/registries/neuro_registry.py",
+        "line": 12676,
+        "fields": [
+          "precautions",
+          "contraindications",
+          "canonical_name"
+        ],
+        "external_support": [
+          {
+            "url": "https://www.asha.org/practice-portal/clinical-topics/adult-dysphagia/",
+            "supports": "Professional clinical guidance: assessed swallowing intervention, effortful breath hold through swallow, followed by cough. Cardiac restriction comes from the exact internal record.",
+            "accessed": "2026-09-27"
+          }
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Use this only after a swallowing specialist has assessed and taught it, initially under their supervision. Take a breath, hold it firmly while bearing down as taught, swallow while maintaining the hold, then cough immediately. Use only the saliva or food/liquid amount and consistency specifically approved for you. Do not perform this with cardiac arrhythmia; stop and seek help if breathing becomes difficult.",
+        "patient_specific_dose": "Individual prescription",
+        "source_precautions": [
+          "Inhale -> bear down -> swallow -> cough",
+          "Increased effort over supraglottic swallow",
+          "Tilts arytenoids forward for airway closure",
+          "SLP supervised initially"
+        ],
+        "source_contraindications": [
+          "Cardiac arrhythmia (Valsalva component)"
+        ],
+        "supervision": "Follow supervision stated in the instruction; practitioner-led techniques are not independent self-treatment.",
+        "dose_policy": "No universal high repetition, resistance percentage, or session-duration prescription is inferred from registry examples. Existing numeric contraindication windows are retained explicitly as this internal protocol restriction."
+      },
+      "instructions": {
+        "en": "Use this only after a swallowing specialist has assessed and taught it, initially under their supervision. Take a breath, hold it firmly while bearing down as taught, swallow while maintaining the hold, then cough immediately. Use only the saliva or food/liquid amount and consistency specifically approved for you. Do not perform this with cardiac arrhythmia; stop and seek help if breathing becomes difficult.",
+        "ru": "Используйте только после оценки и обучения специалистом по глотанию, сначала под его наблюдением. Вдохните, крепко задержите дыхание с натуживанием, как обучены, проглотите, сохраняя задержку, затем сразу кашляните. Используйте только слюну либо специально разрешённые вам объём и консистенцию пищи или жидкости. Не выполняйте при сердечной аритмии; при затруднении дыхания остановитесь и обратитесь за помощью.",
+        "uz-Latn": "Faqat yutish mutaxassisi baholab, o‘rgatgandan keyin, avval uning nazoratida bajaring. Nafas oling, o‘rgatilganidek kuchanib nafasni mahkam ushlang, uni ushlab turgan holda yuting, keyin darhol yo‘taling. Faqat so‘lak yoki aynan sizga ruxsat etilgan miqdor va quyuqlikdagi ovqat yoki suyuqlikdan foydalaning. Yurak aritmiyasida bajarmang; nafas olish qiyinlashsa, to‘xtab yordam so‘rang.",
+        "uz-Cyrl": "Фақат ютиш мутахассиси баҳолаб, ўргатгандан кейин, аввал унинг назоратида бажаринг. Нафас олинг, ўргатилганидек кучаниб нафасни маҳкам ушланг, уни ушлаб турган ҳолда ютинг, кейин дарҳол йўталинг. Фақат сўлак ёки айнан сизга рухсат этилган миқдор ва қуюқликдаги овқат ёки суюқликдан фойдаланинг. Юрак аритмиясида бажарманг; нафас олиш қийинлашса, тўхтаб ёрдам сўранг."
+      }
+    },
+    {
+      "exercise_id": "NEURO_COPING_001",
+      "canonical_name": "Coping Skills Training (Neuro)",
+      "source": {
+        "path": "app/services/registries/neuro_registry.py",
+        "line": 13115,
+        "fields": [
+          "precautions",
+          "contraindications",
+          "canonical_name"
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "With your psychologist or rehabilitation clinician, identify a situation that triggers distress and describe your usual response. Practise the selected problem-solving or emotion-management strategy, then apply it to an agreed rehabilitation activity. Review what helped and adjust the strategy together rather than pushing through overwhelming distress.",
+        "patient_specific_dose": "Individual prescription",
+        "source_precautions": [
+          "Problem-focused and emotion-focused strategies",
+          "Identify triggers and responses",
+          "Integrate with physical rehab goals",
+          "Psychology/counselor collaboration"
+        ],
+        "source_contraindications": [
+          "None"
+        ],
+        "supervision": "Follow supervision stated in the instruction; practitioner-led techniques are not independent self-treatment.",
+        "dose_policy": "No universal high repetition, resistance percentage, or session-duration prescription is inferred from registry examples. Existing numeric contraindication windows are retained explicitly as this internal protocol restriction."
+      },
+      "instructions": {
+        "en": "With your psychologist or rehabilitation clinician, identify a situation that triggers distress and describe your usual response. Practise the selected problem-solving or emotion-management strategy, then apply it to an agreed rehabilitation activity. Review what helped and adjust the strategy together rather than pushing through overwhelming distress.",
+        "ru": "С психологом или реабилитационным специалистом определите ситуацию, вызывающую выраженный стресс, и опишите привычную реакцию. Отработайте выбранную стратегию решения проблемы или управления эмоциями, затем примените её к согласованной реабилитационной активности. Обсудите, что помогло, и вместе измените стратегию, а не продолжайте через непереносимый стресс.",
+        "uz-Latn": "Psixolog yoki reabilitatsiya mutaxassisi bilan ruhiy zo‘riqishni keltiradigan vaziyatni aniqlang va odatiy javobingizni tasvirlang. Tanlangan muammoni hal qilish yoki hislarni boshqarish usulini mashq qiling, so‘ng kelishilgan reabilitatsiya faoliyatiga qo‘llang. Chidab bo‘lmas zo‘riqishga qaramay davom etish o‘rniga, nima yordam berganini ko‘rib chiqing va usulni birga moslang.",
+        "uz-Cyrl": "Психолог ёки реабилитация мутахассиси билан руҳий зўриқишни келтирадиган вазиятни аниқланг ва одатий жавобингизни тасвирланг. Танланган муаммони ҳал қилиш ёки ҳисларни бошқариш усулини машқ қилинг, сўнг келишилган реабилитация фаолиятига қўлланг. Чидаб бўлмас зўриқишга қарамай давом этиш ўрнига, нима ёрдам берганини кўриб чиқинг ва усулни бирга мосланг."
+      }
+    },
+    {
+      "exercise_id": "NEURO_OKC_001",
+      "canonical_name": "Open Kinetic Chain Training (Neuro)",
+      "source": {
+        "path": "app/services/registries/neuro_registry.py",
+        "line": 10339,
+        "fields": [
+          "precautions",
+          "contraindications",
+          "canonical_name"
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "With the arm or leg supported as demonstrated, move the hand or foot freely through the prescribed joint movement without pressing it into a fixed surface. Use the selected leg lift or arm curl to work the target muscles with control. Add resistance or progress to weight-bearing exercise only as prescribed. Do not use this across a recently repaired ligament unless the joint-specific postoperative protocol permits it.",
+        "patient_specific_dose": "Individual prescription",
+        "source_precautions": [
+          "Distal segment free (leg lifts, arm curls)",
+          "Isolates specific muscle groups",
+          "Good for early rehab when weight-bearing limited",
+          "Progress to CKC when able"
+        ],
+        "source_contraindications": [
+          "Acute ligament repair (joint-specific)"
+        ],
+        "supervision": "Follow supervision stated in the instruction; practitioner-led techniques are not independent self-treatment.",
+        "dose_policy": "No universal high repetition, resistance percentage, or session-duration prescription is inferred from registry examples. Existing numeric contraindication windows are retained explicitly as this internal protocol restriction."
+      },
+      "instructions": {
+        "en": "With the arm or leg supported as demonstrated, move the hand or foot freely through the prescribed joint movement without pressing it into a fixed surface. Use the selected leg lift or arm curl to work the target muscles with control. Add resistance or progress to weight-bearing exercise only as prescribed. Do not use this across a recently repaired ligament unless the joint-specific postoperative protocol permits it.",
+        "ru": "Поддерживая руку или ногу показанным способом, свободно перемещайте кисть или стопу в назначенном суставном движении, не упираясь в неподвижную поверхность. Выполняйте выбранный подъём ноги или сгибание руки, контролируемо работая целевыми мышцами. Добавляйте сопротивление или переходите к опорным упражнениям только по назначению. Не выполняйте через недавно восстановленную связку, если послеоперационный протокол для этого сустава этого не разрешает.",
+        "uz-Latn": "Qo‘l yoki oyoqni ko‘rsatilganidek tayab, panjani qattiq yuzaga tiramasdan belgilangan bo‘g‘im harakati bo‘ylab erkin harakatlantiring. Tanlangan oyoq ko‘tarish yoki qo‘l bukishni maqsadli mushaklar bilan nazoratli bajaring. Qarshilikni qo‘shish yoki tayanish mashqiga o‘tish faqat belgilangan tartibda bo‘lsin. Bo‘g‘imga xos operatsiyadan keyingi tartib ruxsat bermasa, yaqinda tiklangan bog‘lam orqali bu mashqni bajarmang.",
+        "uz-Cyrl": "Қўл ёки оёқни кўрсатилганидек таяб, панжани қаттиқ юзага тирамасдан белгиланган бўғим ҳаракати бўйлаб эркин ҳаракатлантиринг. Танланган оёқ кўтариш ёки қўл букишни мақсадли мушаклар билан назоратли бажаринг. Қаршиликни қўшиш ёки таяниш машқига ўтиш фақат белгиланган тартибда бўлсин. Бўғимга хос операциядан кейинги тартиб рухсат бермаса, яқинда тикланган боғлам орқали бу машқни бажарманг."
+      }
+    },
+    {
+      "exercise_id": "NEURO_DVT_PREV_001",
+      "canonical_name": "DVT Prevention Exercises (Neuro)",
+      "source": {
+        "path": "app/services/registries/neuro_registry.py",
+        "line": 12868,
+        "fields": [
+          "precautions",
+          "contraindications",
+          "canonical_name"
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "While resting in the prescribed position, move the ankles up and down and practise the demonstrated thigh and buttock muscle squeezes. Use the repetition and frequency schedule set by your care team; if you cannot move actively, assistance must be taught to the helper. These movements accompany, not replace, prescribed clot-prevention treatment. Do not perform this protocol with a confirmed acute deep-vein clot before medical management and clearance.",
+        "patient_specific_dose": "Individual prescription",
+        "source_precautions": [
+          "Ankle pumps, quad sets, gluteal sets",
+          "10 reps every hour while awake",
+          "Combine with compression/pharmacological prophylaxis",
+          "Active or passive if plegic"
+        ],
+        "source_contraindications": [
+          "Confirmed acute DVT (medical management first)"
+        ],
+        "supervision": "Follow supervision stated in the instruction; practitioner-led techniques are not independent self-treatment.",
+        "dose_policy": "No universal high repetition, resistance percentage, or session-duration prescription is inferred from registry examples. Existing numeric contraindication windows are retained explicitly as this internal protocol restriction."
+      },
+      "instructions": {
+        "en": "While resting in the prescribed position, move the ankles up and down and practise the demonstrated thigh and buttock muscle squeezes. Use the repetition and frequency schedule set by your care team; if you cannot move actively, assistance must be taught to the helper. These movements accompany, not replace, prescribed clot-prevention treatment. Do not perform this protocol with a confirmed acute deep-vein clot before medical management and clearance.",
+        "ru": "В назначенном положении отдыха двигайте стопами вверх и вниз и выполняйте показанные напряжения мышц бёдер и ягодиц. Соблюдайте число повторений и частоту, заданные лечащей командой; если активное движение невозможно, помощника необходимо обучить. Эти движения дополняют, а не заменяют назначенную профилактику тромбоза. Не выполняйте этот протокол при подтверждённом остром тромбозе глубоких вен до медицинского лечения и разрешения.",
+        "uz-Latn": "Belgilangan dam olish holatida oyoq panjalarini yuqoriga-pastga harakatlantiring va ko‘rsatilgan son hamda dumba mushaklarini qisishni mashq qiling. Davolovchi jamoa belgilagan takror va chastota jadvaliga amal qiling; faol harakat qila olmasangiz, yordamchiga yordam usuli o‘rgatilishi kerak. Bu harakatlar buyurilgan trombning oldini olish davosini to‘ldiradi, uning o‘rnini bosmaydi. Tasdiqlangan o‘tkir chuqur vena trombida tibbiy davolash va ruxsatdan oldin bu usulni bajarmang.",
+        "uz-Cyrl": "Белгиланган дам олиш ҳолатида оёқ панжаларини юқорига-пастга ҳаракатлантиринг ва кўрсатилган сон ҳамда думба мушакларини қисишни машқ қилинг. Даволовчи жамоа белгилаган такрор ва частота жадвалига амал қилинг; фаол ҳаракат қила олмасангиз, ёрдамчига ёрдам усули ўргатилиши керак. Бу ҳаракатлар буюрилган тромбнинг олдини олиш давосини тўлдиради, унинг ўрнини босмайди. Тасдиқланган ўткир чуқур вена тромбида тиббий даволаш ва рухсатдан олдин бу усулни бажарманг."
+      }
+    },
+    {
+      "exercise_id": "NEURO_THERMAL_SENS_001",
+      "canonical_name": "Thermal Sensation Training",
+      "source": {
+        "path": "app/services/registries/neuro_registry.py",
+        "line": 11935,
+        "fields": [
+          "precautions",
+          "contraindications",
+          "canonical_name"
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "With your therapist, distinguish mild warm and cool stimuli at the selected skin area and report which you feel. Have the temperature checked on an unaffected area first, and never use extreme heat or cold. Apply the taught safety method to tasks such as checking bath water; reduced sensation must not be used to judge whether heat is safe. Do not practise if a serious burn risk cannot be controlled.",
+        "patient_specific_dose": "Individual prescription",
+        "source_precautions": [
+          "Graded temperature stimuli (warm/cool)",
+          "Safety education for impaired sensation",
+          "Never use extreme temperatures",
+          "Functional context: testing bath water"
+        ],
+        "source_contraindications": [
+          "Severe burn risk (test with unaffected side first)"
+        ],
+        "supervision": "Follow supervision stated in the instruction; practitioner-led techniques are not independent self-treatment.",
+        "dose_policy": "No universal high repetition, resistance percentage, or session-duration prescription is inferred from registry examples. Existing numeric contraindication windows are retained explicitly as this internal protocol restriction."
+      },
+      "instructions": {
+        "en": "With your therapist, distinguish mild warm and cool stimuli at the selected skin area and report which you feel. Have the temperature checked on an unaffected area first, and never use extreme heat or cold. Apply the taught safety method to tasks such as checking bath water; reduced sensation must not be used to judge whether heat is safe. Do not practise if a serious burn risk cannot be controlled.",
+        "ru": "С терапевтом различайте умеренно тёплые и прохладные стимулы на выбранном участке кожи и сообщайте ощущение. Сначала проверяйте температуру на непоражённом участке и никогда не используйте сильный жар или холод. Применяйте изученный безопасный способ, например при проверке воды для ванны; по сниженной чувствительности нельзя судить о безопасности температуры. Не занимайтесь, если серьёзный риск ожога невозможно контролировать.",
+        "uz-Latn": "Terapevt bilan tanlangan teri sohasida yengil iliq va salqin ta’sirlarni farqlang va nimani sezganingizni ayting. Haroratni avval zararlanmagan sohada tekshirtiring va hech qachon o‘ta issiq yoki sovuqdan foydalanmang. O‘rgatilgan xavfsizlik usulini vanna suvini tekshirish kabi ishlarga qo‘llang; pasaygan sezgi issiqlik xavfsizligini baholash uchun ishlatilmasligi kerak. Jiddiy kuyish xavfini nazorat qilib bo‘lmasa, mashq qilmang.",
+        "uz-Cyrl": "Терапевт билан танланган тери соҳасида енгил илиқ ва салқин таъсирларни фарқланг ва нимани сезганингизни айтинг. Ҳароратни аввал зарарланмаган соҳада текширтиринг ва ҳеч қачон ўта иссиқ ёки совуқдан фойдаланманг. Ўргатилган хавфсизлик усулини ванна сувини текшириш каби ишларга қўлланг; пасайган сезги иссиқлик хавфсизлигини баҳолаш учун ишлатилмаслиги керак. Жиддий куйиш хавфини назорат қилиб бўлмаса, машқ қилманг."
+      }
+    },
+    {
+      "exercise_id": "NEURO_RHYTHMIC_ROT_001",
+      "canonical_name": "Rhythmic Rotation (Tone Reduction)",
+      "source": {
+        "path": "app/services/registries/neuro_registry.py",
+        "line": 11135,
+        "fields": [
+          "precautions",
+          "contraindications",
+          "canonical_name"
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Let your therapist guide slow, gentle, rhythmic rotation of the selected limb or trunk before active movement. Remain relaxed and do not resist or force the turning. If taught a self-assisted lying trunk rotation, use only that demonstrated comfortable range. Do not perform this with acute spinal instability.",
+        "patient_specific_dose": "Individual prescription",
+        "source_precautions": [
+          "Slow rhythmic passive rotation of limb/trunk",
+          "Reduces tone before active movement",
+          "Therapist-guided initially",
+          "Can self-perform trunk rotation supine"
+        ],
+        "source_contraindications": [
+          "Acute spinal instability"
+        ],
+        "supervision": "Follow supervision stated in the instruction; practitioner-led techniques are not independent self-treatment.",
+        "dose_policy": "No universal high repetition, resistance percentage, or session-duration prescription is inferred from registry examples. Existing numeric contraindication windows are retained explicitly as this internal protocol restriction."
+      },
+      "instructions": {
+        "en": "Let your therapist guide slow, gentle, rhythmic rotation of the selected limb or trunk before active movement. Remain relaxed and do not resist or force the turning. If taught a self-assisted lying trunk rotation, use only that demonstrated comfortable range. Do not perform this with acute spinal instability.",
+        "ru": "Позвольте терапевту выполнять медленные мягкие ритмичные повороты выбранной конечности или туловища перед активным движением. Расслабьтесь, не сопротивляйтесь и не форсируйте поворот. Если вас обучили самостоятельному повороту туловища лёжа, используйте только показанную комфортную амплитуду. Не выполняйте при острой нестабильности позвоночника.",
+        "uz-Latn": "Faol harakatdan oldin terapevt tanlangan a’zo yoki gavdani sekin, yengil, ritmik burishni yo‘naltirsin. Bo‘sh turing, burilishga qarshilik qilmang yoki uni zo‘rlamang. Yotib gavdani o‘zingiz yordam berib burish o‘rgatilgan bo‘lsa, faqat ko‘rsatilgan qulay oraliqdan foydalaning. Umurtqaning o‘tkir beqarorligida bajarmang.",
+        "uz-Cyrl": "Фаол ҳаракатдан олдин терапевт танланган аъзо ёки гавдани секин, енгил, ритмик буришни йўналтирсин. Бўш туринг, бурилишга қаршилик қилманг ёки уни зўрламанг. Ётиб гавдани ўзингиз ёрдам бериб буриш ўргатилган бўлса, фақат кўрсатилган қулай оралиқдан фойдаланинг. Умуртқанинг ўткир беқарорлигида бажарманг."
+      }
+    },
+    {
+      "exercise_id": "NEURO_OVERGROUND_GAIT_001",
+      "canonical_name": "Overground Gait Training (Neuro)",
+      "source": {
+        "path": "app/services/registries/neuro_registry.py",
+        "line": 10801,
+        "fields": [
+          "precautions",
+          "contraindications",
+          "canonical_name"
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Walk over the agreed clear route using your prescribed aid and the therapist's or trained helper's guarding. Follow the verbal or touch cues for the step pattern and focus on controlled movement rather than distance alone. Reduce assistance only when your therapist confirms it is safe. Do not perform this while weight bearing is prohibited.",
+        "patient_specific_dose": "Individual prescription",
+        "source_precautions": [
+          "Gait belt or assistive device PRN",
+          "Focus on quality not just distance",
+          "Verbal/tactile cues for pattern correction",
+          "Progress: assisted to independent"
+        ],
+        "source_contraindications": [
+          "Non-weight-bearing status"
+        ],
+        "supervision": "Follow supervision stated in the instruction; practitioner-led techniques are not independent self-treatment.",
+        "dose_policy": "No universal high repetition, resistance percentage, or session-duration prescription is inferred from registry examples. Existing numeric contraindication windows are retained explicitly as this internal protocol restriction."
+      },
+      "instructions": {
+        "en": "Walk over the agreed clear route using your prescribed aid and the therapist's or trained helper's guarding. Follow the verbal or touch cues for the step pattern and focus on controlled movement rather than distance alone. Reduce assistance only when your therapist confirms it is safe. Do not perform this while weight bearing is prohibited.",
+        "ru": "Идите по согласованному свободному маршруту с назначенным средством опоры и страховкой терапевта или обученного помощника. Следуйте словесным или тактильным подсказкам для рисунка шага и обращайте внимание на контроль движений, а не только расстояние. Уменьшайте помощь только после подтверждения безопасности терапевтом. Не выполняйте, пока опора на конечность запрещена.",
+        "uz-Latn": "Belgilangan yordamchi vosita va terapevt yoki o‘rgatilgan yordamchi himoyasi bilan kelishilgan, to‘siqsiz yo‘ldan yuring. Qadam shakli haqidagi og‘zaki yoki teginish ishoralariga amal qiling va faqat masofaga emas, nazoratli harakatga e’tibor bering. Terapevt xavfsizligini tasdiqlagandagina yordamni kamaytiring. A’zoga tayanish taqiqlangan paytda bajarmang.",
+        "uz-Cyrl": "Белгиланган ёрдамчи восита ва терапевт ёки ўргатилган ёрдамчи ҳимояси билан келишилган, тўсиқсиз йўлдан юринг. Қадам шакли ҳақидаги оғзаки ёки тегиниш ишораларига амал қилинг ва фақат масофага эмас, назоратли ҳаракатга эътибор беринг. Терапевт хавфсизлигини тасдиқлагандагина ёрдамни камайтиринг. Аъзога таяниш тақиқланган пайтда бажарманг."
+      }
+    },
+    {
+      "exercise_id": "NEURO_PERCEPT_RETRAIN_001",
+      "canonical_name": "Perceptual Retraining (Neuro)",
+      "source": {
+        "path": "app/services/registries/neuro_registry.py",
+        "line": 12060,
+        "fields": [
+          "precautions",
+          "contraindications",
+          "canonical_name"
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Practise the therapist-selected task for finding a shape against its background, recognising the same form in different views, or judging spatial relationships. Begin with simple paper, screen or object examples and increase complexity as directed. Apply the same skill to an agreed everyday task, checking errors with the therapist's feedback.",
+        "patient_specific_dose": "Individual prescription",
+        "source_precautions": [
+          "Figure-ground, form constancy, spatial relations",
+          "Paper/computer tasks + real-world transfer",
+          "Graded complexity",
+          "Combine with functional ADL context"
+        ],
+        "source_contraindications": [
+          "None"
+        ],
+        "supervision": "Follow supervision stated in the instruction; practitioner-led techniques are not independent self-treatment.",
+        "dose_policy": "No universal high repetition, resistance percentage, or session-duration prescription is inferred from registry examples. Existing numeric contraindication windows are retained explicitly as this internal protocol restriction."
+      },
+      "instructions": {
+        "en": "Practise the therapist-selected task for finding a shape against its background, recognising the same form in different views, or judging spatial relationships. Begin with simple paper, screen or object examples and increase complexity as directed. Apply the same skill to an agreed everyday task, checking errors with the therapist's feedback.",
+        "ru": "Выполняйте выбранное терапевтом задание на поиск фигуры на фоне, распознавание одной формы в разных видах или оценку пространственных отношений. Начните с простых примеров на бумаге, экране или с предметами и усложняйте по указанию. Применяйте тот же навык к согласованному повседневному действию, проверяя ошибки по обратной связи специалиста.",
+        "uz-Latn": "Terapevt tanlagan fon ichidan shakl topish, bir shaklni turli ko‘rinishda tanish yoki fazoviy munosabatlarni baholash topshirig‘ini bajaring. Qog‘oz, ekran yoki buyumlardagi sodda misollardan boshlang va ko‘rsatmaga ko‘ra murakkablashtiring. Shu ko‘nikmani kelishilgan kundalik faoliyatga qo‘llang, xatolarni terapevt fikri bilan tekshiring.",
+        "uz-Cyrl": "Терапевт танлаган фон ичидан шакл топиш, бир шаклни турли кўринишда таниш ёки фазовий муносабатларни баҳолаш топшириғини бажаринг. Қоғоз, экран ёки буюмлардаги содда мисоллардан бошланг ва кўрсатмага кўра мураккаблаштиринг. Шу кўникмани келишилган кундалик фаолиятга қўлланг, хатоларни терапевт фикри билан текширинг."
+      }
+    },
+    {
+      "exercise_id": "NEURO_STEP_LENGTH_001",
+      "canonical_name": "Step-Length Training (Neuro)",
+      "source": {
+        "path": "app/services/registries/neuro_registry.py",
+        "line": 10923,
+        "fields": [
+          "precautions",
+          "contraindications",
+          "canonical_name"
+        ]
+      },
+      "clinical_representation": {
+        "procedure_en": "Walk toward the floor markers set at your prescribed step length, using the support or guarding arranged for you. Aim for the demonstrated step pattern rather than overreaching to a marker. Use a laser-line cue only if your therapist has selected it; gradually reduce visual cues when directed while keeping the same controlled step pattern.",
+        "patient_specific_dose": "Individual prescription",
+        "source_precautions": [
+          "Floor markers at target step length",
+          "Laser line cue for Parkinson's",
+          "Progress: visual cues to internalized pattern",
+          "Paretic side emphasis in stroke"
+        ],
+        "source_contraindications": [
+          "None"
+        ],
+        "supervision": "Follow supervision stated in the instruction; practitioner-led techniques are not independent self-treatment.",
+        "dose_policy": "No universal high repetition, resistance percentage, or session-duration prescription is inferred from registry examples. Existing numeric contraindication windows are retained explicitly as this internal protocol restriction."
+      },
+      "instructions": {
+        "en": "Walk toward the floor markers set at your prescribed step length, using the support or guarding arranged for you. Aim for the demonstrated step pattern rather than overreaching to a marker. Use a laser-line cue only if your therapist has selected it; gradually reduce visual cues when directed while keeping the same controlled step pattern.",
+        "ru": "Идите к меткам на полу, установленным на назначенную длину шага, используя организованную для вас опору или страховку. Стремитесь к показанному рисунку шага, а не чрезмерно тянитесь к метке. Используйте лазерную линию только если её выбрал терапевт; по указанию постепенно уменьшайте зрительные подсказки, сохраняя тот же контролируемый рисунок шага.",
+        "uz-Latn": "Sizga belgilangan qadam uzunligida qo‘yilgan pol belgilariga tomon, tashkil etilgan tayanch yoki himoya bilan yuring. Belgiga haddan tashqari cho‘zilish o‘rniga ko‘rsatilgan qadam shakliga intiling. Lazer chizig‘ini faqat terapevt tanlagan bo‘lsa ishlating; ko‘rsatmaga ko‘ra ko‘rish ishoralarini asta kamaytirib, o‘sha nazoratli qadam shaklini saqlang.",
+        "uz-Cyrl": "Сизга белгиланган қадам узунлигида қўйилган пол белгиларига томон, ташкил этилган таянч ёки ҳимоя билан юринг. Белгига ҳаддан ташқари чўзилиш ўрнига кўрсатилган қадам шаклига интилинг. Лазер чизиғини фақат терапевт танлаган бўлса ишлатинг; кўрсатмага кўра кўриш ишораларини аста камайтириб, ўша назоратли қадам шаклини сақланг."
+      }
+    }
+  ]
+}

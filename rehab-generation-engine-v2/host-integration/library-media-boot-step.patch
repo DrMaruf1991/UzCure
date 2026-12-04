@@ -1,0 +1,128 @@
+diff --git a/app/scripts/bootstrap.py b/app/scripts/bootstrap.py
+index 5597ebe..726cfed 100644
+--- a/app/scripts/bootstrap.py
++++ b/app/scripts/bootstrap.py
+@@ -62,6 +62,20 @@ def bootstrap(connection, *, runner=run_module, migrator=migrate):
+                     # Preserve the optional import contract and record failure;
+                     # the same coordinator still covers any partial mutation.
+                     logger.warning("Optional bootstrap stage %s failed (%s)", module, type(exc).__name__)
++        # Engine ROOT V1 / V1-BOOT (app/scripts/library_media.py). The boot does only the
++        # fast, idempotent database work: with LIBRARY_MEDIA_ACTOR set (the staging deploy),
++        # the owner's staging-only video rights (production grants nothing), then the
++        # read-only invariant reviewed offerable library videos == resolvable managed
++        # objects. Video FILE registration never runs in the boot: copying 959 files held
++        # it ~2.2 h and the API never became healthy (staging a9d9869, 2026-10-11). It is
++        # the separate, resumable `python -m app.scripts.library_media --register` command,
++        # run after the API is healthy, holding no bootstrap lock. Optional media never
++        # stops the boot (owner media rule 2); the readiness payload reports it.
++        actor = os.getenv("LIBRARY_MEDIA_ACTOR", "").strip()
++        try:
++            runner("app.scripts.library_media", ("--rights", "--apply") if actor else ("--check",))
++        except Exception as exc:
++            logger.warning("Library media stage failed (%s)", type(exc).__name__)
+ 
+ def main(*, runner=run_module, migrator=migrate):
+     from sqlalchemy import create_engine
+diff --git a/tests/unit/test_boot_never_registers_library_videos.py b/tests/unit/test_boot_never_registers_library_videos.py
+new file mode 100644
+index 0000000..663d672
+--- /dev/null
++++ b/tests/unit/test_boot_never_registers_library_videos.py
+@@ -0,0 +1,67 @@
++"""ROOT V1-BOOT (staging 2026-10-11): the boot never copies library video files.
++
++Measured on staging (deploy a9d9869, attempt 2): with LIBRARY_MEDIA_ACTOR set, the boot ran
++`app.scripts.library_media --apply` inside the bootstrap lock and before the server started. It
++registered (copied) the 959 owner-reviewed videos one by one, ~8.3 s each, 66 in 9 minutes; the API
++never became healthy and the deploy rolled back. Optional media must never stop the boot (owner
++media rule 2).
++
++The boot keeps only the fast, idempotent database work: the owner's staging-only video rights,
++then the read-only readiness check. Registration is its own resumable command
++(`python -m app.scripts.library_media --register ...`), run after the API is healthy, holding no
++bootstrap lock. This drives the real coordinator and the real library_media entry point; only
++the three leaves (rights writer, registration, readiness read) are recorded instead of run.
++"""
++from contextlib import contextmanager
++
++import pytest
++
++from app.scripts import bootstrap as module
++from app.scripts import library_media, provision_staging_video_rights, register_owner_approved_videos
++
++
++@pytest.fixture
++def boot(monkeypatch):
++    leaves = []
++    stages = []
++
++    @contextmanager
++    def lock(connection):
++        yield
++
++    monkeypatch.setattr(module, "bootstrap_lock", lock)
++    monkeypatch.delenv("REGISTRY_IMPORT_CSV", raising=False)
++    monkeypatch.delenv("VIDEO_MANIFEST_CSV", raising=False)
++    monkeypatch.setattr(provision_staging_video_rights, "main",
++                        lambda argv=None: leaves.append(("rights", tuple(argv or ()))) or 0)
++    monkeypatch.setattr(register_owner_approved_videos, "main",
++                        lambda argv=None: leaves.append(("register", tuple(argv or ()))) or 0)
++    monkeypatch.setattr(library_media, "check", lambda strict: leaves.append(("check", strict)) or 0)
++
++    def run(name, args):
++        stages.append((name, tuple(args)))
++        if name == "app.scripts.library_media":
++            library_media.main(list(args))
++
++    def go():
++        module.bootstrap(object(), runner=run, migrator=lambda connection: None)
++        return stages, leaves
++
++    return monkeypatch, go
++
++
++def test_a_boot_with_a_media_actor_records_the_rights_and_never_registers_a_video(boot):
++    monkeypatch, go = boot
++    monkeypatch.setenv("LIBRARY_MEDIA_ACTOR", "7:3")
++    stages, leaves = go()
++    assert ("rights", ("--apply",)) in leaves
++    assert [leaf for leaf in leaves if leaf[0] == "register"] == []
++    assert all(name != "app.scripts.register_owner_approved_videos" for name, _ in stages)
++    assert leaves[-1][0] == "check"
++
++
++def test_a_boot_without_a_media_actor_only_reads_the_readiness(boot):
++    monkeypatch, go = boot
++    monkeypatch.delenv("LIBRARY_MEDIA_ACTOR", raising=False)
++    _, leaves = go()
++    assert [leaf[0] for leaf in leaves] == ["check"]
+diff --git a/tests/unit/test_bootstrap_coordinator.py b/tests/unit/test_bootstrap_coordinator.py
+index 47ca0e0..ecfcabd 100644
+--- a/tests/unit/test_bootstrap_coordinator.py
++++ b/tests/unit/test_bootstrap_coordinator.py
+@@ -29,7 +29,9 @@ def test_all_mutable_stages_share_one_coordinator_and_the_actual_migration_conne
+         'app.scripts.create_missing_tables','app.scripts.provision_canonical_registry',
+         'app.services.registry_clinical_metadata','app.scripts.resign_plan_artifacts',
+         'app.seeds.run_all','app.seeds.seed_eb_content',
+-        'app.scripts.import_exercise_registry_csv','app.scripts.link_exercise_videos']
++        'app.scripts.import_exercise_registry_csv','app.scripts.link_exercise_videos',
++        # Engine V1 (library-media-boot-step.patch): the library video stage runs last, under the same lock.
++        'app.scripts.library_media']
+     assert not active
+ 
+ 
+diff --git a/tests/unit/test_bootstrap_main_owns_its_lock_connection.py b/tests/unit/test_bootstrap_main_owns_its_lock_connection.py
+index 0bd21de..32911d7 100644
+--- a/tests/unit/test_bootstrap_main_owns_its_lock_connection.py
++++ b/tests/unit/test_bootstrap_main_owns_its_lock_connection.py
+@@ -41,7 +41,9 @@ def test_every_stage_gets_a_connection_while_main_holds_the_lock(monkeypatch):
+     finally:
+         served.dispose()
+     assert [name for name, _ in stages][:2] == ["app.scripts.cleanup_duplicate_current_plans", "alembic"]
+-    assert len(stages) == 2 + len(module.REQUIRED_STEPS)
++    # cleanup, alembic, the required steps, and the engine V1 library video stage (library-media-boot-step.patch).
++    assert len(stages) == 3 + len(module.REQUIRED_STEPS)
++    assert stages[-1][0] == "app.scripts.library_media"
+     assert all(held == 1 for _, held in stages), stages
+     with served.connect() as connection:
+         assert connection.execute(text(

@@ -1,0 +1,242 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    types: [opened, synchronize, reopened, closed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: frontend-ci-${{ github.workflow }}-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  react-web:
+    name: React web foundation
+    if: github.event_name != 'pull_request' || github.event.action != 'closed'
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    defaults:
+      run:
+        working-directory: apps/web
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+
+      - name: Set up Node
+        uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6.4.0
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+
+      - name: Install locked React web dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Audit React web dependencies
+        run: npm audit --audit-level=high
+
+      - name: Run React web static and production build gates
+        env:
+          NEXT_PUBLIC_API_BASE_URL: https://api.uzcure.com/api
+        run: |
+          npm run test:build-profiles
+          npm run test:text-integrity
+          npm run test:hardcoded-copy
+          npm run test:unreachable-components
+          npm run test:retired-brand
+          npm run test:translation-keys
+          npm run test:workstation-truth
+          npm run test:measurement-labels
+          npm run test:route-eyebrow-i18n
+          npm run test:legacy-handoffs
+          npm run test:landing-integrity
+          npm run test:shared-settings-routing
+          npm run test:brand-asset-integrity
+          npm run test:legal-pages
+          npm run test:primary-action-contrast
+          npm run test:gp-role-parity
+          npm run lint -- --max-warnings=0
+          npm run typecheck
+          npm run build
+
+      - name: Run React web static export gate
+        env:
+          NEXT_DEPLOY_TARGET: static-export
+          NEXT_PUBLIC_API_BASE_URL: https://api.uzcure.com/api
+          NEXT_PUBLIC_BUILD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          node -e "require('node:fs').mkdirSync('public',{recursive:true}); require('node:fs').writeFileSync('public/build.json', JSON.stringify({ commit: process.env.NEXT_PUBLIC_BUILD_SHA }) + '\n')"
+          npm run build
+          test -f out/index.html
+          test -f out/build.json
+          # The Play Store consent URLs. They are plain files under public/, so
+          # nothing else in this pipeline would notice if the export stopped
+          # carrying them -- and a dead privacy-policy URL fails app review.
+          for page in privacy-policy terms account-deletion; do
+            test -f "out/legal/$page.html"
+            test -f "out/legal/$page.css"
+            test -f "out/legal/$page.js"
+          done
+          find out -type f -print0 | sort -z | xargs -0 sha256sum > artifact.sha256
+          sha256sum artifact.sha256 > artifact-manifest.sha256
+
+      - name: Install Google Chrome and OS dependencies
+        run: bash ../../.github/scripts/install-playwright-browsers.sh chrome
+
+      - name: Set up native PDF test runtime
+        uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: '3.12'
+      - name: Install pinned native PDF text oracle
+        run: python -m pip install --requirement requirements-e2e.txt
+
+      - name: Run React web root-path browser gates
+        env:
+          # Network barrier (apps/web/scripts/lib/production-barrier.mjs) is
+          # default-deny: the config refuses to load without an API base, and
+          # only loopback is reachable. This job builds against a loopback API;
+          # specs that need data answer at the browser boundary. It never
+          # contacts the live site.
+          NEXT_PUBLIC_API_BASE_URL: http://127.0.0.1:8000/api
+        run: npm run test:e2e:ci
+
+      # The strangler-path browser pass was removed.
+      #
+      # It re-ran the entire three-project suite with
+      # NEXT_PUBLIC_BASE_PATH=/next-pilot to prove asset and routing resolution
+      # under a sub-path. That topology existed while the Next app was mounted
+      # BESIDE the legacy Vite application. The legacy app is archived and
+      # apps/web is now the production frontend at the root.
+      #
+      # Nothing deploys under a base path: the static export publishes
+      # the root artifact, and the PR preview publishes immutable-export/out
+      # with skip_app_build. Before this change /next-pilot appeared in exactly
+      # one place in the repository -- the step that tested it.
+      #
+      # So it cost ~17 minutes on every PR and every push to main to validate a
+      # deployment mode that does not exist. scripts/test-build-profile.mjs
+      # still asserts the base-path build-profile mapping, so reinstating a
+      # sub-path deployment remains a supported change.
+      - name: Retain React web screenshots and traces
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: react-web-playwright-${{ github.run_attempt }}
+          path: |
+            apps/web/test-results
+            apps/web/playwright-report
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - name: Retain the exact deployable React export
+        if: success()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: react-web-export-${{ github.event.pull_request.head.sha || github.sha }}
+          path: |
+            apps/web/out/**
+            apps/web/artifact.sha256
+            apps/web/artifact-manifest.sha256
+          if-no-files-found: error
+          retention-days: 14
+
+  rehab-fixture-gates:
+    name: Rehabilitation fixture gates (Linux baselines)
+    if: github.event_name != 'pull_request' || github.event.action != 'closed'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    container:
+      image: mcr.microsoft.com/playwright:v1.62.1-noble
+      options: --ipc=host
+    defaults:
+      run:
+        working-directory: apps/web
+    env:
+      # There is no implicit API default any more (network barrier): the
+      # fixture suites build against an explicit loopback base and answer
+      # every request at the browser boundary.
+      NEXT_PUBLIC_API_BASE_URL: http://127.0.0.1:8000/api
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      # stamp-build.mjs reads the commit; the container user does not own the checkout.
+      - name: Trust the checkout
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+      - name: Install locked dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Install Google Chrome
+        run: bash ../../.github/scripts/install-playwright-browsers.sh chrome
+      - name: Set up native PDF test runtime
+        uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: '3.12'
+      - name: Install pinned native PDF text oracle
+        run: python -m pip install --requirement requirements-e2e.txt
+      # Fixture-driven (page.route): nothing leaves the browser; the job-level
+      # loopback API base above replaces the old implicit default.
+      - name: Fixture suites
+        run: npm run test:e2e:fixtures
+      - name: Four-language sweep
+        run: npm run test:four-language-sweep
+      - name: Accessibility
+        run: npm run test:a11y
+      - name: Visual regression (linux baselines)
+        run: npm run test:visual
+      - name: Retain screenshots and traces
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: rehab-fixture-gates-${{ github.run_attempt }}
+          path: |
+            apps/web/test-results
+            apps/web/playwright-report
+          if-no-files-found: ignore
+          retention-days: 14
+
+  export-identity:
+    name: Verify immutable static export identity
+    needs: [react-web]
+    if: github.event_name != 'pull_request' || github.event.action != 'closed'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Download the tested immutable export
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: react-web-export-${{ github.event.pull_request.head.sha || github.sha }}
+          path: immutable-export
+      - name: Verify export bytes and source commit
+        working-directory: immutable-export
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          sha256sum --check artifact-manifest.sha256
+          sha256sum --check artifact.sha256
+          test "$(jq -r '.commit' out/build.json)" = "$EXPECTED_SHA"
+
+  ci-success:
+    name: CI Success
+    needs: [react-web, rehab-fixture-gates, export-identity]
+    if: ${{ !cancelled() && (github.event_name != 'pull_request' || github.event.action != 'closed') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Require frontend verification
+        env:
+          REACT_RESULT: ${{ needs.react-web.result }}
+          FIXTURE_RESULT: ${{ needs.rehab-fixture-gates.result }}
+          EXPORT_RESULT: ${{ needs.export-identity.result }}
+        run: |
+          test "$REACT_RESULT" = "success"
+          test "$FIXTURE_RESULT" = "success"
+          test "$EXPORT_RESULT" = "success"

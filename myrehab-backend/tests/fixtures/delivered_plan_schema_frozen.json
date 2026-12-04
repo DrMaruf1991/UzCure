@@ -1,0 +1,628 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "abstention_reason": {
+      "description": "REQUIRED (non-empty) when verdict is a fail-closed/abstaining value (insufficient_information / contraindicated / evidence_unavailable): one or two sentences, in the output language, telling the doctor exactly what is prevents identifying a clinically meaningful rehabilitation question. Current instability or incomplete evidence alone belongs in the Doctor review, not this abstention reason. Empty for proceed/caution.",
+      "type": "string"
+    },
+    "actions": {
+      "additionalProperties": false,
+      "properties": {
+        "approve_button": {
+          "type": "string"
+        },
+        "edit_button": {
+          "type": "string"
+        },
+        "reject_button": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "approve_button",
+        "edit_button",
+        "reject_button"
+      ],
+      "type": "object"
+    },
+    "decision": {
+      "description": "Legacy field. Mirror of verdict.",
+      "enum": [
+        "proceed",
+        "caution"
+      ],
+      "type": "string"
+    },
+    "diet_plan": {
+      "additionalProperties": false,
+      "properties": {
+        "additional_recommendations": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "foods_to_avoid": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "category": {
+                "type": "string"
+              },
+              "reason": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "category",
+              "reason"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "recommended_foods": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "category": {
+                "type": "string"
+              },
+              "examples": {
+                "type": "string"
+              },
+              "purpose": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "category",
+              "examples",
+              "purpose"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "supplements": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "duration": {
+                "type": "string"
+              },
+              "evidence_pmids": {
+                "description": "ONLY when RETRIEVED_EVIDENCE is provided in the user message: the exact PMIDs from RETRIEVED_EVIDENCE that support recommending this supplement. Use ONLY PMIDs listed there; never invent a PMID. Omit/empty when no evidence was provided. Never expose PMIDs in patient-facing text — they belong only here.",
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "frequency": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "reason": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name",
+              "reason",
+              "frequency",
+              "duration"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "tailored_for": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "tailored_for",
+        "recommended_foods",
+        "foods_to_avoid",
+        "supplements",
+        "additional_recommendations"
+      ],
+      "type": "object"
+    },
+    "drug_interactions": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "description": {
+            "type": "string"
+          },
+          "severity": {
+            "enum": [
+              "Caution",
+              "OK",
+              "Block"
+            ],
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "description",
+          "severity"
+        ],
+        "type": "object"
+      },
+      "maxItems": 40,
+      "type": "array"
+    },
+    "goals": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "enum": [
+              "primary",
+              "functional",
+              "outcome"
+            ],
+            "type": "string"
+          },
+          "measure": {
+            "maxLength": 300,
+            "type": "string"
+          },
+          "phase_number": {
+            "minimum": 1,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "text": {
+            "maxLength": 500,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "type": "object"
+      },
+      "maxItems": 30,
+      "type": "array"
+    },
+    "medication_schedule": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "dose": {
+            "type": "string"
+          },
+          "dose_times": {
+            "description": "Only clock times the record documents. An empty array when the record gives a cadence without clock times; never derive times from a frequency label.",
+            "items": {
+              "description": "24-hour HH:MM clinic-local time (Asia/Tashkent, GMT+5).",
+              "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$",
+              "type": "string"
+            },
+            "maxItems": 6,
+            "minItems": 0,
+            "type": "array"
+          },
+          "duration": {
+            "type": "string"
+          },
+          "evidence_pmids": {
+            "description": "ONLY when RETRIEVED_EVIDENCE is provided in the user message: the exact PMIDs from RETRIEVED_EVIDENCE that support recommending this medication. Use ONLY PMIDs listed there; never invent a PMID. Omit/empty when no evidence was provided. Never expose PMIDs in patient-facing text — they belong only here.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "frequency": {
+            "description": "Patient-readable cadence label, IN THE OUTPUT LANGUAGE AND SCRIPT. Fallback when dose_times is unparseable.",
+            "type": "string"
+          },
+          "instructions": {
+            "description": "Only administration route and technical instructions documented in the provided record, patient-readable, IN THE OUTPUT LANGUAGE AND SCRIPT. Leave this empty when not recorded; do not infer route from drug name, dose or usual formulation. Put any needed clarification in Doctor review.",
+            "type": "string"
+          },
+          "medication": {
+            "description": "The medicine's name IN THE OUTPUT LANGUAGE AND SCRIPT: the spelling of its generic name used in that language (Uzbek Latin spelling in an Uzbek-Latin plan, Cyrillic spelling in a Russian or Uzbek-Cyrillic plan), whatever language the record uses. Never an English name in a non-English plan. A brand name stays exactly as it is written on the pack.",
+            "type": "string"
+          },
+          "notes": {
+            "description": "Evidence-grounded, patient-applicable clinician instruction from the record or RETRIEVED_EVIDENCE, in the output language. Never invent a hold rule, monitoring threshold, or food/timing instruction. Empty string is required when no supported instruction applies.",
+            "type": "string"
+          },
+          "time": {
+            "description": "Patient-readable time-of-day label, IN THE OUTPUT LANGUAGE AND SCRIPT (dose_times carries the exact HH:MM).",
+            "type": "string"
+          }
+        },
+        "required": [
+          "time",
+          "medication",
+          "dose",
+          "instructions",
+          "duration",
+          "frequency",
+          "dose_times",
+          "notes"
+        ],
+        "type": "object"
+      },
+      "maxItems": 40,
+      "type": "array"
+    },
+    "omitted_sections": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "reason": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "section": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "section_keys": {
+            "description": "Untranslated schema keys of the plan sections this omission explains.",
+            "items": {
+              "enum": [
+                "abstention_reason",
+                "actions",
+                "decision",
+                "diet_plan",
+                "drug_interactions",
+                "goals",
+                "medication_schedule",
+                "phases",
+                "plan_metadata",
+                "reassessment",
+                "safety_alerts",
+                "uncertainty",
+                "verdict"
+              ],
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "section",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "phases": {
+      "description": "The rehab plan body. Non-empty (>=1 phase) for a 'proceed' or 'caution' verdict — the plan is the product. EMPTY ARRAY for an abstaining verdict (insufficient_information / contraindicated / evidence_unavailable): do not fabricate phases when the correct output is to withhold the plan.",
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "duration": {
+            "description": "The WEEK SPAN this phase covers, e.g. 'Weeks 1-4'. Never a sentence, never the whole programme, and never the same span on two phases.",
+            "maxLength": 40,
+            "minLength": 1,
+            "pattern": "\\d",
+            "type": "string"
+          },
+          "duration_days": {
+            "description": "The same length as `duration`, in whole days. The patient's schedule is built from this number and never from the words, so it must agree with the span in `duration'.",
+            "maximum": 3650,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "entry_criteria": {
+            "description": "Objective readiness criteria the patient must meet to START this phase (e.g. 'Pain <4/10 at rest and able to bear partial weight'). Concrete and measurable where possible. Optional; omit only when not clinically applicable (e.g. phase 1).",
+            "type": "string"
+          },
+          "exercises": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "assistance_level": {
+                  "description": "'independent', 'supervised', 'assisted', or 'dependent' — how much help the patient needs.",
+                  "type": "string"
+                },
+                "contraindications": {
+                  "description": "When this specific exercise must NOT be performed.",
+                  "type": "string"
+                },
+                "days_per_week": {
+                  "description": "STRUCTURED scheduling truth: how many days per week the patient performs this exercise (1-7; 7 = every day). This drives the calendar deterministically. `frequency` is only a localized display label. If the exercise is done multiple times PER day, that is still 7 here (every day) — express the per-day count in sets/reps/notes, never by lowering this number.",
+                  "maximum": 7,
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                "duration_minutes": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "evidence_pmids": {
+                  "description": "ONLY when RETRIEVED_EVIDENCE is provided in the user message AND this exercise was invented to fill a registry gap: the exact PMIDs from RETRIEVED_EVIDENCE that support this exercise. Use ONLY PMIDs listed there; never invent a PMID. Omit/empty for pool exercises or when no evidence was provided.",
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "exercise_id": {
+                  "description": "Pick an ID from the provided pool. Set null when inventing a new exercise.",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "frequency": {
+                  "type": "string"
+                },
+                "hold_seconds": {
+                  "description": "Positive isometric hold per rep, in seconds. Null when no hold applies.",
+                  "maximum": 600,
+                  "minimum": 1,
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "instructions": {
+                  "description": "How to perform the movement, addressed to the PATIENT in the second person, 1-3 short sentences. NULL FOR A REGISTRY EXERCISE (exercise_id from registry_candidates): the server inserts that exercise's reviewed canonical instructions in the requested language, so do not rewrite or translate them; put this Patient's adaptation (side, support, range or load limits) in notes/precautions. Write it only for an exercise you author that is not in the registry, where it is the only text telling the patient what to do. Null also for a non-movement entry (education, pacing).",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "intensity": {
+                  "description": "Target intensity or Borg RPE, e.g. 'low', 'moderate', 'RPE 11-13', '40-60% 1RM'.",
+                  "type": "string"
+                },
+                "laterality": {
+                  "description": "Side trained: 'left', 'right', or 'bilateral'. Omit/empty when not side-specific.",
+                  "type": "string"
+                },
+                "monitoring": {
+                  "description": "What to monitor during/after (e.g. 'HR, SpO2, dyspnea', 'stop if dizzy'). Omit when none.",
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "notes": {
+                  "type": "string"
+                },
+                "precautions": {
+                  "description": "Safety cautions WHILE PERFORMING this exercise -- what the patient must watch for and when to stop, addressed to the patient. This becomes the patient's STOP RULES on their daily task card, so write only genuine safety content here; general remarks belong in `notes`. Null when the exercise carries no caution of its own.",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "progression": {
+                  "description": "How to make THIS exercise harder once it is tolerated, and the sign that it is time. Phase-level advancement belongs in `progression_criteria`, not here. Null when the exercise is not progressed.",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "regression": {
+                  "description": "How to scale THIS exercise back when it is not tolerated, so the patient reduces it instead of abandoning it. Null when there is nothing to scale back.",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "reps": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "rest_seconds": {
+                  "description": "Rest between sets, in seconds (if any).",
+                  "maximum": 600,
+                  "minimum": 0,
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "sets": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "stop_if_pain_exceeds": {
+                  "description": "Pain score on the 0-10 scale ABOVE which the patient must stop this exercise and not continue. This is the only pain threshold the system acts on: it drives the red-flag check, holds the next day's tasks and escalates to the clinician. Set it for any exercise where a specific limit is clinically indicated. Null when no exercise-specific limit applies.",
+                  "maximum": 10,
+                  "minimum": 0,
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "weight_bearing": {
+                  "description": "Weight-bearing status: 'NWB', 'PWB', 'WBAT', or 'FWB'. Omit/empty when not applicable.",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "frequency",
+                "days_per_week",
+                "notes"
+              ],
+              "type": "object"
+            },
+            "maxItems": 30,
+            "minItems": 1,
+            "type": "array"
+          },
+          "goal": {
+            "type": "string"
+          },
+          "phase_name": {
+            "type": "string"
+          },
+          "phase_number": {
+            "description": "Programme phase sequence identifier within this patient's plan. This number is not a registry-native clinical rehabilitation-stage code and does not establish membership in any registry allowed_phases value.",
+            "minimum": 1,
+            "type": "integer"
+          },
+          "progression_criteria": {
+            "description": "Evidence-based, objective criteria for advancing the patient OUT of this phase to the next (e.g. 'Full knee extension and pain <3/10 during exercises'). Concrete and measurable where possible. Optional but strongly preferred so the doctor has clear advance criteria. Omit only when not clinically applicable.",
+            "type": "string"
+          },
+          "regression_criteria": {
+            "description": "Objective criteria for stepping the patient BACK to the previous phase, or holding them in this one (e.g. 'Effusion returns, or pain >6/10 persisting 48h after a session'). Concrete and measurable where possible. Optional; omit only when not clinically applicable.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "phase_number",
+          "phase_name",
+          "duration",
+          "duration_days",
+          "goal",
+          "exercises"
+        ],
+        "type": "object"
+      },
+      "maxItems": 8,
+      "minItems": 0,
+      "type": "array"
+    },
+    "plan_metadata": {
+      "additionalProperties": false,
+      "properties": {
+        "diagnosis_short": {
+          "type": "string"
+        },
+        "patient_id": {
+          "type": "string"
+        },
+        "patient_name": {
+          "type": "string"
+        },
+        "post_discharge_cap_weeks": {
+          "description": "Scheduling bookkeeping, not a clinical claim: weeks after discharge the calendar may run when the record states such a limit; 0 means no separate cap and the plan follows total_duration_weeks.",
+          "maximum": 52,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "post_discharge_note": {
+          "type": "string"
+        },
+        "reward_day": {
+          "description": "OPTIONAL. A single weekly rest/lighter-day name, ONLY when a fixed weekly rest day suits this case. Omit it when rest should follow fatigue/participation rather than a fixed calendar, and ALWAYS omit it when withholding a plan (abstention/emergency).",
+          "type": "string"
+        },
+        "start_date": {
+          "description": "ISO 8601 calendar date YYYY-MM-DD when established by the clinical record or reviewing doctor. Otherwise null: the draft is unscheduled and the doctor must set a date before approval. Never infer it from a policy date or invent a calendar date.",
+          "pattern": "^(19|20)\\d{2}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "total_duration_days": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "total_duration_weeks": {
+          "maximum": 52,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "patient_name",
+        "patient_id",
+        "diagnosis_short",
+        "post_discharge_cap_weeks",
+        "post_discharge_note"
+      ],
+      "type": "object"
+    },
+    "reassessment": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "safety_alerts": {
+      "description": "REQUIRED, at least one. Patient-specific safety alerts the rehabilitation team must act on (medication, comorbidity, device, fall, bleeding, cardiac, glycaemic as relevant).",
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "alert": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "alert",
+          "detail"
+        ],
+        "type": "object"
+      },
+      "maxItems": 40,
+      "minItems": 1,
+      "type": "array"
+    },
+    "uncertainty": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "untranslated_terms": {
+      "description": "Every proper name you deliberately left in its original form: published guideline titles, standardized instrument names, brand names, device names. Copy each exactly as it appears in the plan. Not a place for ordinary words.",
+      "items": {
+        "maxLength": 80,
+        "minLength": 2,
+        "type": "string"
+      },
+      "maxItems": 24,
+      "type": "array"
+    },
+    "verdict": {
+      "description": "Clinician-facing draft outcome. 'proceed'/'caution' REQUIRE a full plan body with phases. Current acute concerns, complexity, missing safety details and evidence gaps require explicit Doctor review, not whole-plan abstention. Describe unresolved assumptions and conditional activity; Patient activation is separately governed by clinical_safety_review and Doctor clearance. Abstain only when the supplied case contains no clinically meaningful rehabilitation question to draft around; then give the reason in abstention_reason and emit no phases. Never invent missing facts or support.",
+      "enum": [
+        "proceed",
+        "caution",
+        "insufficient_information",
+        "contraindicated",
+        "evidence_unavailable"
+      ],
+      "type": "string"
+    }
+  },
+  "required": [
+    "verdict",
+    "plan_metadata",
+    "phases",
+    "medication_schedule",
+    "drug_interactions",
+    "diet_plan",
+    "safety_alerts",
+    "actions"
+  ],
+  "type": "object"
+}

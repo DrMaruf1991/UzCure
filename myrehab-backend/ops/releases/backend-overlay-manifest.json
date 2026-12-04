@@ -1,0 +1,163 @@
+{
+  "schema": "uzcure-backend-overlay-manifest/1",
+  "base_image": "sha256:9beb59a85ce99dd42783e0714e4e4fa7af3045da3fe2d156894e5d3587fe7c25",
+  "base_git_revision": "2668427e497310f167266de4b35e2ca41705594f",
+  "overlay_content_sha256": "8ef8754dcde229f39096b9b8f036afa64a597257dbb26ddbaa2b7ed16f9bfdd8",
+  "rescue_content_sha256": "447d50f76a5a328aeff30b2fec96ed8add1f900600ca08f731b2cac21ab14847",
+  "files": {
+    "alembic/HEAD": {
+      "baseline_sha256": "cd41c31fdbdd6d87c6c4e82204e489a3ba276cefb1cb9c4aa564676d9148c3e9",
+      "candidate_sha256": "8d6f99bc2989566b857322b0abf78985cfb9415834e7c56337c49a9c1a9a2dbe"
+    },
+    "alembic/frozen/registry_source_enrichment_v1_20261129.json": {
+      "baseline_sha256": null,
+      "candidate_sha256": "5325452dff49cb9e8edec3efd1e42c16b89c750778e6f0b737fe94aa61b61e64"
+    },
+    "alembic/frozen/v1259_clinical_exercise_knowledge_v2_20261129.sql": {
+      "baseline_sha256": null,
+      "candidate_sha256": "d711eaf66f63e6e00e6746662b1ba7dfd6dd3a80a564258f3e557ca658fb5897"
+    },
+    "alembic/versions/v1258_job_write_journal.py": {
+      "baseline_sha256": "9147120b53fb65ff531123ec7c983d34000abf9857fb37e7506bad0c98a8bf66",
+      "candidate_sha256": "6a1c088f2bbd00001c876e2e552868c5946f6c033bc980c5ccb53739d700af0d"
+    },
+    "alembic/versions/v1259_clinical_exercise_knowledge_v2.py": {
+      "baseline_sha256": null,
+      "candidate_sha256": "1e6cc4424f0a7cfa97b4fb27dc9e85ecbe029cc4ab09731e25ab70000fa731d5"
+    },
+    "alembic/versions/v1260_exercise_registry_dose_receipts.py": {
+      "baseline_sha256": null,
+      "candidate_sha256": "4b96b1fe6a881ba23cf1eed26a095759b2b11f08ed1ff349eafed212f096903d"
+    },
+    "app/api/endpoints/health.py": {
+      "baseline_sha256": "539c35ec60067f5712176e9a7686444d52ec60517d751f57b7a025caed351b3c",
+      "candidate_sha256": "ff827cca37ff16fc46be49665bab2063e634ff59006d6a112a439d34ab2fdfd8"
+    },
+    "app/data/registry-import/alignment_v3_A_matched_mounted_1341.json": {
+      "baseline_sha256": null,
+      "candidate_sha256": "d60a624102eca970a905b163b61bf9d15fbec5a35c2edcab2b27180a6519eb74"
+    },
+    "app/data/registry-import/alignment_v3_B_missing_engine_118.json": {
+      "baseline_sha256": null,
+      "candidate_sha256": "a61b8d157efe7422c4af22e4935b7ac8ab4ce97cbdc8a50e5b67bae7f1e4449b"
+    },
+    "app/data/registry-import/alignment_v3_SUPERSEDED.md": {
+      "baseline_sha256": null,
+      "candidate_sha256": "fa7e909fa29827a64f9ccaaae014e5576ca3eb29f09c2a1db4e73dfd098c3d89"
+    },
+    "app/data/registry-import/alignment_v3_pins.json": {
+      "baseline_sha256": null,
+      "candidate_sha256": "c6e0759a497aad974b8e9917168ef1c60ce4d204733daee6dd33e28777b4e0a8"
+    },
+    "app/features/plan_generation/application/candidate_runner.py": {
+      "baseline_sha256": "bdd9705d418b1ace7a9e2c179e9427d11e4a57b9d8f787c65eb88d2e29f45e97",
+      "candidate_sha256": "3aa607df6c428370ade25c768c6d251da9fddda88b562d8dd8ca5fd5119f00a3"
+    },
+    "app/features/plan_generation/application/llm_functions.py": {
+      "baseline_sha256": "e3e350cebcfca2f644f9e72aea4f54c0e085f1308145084a1877026d70b3e564",
+      "candidate_sha256": "a415f7076241aa9dcde51e8bf6389bcedeeae70f0ae2f3a6de729987866919a1"
+    },
+    "app/features/plan_generation/application/pipeline/registry_binding.py": {
+      "baseline_sha256": "8e12c31012fedd9e1cc967c41a15f3116189123f29b1f5966077daade601763a",
+      "candidate_sha256": "eaa8036da1e5baac98f614f2ca598607792ba2a3ce5f0a206450c46d0200561e"
+    },
+    "app/features/plan_generation/application/pipeline/registry_dose_support.py": {
+      "baseline_sha256": "1203f94ec6fadd70daad829815a0106a665aa5c57116ce3e6f819f73d26494c3",
+      "candidate_sha256": "c259226e84ece26e4eb83d8f559afef83e2f974b0b5138168baf666a84398028"
+    },
+    "app/features/plan_generation/application/review_localization.py": {
+      "baseline_sha256": "d4758f895ebd6f44800eaefe619c36c50be6a894163d3d50a3c92fb63ac4478b",
+      "candidate_sha256": "eaf72452376f8ea1322a3b468590f7f98a9097ea046ea5b347fcbe9117c67ec3"
+    },
+    "app/features/plan_generation/domain/registry_dose_review.py": {
+      "baseline_sha256": "f3d02101bc2dbf530e34b1362da0ce3441f9112e0257dc2e7d2b2d2a0d940747",
+      "candidate_sha256": "4f8a1b6f03ea51029650cf9502e8336cf179f680113d8346356d64e79f1ee858"
+    },
+    "app/features/plan_generation/domain/registry_recording.py": {
+      "baseline_sha256": "09c887ed62a74501329dc83b79266b7487ae92430e4b2d7935bf2494263c50da",
+      "candidate_sha256": "e58fb594d2bda7d1b71a5656389b8e5cba4cfecb63bebf9d2a486753a33126d4"
+    },
+    "app/features/plan_generation/infrastructure/catalogue_candidate_admission.py": {
+      "baseline_sha256": "251b475a12dc8ca1d2454e66501dfb01b8f848e8291a83f7a021891b57372095",
+      "candidate_sha256": "a66c00db7e911496f20e4a0f535121822e0ab05c06ef1a62412024991dc2391a"
+    },
+    "app/features/plan_generation/infrastructure/library_media.py": {
+      "baseline_sha256": "f2db21b92e2c5e3fe949a6a829984c1cbe72040fb0f7d3b0889fa61362f27991",
+      "candidate_sha256": "cd7c99238c76842d22364b96d39cea83a3950ce32bb89891e5f67dffa66a58e6"
+    },
+    "app/features/plan_generation/infrastructure/registry_retrieval.py": {
+      "baseline_sha256": "96af7ed1d99a3997ccdafa764be7542c03d13975bdfb6ef79da17c511d70125c",
+      "candidate_sha256": "525ed1ecb493edc730410fd37f34908f537df235ec7e566d561c1732d0cff1e5"
+    },
+    "app/models/exercise_library.py": {
+      "baseline_sha256": "cd238a2ac3026adef4ac459643d10a06dcd5ee25660e8b0733c4ace7e076208e",
+      "candidate_sha256": "083c00e1864283bdae41961c46354e6cdda96e135e0c52fe3a1994f7df49a6c2"
+    },
+    "app/scripts/bootstrap.py": {
+      "baseline_sha256": "f3437901105cb893b1dc3a90dbeccc4537c95fc8c814ca1674dc09d9f44c5d5b",
+      "candidate_sha256": "d95d0389b03ff746f990d861299a03fd3ef1f2f3eb9dec19163e4d61a287b43b"
+    },
+    "app/scripts/import_exercise_registry_csv.py": {
+      "baseline_sha256": "a58213d98475ac698c9a12068996ef97d9a33bf60ce41365b3700ee831b11faa",
+      "candidate_sha256": "b27f69a7ecdd3af691d3e29f0b923b87d33bd229a25ce8824ea54118a6604782"
+    },
+    "app/services/registry_dose_receipt_projection.py": {
+      "baseline_sha256": null,
+      "candidate_sha256": "85944dcccb2db845d0daf5574d06fc1518d63e9492a58bfb7d9a29a8f0fa7723"
+    },
+    "app/services/registry_dose_review_binding.py": {
+      "baseline_sha256": "8b7289d194a7751dabbba946bb3444cd311177c8104e878d61cacdebad0cab2b",
+      "candidate_sha256": "ebc0bf9529877d193cee1ceadec7320ead98fd5eba0adfd8da44692bf2656d48"
+    },
+    "app/services/registry_dose_review_export.py": {
+      "baseline_sha256": null,
+      "candidate_sha256": "a58343ee385ebd103843c461373ee3bf39cfdaddcee95cf12d357e18a51d33ce"
+    },
+    "app/services/registry_metadata_review.py": {
+      "baseline_sha256": "e01359e461c044a16cb28e1db08cfdd2bd5271024c48fd67afdf598481d47310",
+      "candidate_sha256": "ba43f96066d9460ba9bf07146226341a09b0e595fab44af3dcbe6c62f27ef600"
+    },
+    "app/services/registry_review_actions.py": {
+      "baseline_sha256": "57eb8978606b829390e719d47d6a565e9a62a4fa00dd129cc0e9786f3dfefd92",
+      "candidate_sha256": "ca7f77de5186d3b967c32dd6fa3b01e7af3e90b2ad307088f0063c43f162fe87"
+    },
+    "app/services/registry_source_alignment.py": {
+      "baseline_sha256": null,
+      "candidate_sha256": "865c041bfbffdb0db1cb60bd88c3adf3c0a61205621217a047f33b26c45a93c8"
+    },
+    "app/services/registry_source_enrichment.py": {
+      "baseline_sha256": null,
+      "candidate_sha256": "d0769ef172cec45be1b83870b9cf2de619c10f88cd52c21b524e316f4541805a"
+    },
+    "data/registry-import/registry_source_enrichment_v1.json": {
+      "baseline_sha256": null,
+      "candidate_sha256": "5325452dff49cb9e8edec3efd1e42c16b89c750778e6f0b737fe94aa61b61e64"
+    },
+    "scripts/apply_production_registry_source_alignment.py": {
+      "baseline_sha256": null,
+      "candidate_sha256": "25bc0b63e5601f176ae571d05b2a2927fcfadba3105388f0d3700e0e5571d160"
+    },
+    "scripts/apply_registry_consistency_repairs.py": {
+      "baseline_sha256": "fdbf2e2e19e3a56fddae890acf328aca56816ec0ef1e427b1103d3dfded75401",
+      "candidate_sha256": "89cd251a01ffd25320f0697e95a2d21da97892c4c33ebdbf90373cd0d58259d8"
+    },
+    "app/domain/amount_requirement.py": {
+      "baseline_sha256": "fa94ef18d0074dedf2f606e6ea54f9c6422f07374d121e6765be9e076f7402dd",
+      "candidate_sha256": "fa94ef18d0074dedf2f606e6ea54f9c6422f07374d121e6765be9e076f7402dd"
+    },
+    "app/features/plan_generation/infrastructure/registry_vector_store.py": {
+      "baseline_sha256": "f20e505d6fa59ede9bcee4852032ffe15a212640892657ff85e95a12c15fe1a5",
+      "candidate_sha256": "ea53cc600fb44cb8f15a6788bb06f64552d0ecc5790cb465163622a2b930f610"
+    },
+    "app/scripts/provision_canonical_registry.py": {
+      "baseline_sha256": "08f59a26e37c69e1b04467cfbfe61bcc00774c7186058ef848d00088663a4c4d",
+      "candidate_sha256": "0f6968768e6a826d031885e1f71e7025c7e27fe94010af7edffc3f73a96db852"
+    }
+  },
+  "rescue_files": {
+    "alembic/HEAD": "8d6f99bc2989566b857322b0abf78985cfb9415834e7c56337c49a9c1a9a2dbe",
+    "alembic/frozen/v1259_clinical_exercise_knowledge_v2_20261129.sql": "d711eaf66f63e6e00e6746662b1ba7dfd6dd3a80a564258f3e557ca658fb5897",
+    "alembic/versions/v1259_clinical_exercise_knowledge_v2.py": "1e6cc4424f0a7cfa97b4fb27dc9e85ecbe029cc4ab09731e25ab70000fa731d5",
+    "alembic/versions/v1260_exercise_registry_dose_receipts.py": "4b96b1fe6a881ba23cf1eed26a095759b2b11f08ed1ff349eafed212f096903d"
+  }
+}

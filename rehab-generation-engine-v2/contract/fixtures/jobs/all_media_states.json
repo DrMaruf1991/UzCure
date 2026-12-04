@@ -1,0 +1,1086 @@
+{
+  "attempt_count": 1,
+  "clinical_stages": [],
+  "completed_at": "2026-10-06T00:00:00+00:00",
+  "condition": {
+    "dispatch_recovery": {
+      "checkpoint_pending_calls": null,
+      "checkpoint_state": "not_recorded",
+      "in_flight_until": null,
+      "owner_action": "none",
+      "replay_authorized": false,
+      "scope": "retained_checkpoint_and_call_ledger",
+      "state": "none_observed"
+    },
+    "history_coverage": "retained_only",
+    "logical_stage_count": 0,
+    "observed_at": "2026-10-06T00:00:00+00:00",
+    "physical_budget": "within",
+    "physical_call_limit": 3,
+    "reasons": [],
+    "recorded_pending_calls": 0,
+    "remaining_calls": 3,
+    "reserved_calls": 0,
+    "scope": "retained_call_ledger",
+    "snapshot_state": "observed",
+    "stage_ownership": "recognized",
+    "version": 1
+  },
+  "configuration_hold": null,
+  "cost_is_partial": null,
+  "created_at": "2026-10-06T00:00:00+00:00",
+  "edit_count": 0,
+  "episode_status": null,
+  "error_code": null,
+  "error_detail": null,
+  "error_message": null,
+  "escalation_level": null,
+  "escalation_reasons": [],
+  "failure_class": null,
+  "fixture": {
+    "first_blocker": "FINDING_DISPOSITION_MISSING",
+    "scenario": "all_media_states",
+    "via_route": true
+  },
+  "generation_completion": {
+    "contract_version": "generation-completion/1.0.0",
+    "draft_available": true,
+    "held_sentences": {},
+    "initial_generation_complete": true,
+    "locale_states": {
+      "en": "READY",
+      "ru": "READY",
+      "uz": "READY",
+      "uz-cyrl": "READY"
+    },
+    "master_revision": "18807a3797a13a233b133d6ce1e9c5a3b3de41d8612a6bb993c5991d7c6e2a23",
+    "plan_available": true,
+    "ready_languages": [
+      "en",
+      "ru",
+      "uz",
+      "uz-cyrl"
+    ],
+    "reasons": [],
+    "required_languages": [
+      "en",
+      "ru",
+      "uz",
+      "uz-cyrl"
+    ],
+    "state": "complete"
+  },
+  "generation_deadline_at": "2026-10-06T00:00:00+00:00",
+  "generation_strategy": "three_stage",
+  "has_original_result": false,
+  "heartbeat_age_seconds": null,
+  "is_actionable": null,
+  "job_id": "fixture-all_media_states",
+  "liveness": "terminal",
+  "outcome": "draft_incomplete",
+  "outcome_kind": null,
+  "output_language": "en",
+  "patient_id": null,
+  "phases": [
+    {
+      "completed_at": null,
+      "id": "understanding",
+      "started_at": null,
+      "state": "done"
+    },
+    {
+      "completed_at": null,
+      "id": "constructing",
+      "started_at": null,
+      "state": "done"
+    },
+    {
+      "completed_at": null,
+      "id": "verifying",
+      "started_at": null,
+      "state": "done"
+    }
+  ],
+  "plan_id": null,
+  "progress_step": "done",
+  "provider_selection": null,
+  "result": {
+    "__meta": {
+      "confirmed_media": {
+        "phases.0.exercises.0": {
+          "asset_id": "asset-a",
+          "exercise_fingerprint": "d800d695e12f4423d5d9b49b5234e0d0faccb498c379fd61e3981b82fb5edfa3",
+          "url": "https://media.invalid/a.mp4"
+        }
+      },
+      "presentation": {
+        "attestation_pending": false,
+        "authority": "generated",
+        "available_languages": [
+          "en",
+          "ru",
+          "uz",
+          "uz-cyrl"
+        ],
+        "contract_version": "clinical_master/1",
+        "displayed_language": "en",
+        "editable": true,
+        "fallback": null,
+        "held_sentences": [],
+        "last_attestation": null,
+        "locale_states": {
+          "en": "READY",
+          "ru": "READY",
+          "uz": "READY",
+          "uz-cyrl": "READY"
+        },
+        "master_revision": "18807a3797a13a233b133d6ce1e9c5a3b3de41d8612a6bb993c5991d7c6e2a23",
+        "not_ready": null,
+        "plan_available": true,
+        "presentation_revision": "fd3662fe2eaed525984569fcb05584975b62970a47c77060fd18fb490fb9487f",
+        "refresh": {
+          "eligible": false,
+          "reason": "PRESENTATIONS_CURRENT"
+        },
+        "requested_language": "en",
+        "requested_state": "READY",
+        "requested_view_language": "en",
+        "scope": "plan_body",
+        "view_state": "READY"
+      },
+      "safety": {
+        "media_bindings": [
+          {
+            "claim_path": "phases.0.exercises.1",
+            "detail": "The exercise library has a demonstration video for this exercise that awaits your confirmation. Preview it and confirm it for this patient's plan, or approve the exercise without a video. The patient receives the video only after you confirm it.",
+            "detail_language": "en",
+            "media_state": "DOCTOR_MAY_ADD",
+            "message_key": "media.REGISTRY_VIDEO_AWAITING_CONFIRMATION",
+            "preview_candidate_url": "https://media.invalid/b.mp4",
+            "reason_code": "REGISTRY_MEDIA_CONTENT_REVIEW_REQUIRED",
+            "registry_id": "REG_B"
+          },
+          {
+            "claim_path": "phases.0.exercises.2",
+            "media_state": "DOCTOR_MAY_ADD",
+            "registry_id": "REG_C"
+          },
+          {
+            "claim_path": "phases.0.exercises.3",
+            "media_state": "NOT_REQUIRED",
+            "registry_id": "REG_D"
+          },
+          {
+            "claim_path": "phases.0.exercises.4",
+            "media_state": "DOCTOR_MAY_ADD",
+            "reason": "no private stored copy of the reviewed demonstration is available",
+            "reason_code": "NATIVE_MEDIA_STORAGE_UNAVAILABLE",
+            "registry_id": "REG_E"
+          },
+          {
+            "bound_exercise_fingerprint": "2e480c9dd78a3824bca78283a56fce95a6e113ac0237ee3fb986df1003065f74",
+            "claim_path": "phases.0.exercises.5",
+            "lifecycle": "library_bound",
+            "media_asset_id": "asset-f",
+            "media_state": "BOUND",
+            "preview_candidate_url": "/api/plans/jobs/job-f/media/asset-f/content",
+            "reason_code": "LIBRARY_VIDEO_BOUND",
+            "registry_id": "REG_F",
+            "release": "plan_approval"
+          }
+        ],
+        "pipeline": "three-layer"
+      }
+    },
+    "actions": {
+      "approve_button": "Approve",
+      "edit_button": "Edit",
+      "reject_button": "Reject"
+    },
+    "diet_plan": {
+      "additional_recommendations": [],
+      "foods_to_avoid": [],
+      "recommended_foods": [],
+      "supplements": [],
+      "tailored_for": []
+    },
+    "drug_interactions": [],
+    "findings": [
+      {
+        "alert_severity": "critical",
+        "claim_path": "plan_metadata.diagnosis_short",
+        "code": "EVIDENCE_NOT_VERIFIED",
+        "detail": "A source cited for this plan could not be verified against the retrieved evidence. Review the affected item before approval.",
+        "detail_language": "en",
+        "finding_id": "f-decide-1",
+        "message_key": "finding.EVIDENCE_NOT_VERIFIED",
+        "outcome": "HOLD",
+        "subject": ""
+      }
+    ],
+    "medication_schedule": [],
+    "output_language": "en",
+    "phases": [
+      {
+        "duration": "Week 1-4",
+        "exercises": [
+          {
+            "days_per_week": 3,
+            "dose_applicability": {
+              "days_per_week": {
+                "state": "stated"
+              },
+              "duration_minutes": {
+                "reason": "repetition_based",
+                "state": "not_applicable"
+              },
+              "hold_seconds": {
+                "reason": "repetition_based",
+                "state": "not_applicable"
+              },
+              "intensity": {
+                "reason": "schema_optional",
+                "state": "not_stated_ok"
+              },
+              "progression": {
+                "reason": "schema_optional",
+                "state": "not_stated_ok"
+              },
+              "regression": {
+                "reason": "schema_optional",
+                "state": "not_stated_ok"
+              },
+              "reps": {
+                "state": "stated"
+              },
+              "rest_seconds": {
+                "reason": "schema_optional",
+                "state": "not_stated_ok"
+              },
+              "sets": {
+                "state": "stated"
+              }
+            },
+            "has_video": true,
+            "media_state": "available",
+            "name": "Exercise A",
+            "reps": 10,
+            "sets": 2,
+            "video_url": "https://media.invalid/a.mp4"
+          },
+          {
+            "days_per_week": 3,
+            "dose_applicability": {
+              "days_per_week": {
+                "state": "stated"
+              },
+              "duration_minutes": {
+                "reason": "repetition_based",
+                "state": "not_applicable"
+              },
+              "hold_seconds": {
+                "reason": "repetition_based",
+                "state": "not_applicable"
+              },
+              "intensity": {
+                "reason": "schema_optional",
+                "state": "not_stated_ok"
+              },
+              "progression": {
+                "reason": "schema_optional",
+                "state": "not_stated_ok"
+              },
+              "regression": {
+                "reason": "schema_optional",
+                "state": "not_stated_ok"
+              },
+              "reps": {
+                "state": "stated"
+              },
+              "rest_seconds": {
+                "reason": "schema_optional",
+                "state": "not_stated_ok"
+              },
+              "sets": {
+                "state": "stated"
+              }
+            },
+            "has_video": false,
+            "media_state": "awaiting_confirmation",
+            "name": "Exercise B",
+            "reps": 10,
+            "sets": 2,
+            "video_url": ""
+          },
+          {
+            "days_per_week": 3,
+            "dose_applicability": {
+              "days_per_week": {
+                "state": "stated"
+              },
+              "duration_minutes": {
+                "reason": "repetition_based",
+                "state": "not_applicable"
+              },
+              "hold_seconds": {
+                "reason": "repetition_based",
+                "state": "not_applicable"
+              },
+              "intensity": {
+                "reason": "schema_optional",
+                "state": "not_stated_ok"
+              },
+              "progression": {
+                "reason": "schema_optional",
+                "state": "not_stated_ok"
+              },
+              "regression": {
+                "reason": "schema_optional",
+                "state": "not_stated_ok"
+              },
+              "reps": {
+                "state": "stated"
+              },
+              "rest_seconds": {
+                "reason": "schema_optional",
+                "state": "not_stated_ok"
+              },
+              "sets": {
+                "state": "stated"
+              }
+            },
+            "has_video": false,
+            "media_state": "unavailable",
+            "name": "Exercise C",
+            "reps": 10,
+            "sets": 2,
+            "video_url": ""
+          },
+          {
+            "days_per_week": 3,
+            "dose_applicability": {
+              "days_per_week": {
+                "state": "stated"
+              },
+              "duration_minutes": {
+                "reason": "repetition_based",
+                "state": "not_applicable"
+              },
+              "hold_seconds": {
+                "reason": "repetition_based",
+                "state": "not_applicable"
+              },
+              "intensity": {
+                "reason": "schema_optional",
+                "state": "not_stated_ok"
+              },
+              "progression": {
+                "reason": "schema_optional",
+                "state": "not_stated_ok"
+              },
+              "regression": {
+                "reason": "schema_optional",
+                "state": "not_stated_ok"
+              },
+              "reps": {
+                "state": "stated"
+              },
+              "rest_seconds": {
+                "reason": "schema_optional",
+                "state": "not_stated_ok"
+              },
+              "sets": {
+                "state": "stated"
+              }
+            },
+            "has_video": false,
+            "media_state": "not_required",
+            "name": "Exercise D",
+            "reps": 10,
+            "sets": 2,
+            "video_url": ""
+          },
+          {
+            "days_per_week": 3,
+            "dose_applicability": {
+              "days_per_week": {
+                "state": "stated"
+              },
+              "duration_minutes": {
+                "reason": "repetition_based",
+                "state": "not_applicable"
+              },
+              "hold_seconds": {
+                "reason": "repetition_based",
+                "state": "not_applicable"
+              },
+              "intensity": {
+                "reason": "schema_optional",
+                "state": "not_stated_ok"
+              },
+              "progression": {
+                "reason": "schema_optional",
+                "state": "not_stated_ok"
+              },
+              "regression": {
+                "reason": "schema_optional",
+                "state": "not_stated_ok"
+              },
+              "reps": {
+                "state": "stated"
+              },
+              "rest_seconds": {
+                "reason": "schema_optional",
+                "state": "not_stated_ok"
+              },
+              "sets": {
+                "state": "stated"
+              }
+            },
+            "has_video": false,
+            "media_state": "unavailable",
+            "name": "Exercise E",
+            "reps": 10,
+            "sets": 2,
+            "video_url": ""
+          },
+          {
+            "days_per_week": 3,
+            "dose_applicability": {
+              "days_per_week": {
+                "state": "stated"
+              },
+              "duration_minutes": {
+                "reason": "repetition_based",
+                "state": "not_applicable"
+              },
+              "hold_seconds": {
+                "reason": "repetition_based",
+                "state": "not_applicable"
+              },
+              "intensity": {
+                "reason": "schema_optional",
+                "state": "not_stated_ok"
+              },
+              "progression": {
+                "reason": "schema_optional",
+                "state": "not_stated_ok"
+              },
+              "regression": {
+                "reason": "schema_optional",
+                "state": "not_stated_ok"
+              },
+              "reps": {
+                "state": "stated"
+              },
+              "rest_seconds": {
+                "reason": "schema_optional",
+                "state": "not_stated_ok"
+              },
+              "sets": {
+                "state": "stated"
+              }
+            },
+            "has_video": true,
+            "media_state": "available",
+            "name": "Exercise F",
+            "reps": 10,
+            "sets": 2,
+            "video_url": "/api/plans/jobs/job-f/media/asset-f/content"
+          }
+        ],
+        "goal": "Reduce pain",
+        "phase_name": "Early",
+        "phase_number": 1
+      }
+    ],
+    "plan_metadata": {
+      "diagnosis_short": "Knee osteoarthritis",
+      "patient_id": "1",
+      "patient_name": "",
+      "post_discharge_cap_weeks": 2,
+      "post_discharge_note": "Continue at home",
+      "start_date": "2026-09-21",
+      "total_duration_weeks": 4
+    },
+    "safety_alerts": [
+      {
+        "alert": "Stop if the knee swells",
+        "alert_severity": "none",
+        "detail": "New swelling ends the session.",
+        "finding_id": "cc8575c3e8cb"
+      }
+    ],
+    "verdict": "proceed"
+  },
+  "retryable": null,
+  "review": {
+    "contract_version": "plan-review/1.2.0",
+    "counts": {
+      "blocking": 1,
+      "by_gate": {
+        "editable_field": 0,
+        "record": 0,
+        "safety_decision": 1
+      },
+      "by_kind": {
+        "acute_review": 0,
+        "critical_interaction": 0,
+        "disclosure": 0,
+        "exercise_draft": 0,
+        "finding_group": 1,
+        "required_content": 0,
+        "safety_alert": 0,
+        "source_preparation": 0,
+        "start_date": 0,
+        "timeline": 0
+      },
+      "by_severity": {
+        "attention": 0,
+        "critical": 1,
+        "none": 0
+      },
+      "decided": 0,
+      "notes": 0,
+      "notes_by_gate": {
+        "editable_field": 0,
+        "record": 0
+      },
+      "total": 1
+    },
+    "decision_queue": [
+      {
+        "allowed_actions": [
+          "acknowledged",
+          "amended",
+          "stopped"
+        ],
+        "blocking_reason": "FINDING_DISPOSITION_MISSING",
+        "blocks_approval": true,
+        "code": "EVIDENCE_NOT_VERIFIED",
+        "current_decision": null,
+        "details": {
+          "codes": [
+            "EVIDENCE_NOT_VERIFIED"
+          ],
+          "concern": "code:EVIDENCE_NOT_VERIFIED",
+          "finding_paths": [
+            "findings.0"
+          ],
+          "invalidated": [],
+          "related_items": []
+        },
+        "finding_ids": [
+          "f-decide-1"
+        ],
+        "gate": "safety_decision",
+        "id": "finding_group:EVIDENCE_NOT_VERIFIED",
+        "kind": "finding_group",
+        "outcome": "HOLD",
+        "revision": 0,
+        "severity": "critical",
+        "targets": [
+          "plan_metadata.diagnosis_short"
+        ]
+      }
+    ],
+    "exercises": [
+      {
+        "dose": {
+          "days_per_week": {
+            "reason": null,
+            "state": "stated",
+            "unit": "days_per_week",
+            "value": 3
+          },
+          "duration_minutes": {
+            "reason": "repetition_based",
+            "state": "not_applicable",
+            "unit": "minute",
+            "value": null
+          },
+          "hold_seconds": {
+            "reason": "repetition_based",
+            "state": "not_applicable",
+            "unit": "second",
+            "value": null
+          },
+          "intensity": {
+            "reason": "schema_optional",
+            "state": "not_stated_ok",
+            "unit": "text",
+            "value": null
+          },
+          "progression": {
+            "reason": "schema_optional",
+            "state": "not_stated_ok",
+            "unit": "text",
+            "value": null
+          },
+          "regression": {
+            "reason": "schema_optional",
+            "state": "not_stated_ok",
+            "unit": "text",
+            "value": null
+          },
+          "reps": {
+            "reason": null,
+            "state": "stated",
+            "unit": "count",
+            "value": 10
+          },
+          "rest_seconds": {
+            "reason": "schema_optional",
+            "state": "not_stated_ok",
+            "unit": "second",
+            "value": null
+          },
+          "sets": {
+            "reason": null,
+            "state": "stated",
+            "unit": "count",
+            "value": 2
+          }
+        },
+        "media": {
+          "accepted_without_video": false,
+          "candidate_url": null,
+          "delivery_reason": null,
+          "label": "available",
+          "quarantine_reason": null,
+          "state": "bound",
+          "status": "doctor_url_confirmed_awaiting_approval"
+        },
+        "path": "phases.0.exercises.0",
+        "registry_id": null
+      },
+      {
+        "dose": {
+          "days_per_week": {
+            "reason": null,
+            "state": "stated",
+            "unit": "days_per_week",
+            "value": 3
+          },
+          "duration_minutes": {
+            "reason": "repetition_based",
+            "state": "not_applicable",
+            "unit": "minute",
+            "value": null
+          },
+          "hold_seconds": {
+            "reason": "repetition_based",
+            "state": "not_applicable",
+            "unit": "second",
+            "value": null
+          },
+          "intensity": {
+            "reason": "schema_optional",
+            "state": "not_stated_ok",
+            "unit": "text",
+            "value": null
+          },
+          "progression": {
+            "reason": "schema_optional",
+            "state": "not_stated_ok",
+            "unit": "text",
+            "value": null
+          },
+          "regression": {
+            "reason": "schema_optional",
+            "state": "not_stated_ok",
+            "unit": "text",
+            "value": null
+          },
+          "reps": {
+            "reason": null,
+            "state": "stated",
+            "unit": "count",
+            "value": 10
+          },
+          "rest_seconds": {
+            "reason": "schema_optional",
+            "state": "not_stated_ok",
+            "unit": "second",
+            "value": null
+          },
+          "sets": {
+            "reason": null,
+            "state": "stated",
+            "unit": "count",
+            "value": 2
+          }
+        },
+        "media": {
+          "accepted_without_video": false,
+          "candidate_url": "https://media.invalid/b.mp4",
+          "delivery_reason": null,
+          "label": "awaiting_confirmation",
+          "quarantine_reason": null,
+          "state": "awaiting_confirmation",
+          "status": "doctor_url_previewable"
+        },
+        "path": "phases.0.exercises.1",
+        "registry_id": "REG_B"
+      },
+      {
+        "dose": {
+          "days_per_week": {
+            "reason": null,
+            "state": "stated",
+            "unit": "days_per_week",
+            "value": 3
+          },
+          "duration_minutes": {
+            "reason": "repetition_based",
+            "state": "not_applicable",
+            "unit": "minute",
+            "value": null
+          },
+          "hold_seconds": {
+            "reason": "repetition_based",
+            "state": "not_applicable",
+            "unit": "second",
+            "value": null
+          },
+          "intensity": {
+            "reason": "schema_optional",
+            "state": "not_stated_ok",
+            "unit": "text",
+            "value": null
+          },
+          "progression": {
+            "reason": "schema_optional",
+            "state": "not_stated_ok",
+            "unit": "text",
+            "value": null
+          },
+          "regression": {
+            "reason": "schema_optional",
+            "state": "not_stated_ok",
+            "unit": "text",
+            "value": null
+          },
+          "reps": {
+            "reason": null,
+            "state": "stated",
+            "unit": "count",
+            "value": 10
+          },
+          "rest_seconds": {
+            "reason": "schema_optional",
+            "state": "not_stated_ok",
+            "unit": "second",
+            "value": null
+          },
+          "sets": {
+            "reason": null,
+            "state": "stated",
+            "unit": "count",
+            "value": 2
+          }
+        },
+        "media": {
+          "accepted_without_video": false,
+          "candidate_url": null,
+          "delivery_reason": null,
+          "label": "unavailable",
+          "quarantine_reason": null,
+          "state": "unavailable",
+          "status": "none"
+        },
+        "path": "phases.0.exercises.2",
+        "registry_id": "REG_C"
+      },
+      {
+        "dose": {
+          "days_per_week": {
+            "reason": null,
+            "state": "stated",
+            "unit": "days_per_week",
+            "value": 3
+          },
+          "duration_minutes": {
+            "reason": "repetition_based",
+            "state": "not_applicable",
+            "unit": "minute",
+            "value": null
+          },
+          "hold_seconds": {
+            "reason": "repetition_based",
+            "state": "not_applicable",
+            "unit": "second",
+            "value": null
+          },
+          "intensity": {
+            "reason": "schema_optional",
+            "state": "not_stated_ok",
+            "unit": "text",
+            "value": null
+          },
+          "progression": {
+            "reason": "schema_optional",
+            "state": "not_stated_ok",
+            "unit": "text",
+            "value": null
+          },
+          "regression": {
+            "reason": "schema_optional",
+            "state": "not_stated_ok",
+            "unit": "text",
+            "value": null
+          },
+          "reps": {
+            "reason": null,
+            "state": "stated",
+            "unit": "count",
+            "value": 10
+          },
+          "rest_seconds": {
+            "reason": "schema_optional",
+            "state": "not_stated_ok",
+            "unit": "second",
+            "value": null
+          },
+          "sets": {
+            "reason": null,
+            "state": "stated",
+            "unit": "count",
+            "value": 2
+          }
+        },
+        "media": {
+          "accepted_without_video": false,
+          "candidate_url": null,
+          "delivery_reason": null,
+          "label": "not_required",
+          "quarantine_reason": null,
+          "state": "not_required",
+          "status": "not_required"
+        },
+        "path": "phases.0.exercises.3",
+        "registry_id": "REG_D"
+      },
+      {
+        "dose": {
+          "days_per_week": {
+            "reason": null,
+            "state": "stated",
+            "unit": "days_per_week",
+            "value": 3
+          },
+          "duration_minutes": {
+            "reason": "repetition_based",
+            "state": "not_applicable",
+            "unit": "minute",
+            "value": null
+          },
+          "hold_seconds": {
+            "reason": "repetition_based",
+            "state": "not_applicable",
+            "unit": "second",
+            "value": null
+          },
+          "intensity": {
+            "reason": "schema_optional",
+            "state": "not_stated_ok",
+            "unit": "text",
+            "value": null
+          },
+          "progression": {
+            "reason": "schema_optional",
+            "state": "not_stated_ok",
+            "unit": "text",
+            "value": null
+          },
+          "regression": {
+            "reason": "schema_optional",
+            "state": "not_stated_ok",
+            "unit": "text",
+            "value": null
+          },
+          "reps": {
+            "reason": null,
+            "state": "stated",
+            "unit": "count",
+            "value": 10
+          },
+          "rest_seconds": {
+            "reason": "schema_optional",
+            "state": "not_stated_ok",
+            "unit": "second",
+            "value": null
+          },
+          "sets": {
+            "reason": null,
+            "state": "stated",
+            "unit": "count",
+            "value": 2
+          }
+        },
+        "media": {
+          "accepted_without_video": false,
+          "candidate_url": null,
+          "delivery_reason": "NATIVE_MEDIA_STORAGE_UNAVAILABLE",
+          "label": "unavailable",
+          "quarantine_reason": null,
+          "state": "unavailable",
+          "status": "none"
+        },
+        "path": "phases.0.exercises.4",
+        "registry_id": "REG_E"
+      },
+      {
+        "dose": {
+          "days_per_week": {
+            "reason": null,
+            "state": "stated",
+            "unit": "days_per_week",
+            "value": 3
+          },
+          "duration_minutes": {
+            "reason": "repetition_based",
+            "state": "not_applicable",
+            "unit": "minute",
+            "value": null
+          },
+          "hold_seconds": {
+            "reason": "repetition_based",
+            "state": "not_applicable",
+            "unit": "second",
+            "value": null
+          },
+          "intensity": {
+            "reason": "schema_optional",
+            "state": "not_stated_ok",
+            "unit": "text",
+            "value": null
+          },
+          "progression": {
+            "reason": "schema_optional",
+            "state": "not_stated_ok",
+            "unit": "text",
+            "value": null
+          },
+          "regression": {
+            "reason": "schema_optional",
+            "state": "not_stated_ok",
+            "unit": "text",
+            "value": null
+          },
+          "reps": {
+            "reason": null,
+            "state": "stated",
+            "unit": "count",
+            "value": 10
+          },
+          "rest_seconds": {
+            "reason": "schema_optional",
+            "state": "not_stated_ok",
+            "unit": "second",
+            "value": null
+          },
+          "sets": {
+            "reason": null,
+            "state": "stated",
+            "unit": "count",
+            "value": 2
+          }
+        },
+        "media": {
+          "accepted_without_video": false,
+          "candidate_url": "/api/plans/jobs/job-f/media/asset-f/content",
+          "delivery_reason": null,
+          "label": "available",
+          "quarantine_reason": null,
+          "state": "bound",
+          "status": "library_bound"
+        },
+        "path": "phases.0.exercises.5",
+        "registry_id": "REG_F"
+      }
+    ],
+    "notes": [],
+    "plan_fields": [
+      {
+        "path": "plan_metadata.start_date",
+        "state": "stated",
+        "unit": "iso_date"
+      },
+      {
+        "path": "plan_metadata.post_discharge_cap_weeks",
+        "state": "stated",
+        "unit": "week"
+      },
+      {
+        "path": "plan_metadata.reward_day",
+        "state": "not_applicable",
+        "unit": "weekday"
+      }
+    ],
+    "readiness": {
+      "approvable": false,
+      "blockers": [
+        {
+          "details": {
+            "finding_ids": [
+              "f-decide-1"
+            ]
+          },
+          "reason": "FINDING_DISPOSITION_MISSING",
+          "resolution": "approval_request"
+        }
+      ],
+      "ready_for_decision": true,
+      "revision": 0
+    },
+    "revision": 0
+  },
+  "self_check": {
+    "consistent": true,
+    "contract_version": "job-self-check/2",
+    "violations": []
+  },
+  "self_report": null,
+  "server_time": "2026-10-06T00:00:00+00:00",
+  "stage_timeline": [],
+  "stage_usage": null,
+  "started_at": null,
+  "status": "succeeded",
+  "timing": {
+    "admitted_at": "2026-10-06T00:00:00+00:00",
+    "clock_origin": "durable_server_admission",
+    "contract_version": "generation-timing/1.0.0",
+    "current_attempt_elapsed_seconds": 139.0,
+    "current_attempt_run_seconds": 139.0,
+    "current_attempt_started_at": "2026-10-06T00:00:00+00:00",
+    "end_to_end_seconds": 140.0,
+    "episode_elapsed_seconds": 140.0,
+    "episode_first_dispatch_at": "2026-10-06T00:00:00+00:00",
+    "episode_queue_seconds": 1.0,
+    "episode_run_seconds": 139.0,
+    "episode_slo_exceeded": false,
+    "episode_started_at": "2026-10-06T00:00:00+00:00",
+    "episode_wait_seconds": 0.0,
+    "first_dispatch_at": "2026-10-06T00:00:00+00:00",
+    "four_language_completion_seconds": null,
+    "four_language_slo_met": null,
+    "generation_seconds": 139.0,
+    "intervals_known": true,
+    "machine_generation_complete": null,
+    "objective_met": null,
+    "observed_at": "2026-10-06T00:00:00+00:00",
+    "outcome": null,
+    "queue_seconds": 1.0,
+    "run_seconds": 139.0,
+    "slo_exceeded": false,
+    "slo_objective_seconds": 240.0,
+    "timing_issues": [],
+    "wait_seconds": 0.0
+  },
+  "unknown_usage_calls": null,
+  "verdict": "proceed",
+  "wait": null,
+  "watchdog": null,
+  "worker_id": null
+}

@@ -1,0 +1,81 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.class
+*.so
+*.egg-info/
+.hypothesis/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# --- Virtual environments ---
+venv/
+.venv/
+env/
+
+# --- Environment / secrets ---
+.env
+.env.local
+.env.*.local
+
+# --- IDE / editor ---
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# --- AI assistants (local config) ---
+.claude/
+.codex/
+.junie/
+.cursor/
+CLAUDE.local.md
+
+# --- OS ---
+.DS_Store
+Thumbs.db
+
+# --- Backups ---
+*.bak
+*.bak_*
+
+# --- Databases (local/test artifacts) ---
+*.db
+*.sqlite
+*.sqlite3
+
+# --- Logs ---
+*.log
+logs/
+
+# --- Runtime / artifacts ---
+tmp/
+tmp-zip/
+test_setup_e2e.db
+test_myrehab.db
+*.rdb
+**/.graphifyignore
+
+# --- PHI / patient data (must never commit) ---
+app/uploads/
+app/static/uploads/
+phi_dumps/
+temps/
+myrehab-front/
+
+# Node tooling for operational SQL (scripts/) — never commit installed packages.
+node_modules/
+
+# pytest scratch output written inside the test container
+.suite.txt
+.suite-tz.txt
+
+# Firebase / FCM service-account keys — never commit
+firebase/
+*firebase-adminsdk*.json
+
+# ops/three_call run artefacts (job payloads); archived under C:/UzCureForensic, never committed
+runs/
+.playwright*

@@ -1,0 +1,34 @@
+meta {
+  name: Revoke every active session except the current one
+  type: http
+  seq: 19
+}
+
+post {
+  url: {{baseUrl}}/api/auth/sessions/revoke-others
+  body: none
+  auth: inherit
+}
+
+docs {
+  # Revoke every active session except the current one
+
+  `POST /api/auth/sessions/revoke-others`
+
+  Bulk revokes every active session belonging to the caller except the one minted by the access token used on this request. Useful for 'Sign out everywhere' UX after suspicious activity.
+
+  | | |
+  |---|---|
+  | App | `shared` |
+  | Role required | `authenticated` |
+  | Auth | Bearer `{{accessToken}}` - whichever role signed in last |
+  | Route group | `shared_auth` |
+  | Rollout | `shadow` - reviewed and mounted; the client may build against it. |
+
+  **Retry (server_idempotent).** Repeating the call produces the same end state, so a retry is safe -- but it is a WRITE, so retry with backoff, not in a tight loop.
+
+  ## Responses
+  - `200` Successful Response
+  - `422` Validation Error
+
+}

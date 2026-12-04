@@ -1,0 +1,42 @@
+meta {
+  name: Get Unread Count
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/api/messages/my/unread-count
+  body: none
+  auth: bearer
+}
+
+params:query {
+  ~doctor_id: 1
+}
+
+auth:bearer {
+  token: {{patientAccessToken}}
+}
+
+docs {
+  # Get Unread Count
+
+  `GET /api/messages/my/unread-count`
+
+  Get unread message count.
+
+  | | |
+  |---|---|
+  | App | `patient` |
+  | Role required | `patient` |
+  | Auth | Bearer `{{patientAccessToken}}` |
+  | Route group | `patient_read` |
+  | Rollout | `shadow` - reviewed and mounted; the client may build against it. |
+
+  **Retry (safe_client_retry).** Safe to retry on timeout or 5xx with exponential backoff. Nothing changes server-side.
+
+  ## Responses
+  - `200` Successful Response
+  - `422` Validation Error
+
+}

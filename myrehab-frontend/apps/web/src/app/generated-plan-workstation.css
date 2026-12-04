@@ -1,0 +1,212 @@
+/* Generated-plan workstation. Scoped to the current renderer; existing tokens
+   keep clinical status colours and theme contrast consistent across the app. */
+[data-plan-workstation] { gap: 16px; }
+[data-plan-workstation] [data-plan-identity] { padding-block: 14px 4px; }
+[data-plan-workstation] [data-plan-main] { gap: 14px; padding-block: 14px 20px; }
+[data-plan-workstation] [data-plan-strip] { background: color-mix(in oklab, var(--color-primary) 5%, var(--color-surface-1)); }
+[data-plan-workstation] [data-plan-tools] { margin-left: auto; }
+/* The document has one scroll owner (.rehab-workflow). These owners change
+   composition rather than clipping text or shrinking translated typography. */
+[data-plan-workstation] .plan-identity-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 8px 16px; }
+[data-plan-workstation] .plan-identity-grid > p { align-content: start; }
+[data-plan-workstation] .plan-identity-grid [data-plan-tools] { flex-wrap: nowrap; }
+[data-plan-workstation] .plan-document-group { display: grid; min-width: 0; gap: 18px; }
+[data-plan-workstation] .plan-document-group:empty { display: none; }
+[data-plan-workstation] [data-plan-main] { gap: 20px; }
+[data-plan-workstation] [data-plan-section] { border-bottom: 1px solid var(--color-line); padding-bottom: 16px; }
+[data-plan-workstation] [data-section-body] { gap: 12px; padding-top: 0; }
+[data-plan-workstation] .plan-section-nav { display: flex; flex-wrap: wrap; position: sticky; top: 0; z-index: var(--uz-z-sticky-content); gap: 2px 4px; padding: 6px 16px; border-block: 1px solid var(--color-line); background: var(--color-surface-1); }
+[data-plan-workstation] .plan-section-nav a { display: inline-flex; align-items: center; min-height: 36px; padding: 5px 10px; color: var(--color-foreground); font-size: 14px; font-weight: 500; border-radius: 6px; text-decoration: none; }
+[data-plan-workstation] .plan-section-nav a:hover { background: var(--color-weak); color: var(--color-primary); }
+[data-plan-workstation] .plan-section-nav a:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+[data-plan-workstation] .plan-safety-bar { margin: 0 24px; border: 1px solid var(--color-line); border-radius: 6px; background: color-mix(in oklab, var(--color-primary) 4%, var(--color-surface-1)); }
+[data-plan-workstation] .plan-safety-bar > summary { display: grid; grid-template-columns: 20px auto minmax(0, 1fr) 20px; gap: 8px 12px; align-items: center; min-height: 46px; padding: 10px 14px; list-style: none; cursor: pointer; }
+[data-plan-workstation] .plan-safety-bar > summary::-webkit-details-marker { display: none; }
+[data-plan-workstation] .plan-safety-bar > summary:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+[data-plan-workstation] .plan-safety-bar-title { font-size: 15px; font-weight: 600; color: var(--color-foreground); }
+[data-plan-workstation] .plan-safety-bar-status { font-size: 14px; color: var(--color-muted-foreground); text-align: right; overflow-wrap: anywhere; }
+[data-plan-workstation] .plan-safety-bar[open] .plan-safety-bar-chevron { transform: rotate(180deg); }
+[data-plan-workstation] .plan-safety-bar-content { padding: 16px; border-top: 1px solid var(--color-line); background: var(--color-surface-1); }
+[data-plan-workstation] .plan-safety-bar[data-current-acute="true"] { border-color: var(--color-danger); }
+[data-plan-workstation] .plan-current-acute { grid-column: 1 / -1; display: grid; gap: 4px; font-size: 15px; line-height: 1.5; font-weight: 600; color: var(--color-danger); overflow-wrap: anywhere; }
+[data-plan-workstation] .plan-final-review { border-top: 1px solid var(--color-line); padding-block: 16px; }
+[data-plan-workstation] .plan-overview-facts { display: grid; grid-template-columns: minmax(0, 1fr) minmax(21rem, 1.4fr) minmax(0, 1.4fr) minmax(0, 1fr); gap: 12px 16px; margin: 0; }
+[data-plan-workstation] .plan-overview-facts > div { padding: 4px 0; }
+[data-plan-workstation] [data-section-empty] { min-height: 32px; padding: 4px 0; background: transparent; }
+[data-plan-workstation] [data-initial-edit-language] { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; padding: 8px 24px; }
+[data-plan-workstation] [data-initial-edit-language] > label { display: flex; align-items: center; gap: 12px; }
+[data-plan-workstation] [data-initial-edit-language] > p { margin: 0; font-size: 13px; }
+@container (max-width: 60rem) {
+  [data-plan-workstation] .plan-overview-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+[data-plan-workstation] [data-plan-decision-bar] { box-shadow: 0 -3px 12px color-mix(in oklab, var(--color-foreground) 5%, transparent); }
+[data-plan-workstation] .plan-prescription-pane { display: grid; min-width: 0; gap: 12px; }
+/* One modest size step for reading and actions; tighter structural gaps
+   recover space without reducing the controls' touch/keyboard targets. */
+@media (min-width: 768px) {
+  [data-plan-workstation] { gap: 10px; }
+  [data-plan-workstation] [data-plan-identity] { padding-block: 10px 2px; }
+  [data-plan-workstation] [data-plan-main] { gap: 10px; padding-block: 10px 16px; }
+  [data-plan-workstation] .plan-prescription-pane { gap: 8px; }
+  [data-plan-workstation] :is(.text-paragraph-xs, .text-label-xs) { font-size: 0.8125rem; line-height: 1.125rem; }
+  [data-plan-workstation] :is(.text-paragraph-sm, .text-label-sm) { font-size: 0.9375rem; line-height: 1.375rem; }
+  [data-plan-workstation] :is(.text-paragraph-md, .text-label-md) { font-size: 1.0625rem; line-height: 1.5rem; }
+  [data-plan-workstation] button:not([data-size="icon"]) { font-size: 0.9375rem; }
+}
+[data-plan-workstation] .plan-review-disclosure { border: 1px solid var(--color-line); border-radius: 10px; background: var(--color-surface-1); }
+[data-plan-workstation] .plan-review-summary { display: flex; min-height: 48px; align-items: center; flex-wrap: wrap; gap: 8px; padding: 10px 14px; cursor: pointer; font-weight: 600; list-style: none; }
+[data-plan-workstation] .plan-review-summary::-webkit-details-marker { display: none; }
+[data-plan-workstation] .plan-review-summary:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 3px; border-radius: 8px; }
+[data-plan-workstation] .plan-review-disclosure[open] > summary { border-bottom: 1px solid var(--color-line); }
+[data-plan-workstation] .plan-phase-navigation { margin: 0; display: grid; gap: 8px; }
+[data-plan-workstation] .plan-phase-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); list-style: none; gap: 8px; padding: 0; margin: 0; }
+[data-plan-workstation] .plan-phase-option { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 60px; height: 100%; padding: 10px 12px; border: 1px solid var(--color-line); border-radius: 8px; text-align: left; background: var(--color-surface-1); }
+[data-plan-workstation] .plan-phase-option[aria-current] { border-color: var(--color-primary); background: color-mix(in oklab, var(--color-primary) 6%, var(--color-surface-1)); }
+[data-plan-workstation] .plan-phase-option:hover { background: var(--color-weak); }
+[data-plan-workstation] .plan-phase-option:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+[data-plan-workstation] .plan-phase-number { display: grid; place-items: center; flex-shrink: 0; width: 26px; height: 26px; border-radius: 6px; background: var(--color-weak); font-size: 13px; font-variant-numeric: tabular-nums; }
+[data-plan-workstation] .plan-phase-option[aria-current] .plan-phase-number { color: var(--color-on-brand); background: var(--color-primary); }
+/* Exercise reading controls use one wrapping action line. The editor and
+   player keep their full layout; absent media does not reserve a player. */
+[data-plan-workstation] [data-exercise-media]:not([data-media-editing]) { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+[data-plan-workstation] [data-exercise-media]:not([data-media-editing]) > [data-media-state] { flex: 1 0 100%; }
+[data-plan-workstation] [data-exercise-media]:not([data-media-editing]) button:not(:where([data-media-viewer] *)) { min-height: 32px; height: auto; margin-left: 0; padding-block: 4px; }
+[data-plan-workstation] [data-exercise-row] [data-guide-toggle] { min-height: 32px; padding-block: 4px; }
+@container (max-width: 47.999rem) {
+  [data-plan-workstation] [data-exercise-video] { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+  [data-plan-workstation] [data-exercise-video] > span:first-child { margin-bottom: 0; }
+  [data-plan-workstation] [data-exercise-media]:not([data-media-editing]) { flex: 1 1 auto; }
+  [data-plan-workstation] [data-exercise-media]:not([data-media-editing]) > [data-media-state] { flex: 0 1 auto; }
+}
+/* Stacked cells share one inter-row gap. Per-cell vertical padding would add
+   two more gaps between every pair of rows, crowding out the larger text. */
+@media (min-width: 768px) {
+  @container (max-width: 47.999rem) {
+    [data-plan-workstation] [data-exercise-row] { row-gap: 8px; }
+    [data-plan-workstation] [data-exercise-row] > td { padding-block: 0; }
+  }
+}
+/* At portrait-tablet height the app shell scrolls with the document, so an
+   unbounded overflow:auto workflow is not a real scroller. It otherwise
+   captures sticky positioning and leaves the decision bar below the fold.
+   Keep the bounded workflow scroller for desktop and short-height tablets. */
+@media (min-width: 768px) and (max-width: 1023px) and (min-height: 641px) {
+  .uz-app .rehab-workflow:has([data-plan-workstation]) { overflow: visible; scrollbar-gutter: auto; }
+  [data-plan-workstation] [data-plan-strip] { top: var(--uz-topbar-h, 4rem); }
+  [data-plan-workstation] [data-exercise-col] { top: calc(var(--uz-topbar-h, 4rem) + var(--plan-strip-h, 3.5rem)); }
+  /* The root already supplies topbar + 12px scroll-padding (globals.css).
+     Anchors add the measured plan strip once, without doubling the app bar. */
+  [data-plan-workstation] [data-plan-item-path] { scroll-margin-top: calc(var(--plan-strip-h, 3.5rem) + 0.75rem); }
+}
+@media (min-width: 768px) {
+  [data-plan-workstation].plan-composer-frame { grid-template-columns: minmax(0, 1fr); }
+  [data-plan-workstation] .plan-composer-outline { order: 0; position: static; flex-direction: row; align-items: center; flex-wrap: wrap; gap: 8px 12px; max-height: none; overflow: visible; padding: 8px 12px; }
+  [data-plan-workstation] [data-plan-review-rail] { flex: 1 1 32rem; min-width: 0; }
+  [data-plan-workstation] [data-plan-review-rail] nav > div:first-child { display: none; }
+  [data-plan-workstation] [data-plan-review-rail] nav > div:last-child { display: flex; flex-wrap: wrap; gap: 4px; background: transparent; }
+  [data-plan-workstation] [data-plan-nav] { width: auto; min-height: 36px; gap: 6px; padding: 7px 10px; }
+  [data-plan-workstation] [data-plan-nav][aria-current] { background: color-mix(in oklab, var(--color-primary) 7%, var(--color-surface-1)); color: var(--color-primary); }
+}
+@media print {
+  [data-plan-workstation] .plan-phase-navigation { display: none; }
+  /* These panels contain supplied clinical statements, not only controls. */
+  [data-plan-workstation] .plan-review-disclosure { display: block; }
+  /* Native closed details hide their content slot independently of a child's
+     display value. Open the print presentation without changing screen state. */
+  [data-plan-workstation] details::details-content { display: block; content-visibility: visible; }
+  [data-plan-workstation] details > :not(summary) { display: block !important; }
+  [data-plan-workstation] [data-plan-decision-bar] { box-shadow: none; }
+}
+@layer base {
+  @media print {
+    /* The reset's hidden rule is important in base. Override in that same
+       layer: a screen attention filter must never truncate the prescription. */
+    [data-plan-workstation] [data-exercise-row][hidden] { display: grid !important; }
+  }
+}
+
+/* ===== THE DOCTOR WORKSTATION (owner directive 2026-10-17) =================
+   At 90rem (1440 px) and wider: the plan and a sticky review panel side by
+   side, about 70/30. Below: the panel is a drawer opened from the section
+   strip; the plan keeps its full width rather than being crushed. One scroll
+   owner (.rehab-workflow), so the panel sticks under the strip. */
+[data-plan-workstation] .plan-glance-box { container-type: inline-size; margin: 0 24px; min-width: 0; }
+/* THE LINE'S COLUMNS ARE THE RECORD'S CELLS (Astra F8, 2026-10-17): a track per
+   cell the record yields, each at least 12rem, wrapping when the box is
+   narrower; a record with one cell gives it the whole line (five fixed tracks
+   put "Key safety concern" in 157-185 px of a 1010-1122 px card). The 1 px gap
+   over the line colour draws the separators on every wrap. */
+[data-plan-workstation] .plan-glance { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: 1px; margin: 0; overflow: hidden; border: 1px solid var(--color-line); border-radius: 6px; background: var(--color-line); }
+[data-plan-workstation] .plan-glance-cell { display: grid; align-content: start; gap: 2px; min-width: 0; padding: 8px 12px; background: var(--color-surface-1); }
+[data-plan-workstation] .plan-glance-label { font-size: 12px; font-weight: 500; line-height: 16px; color: var(--color-muted-foreground); }
+[data-plan-workstation] .plan-glance-value { display: grid; gap: 2px; margin: 0; font-size: 14px; line-height: 20px; font-weight: 500; color: var(--color-foreground); }
+[data-plan-workstation] .plan-glance-text { min-width: 0; overflow-wrap: break-word; hyphens: auto; }
+[data-plan-workstation] .plan-rail-blocker { display: grid; gap: 2px; }
+[data-plan-workstation] .plan-rail-link-more { padding-left: 14px; }
+[data-plan-workstation] [data-plan-jump-target] { outline: 2px solid var(--color-primary); outline-offset: 4px; border-radius: 4px; }
+[data-plan-workstation] .plan-glance-value-clamped { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
+[data-plan-workstation] .plan-glance-more { align-self: start; margin: 2px 0 0 -4px; padding: 2px 4px; border: 0; border-radius: 4px; background: transparent; color: var(--color-primary); font: inherit; font-size: 12px; font-weight: 500; cursor: pointer; }
+[data-plan-workstation] .plan-glance-more:hover { background: var(--color-weak); }
+[data-plan-workstation] .plan-glance-more:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+/* Print shows every value in full: the clamp is a screen affordance (Astra PR-1). */
+@media print { [data-plan-workstation] .plan-glance-value-clamped { display: block; -webkit-line-clamp: unset; overflow: visible; } [data-plan-workstation] .plan-glance-more { display: none; } }
+[data-plan-workstation] .plan-glance-cell[data-plan-glance-tone="danger"] .plan-glance-value { color: var(--color-danger); }
+[data-plan-workstation] .plan-glance-cell[data-plan-glance-tone="warning"] .plan-glance-value { color: var(--color-warning-soft-foreground); }
+[data-plan-workstation] [data-plan-main] { position: relative; }
+[data-plan-workstation] [data-plan-column] > .plan-glance, [data-plan-workstation] [data-plan-column] > .plan-safety-bar { margin-inline: 0; }
+[data-plan-workstation] .plan-review-rail { display: grid; align-content: start; gap: 12px; min-width: 0; padding: 12px 14px; border: 1px solid var(--color-line); border-radius: 8px; background: var(--color-surface-1); font-size: 14px; line-height: 20px; }
+[data-plan-workstation] .plan-rail-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+[data-plan-workstation] .plan-rail-title { margin: 0; font-size: 15px; font-weight: 600; color: var(--color-foreground); }
+[data-plan-workstation] .plan-rail-subtitle { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 14px; font-weight: 600; color: var(--color-foreground); }
+[data-plan-workstation] .plan-rail-count { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 11px; background: var(--color-weak); font-size: 12px; font-weight: 600; color: var(--color-primary); }
+[data-plan-workstation] .plan-rail-close { display: none; align-items: center; justify-content: center; width: 32px; height: 32px; border: 0; border-radius: 6px; background: transparent; color: var(--color-muted-foreground); cursor: pointer; }
+[data-plan-workstation] .plan-rail-close:hover { background: var(--color-weak); color: var(--color-foreground); }
+[data-plan-workstation] .plan-rail-facts { display: grid; gap: 0; margin: 0; }
+[data-plan-workstation] .plan-rail-facts > div { display: grid; grid-template-columns: minmax(7.5rem, 2fr) minmax(0, 3fr); gap: 8px; padding: 6px 0; border-top: 1px solid var(--color-line); }
+[data-plan-workstation] .plan-rail-facts > div:first-child { border-top: 0; }
+[data-plan-workstation] .plan-rail-facts dt { font-size: 13px; color: var(--color-muted-foreground); }
+[data-plan-workstation] .plan-rail-facts dd { margin: 0; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; color: var(--color-foreground); overflow-wrap: anywhere; }
+[data-plan-workstation] .plan-rail-status { font-size: 13px; }
+[data-plan-workstation] .plan-rail-languages { display: flex; flex-wrap: wrap; gap: 4px 10px; }
+[data-plan-workstation] .plan-rail-language { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; }
+[data-plan-workstation] .plan-rail-blockers { display: grid; gap: 4px; }
+[data-plan-workstation] .plan-rail-link { display: inline-flex; align-items: center; gap: 4px; min-height: 28px; padding: 2px 6px; margin-left: -6px; border: 0; border-radius: 6px; background: transparent; color: var(--color-primary); font: inherit; font-size: 13px; font-weight: 500; text-align: left; cursor: pointer; overflow-wrap: anywhere; }
+[data-plan-workstation] .plan-rail-link:hover { background: var(--color-weak); }
+[data-plan-workstation] .plan-rail-link:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+[data-plan-workstation] .plan-rail-attention { display: grid; gap: 8px; padding-top: 10px; border-top: 1px solid var(--color-line); }
+[data-plan-workstation] .plan-rail-items { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+[data-plan-workstation] .plan-rail-item { display: grid; gap: 2px; padding: 8px 0; border-top: 1px solid var(--color-line); }
+[data-plan-workstation] .plan-rail-item:first-child { border-top: 0; padding-top: 0; }
+[data-plan-workstation] .plan-rail-item-head { display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; align-items: start; gap: 6px; }
+[data-plan-workstation] .plan-rail-item-title { font-weight: 600; color: var(--color-foreground); overflow-wrap: anywhere; }
+[data-plan-workstation] .plan-rail-item-severity { font-size: 12px; color: var(--color-muted-foreground); white-space: nowrap; }
+[data-plan-workstation] .plan-rail-item-why { padding-left: 24px; font-size: 13px; color: var(--color-muted-foreground); overflow-wrap: anywhere; }
+[data-plan-workstation] .plan-rail-item-actions { display: flex; flex-wrap: wrap; gap: 2px 10px; padding-left: 24px; }
+[data-plan-workstation] .plan-rail-empty { margin: 0; font-size: 13px; color: var(--color-muted-foreground); }
+[data-plan-workstation] .plan-rail-toggle { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; margin-left: auto; padding: 5px 10px; border: 1px solid var(--color-line); border-radius: 6px; background: var(--color-surface-1); color: var(--color-foreground); font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; }
+[data-plan-workstation] .plan-rail-toggle:hover { background: var(--color-weak); color: var(--color-primary); }
+[data-plan-workstation] .plan-rail-toggle:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+@media (min-width: 90rem) {
+  /* The foot's sticky decision bar overlays the last 3.5rem of a short page: the main keeps that much clear under the panel. */
+  [data-plan-workstation] [data-plan-main] { display: grid; grid-template-columns: minmax(0, 7fr) minmax(19rem, 3fr); align-items: start; column-gap: 20px; padding-bottom: 4.5rem; }
+  [data-plan-workstation] [data-plan-column] { display: grid; min-width: 0; gap: 10px; grid-column: 1; }
+  /* A language that is not ready has no rail: its alert, safety bar and decision panel stay one column, never the rail's 3fr (2026-10-29: the bar's summary broke letter by letter there). */
+  [data-plan-presentation-state="not-ready"] [data-plan-main] { grid-template-columns: minmax(0, 1fr); }
+  /* Bounded for the UNSTUCK position (scroll 0: the panel starts under the head), so it never runs under the foot bar; once stuck it scrolls inside itself. */
+  [data-plan-workstation] .plan-review-rail { grid-column: 2; grid-row: 1 / span 99; position: sticky; top: calc(var(--plan-strip-h, 3.5rem) + 10px); max-height: calc(100dvh - var(--plan-rail-doc-top, 22rem) - var(--plan-bar-h, 3.75rem) - var(--plan-bar-inset, 0px) - 0.75rem); overflow-y: auto; }
+  [data-plan-workstation] .plan-rail-toggle { display: none; }
+}
+@media (max-width: 89.999rem) {
+  /* Closed: not drawn at all (an off-screen translated panel still counts as
+     horizontal overflow); open: a fixed drawer over the plan's right edge. */
+  [data-plan-workstation] .plan-review-rail[data-plan-rail-open="false"] { display: none; }
+  [data-plan-workstation] .plan-review-rail[data-plan-rail-open="true"] { position: fixed; top: var(--uz-topbar-h, 4rem); right: 0; bottom: calc(var(--plan-bar-h, 3.75rem) + var(--plan-bar-inset, 0px) + 8px); z-index: var(--uz-z-overlay, 60); width: min(26rem, 100vw); max-height: none; overflow-y: auto; border-radius: 0; border-right: 0; box-shadow: -8px 0 24px color-mix(in oklab, var(--color-foreground) 12%, transparent); }
+  [data-plan-workstation] .plan-rail-close { display: inline-flex; }
+  [data-plan-workstation] [data-plan-column] { display: grid; min-width: 0; gap: 10px; }
+}
+@media print { [data-plan-workstation] .plan-review-rail, [data-plan-workstation] .plan-rail-toggle { display: none; } [data-plan-workstation] [data-plan-main] { display: block; } }
+
+/* FOCUS IS NEVER OBSCURED (WCAG 2.4.11): the foot's sticky decision bar overlays the
+   pane's last 3.75rem, so a control scrolled into view by focus or an anchor lands
+   above it, never under it. */
+.uz-app .rehab-workflow:has([data-plan-workstation]) { scroll-padding-bottom: 5rem; }

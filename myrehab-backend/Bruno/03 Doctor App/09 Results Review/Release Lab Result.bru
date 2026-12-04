@@ -1,0 +1,57 @@
+meta {
+  name: Release Lab Result
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/api/patient-labs/results/{result_id}/release
+  body: json
+  auth: bearer
+}
+
+params:path {
+  result_id: {{result_id}}
+}
+
+auth:bearer {
+  token: {{doctorAccessToken}}
+}
+
+body:json {
+  {
+    "release_note": "<string>"
+  }
+}
+
+docs {
+  # Release Lab Result
+
+  `POST /api/patient-labs/results/{result_id}/release`
+
+  Review a held result and release it to the patient.
+
+  Review and release are stamped together because this endpoint IS the
+  review: there is no state in which a clinician has looked at a result and
+  decided not to release it — that decision is "not yet", which is the row
+  staying in `pending-review`.
+
+  Idempotent: releasing an already-released result returns it unchanged
+  rather than re-stamping, so a double tap cannot rewrite the moment a
+  patient became able to see their own result.
+
+  | | |
+  |---|---|
+  | App | `doctor` |
+  | Role required | `doctor` |
+  | Auth | Bearer `{{doctorAccessToken}}` |
+  | Route group | `doctor_write` |
+  | Rollout | `disabled` - reviewed and mounted, but NOT cleared for client rollout. It answers if you call it -- confirm with the backend team before shipping a screen on it. |
+
+  **Retry (server_idempotent).** Repeating the call produces the same end state, so a retry is safe -- but it is a WRITE, so retry with backoff, not in a tight loop.
+
+  ## Responses
+  - `200` Successful Response
+  - `422` Validation Error
+
+}

@@ -1,0 +1,61 @@
+meta {
+  name: Update Medication Schedule
+  type: http
+  seq: 20
+}
+
+patch {
+  url: {{baseUrl}}/api/patient-medications/{{patientId}}/{{medId}}/schedule
+  body: json
+  auth: bearer
+}
+
+params:path {
+  patient_id: {{patientId}}
+  med_id: {{medId}}
+}
+
+auth:bearer {
+  token: {{patientAccessToken}}
+}
+
+body:json {
+  {
+    "dose": "<string>",
+    "dose_times": [
+      "<string>"
+    ],
+    "notes": "<string>",
+    "frequency": "<string>",
+    "start_date": "2026-09-05T09:00:00Z",
+    "end_date": "2026-09-05T09:00:00Z",
+    "course_is_ongoing": false
+  }
+}
+
+docs {
+  # Update Medication Schedule
+
+  `PATCH /api/patient-medications/{patient_id}/{med_id}/schedule`
+
+  Doctor edits AI-suggested dose / times / notes for a single med.
+
+  | | |
+  |---|---|
+  | App | `patient` |
+  | Role required | `patient` |
+  | Auth | Bearer `{{patientAccessToken}}` |
+  | Route group | `patient_write` |
+  | Rollout | `disabled` - reviewed and mounted, but NOT cleared for client rollout. It answers if you call it -- confirm with the backend team before shipping a screen on it. |
+
+  **Retry (server_idempotent).** Repeating the call produces the same end state, so a retry is safe -- but it is a WRITE, so retry with backoff, not in a tight loop.
+
+  ## Responses
+  - `200` Successful Response
+  - `422` Validation Error
+
+  ## Variables
+  - `{{medId}}` - filled in by `GET /api/patient-medications/my`
+  - `{{patientId}}` - filled in by `GET /api/patient/home`
+
+}

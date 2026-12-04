@@ -1,0 +1,2109 @@
+{
+  "$defs": {
+    "CodesDetails": {
+      "additionalProperties": false,
+      "properties": {
+        "codes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Codes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "codes"
+      ],
+      "title": "CodesDetails",
+      "type": "object"
+    },
+    "CriticalAckRefusal": {
+      "additionalProperties": false,
+      "description": "The 409 body of CriticalAckRequired: the same envelope, its own outer code.",
+      "properties": {
+        "code": {
+          "const": "CRITICAL_ACK_REQUIRED",
+          "title": "Code",
+          "type": "string"
+        },
+        "details": {
+          "$ref": "#/$defs/NoDetails"
+        },
+        "message": {
+          "const": "CRITICAL_ACK_REQUIRED",
+          "title": "Message",
+          "type": "string"
+        },
+        "reason": {
+          "const": "CRITICAL_ACK_REQUIRED",
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "reason",
+        "message",
+        "details"
+      ],
+      "title": "CriticalAckRefusal",
+      "type": "object"
+    },
+    "EpisodeDetails": {
+      "additionalProperties": false,
+      "properties": {
+        "episode_status": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Episode Status"
+        }
+      },
+      "title": "EpisodeDetails",
+      "type": "object"
+    },
+    "FindingIdsDetails": {
+      "additionalProperties": false,
+      "properties": {
+        "finding_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Finding Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "finding_ids"
+      ],
+      "title": "FindingIdsDetails",
+      "type": "object"
+    },
+    "HeldSentencesDetails": {
+      "additionalProperties": false,
+      "description": "Decision 2 (2026-10-16): a delivered language holds sentences the verifier did not confirm.",
+      "properties": {
+        "language": {
+          "enum": [
+            "ru",
+            "uz",
+            "uz-cyrl"
+          ],
+          "title": "Language",
+          "type": "string"
+        },
+        "paths": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Paths",
+          "type": "array"
+        }
+      },
+      "required": [
+        "language",
+        "paths"
+      ],
+      "title": "HeldSentencesDetails",
+      "type": "object"
+    },
+    "NoDetails": {
+      "additionalProperties": false,
+      "properties": {},
+      "title": "NoDetails",
+      "type": "object"
+    },
+    "OpenDetails": {
+      "additionalProperties": true,
+      "description": "UNSPECIFIED: raised by code outside the catalogue; its details are not declared.",
+      "properties": {},
+      "title": "OpenDetails",
+      "type": "object"
+    },
+    "PathDetails": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "title": "Path",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "title": "PathDetails",
+      "type": "object"
+    },
+    "PathsDetails": {
+      "additionalProperties": false,
+      "properties": {
+        "paths": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Paths",
+          "type": "array"
+        }
+      },
+      "required": [
+        "paths"
+      ],
+      "title": "PathsDetails",
+      "type": "object"
+    },
+    "PresentationDetails": {
+      "additionalProperties": false,
+      "properties": {
+        "language": {
+          "enum": [
+            "en",
+            "ru",
+            "uz",
+            "uz-cyrl"
+          ],
+          "title": "Language",
+          "type": "string"
+        },
+        "scope": {
+          "anyOf": [
+            {
+              "const": "doctor_review",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Scope"
+        },
+        "state": {
+          "enum": [
+            "MISSING",
+            "UNVERIFIED",
+            "BUDGET_EXHAUSTED",
+            "STALE",
+            "INVALID"
+          ],
+          "title": "State",
+          "type": "string"
+        }
+      },
+      "required": [
+        "language",
+        "state"
+      ],
+      "title": "PresentationDetails",
+      "type": "object"
+    },
+    "Refusal_ACTIVATION_DECISION_CONFLICT": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "const": "JOB_NOT_APPROVABLE",
+          "title": "Code",
+          "type": "string"
+        },
+        "details": {
+          "$ref": "#/$defs/NoDetails"
+        },
+        "message": {
+          "const": "ACTIVATION_DECISION_CONFLICT",
+          "title": "Message",
+          "type": "string"
+        },
+        "reason": {
+          "const": "ACTIVATION_DECISION_CONFLICT",
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "reason",
+        "message",
+        "details"
+      ],
+      "title": "Refusal_ACTIVATION_DECISION_CONFLICT",
+      "type": "object"
+    },
+    "Refusal_ACTIVATION_INCOMPLETE": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "const": "JOB_NOT_APPROVABLE",
+          "title": "Code",
+          "type": "string"
+        },
+        "details": {
+          "$ref": "#/$defs/NoDetails"
+        },
+        "message": {
+          "const": "ACTIVATION_INCOMPLETE",
+          "title": "Message",
+          "type": "string"
+        },
+        "reason": {
+          "const": "ACTIVATION_INCOMPLETE",
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "reason",
+        "message",
+        "details"
+      ],
+      "title": "Refusal_ACTIVATION_INCOMPLETE",
+      "type": "object"
+    },
+    "Refusal_ACTIVATION_RECEIPT_MISMATCH": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "const": "JOB_NOT_APPROVABLE",
+          "title": "Code",
+          "type": "string"
+        },
+        "details": {
+          "$ref": "#/$defs/NoDetails"
+        },
+        "message": {
+          "const": "ACTIVATION_RECEIPT_MISMATCH",
+          "title": "Message",
+          "type": "string"
+        },
+        "reason": {
+          "const": "ACTIVATION_RECEIPT_MISMATCH",
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "reason",
+        "message",
+        "details"
+      ],
+      "title": "Refusal_ACTIVATION_RECEIPT_MISMATCH",
+      "type": "object"
+    },
+    "Refusal_ACUTE_DECISION_INVALID": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "const": "JOB_NOT_APPROVABLE",
+          "title": "Code",
+          "type": "string"
+        },
+        "details": {
+          "$ref": "#/$defs/NoDetails"
+        },
+        "message": {
+          "const": "ACUTE_DECISION_INVALID",
+          "title": "Message",
+          "type": "string"
+        },
+        "reason": {
+          "const": "ACUTE_DECISION_INVALID",
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "reason",
+        "message",
+        "details"
+      ],
+      "title": "Refusal_ACUTE_DECISION_INVALID",
+      "type": "object"
+    },
+    "Refusal_ACUTE_NOTE_REQUIRED": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "const": "JOB_NOT_APPROVABLE",
+          "title": "Code",
+          "type": "string"
+        },
+        "details": {
+          "$ref": "#/$defs/NoDetails"
+        },
+        "message": {
+          "const": "ACUTE_NOTE_REQUIRED",
+          "title": "Message",
+          "type": "string"
+        },
+        "reason": {
+          "const": "ACUTE_NOTE_REQUIRED",
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "reason",
+        "message",
+        "details"
+      ],
+      "title": "Refusal_ACUTE_NOTE_REQUIRED",
+      "type": "object"
+    },
+    "Refusal_ACUTE_REVIEW_NOT_REQUIRED": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "const": "JOB_NOT_APPROVABLE",
+          "title": "Code",
+          "type": "string"
+        },
+        "details": {
+          "$ref": "#/$defs/NoDetails"
+        },
+        "message": {
+          "const": "ACUTE_REVIEW_NOT_REQUIRED",
+          "title": "Message",
+          "type": "string"
+        },
+        "reason": {
+          "const": "ACUTE_REVIEW_NOT_REQUIRED",
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "reason",
+        "message",
+        "details"
+      ],
+      "title": "Refusal_ACUTE_REVIEW_NOT_REQUIRED",
+      "type": "object"
+    },
+    "Refusal_ACUTE_REVIEW_UNDECIDED": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "const": "JOB_NOT_APPROVABLE",
+          "title": "Code",
+          "type": "string"
+        },
+        "details": {
+          "$ref": "#/$defs/NoDetails"
+        },
+        "message": {
+          "const": "ACUTE_REVIEW_UNDECIDED",
+          "title": "Message",
+          "type": "string"
+        },
+        "reason": {
+          "const": "ACUTE_REVIEW_UNDECIDED",
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "reason",
+        "message",
+        "details"
+      ],
+      "title": "Refusal_ACUTE_REVIEW_UNDECIDED",
+      "type": "object"
+    },
+    "Refusal_ALREADY_APPROVED": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "const": "JOB_NOT_APPROVABLE",
+          "title": "Code",
+          "type": "string"
+        },
+        "details": {
+          "$ref": "#/$defs/StatusDetails"
+        },
+        "message": {
+          "const": "ALREADY_APPROVED",
+          "title": "Message",
+          "type": "string"
+        },
+        "reason": {
+          "const": "ALREADY_APPROVED",
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "reason",
+        "message",
+        "details"
+      ],
+      "title": "Refusal_ALREADY_APPROVED",
+      "type": "object"
+    },
+    "Refusal_APPROVAL_CLAIM_LOST": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "const": "JOB_NOT_APPROVABLE",
+          "title": "Code",
+          "type": "string"
+        },
+        "details": {
+          "$ref": "#/$defs/NoDetails"
+        },
+        "message": {
+          "const": "APPROVAL_CLAIM_LOST",
+          "title": "Message",
+          "type": "string"
+        },
+        "reason": {
+          "const": "APPROVAL_CLAIM_LOST",
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "reason",
+        "message",
+        "details"
+      ],
+      "title": "Refusal_APPROVAL_CLAIM_LOST",
+      "type": "object"
+    },
+    "Refusal_APPROVAL_CLAIM_REFUSED": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "const": "JOB_NOT_APPROVABLE",
+          "title": "Code",
+          "type": "string"
+        },
+        "details": {
+          "$ref": "#/$defs/NoDetails"
+        },
+        "message": {
+          "const": "APPROVAL_CLAIM_REFUSED",
+          "title": "Message",
+          "type": "string"
+        },
+        "reason": {
+          "const": "APPROVAL_CLAIM_REFUSED",
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "reason",
+        "message",
+        "details"
+      ],
+      "title": "Refusal_APPROVAL_CLAIM_REFUSED",
+      "type": "object"
+    },
+    "Refusal_DISCLOSURE_UNCONFIRMED": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "const": "JOB_NOT_APPROVABLE",
+          "title": "Code",
+          "type": "string"
+        },
+        "details": {
+          "$ref": "#/$defs/PathsDetails"
+        },
+        "message": {
+          "const": "DISCLOSURE_UNCONFIRMED",
+          "title": "Message",
+          "type": "string"
+        },
+        "reason": {
+          "const": "DISCLOSURE_UNCONFIRMED",
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "reason",
+        "message",
+        "details"
+      ],
+      "title": "Refusal_DISCLOSURE_UNCONFIRMED",
+      "type": "object"
+    },
+    "Refusal_DOCTOR_PLAN_INCOMPLETE": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "const": "JOB_NOT_APPROVABLE",
+          "title": "Code",
+          "type": "string"
+        },
+        "details": {
+          "$ref": "#/$defs/ValidationDetails"
+        },
+        "message": {
+          "const": "DOCTOR_PLAN_INCOMPLETE",
+          "title": "Message",
+          "type": "string"
+        },
+        "reason": {
+          "const": "DOCTOR_PLAN_INCOMPLETE",
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "reason",
+        "message",
+        "details"
+      ],
+      "title": "Refusal_DOCTOR_PLAN_INCOMPLETE",
+      "type": "object"
+    },
+    "Refusal_DOSE_TIME_INVALID": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "const": "JOB_NOT_APPROVABLE",
+          "title": "Code",
+          "type": "string"
+        },
+        "details": {
+          "$ref": "#/$defs/PathsDetails"
+        },
+        "message": {
+          "const": "DOSE_TIME_INVALID",
+          "title": "Message",
+          "type": "string"
+        },
+        "reason": {
+          "const": "DOSE_TIME_INVALID",
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "reason",
+        "message",
+        "details"
+      ],
+      "title": "Refusal_DOSE_TIME_INVALID",
+      "type": "object"
+    },
+    "Refusal_DRAFT_HAS_NO_PLAN": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "const": "JOB_NOT_APPROVABLE",
+          "title": "Code",
+          "type": "string"
+        },
+        "details": {
+          "$ref": "#/$defs/VerdictDetails"
+        },
+        "message": {
+          "const": "DRAFT_HAS_NO_PLAN",
+          "title": "Message",
+          "type": "string"
+        },
+        "reason": {
+          "const": "DRAFT_HAS_NO_PLAN",
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "reason",
+        "message",
+        "details"
+      ],
+      "title": "Refusal_DRAFT_HAS_NO_PLAN",
+      "type": "object"
+    },
+    "Refusal_EDIT_SCHEMA_INVALID": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "const": "JOB_NOT_APPROVABLE",
+          "title": "Code",
+          "type": "string"
+        },
+        "details": {
+          "$ref": "#/$defs/ValidationDetails"
+        },
+        "message": {
+          "const": "EDIT_SCHEMA_INVALID",
+          "title": "Message",
+          "type": "string"
+        },
+        "reason": {
+          "const": "EDIT_SCHEMA_INVALID",
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "reason",
+        "message",
+        "details"
+      ],
+      "title": "Refusal_EDIT_SCHEMA_INVALID",
+      "type": "object"
+    },
+    "Refusal_EPISODE_NOT_CURRENT": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "const": "JOB_NOT_APPROVABLE",
+          "title": "Code",
+          "type": "string"
+        },
+        "details": {
+          "$ref": "#/$defs/EpisodeDetails"
+        },
+        "message": {
+          "const": "EPISODE_NOT_CURRENT",
+          "title": "Message",
+          "type": "string"
+        },
+        "reason": {
+          "const": "EPISODE_NOT_CURRENT",
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "reason",
+        "message",
+        "details"
+      ],
+      "title": "Refusal_EPISODE_NOT_CURRENT",
+      "type": "object"
+    },
+    "Refusal_EXERCISE_DRAFT_UNCONFIRMED": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "const": "JOB_NOT_APPROVABLE",
+          "title": "Code",
+          "type": "string"
+        },
+        "details": {
+          "$ref": "#/$defs/PathsDetails"
+        },
+        "message": {
+          "const": "EXERCISE_DRAFT_UNCONFIRMED",
+          "title": "Message",
+          "type": "string"
+        },
+        "reason": {
+          "const": "EXERCISE_DRAFT_UNCONFIRMED",
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "reason",
+        "message",
+        "details"
+      ],
+      "title": "Refusal_EXERCISE_DRAFT_UNCONFIRMED",
+      "type": "object"
+    },
+    "Refusal_FINDING_DISPOSITION_DUPLICATE": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "const": "JOB_NOT_APPROVABLE",
+          "title": "Code",
+          "type": "string"
+        },
+        "details": {
+          "$ref": "#/$defs/FindingIdsDetails"
+        },
+        "message": {
+          "const": "FINDING_DISPOSITION_DUPLICATE",
+          "title": "Message",
+          "type": "string"
+        },
+        "reason": {
+          "const": "FINDING_DISPOSITION_DUPLICATE",
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "reason",
+        "message",
+        "details"
+      ],
+      "title": "Refusal_FINDING_DISPOSITION_DUPLICATE",
+      "type": "object"
+    },
+    "Refusal_FINDING_DISPOSITION_INVALID": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "const": "JOB_NOT_APPROVABLE",
+          "title": "Code",
+          "type": "string"
+        },
+        "details": {
+          "$ref": "#/$defs/FindingIdsDetails"
+        },
+        "message": {
+          "const": "FINDING_DISPOSITION_INVALID",
+          "title": "Message",
+          "type": "string"
+        },
+        "reason": {
+          "const": "FINDING_DISPOSITION_INVALID",
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "reason",
+        "message",
+        "details"
+      ],
+      "title": "Refusal_FINDING_DISPOSITION_INVALID",
+      "type": "object"
+    },
+    "Refusal_FINDING_DISPOSITION_INVALIDATED": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "const": "JOB_NOT_APPROVABLE",
+          "title": "Code",
+          "type": "string"
+        },
+        "details": {
+          "$ref": "#/$defs/FindingIdsDetails"
+        },
+        "message": {
+          "const": "FINDING_DISPOSITION_INVALIDATED",
+          "title": "Message",
+          "type": "string"
+        },
+        "reason": {
+          "const": "FINDING_DISPOSITION_INVALIDATED",
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "reason",
+        "message",
+        "details"
+      ],
+      "title": "Refusal_FINDING_DISPOSITION_INVALIDATED",
+      "type": "object"
+    },
+    "Refusal_FINDING_DISPOSITION_MISSING": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "const": "JOB_NOT_APPROVABLE",
+          "title": "Code",
+          "type": "string"
+        },
+        "details": {
+          "$ref": "#/$defs/FindingIdsDetails"
+        },
+        "message": {
+          "const": "FINDING_DISPOSITION_MISSING",
+          "title": "Message",
+          "type": "string"
+        },
+        "reason": {
+          "const": "FINDING_DISPOSITION_MISSING",
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "reason",
+        "message",
+        "details"
+      ],
+      "title": "Refusal_FINDING_DISPOSITION_MISSING",
+      "type": "object"
+    },
+    "Refusal_FINDING_DISPOSITION_UNKNOWN_FINDING": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "const": "JOB_NOT_APPROVABLE",
+          "title": "Code",
+          "type": "string"
+        },
+        "details": {
+          "$ref": "#/$defs/FindingIdsDetails"
+        },
+        "message": {
+          "const": "FINDING_DISPOSITION_UNKNOWN_FINDING",
+          "title": "Message",
+          "type": "string"
+        },
+        "reason": {
+          "const": "FINDING_DISPOSITION_UNKNOWN_FINDING",
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "reason",
+        "message",
+        "details"
+      ],
+      "title": "Refusal_FINDING_DISPOSITION_UNKNOWN_FINDING",
+      "type": "object"
+    },
+    "Refusal_FINDING_STOPPED": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "const": "JOB_NOT_APPROVABLE",
+          "title": "Code",
+          "type": "string"
+        },
+        "details": {
+          "$ref": "#/$defs/FindingIdsDetails"
+        },
+        "message": {
+          "const": "FINDING_STOPPED",
+          "title": "Message",
+          "type": "string"
+        },
+        "reason": {
+          "const": "FINDING_STOPPED",
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "reason",
+        "message",
+        "details"
+      ],
+      "title": "Refusal_FINDING_STOPPED",
+      "type": "object"
+    },
+    "Refusal_MASTER_EDIT_REQUIRED": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "const": "JOB_NOT_APPROVABLE",
+          "title": "Code",
+          "type": "string"
+        },
+        "details": {
+          "$ref": "#/$defs/NoDetails"
+        },
+        "message": {
+          "const": "MASTER_EDIT_REQUIRED",
+          "title": "Message",
+          "type": "string"
+        },
+        "reason": {
+          "const": "MASTER_EDIT_REQUIRED",
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "reason",
+        "message",
+        "details"
+      ],
+      "title": "Refusal_MASTER_EDIT_REQUIRED",
+      "type": "object"
+    },
+    "Refusal_MEDIA_REVIEW_CHANGED": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "const": "JOB_NOT_APPROVABLE",
+          "title": "Code",
+          "type": "string"
+        },
+        "details": {
+          "$ref": "#/$defs/NoDetails"
+        },
+        "message": {
+          "const": "MEDIA_REVIEW_CHANGED",
+          "title": "Message",
+          "type": "string"
+        },
+        "reason": {
+          "const": "MEDIA_REVIEW_CHANGED",
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "reason",
+        "message",
+        "details"
+      ],
+      "title": "Refusal_MEDIA_REVIEW_CHANGED",
+      "type": "object"
+    },
+    "Refusal_MEDICATION_TIMING_CONTRADICTORY": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "const": "JOB_NOT_APPROVABLE",
+          "title": "Code",
+          "type": "string"
+        },
+        "details": {
+          "$ref": "#/$defs/PathsDetails"
+        },
+        "message": {
+          "const": "MEDICATION_TIMING_CONTRADICTORY",
+          "title": "Message",
+          "type": "string"
+        },
+        "reason": {
+          "const": "MEDICATION_TIMING_CONTRADICTORY",
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "reason",
+        "message",
+        "details"
+      ],
+      "title": "Refusal_MEDICATION_TIMING_CONTRADICTORY",
+      "type": "object"
+    },
+    "Refusal_MEDICATION_TIMING_UNCONFIRMED": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "const": "JOB_NOT_APPROVABLE",
+          "title": "Code",
+          "type": "string"
+        },
+        "details": {
+          "$ref": "#/$defs/PathsDetails"
+        },
+        "message": {
+          "const": "MEDICATION_TIMING_UNCONFIRMED",
+          "title": "Message",
+          "type": "string"
+        },
+        "reason": {
+          "const": "MEDICATION_TIMING_UNCONFIRMED",
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "reason",
+        "message",
+        "details"
+      ],
+      "title": "Refusal_MEDICATION_TIMING_UNCONFIRMED",
+      "type": "object"
+    },
+    "Refusal_NO_EXERCISE": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "const": "JOB_NOT_APPROVABLE",
+          "title": "Code",
+          "type": "string"
+        },
+        "details": {
+          "$ref": "#/$defs/NoDetails"
+        },
+        "message": {
+          "const": "NO_EXERCISE",
+          "title": "Message",
+          "type": "string"
+        },
+        "reason": {
+          "const": "NO_EXERCISE",
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "reason",
+        "message",
+        "details"
+      ],
+      "title": "Refusal_NO_EXERCISE",
+      "type": "object"
+    },
+    "Refusal_NO_GENERATED_PLAN": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "const": "JOB_NOT_APPROVABLE",
+          "title": "Code",
+          "type": "string"
+        },
+        "details": {
+          "$ref": "#/$defs/NoDetails"
+        },
+        "message": {
+          "const": "NO_GENERATED_PLAN",
+          "title": "Message",
+          "type": "string"
+        },
+        "reason": {
+          "const": "NO_GENERATED_PLAN",
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "reason",
+        "message",
+        "details"
+      ],
+      "title": "Refusal_NO_GENERATED_PLAN",
+      "type": "object"
+    },
+    "Refusal_PATIENT_MISMATCH": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "const": "JOB_NOT_APPROVABLE",
+          "title": "Code",
+          "type": "string"
+        },
+        "details": {
+          "$ref": "#/$defs/NoDetails"
+        },
+        "message": {
+          "const": "PATIENT_MISMATCH",
+          "title": "Message",
+          "type": "string"
+        },
+        "reason": {
+          "const": "PATIENT_MISMATCH",
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "reason",
+        "message",
+        "details"
+      ],
+      "title": "Refusal_PATIENT_MISMATCH",
+      "type": "object"
+    },
+    "Refusal_PLAN_INCOMPLETE": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "const": "JOB_NOT_APPROVABLE",
+          "title": "Code",
+          "type": "string"
+        },
+        "details": {
+          "$ref": "#/$defs/PathsDetails"
+        },
+        "message": {
+          "const": "PLAN_INCOMPLETE",
+          "title": "Message",
+          "type": "string"
+        },
+        "reason": {
+          "const": "PLAN_INCOMPLETE",
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "reason",
+        "message",
+        "details"
+      ],
+      "title": "Refusal_PLAN_INCOMPLETE",
+      "type": "object"
+    },
+    "Refusal_PLAN_REJECTED": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "const": "JOB_NOT_APPROVABLE",
+          "title": "Code",
+          "type": "string"
+        },
+        "details": {
+          "$ref": "#/$defs/StatusDetails"
+        },
+        "message": {
+          "const": "PLAN_REJECTED",
+          "title": "Message",
+          "type": "string"
+        },
+        "reason": {
+          "const": "PLAN_REJECTED",
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "reason",
+        "message",
+        "details"
+      ],
+      "title": "Refusal_PLAN_REJECTED",
+      "type": "object"
+    },
+    "Refusal_PRESENTATION_NOT_READY": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "const": "JOB_NOT_APPROVABLE",
+          "title": "Code",
+          "type": "string"
+        },
+        "details": {
+          "$ref": "#/$defs/PresentationDetails"
+        },
+        "message": {
+          "const": "PRESENTATION_NOT_READY",
+          "title": "Message",
+          "type": "string"
+        },
+        "reason": {
+          "const": "PRESENTATION_NOT_READY",
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "reason",
+        "message",
+        "details"
+      ],
+      "title": "Refusal_PRESENTATION_NOT_READY",
+      "type": "object"
+    },
+    "Refusal_PRESENTATION_TEXT_HELD": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "const": "JOB_NOT_APPROVABLE",
+          "title": "Code",
+          "type": "string"
+        },
+        "details": {
+          "$ref": "#/$defs/HeldSentencesDetails"
+        },
+        "message": {
+          "const": "PRESENTATION_TEXT_HELD",
+          "title": "Message",
+          "type": "string"
+        },
+        "reason": {
+          "const": "PRESENTATION_TEXT_HELD",
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "reason",
+        "message",
+        "details"
+      ],
+      "title": "Refusal_PRESENTATION_TEXT_HELD",
+      "type": "object"
+    },
+    "Refusal_REGISTRY_EXERCISE_NOT_AVAILABLE": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "const": "JOB_NOT_APPROVABLE",
+          "title": "Code",
+          "type": "string"
+        },
+        "details": {
+          "$ref": "#/$defs/PathDetails"
+        },
+        "message": {
+          "const": "REGISTRY_EXERCISE_NOT_AVAILABLE",
+          "title": "Message",
+          "type": "string"
+        },
+        "reason": {
+          "const": "REGISTRY_EXERCISE_NOT_AVAILABLE",
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "reason",
+        "message",
+        "details"
+      ],
+      "title": "Refusal_REGISTRY_EXERCISE_NOT_AVAILABLE",
+      "type": "object"
+    },
+    "Refusal_REGISTRY_SELECTION_INVALID_DRAFT": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "const": "JOB_NOT_APPROVABLE",
+          "title": "Code",
+          "type": "string"
+        },
+        "details": {
+          "$ref": "#/$defs/ValidationDetails"
+        },
+        "message": {
+          "const": "REGISTRY_SELECTION_INVALID_DRAFT",
+          "title": "Message",
+          "type": "string"
+        },
+        "reason": {
+          "const": "REGISTRY_SELECTION_INVALID_DRAFT",
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "reason",
+        "message",
+        "details"
+      ],
+      "title": "Refusal_REGISTRY_SELECTION_INVALID_DRAFT",
+      "type": "object"
+    },
+    "Refusal_REGISTRY_SELECTION_UNAVAILABLE": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "const": "JOB_NOT_APPROVABLE",
+          "title": "Code",
+          "type": "string"
+        },
+        "details": {
+          "$ref": "#/$defs/NoDetails"
+        },
+        "message": {
+          "const": "REGISTRY_SELECTION_UNAVAILABLE",
+          "title": "Message",
+          "type": "string"
+        },
+        "reason": {
+          "const": "REGISTRY_SELECTION_UNAVAILABLE",
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "reason",
+        "message",
+        "details"
+      ],
+      "title": "Refusal_REGISTRY_SELECTION_UNAVAILABLE",
+      "type": "object"
+    },
+    "Refusal_REGISTRY_SELECTION_UNBINDABLE": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "const": "JOB_NOT_APPROVABLE",
+          "title": "Code",
+          "type": "string"
+        },
+        "details": {
+          "$ref": "#/$defs/PathDetails"
+        },
+        "message": {
+          "const": "REGISTRY_SELECTION_UNBINDABLE",
+          "title": "Message",
+          "type": "string"
+        },
+        "reason": {
+          "const": "REGISTRY_SELECTION_UNBINDABLE",
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "reason",
+        "message",
+        "details"
+      ],
+      "title": "Refusal_REGISTRY_SELECTION_UNBINDABLE",
+      "type": "object"
+    },
+    "Refusal_REQUIRED_SECTION_BLANK": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "const": "JOB_NOT_APPROVABLE",
+          "title": "Code",
+          "type": "string"
+        },
+        "details": {
+          "$ref": "#/$defs/PathsDetails"
+        },
+        "message": {
+          "const": "REQUIRED_SECTION_BLANK",
+          "title": "Message",
+          "type": "string"
+        },
+        "reason": {
+          "const": "REQUIRED_SECTION_BLANK",
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "reason",
+        "message",
+        "details"
+      ],
+      "title": "Refusal_REQUIRED_SECTION_BLANK",
+      "type": "object"
+    },
+    "Refusal_REVIEWED_REVISION_REQUIRED": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "const": "JOB_NOT_APPROVABLE",
+          "title": "Code",
+          "type": "string"
+        },
+        "details": {
+          "$ref": "#/$defs/NoDetails"
+        },
+        "message": {
+          "const": "REVIEWED_REVISION_REQUIRED",
+          "title": "Message",
+          "type": "string"
+        },
+        "reason": {
+          "const": "REVIEWED_REVISION_REQUIRED",
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "reason",
+        "message",
+        "details"
+      ],
+      "title": "Refusal_REVIEWED_REVISION_REQUIRED",
+      "type": "object"
+    },
+    "Refusal_SELECTION_POSITION_INVALID": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "const": "JOB_NOT_APPROVABLE",
+          "title": "Code",
+          "type": "string"
+        },
+        "details": {
+          "$ref": "#/$defs/PathDetails"
+        },
+        "message": {
+          "const": "SELECTION_POSITION_INVALID",
+          "title": "Message",
+          "type": "string"
+        },
+        "reason": {
+          "const": "SELECTION_POSITION_INVALID",
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "reason",
+        "message",
+        "details"
+      ],
+      "title": "Refusal_SELECTION_POSITION_INVALID",
+      "type": "object"
+    },
+    "Refusal_SELECTION_POSITION_MISSING": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "const": "JOB_NOT_APPROVABLE",
+          "title": "Code",
+          "type": "string"
+        },
+        "details": {
+          "$ref": "#/$defs/PathDetails"
+        },
+        "message": {
+          "const": "SELECTION_POSITION_MISSING",
+          "title": "Message",
+          "type": "string"
+        },
+        "reason": {
+          "const": "SELECTION_POSITION_MISSING",
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "reason",
+        "message",
+        "details"
+      ],
+      "title": "Refusal_SELECTION_POSITION_MISSING",
+      "type": "object"
+    },
+    "Refusal_SELF_CHECK_UNREVIEWED": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "const": "JOB_NOT_APPROVABLE",
+          "title": "Code",
+          "type": "string"
+        },
+        "details": {
+          "$ref": "#/$defs/ViolationsDetails"
+        },
+        "message": {
+          "const": "SELF_CHECK_UNREVIEWED",
+          "title": "Message",
+          "type": "string"
+        },
+        "reason": {
+          "const": "SELF_CHECK_UNREVIEWED",
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "reason",
+        "message",
+        "details"
+      ],
+      "title": "Refusal_SELF_CHECK_UNREVIEWED",
+      "type": "object"
+    },
+    "Refusal_SOURCE_PREPARATION_UNREVIEWED": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "const": "JOB_NOT_APPROVABLE",
+          "title": "Code",
+          "type": "string"
+        },
+        "details": {
+          "$ref": "#/$defs/CodesDetails"
+        },
+        "message": {
+          "const": "SOURCE_PREPARATION_UNREVIEWED",
+          "title": "Message",
+          "type": "string"
+        },
+        "reason": {
+          "const": "SOURCE_PREPARATION_UNREVIEWED",
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "reason",
+        "message",
+        "details"
+      ],
+      "title": "Refusal_SOURCE_PREPARATION_UNREVIEWED",
+      "type": "object"
+    },
+    "Refusal_STALE_MASTER_REVISION": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "const": "JOB_NOT_APPROVABLE",
+          "title": "Code",
+          "type": "string"
+        },
+        "details": {
+          "$ref": "#/$defs/NoDetails"
+        },
+        "message": {
+          "const": "STALE_MASTER_REVISION",
+          "title": "Message",
+          "type": "string"
+        },
+        "reason": {
+          "const": "STALE_MASTER_REVISION",
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "reason",
+        "message",
+        "details"
+      ],
+      "title": "Refusal_STALE_MASTER_REVISION",
+      "type": "object"
+    },
+    "Refusal_STALE_REVISION": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "const": "JOB_NOT_APPROVABLE",
+          "title": "Code",
+          "type": "string"
+        },
+        "details": {
+          "$ref": "#/$defs/RevisionDetails"
+        },
+        "message": {
+          "const": "STALE_REVISION",
+          "title": "Message",
+          "type": "string"
+        },
+        "reason": {
+          "const": "STALE_REVISION",
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "reason",
+        "message",
+        "details"
+      ],
+      "title": "Refusal_STALE_REVISION",
+      "type": "object"
+    },
+    "Refusal_TIMELINE_UNCONFIRMED": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "const": "JOB_NOT_APPROVABLE",
+          "title": "Code",
+          "type": "string"
+        },
+        "details": {
+          "$ref": "#/$defs/PathsDetails"
+        },
+        "message": {
+          "const": "TIMELINE_UNCONFIRMED",
+          "title": "Message",
+          "type": "string"
+        },
+        "reason": {
+          "const": "TIMELINE_UNCONFIRMED",
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "reason",
+        "message",
+        "details"
+      ],
+      "title": "Refusal_TIMELINE_UNCONFIRMED",
+      "type": "object"
+    },
+    "Refusal_UNSPECIFIED": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "const": "JOB_NOT_APPROVABLE",
+          "title": "Code",
+          "type": "string"
+        },
+        "details": {
+          "$ref": "#/$defs/OpenDetails"
+        },
+        "message": {
+          "const": "UNSPECIFIED",
+          "title": "Message",
+          "type": "string"
+        },
+        "reason": {
+          "const": "UNSPECIFIED",
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "reason",
+        "message",
+        "details"
+      ],
+      "title": "Refusal_UNSPECIFIED",
+      "type": "object"
+    },
+    "Refusal_VIDEO_NOT_CONFIRMED": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "const": "JOB_NOT_APPROVABLE",
+          "title": "Code",
+          "type": "string"
+        },
+        "details": {
+          "$ref": "#/$defs/NoDetails"
+        },
+        "message": {
+          "const": "VIDEO_NOT_CONFIRMED",
+          "title": "Message",
+          "type": "string"
+        },
+        "reason": {
+          "const": "VIDEO_NOT_CONFIRMED",
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "reason",
+        "message",
+        "details"
+      ],
+      "title": "Refusal_VIDEO_NOT_CONFIRMED",
+      "type": "object"
+    },
+    "Refusal_WATCHDOG_BLOCK": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "const": "JOB_NOT_APPROVABLE",
+          "title": "Code",
+          "type": "string"
+        },
+        "details": {
+          "$ref": "#/$defs/CodesDetails"
+        },
+        "message": {
+          "const": "WATCHDOG_BLOCK",
+          "title": "Message",
+          "type": "string"
+        },
+        "reason": {
+          "const": "WATCHDOG_BLOCK",
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "reason",
+        "message",
+        "details"
+      ],
+      "title": "Refusal_WATCHDOG_BLOCK",
+      "type": "object"
+    },
+    "Refusal_WRONG_STATE": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "const": "JOB_NOT_APPROVABLE",
+          "title": "Code",
+          "type": "string"
+        },
+        "details": {
+          "$ref": "#/$defs/StatusDetails"
+        },
+        "message": {
+          "const": "WRONG_STATE",
+          "title": "Message",
+          "type": "string"
+        },
+        "reason": {
+          "const": "WRONG_STATE",
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "reason",
+        "message",
+        "details"
+      ],
+      "title": "Refusal_WRONG_STATE",
+      "type": "object"
+    },
+    "RevisionDetails": {
+      "additionalProperties": false,
+      "properties": {
+        "current_revision": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Current Revision"
+        },
+        "reviewed_revision": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reviewed Revision"
+        }
+      },
+      "title": "RevisionDetails",
+      "type": "object"
+    },
+    "StatusDetails": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Status"
+        }
+      },
+      "title": "StatusDetails",
+      "type": "object"
+    },
+    "ValidationDetails": {
+      "additionalProperties": false,
+      "description": "The first schema error as machine values (approval_use_case._validation_details).",
+      "properties": {
+        "loc": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Loc",
+          "type": "array"
+        },
+        "type": {
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "loc",
+        "type"
+      ],
+      "title": "ValidationDetails",
+      "type": "object"
+    },
+    "VerdictDetails": {
+      "additionalProperties": false,
+      "properties": {
+        "verdict": {
+          "title": "Verdict",
+          "type": "string"
+        }
+      },
+      "required": [
+        "verdict"
+      ],
+      "title": "VerdictDetails",
+      "type": "object"
+    },
+    "ViolationsDetails": {
+      "additionalProperties": false,
+      "properties": {
+        "violations": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Violations",
+          "type": "array"
+        }
+      },
+      "required": [
+        "violations"
+      ],
+      "title": "ViolationsDetails",
+      "type": "object"
+    }
+  },
+  "$id": "refusal-envelope.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "discriminator": {
+    "mapping": {
+      "ACTIVATION_DECISION_CONFLICT": "#/$defs/Refusal_ACTIVATION_DECISION_CONFLICT",
+      "ACTIVATION_INCOMPLETE": "#/$defs/Refusal_ACTIVATION_INCOMPLETE",
+      "ACTIVATION_RECEIPT_MISMATCH": "#/$defs/Refusal_ACTIVATION_RECEIPT_MISMATCH",
+      "ACUTE_DECISION_INVALID": "#/$defs/Refusal_ACUTE_DECISION_INVALID",
+      "ACUTE_NOTE_REQUIRED": "#/$defs/Refusal_ACUTE_NOTE_REQUIRED",
+      "ACUTE_REVIEW_NOT_REQUIRED": "#/$defs/Refusal_ACUTE_REVIEW_NOT_REQUIRED",
+      "ACUTE_REVIEW_UNDECIDED": "#/$defs/Refusal_ACUTE_REVIEW_UNDECIDED",
+      "ALREADY_APPROVED": "#/$defs/Refusal_ALREADY_APPROVED",
+      "APPROVAL_CLAIM_LOST": "#/$defs/Refusal_APPROVAL_CLAIM_LOST",
+      "APPROVAL_CLAIM_REFUSED": "#/$defs/Refusal_APPROVAL_CLAIM_REFUSED",
+      "CRITICAL_ACK_REQUIRED": "#/$defs/CriticalAckRefusal",
+      "DISCLOSURE_UNCONFIRMED": "#/$defs/Refusal_DISCLOSURE_UNCONFIRMED",
+      "DOCTOR_PLAN_INCOMPLETE": "#/$defs/Refusal_DOCTOR_PLAN_INCOMPLETE",
+      "DOSE_TIME_INVALID": "#/$defs/Refusal_DOSE_TIME_INVALID",
+      "DRAFT_HAS_NO_PLAN": "#/$defs/Refusal_DRAFT_HAS_NO_PLAN",
+      "EDIT_SCHEMA_INVALID": "#/$defs/Refusal_EDIT_SCHEMA_INVALID",
+      "EPISODE_NOT_CURRENT": "#/$defs/Refusal_EPISODE_NOT_CURRENT",
+      "EXERCISE_DRAFT_UNCONFIRMED": "#/$defs/Refusal_EXERCISE_DRAFT_UNCONFIRMED",
+      "FINDING_DISPOSITION_DUPLICATE": "#/$defs/Refusal_FINDING_DISPOSITION_DUPLICATE",
+      "FINDING_DISPOSITION_INVALID": "#/$defs/Refusal_FINDING_DISPOSITION_INVALID",
+      "FINDING_DISPOSITION_INVALIDATED": "#/$defs/Refusal_FINDING_DISPOSITION_INVALIDATED",
+      "FINDING_DISPOSITION_MISSING": "#/$defs/Refusal_FINDING_DISPOSITION_MISSING",
+      "FINDING_DISPOSITION_UNKNOWN_FINDING": "#/$defs/Refusal_FINDING_DISPOSITION_UNKNOWN_FINDING",
+      "FINDING_STOPPED": "#/$defs/Refusal_FINDING_STOPPED",
+      "MASTER_EDIT_REQUIRED": "#/$defs/Refusal_MASTER_EDIT_REQUIRED",
+      "MEDIA_REVIEW_CHANGED": "#/$defs/Refusal_MEDIA_REVIEW_CHANGED",
+      "MEDICATION_TIMING_CONTRADICTORY": "#/$defs/Refusal_MEDICATION_TIMING_CONTRADICTORY",
+      "MEDICATION_TIMING_UNCONFIRMED": "#/$defs/Refusal_MEDICATION_TIMING_UNCONFIRMED",
+      "NO_EXERCISE": "#/$defs/Refusal_NO_EXERCISE",
+      "NO_GENERATED_PLAN": "#/$defs/Refusal_NO_GENERATED_PLAN",
+      "PATIENT_MISMATCH": "#/$defs/Refusal_PATIENT_MISMATCH",
+      "PLAN_INCOMPLETE": "#/$defs/Refusal_PLAN_INCOMPLETE",
+      "PLAN_REJECTED": "#/$defs/Refusal_PLAN_REJECTED",
+      "PRESENTATION_NOT_READY": "#/$defs/Refusal_PRESENTATION_NOT_READY",
+      "PRESENTATION_TEXT_HELD": "#/$defs/Refusal_PRESENTATION_TEXT_HELD",
+      "REGISTRY_EXERCISE_NOT_AVAILABLE": "#/$defs/Refusal_REGISTRY_EXERCISE_NOT_AVAILABLE",
+      "REGISTRY_SELECTION_INVALID_DRAFT": "#/$defs/Refusal_REGISTRY_SELECTION_INVALID_DRAFT",
+      "REGISTRY_SELECTION_UNAVAILABLE": "#/$defs/Refusal_REGISTRY_SELECTION_UNAVAILABLE",
+      "REGISTRY_SELECTION_UNBINDABLE": "#/$defs/Refusal_REGISTRY_SELECTION_UNBINDABLE",
+      "REQUIRED_SECTION_BLANK": "#/$defs/Refusal_REQUIRED_SECTION_BLANK",
+      "REVIEWED_REVISION_REQUIRED": "#/$defs/Refusal_REVIEWED_REVISION_REQUIRED",
+      "SELECTION_POSITION_INVALID": "#/$defs/Refusal_SELECTION_POSITION_INVALID",
+      "SELECTION_POSITION_MISSING": "#/$defs/Refusal_SELECTION_POSITION_MISSING",
+      "SELF_CHECK_UNREVIEWED": "#/$defs/Refusal_SELF_CHECK_UNREVIEWED",
+      "SOURCE_PREPARATION_UNREVIEWED": "#/$defs/Refusal_SOURCE_PREPARATION_UNREVIEWED",
+      "STALE_MASTER_REVISION": "#/$defs/Refusal_STALE_MASTER_REVISION",
+      "STALE_REVISION": "#/$defs/Refusal_STALE_REVISION",
+      "TIMELINE_UNCONFIRMED": "#/$defs/Refusal_TIMELINE_UNCONFIRMED",
+      "UNSPECIFIED": "#/$defs/Refusal_UNSPECIFIED",
+      "VIDEO_NOT_CONFIRMED": "#/$defs/Refusal_VIDEO_NOT_CONFIRMED",
+      "WATCHDOG_BLOCK": "#/$defs/Refusal_WATCHDOG_BLOCK",
+      "WRONG_STATE": "#/$defs/Refusal_WRONG_STATE"
+    },
+    "propertyName": "reason"
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/Refusal_PRESENTATION_NOT_READY"
+    },
+    {
+      "$ref": "#/$defs/Refusal_PRESENTATION_TEXT_HELD"
+    },
+    {
+      "$ref": "#/$defs/Refusal_MASTER_EDIT_REQUIRED"
+    },
+    {
+      "$ref": "#/$defs/Refusal_STALE_MASTER_REVISION"
+    },
+    {
+      "$ref": "#/$defs/Refusal_WRONG_STATE"
+    },
+    {
+      "$ref": "#/$defs/Refusal_ALREADY_APPROVED"
+    },
+    {
+      "$ref": "#/$defs/Refusal_PLAN_REJECTED"
+    },
+    {
+      "$ref": "#/$defs/Refusal_NO_GENERATED_PLAN"
+    },
+    {
+      "$ref": "#/$defs/Refusal_EPISODE_NOT_CURRENT"
+    },
+    {
+      "$ref": "#/$defs/Refusal_REVIEWED_REVISION_REQUIRED"
+    },
+    {
+      "$ref": "#/$defs/Refusal_STALE_REVISION"
+    },
+    {
+      "$ref": "#/$defs/Refusal_APPROVAL_CLAIM_REFUSED"
+    },
+    {
+      "$ref": "#/$defs/Refusal_APPROVAL_CLAIM_LOST"
+    },
+    {
+      "$ref": "#/$defs/Refusal_PLAN_INCOMPLETE"
+    },
+    {
+      "$ref": "#/$defs/Refusal_DRAFT_HAS_NO_PLAN"
+    },
+    {
+      "$ref": "#/$defs/Refusal_NO_EXERCISE"
+    },
+    {
+      "$ref": "#/$defs/Refusal_REQUIRED_SECTION_BLANK"
+    },
+    {
+      "$ref": "#/$defs/Refusal_TIMELINE_UNCONFIRMED"
+    },
+    {
+      "$ref": "#/$defs/Refusal_EXERCISE_DRAFT_UNCONFIRMED"
+    },
+    {
+      "$ref": "#/$defs/Refusal_DISCLOSURE_UNCONFIRMED"
+    },
+    {
+      "$ref": "#/$defs/Refusal_SOURCE_PREPARATION_UNREVIEWED"
+    },
+    {
+      "$ref": "#/$defs/Refusal_SELF_CHECK_UNREVIEWED"
+    },
+    {
+      "$ref": "#/$defs/Refusal_ACUTE_REVIEW_UNDECIDED"
+    },
+    {
+      "$ref": "#/$defs/Refusal_WATCHDOG_BLOCK"
+    },
+    {
+      "$ref": "#/$defs/Refusal_FINDING_DISPOSITION_MISSING"
+    },
+    {
+      "$ref": "#/$defs/Refusal_FINDING_STOPPED"
+    },
+    {
+      "$ref": "#/$defs/Refusal_FINDING_DISPOSITION_UNKNOWN_FINDING"
+    },
+    {
+      "$ref": "#/$defs/Refusal_FINDING_DISPOSITION_DUPLICATE"
+    },
+    {
+      "$ref": "#/$defs/Refusal_FINDING_DISPOSITION_INVALID"
+    },
+    {
+      "$ref": "#/$defs/Refusal_FINDING_DISPOSITION_INVALIDATED"
+    },
+    {
+      "$ref": "#/$defs/Refusal_EDIT_SCHEMA_INVALID"
+    },
+    {
+      "$ref": "#/$defs/Refusal_DOCTOR_PLAN_INCOMPLETE"
+    },
+    {
+      "$ref": "#/$defs/Refusal_DOSE_TIME_INVALID"
+    },
+    {
+      "$ref": "#/$defs/Refusal_MEDICATION_TIMING_UNCONFIRMED"
+    },
+    {
+      "$ref": "#/$defs/Refusal_MEDICATION_TIMING_CONTRADICTORY"
+    },
+    {
+      "$ref": "#/$defs/Refusal_VIDEO_NOT_CONFIRMED"
+    },
+    {
+      "$ref": "#/$defs/Refusal_ACUTE_REVIEW_NOT_REQUIRED"
+    },
+    {
+      "$ref": "#/$defs/Refusal_ACUTE_DECISION_INVALID"
+    },
+    {
+      "$ref": "#/$defs/Refusal_ACUTE_NOTE_REQUIRED"
+    },
+    {
+      "$ref": "#/$defs/Refusal_REGISTRY_SELECTION_UNAVAILABLE"
+    },
+    {
+      "$ref": "#/$defs/Refusal_REGISTRY_EXERCISE_NOT_AVAILABLE"
+    },
+    {
+      "$ref": "#/$defs/Refusal_SELECTION_POSITION_MISSING"
+    },
+    {
+      "$ref": "#/$defs/Refusal_SELECTION_POSITION_INVALID"
+    },
+    {
+      "$ref": "#/$defs/Refusal_REGISTRY_SELECTION_UNBINDABLE"
+    },
+    {
+      "$ref": "#/$defs/Refusal_REGISTRY_SELECTION_INVALID_DRAFT"
+    },
+    {
+      "$ref": "#/$defs/Refusal_MEDIA_REVIEW_CHANGED"
+    },
+    {
+      "$ref": "#/$defs/Refusal_PATIENT_MISMATCH"
+    },
+    {
+      "$ref": "#/$defs/Refusal_ACTIVATION_DECISION_CONFLICT"
+    },
+    {
+      "$ref": "#/$defs/Refusal_ACTIVATION_RECEIPT_MISMATCH"
+    },
+    {
+      "$ref": "#/$defs/Refusal_ACTIVATION_INCOMPLETE"
+    },
+    {
+      "$ref": "#/$defs/Refusal_UNSPECIFIED"
+    },
+    {
+      "$ref": "#/$defs/CriticalAckRefusal"
+    }
+  ],
+  "title": "RefusalEnvelope"
+}

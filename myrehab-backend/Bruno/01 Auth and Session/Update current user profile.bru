@@ -1,0 +1,42 @@
+meta {
+  name: Update current user profile
+  type: http
+  seq: 7
+}
+
+patch {
+  url: {{baseUrl}}/api/auth/me
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "full_name": "<string>",
+    "preferred_language": "<string>"
+  }
+}
+
+docs {
+  # Update current user profile
+
+  `PATCH /api/auth/me`
+
+  Patch the authenticated user's editable profile fields (name).
+
+  | | |
+  |---|---|
+  | App | `shared` |
+  | Role required | `authenticated` |
+  | Auth | Bearer `{{accessToken}}` - whichever role signed in last |
+  | Route group | `shared_auth` |
+  | Rollout | `shadow` - reviewed and mounted; the client may build against it. |
+
+  **Retry (server_idempotent).** Repeating the call produces the same end state, so a retry is safe -- but it is a WRITE, so retry with backoff, not in a tight loop.
+
+  ## Responses
+  - `200` Successful Response
+  - `401` Not authenticated
+  - `422` Validation error
+
+}

@@ -1,0 +1,48 @@
+meta {
+  name: Get Patient Exercises
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/api/patient/exercises
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{patientAccessToken}}
+}
+
+script:post-response {
+  const first = (v) => Array.isArray(v) ? v[0] : undefined;
+  const pick = (o, ...keys) => { for (const k of keys) { if (o && o[k] !== undefined && o[k] !== null) return o[k]; } };
+  const save = (name, value) => { if (value !== undefined && value !== null) bru.setEnvVar(name, String(value)); };
+
+  const b = res.getBody() || {};
+  const ex = first(b.exercises) || first(b.tasks) || first(b.items) || first(b);
+  save("taskId", pick(ex || {}, "task_id", "id"));
+}
+
+docs {
+  # Get Patient Exercises
+
+  `GET /api/patient/exercises`
+
+  Get today's exercises for the patient app (stats + video links).
+
+  | | |
+  |---|---|
+  | App | `patient` |
+  | Role required | `patient` |
+  | Auth | Bearer `{{patientAccessToken}}` |
+  | Route group | `patient_read` |
+  | Rollout | `shadow` - reviewed and mounted; the client may build against it. |
+
+  **Retry (safe_client_retry).** Safe to retry on timeout or 5xx with exponential backoff. Nothing changes server-side.
+
+  ## Responses
+  - `200` Successful Response
+  - `422` Validation Error
+
+}

@@ -1,0 +1,110 @@
+{
+  "resolutions": [
+    {
+      "ids": [
+        "LM-5",
+        "C3-3"
+      ],
+      "status": "OPEN-NEEDS-FIX — the reserve root is fixed (fe48d4d); remaining: re-measure the three Standard-tier speed constants (_STANDARD_MS_PER_TOKEN 13.4/16.4/14.4 ms, _OUTPUT_TOKENS_PER_ITEM) from plan_generation_calls with returned tier 'default' at the next milestone batch, because no repository corpus records service-tier timings and their staleness is not verified either way",
+      "root": "app/features/plan_generation/application/service_tier_policy.py:44-50 (65b73a6): a private _RESERVE_AFTER_S table (verify 56.8 s = Fast repair p95 23.8 + recheck p95 33.0; repair 33.0 s) decided the tier, while the clock the call is bound to (dispatch_budget.stage_reserve_seconds / bind_to_generation_deadline, decision D-1) owes the optional repair nothing after verify and half of what remains after repair; a verify whose Standard call fit its own deadline was bought Fast",
+      "fix_commit": "fe48d4d",
+      "test": "tests/unit/test_the_tier_and_the_deadline_share_one_scheduler.py; tests/features/plan_generation/infrastructure/test_fast_tier_only_when_the_deadline_needs_it.py",
+      "fail_before": "service_tier_policy.py reverted to 65b73a6: test_the_tier_and_the_deadline_share_one_scheduler.py 110 failed, 55 passed (e.g. verify 30 claims with 100 s left: fast; reserve_after_s 56.8 != 0)",
+      "pass_after": "165 passed; with the boundary file 173 passed",
+      "note": "Boundaries now: repair Standard from 60.0 s left (was 63.0), verify 76 claims Standard above 143.0 s left (was never below 199.8). Live job 2403fc0e (76 claims, ~112 s left) still buys Fast."
+    },
+    {
+      "ids": [
+        "C3-7",
+        "OM-85"
+      ],
+      "status": "ELIMINATED",
+      "root": "application/candidate_budget.py:108,112 (65b73a6) CaseSignal.fact_count/domain_count counted and read by nothing (comment claimed the domain count was reported); :116,208-209 evidence_conflict_count drove a driver nothing ever set; :265 _BASE['plan_evidence_queries'] budgeted a stage no request carries; application/context_estimator.py:96-111 REASONING_SHARE_PRIOR keyed by twelve retired stages. Item (h), the contradicting 'Ask every question' prompt sentence, was closed in e74a0c5",
+      "fix_commit": "2709f48",
+      "test": "tests/unit/test_every_budget_input_has_a_reader_and_a_writer.py; tests/unit/test_g2g_reasoning_runaway_window.py; tests/unit/test_call_one_asks_what_it_needs_and_caches_what_repeats.py; tests/unit/test_g2_context_estimator_whole_case.py; tests/features/plan_generation/infrastructure/test_provider_observation.py",
+      "fail_before": "candidate_budget.py and context_estimator.py at 65b73a6: 4 failed (unread ['fact_count','domain_count']; never set ['evidence_conflict_count']; {'plan_evidence_queries'}; REASONING_SHARE_PRIOR present)",
+      "pass_after": "4 passed",
+      "note": "long_case/very_long_case are live (worker._candidate_case_text adds submitted fields, snapshot sources and a reconciliation addendum to the 900-word history); large_artifact is live via claim_count (candidate_pipeline before verify). Runaway-window tests re-targeted from retired stage names to the live stages, same floor rule. cc64c45 re-targets two tests that asserted ceilings of retired stage names."
+    },
+    {
+      "ids": [
+        "LM-11"
+      ],
+      "status": "OPEN-NEEDS-FIX — every engine-controlled source is removed (5586191); remaining: the model's own verdict variance, measured at the next milestone batch by running one case several times with identical inputs (requests now proven byte-identical) and recording verdict agreement per claim; it cannot be closed offline because the Responses API offers no seed (test_the_request_offers_no_sampling_knob_it_drops.py) and a byte-identical request leaves only provider sampling",
+      "root": "application/pipeline/verification.py:627-640 (65b73a6): verdict rows kept in the model's writing order, which varies run to run for identical answers; 'the first' refused descendant governing its leaf (:766-771), the repair's rejected-path list, the stored verdicts and the artifact_signature all read it; possibly_missing_domains kept the first of duplicate domains by arrival; the repair's patches (:1019) likewise",
+      "fix_commit": "5586191",
+      "test": "tests/unit/test_identical_verdicts_in_any_order_make_one_artifact.py; tests/unit/test_one_case_one_request_in_every_process.py; tests/unit/test_one_wrong_script_field_never_fails_a_plan.py",
+      "fail_before": "mutation (canonical_verdict_order / canonical_content_order return arrival order, i.e. 65b73a6 behaviour): 3 failed - artifact_signature fc003068... != d50aeb38..., repair request bytes differ, helper order test",
+      "pass_after": "3 passed; request capture across PYTHONHASHSEED 1/2: 2 passed",
+      "note": "The author prompt's instruction to mark an unsupported timeline UNSUPPORTED is the fail-closed contract (the timeline then awaits the doctor, never fatal: test_timeline_grounded_once_and_registry_support_server_built.py); it is not a variance source. No live variance figure is claimed. cc64c45: test_a_refusal_beside_a_supported_row... asserted the verifier's writing order; it now asserts both rows are kept."
+    },
+    {
+      "ids": [
+        "HX B-02.4",
+        "C§3",
+        "C§6"
+      ],
+      "status": "NOT APPLICABLE — the server-spliced fact claim does not exist in v2: no _canonical_patient_context_claim or any splice at baseline 44d9f78 or HEAD (git grep, 0 hits); a server leaf is a reference to the AUTHORED plan value (plan_value_ref), the registry dose comparison travels as support on the exercise leaf, derived timeline fields and case_facts are never asked; pinned on the actual verify and recheck requests",
+      "root": "old engine candidate_pipeline.py:3787 / clinical_safety_interpreter.py:397 splice + post-call comparison (audit 2026-09-03 AGENT-C §3); in v2 the server-written content paths are application/pipeline/claim_paths.py:480-526 (reference, no text) and pipeline/registry_binding.py:619-637 (support row at the exercise leaf path)",
+      "fix_commit": "d2f233d",
+      "test": "tests/unit/test_the_verifier_is_never_billed_for_what_the_server_wrote.py",
+      "fail_before": "mutation re-creating the defect (registry_binding.py: the server's registry comparison sent as its own claim statements.registry_N): 2 failed, 1 passed",
+      "pass_after": "3 passed",
+      "note": "Probe of the bench verify request (12 statements): 39 claims = 12 author statements, 26 server leaves by reference, 1 source-localization disclosure; 0 server_built claims."
+    },
+    {
+      "ids": [
+        "LM-12",
+        "F1",
+        "CG G5",
+        "B-21",
+        "L-11"
+      ],
+      "status": "OPEN-NEEDS-FIX — the engine's own determinism is proven and pinned (5586191); remaining: (1) one paid probe per routed model (gpt-5.6-luna/terra/sol at the efforts used) sending temperature=0 to learn whether the Responses endpoint accepts it for these reasoning models - only then can a sampling setting be wired without breaking a call; (2) the repeated-run facts measurement at the next milestone batch. Neither can be done offline (no network, no paid call)",
+      "root": "app/core/config.py:420-423 (65b73a6): LLM_TEMPERATURE described as 'LLM temperature for plan generation. 0=deterministic' while no engine module reads it and the Responses requests carry no sampling parameter (it is read only by the host's non-engine llm_router); the Responses API has no seed (openai 2.21). Engine request construction verified byte-identical across processes for assess, author and verify (LLMRequest fields and every OpenAI kwarg incl. prompt_cache_key)",
+      "fix_commit": "5586191",
+      "test": "tests/unit/test_one_case_one_request_in_every_process.py; tests/unit/test_the_request_offers_no_sampling_knob_it_drops.py",
+      "fail_before": "config.py at 65b73a6: test_no_setting_promises_the_engine_a_sampling_control_it_does_not_send failed ('plan generation does not read it' not in 'LLM temperature for plan generation. 0=deterministic...'); mutation verifier_source_contract.py ordinary=tuple(set(...)): verify tool_schema differs between PYTHONHASHSEED 1 and 2; bench before its fix: author user_message differed (bench PMIDs from per-process hash())",
+      "pass_after": "2 passed",
+      "note": "The bench evidence double (tests/bench/fixtures.py:144) made PMIDs with hash(); now a stable digest, so cross-process captures compare engine bytes only. No live variance figure is claimed."
+    },
+    {
+      "ids": [
+        "D-6"
+      ],
+      "status": "ELIMINATED",
+      "root": "ledger/decisions.md D-6 decided the reviewer (Fable 5.1) and substituted tests/integration/golden_cases/complex_corpus_2026-08 for the owner-named corpus file that was never in the workspace, but nothing pinned that the decided corpus exists, is complete in en/ru/uz/uz-cyrl and is admissible, so it could go missing exactly as the named file did",
+      "fix_commit": "46d0fed",
+      "test": "tests/unit/test_the_adversarial_review_corpus_is_the_decided_one.py",
+      "fail_before": "mutation (case4.uz.md removed): 1 failed, 1 passed",
+      "pass_after": "2 passed",
+      "note": "Measured server word counts 621-840 per file (case1 791-836, case2 760-840, case3 621-646, case4 693-729); the decision row says '800-900-word', true for case1.en and case2.en only - the lead may correct the row text. Running the review itself is the lead's final gate."
+    },
+    {
+      "ids": [
+        "OP-10"
+      ],
+      "status": "OPEN-NEEDS-FIX — unused runtime dependencies removed and every requirement's user pinned (913f67a); remaining: build the image from requirements.txt and capture `pip freeze` inside it into requirements.lock (the local interpreter differs from the pins, so a local freeze would be a fabricated record), then drop the strict xfail marker that turns red when the lock is right",
+      "root": "requirements.txt (65b73a6) pinned reportlab, tenacity, pyyaml and email-validator into the runtime image with no importer or implicit use in host 6a240767 or v2 (app/, scripts/, alembic/ AST scan + dynamic-import/EmailStr/http2 search); requirements.lock is an old image's pip freeze: six direct pins disagree with requirements.txt and it lists pytest 9.0.3 / pytest-asyncio 1.3.0 (requirements.txt itself has carried no test package since the requirements-dev split)",
+      "fix_commit": "913f67a",
+      "test": "tests/unit/test_every_runtime_requirement_has_a_user.py; tests/unit/test_requirements_are_pinned.py; tests/unit/test_audit_batch_2026_08_31.py",
+      "fail_before": "requirements.txt at 65b73a6: test_every_runtime_requirement_names_its_user failed (['email-validator', 'pyyaml', 'reportlab', 'tenacity'] used by nothing)",
+      "pass_after": "16 passed, 1 xfailed (the lock, strict)",
+      "note": "google-genai and anthropic stay: the host's non-engine llm_router imports them."
+    },
+    {
+      "ids": [
+        "DD-3",
+        "OM-65",
+        "G-D7"
+      ],
+      "status": "OPEN-NEEDS-FIX — the rebuild loss is fixed for all 1,473 identities whose metadata is in repository files (d9e4691); remaining: a read-only query of staging exercise_library for the 988 identities `python -m scripts.build_registry_clinical_metadata` reports without a repository source - any non-NULL clinical field found there is exported into the pinned file (hash bump); this wave's zero-network rule forbids the read, and no repository file holds metadata for them (instruction-content only records instruction provenance), so nothing is invented",
+      "root": "host start.sh:72 provisions all 2,461 identities from data/registry-import/exercise_registry_v5_2461.csv, which has no clinical metadata column; host app/services/db_seeder.py:282-284 (seed_exercises, the only writer of the registries' metadata) inserts only missing ids, so on a rebuilt database it wrote nothing - measured: a rebuilt registry held clinical metadata for 0 of 2,461 rows",
+      "fix_commit": "d9e4691",
+      "test": "tests/unit/test_a_rebuilt_registry_keeps_its_clinical_metadata.py",
+      "fail_before": "the reproduction test_a_rebuilt_database_gets_the_clinical_metadata_back asserts the rebuilt state (0 rows with metadata) and then the fill; mutation (fill_missing writes nothing, i.e. the 65b73a6 rebuild path): 2 failed, 4 passed",
+      "pass_after": "6 passed: 1,473 rows filled exactly as the registries define them (contraindications on all 1,473), 988 untouched, a stored edit never overwritten, re-run fills 0, hash mismatch refused",
+      "note": "data/registry-import/exercise_registry_clinical_metadata.csv (sha256 67f3f3e7...) is regenerated byte-for-byte by scripts/build_registry_clinical_metadata.py from app/services/registries/*.py with the seeder's own mapping; host wiring is host-integration/dd3-registry-clinical-metadata.patch (start.sh step after provisioning, fatal on failure), applied by assemble.sh; checked offline to apply to host start.sh at 6a240767 with bash -n passing. The identity CSV is unchanged (its hash is pinned by the host provisioning script)."
+    }
+  ]
+}
